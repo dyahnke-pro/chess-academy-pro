@@ -1,0 +1,1382 @@
+[
+ {
+  "id": "KAH-POAsnyE#0",
+  "label": "partial:try:opening",
+  "fact": "d4 would be the Queen's Pawn Game.",
+  "why": "names the Queen's Pawn Game; missing that the line he plays is the Queen's Gambit with c4"
+ },
+ {
+  "id": "KAH-POAsnyE#1",
+  "label": "opening-name:Blackmar-Diemer Gambit",
+  "fact": "This game is the Blackmar-Diemer Gambit.",
+  "why": "names the Blackmar-Diemer Gambit"
+ },
+ {
+  "id": "KAH-POAsnyE#4",
+  "label": "try:no-threat",
+  "fact": "If f3, it hits your pawn on e4 but threatens nothing serious, so you have time for \u2026e6.",
+  "why": "f3 expected against e4 and harmless for Black"
+ },
+ {
+  "id": "KAH-POAsnyE#6",
+  "label": "theory:book-reply",
+  "fact": "The usual reply is \u2026Nf6. It adds one guard to your pawn on e4, which their knight on c3 attacks.",
+  "why": "Nf6 is the next/usual move"
+ },
+ {
+  "id": "KAH-POAsnyE#7",
+  "label": "move:g8f6",
+  "fact": "You play Nf6 \u2014 it adds one guard to your pawn on e4, which their knight on c3 attacks.",
+  "why": "Nf6 guards e4"
+ },
+ {
+  "id": "KAH-POAsnyE#13",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: whyNotMove ...e6 says the e4 pawn hangs to fxe4 and must be answered; no fact says Black may ignore f3"
+ },
+ {
+  "id": "KAH-POAsnyE#16",
+  "label": "also-good:c8f5",
+  "fact": "\u2026Bf5 and \u2026Nc6 both hold here, and what separates them is that \u2026Bf5 guards your pawn on e4, and \u2026Nc6 leaves it hanging.",
+  "why": "names Nc6 as the other development move beside Bf5"
+ },
+ {
+  "id": "KAH-POAsnyE#19",
+  "label": "partial:grade:r1bqkb1r/ppp1pppp/2n2n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR",
+  "fact": "Bf4 is a mild inaccuracy, about a pawn worse than the best.",
+  "why": "grades Bf4 as an inaccuracy; missing that it abandons the d4 pawn (Nxd4 wins it)"
+ },
+ {
+  "id": "KAH-POAsnyE#20",
+  "label": "guarded-capture:d4",
+  "fact": "\u2026Nxd4 works because the queen on d8 guards d4: taking back with the queen would lose it.",
+  "why": "the d4 pawn can now be taken"
+ },
+ {
+  "id": "KAH-POAsnyE#21",
+  "label": "guarded-capture:d4",
+  "fact": "\u2026Nxd4 works because the queen on d8 guards d4: taking back with the queen would lose it.",
+  "why": "taking d4 is safe"
+ },
+ {
+  "id": "KAH-POAsnyE#24",
+  "label": "move:c3b5",
+  "fact": "They go Nb5, which threatens Nxc7+ \u2014 wins a pawn and forks the king and rook on a8.",
+  "why": "the scary threat of Nb5 is the Nxc7+ fork"
+ },
+ {
+  "id": "KAH-POAsnyE#26",
+  "label": "partial:purpose:tradesRouter",
+  "fact": "\u2026Nxb5 removes their knight before it can come c3 and d5, next to your king on e8.",
+  "why": "gives a reason to take on b5; missing the verdict that nothing refutes the capture / it is simply best"
+ },
+ {
+  "id": "KAH-POAsnyE#30",
+  "label": "move:d4b5",
+  "fact": "You go Nxb5, which trades knights.",
+  "why": "Black takes on b5"
+ },
+ {
+  "id": "KAH-POAsnyE#32",
+  "label": "move:d1d8",
+  "fact": "They play Qxd8+ \u2014 it gives check.",
+  "why": "Qxd8+ takes the queen with check"
+ },
+ {
+  "id": "KAH-POAsnyE#33",
+  "label": "situation:king-walk",
+  "fact": "Your king steps from e8 to d8 and gives up castling for good: in the opening a king move is played with a heavy heart, only for a concrete reason.",
+  "why": "king recaptures on d8"
+ },
+ {
+  "id": "KAH-POAsnyE#37",
+  "label": "habit:check-answer",
+  "fact": "Nd6 is one of the answers that hold, while blocking with Nd7 costs about four pawns. Weigh every answer to a check: a king move is right when the natural block loses material.",
+  "why": "Nd6 answers the check; moveJob adds it saves the knight"
+ },
+ {
+  "id": "KAH-POAsnyE#42",
+  "label": "offer:d7b5",
+  "fact": "The bishop on d7 invites a trade. With a piece more, the fewer pieces left, the easier the win.",
+  "why": "Bd7 offers the bishop trade"
+ },
+ {
+  "id": "KAH-POAsnyE#45",
+  "label": "partial:plan-idea:develop-race",
+  "fact": "A race: they need two moves to finish developing, you need two moves, and they are on move, so they strike first: Bxd7 takes your bishop on d7.",
+  "why": "says Bxd7 comes; missing that the king recaptures on d7"
+ },
+ {
+  "id": "KAH-POAsnyE#46",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "Black has only the dark-squared f8 bishop left, it cannot reach b7"
+ },
+ {
+  "id": "KAH-POAsnyE#48",
+  "label": "partial:move:e4f3",
+  "fact": "You play exf3: once they take back, their f-pawn is isolated \u2014 a target with no neighbor to defend it.",
+  "why": "exf3 and structural result; missing that the knight leaving g1 means no knight recapture on f3"
+ },
+ {
+  "id": "KAH-POAsnyE#49",
+  "label": "stops:Ng5",
+  "fact": "Your h6 takes g5 from their knight on h3, where it would hit your pawn on f7.",
+  "why": "h6 is the clean prophylactic move against Ng5"
+ },
+ {
+  "id": "KAH-POAsnyE#50",
+  "label": "try:route",
+  "fact": "After \u2026Nh5 Bxd6 \u2026exd6 Ng5, the knight is on g5, where it hits your pawn on f7.",
+  "why": "the h3 knight heads to g5, hitting f7"
+ },
+ {
+  "id": "KAH-POAsnyE#51",
+  "label": "stops:Ng5",
+  "fact": "Your h6 takes g5 from their knight on h3, where it would hit your pawn on f7.",
+  "why": "h6 keeps the knight off g5"
+ },
+ {
+  "id": "KAH-POAsnyE#52",
+  "label": "srr:any-move-fine",
+  "fact": "\u2026h6 was not a big decision: four other moves were about equally good, \u2026e6, \u2026Ke8 and \u2026Nh5 the closest.",
+  "why": "h6 not necessary (others as good); moveStops gives its tidy point vs Ng5"
+ },
+ {
+  "id": "KAH-POAsnyE#53",
+  "label": "partial:situation:idle-pieces",
+  "fact": "Your bishop on f8, rook on a8 and rook on h8 have not moved from their starting squares: in an endgame every piece must be active, the extra one too.",
+  "why": "notes the f8 bishop is undeveloped; missing that e6 opens the f8-a3/e7 diagonal so the bishop can come out"
+ },
+ {
+  "id": "KAH-POAsnyE#54",
+  "label": "srr:any-move-fine",
+  "fact": "\u2026g5 was not a big decision: five other moves were about equally good, \u2026e6, \u2026Ke8 and \u2026b6 the closest.",
+  "why": "g5 was about as good as the alternatives"
+ },
+ {
+  "id": "KAH-POAsnyE#55",
+  "label": "plan-idea:practical-move",
+  "fact": "\u2026Rd8 puts a rook on the open d-file, then \u2026Rc8 faces their king on c1 down the file, ready for when it opens: a fair plan. The engine prefers \u2026Kc8, about half a pawn better.",
+  "why": "plan Rd8 next on the open file"
+ },
+ {
+  "id": "KAH-POAsnyE#74",
+  "label": "partial:habit:convert-pawns",
+  "fact": "g5 is the simple way: you are six points of material up, and the pawn turns that lead into a new queen. Far ahead, use your pawns \u2014 players with a big lead often lose track of the simple win.",
+  "why": "says use the pawns to convert; missing that g5-g4 trades off f3 to create two connected passed pawns"
+ },
+ {
+  "id": "KAH-POAsnyE#78",
+  "label": "partial:try:plan",
+  "fact": "After Kg1 \u2026g3: your kingside majority, four pawns against one, is the plan. \u2026g2 pushes for a passed pawn.",
+  "why": "lines show \u2026g3 after White's king move; missing a statement that \u2026g3 is Black's next move whatever White does"
+ },
+ {
+  "id": "KAH-POAsnyE#79",
+  "label": "partial:tempting:h3h2",
+  "fact": "\u2026h2+ only chases the king: Kh1 steps it to h1.",
+  "why": "says h2+ just sends the king to h1; missing that on h1 the king blockades the pawns"
+ },
+ {
+  "id": "KAH-POAsnyE#80",
+  "label": "also-good:both-win",
+  "fact": "\u2026g2 or \u2026Be3+ \u2014 both keep the win, so take your pick.",
+  "why": "g2 is a winning continuation"
+ },
+ {
+  "id": "KAH-POAsnyE#81",
+  "label": "pf:king-read",
+  "fact": "The bishop to e3 first \u2014 it's check, and the king has to choose between h1 or f1. See where it goes, then plan around it.",
+  "why": "checking with Be3 first, then see the king's choice"
+ },
+ {
+  "id": "KAH-POAsnyE#82",
+  "label": "partial:try:plan",
+  "fact": "After \u2026Bxc5 b6: your plan in the best line: \u2026g2+ pushes the passed pawn, then after Kh2, \u2026g1=R queens.",
+  "why": "says the pawn goes to g1 after the king move; only inside an alternative line, not as the direct next step"
+ },
+ {
+  "id": "KAH-POAsnyE#83",
+  "label": "partial:try:plan",
+  "fact": "After \u2026f4 b6: your plan in the best line: \u2026g2+ pushes the passed pawn, then after Kh2, \u2026g1=Q+ queens.",
+  "why": "shows promotion on g1 to a queen, but only in the \u2026f4 line, not as the simple direct answer"
+ },
+ {
+  "id": "KAH-POAsnyE#86",
+  "label": "move:e3f2",
+  "fact": "You play Bf2: it threatens Qg3# \u2014 delivers checkmate.",
+  "why": "Bf2 cuts off h4 and threatens Qg3 mate"
+ },
+ {
+  "id": "KAH-POAsnyE#90",
+  "label": "king-takes-back:d1",
+  "fact": "After dxe5 \u2026Qxd1+ Kxd1, their king takes back on d1 and loses castling, but with the queens off it is in no danger there.",
+  "why": "if dxe5, Black takes the queen"
+ },
+ {
+  "id": "KAH-POAsnyE#92",
+  "label": "try:route",
+  "fact": "After \u2026Qxd1+ Kxd1 \u2026Nc6, the knight is on c6, where it hits their pawn on e5.",
+  "why": "Nc6 develops and hits the e5 pawn"
+ },
+ {
+  "id": "KAH-POAsnyE#96",
+  "label": "partial:loaded-guard:c2",
+  "fact": "Your bishop on f5 sits behind your pawn on e4, aimed at their pawn on c2. The pawn's only guard is the queen on d1, so that queen is tied to it.",
+  "why": "places the f5 bishop behind e4; missing that Bf5 develops and guards e4"
+ },
+ {
+  "id": "KAH-POAsnyE#98",
+  "label": "none",
+  "fact": "",
+  "why": "no fact judges White's f3 approach as the right way here"
+ },
+ {
+  "id": "KAH-POAsnyE#100",
+  "label": "try:plan",
+  "fact": "After \u2026a6 Bxf6: After \u2026exf6, fxe4 wins the pawn back.",
+  "why": "Bxf6 removes the guard, then fxe4 wins e4 back"
+ },
+ {
+  "id": "KAH-POAsnyE#101",
+  "label": "partial:try:verdict",
+  "fact": "g4 is playable, a little below Bg5, and you stay a little better.",
+  "why": "says g4 is playable; missing the judgement that the g4/g5 weakening is not serious (other facts stress the unguarded f3)"
+ },
+ {
+  "id": "KAH-POAsnyE#104",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "d5 is already on the board with the knight on e5; the Nc6-Bf4 vs d5 choice belongs to an earlier position"
+ },
+ {
+  "id": "KAH-POAsnyE#107",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: tryLines recapture-loses says after \u2026e5 dxe5 \u2026Nxe5 drops the knight to Bxe5; no fact supports a knight established on e5"
+ },
+ {
+  "id": "KAH-POAsnyE#110",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "the fxe4 vs knight-to-d4 choice was an earlier position; here queens are already traded"
+ },
+ {
+  "id": "KAH-POAsnyE#113",
+  "label": "grade:r1bqkb1r/ppp1pppp/5n2/8/3npB2/2N2P2/PPP3PP/R2QKBNR",
+  "fact": "Nb5 is a real mistake. It gives up about a pawn and a half.",
+  "why": "Nb5 worsens White's position"
+ },
+ {
+  "id": "KAH-POAsnyE#115",
+  "label": "partial:try:verdict",
+  "fact": "\u2026Bd7 is a viable alternative to \u2026c6: a little less, and you stay clearly better.",
+  "why": "implies \u2026c6 is best and Bd7 a bit less; missing that c6 is followed by Bd7/Ke8"
+ },
+ {
+  "id": "KAH-POAsnyE#119",
+  "label": "partial:try:plan",
+  "fact": "After \u2026a6 Ba4: a good plan: Nf3 and then Ng5, the route for their knight.",
+  "why": "shows the knight heading to g5; missing that Black must prevent it (e.g. \u2026h6)"
+ },
+ {
+  "id": "KAH-POAsnyE#123",
+  "label": "none",
+  "fact": "",
+  "why": "no fact names White's 1.e4 itself; the facts describe \u2026e5"
+ },
+ {
+  "id": "KAH-POAsnyE#129",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "no Black piece can take on e5; the capture here is Nxe4"
+ },
+ {
+  "id": "KAH-POAsnyE#131",
+  "label": "partial:fighting:rnbqkb1r/pppp1ppp/8/4P3/4n3/3B4/PPP2PPP/RNBQK1NR",
+  "fact": "It's level, so make chances: d5 creates the imbalance, knight for bishop. Nc5 keeps it quiet.",
+  "why": "notes \u2026d5 is available after Bd3; missing that Qe2 rules it out"
+ },
+ {
+  "id": "KAH-POAsnyE#132",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: tryLines verdict says Bc4 is a clear step down from Qe2; nothing endorses Bc4"
+ },
+ {
+  "id": "KAH-POAsnyE#133",
+  "label": "partial:tempting:d7d5",
+  "fact": "\u2026d5 doesn't work: they play Bxd5 \u2014 they win a pawn.",
+  "why": "Bc4 makes \u2026d5 fail; missing that the bishop also aims at f7"
+ },
+ {
+  "id": "KAH-POAsnyE#134",
+  "label": "counterplay:d1d5",
+  "fact": "Their queen can come to d5 and hit your knight, your pawn and your king with mate. It is coming: the best line plays it.",
+  "why": "Qd5 is coming, hitting the knight on e4"
+ },
+ {
+  "id": "KAH-POAsnyE#135",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: tryLines no-threat says Bc4 threatens nothing serious and \u2026d6 is in time; verdict calls Bc4 a step down from Qe2"
+ },
+ {
+  "id": "KAH-POAsnyE#136",
+  "label": "partial:grade:rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR",
+  "fact": "Qd5 is a good practical move: the game stays where it was. The engine prefers Qe2, about half a pawn better.",
+  "why": "Qd5 is fine but Qe2 is preferred; missing that Qe2 is chosen because it keeps options open"
+ },
+ {
+  "id": "KAH-POAsnyE#137",
+  "label": "partial:allows:c6d5",
+  "fact": "They play Qd5 \u2014 it lets you play \u2026cxd5, winning a queen.",
+  "why": "c6 rules out Qd5; missing that c6 also prepares \u2026d5"
+ },
+ {
+  "id": "KAH-POAsnyE#138",
+  "label": "partial:move:d1e2",
+  "fact": "They play Qe2 \u2014 it attacks your knight on e4.",
+  "why": "Qe2 hits the knight; missing a verdict that it is the strong choice"
+ },
+ {
+  "id": "KAH-POAsnyE#139",
+  "label": "none",
+  "fact": "",
+  "why": "no fact says exd6 e.p. gains little or that the e5 pawn's clamp is worth keeping"
+ },
+ {
+  "id": "KAH-POAsnyE#140",
+  "label": "none",
+  "fact": "",
+  "why": "no fact values keeping the e5 pawn as a clamp on Black's position"
+ },
+ {
+  "id": "KAH-POAsnyE#141",
+  "label": "partial:move:e4c5",
+  "fact": "You play Nc5 \u2014 it takes your knight out of reach of their queen.",
+  "why": "Nc5 retreats the attacked knight; missing how Qe2 stops \u2026d5 (exd6 e.p. with the e-file pin)"
+ },
+ {
+  "id": "KAH-POAsnyE#142",
+  "label": "partial:line-tactic:walks-into",
+  "fact": "\u2026d5 walks into exd6, which uncovers a pin: their queen on e2 now pins your knight on e4 to your king on e8.",
+  "why": "what happens after \u2026d5 with the queen on e2; missing the comparison with the queen on f3"
+ },
+ {
+  "id": "KAH-POAsnyE#144",
+  "label": "partial:try:verdict",
+  "fact": "\u2026d5 is playable, a little below \u2026Be7, and they stay a little better.",
+  "why": "shows \u2026d5 is possible again; missing that Qe2 still gained quick development"
+ },
+ {
+  "id": "KAH-POAsnyE#145",
+  "label": "tempting:b2b4",
+  "fact": "After b4, no pawn of theirs can ever cover c3 again, a hole for your knight on c5.",
+  "why": "b4 creates queenside holes; the knight just steps to e6"
+ },
+ {
+  "id": "KAH-POAsnyE#152",
+  "label": "partial:grade:rnbqkb1r/pp1p1ppp/2p5/2n1P3/2B5/2N5/PPP1QPPP/R1B1K1NR",
+  "fact": "\u2026d5 is a real mistake. It gives up about a pawn and a half.",
+  "why": "\u2026d5 premature and drops a pawn; missing that Black may still regain it"
+ },
+ {
+  "id": "KAH-POAsnyE#153",
+  "label": "keep-queens:d7",
+  "fact": "With your king on d7 still in the middle, the queen trade is your friend: it takes their best attacker off the board. \u2026Qe8 is on the board.",
+  "why": "Bf4 allows \u2026Qe8 offering the queen trade that suits Black"
+ },
+ {
+  "id": "KAH-POAsnyE#159",
+  "label": "pass-threat:c5",
+  "fact": "Had you passed, their bishop would have taken your knight on c5. Your move answered it.",
+  "why": "White threatens to take the c5 knight"
+ },
+ {
+  "id": "KAH-POAsnyE#162",
+  "label": "line-tactic:played",
+  "fact": "Bg5+ uncovers their queen on e2 onto your king on e8.",
+  "why": "Bg5+ comes with the e-file discovery against the king on e8"
+ },
+ {
+  "id": "KAH-POAsnyE#163",
+  "label": "partial:habit:left-loose",
+  "fact": "Qe7 gives up your bishop on d6 \u2014 their rook on d1 can take it \u2014 and the engine still rates the move best. Judge a sacrifice by the board, not because the move looks good.",
+  "why": "shows Bg5+ costs Black the d6 bishop; missing a plain statement that Bg5+ is the winning move"
+ },
+ {
+  "id": "KAH-POAsnyE#175",
+  "label": "partial:try:break-reply",
+  "fact": "If Qf3, \u2026d5 strikes in the centre and hits their bishop on c4.",
+  "why": "\u2026d5 is the answer to Qf3; missing exd6 \u2026Nxd6 and that Black is fine"
+ },
+ {
+  "id": "KAH-POAsnyE#176",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "with \u2026c6 on the board Qd5 just loses the queen to \u2026cxd5; the Qd5-wins-a-piece idea belongs to the position before \u2026c6"
+ },
+ {
+  "id": "KAH-POAsnyE#180",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: boardPlanFacts plan:convert treats Black as simply converting; no fact says Be3 and castling give White a strong initiative"
+ },
+ {
+  "id": "KAH-POAsnyE#184",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: whyNotMove says Bc5 drops the bishop to \u2026Nxc5; no fact frames Bc5 as the right principle that blunts the bishop"
+ },
+ {
+  "id": "KwbAHRLJ1RY#0",
+  "label": "theory:book-standing",
+  "fact": "Their e5 is one of the main moves here, beside \u2026c5.",
+  "why": "e5 is the standard reply to e4"
+ },
+ {
+  "id": "KwbAHRLJ1RY#4",
+  "label": "try:opening",
+  "fact": "Bb5 would be the Ruy Lopez.",
+  "why": "Bb5 is the Ruy Lopez"
+ },
+ {
+  "id": "KwbAHRLJ1RY#8",
+  "label": "move:f1b5",
+  "fact": "They go Bb5, which goes after your knight on c6, the only piece guarding the pawn on e5.",
+  "why": "Bb5 pressures the c6 knight"
+ },
+ {
+  "id": "KwbAHRLJ1RY#9",
+  "label": "move:f1b5",
+  "fact": "They go Bb5, which goes after your knight on c6, the only guard of your pawn on e5.",
+  "why": "Bb5 hits the knight that guards e5: indirect pressure on e5"
+ },
+ {
+  "id": "KwbAHRLJ1RY#12",
+  "label": "idea:tempo",
+  "fact": "Your a6 kicks their bishop off b5, gaining time.",
+  "why": "a6 chases the bishop"
+ },
+ {
+  "id": "KwbAHRLJ1RY#13",
+  "label": "try:plan",
+  "fact": "After Bb5 \u2026a6: the best move is a retreat: Ba4 drops their bishop back from b5.",
+  "why": "names White's bishop decision after \u2026a6 (retreat to a4)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#14",
+  "label": "habit:retreat-or-trade",
+  "fact": "The pawn on a6 asks their bishop on b5 to decide: trade itself off with Bxc6, or step back with Ba4. Many players trade whenever they can, but the retreat is at least as good here.",
+  "why": "a6 makes the bishop choose"
+ },
+ {
+  "id": "KwbAHRLJ1RY#15",
+  "label": "try:verdict",
+  "fact": "Bxc6 is playable, a little below Ba4, and the game stays about level.",
+  "why": "White's two choices: Bxc6 or Ba4"
+ },
+ {
+  "id": "KwbAHRLJ1RY#16",
+  "label": "try:opening",
+  "fact": "Bxc6 would be the Ruy Lopez: Exchange Variation.",
+  "why": "names the Exchange Variation"
+ },
+ {
+  "id": "KwbAHRLJ1RY#17",
+  "label": "none",
+  "fact": "",
+  "why": "no fact shows that after Bxc6 dxc6 a knight grab on e5 is met by \u2026Qd4 regaining it"
+ },
+ {
+  "id": "KwbAHRLJ1RY#18",
+  "label": "none",
+  "fact": "",
+  "why": "no fact names the trap around Bxc6 (the e5 grab being answered by \u2026Qd4)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#19",
+  "label": "none",
+  "fact": "",
+  "why": "no fact asks or answers whether Bxc6 is followed by Nxe5"
+ },
+ {
+  "id": "KwbAHRLJ1RY#20",
+  "label": "none",
+  "fact": "",
+  "why": "no fact names \u2026Qd4 as the answer to Nxe5 or discusses which pawn recaptures in that light"
+ },
+ {
+  "id": "KwbAHRLJ1RY#21",
+  "label": "partial:purpose:prepares",
+  "fact": "\u2026dxc6 clears d7 for your queen: Qd6 comes next, and from d6 it bears down on d2, beside their king.",
+  "why": "dxc6 opens the queen's path; names Qd6 rather than the \u2026Qd4 sortie"
+ },
+ {
+  "id": "KwbAHRLJ1RY#22",
+  "label": "move:d7c6",
+  "fact": "You go dxc6, which wins a bishop back.",
+  "why": "the d-pawn recaptures"
+ },
+ {
+  "id": "KwbAHRLJ1RY#24",
+  "label": "partial:situation:recapture-toward-centre",
+  "fact": "Capture toward the centre: the pawn from b7 takes on c6, not the one from d7, which would step away from the middle.",
+  "why": "states the toward-the-centre rule; missing that he rejects bxc6 for dxc6 here (only in separate grade facts)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#26",
+  "label": "move:d7c6",
+  "fact": "You go dxc6, which opens the diagonal for the bishop on c8.",
+  "why": "dxc6 frees the c8 bishop"
+ },
+ {
+  "id": "KwbAHRLJ1RY#27",
+  "label": "none",
+  "fact": "",
+  "why": "no fact names \u2026Qd4 as the answer that neutralises Nxe5"
+ },
+ {
+  "id": "KwbAHRLJ1RY#30",
+  "label": "tempting:f8e7",
+  "fact": "\u2026Be7 does nothing against the threat: your pawn on e5 was already hanging, and Nxe5 takes it.",
+  "why": "e5 hangs to Nxe5"
+ },
+ {
+  "id": "KwbAHRLJ1RY#31",
+  "label": "theory:book-reply",
+  "fact": "Your first real decision comes next: \u2026f6, which adds one guard to your pawn on e5, which their knight on f3 attacks, or \u2026Bg4, which brings your bishop out.",
+  "why": "Black must defend e5 and has several ways"
+ },
+ {
+  "id": "KwbAHRLJ1RY#32",
+  "label": "move:f7f6",
+  "fact": "You play f6 \u2014 it adds one guard to your pawn on e5, which their knight on f3 attacks.",
+  "why": "f6 guards e5"
+ },
+ {
+  "id": "KwbAHRLJ1RY#34",
+  "label": "pinned-capture:f3e5",
+  "fact": "Their knight on f3 cannot take your pawn on e5: it is pinned to their queen on d1 by the bishop on g4.",
+  "why": "Bg4 defends e5 indirectly by the pin"
+ },
+ {
+  "id": "KwbAHRLJ1RY#36",
+  "label": "theory:book-standing",
+  "fact": "Your f6 is the main move here.",
+  "why": "f6 as the main/solid line in the Exchange Ruy"
+ },
+ {
+  "id": "KwbAHRLJ1RY#41",
+  "label": "partial:theory:book-standing",
+  "fact": "Their d4 is the main move here.",
+  "why": "d4 is the main move; the importance of the moment is only in a separate key-moment fact"
+ },
+ {
+  "id": "KwbAHRLJ1RY#42",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: openingTheoryFacts calls \u2026exd4 the main move and situationLesson says the opened board suits Black's two bishops"
+ },
+ {
+  "id": "KwbAHRLJ1RY#43",
+  "label": "partial:story:branch",
+  "fact": "\u2026f6 takes e5 and g5 away from their knight on f3. \u2026f6 invites d4, which joins their knight on f3 against your pawn on e5.",
+  "why": "explains what f6 does; missing why this position's specifics make f6 viable"
+ },
+ {
+  "id": "KwbAHRLJ1RY#48",
+  "label": "also-good:c8g4",
+  "fact": "\u2026Bg4 and \u2026exd4 both hold here, and what separates them is that \u2026exd4 steps your pawn off e5, and \u2026Bg4 leaves it hanging.",
+  "why": "Bg4 is a sound next move"
+ },
+ {
+  "id": "KwbAHRLJ1RY#49",
+  "label": "line-tactic:played",
+  "fact": "\u2026Bg4 pins their knight on f3 to their queen on d1.",
+  "why": "Bg4 pins the f3 knight"
+ },
+ {
+  "id": "KwbAHRLJ1RY#52",
+  "label": "theory:book-standing",
+  "fact": "They go c3, which is one of the main moves here, beside dxe5.",
+  "why": "c3 is also a main, good move"
+ },
+ {
+  "id": "KwbAHRLJ1RY#58",
+  "label": "habit:two-jobs",
+  "fact": "Bd6 does two jobs at once: it guards your pawn on e5 and develops a bishop. Look for moves like this \u2014 a move that does two things is worth more than one that does one.",
+  "why": "Bd6 is simple and solid: guards e5 and develops"
+ },
+ {
+  "id": "KwbAHRLJ1RY#60",
+  "label": "grade:r2qk1nr/1pp3pp/p1pb1p2/4p3/3PP1b1/2P2N2/PP3PPP/RNBQ1RK1",
+  "fact": "Nbd2 brings out their knight, and it is the natural, best move here.",
+  "why": "Nbd2 is good development"
+ },
+ {
+  "id": "KwbAHRLJ1RY#64",
+  "label": "habit:knight-not-rim",
+  "fact": "Ne7 keeps your knight pointed at the centre. H6 was the other way out, but knights are rarely good on the edge of the board.",
+  "why": "Ne7 develops toward the centre"
+ },
+ {
+  "id": "KwbAHRLJ1RY#67",
+  "label": "try:verdict",
+  "fact": "\u2026Bxf3 is a clear step down from \u2026Be6, and they stay a little better.",
+  "why": "Bxf3 is not needed; Be6 is better"
+ },
+ {
+  "id": "KwbAHRLJ1RY#70",
+  "label": "move:g4h5",
+  "fact": "You go Bh5, which takes your bishop out of reach of their h-pawn, keeping the pin on their knight on f3.",
+  "why": "Bh5 keeps the pin"
+ },
+ {
+  "id": "KwbAHRLJ1RY#72",
+  "label": "habit:retreat-or-trade",
+  "fact": "Stepping back with Bh5 rather than trading with Bxf3 is fine: a backward move is not weak by nature, it is judged case by case, and here the bishop stays useful.",
+  "why": "Bh5 is acceptable"
+ },
+ {
+  "id": "KwbAHRLJ1RY#74",
+  "label": "idea:tempo",
+  "fact": "Their g4 kicks your bishop off h5, gaining time, and it breaks the pin on their knight.",
+  "why": "g4 chases the bishop"
+ },
+ {
+  "id": "KwbAHRLJ1RY#76",
+  "label": "grade:r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1",
+  "fact": "g4 is a real mistake. It gives up about two pawns.",
+  "why": "g4 would be a mistake"
+ },
+ {
+  "id": "KwbAHRLJ1RY#79",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: evalWords calls Qb3 a small inaccuracy (Nc4 better); no fact says Qb3 is the book move"
+ },
+ {
+  "id": "KwbAHRLJ1RY#81",
+  "label": "grade:r2qk2r/1pp1n1pp/p1pb4/4p2b/4P3/2P2N1P/PP1N1PP1/R1BQ1RK1",
+  "fact": "Nc4 is clearly the best move here. The next best, Qb3, gives up about a pawn.",
+  "why": "Nc4 is very good for White"
+ },
+ {
+  "id": "KwbAHRLJ1RY#83",
+  "label": "move:e8g8",
+  "fact": "You castle kingside \u2014 it tucks your king into safety and swings the rook toward the center.",
+  "why": "Black castles"
+ },
+ {
+  "id": "KwbAHRLJ1RY#88",
+  "label": "purpose:unpin",
+  "fact": "Qb3 steps their queen out of the pin: your bishop on h5 no longer pins their knight on f3 to it, so the knight is free to move.",
+  "why": "Qb3 unpins the f3 knight"
+ },
+ {
+  "id": "KwbAHRLJ1RY#91",
+  "label": "discovery:c4",
+  "fact": "Their knight on c4 is all that stands between their queen on b3 and your king \u2014 every knight move is check, and it can take your bishop on d6 on the way.",
+  "why": "Nxd6 would come with discovered check"
+ },
+ {
+  "id": "KwbAHRLJ1RY#92",
+  "label": "try:wins",
+  "fact": "If \u2026Kh8 Nfxe5 \u2026b5 Nxd6, they win your pawn on e5. The engine still rates \u2026Kh8 fine: you get enough for it.",
+  "why": "Kh8 does not stop e5 from falling"
+ },
+ {
+  "id": "KwbAHRLJ1RY#94",
+  "label": "partial:plan-idea:rooks-centre",
+  "fact": "Your minor pieces are out and your king is safe, so the rooks go to the centre. \u2026Re8 backs your pawn on e5.",
+  "why": "protects e5; missing the move that also blocks the b3-g8 x-ray at the same time (\u2026Bf7)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#95",
+  "label": "stops:Nxd6+",
+  "fact": "You play Bf7 \u2014 it stops Nxd6+, which would win your bishop on d6.",
+  "why": "Bf7 drops the bishop back to f7, blocking the discovery"
+ },
+ {
+  "id": "KwbAHRLJ1RY#96",
+  "label": "only:f3g5",
+  "fact": "They play Ng5: it is the only move that holds here \u2014 the next best, Rd1, gives up about a piece's worth.",
+  "why": "Ng5 is the strong (only) reply"
+ },
+ {
+  "id": "KwbAHRLJ1RY#97",
+  "label": "try:hits",
+  "fact": "Ng5 hits your bishop on f7 and your pawn on h7.",
+  "why": "Ng5 challenges the f7 bishop"
+ },
+ {
+  "id": "KwbAHRLJ1RY#98",
+  "label": "partial:pf:latent-danger",
+  "fact": "Before you take on c4, look past the trade: your light-squared bishop would stand between their queen and your king, all on one diagonal \u2014 a pin.",
+  "why": "warns the c4 capture leaves a diagonal pin toward the king; missing Qxc4+ with the knight making it devastating"
+ },
+ {
+  "id": "KwbAHRLJ1RY#99",
+  "label": "partial:try:hits",
+  "fact": "Ng5 hits your bishop on f7 and your pawn on h7.",
+  "why": "DISAGREES: whyNotMove no-threat:f3g5 says the f7 bishop is guarded so Ng5 is no threat; only the hit itself matches, not the threat to take on f7"
+ },
+ {
+  "id": "KwbAHRLJ1RY#101",
+  "label": "partial:move:b7b5",
+  "fact": "Your b5 piles on their pinned knight on c4 \u2014 pinned to the queen, it can't run.",
+  "why": "b5 hits the pinned knight; missing that it forces White to cash in with Nxf7"
+ },
+ {
+  "id": "KwbAHRLJ1RY#103",
+  "label": "move:f8f7",
+  "fact": "You go Rxf7, which wins a knight back.",
+  "why": "Rxf7 recaptures"
+ },
+ {
+  "id": "KwbAHRLJ1RY#104",
+  "label": "try:wins",
+  "fact": "If \u2026bxc4 Nxd8 \u2026cxb3 Nb7 \u2026bxa2, you win back their knight on c4. Even so, the engine prefers \u2026Rxf7.",
+  "why": "after \u2026bxc4 Nxd8, Black takes the queen back with \u2026cxb3"
+ },
+ {
+  "id": "KwbAHRLJ1RY#105",
+  "label": "move:c4d6",
+  "fact": "They play Nxd6 \u2014 it trades the knight for the bishop.",
+  "why": "White plays Nxd6"
+ },
+ {
+  "id": "KwbAHRLJ1RY#107",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "the knight-escape line (\u2026bxc4 Nxd8) belongs to the previous position; from this board no white knight can go to e6"
+ },
+ {
+  "id": "KwbAHRLJ1RY#113",
+  "label": "pf:opponent-intent",
+  "fact": "keep an eye on the opponent's a4 \u2014 that's their strongest try here.",
+  "why": "a4 is the move to worry about"
+ },
+ {
+  "id": "KwbAHRLJ1RY#114",
+  "label": "partial:pin-frozen:e6f7",
+  "fact": "Your rook on f7 cannot move: their queen on e6 pins it to your king on g8.",
+  "why": "DISAGREES: tryLines no-threat says Qe6 threatens nothing serious; only the pin on f7 supports the danger"
+ },
+ {
+  "id": "KwbAHRLJ1RY#115",
+  "label": "counterplay:f1d1",
+  "fact": "Their rook can come to d1 and hit your pawn on d6. It is coming: the best line plays it.",
+  "why": "Rd1 aiming at d6 is coming"
+ },
+ {
+  "id": "KwbAHRLJ1RY#116",
+  "label": "plan-idea:rooks-centre",
+  "fact": "Your minor pieces are out and your king is safe, so the rooks go to the centre. \u2026Rd8 backs your pawn on d6.",
+  "why": "bring the a8 rook to d8 to guard d6"
+ },
+ {
+  "id": "KwbAHRLJ1RY#118",
+  "label": "partial:plan-idea:practical-move",
+  "fact": "\u2026Qc7, then \u2026Qd7 offers the trade of queens on e6: a fair plan. The engine prefers \u2026Ng6, a little better.",
+  "why": "calls Qc7 a fair plan; missing endorsement as the move to play (engine ranks \u2026Ng6 higher)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#122",
+  "label": "pf:opponent-intent",
+  "fact": "keep an eye on the opponent's a4 \u2014 that's their strongest try here.",
+  "why": "a4 is White's strongest try"
+ },
+ {
+  "id": "KwbAHRLJ1RY#123",
+  "label": "partial:pawn-break:a2a4",
+  "fact": "a4 is a pawn break: it attacks your pawn on b5. If you take, it half-opens the a-file for their rook already on it.",
+  "why": "a4 opens the a-file for the a1 rook; missing that Black's rook has left the a-file"
+ },
+ {
+  "id": "KwbAHRLJ1RY#126",
+  "label": "plan-idea:practical-move",
+  "fact": "b3 opens b2 for their bishop on c1: a fair plan. The engine prefers a4, about half a pawn better.",
+  "why": "b3 is sensible, not dangerous"
+ },
+ {
+  "id": "KwbAHRLJ1RY#127",
+  "label": "partial:try:plan",
+  "fact": "After \u2026Ng6 c4: their development plan: Bb2 first, then Ba3, Bd2, Be3 and Bg5.",
+  "why": "lines list Ba3 in White's development; missing that Ba3 is aimed at keeping pressure on d6"
+ },
+ {
+  "id": "KwbAHRLJ1RY#131",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: whyNotMove says Rxd6 fails to \u2026Qxd6 Qxd6 Rxd6 on this board; no fact shows d6 falling to the rook"
+ },
+ {
+  "id": "KwbAHRLJ1RY#132",
+  "label": "partial:try:new-guard",
+  "fact": "\u2026Rxd7 guards your pawn on d6, which nothing guarded before; then Ba3 and Rd2 come.",
+  "why": "after the queen trade the rook on d7 guards d6; missing the queen on d7 itself guarding d6"
+ },
+ {
+  "id": "KwbAHRLJ1RY#133",
+  "label": "queen-net:e6",
+  "fact": "List the queen's escapes. Your queen hits their queen. Only two safe squares are left: d7 and g4.",
+  "why": "Qd7 hits the queen, which has almost no squares, so the trade is forced"
+ },
+ {
+  "id": "KwbAHRLJ1RY#134",
+  "label": "move:d8d7",
+  "fact": "You go Rxd7, which wins a queen back.",
+  "why": "Black recaptures with the rook"
+ },
+ {
+  "id": "KwbAHRLJ1RY#135",
+  "label": "partial:plan-idea:practical-move",
+  "fact": "Ba3 develops, then Bc5 centralises on c5: as good as the engine's a4.",
+  "why": "names Ba3 and a4 as the top tries; missing why they are annoying for Black (pressure on d6 and b5)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#137",
+  "label": "partial:plan-idea:line-plan",
+  "fact": "Their plan in the best line: c4 strikes at your pawn on b5 and takes d5 from your knight, then axb5 takes your pawn on b5.",
+  "why": "shows axb5 coming; missing that it opens the a-file for White's rook"
+ },
+ {
+  "id": "KwbAHRLJ1RY#139",
+  "label": "tempting:b5a4",
+  "fact": "\u2026bxa4 doesn't work: they play Rxa4, you answer Nc8 and they play Rxa6 \u2014 they win a pawn.",
+  "why": "bxa4 lets the rook recapture and win the a6 pawn"
+ },
+ {
+  "id": "KwbAHRLJ1RY#140",
+  "label": "none",
+  "fact": "",
+  "why": "no fact states Black has no direct way to meet the a4 lever"
+ },
+ {
+  "id": "KwbAHRLJ1RY#141",
+  "label": "try:verdict",
+  "fact": "\u2026Rf8 is the engine's own choice here, and the game stays about level.",
+  "why": "a quiet improving move such as Rf8"
+ },
+ {
+  "id": "KwbAHRLJ1RY#142",
+  "label": "none",
+  "fact": "",
+  "why": "no fact says Rf8 guards the back rank against a rook landing on a8"
+ },
+ {
+  "id": "KwbAHRLJ1RY#144",
+  "label": "plan-idea:practical-move",
+  "fact": "Ba3 develops, then Bc5 centralises on c5: a fair plan. The engine prefers c4, a little better.",
+  "why": "Ba3 makes sense"
+ },
+ {
+  "id": "KwbAHRLJ1RY#145",
+  "label": "purpose:backsGuard",
+  "fact": "\u2026Rfd8 puts your rook behind your rook on d7, so it guards your pawn on d6 too: hit twice, it is now guarded twice.",
+  "why": "Rfd8 defends d6"
+ },
+ {
+  "id": "KwbAHRLJ1RY#146",
+  "label": "plan-idea:line-plan",
+  "fact": "A good plan for you: \u2026Kf7 brings your king toward the centre, \u2026Ke6 brings your king toward the centre, then after axb5, \u2026axb5 takes their pawn on b5.",
+  "why": "king walks to e6"
+ },
+ {
+  "id": "KwbAHRLJ1RY#147",
+  "label": "try:plan",
+  "fact": "After \u2026bxc4 bxc4: their plan in the best line: Rab1 puts a rook on the open b-file, after \u2026Nc6, Rb6 hits your knight on c6, then Rc1 heads for c3.",
+  "why": "bxc4 opens the b-file for White's rook"
+ },
+ {
+  "id": "KwbAHRLJ1RY#148",
+  "label": "try:plan",
+  "fact": "After \u2026bxc4 bxc4: their plan in the best line: Rab1 puts a rook on the open b-file, after \u2026Nc6, Rb6 hits your knight on c6, then Rc1 heads for c3.",
+  "why": "after the trade Rb1 and Rb6 come"
+ },
+ {
+  "id": "KwbAHRLJ1RY#149",
+  "label": "partial:plan-idea:king-in",
+  "fact": "In the ending the king is a fighting piece: \u2026Kf7 brings your king toward the centre.",
+  "why": "king heads to the centre (\u2026Kf7, \u2026Ke6 in lines); missing the healthy waiting move first"
+ },
+ {
+  "id": "KwbAHRLJ1RY#150",
+  "label": "try:plan",
+  "fact": "After \u2026bxc4 bxc4: their plan in the best line: Rab1 puts a rook on the open b-file, after \u2026Nc6, Rb6 hits your knight on c6, then Rc1 heads for c3.",
+  "why": "bxc4 lets the rook reach b1; verdict calls it about equal, so debatable"
+ },
+ {
+  "id": "KwbAHRLJ1RY#151",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: evalWords any-move-fine says c4 was no better than g3, Ra2 or f3, and whyNotMove notes it concedes d4"
+ },
+ {
+  "id": "KwbAHRLJ1RY#152",
+  "label": "partial:try:plan",
+  "fact": "After \u2026bxc4 bxc4: their plan in the best line: Rab1 puts a rook on the open b-file, after \u2026Nc6, Rb6 hits your knight on c6, then Rc1 heads for c3.",
+  "why": "shows Rb6 arriving; missing the judgement that it is good for White"
+ },
+ {
+  "id": "KwbAHRLJ1RY#153",
+  "label": "try:verdict",
+  "fact": "\u2026Kf7 is the engine's own choice here, and the game stays about level.",
+  "why": "Kf7 keeps things under control"
+ },
+ {
+  "id": "KwbAHRLJ1RY#154",
+  "label": "counterplay:a4b5",
+  "fact": "Their counterplay is axb5: the pawn takes your pawn on b5. Then it hits your pawn on a6 and your pawn on c6. Nothing stops it in the best line.",
+  "why": "axb5 is Black's main worry"
+ },
+ {
+  "id": "KwbAHRLJ1RY#161",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: whyNotMove says \u2026Nc6 fails to Rxc6 and evalWords calls it the turning point"
+ },
+ {
+  "id": "KwbAHRLJ1RY#162",
+  "label": "move:f7e6",
+  "fact": "You play Ke6 \u2014 it marches your king toward the center, where it fights in the endgame.",
+  "why": "king centralises on e6"
+ },
+ {
+  "id": "KwbAHRLJ1RY#165",
+  "label": "partial:out-of-reach:b4",
+  "fact": "Their bishop on b4 is out of reach: no pawn of yours can kick it. On a3, b4 would have chased it.",
+  "why": "explains b4 as a square no pawn can hit; whether it goes back is only hinted by the fianchetto (Bc3-b2) fact"
+ },
+ {
+  "id": "KwbAHRLJ1RY#167",
+  "label": "partial:move:d8a8",
+  "fact": "You go Ra8, which takes the open a-file, where the rook belongs.",
+  "why": "rook goes to the a-file; missing that the d7 rook keeps d6 defended"
+ },
+ {
+  "id": "KwbAHRLJ1RY#168",
+  "label": "tempting:e7c6",
+  "fact": "\u2026Nc6 doesn't work: they play Rxc6 \u2014 they win a knight.",
+  "why": "Nc6 hangs to the c1 rook"
+ },
+ {
+  "id": "KwbAHRLJ1RY#169",
+  "label": "partial:move:d8a8",
+  "fact": "You go Ra8, heading on to c8, where it hits their rook on c1.",
+  "why": "Ra8-c8 challenges the c1 rook; missing that this is the prerequisite for \u2026Nc6"
+ },
+ {
+  "id": "KwbAHRLJ1RY#170",
+  "label": "plan-idea:line-plan",
+  "fact": "Improve your pieces, one by one: \u2026Ra6 lifts the rook, then \u2026Rda7 puts a rook on the open a-file.",
+  "why": "Ra6 is Black's idea"
+ },
+ {
+  "id": "KwbAHRLJ1RY#171",
+  "label": "plan-idea:line-plan",
+  "fact": "A good plan for you: \u2026Nc6 hits their bishop on b4, after Bc3, \u2026b4 hits their bishop on c3, then \u2026d5 strikes at their pawn on e4.",
+  "why": "Nc6 chases the b4 bishop"
+ },
+ {
+  "id": "KwbAHRLJ1RY#173",
+  "label": "partial:try:verdict",
+  "fact": "Kh2 is about as good as Be1, and the game stays about level.",
+  "why": "Kh2 changes little; missing the point that Black simply continues his plan (\u2026Nc6)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#175",
+  "label": "plan:weak-pawn",
+  "fact": "The plan from here is to win their weak pawn on b3. Here's how: plant your knight on b4, in front of it, so it can never advance. Then it cannot be hit down the file, so bring your pieces at it from the side. Count it: nothing of theirs guards it \u2014 the first attacker you bring wins it.",
+  "why": "go after b3"
+ },
+ {
+  "id": "KwbAHRLJ1RY#176",
+  "label": "complex:w",
+  "fact": "With their b-pawn off b2, a3 and c3 are holes; a fianchetto covers them: Bb2 bring their bishop from c3 to b2.",
+  "why": "the bishop can drop back to b2"
+ },
+ {
+  "id": "KwbAHRLJ1RY#177",
+  "label": "move:a6a3",
+  "fact": "You play Ra3 \u2014 it attacks their pawn on b3.",
+  "why": "Ra3 goes after b3"
+ },
+ {
+  "id": "KwbAHRLJ1RY#178",
+  "label": "try:wins",
+  "fact": "If \u2026Ra3 Bb2 \u2026Rxb3 Rxc6 \u2026Rxb2, you win their pawn on b3.",
+  "why": "Bb2 hits rook and (via c1) knight, but \u2026Rxb3 answers"
+ },
+ {
+  "id": "KwbAHRLJ1RY#179",
+  "label": "try:wins",
+  "fact": "If \u2026Rxb3 Rxc6 \u2026Rxb2, you win their pawn on b3.",
+  "why": "after Rxc6, \u2026Rxb2 leaves Black a pawn up"
+ },
+ {
+  "id": "KwbAHRLJ1RY#180",
+  "label": "partial:try:threats",
+  "fact": "Your threats here are \u2026Nd4, \u2026Rb3 and \u2026Rxb3: each wins material against a move that does not meet it.",
+  "why": "lists Black's threats against the b-pawn; the pawn has already advanced to b4 on this board"
+ },
+ {
+  "id": "KwbAHRLJ1RY#182",
+  "label": "tempting:c6b4",
+  "fact": "\u2026Nxb4 walks into a pin: Rxb5 pins your knight on b4 to your rook on b3. The engine prefers \u2026Rb7.",
+  "why": "Rd5 hits b5 and Nxb4 runs into the Rxb5 pin"
+ },
+ {
+  "id": "KwbAHRLJ1RY#183",
+  "label": "partial:try:plan",
+  "fact": "After Be1 \u2026Nxb4 Bxb4 \u2026Rxb4 Rd5: After \u2026Rb7, Rcxd6+ wins the pawn back.",
+  "why": "DISAGREES: habitMoments attacked-not-threat says d6 stays guarded even with one guard fewer; shows d6 dropping after \u2026Rb7 in a line"
+ },
+ {
+  "id": "KwbAHRLJ1RY#184",
+  "label": "tempting-capture:a3c3b",
+  "fact": "Taking on c3 only looks tempting: the rook on c1 guards the bishop, so it is NOT free, and Rxc3 just trades your rook for a bishop.",
+  "why": "the c1 rook is tied to guarding the c3 bishop"
+ },
+ {
+  "id": "KwbAHRLJ1RY#185",
+  "label": "partial:move:c6b4",
+  "fact": "You play Nxb4: it wins a pawn \u2014 if Bxb4, \u2026Rxb4.",
+  "why": "Nxb4 wins a pawn; missing which threat White might overlook (\u2026Nd3 against the c1 rook appears only in conditional lines)"
+ },
+ {
+  "id": "KwbAHRLJ1RY#192",
+  "label": "pf:structure-plan",
+  "fact": "Your passed pawn on b5 is a trump, but your own rook sits in its path \u2014 clear the way before it can advance.",
+  "why": "the b-passer must advance but the b4 rook blocks it"
+ },
+ {
+  "id": "KwbAHRLJ1RY#193",
+  "label": "none",
+  "fact": "",
+  "why": "no fact says a rook on b2 would stand in the passed pawn's path once it reaches b3"
+ },
+ {
+  "id": "KwbAHRLJ1RY#195",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: tryLines verdict and planIdeas call \u2026Rb2 about as good as the engine's \u2026Rb7; nothing says the pawn gets blocked"
+ },
+ {
+  "id": "KwbAHRLJ1RY#197",
+  "label": "try:wins",
+  "fact": "If \u2026Rb7 Rc6 \u2026Rd4 Rcxd6+ \u2026Ke7 Rxd4 \u2026exd4 Rxd4, they come out 2 pawns' worth up.",
+  "why": "after \u2026Rb7, Rc6 hits d6 and the pawn falls"
+ },
+ {
+  "id": "KwbAHRLJ1RY#198",
+  "label": "partial:plan-idea:practical-move",
+  "fact": "\u2026Rc4 puts a rook on the open c-file and offers the trade of rooks on c1, then \u2026Rc5 offers the trade of rooks on d5: as good as the engine's \u2026Rb7.",
+  "why": "calls \u2026Rc4 a sound idea; missing that it only leads to a draw"
+ },
+ {
+  "id": "KwbAHRLJ1RY#199",
+  "label": "tempting:b4c4",
+  "fact": "\u2026Rc4 hits their rook on c1, but Rb1 just steps back to b1 and nothing is won: \u2026Rc4 does not run away, so there is no need to rush it.",
+  "why": "the \u2026Rc4 line fizzles because White answers Rb1"
+ },
+ {
+  "id": "KwbAHRLJ1RY#200",
+  "label": "plan-idea:practical-move",
+  "fact": "\u2026Rb2 aims at their pawn on g2 in front of their king: as good as the engine's \u2026Rb7.",
+  "why": "Rb2 is the straightforward, sound idea"
+ },
+ {
+  "id": "KwbAHRLJ1RY#201",
+  "label": "tempting:b4c4",
+  "fact": "\u2026Rc4 hits their rook on c1, but Rb1 just steps back to b1 and nothing is won: \u2026Rc4 does not run away, so there is no need to rush it.",
+  "why": "White holds with Rb1"
+ },
+ {
+  "id": "KwbAHRLJ1RY#202",
+  "label": "move:d5b5",
+  "fact": "They go Rb5, which joins their rook on b1 against your pawn on b4.",
+  "why": "Rb5 attacks b4 a second time"
+ },
+ {
+  "id": "KwbAHRLJ1RY#203",
+  "label": "plan-idea:regain-later",
+  "fact": "They are material down, but your pawn on b4 can wait: it is guarded once and hit once, so Rxb4 now loses material. Rb5 comes first and adds an attacker; win it back later.",
+  "why": "b4 looks loose but cannot be taken yet"
+ },
+ {
+  "id": "KwbAHRLJ1RY#227",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "the choice between taking on b4 and \u2026Rb7 was an earlier position; here White's Rb7 just hangs a rook"
+ },
+ {
+  "id": "Lkxw7bVvnHs#0",
+  "label": "none",
+  "fact": "",
+  "why": "no fact names White's 1.e4 itself; facts describe \u2026e5"
+ },
+ {
+  "id": "Lkxw7bVvnHs#1",
+  "label": "partial:theory:book-standing",
+  "fact": "They go c3, which is a known alternative \u2014 masters choose it in about one in twenty of their games here, and Nf3 is the main move.",
+  "why": "names Nf3 as the main line; missing that it leads to the Open Sicilian"
+ },
+ {
+  "id": "Lkxw7bVvnHs#3",
+  "label": "habit:opening-character",
+  "fact": "The game is still in their Smith-Morra Gambit of the Sicilian Defense, an attacking opening: White offers a pawn against the Sicilian for fast development and open lines, a choice for players who want sharp, tactical games.",
+  "why": "names the Smith-Morra Gambit"
+ },
+ {
+  "id": "Lkxw7bVvnHs#5",
+  "label": "try:opening",
+  "fact": "c3 would be the Sicilian Defense: Smith-Morra Gambit.",
+  "why": "c3 is the Smith-Morra"
+ },
+ {
+  "id": "Lkxw7bVvnHs#9",
+  "label": "try:opening",
+  "fact": "Nf3 would be the Sicilian Defense: Smith-Morra Gambit Accepted, Danish Variation.",
+  "why": "the Smith-Morra Gambit Accepted"
+ },
+ {
+  "id": "Lkxw7bVvnHs#12",
+  "label": "plan-idea:route",
+  "fact": "In the best line, Nf3 brings their knight on g1 back into play.",
+  "why": "next step is developing the knight to f3"
+ },
+ {
+  "id": "Lkxw7bVvnHs#13",
+  "label": "theory:book-reply",
+  "fact": "The usual reply is Bc4. It brings their bishop out.",
+  "why": "Bc4 is plain development"
+ },
+ {
+  "id": "Lkxw7bVvnHs#26",
+  "label": "situation:gambit",
+  "fact": "They gave a pawn for time: a gambit. Its compensation lasts only while you trail in development, so catch up; giving material back in the centre to get your pieces out is the classic way to take the sting out of it. Your knight on b8 and bishop on f8 are still at home. Their king is already safe and",
+  "why": "once Black develops (Be7, castles) White's compensation runs out"
+ },
+ {
+  "id": "Lkxw7bVvnHs#28",
+  "label": "none",
+  "fact": "",
+  "why": "no fact judges White's e5 as the natural move at this board"
+ },
+ {
+  "id": "Lkxw7bVvnHs#30",
+  "label": "pawn-break:d6e5",
+  "fact": "\u2026dxe5 is a pawn break in the centre, and it opens the d-file for your rooks and frees your dark-squared bishop.",
+  "why": "the obvious reply \u2026dxe5"
+ },
+ {
+  "id": "Lkxw7bVvnHs#37",
+  "label": "none",
+  "fact": "",
+  "why": "no fact grades White's h3 as very strong"
+ },
+ {
+  "id": "Lkxw7bVvnHs#38",
+  "label": "partial:tempting:h5f6",
+  "fact": "\u2026Nf6 does nothing against the threat: your bishop on g4 was already hanging, and hxg4 takes it.",
+  "why": "h3 hits the g4 bishop; missing that its retreats fail too (\u2026Bf5 runs into the g4 fork only in a separate try line)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#40",
+  "label": "try:wins",
+  "fact": "If \u2026Bxf3 Qxf3, they win back your bishop on f3. The engine still rates \u2026Bxf3 fine: you get enough for it.",
+  "why": "after \u2026Bxf3 the queen recaptures"
+ },
+ {
+  "id": "Lkxw7bVvnHs#41",
+  "label": "partial:try:double-hit",
+  "fact": "If \u2026Bf5 Bb5+ \u2026Nd7, g4 hits your units on f5 and h5 at once.",
+  "why": "g4 forks bishop f5 and knight h5 (after Bb5+ \u2026Nd7); the fork does not win the queen as stated"
+ },
+ {
+  "id": "Lkxw7bVvnHs#42",
+  "label": "pf:opponent-intent",
+  "fact": "keep an eye on the opponent's Qxh5 \u2014 that's their strongest try here.",
+  "why": "the h5 knight hangs"
+ },
+ {
+  "id": "Lkxw7bVvnHs#45",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "Black is to move here; White's choice of Bb5+ over the tactical option arises after \u2026d5"
+ },
+ {
+  "id": "Lkxw7bVvnHs#48",
+  "label": "try:verdict",
+  "fact": "Bxd5 is playable, a little below Bb5+, and they stay winning.",
+  "why": "taking on d5 is a reasonable option"
+ },
+ {
+  "id": "Lkxw7bVvnHs#54",
+  "label": "stops:Qxf7",
+  "fact": "You play Qc7 \u2014 it stops Qxf7, which would be mate, and now your king has d8.",
+  "why": "Qxf7 is mate"
+ },
+ {
+  "id": "Lkxw7bVvnHs#56",
+  "label": "partial:habit:two-jobs",
+  "fact": "Nf6 does two jobs at once: it guards your pawn on f7 and hits their bishop on d5. Look for moves like this \u2014 a move that does two things is worth more than one that does one.",
+  "why": "Nf6 guards f7 and hits the bishop; missing that it is the quiet way to avoid complications"
+ },
+ {
+  "id": "Lkxw7bVvnHs#57",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "a middlegame board with the bishop on d5; the Alapin transition (\u2026Nf6, e5, \u2026Nd5) belongs to the opening moves"
+ },
+ {
+  "id": "Lkxw7bVvnHs#58",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: habitMoments level-not-mistake and evalWords call Nf3 the engine's own, natural best move"
+ },
+ {
+  "id": "Lkxw7bVvnHs#59",
+  "label": "partial:move:f1c4",
+  "fact": "They go Bc4, which develops into the game, fighting for the center on d5, holding back the d-pawn, aiming at e6 \u2014 f7 sits right beside your king.",
+  "why": "Bc4 covers e6 (a bishop square); missing a statement that it keeps the c8 bishop from developing"
+ },
+ {
+  "id": "Lkxw7bVvnHs#60",
+  "label": "none",
+  "fact": "",
+  "why": "no fact shows the typical f7 tactic after \u2026Nc6"
+ },
+ {
+  "id": "Lkxw7bVvnHs#61",
+  "label": "partial:try:plan",
+  "fact": "After \u2026Nfd7 Nxe5: your plan in the best line: \u2026Bh5 drops back, after Bf4, \u2026g5 hits their bishop on f4 and opens g7 for your bishop on f8, then \u2026a6 takes b5 from their bishop.",
+  "why": "\u2026g5 hits a bishop on f4 in a line; missing that it wins (traps) the bishop"
+ },
+ {
+  "id": "Lkxw7bVvnHs#62",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "\u2026Nf6 is already played here; the Nc6-instead-of-Nf6 choice is judged at the earlier position"
+ },
+ {
+  "id": "Lkxw7bVvnHs#67",
+  "label": "grade:rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1",
+  "fact": "\u2026Nf6 is a small inaccuracy: it gives up about half a pawn.",
+  "why": "play was fine until \u2026Nf6, an inaccuracy (Nc6 better)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#69",
+  "label": "partial:try:plan",
+  "fact": "After \u2026Bxf3 Qxf3 \u2026dxe5 Bb5+ \u2026Nbd7: their plan in the best line: Rd1 puts a rook on the open d-file and faces your queen on d8 down the file, ready for when it opens, then Bxd7+ takes your knight on d7.",
+  "why": "rook to the d-file appears in a line; missing the c1 rook and the knight-to-b5 attack"
+ },
+ {
+  "id": "Lkxw7bVvnHs#73",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "no Black knight can capture on g4 here (knight on h5); the \u2026Nxg4 reply fits a different position"
+ },
+ {
+  "id": "Lkxw7bVvnHs#76",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "Black has no light-squared bishop on this board; the Bf5/g4 double attack belongs to the earlier position"
+ },
+ {
+  "id": "Lkxw7bVvnHs#80",
+  "label": "board-doubt",
+  "fact": "",
+  "why": "White's bishop already stands on b5; \u2026d5 hitting the bishop refers to the earlier position with it on c4"
+ },
+ {
+  "id": "Lkxw7bVvnHs#81",
+  "label": "none",
+  "fact": "",
+  "why": "no fact grades \u2026d5 as a reasonable move"
+ },
+ {
+  "id": "Lkxw7bVvnHs#84",
+  "label": "none",
+  "fact": "",
+  "why": "DISAGREES: evalWords and whyNotMove call \u2026g6 a blunder losing a knight to Bg5 and exf6; no fact supports it adding pressure"
+ },
+ {
+  "id": "Lkxw7bVvnHs#85",
+  "label": "partial:line-tactic:walks-into",
+  "fact": "\u2026g5 walks into Bxg5, which pins your knight on f6 to your queen on d8.",
+  "why": "the bishop coming to g5 pins the f6 knight; missing the discovery it sets up"
+ },
+ {
+  "id": "Lkxw7bVvnHs#89",
+  "label": "habit:book-standing",
+  "fact": "Nf6 is the main road: 73% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+  "why": "Nf6 is the standard solid choice"
+ },
+ {
+  "id": "Lkxw7bVvnHs#90",
+  "label": "partial:theory:book-standing",
+  "fact": "They go g3, which is a known alternative \u2014 masters choose it in about one in twenty of their games here, and c4 is the main move.",
+  "why": "g3 is a sideline with c4 (the Queen's Gambit) as main move; missing the explicit point that g3 avoids the Queen's Gambit"
+ },
+ {
+  "id": "Lkxw7bVvnHs#91",
+  "label": "plan-idea:practical-move",
+  "fact": "g3 opens g2 for their bishop on f1: a fair plan. The engine prefers c4, a little better.",
+  "why": "g3 is harmless/fair, c4 is more testing"
+ },
+ {
+  "id": "Lkxw7bVvnHs#92",
+  "label": "try:verdict",
+  "fact": "\u2026e6 is playable, a little below \u2026c5, and the game stays about level.",
+  "why": "\u2026e6 is a natural, tempting choice here"
+ },
+ {
+  "id": "Lkxw7bVvnHs#94",
+  "label": "partial:habit:book-standing",
+  "fact": "Bf5 is a fully respected master line: 20% of master games here choose it.",
+  "why": "DISAGREES: evalWords any-move-fine lists \u2026c6, \u2026e6, \u2026c5 and \u2026g6 as equally good, so Bf5 is not the only move"
+ },
+ {
+  "id": "Lkxw7bVvnHs#95",
+  "label": "none",
+  "fact": "",
+  "why": "no fact says the bishop was developed to f5 before \u2026e6 so it sits outside the pawn chain"
+ },
+ {
+  "id": "Lkxw7bVvnHs#99",
+  "label": "plan-idea:line-plan",
+  "fact": "A good plan for you: \u2026h6 takes g5 from their knight, \u2026c6 backs your pawn on d5, then \u2026Qb6 offers the trade of queens on b3.",
+  "why": "\u2026h6 now"
+ },
+ {
+  "id": "Lkxw7bVvnHs#101",
+  "label": "keep-the-bishop:f5",
+  "fact": "Their Nh4 hits your bishop on f5. Keep the bishop: on h7 the knight cannot take it, while on g6 it trades itself for your bishop.",
+  "why": "neutralise Nh4 by keeping the bishop out of the knight's reach"
+ },
+ {
+  "id": "Lkxw7bVvnHs#102",
+  "label": "partial:plan-idea:practical-move",
+  "fact": "Nc3 develops: a fair plan. The engine prefers Ne5, about half a pawn better.",
+  "why": "Nc3 is a small inaccuracy (Ne5 better); missing that it blocks the c-pawn from c4"
+ },
+ {
+  "id": "Lkxw7bVvnHs#106",
+  "label": "partial:move:f8d6",
+  "fact": "You play Bd6 \u2014 it brings your bishop out and clears the way to castle next move.",
+  "why": "DISAGREES: evalWords calls \u2026Bd6 a small inaccuracy (\u2026Be7 better); the Bb7 part is not supported"
+ },
+ {
+  "id": "Lkxw7bVvnHs#108",
+  "label": "tempting:e2e4",
+  "fact": "e4 leaves their pawn on e4 to be taken: \u2026Nxe4 wins it.",
+  "why": "e4 is not a real threat: Black has more defenders on e4"
+ }
+]

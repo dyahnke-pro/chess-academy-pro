@@ -1,0 +1,1234 @@
+[
+ {
+  "id": "Dj_hLEdDpAg#5",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on c6 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Dj_hLEdDpAg#262",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026cxb3 -1.43 best, \u2026bxa4 -1.26; \u2026Rb8 alone +0.26 (costs ~1.6). b-file not open: Black pawn b5, White b3."
+ },
+ {
+  "id": "HvrXmUORIcQ#60",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on d6 (q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "HvrXmUORIcQ#61",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: Black queen already on d6 on the read board; read is Qd3."
+ },
+ {
+  "id": "HvrXmUORIcQ#68",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on d3 (Q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "HvrXmUORIcQ#146",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: read board is Black to move (\u2026Qxg2#); Kf1 was White's earlier alternative."
+ },
+ {
+  "id": "HvrXmUORIcQ#162",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on b3 (P) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "HvrXmUORIcQ#163",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on g7 (b) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "INCkZzSMk98#102",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): rook on e6 (r) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "INCkZzSMk98#236",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on h4 (N) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "INCkZzSMk98#302",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on g3 (Q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "JzGMXud3GWE#157",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: Bg6 is best (-4.23), g3 -4.66 \u2014 not terrible; board already lost."
+ },
+ {
+  "id": "JzGMXud3GWE#238",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Remark about an earlier position, no square or move of this board; exclusion stands."
+ },
+ {
+  "id": "JzGMXud3GWE#138",
+  "file": "fires-bb5.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026a4 -1.58, \u2026b5 -1.37, \u2026Kh7 -1.12, \u2026Kg8 -1.02 \u2014 several moves keep a clear edge; no single winning move."
+ },
+ {
+  "id": "475QvJRimkI#179",
+  "file": "fires-b3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Scope/routing exclusion (pawn-structure claim handed to another owner). Board check: pawns d4/e4/f4 vs \u2026e5 \u2014 the claim is board-true, so it must be said by that owner."
+ },
+ {
+  "id": "26ZXZEiudhA#146",
+  "file": "fires-b3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: best Nd3 +0.54; Ng5 alone -4.50 (\u2026hxg5, h6 guards g5). No tempo gained."
+ },
+ {
+  "id": "475QvJRimkI#37",
+  "file": "fires-b3.json",
+  "status": "depth-dependent",
+  "verdict": "unclear",
+  "check": "SF d18: best Be3 +0.42; the third line 11.Nd2 exd4 12.cxd4 Qb6 13.Qf2 does reach his \u2026Qb6/Qf2 board, but Black then plays \u2026Bxh2+, not \u2026Nxe4. Whether his \u2026Nxe4 Bxf7+ branch is right needs that inner board read; can't settle from here."
+ },
+ {
+  "id": "OE2pJpVVzYw#52",
+  "file": "fires-b19.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "No board claim (meta/self-talk/general remark); exclusion stands."
+ },
+ {
+  "id": "OE2pJpVVzYw#53",
+  "file": "fires-b19.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: Bg5 +4.00 / exf6 +2.92; after 9.Bg5 every reply loses (\u2026Be7 +4.15, \u2026dxc4 +5.68). He is right at depth 18 \u2014 consistent with depth-dependent (right only deeper than the bench)."
+ },
+ {
+  "id": "OMpuTbOzyoc#0",
+  "file": "fires-b19.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "No board claim (meta/self-talk/general remark); exclusion stands."
+ },
+ {
+  "id": "OMpuTbOzyoc#262",
+  "file": "fires-b19.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "No board claim (meta/self-talk/general remark); exclusion stands."
+ },
+ {
+  "id": "QJ3YfBMrVls#25",
+  "file": "fires-b19.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "No board claim (meta/self-talk/general remark); exclusion stands."
+ },
+ {
+  "id": "QVw89_6fh2Y#116",
+  "file": "fires-b19.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: \u2026d6 +0.56, \u2026O-O +0.57, \u2026c5 +0.94 (alone +0.87); \u2026e5 +2.35 alone. His \u2026c5 preference is close; his 'e5 legitimate' is refuted at d18 (~1.8 pawns) \u2014 the row could be closed as excluded outright, but it stays closed either way."
+ },
+ {
+  "id": "-FRuDd_oXz4#39",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: White king already on h2 on the read board; read is \u2026Nh5."
+ },
+ {
+  "id": "-FRuDd_oXz4#309",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Aesthetic judgement; not computable. Exclusion stands."
+ },
+ {
+  "id": "-FRuDd_oXz4#310",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "No board claim (meta/self-talk/general remark); exclusion stands."
+ },
+ {
+  "id": "-Y5bZoD6TM0#38",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on e5 (N) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "-Y5bZoD6TM0#51",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on e4 (N) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "-Y5bZoD6TM0#67",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on g4 (Q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "-Y5bZoD6TM0#71",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on g4 (Q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "-Y5bZoD6TM0#118",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: White bishop already on d7 (took there); pair reads \u2026Nxd7."
+ },
+ {
+  "id": "-Y5bZoD6TM0#208",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on d3 (B) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "0ipLPOAN_m8#31",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on h6 (p) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "0ipLPOAN_m8#201",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: White bishop already on h6; pair reads \u2026Bxh6."
+ },
+ {
+  "id": "0ipLPOAN_m8#286",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "wrong",
+  "check": "Builder misread the board: White's king is on c1, not b1 \u2014 Kb1 has not been played. Black is to move (\u2026b5); Kb1 is White's NEXT move. SF d18: after \u2026b5, Kb1 +1.28 vs best Nce2 +1.50 \u2014 a sound calm move. The idea is readable on the next pair (after \u2026b5), not 'played before'."
+ },
+ {
+  "id": "0ipLPOAN_m8#315",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on c3 (N) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "0ipLPOAN_m8#369",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): rook on c8 (r) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "1AMYr01rkHE#42",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): rook on d8 (r), rook on d8 (r) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "1AMYr01rkHE#58",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on b1 (N) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "1AMYr01rkHE#88",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on g5 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "1AMYr01rkHE#75",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Question to the viewer, no answer; nothing to check."
+ },
+ {
+  "id": "-FRuDd_oXz4#261",
+  "file": "fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: no White bishop on e3, Black pawn already on c5 \u2014 the c5 exchange is done; read is gxf4."
+ },
+ {
+  "id": "KwbAHRLJ1RY#3",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on c6 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Lkxw7bVvnHs#123",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: on the board after Bxe4 (Black to move): \u2026Bxe4 -1.00 best, \u2026Nc6 -0.85, \u2026c6 -0.72; \u2026Qxd4 +6.42 (queen lost). No Black capture loses to Bxb7 winning the exchange."
+ },
+ {
+  "id": "KAH-POAsnyE#75",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on a4 (P) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "KAH-POAsnyE#154",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): king on d7 (k) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "KAH-POAsnyE#181",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Bxc4 +0.87 best, \u2026Qxd6 +2.12, \u2026Qh4 +2.83, \u2026Nbd7 +3.28. Bishop already covers d5 from e6; keeping it is worse."
+ },
+ {
+  "id": "Lkxw7bVvnHs#18",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): king on g1 (K), rook on f1 (R) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Lkxw7bVvnHs#20",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on f3 (N) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Lkxw7bVvnHs#31",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on h5 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Lkxw7bVvnHs#32",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on h5 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Lkxw7bVvnHs#75",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on h5 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#59",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on e2 (N) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#65",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): rook on e8 (r) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#67",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on e4 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#75",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on a4 (N) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#90",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on a4 (N) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#119",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on h6 (p) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#214",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on h6 (p) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#227",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): rook on h4 (R) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#274",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): rook on e1 (R) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#279",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): rook on e1 (R) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Nd2NeAbF3k8#192",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on d6 (p) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Lkxw7bVvnHs#183",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "No board claim (meta/self-talk/general remark); exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#34",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on f6 (N) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "MMELgpZ4CeQ#235",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026a4 +1.45, \u2026b5 +1.80, \u2026Qe7 +1.87; \u2026Nxe4 alone +5.53 (drops the knight). Not the computer's top move."
+ },
+ {
+  "id": "MMELgpZ4CeQ#237",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Same board as #235: \u2026Nxe4 +5.53 at d18, far from best; no top-engine Ne4."
+ },
+ {
+  "id": "KwbAHRLJ1RY#75",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on h3 (P) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Nd2NeAbF3k8#184",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on d7 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Nd2NeAbF3k8#195",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on c4 (P) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Nd2NeAbF3k8#200",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on e3 (B) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Nd2NeAbF3k8#204",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on e3 (B) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "Lkxw7bVvnHs#144",
+  "file": "fires-bb6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: Bg5 -1.46 best; Qxd4 alone -6.91 (\u2026Qxd4 down the d-file). The discovery is real."
+ },
+ {
+  "id": "OE2pJpVVzYw#109",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): king on h1 (K) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "OMpuTbOzyoc#88",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): rook on e8 (r) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "OMpuTbOzyoc#110",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after exd6: \u2026Bxd6 -1.23 best, \u2026Qxd6 -0.86. Recapture with the bishop is best; no battery broken."
+ },
+ {
+  "id": "OMpuTbOzyoc#191",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on c4 (B) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "OMpuTbOzyoc#294",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): rook on c1 (R) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "OMpuTbOzyoc#326",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on f6 (q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "OMpuTbOzyoc#329",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on f8 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QJ3YfBMrVls#50",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Timing exclusion stands (Nf5 was played earlier, no pair reads it). Note: the builder's wording is off \u2014 on the read board f5 holds a Black queen, not the knight (the knight was already taken)."
+ },
+ {
+  "id": "QJ3YfBMrVls#82",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on h3 (Q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QJ3YfBMrVls#83",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on g3 (Q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QJ3YfBMrVls#88",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on d3 (Q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QJ3YfBMrVls#95",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on c4 (B) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QVw89_6fh2Y#101",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on b1 (q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QVw89_6fh2Y#158",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on c4 (B) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QVw89_6fh2Y#168",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on h3 (P) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QVw89_6fh2Y#173",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on a2 (B) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QVw89_6fh2Y#174",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on h6 (p) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QVw89_6fh2Y#189",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after \u2026Qxc8: White +2.88 (Bxc5 dxc5 Nxe5) \u2014 White wins the e5 pawn; White blundered nothing."
+ },
+ {
+  "id": "QVw89_6fh2Y#198",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on c4 (N) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QVw89_6fh2Y#215",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: \u2026dxc4 done, White queen already on c4; read is \u2026Qxc4."
+ },
+ {
+  "id": "QVw89_6fh2Y#217",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on e4 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "QVw89_6fh2Y#218",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: Nxe4 +5.54 best \u2014 White wins Black's knight; White is not blundering."
+ },
+ {
+  "id": "QVw89_6fh2Y#233",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after Qh5: \u2026Be6 -1.95 best; \u2026Bg5 alone is mate in 2 (Qxf7+ Kh8 Qg8#)."
+ },
+ {
+  "id": "QVw89_6fh2Y#263",
+  "file": "fires-bb7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: Black pawn already on b4 (b5 empty); read is \u2026Rad8."
+ },
+ {
+  "id": "Lkxw7bVvnHs#146",
+  "file": "fires-b3r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: before Rg3: c3 -2.98, Rd3 -3.15, Bd2 -3.40; Rg3 alone -4.14 \u2014 gives up ~1.1, not 'good for sure'."
+ },
+ {
+  "id": "Nd2NeAbF3k8#235",
+  "file": "fires-b3r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Qxc1 +1.21 best; \u2026Nc2 alone +6.77 (Qxg5). The fork route doesn't work here."
+ },
+ {
+  "id": "1AMYr01rkHE#43",
+  "file": "fires-bc4.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: after d4: -0.55, lines go \u2026b3/Na3 with no hit on a7. Board check: the e3 bishop's diagonal to a7 is shut by d4 and c5 \u2014 a7 hangs only on a later board. Depth-dependent fits."
+ },
+ {
+  "id": "3nyxVHwDCTY#427",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after Ra1: best \u2026Qc8 -0.18; \u2026Nfxd5 alone +3.47 (cxd5). No discovery on the a1 rook."
+ },
+ {
+  "id": "25w0mYsx_Lk#83",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on f2 (Q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "25w0mYsx_Lk#115",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on f5 (Q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "25w0mYsx_Lk#118",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "python-chess: after \u2026Rxe5, Qh7 is checkmate; SF d18: \u2026Rxe5 is mate in 1."
+ },
+ {
+  "id": "358seoKegqA#13",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: White bishop on b5 giving check on the read board; read is \u2026Bd7."
+ },
+ {
+  "id": "358seoKegqA#113",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: Black knight already on f6; read is Bf1."
+ },
+ {
+  "id": "358seoKegqA#281",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on c5 (p) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "358seoKegqA#290",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on e6 (b) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "358seoKegqA#293",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on d3 (B) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "358seoKegqA#307",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on e5 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "358seoKegqA#312",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on c4 (n) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "3XUh57mV8a8#54",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): queen on f6 (q) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "3XUh57mV8a8#138",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on e3 (B) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "3XUh57mV8a8#169",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on d3 (B) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "3XUh57mV8a8#196",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after \u2026c5: a3/a4/Kf3 -3.57 best; f4+ alone -4.22 \u2014 lost pawn ending already, f4+ costs ~0.65, no big mistake (builder's d22 numbers differ slightly)."
+ },
+ {
+  "id": "3nyxVHwDCTY#34",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on a3 (P) confirmed on the read board \u2014 the move he names was played before the pair; timing exclusion stands."
+ },
+ {
+  "id": "3nyxVHwDCTY#429",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: rook on b1, a1 empty \u2014 the rook is not trapped (Ra1 available)."
+ },
+ {
+  "id": "AtNlFBWBWPw#7",
+  "file": "fires-bb4.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check: Black pawn already on g6; read is \u2026Bg7."
+ },
+ {
+  "id": "OE2pJpVVzYw#85",
+  "file": "fires-b39-r7.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "Same board as sample #88: SF d18: Qc1 +4.94, b3/Re1/Qf3 ~+4.6\u20134.7, all quiet. Opening the kingside is one plan among equals."
+ },
+ {
+  "id": "OE2pJpVVzYw#169",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after \u2026Nd5: +6.55 (O-O Bg7 Qh4) \u2014 the queen escapes."
+ },
+ {
+  "id": "OMpuTbOzyoc#37",
+  "file": "fires-b39-r7.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: \u2026e6 +1.31, \u2026Nbd7 +1.39; \u2026Nc6 alone +2.20 (d5 Ne5 Nxe5 dxe5 Qb3) \u2014 costs ~0.9, not lost."
+ },
+ {
+  "id": "OMpuTbOzyoc#38",
+  "file": "fires-b39-r7.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: same board: the sequence 9.d5 Ne5 10.Nxe5 dxe5 11.Qb3 is the engine line after \u2026Nc6 (+2.20 vs +1.31): wins about a pawn. Depth-dependent fits."
+ },
+ {
+  "id": "OMpuTbOzyoc#74",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: before \u2026h6: \u2026Nb6 +0.37, \u2026Re8 +0.39, \u2026Rc7 +0.49, \u2026h6 +0.49 \u2014 within ~0.1; not a mistake."
+ },
+ {
+  "id": "OMpuTbOzyoc#94",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after e5: \u2026dxe5 -1.72, \u2026Bxf3 -1.57, \u2026Nh7 -0.56 \u2014 Black stays better; no crushing attack."
+ },
+ {
+  "id": "OMpuTbOzyoc#108",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: d5 -0.56, Be4 -0.75; exd6 alone -1.55 \u2014 taking costs ~1."
+ },
+ {
+  "id": "OMpuTbOzyoc#131",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: board before: Re3 +4.39 best, d7 +1.97/+2.39 alone \u2014 leaving the pawn on d6 is the engine's choice."
+ },
+ {
+  "id": "OMpuTbOzyoc#140",
+  "file": "fires-b39-r7.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Nf3+ +2.41, \u2026Qf6/\u2026Nh3+ +2.66; \u2026Nf8 alone +3.30 \u2014 ~0.9 concession. Depth-dependent fits."
+ },
+ {
+  "id": "OMpuTbOzyoc#210",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: f4 +1.08, Nf3 +1.01, Bd3 +0.88 \u2014 level options. Board check: Bd3 blocks the d1 queen's guard of d4; it does not defend d4."
+ },
+ {
+  "id": "OMpuTbOzyoc#212",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: board before e5: e5 +1.48 best (alone +1.51), O-O +1.34. 'e5 is not the move' is refuted."
+ },
+ {
+  "id": "OMpuTbOzyoc#277",
+  "file": "fires-b39-r7.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: exf6 -2.84, Qxh6 -3.13, gxf3 -3.56 \u2014 gives up ~0.7. Depth-dependent fits."
+ },
+ {
+  "id": "OMpuTbOzyoc#279",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Nc5 -3.41 best; \u2026Bf8 alone -0.53 \u2014 throws away ~2.9."
+ },
+ {
+  "id": "OMpuTbOzyoc#286",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026dxe5 -2.77 best; \u2026Nc5 alone +3.27 (17.exf6 ignores the hit)."
+ },
+ {
+  "id": "OMpuTbOzyoc#289",
+  "file": "fires-b39-r7.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: \u2026dxe5 -2.77, \u2026Bxf3 -1.61, \u2026Nh7 -0.44 (alone -0.31) \u2014 \u2026Nh7 is a mistake as he says. He is right at d18 and the bench misprices it \u2014 fits depth-dependent."
+ },
+ {
+  "id": "OMpuTbOzyoc#291",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after \u2026Bxd6: Be4 -1.41 best; Qg5+ alone -8.66."
+ },
+ {
+  "id": "OMpuTbOzyoc#295",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Bxd6 -1.41, \u2026Qxd6 -0.75 \u2014 Black clearly better; not unclear."
+ },
+ {
+  "id": "OMpuTbOzyoc#308",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Bg5 alone +5.07 vs \u2026Bxd6 -1.41 \u2014 \u2026Bg5 loses."
+ },
+ {
+  "id": "OMpuTbOzyoc#313",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: Re3 +4.87 best; h4 alone +2.17. The engine's order is Re3/Rg3 then h4."
+ },
+ {
+  "id": "OMpuTbOzyoc#315",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: Re3 +4.87; d7 alone +2.57 (\u2026Nxd7). No queen capture on d7 comes out ahead."
+ },
+ {
+  "id": "QJ3YfBMrVls#2",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after \u2026Bc5: c3 +0.24 best, g3 alone -0.61; after \u2026d6: a4 +0.42, g3 alone -0.80. g3 gives up ~0.85\u20131.2."
+ },
+ {
+  "id": "QJ3YfBMrVls#11",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: d4 +0.48 is the engine's best now \u2014 d4 can be played."
+ },
+ {
+  "id": "QJ3YfBMrVls#20",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: board before d4: d4 +1.10 best; h3 alone -3.30 (\u2026Nxf2). h3 is a blunder."
+ },
+ {
+  "id": "QJ3YfBMrVls#36",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: board before Qd2: Qd2 +2.60 best; Nf5 alone +0.30 \u2014 Nf5 gives up >2 pawns."
+ },
+ {
+  "id": "QJ3YfBMrVls#37",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: same board: Bxh6 alone +0.74 vs Qd2 +2.60 \u2014 the sac costs ~1.9 there."
+ },
+ {
+  "id": "QJ3YfBMrVls#103",
+  "file": "fires-b39-r7.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Bg4 -0.36, \u2026d4 -0.35, \u2026O-O -0.26 \u2014 a little better, not 'great'."
+ },
+ {
+  "id": "QJ3YfBMrVls#151",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: d4 +0.56, Bc4 +0.49 \u2014 normal opening edge, not horrendous."
+ },
+ {
+  "id": "QVw89_6fh2Y#22",
+  "file": "fires-b39-r7.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: \u2026e5 -0.01 (alone -0.09), \u2026c5 alone +0.13 \u2014 equal options. Depth-dependent fits."
+ },
+ {
+  "id": "QVw89_6fh2Y#26",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026cxd4 +0.17 best; \u2026Ne4 alone +4.38 (Nxe4) \u2014 loses a knight on this board."
+ },
+ {
+  "id": "QVw89_6fh2Y#34",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Bg4 -0.05 is the engine's best (alone -0.12) \u2014 'not right now' is preference among level moves."
+ },
+ {
+  "id": "QVw89_6fh2Y#83",
+  "file": "fires-b39-r7.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Rb4 -6.62, \u2026Rb2 -6.47; \u2026a2 alone -5.75 \u2014 costs ~0.9 in a won ending. Depth-dependent fits."
+ },
+ {
+  "id": "QVw89_6fh2Y#92",
+  "file": "fires-b39-r7.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Ra4/\u2026g5/\u2026Ra3 -5.89/-5.90; \u2026Rb1 alone -5.66 \u2014 ~0.25 in a won ending; one standing."
+ },
+ {
+  "id": "QVw89_6fh2Y#117",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026d6 +0.55 best; \u2026e5 alone +2.39 (dxe5 Ng8) \u2014 the engine does not like the sac."
+ },
+ {
+  "id": "QVw89_6fh2Y#120",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026c6 alone +0.96 (5.e5 Ng8) vs \u2026d6 +0.52 \u2014 e5 comes with tempo first."
+ },
+ {
+  "id": "QVw89_6fh2Y#125",
+  "file": "fires-b39-r7.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: \u2026d5 +0.39 best; \u2026c5 alone +0.79 \u2014 ~0.4 mild inaccuracy. Depth-dependent fits."
+ },
+ {
+  "id": "QVw89_6fh2Y#205",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after \u2026b5: Nd2 +2.47, axb5 +2.45, Na5 +2.43 \u2014 several moves; not stuck."
+ },
+ {
+  "id": "QVw89_6fh2Y#224",
+  "file": "fires-b39-r7.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: a5 +0.72 best (pv \u2026Qc7 Nd2 Nf8); after 11.a5: \u2026b6 +0.67, \u2026Bf8 alone +0.62, \u2026Nf8 alone +0.81 \u2014 Nf8 is ~0.2 worse than \u2026Bf8, a near-equal choice. Builder's verdict stands, though \u2026Nf8 appears in the engine's lines one move later."
+ },
+ {
+  "id": "KAH-POAsnyE#168",
+  "file": "fires-b39-r6.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: Qd5 +2.26, Bxf7+ +1.85 \u2014 White clearly better; his hedge fits. Depth-dependent fits."
+ },
+ {
+  "id": "KwbAHRLJ1RY#45",
+  "file": "fires-b39-r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026exd4 +0.10 best (opens centre); \u2026Bg4 +0.26, \u2026Qd6 +0.54, \u2026Qe7 +0.57."
+ },
+ {
+  "id": "KwbAHRLJ1RY#77",
+  "file": "fires-b39-r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: board before dxe5: dxe5 +0.61 best (alone +0.45), Re1/Nc4 +0.17."
+ },
+ {
+  "id": "KwbAHRLJ1RY#208",
+  "file": "fires-b39-r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: +0.04 to +0.07 \u2014 level."
+ },
+ {
+  "id": "Lkxw7bVvnHs#63",
+  "file": "fires-b39-r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Same board as sample #64: SF d18: Qa4+ +1.67 \u2014 White clearly better."
+ },
+ {
+  "id": "Lkxw7bVvnHs#142",
+  "file": "fires-b39-r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Qxd4 -2.44 best, \u2026Nxd4 -1.24 \u2014 Black can take the d-pawn. (Builder named \u2026Nxd4 as best; at d18 it is \u2026Qxd4, same verdict.)"
+ },
+ {
+  "id": "Lkxw7bVvnHs#164",
+  "file": "fires-b39-r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: Black -6.81 to -9.34 \u2014 White's king controls nothing."
+ },
+ {
+  "id": "MMELgpZ4CeQ#53",
+  "file": "fires-b39-r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Nxe5 -0.13 \u2014 level."
+ },
+ {
+  "id": "MMELgpZ4CeQ#169",
+  "file": "fires-b39-r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: Bb5 +4.73 best; fxg5 alone +3.11."
+ },
+ {
+  "id": "MMELgpZ4CeQ#217",
+  "file": "fires-b39-r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026e5 +1.33 \u2014 White better, not 'very, very bad'."
+ },
+ {
+  "id": "Nd2NeAbF3k8#160",
+  "file": "fires-b39-r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: +5.98 to +6.05 with \u2026Rb8/\u2026Ra7/\u2026Ne6 all playable \u2014 not paralysed."
+ },
+ {
+  "id": "Nd2NeAbF3k8#185",
+  "file": "fires-b39-r6.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: Nxf7 +1.27 best \u2014 White better, not a draw."
+ },
+ {
+  "id": "475QvJRimkI#203",
+  "file": "fires-b1.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Superseded row on the stale move-24 board: SF d18: Qe6 alone +3.63, Qxh7 alone -4.02 here \u2014 the exclusion of this copy is correct; the corrected-board row carries his claim."
+ },
+ {
+  "id": "475QvJRimkI#259",
+  "file": "fires-b1.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after \u2026Re8: +3.65, and Rxf6 alone +3.44 (Bxf6 Nd6+) \u2014 the shot works, no line ends level."
+ },
+ {
+  "id": "OMpuTbOzyoc#333",
+  "file": "fires-ba8.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026exd5 -4.99 best \u2014 the pin is not hard to meet."
+ },
+ {
+  "id": "OE2pJpVVzYw#149",
+  "file": "fires-ba8.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "python-chess + SF d18: after Nc3, \u2026Qxf2# is mate in 1 \u2014 'Nc3 develops' is false."
+ },
+ {
+  "id": "QVw89_6fh2Y#121",
+  "file": "fires-ba8.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Same board as #117: SF d18: \u2026e5 alone +2.39 vs \u2026d6 +0.55 \u2014 \u2026e5 drops here."
+ },
+ {
+  "id": "91lZ8sfu-XU#20",
+  "file": "fires-bc.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Unfinished thought, nothing claimed; exclusion stands."
+ },
+ {
+  "id": "OE2pJpVVzYw#165",
+  "file": "fires-b29.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after \u2026Nd5: White +6.09 \u2014 material does not become equal."
+ },
+ {
+  "id": "QJ3YfBMrVls#53",
+  "file": "fires-b29.json",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: Rxe1 is mate in 12 for White. Depth-dependent fits (bench sees only a big plus)."
+ },
+ {
+  "id": "QVw89_6fh2Y#156",
+  "file": "fires-b29.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Nxe3 -2.34 best \u2014 Black clearly better, not game over."
+ }
+]

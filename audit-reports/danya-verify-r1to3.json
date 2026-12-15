@@ -1,0 +1,1262 @@
+[
+ {
+  "id": "6si_sctYAS0#17",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#250",
+  "label": "partial",
+  "why": "States c4 drove the bishop back and is fixed, but not that provoking ...c4 was Bd3's purpose."
+ },
+ {
+  "id": "475QvJRimkI#200",
+  "label": "partial",
+  "why": "Names the f-file kingside breakthrough with Rxf6 but ends on winning a piece, not on the king falling."
+ },
+ {
+  "id": "1671V8LrEwk#3",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#53",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "2Mys0GRUgM4#109",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "2Mys0GRUgM4#7",
+  "label": "partial",
+  "why": "Lists ...d6, ...c6 and ...Nc6; the idea's ...e5 and ...d5 are missing."
+ },
+ {
+  "id": "475QvJRimkI#286",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "6si_sctYAS0#32",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#37",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "6si_sctYAS0#154",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "6si_sctYAS0#138",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#173",
+  "label": "partial",
+  "why": "Says a line locking the centre teaches closed positions, but claims pawns on e5/e6 that are not on this board and drops the point that a sharp line does this."
+ },
+ {
+  "id": "475QvJRimkI#191",
+  "label": "partial",
+  "why": "Gives the Nh4-f5 fear only; the Bg5 plus pressure on f6 half is missing."
+ },
+ {
+  "id": "475QvJRimkI#112",
+  "label": "partial",
+  "why": "Notes ...h5 weakens g6 and is about level with ...Kb8, but not that it only limits losses in a bad position."
+ },
+ {
+  "id": "475QvJRimkI#178",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1671V8LrEwk#19",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1671V8LrEwk#31",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1671V8LrEwk#60",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#68",
+  "label": "partial",
+  "why": "Says Rfe8 is one of several equal moves; misses h6 as an option and the open-file reason for Rfe8."
+ },
+ {
+  "id": "1671V8LrEwk#25",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#182",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#156",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "2Mys0GRUgM4#43",
+  "label": "partial",
+  "why": "Gives a discovered attack after the king steps away, not that the f6 bishop covers c3 so the rook cannot be taken."
+ },
+ {
+  "id": "2Mys0GRUgM4#89",
+  "label": "partial",
+  "why": "Says several moves are equal but never names Nxd6 as the alternative recapture."
+ },
+ {
+  "id": "26ZXZEiudhA#52",
+  "label": "partial",
+  "why": "Says many moves are equal; the advice to pick the simplest win under time pressure is missing."
+ },
+ {
+  "id": "6si_sctYAS0#128",
+  "label": "partial",
+  "why": "Says the queen gets trapped by g3, but on f4, not the h6 queen the idea is about, and as trapped rather than nearly trapped."
+ },
+ {
+  "id": "KNwKz9Ssi8c#101",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "lLkqjBOGgek#116",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#54",
+  "label": "partial",
+  "why": "Names the g3 queen trap but never says ...f5 specifically fails to stop it."
+ },
+ {
+  "id": "lLkqjBOGgek#118",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "lLkqjBOGgek#166",
+  "label": "partial",
+  "why": "Lists equal moves including a4, a queenside push; the kingside-attack point is not made."
+ },
+ {
+  "id": "1671V8LrEwk#77",
+  "label": "none",
+  "why": "Reports one move's master share; no advice to keep to traditional solid openings."
+ },
+ {
+  "id": "1671V8LrEwk#86",
+  "label": "partial",
+  "why": "Calls Nf3 the solid main road to learn first, but not the premise of playing traditional old-school openings."
+ },
+ {
+  "id": "2Mys0GRUgM4#93",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#40",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#43",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "6si_sctYAS0#116",
+  "label": "partial",
+  "why": "Says ...Qb6 would leave the a8 rook to a4/axb5; not that Bd7 connected queen and rook so axb5 no longer wins it."
+ },
+ {
+  "id": "6si_sctYAS0#109",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "6si_sctYAS0#11",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#240",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#221",
+  "label": "partial",
+  "why": "Says Rd1 is coming after ...Qb2 but not that ...Qc2 was the last chance to stop it."
+ },
+ {
+  "id": "6si_sctYAS0#42",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "6si_sctYAS0#100",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#175",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#47",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "2Mys0GRUgM4#67",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#28",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#185",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "26ZXZEiudhA#144",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#32",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "2Mys0GRUgM4#61",
+  "label": "partial",
+  "why": "Names Bg5+ and a pin of the rook on d2, but not the ...Rd8 d-file pin that cutting the king off from the rook sets up."
+ },
+ {
+  "id": "26ZXZEiudhA#4",
+  "label": "partial",
+  "why": "Says ...Bg4 would pin the f3 knight; the extra pressure on d4 is missing."
+ },
+ {
+  "id": "1671V8LrEwk#72",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "6si_sctYAS0#79",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#169",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#143",
+  "label": "partial",
+  "why": "Says there is time for b4 but leaves out activating the bishop."
+ },
+ {
+  "id": "475QvJRimkI#197",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#203",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "6si_sctYAS0#130",
+  "label": "partial",
+  "why": "Gets ...Nd8 guarding e6, but the follow-up given is c3 and Ba3, not c3 and Nbd2."
+ },
+ {
+  "id": "475QvJRimkI#79",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "2Mys0GRUgM4#49",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#117",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#83",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#107",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "475QvJRimkI#118",
+  "label": "partial",
+  "why": "Says both clocks are low and a scramble may come, but not that making the opponent burn clock is good."
+ },
+ {
+  "id": "8O4UG9NtUoM#14",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#23",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#24",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#33",
+  "label": "partial",
+  "why": "Gives the simple-play advice but not the point that many players struggle to convert such positions."
+ },
+ {
+  "id": "8O4UG9NtUoM#42",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#43",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#70",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#90",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#96",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#101",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#105",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#106",
+  "label": "partial",
+  "why": "Says a pawn may be given back, but not that getting material back is not the winning side's aim."
+ },
+ {
+  "id": "8O4UG9NtUoM#108",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#131",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#153",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#31",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#45",
+  "label": "none",
+  "why": "Says the play comes from pawn breaks for both sides; it never says opening the clamped centre goes against the plan."
+ },
+ {
+  "id": "91lZ8sfu-XU#56",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#125",
+  "label": "none",
+  "why": "Says development need not be rushed and nothing opens soon, the opposite of White needing to open up fast."
+ },
+ {
+  "id": "91lZ8sfu-XU#144",
+  "label": "none",
+  "why": "Says there is time to bring pieces out, the opposite of the point that White must open things up rather than develop slowly."
+ },
+ {
+  "id": "D7sbbap9lIc#24",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#121",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#122",
+  "label": "partial",
+  "why": "Says a pawn may be given back, but not the point of dropping pawn worries to go straight for the win."
+ },
+ {
+  "id": "D7sbbap9lIc#125",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "DqBi8Zt412s#31",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "DqBi8Zt412s#51",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "DqBi8Zt412s#158",
+  "label": "partial",
+  "why": "Says a king move needs a concrete reason, but not the broader point that stronger players break principles more often."
+ },
+ {
+  "id": "DqBi8Zt412s#180",
+  "label": "partial",
+  "why": "Warns a blocker on e2/e3 stays pinned, but not the rule to keep nothing but a rook on the e-file."
+ },
+ {
+  "id": "8O4UG9NtUoM#9",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#107",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#129",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#137",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "8O4UG9NtUoM#143",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#24",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#81",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#86",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#101",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#31",
+  "label": "partial",
+  "why": "Says it is time to pick a castling side and what decides it, but not the point of building intuition to decide in seconds."
+ },
+ {
+  "id": "D7sbbap9lIc#55",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#81",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#84",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#103",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#104",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#105",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#131",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#132",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#136",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "D7sbbap9lIc#140",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "DqBi8Zt412s#54",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "DqBi8Zt412s#74",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "DqBi8Zt412s#96",
+  "label": "none",
+  "why": "Asks whether to react to the hit on the queen at all; the idea is to weigh where the opponent's queen will go before choosing."
+ },
+ {
+  "id": "DqBi8Zt412s#151",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "DqBi8Zt412s#171",
+  "label": "none",
+  "why": "Counts the queen's safe squares against a knight chase; nothing about watching the a5 diagonal for a queen check/fork."
+ },
+ {
+  "id": "DqBi8Zt412s#181",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "Mre1JH64oWs#49",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "Mre1JH64oWs#56",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "Mre1JH64oWs#58",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "Mre1JH64oWs#71",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "Mre1JH64oWs#79",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "Mre1JH64oWs#82",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "DqBi8Zt412s#33",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "DqBi8Zt412s#60",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "DqBi8Zt412s#61",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#63",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#79",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#151",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "DqBi8Zt412s#118",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#34",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "91lZ8sfu-XU#74",
+  "label": "partial",
+  "why": "Says the d5 trade is available and would open the c-file, but not that he is unbothered by it."
+ },
+ {
+  "id": "Mre1JH64oWs#13",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "Mre1JH64oWs#33",
+  "label": "partial",
+  "why": "Covers the blocked c8 bishop only; the knights needing new squares is missing."
+ },
+ {
+  "id": "-FRuDd_oXz4#23",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#25",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#361",
+  "label": "partial",
+  "why": "Says the plan matters more than single moves, but not that space is not the point and the question is who has the easier plan."
+ },
+ {
+  "id": "1rcEbI44WqE#132",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1rcEbI44WqE#141",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "0ipLPOAN_m8#405",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "0ipLPOAN_m8#419",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "0ipLPOAN_m8#423",
+  "label": "partial",
+  "why": "Teaches the rook-beside-the-pawn technique but not that it is a recurring theme."
+ },
+ {
+  "id": "0ipLPOAN_m8#85",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "0ipLPOAN_m8#169",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "0ipLPOAN_m8#218",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "0ipLPOAN_m8#237",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "0ipLPOAN_m8#238",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-Y5bZoD6TM0#20",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-Y5bZoD6TM0#376",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1rcEbI44WqE#93",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "0ipLPOAN_m8#33",
+  "label": "partial",
+  "why": "Says the knight recapture keeps the structure intact; the point about flexibility is not made."
+ },
+ {
+  "id": "0ipLPOAN_m8#371",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#132",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#146",
+  "label": "partial",
+  "why": "Gives 56 seconds on the clock, not the 48 the idea reports."
+ },
+ {
+  "id": "-FRuDd_oXz4#154",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#160",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#165",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1AMYr01rkHE#27",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1AMYr01rkHE#50",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1AMYr01rkHE#51",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1AMYr01rkHE#56",
+  "label": "partial",
+  "why": "Says speed up because they play fast, not because the opponent is strong."
+ },
+ {
+  "id": "1AMYr01rkHE#230",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#14",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#16",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#122",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#334",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-Y5bZoD6TM0#2",
+  "label": "partial",
+  "why": "Names the Moscow Variation but not the Canal Attack label."
+ },
+ {
+  "id": "-Y5bZoD6TM0#317",
+  "label": "partial",
+  "why": "Says ...Bg4 loses a bishop for a pawn, but not why: too few attackers against a safe king."
+ },
+ {
+  "id": "0ipLPOAN_m8#78",
+  "label": "none",
+  "why": "Says ...bxc3 and ...Bxc3 are equal; nothing about Bxe3 to win rooks versus his King's Indian choice."
+ },
+ {
+  "id": "0ipLPOAN_m8#84",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "0ipLPOAN_m8#335",
+  "label": "partial",
+  "why": "Says ...Bf5 loses a tempo to Nh4, but not that e6 is the square the bishop should keep."
+ },
+ {
+  "id": "1AMYr01rkHE#15",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1rcEbI44WqE#13",
+  "label": "partial",
+  "why": "Names the double attack on d4 but not that White is behind in development."
+ },
+ {
+  "id": "1rcEbI44WqE#94",
+  "label": "partial",
+  "why": "Says the knight takes to avoid giving up f3, but not that this concedes the knight's outpost and is worth it."
+ },
+ {
+  "id": "1rcEbI44WqE#143",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#266",
+  "label": "partial",
+  "why": "Gives a perpetual line but not that Black missed an important attacking idea."
+ },
+ {
+  "id": "-FRuDd_oXz4#258",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1rcEbI44WqE#123",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#248",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#253",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "1AMYr01rkHE#176",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#115",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "-FRuDd_oXz4#145",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "25w0mYsx_Lk#7",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#112",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#114",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#115",
+  "label": "partial",
+  "why": "Says bring the idle pieces in; the point of finding a workaround against the undeveloped queenside is missing."
+ },
+ {
+  "id": "AtNlFBWBWPw#201",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#239",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "25w0mYsx_Lk#104",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "25w0mYsx_Lk#156",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "25w0mYsx_Lk#98",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "25w0mYsx_Lk#69",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "3XUh57mV8a8#43",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "3XUh57mV8a8#78",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "3XUh57mV8a8#82",
+  "label": "partial",
+  "why": "Says the king steps up as an improvement, but not that it happens while the opponent is busy trading rooks."
+ },
+ {
+  "id": "3nyxVHwDCTY#200",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "3nyxVHwDCTY#90",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#76",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#146",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#221",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "3nyxVHwDCTY#355",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "3XUh57mV8a8#23",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "3XUh57mV8a8#186",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "358seoKegqA#36",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "358seoKegqA#55",
+  "label": "partial",
+  "why": "Says they play fast, but not that it is bullet-speed bluffing."
+ },
+ {
+  "id": "358seoKegqA#58",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "358seoKegqA#98",
+  "label": "partial",
+  "why": "Says they answer at once, but not that they are playing well while doing it."
+ },
+ {
+  "id": "AtNlFBWBWPw#38",
+  "label": "partial",
+  "why": "Says they play fast; their having castled is not mentioned."
+ },
+ {
+  "id": "AtNlFBWBWPw#79",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#98",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#159",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "25w0mYsx_Lk#63",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "358seoKegqA#57",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "358seoKegqA#68",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "358seoKegqA#69",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "358seoKegqA#70",
+  "label": "partial",
+  "why": "Describes the d4 outpost, but not that White should not allow it."
+ },
+ {
+  "id": "3XUh57mV8a8#131",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "3XUh57mV8a8#132",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#72",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "3XUh57mV8a8#98",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#50",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "25w0mYsx_Lk#65",
+  "label": "partial",
+  "why": "Says the e1 rook does little now; its harmonious, future-minded placement is missing."
+ },
+ {
+  "id": "358seoKegqA#287",
+  "label": "partial",
+  "why": "Says ...fxe6 half-opens the f-file, but not that this was a factor in the misjudgment."
+ },
+ {
+  "id": "358seoKegqA#195",
+  "label": "partial",
+  "why": "Says the queen trade helps the side with the exposed king, but not that it is worth even a pawn."
+ },
+ {
+  "id": "358seoKegqA#321",
+  "label": "partial",
+  "why": "Gives the Rf3 block to the check, but not the oversight that a rook can step onto a defended square."
+ },
+ {
+  "id": "358seoKegqA#82",
+  "label": "partial",
+  "why": "Says Bxe7 trades bishops, but not that White was not forced into the trade."
+ },
+ {
+  "id": "358seoKegqA#179",
+  "label": "partial",
+  "why": "Says the queen stepped out of reach, but not that the position is easy for White to control."
+ },
+ {
+  "id": "3XUh57mV8a8#84",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "3XUh57mV8a8#97",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "3XUh57mV8a8#188",
+  "label": "partial",
+  "why": "Gives the king march to f5/e4, but not b3 as White's try or that the march still wins."
+ },
+ {
+  "id": "3nyxVHwDCTY#4",
+  "label": "partial",
+  "why": "Names the Closed Sicilian, not that Nc3 is an anti-Sicilian only arguably."
+ },
+ {
+  "id": "3nyxVHwDCTY#85",
+  "label": "partial",
+  "why": "Says the e4 trade would open the d-file, but not queenside castling still being there or the queen becoming a target."
+ },
+ {
+  "id": "3nyxVHwDCTY#94",
+  "label": "partial",
+  "why": "Says Nxe5 takes the bishop; the note that d7 stays protected is missing."
+ },
+ {
+  "id": "3nyxVHwDCTY#269",
+  "label": "partial",
+  "why": "Says the queen on h6 can take f8 after ...Qxf6, but frames it as an acceptable sacrifice rather than a refutation (it is mate)."
+ },
+ {
+  "id": "3nyxVHwDCTY#453",
+  "label": "partial",
+  "why": "Notes d5 loses its pawn guard after c5, but not White's general inability to hold the centre pawns, especially without queens."
+ },
+ {
+  "id": "AtNlFBWBWPw#8",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#10",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#42",
+  "label": "partial",
+  "why": "Gives the Bh6 trade plan but not the queen recapturing on h6 to take over as attacker."
+ },
+ {
+  "id": "AtNlFBWBWPw#85",
+  "label": "partial",
+  "why": "Says exf7+ opens the e-file for rooks, but not that White now has to watch the open centre."
+ },
+ {
+  "id": "AtNlFBWBWPw#86",
+  "label": "partial",
+  "why": "Warns about the king in the middle via ...Qh4+, not about the open e-file with the king on it."
+ },
+ {
+  "id": "AtNlFBWBWPw#88",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#158",
+  "label": "partial",
+  "why": "Says their pieces are scattered, but not that they cannot coordinate in time to stop the coming attack."
+ },
+ {
+  "id": "AtNlFBWBWPw#175",
+  "label": "full",
+  "why": ""
+ },
+ {
+  "id": "AtNlFBWBWPw#212",
+  "label": "partial",
+  "why": "Says Rd2 hits the loose e2 rook, but not that a trade is welcome or that retreating gives White time."
+ },
+ {
+  "id": "AtNlFBWBWPw#231",
+  "label": "partial",
+  "why": "Gives the conversion advice but not that endgame wins are where players slip."
+ },
+ {
+  "id": "AtNlFBWBWPw#233",
+  "label": "partial",
+  "why": "Gives the conversion advice but not that players often do not know how to convert."
+ },
+ {
+  "id": "AtNlFBWBWPw#267",
+  "label": "partial",
+  "why": "Has the passed pawn from the majority, but brings king and rooks first, not the king and knight escorting the pawn."
+ },
+ {
+  "id": "25w0mYsx_Lk#121",
+  "label": "partial",
+  "why": "Says White's f-pawn has no lever on f4, but not that the move was weakening."
+ }
+]

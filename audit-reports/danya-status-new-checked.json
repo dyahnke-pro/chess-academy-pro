@@ -1,0 +1,240 @@
+[
+ {
+  "id": "-FRuDd_oXz4#183",
+  "file": "scripts/danya-gold/fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "d18: Qxf8+ -5.74 (Kxf8), best a3 +0.86/+0.88; b4 bishop's diagonal c5-d6-e7-f8 is clear, so f8 is guarded twice."
+ },
+ {
+  "id": "-Y5bZoD6TM0#261",
+  "file": "scripts/danya-gold/fires-bb3.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "d18 (Black pov): Nf3+ -0.85, Ng4 -0.85; best c5 +3.89, Nc6 +3.58. Both of his moves throw away ~4.7 pawns."
+ },
+ {
+  "id": "358seoKegqA#29",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. d18: c5 -0.67 vs best e6 -0.41 (Black pov) - a playable move; nothing on the board measures 'never seen it'."
+ },
+ {
+  "id": "3XUh57mV8a8#37",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. d18: Re8 is the engine's top move (-0.02); 'old-school' has no board measure."
+ },
+ {
+  "id": "3XUh57mV8a8#40",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. d18 on this board: Bf3 -0.07 (line g5 Bg3 g4 Be2 Nxe4: Black takes e4 and stays level); best a3 +0.18. Nothing marks the grab as risky."
+ },
+ {
+  "id": "3XUh57mV8a8#163",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. d18: Kh1 +0.30 is the engine's first move here (another run had a3 +0.18 / Kh1 +0.03 - within a hair); his Bd3 -0.30."
+ },
+ {
+  "id": "3nyxVHwDCTY#209",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. Board is after 1.e4 c5 (White to move); after 2.c3 at d18: e6 -0.27 vs d5 -0.26 vs Nf6 -0.20 (Black pov) - e6 fully playable."
+ },
+ {
+  "id": "AtNlFBWBWPw#172",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. d18: Nd3+ -3.92 vs best Na6 -2.33 (Black pov); Bxd3 cxd3 Qxd3 answers it."
+ },
+ {
+  "id": "Dj_hLEdDpAg#19",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. d18: Bg4 +0.45 is the engine's top move, Bf5 +0.06; 'ambitious' has no measure."
+ },
+ {
+  "id": "Dj_hLEdDpAg#21",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. d18: Bg4 top (+0.34/+0.42); e2 empty, so Bg4 pins Nf3 to the d1 queen - the board half exists."
+ },
+ {
+  "id": "Dj_hLEdDpAg#223",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. d18: e6 +0.46 vs best Bxf3 +0.80 (Black pov); e6 covers d5."
+ },
+ {
+  "id": "HvrXmUORIcQ#6",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. d18: e3 +0.15 vs Nf3 +0.32/+0.37, Nc3 +0.42 - a little below, as stated."
+ },
+ {
+  "id": "358seoKegqA#170",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. Qe6+ is check (e6-f5-g4-h3 clear to Kh3); d18 Qe6+ +0.09/+0.13, e4 +0.15, all level."
+ },
+ {
+  "id": "3nyxVHwDCTY#82",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste verdict stands, but note: on the packet board (White to move) c4 is White's c2-c4, -5.35 vs Be3 -2.64; his c4 is Black's ...c5-c4, a different move/board."
+ },
+ {
+  "id": "358seoKegqA#145",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Taste. d18: Bxe4 +0.11 vs best Ne5 +1.51 (Black pov); 'probably calculating' is mind-reading."
+ },
+ {
+  "id": "OE2pJpVVzYw#150",
+  "file": "scripts/danya-gold/fires-b1-reboard.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "d18 (Black pov): g6 -1.11 vs Be7 -0.45 (~0.65): inaccuracy, not a big mistake."
+ },
+ {
+  "id": "MMELgpZ4CeQ#218",
+  "file": "scripts/danya-gold/fires-b1-reboard.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "d18 (Black pov): g4 -3.81 vs Ne7 -2.78 (Ne7 also best); about a pawn worse, lost either way."
+ },
+ {
+  "id": "Lkxw7bVvnHs#45",
+  "file": "scripts/danya-gold/fires-b1-reboard.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "d18: Bb5+ -0.87 vs Qa4+ +2.15, exf6 +1.04."
+ },
+ {
+  "id": "26ZXZEiudhA#70",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Packet board has Black to move; with White to move at d18: Ne2 +0.37 vs Re1 +1.08 (best), Qd2 +0.61 - about 0.7 worse (why said 0.00 vs +0.55). Inaccuracy stands."
+ },
+ {
+  "id": "475QvJRimkI#119",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "d18 (Black pov): Re7 -2.97 vs Kb8 -2.15, h5 -2.24; White already ~+2.2 before it."
+ },
+ {
+  "id": "25w0mYsx_Lk#119",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "unclear",
+  "check": "Qh7 is mate here (#1, confirmed), so 'just checking' is false on this board; whether his remark belongs to another board/move would be decided by finding his board in the video."
+ },
+ {
+  "id": "358seoKegqA#54",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "fxe6 is not legal on the packet board (it is the board AFTER ...fxe6). Rebuilt pre-move board (white pawn e6, black f7): d18 fxe6 -0.28/-0.33 is the top move, Bxe6 -0.61, Bc6 -2.44 - matches the why."
+ },
+ {
+  "id": "358seoKegqA#199",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "d18: every top move 0.00 (a4, Rxe4, Kg3, Kh3, Qxe4); a4 holds the draw."
+ },
+ {
+  "id": "358seoKegqA#246",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "unclear",
+  "check": "d18: all moves 0.00 (Rc1 0.00, Rc7+ 0.00); Ra2 is not legal for White here. If he meant 'does not win', he is right (nothing wins); if 'loses', he is wrong. His sense decides it."
+ },
+ {
+  "id": "3nyxVHwDCTY#426",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "d18 (Black pov): Bf5 +0.04 vs c6 +0.22 - level. Bf5 hits Rb1, but the rook has a1, so not trapped."
+ },
+ {
+  "id": "3nyxVHwDCTY#460",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "unclear",
+  "check": "On the packet board ...Bh6 is -6.89 vs Bf5 -0.36 (confirmed), but the why itself says his Bh6 is a later White move on a board not carried; the board where he said it decides it."
+ },
+ {
+  "id": "3nyxVHwDCTY#480",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "unclear",
+  "check": "On the packet board ...Bh3 -6.03 vs Bf5 -0.28 (confirmed), but by the why's own account his Bh3 is on a later board not in the packet; that board decides it."
+ },
+ {
+  "id": "Dj_hLEdDpAg#125",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Packet board is one move late (bishop already on b2, Rb2 illegal). Rebuilt with the bishop on a3, Black to move: d18 Rb2 -2.64 vs Bb2 +2.65, Bxf3 +2.82 - matches the why; Rb2 not sufficient."
+ },
+ {
+  "id": "Dj_hLEdDpAg#147",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "wrong",
+  "check": "Packet board is White-to-move; with Black to move at d18: Rb1 -1.22 (throws the win) but Rfb8 +5.18 is the engine's FIRST move (Qb6 +5.30 in another run). His 'Rb8' half is right: Black need not win d4. The why drops Rb8."
+ },
+ {
+  "id": "25w0mYsx_Lk#58",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "d18: Rf5 +1.36 vs Rae1 +3.22/+3.30, Bc2 +3.01."
+ },
+ {
+  "id": "358seoKegqA#308",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "unclear",
+  "check": "The why's numbers fit the PRIOR board (Nc3, White to move): Qd2 -5.72 (dxc3), Ne4 -1.08 - confirmed. But the game went Ne4; on the packet board (knight on e4) with White to move Qd2 is -1.07 vs Qd1 -0.21 - only an inaccuracy. Which board he praised Qd2 on decides it."
+ },
+ {
+  "id": "358seoKegqA#351",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Packet has Black to move and Rd3 already played; with White to move at d18: b4 -4.13 vs Kd6 -0.14, c6 -3.08, g5 -0.73. b4 fails on this board too (why's numbers are from the board before Rd3)."
+ },
+ {
+  "id": "358seoKegqA#283",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "d18: e6 -4.34 (cxd5 wins the knight) vs Nf6 -0.38. Note: one move earlier (row 358seoKegqA#29 board, before c4) ...e6 is the engine's best (-0.41), supporting 'right idea, wrong order'."
+ },
+ {
+  "id": "Dj_hLEdDpAg#175",
+  "file": "scripts/danya-gold/fires-b3-match.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "d18: Rb2 -9.43/-9.56 vs f4 -5.44/-5.81, Bxd4 -5.75. Status right, but the why's mechanism is off: the refutation is ...R8xb2 Qxb1 Rxb1, not ...Nxf3+ (that is the line after Bxd4)."
+ }
+]

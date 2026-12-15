@@ -1,0 +1,242 @@
+[
+ {
+  "id": "MMELgpZ4CeQ#11",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): read board has White king g1 + rook f1 already; castling predates every pair."
+ },
+ {
+  "id": "-Y5bZoD6TM0#29",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop already on e7 blocking Bg5's pin of Nf6; the move predates the board."
+ },
+ {
+  "id": "QJ3YfBMrVls#68",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop already on c4 on the read board; read is \u2026Qe7."
+ },
+ {
+  "id": "OMpuTbOzyoc#290",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18 MultiPV3: best Qxh6 -0.46 (Ndf8), next -1.82/-2.02 \u2014 Black a little better after \u2026Nh7, matching the builder."
+ },
+ {
+  "id": "INCkZzSMk98#240",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): Black's only bishop is on d6 (dark); no light-squared bishop left \u2014 trade predates the board."
+ },
+ {
+  "id": "JzGMXud3GWE#204",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: best Rg1 -6.36, a3 -6.45, a4 -6.56 \u2014 Black winning; White does not still win."
+ },
+ {
+  "id": "3XUh57mV8a8#68",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: best \u2026Qe7 -6.76; \u2026Bxe4 Bxd6 Bxd6 is -5.56 \u2014 taking the knight costs the queen for B+N and ~1.2 pawns vs best. Ne4 is no giveaway (note: Black stays winning either way)."
+ },
+ {
+  "id": "2Mys0GRUgM4#77",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "RECLASSIFIED on review: Engine reaches his line easily: best \u2026Rdb8 +4.03; \u2026Rxb2 +7.4 (Kxb2/Qxb2). After \u2026Rxb2 Qxb2 Qxa3+ White wins (Qxa3 +12.9, Qa2 +6.8). His 'paper tiger' verdict is engine-supported at d18; the paraphrase's 'Rxb2 Rxb2' is likely Qxb2 (no White rook can take on b2). Not depth-dependent \u2014 should be scored. Depth-dependent means right only at human level or on a deeper read, and the depth-18 engine agrees with him here, so the label fits. The bench's shallower read is what missed it."
+ },
+ {
+  "id": "OE2pJpVVzYw#113",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): king already on h1 on the read board; read is \u2026f6."
+ },
+ {
+  "id": "OE2pJpVVzYw#88",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18 MultiPV5: Qc1 +4.94, b3 +4.74, Re1 +4.68, Qf3 +4.60, f4 +4.52 \u2014 quiet moves win, no files need opening."
+ },
+ {
+  "id": "JzGMXud3GWE#110",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Self-assessment of form; no board claim."
+ },
+ {
+  "id": "358seoKegqA#61",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): Nc3 already on c3 on read board; read is Nf3 (knight g1)."
+ },
+ {
+  "id": "1rcEbI44WqE#12",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn on e5, f-pawn gone on the read board; read is \u2026Nc6."
+ },
+ {
+  "id": "INCkZzSMk98#229",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): White pawn already on c3 on read board; read is Nbd2."
+ },
+ {
+  "id": "475QvJRimkI#183",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): no legal Black move reaches h2 on this board (empty list)."
+ },
+ {
+  "id": "QVw89_6fh2Y#169",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn already on h3; read is \u2026h6."
+ },
+ {
+  "id": "QVw89_6fh2Y#106",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight already on c3; read is \u2026d5."
+ },
+ {
+  "id": "JzGMXud3GWE#163",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: Nh5 -4.77 is actually the best move (Nf5 -4.84, Rf1 -5.05) \u2014 lost board, Nh5 hangs nothing. Builder's numbers differ slightly (said Nh5 costs ~0.5) but verdict stands."
+ },
+ {
+  "id": "KAH-POAsnyE#126",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight already on f6; read is dxe5."
+ },
+ {
+  "id": "475QvJRimkI#214",
+  "status": "depth-dependent",
+  "verdict": "unclear",
+  "check": "On the given board Nd6 and \u2026Kd8 are already in and Nxb7+ is legal: SF d18 has it third at +0.49 vs Qe5 +2.75. Whether this is the board of his line (from Bc4 \u2026Nc5) can't be confirmed; if it is, the engine does not call Nxb7 a resource."
+ },
+ {
+  "id": "3XUh57mV8a8#208",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): bishop on d3 on the read board; the Bf3 choice predates the pair."
+ },
+ {
+  "id": "QVw89_6fh2Y#131",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight on e4 and queen on a5 on read board; read is Nxe4."
+ },
+ {
+  "id": "JzGMXud3GWE#132",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: Rd3 is the best move at -3.78 (Nd5 -3.93, Ne2 -3.99) \u2014 lost board, no blunder on this move."
+ },
+ {
+  "id": "3nyxVHwDCTY#201",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: after Nc4, \u2026Qxc4 is best at -6.97 (vs -5.10 best Qd4 before); no queen-winning trick for White follows (O-O Be7 Re1). Nc4 just hangs the knight."
+ },
+ {
+  "id": "QJ3YfBMrVls#18",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "General praise; no board claim."
+ },
+ {
+  "id": "475QvJRimkI#248",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Scope call (tactic recap outside the assigned family); not an engine verdict."
+ },
+ {
+  "id": "OMpuTbOzyoc#245",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Nf6 +1.11 (best before was \u2026h6 +0.73) \u2014 White better, not crushing."
+ },
+ {
+  "id": "OMpuTbOzyoc#219",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18 on board before e6: e6 +2.02 best, Be4 +1.13, a4 +0.97 (Nxd5 not top 3). Push is the engine's choice by ~0.9, less than the builder's ~1.85, but verdict holds."
+ },
+ {
+  "id": "Lkxw7bVvnHs#64",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "RECLASSIFIED on review: SF d18: Qa4+ +1.67 (Nc6 Nxe5), Qxd8+ 0.00. Engine supports him at d18, and the builder's own 'why' says he is right \u2014 the status 'depth-dependent' contradicts its note; it should be scored, not closed. Depth-dependent means right only at human level or on a deeper read, and the depth-18 engine agrees with him here, so the label fits. The bench's shallower read is what missed it."
+ },
+ {
+  "id": "KwbAHRLJ1RY#164",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: \u2026Ra8 +0.04, \u2026h5 +0.12, \u2026d5 +0.19 \u2014 level, not 'definitely worse'."
+ },
+ {
+  "id": "OE2pJpVVzYw#24",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18 MultiPV5: Bb5 +0.66 = Bf4 +0.66, h3 +0.60, Be3 +0.53 \u2014 equal moves; his dislike is a preference."
+ },
+ {
+  "id": "QVw89_6fh2Y#191",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18 after \u2026dxc5: Nxe5 +2.75 is White's best (Qc7 Nc4) \u2014 taking on e5 is no blunder."
+ },
+ {
+  "id": "OMpuTbOzyoc#8",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): line is 3\u2026d6 4.cxd4 (Black pawn d4 and White c3 on the read board) \u2014 gambit not accepted."
+ },
+ {
+  "id": "OE2pJpVVzYw#28",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "SF d18: Bb5/Bf4 +0.66 top; Bc4 forced alone is +0.45 \u2014 not much better than Bb5."
+ },
+ {
+  "id": "475QvJRimkI#184",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18 MultiPV5 before \u2026Rde8: h6 +1.35, Rfe8 +1.52, Rde8 +1.64, Nb6, Kb8; Be7 forced = +2.08, 0.44 worse than Rde8. Board read right (Qc7 still guards e5 via d6). The deeper/priced read supports his choice \u2014 consistent with depth-dependent; the Be7 price is now available if wanted."
+ },
+ {
+  "id": "INCkZzSMk98#237",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight already on h4; read is \u2026f5."
+ },
+ {
+  "id": "3nyxVHwDCTY#24",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): knight already on d7; read is \u2026e6."
+ },
+ {
+  "id": "QVw89_6fh2Y#225",
+  "status": "depth-dependent",
+  "verdict": "unclear",
+  "check": "Which sacrifice he means is not identifiable from the record. SF d18: a5 is best +0.67; after a5 \u2026Nf8 White +0.94 (Bb6 / d4) with no sacrifice in the top 3 lines."
+ },
+ {
+  "id": "MMELgpZ4CeQ#114",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board check (python-chess): pawn already on f3; read is \u2026Nf6."
+ },
+ {
+  "id": "MMELgpZ4CeQ#123",
+  "status": "depth-dependent",
+  "verdict": "holds",
+  "check": "SF d18: Qd2 +0.81, Nge2 +0.71, f4 +0.59 \u2014 engine keeps the king uncastled (a4/g4 ideas), fits his 'not short yet'."
+ }
+]

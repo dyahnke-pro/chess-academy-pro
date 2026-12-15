@@ -1,0 +1,93 @@
+[
+ {
+  "id": "358seoKegqA#29",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Legal, Black to move. ...c5 is 4th of the engine top 5 (+0.57 vs best ...e6 +0.43, 14cp), so \"sensible\" means playable, not a best-move claim; \"never seen it\" is his memory."
+ },
+ {
+  "id": "3XUh57mV8a8#37",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Legal. ...Re8 is the engine's 3rd choice (+0.16 vs ...Qe7 +0.05, 11cp): fine but not singled out; \"traditional\" is history with no board measure."
+ },
+ {
+  "id": "3XUh57mV8a8#40",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "wrong",
+  "check": "Board fact exists and the builder's reason is false: with Bh4 pinning Nf6 to the queen, an immediate ...Nxe4 loses the queen to Bxd8 (after 11.Kh1 Nxe4: +5.78; after 11.a3: +5.68). The grab is only safe after ...g5 Bg3 breaks the pin (the engine lines). A computer can say: \"taking on e4 now drops the queen on d8 because the f6 knight is pinned; break the pin with ...g5 first\"."
+ },
+ {
+  "id": "3XUh57mV8a8#163",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Legal, White to move. Kh1 is the engine's best at d18 (+0.17), but only 10cp over a3 (+0.07); his Bd3 is 45cp worse (-0.28). No clear margin backs \"GM-level\". Note: the builder's \"a hair from the best\" undersells it - Kh1 IS the top move."
+ },
+ {
+  "id": "3nyxVHwDCTY#209",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Board is after 2.c3. ...e6 is the engine's 2nd choice (+0.25 vs ...Nf6 +0.20, 5cp), so the engine refutes \"at a loss\"; the rest is mind-reading."
+ },
+ {
+  "id": "AtNlFBWBWPw#172",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Legal. Nd3+ is met by Bxd3 (+3.93 vs +2.46 after the best ...Na6, a 147cp cost), so the engine confirms the check is harmless; that board half is already said per the builder, the \"imposing\" word itself has no fact."
+ },
+ {
+  "id": "Dj_hLEdDpAg#19",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "unclear",
+  "check": "Bg4 is the engine best (-0.31/-0.38) and beats the other square ...Bf5 by 24-31cp, and after ...Bg4 White has one holding reply (Bb5 -0.35, next d4 -0.84). Whether \"more ambitious than Bf5\" should be stated as \"Bg4 is ~0.3 better than Bf5 and leaves White one good move\" is a product call; the comparison itself is computable."
+ },
+ {
+  "id": "Dj_hLEdDpAg#21",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "wrong",
+  "check": "\"Challenges White the most\" is measurable: after ...Bg4 White has a single good reply (Bb5 -0.35; next best d4 -0.84, a 49cp gap), while after ...a6 / ...Qc7 / ...Bf5 / ...Qb6 the gap between White's 1st and 2nd reply is 3/16/24/15cp. Bg4 is also the engine's top move. A computer can say \"...Bg4 leaves White only one move that holds (Bb5)\"."
+ },
+ {
+  "id": "Dj_hLEdDpAg#223",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Legal. ...e6 is the engine's 3rd choice (-0.42 vs ...Bxf3 -0.74, 32cp); \"natural\" is feel and the engine does not single it out."
+ },
+ {
+  "id": "HvrXmUORIcQ#6",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Legal. 3.e3 is 4th, +0.07 vs best Nc3 +0.36 (29cp): a playable, slightly passive move; \"mouse slip\" is a guess about the player."
+ },
+ {
+  "id": "358seoKegqA#170",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Row board is the move before ...Qe6+: ...Qe6+ evaluates -0.09 (Black slightly better) vs best ...e4 -0.26, so the engine refutes \"getting crushed\" - it is level. Mood only."
+ },
+ {
+  "id": "3nyxVHwDCTY#82",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "wrong",
+  "check": "Row board is wrong: it is White to move and san c4 is a white move (13.c4 dxe4 loses, -5.34); his ...c4 is Black's move one ply later. After every plausible White 13th (Be3, Bg3, Bd2, Bg5) Black's ...c4 is the engine best by a clear margin: -2.56 vs -0.94 (Be3), -3.23 vs -0.87 (Bg3), -3.14 vs -1.95 (Bd2), -2.92 vs -2.02 (Bg5). Buildable: \"...c4 is the strong move - it hits the b3 bishop/d3 and every other move is 0.9-2.4 pawns worse\"."
+ },
+ {
+  "id": "358seoKegqA#145",
+  "file": "scripts/danya-gold/fires-b29-purpose.json",
+  "status": "excluded",
+  "verdict": "holds",
+  "check": "Legal. Guessing what the opponent calculates is mind-reading. Engine: ...Bxe4 is a mistake (after Rxe4 Rxf2, -0.09 vs ...Kh8 -1.42, 133cp), which the board facts can say separately; nothing in \"probably calculating\" is checkable."
+ }
+]

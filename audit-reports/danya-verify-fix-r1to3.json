@@ -1,0 +1,966 @@
+[
+{
+"id": "475QvJRimkI#250",
+"idea": "The breakthrough came on the f-file and kingside, then the king fell",
+"fen": "3kr3/ppqnn2p/2pNQRp1/8/4P3/2PB4/PP4P1/7K b - - 0 26",
+"moves": null,
+"computer": "gameArcSteps",
+"said": [
+"The breakthrough came on the f-file, on the kingside, with Rxf6: from there you stayed ahead and won a piece."
+],
+"label": "partial",
+"why": "States c4 drove the bishop back and is fixed, but not that provoking ...c4 was Bd3's purpose."
+},
+{
+"id": "475QvJRimkI#200",
+"idea": "Black's dream: ...g5, ...h5, ...h4",
+"fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+"moves": null,
+"computer": "planIdeas",
+"said": [
+"Their hope is a pawn storm at your king on h1: …h5, …g5 and …h4.",
+"Their hope is a pawn storm at your king on h1: …h5, …g5 and …h4."
+],
+"label": "partial",
+"why": "Names the f-file kingside breakthrough with Rxf6 but ends on winning a piece, not on the king falling."
+},
+{
+"id": "2Mys0GRUgM4#7",
+"idea": "Treat it like a normal King's Indian, not as a special case",
+"fen": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
+"moves": null,
+"computer": "planIdeas",
+"said": [
+"Their last move only changes the move order: after f3 and …d6 this is the King's Indian Defense: Sämisch Variation, Normal Defense, so play it as the normal line.",
+"Their last move only changes the move order: after f3 and …d6 this is the King's Indian Defense: Sämisch Variation, Normal Defense, so play it as the normal line."
+],
+"label": "partial",
+"why": "Lists ...d6, ...c6 and ...Nc6; the idea's ...e5 and ...d5 are missing."
+},
+{
+"id": "475QvJRimkI#173",
+"idea": "Black took on f3 fearing Nh4-f5 and Bg5 plus Nh4 against f6",
+"fen": "r2qk2r/pp1nbppp/2p2n2/4p1Bb/2BPP3/2P2N2/PP4PP/RN1Q1RK1 w kq - 3 10",
+"moves": null,
+"computer": "purposeIdeas",
+"said": [
+"…Bxf3 removes your knight before it can come h4 and f5, next to their king on e8.",
+"…Bxf3 removes your knight before it can come h4 and f5, next to their king on e8."
+],
+"label": "partial",
+"why": "Says a line locking the centre teaches closed positions, but claims pawns on e5/e6 that are not on this board and drops the point that a sharp line does this."
+},
+{
+"id": "475QvJRimkI#191",
+"idea": "After ...Re7, ...h5 might limit losses but is ugly",
+"fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
+"moves": null,
+"computer": "purposeIdeas",
+"said": [
+"…h5 is about as good as …Kb8, but it leaves their pawn on g6 with no pawn to guard it.",
+"…h5 is about as good as …Kb8, but it leaves their pawn on g6 with no pawn to guard it."
+],
+"label": "partial",
+"why": "Gives the Nh4-f5 fear only; the Bg5 plus pressure on f6 half is missing."
+},
+{
+"id": "475QvJRimkI#112",
+"idea": "A very complicated position: worth a long think",
+"fen": "2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 11 16",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"Be3, Bd2, Raf1, b4 and a4 all score about the same, but six captures are on the board for the two sides: a complicated position, worth a long think before you commit.",
+"Be3, Bd2, Raf1, b4 and a4 all score about the same, but six captures are on the board for the two sides: a complicated position, worth a long think before you commit."
+],
+"label": "partial",
+"why": "Notes ...h5 weakens g6 and is about level with ...Kb8, but not that it only limits losses in a bad position."
+},
+{
+"id": "26ZXZEiudhA#68",
+"idea": "Either rook capture is fine; it does not matter",
+"fen": "r2rk3/2pR2pp/pp6/3nNpNb/P1BP1P2/1P5P/2P2P2/R5K1 w - - 7 30",
+"moves": null,
+"computer": "evalWords",
+"said": [
+"The choice hardly mattered here: Bxd5, Rxg7, Rxd5 and Rxd8+ are about equally good.",
+"The choice hardly mattered here: Bxd5, Rxg7, Rxd5 and Rxd8+ are about equally good."
+],
+"label": "partial",
+"why": "Says Rfe8 is one of several equal moves; misses h6 as an option and the open-file reason for Rfe8."
+},
+{
+"id": "2Mys0GRUgM4#43",
+"idea": "Nxd6 was equally possible; the choice does not matter",
+"fen": "r2q1rk1/3b1pbp/2nQ1np1/pN2p3/2P1P3/4BP2/PP4PP/2KR1BNR b - - 0 12",
+"moves": null,
+"computer": "evalWords",
+"said": [
+"The choice hardly mattered here: Qxd6, Kb1 and Ne2 are about equally good.",
+"The choice hardly mattered here: Qxd6, Kb1 and Ne2 are about equally good."
+],
+"label": "partial",
+"why": "Gives a discovered attack after the king steps away, not that the f6 bishop covers c3 so the rook cannot be taken."
+},
+{
+"id": "2Mys0GRUgM4#89",
+"idea": "Many wins exist; pick the simplest under time pressure",
+"fen": "1r4k1/7p/2q3p1/4PP2/p1Pp4/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 31",
+"moves": null,
+"computer": "evalWords",
+"said": [
+"The choice hardly mattered here: …h6 and four other moves are about equally good, …gxf5, …Qc5 and …Qd7 the closest.",
+"The choice hardly mattered here: …h6 and four other moves are about equally good, …gxf5, …Qc5 and …Qd7 the closest."
+],
+"label": "partial",
+"why": "Says several moves are equal but never names Nxd6 as the alternative recapture."
+},
+{
+"id": "26ZXZEiudhA#52",
+"idea": "The h6 queen is nearly trapped",
+"fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
+"moves": null,
+"computer": "lineTactics",
+"said": [
+"Nine of their moves here run into g3, which traps their queen on f4: it is hit where it stands and has no safe square to go to.",
+"g3 traps their queen on f4: it is hit where it stands and has no safe square to go to.",
+"Nine of their moves here run into g3, which traps their queen on f4: it is hit where it stands and has no safe square to go to.",
+"g3 traps their queen on f4: it is hit where it stands and has no safe square to go to."
+],
+"label": "partial",
+"why": "Says many moves are equal; the advice to pick the simplest win under time pressure is missing."
+},
+{
+"id": "6si_sctYAS0#128",
+"idea": "Qe2 instead of Re1 was also winning",
+"fen": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16",
+"moves": null,
+"computer": "evalWords",
+"said": [
+"The choice hardly mattered here: Re1, Qe2, Na3 and Nbd2 are about equally good.",
+"The choice hardly mattered here: Re1, Qe2, Na3 and Nbd2 are about equally good."
+],
+"label": "partial",
+"why": "Says the queen gets trapped by g3, but on f4, not the h6 queen the idea is about, and as trapped rather than nearly trapped."
+},
+{
+"id": "26ZXZEiudhA#54",
+"idea": "...f5 does not parry White's threat",
+"fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
+"moves": null,
+"computer": "lineTactics",
+"said": [
+"Nine of their moves here run into g3, which traps their queen on f4: it is hit where it stands and has no safe square to go to.",
+"g3 traps their queen on f4: it is hit where it stands and has no safe square to go to.",
+"Nine of their moves here run into g3, which traps their queen on f4: it is hit where it stands and has no safe square to go to.",
+"g3 traps their queen on f4: it is hit where it stands and has no safe square to go to."
+],
+"label": "partial",
+"why": "Names the g3 queen trap but never says ...f5 specifically fails to stop it."
+},
+{
+"id": "lLkqjBOGgek#166",
+"idea": "Almost any kingside attacking move is good here",
+"fen": null,
+"moves": null,
+"computer": "evalWords",
+"said": [
+"The choice hardly mattered here: …a4 and four other moves are about equally good, …f4, …Rg6 and …Rf8 the closest.",
+"The choice hardly mattered here: …a4 and four other moves are about equally good, …f4, …Rg6 and …Rf8 the closest."
+],
+"label": "partial",
+"why": "Lists equal moves including a4, a queenside push; the kingside-attack point is not made."
+},
+{
+"id": "1671V8LrEwk#77",
+"idea": "At this level, stick to traditional, solid openings",
+"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"Bc4 is a fully respected master line: 19% of master games here choose it.",
+"Bc4 is a fully respected master line: 19% of master games here choose it."
+],
+"label": "none",
+"why": "Reports one move's master share; no advice to keep to traditional solid openings."
+},
+{
+"id": "1671V8LrEwk#86",
+"idea": "Speedrun premise: play traditional, old-school openings",
+"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"Nf3 is the main road: 92% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+"Nf3 is the main road: 92% of master games here go this way, so it is the solid, well-trodden line to learn first."
+],
+"label": "partial",
+"why": "Calls Nf3 the solid main road to learn first, but not the premise of playing traditional old-school openings."
+},
+{
+"id": "6si_sctYAS0#116",
+"idea": "With Bd7, queen and rook connect so axb5 no longer wins the rook",
+"fen": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn1P/2pP2P1/1P3N2/P1P1BP2/RNBQK2R b KQkq - 0 1",
+"moves": null,
+"computer": "lineTactics",
+"said": [
+"…Qb6 leaves their rook on a8 without a guard, so a4 wins it: if …a6, axb5, and taking back with …axb5 leaves it to Rxa8+.",
+"…Qb6 leaves their rook on a8 without a guard, so a4 wins it: if …a6, axb5, and taking back with …axb5 leaves it to Rxa8+."
+],
+"label": "partial",
+"why": "Says ...Qb6 would leave the a8 rook to a4/axb5; not that Bd7 connected queen and rook so axb5 no longer wins it."
+},
+{
+"id": "475QvJRimkI#221",
+"idea": "Black's last chance: ...Qc2 to stop Rd1",
+"fen": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/P5P1/1q3R1K b - - 2 33",
+"moves": null,
+"computer": "whyNotMove",
+"said": [
+"After …Qb2, your rook on f1 can come to d1, where it would hit their knight on d7."
+],
+"label": "partial",
+"why": "Says Rd1 is coming after ...Qb2 but not that ...Qc2 was the last chance to stop it."
+},
+{
+"id": "2Mys0GRUgM4#61",
+"idea": "…Bg5+ could cut the king off from the rook, making …Rd8 a pin",
+"fen": "2r2rk1/3Q1p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR w - - 1 17",
+"moves": null,
+"computer": "lineTactics",
+"said": [
+"After …Bg5+, Rd2 walks into a pin: their bishop on g5 pins your rook on d2 to your king on c1.",
+"After …Bg5+, Rd2 walks into a pin: their bishop on g5 pins your rook on d2 to your king on c1."
+],
+"label": "partial",
+"why": "Names Bg5+ and a pin of the rook on d2, but not the ...Rd8 d-file pin that cutting the king off from the rook sets up."
+},
+{
+"id": "26ZXZEiudhA#4",
+"idea": "Black intends ...Bg4 to pin the f3 knight and add pressure on d4",
+"fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
+"moves": null,
+"computer": "lineTactics",
+"said": [
+"h3 stops …Bg4, which would pin your knight on f3 to your queen on d1: the pawn on h3 would take the piece that lands there.",
+"h3 stops …Bg4, which would pin your knight on f3 to your queen on d1: the pawn on h3 would take the piece that lands there."
+],
+"label": "partial",
+"why": "Says ...Bg4 would pin the f3 knight; the extra pressure on d4 is missing."
+},
+{
+"id": "475QvJRimkI#143",
+"idea": "After ...Qb6 there is time to activate the bishop or play b4",
+"fen": "4kr2/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K b - - 4 28",
+"moves": null,
+"computer": "tryLines",
+"said": [
+"If …Qb6, it hits your pawn on b2 but threatens nothing serious, so you have time for b4."
+],
+"label": "partial",
+"why": "Says there is time for b4 but leaves out activating the bishop."
+},
+{
+"id": "6si_sctYAS0#130",
+"idea": "Black might try Nd8 to hold e6; then c3 and Nbd2",
+"fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+"moves": null,
+"computer": "tryLines",
+"said": [
+"…Nd8 guards their pawn on e6, which nothing guarded before; then c3 and Ba3 come."
+],
+"label": "partial",
+"why": "Gets ...Nd8 guarding e6, but the follow-up given is c3 and Ba3, not c3 and Nbd2."
+},
+{
+"id": "475QvJRimkI#118",
+"idea": "Making the opponent burn clock is good; both clocks low by move 18",
+"fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"Both of you are spending lots of time: by move 17 White has 7 minutes and Black 8 minutes of the 15 minutes. This may end in a time scramble: once the idea is clear, commit to the move.",
+"Both of you are spending lots of time: by move 17 White has 7 minutes and Black 8 minutes of the 15 minutes. This may end in a time scramble: once the idea is clear, commit to the move."
+],
+"label": "partial",
+"why": "Says both clocks are low and a scramble may come, but not that making the opponent burn clock is good."
+},
+{
+"id": "8O4UG9NtUoM#33",
+"idea": "Many people struggle in positions like this, even when a pawn up with a great position.",
+"fen": "r1b2rk1/pppn1pp1/3b1q1p/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"With a pawn more (seven pawns against six), your job is simple play: there is no need for anything fancy. Finish development first: your bishop on c1 still sits at home. A pawn won is no time to relax: keep checking each move before playing it.",
+"With a pawn more (seven pawns against six), your job is simple play: there is no need for anything fancy. Finish development first: your bishop on c1 still sits at home. A pawn won is no time to relax: keep checking each move before playing it."
+],
+"label": "partial",
+"why": "Gives the simple-play advice but not the point that many players struggle to convert such positions."
+},
+{
+"id": "8O4UG9NtUoM#106",
+"idea": "Restoring material balance is not the goal when you are winning.",
+"fen": "5rk1/5pp1/7p/4N3/1QpP2b1/3q4/P4PPP/R4RK1 b - - 2 22",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"This far ahead (a rook and a pawn), there is no need to hold every pawn: a pawn given back is fine when it buys activity or safety. Your pawn on d4 can go if that buys something important.",
+"This far ahead (a rook and a pawn), there is no need to hold every pawn: a pawn given back is fine when it buys activity or safety. Your pawn on d4 can go if that buys something important."
+],
+"label": "partial",
+"why": "Says a pawn may be given back, but not that getting material back is not the winning side's aim."
+},
+{
+"id": "91lZ8sfu-XU#45",
+"idea": "Opening up a clamped centre goes against the plan, since it gives the opponent more room to breathe.",
+"fen": "rn3rk1/pppq1ppp/3b1n2/3p1p2/3P4/1PPQPN2/P4PPP/RNB2RK1 b - - 0 9",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"The centre is locked, d4 against d5, so nothing opens soon and development need not be rushed. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c5 and f4 for you and c4 and e4 for them.",
+"The centre is locked, d4 against d5, so nothing opens soon and development need not be rushed. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c5 and f4 for you and c4 and e4 for them."
+],
+"label": "none",
+"why": "Says the play comes from pawn breaks for both sides; it never says opening the clamped centre goes against the plan."
+},
+{
+"id": "91lZ8sfu-XU#125",
+"idea": "White has to open the position as quickly as possible.",
+"fen": "rn2k2r/pppq1ppp/3b1n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB1K2R w KQkq - 4 8",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"The centre is locked, d4 against d5, so nothing opens soon and development need not be rushed. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c5 and f4 for you and c4 and e4 for them.",
+"The centre is locked, d4 against d5, so nothing opens soon and development need not be rushed. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c5 and f4 for you and c4 and e4 for them."
+],
+"label": "none",
+"why": "Says development need not be rushed and nothing opens soon, the opposite of White needing to open up fast."
+},
+{
+"id": "91lZ8sfu-XU#144",
+"idea": "White has to open things up rather than bring pieces into the centre slowly.",
+"fen": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/R4RK1 w - - 0 12",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"With d4 against d5 the centre is locked: the position stays closed, and there is time to bring the pieces out. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c5 and f4 for you and c4 for them.",
+"With d4 against d5 the centre is locked: the position stays closed, and there is time to bring the pieces out. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c5 and f4 for you and c4 for them."
+],
+"label": "none",
+"why": "Says there is time to bring pieces out, the opposite of the point that White must open things up rather than develop slowly."
+},
+{
+"id": "D7sbbap9lIc#122",
+"idea": "Once the win is in sight, you stop worrying about a few pawns and go straight for the win.",
+"fen": "6nk/2Q2pp1/p2N4/8/8/2KP4/PP5r/8 b - - 1 35",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"You are 4 points of material up, so a pawn given back is fine: winning material back is their goal, not yours. Your pawn on b2 can go if that buys something important.",
+"You are 4 points of material up, so a pawn given back is fine: winning material back is their goal, not yours. Your pawn on b2 can go if that buys something important."
+],
+"label": "partial",
+"why": "Says a pawn may be given back, but not the point of dropping pawn worries to go straight for the win."
+},
+{
+"id": "DqBi8Zt412s#158",
+"idea": "The better you get, the more you must break principles for concrete play.",
+"fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"With your king on e1 in check from their queen on e4, moving it gives castling up: in the opening a king move is played with a heavy heart, only for a concrete reason. A piece put in between on e3 and e2 would stay pinned on the e-file.",
+"With your king on e1 in check from their queen on e4, moving it gives castling up: in the opening a king move is played with a heavy heart, only for a concrete reason. A piece put in between on e3 and e2 would stay pinned on the e-file."
+],
+"label": "partial",
+"why": "Says a king move needs a concrete reason, but not the broader point that stronger players break principles more often."
+},
+{
+"id": "DqBi8Zt412s#180",
+"idea": "Keep nothing on the e-file except a rook.",
+"fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"Your king steps from e1 to d1 and gives up castling for good: in the opening a king move is played with a heavy heart, only for a concrete reason. A piece put in between on e3 and e2 would stay pinned on the e-file.",
+"Your king steps from e1 to d1 and gives up castling for good: in the opening a king move is played with a heavy heart, only for a concrete reason. A piece put in between on e3 and e2 would stay pinned on the e-file."
+],
+"label": "partial",
+"why": "Warns a blocker on e2/e3 stays pinned, but not the rule to keep nothing but a rook on the e-file."
+},
+{
+"id": "D7sbbap9lIc#31",
+"idea": "Build the intuition to pick a castling side within seconds.",
+"fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"Time to pick the side for your king on e1: Qd3, the engine's choice, prepares castling long while the other king has gone short. Castling long costs one move more, but that is not the real argument: what counts is which wing shelters the king better.",
+"Time to pick the side for your king on e1: Qd3, the engine's choice, prepares castling long while the other king has gone short. Castling long costs one move more, but that is not the real argument: what counts is which wing shelters the king better."
+],
+"label": "partial",
+"why": "Says it is time to pick a castling side and what decides it, but not the point of building intuition to decide in seconds."
+},
+{
+"id": "DqBi8Zt412s#96",
+"idea": "Consider where Black will put his queen before choosing.",
+"fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"Your bishop on d3 hits their queen on e4. The first question is whether to react at all: the engine's best, d4, leaves it there, and it makes a threat of its own on your queen on c3.",
+"Your bishop on d3 hits their queen on e4. The first question is whether to react at all: the engine's best, d4, leaves it there, and it makes a threat of its own on your queen on c3."
+],
+"label": "none",
+"why": "Asks whether to react to the hit on the queen at all; the idea is to weigh where the opponent's queen will go before choosing."
+},
+{
+"id": "DqBi8Zt412s#171",
+"idea": "When this diagonal is open, always watch for Qa5-type ideas.",
+"fen": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"Count the queen's squares: their knight on c6 chases your queen on d4, and it has five safe squares. Queens in the centre are easier to trap than people expect.",
+"Count the queen's squares: their knight on c6 chases your queen on d4, and it has five safe squares. Queens in the centre are easier to trap than people expect."
+],
+"label": "none",
+"why": "Counts the queen's safe squares against a knight chase; nothing about watching the a5 diagonal for a queen check/fork."
+},
+{
+"id": "91lZ8sfu-XU#74",
+"idea": "He is not worried about a trade, though it would open the c-file.",
+"fen": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+"moves": null,
+"computer": "boardJudgements",
+"said": [
+"The pawn trade on d5 (cxd5, then cxd5) is there for them to take, and it would open the c-file.",
+"The pawn trade on d5 (cxd5, then cxd5) is there for them to take, and it would open the c-file."
+],
+"label": "partial",
+"why": "Says the d5 trade is available and would open the c-file, but not that he is unbothered by it."
+},
+{
+"id": "Mre1JH64oWs#33",
+"idea": "The knights should not stay where they are, and the bishop is blocked.",
+"fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+"moves": null,
+"computer": "boardJudgements",
+"said": [
+"Your bishop on c8 is blocked: your own pawn on b7 and knight on d7 stand on its diagonals, so it has no square to go to.",
+"Your bishop on c8 is blocked: your own pawn on b7 and knight on d7 stand on its diagonals, so it has no square to go to."
+],
+"label": "partial",
+"why": "Covers the blocked c8 bishop only; the knights needing new squares is missing."
+},
+{
+"id": "-FRuDd_oXz4#361",
+"idea": "It is not about the space advantage; it is about who has the easier plan.",
+"fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 w - - 2 12",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"With d5 against d6 the centre is locked: the position stays closed, and there is time to bring the pieces out. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c5 for you and c6 for them.",
+"With d5 against d6 the centre is locked: the position stays closed, and there is time to bring the pieces out. Each move counts for less in a closed centre, so many move orders work: the general plan matters more than each single move. The play comes from a pawn break: c5 for you and c6 for them."
+],
+"label": "partial",
+"why": "Says the plan matters more than single moves, but not that space is not the point and the question is who has the easier plan."
+},
+{
+"id": "0ipLPOAN_m8#423",
+"idea": "Calls this a small theme that keeps coming up.",
+"fen": "8/R6p/4k1p1/3p2P1/1p1PP2P/1r6/p1K5/8 b - - 2 50",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"Beside the passed pawn, not in front of it: your rook on a3 backs the pawn on b4 toward b1 without standing on b3. It is the technique for promoting a passed pawn.",
+"Beside the passed pawn, not in front of it: your rook on a3 backs the pawn on b4 toward b1 without standing on b3. It is the technique for promoting a passed pawn."
+],
+"label": "partial",
+"why": "Teaches the rook-beside-the-pawn technique but not that it is a recurring theme."
+},
+{
+"id": "0ipLPOAN_m8#33",
+"idea": "Says recapturing with the knight shows flexibility.",
+"fen": "r1bq1rk1/pppnppb1/3p1Bpp/8/2PP4/5NP1/PP2PPBP/RN1Q1RK1 b - - 0 8",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"Taking back on f6 with the knight keeps the pawn structure intact: the pawn from e7 would have left your doubled pawns.",
+"Taking back on f6 with the knight keeps the pawn structure intact: the pawn from e7 would have left your doubled pawns."
+],
+"label": "partial",
+"why": "Says the knight recapture keeps the structure intact; the point about flexibility is not made."
+},
+{
+"id": "-FRuDd_oXz4#146",
+"idea": "He notes that the clock shows only 48 seconds.",
+"fen": "5k2/p1p2r2/3pQ1Rp/2pP3r/2P2ppq/7N/P1P2P2/5K1R b - - 3 30",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"You are low on the clock, 56 seconds left: pick the simplest safe move and play fast; once the idea is clear, commit.",
+"You are low on the clock, 56 seconds left: pick the simplest safe move and play fast; once the idea is clear, commit."
+],
+"label": "partial",
+"why": "Gives 56 seconds on the clock, not the 48 the idea reports."
+},
+{
+"id": "1AMYr01rkHE#56",
+"idea": "Says the opponent is really good, so he has to speed up a little.",
+"fen": "r5k1/p2rn1bp/b1p1qpp1/P3p3/2pPP3/NpP1BN1P/1P3PP1/R1Q1R1K1 w - - 0 20",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"They play fast: about 5 seconds a move to your 9 seconds, and you have 2 minutes left to their 3 minutes. Speed up so you don't fall behind on the clock.",
+"They play fast: about 5 seconds a move to your 9 seconds, and you have 2 minutes left to their 3 minutes. Speed up so you don't fall behind on the clock."
+],
+"label": "partial",
+"why": "Says speed up because they play fast, not because the opponent is strong."
+},
+{
+"id": "-Y5bZoD6TM0#2",
+"idea": "Says Bb5+ is the Moscow variation, which chess.com labels the Canal Attack.",
+"fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+"moves": null,
+"computer": "openingAnnouncementForGame",
+"said": [
+"This game is the Sicilian Defense: Moscow Variation.",
+"This game is the Sicilian Defense: Moscow Variation."
+],
+"label": "partial",
+"why": "Names the Moscow Variation but not the Canal Attack label."
+},
+{
+"id": "-Y5bZoD6TM0#317",
+"idea": "Bxg4 sacrifices are futile here: Black has too few attackers and the White king is very safe.",
+"fen": "r3k2r/pppqbpp1/3pbn2/7p/3QP3/2N3PP/PPP2PBK/R1B2R2 w kq - 0 12",
+"moves": null,
+"computer": "whyNotMove",
+"said": [
+"…Bg4 fails: you play hxg4 and they answer Nxg4+ — you win a bishop for a pawn."
+],
+"label": "partial",
+"why": "Says ...Bg4 loses a bishop for a pawn, but not why: too few attackers against a safe king."
+},
+{
+"id": "0ipLPOAN_m8#78",
+"idea": "Says newer viewers would grab with Bxe3 to win rooks, but he chooses a King's Indian move instead.",
+"fen": "r4rk1/4ppb1/3p2pp/qb1P3P/1p2PNP1/2P5/P2Q1PB1/R3R1K1 b - - 0 24",
+"moves": null,
+"computer": "evalWords",
+"said": [
+"The choice hardly mattered here: …bxc3 and …Bxc3 are about equally good.",
+"The choice hardly mattered here: …bxc3 and …Bxc3 are about equally good."
+],
+"label": "none",
+"why": "Says ...bxc3 and ...Bxc3 are equal; nothing about Bxe3 to win rooks versus his King's Indian choice."
+},
+{
+"id": "0ipLPOAN_m8#335",
+"idea": "E6 is a very instructive square for the bishop to keep.",
+"fen": "r2q1rk1/pp2ppbp/2n1b1p1/3p4/3P4/2P1PNP1/P4PBP/R1BQ1RK1 b - - 4 13",
+"moves": null,
+"computer": "whyNotMove",
+"said": [
+"After …Bf5, Nh4 hits your bishop on f5, and they gain a tempo."
+],
+"label": "partial",
+"why": "Says ...Bf5 loses a tempo to Nh4, but not that e6 is the square the bishop should keep."
+},
+{
+"id": "1rcEbI44WqE#13",
+"idea": "Says White is behind in development, so the centre must be guarded very carefully.",
+"fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+"moves": null,
+"computer": "secondAttacker",
+"said": [
+"Now their knight and the queen on d8 both hit your pawn on d4. That's two attackers, and the queen on d1 guards it. They threaten to take on d4 and win a pawn.",
+"Now their knight and the queen on d8 both hit your pawn on d4. That's two attackers, and the queen on d1 guards it. They threaten to take on d4 and win a pawn."
+],
+"label": "partial",
+"why": "Names the double attack on d4 but not that White is behind in development."
+},
+{
+"id": "1rcEbI44WqE#94",
+"idea": "Says giving up the knight's outpost is acceptable because of the structure it saves.",
+"fen": "1nkr1r2/1pp1b1pp/4p3/2P5/3P4/4BNKP/P5P1/1R2R3 b - - 0 28",
+"moves": null,
+"computer": "computeMoveFundamentals",
+"said": [
+"You go Nxf3, which takes with the knight, not the pawn: taking with the pawn on g2 would give them f3 for good.",
+"You went for Nxf3, which takes with the knight, not the pawn: taking with the pawn on g2 would give them f3 for good."
+],
+"label": "partial",
+"why": "Says the knight takes to avoid giving up f3, but not that this concedes the knight's outpost and is worth it."
+},
+{
+"id": "-FRuDd_oXz4#266",
+"idea": "Black missed a very important attacking idea.",
+"fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+"moves": null,
+"computer": "perpetualCheck",
+"said": [
+"After …Re8 Ne2, their queen keeps checking from g5 and h4, and the engine's line ends in a draw by repeated checks.",
+"After …Re8 Ne2, their queen keeps checking from g5 and h4, and the engine's line ends in a draw by repeated checks."
+],
+"label": "partial",
+"why": "Gives a perpetual line but not that Black missed an important attacking idea."
+},
+{
+"id": "AtNlFBWBWPw#115",
+"idea": "The opponent's queenside pieces are still on their starting squares, and he is looking for a workaround.",
+"fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"Their knight on b8, bishop on c8, queen on d8 and rook on a8 are still on their starting squares, doing nothing: bring the idle pieces into the game. You have a lead in development. With the whole queenside still undeveloped, the open e-file is hard for them to hold.",
+"Their knight on b8, bishop on c8, queen on d8 and rook on a8 are still on their starting squares, doing nothing: bring the idle pieces into the game. You have a lead in development. With the whole queenside still undeveloped, the open e-file is hard for them to hold."
+],
+"label": "partial",
+"why": "Says bring the idle pieces in; the point of finding a workaround against the undeveloped queenside is missing."
+},
+{
+"id": "3XUh57mV8a8#82",
+"idea": "Black makes improving moves while the opponent is busy trading rooks.",
+"fen": "4r3/p1p2pk1/2pp3p/2b5/4r3/6B1/PPP2P1P/R3RK2 w - - 4 21",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"In an endgame, bringing the king up is the first improvement, and your king does it, from g8 to g7, closer to the centre.",
+"In an endgame, bringing the king up is the first improvement, and your king does it, from g8 to g7, closer to the centre."
+],
+"label": "partial",
+"why": "Says the king steps up as an improvement, but not that it happens while the opponent is busy trading rooks."
+},
+{
+"id": "358seoKegqA#55",
+"idea": "The opponent plays like a bullet game, a complete bluff.",
+"fen": "rn1qkb1r/pp1b2pp/4pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 9",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"They play fast, about 4 seconds a move against your 44 seconds: you are down to 11 minutes while they keep 16 minutes. Speed up a little before the clock becomes the problem.",
+"They answered at once, and you are 4 minutes behind on the clock: they play fast, so speed up so you don't fall behind.",
+"They play fast, about 4 seconds a move against your 44 seconds: you are down to 11 minutes while they keep 16 minutes. Speed up a little before the clock becomes the problem.",
+"They answered at once, and you are 4 minutes behind on the clock: they play fast, so speed up so you don't fall behind."
+],
+"label": "partial",
+"why": "Says they play fast, but not that it is bullet-speed bluffing."
+},
+{
+"id": "358seoKegqA#98",
+"idea": "The opponent is still playing instantly and not badly at all.",
+"fen": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"They answered at once, and you are 8 minutes behind on the clock: they play fast, so speed up so you don't fall behind.",
+"They answered at once, and you are 8 minutes behind on the clock: they play fast, so speed up so you don't fall behind."
+],
+"label": "partial",
+"why": "Says they answer at once, but not that they are playing well while doing it."
+},
+{
+"id": "AtNlFBWBWPw#38",
+"idea": "He says the opponent has castled and is playing fast.",
+"fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"They play fast: about 7 seconds a move to your 37 seconds, and you have 13 minutes left to their 15 minutes. Speed up so you don't fall behind on the clock.",
+"They play fast: about 7 seconds a move to your 37 seconds, and you have 13 minutes left to their 15 minutes. Speed up so you don't fall behind on the clock."
+],
+"label": "partial",
+"why": "Says they play fast; their having castled is not mentioned."
+},
+{
+"id": "358seoKegqA#70",
+"idea": "White should not allow Black to establish an outpost on d4.",
+"fen": "r2q1rk1/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 w - - 6 12",
+"moves": null,
+"computer": "squareReads",
+"said": [
+"d4 is an outpost for their knight on c6, one jump away: no pawn of yours can ever kick it, and their pawn on c5 backs it up. Your knight on f3 keeps watch on d4, but a trade there brings their pawn from c5 to d4 instead.",
+"d4 is an outpost for their knight on c6, one jump away: no pawn of yours can ever kick it, and their pawn on c5 backs it up. Your knight on f3 keeps watch on d4, but a trade there brings their pawn from c5 to d4 instead."
+],
+"label": "partial",
+"why": "Describes the d4 outpost, but not that White should not allow it."
+},
+{
+"id": "25w0mYsx_Lk#65",
+"idea": "Re1 harmoniously positions the rook, and it is oriented toward the future, though it may not come in handy.",
+"fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+"moves": null,
+"computer": "kingSiege",
+"said": [
+"The rook on e1 does little for now: your own pawn on e4 shuts the e-file in front of it.",
+"The rook on e1 does little for now: your own pawn on e4 shuts the e-file in front of it."
+],
+"label": "partial",
+"why": "Says the e1 rook does little now; its harmonious, future-minded placement is missing."
+},
+{
+"id": "358seoKegqA#287",
+"idea": "The semi-open f-file is the second factor behind the misjudgment.",
+"fen": "rn1qkb1r/pp1b2pp/4pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 9",
+"moves": null,
+"computer": "pawnBreak",
+"said": [
+"…fxe6 is a pawn break, and it half-opens the f-file for their rooks.",
+"…fxe6 is a pawn break, and it half-opens the f-file for their rooks."
+],
+"label": "partial",
+"why": "Says ...fxe6 half-opens the f-file, but not that this was a factor in the misjudgment."
+},
+{
+"id": "358seoKegqA#195",
+"idea": "Opponents who fall for pushing a pawn often leave the king exposed or allow a queen trade, and White would gain from a queen trade even at the cost of a pawn.",
+"fen": "3r2k1/pp4p1/4q2p/5R2/2P1p1P1/1P2Q3/P5KP/8 b - - 2 37",
+"moves": null,
+"computer": "detectCentralKingDanger",
+"said": [
+"With your king on g2 still in the middle, the queen trade is your friend: it takes their best attacker off the board. …Qb6 is on the board.",
+"With your king on g2 still in the middle, the queen trade is your friend: it takes their best attacker off the board. …Qb6 is on the board."
+],
+"label": "partial",
+"why": "Says the queen trade helps the side with the exposed king, but not that it is worth even a pawn."
+},
+{
+"id": "358seoKegqA#321",
+"idea": "He forgot that the rook can move onto a defended square.",
+"fen": "8/1p4p1/4k2p/P1P5/r4RP1/6K1/7P/8 b - - 0 45",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"Ra3+ is check: name the threat first — the check on your king on g3. Then ask whether you can cover the square in between: Rf3 blocks it.",
+"Ra3+ is check: name the threat first — the check on your king on g3. Then ask whether you can cover the square in between: Rf3 blocks it."
+],
+"label": "partial",
+"why": "Gives the Rf3 block to the check, but not the oversight that a rook can step onto a defended square."
+},
+{
+"id": "358seoKegqA#82",
+"idea": "Black's position leads to a trade of the dark-squared bishops, which White is not forced to enter.",
+"fen": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+"moves": null,
+"computer": "moveAspects",
+"said": [
+"You play Bxe7 — it trades bishops."
+],
+"label": "partial",
+"why": "Says Bxe7 trades bishops, but not that White was not forced into the trade."
+},
+{
+"id": "358seoKegqA#179",
+"idea": "He is surprised his opponent avoided a queen trade, and the game is pretty easy to control for White.",
+"fen": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
+"moves": null,
+"computer": "moveJob",
+"said": [
+"They go Qe5, which takes their queen out of reach of your queen.",
+"They went for Qe5, which takes their queen out of reach of your queen."
+],
+"label": "partial",
+"why": "Says the queen stepped out of reach, but not that the position is easy for White to control."
+},
+{
+"id": "3XUh57mV8a8#188",
+"idea": "b3 is possible for White, but the king march still wins.",
+"fen": "8/p1p2pk1/2pp1b1p/8/5P2/2P3B1/PP5P/4K3 b - - 0 25",
+"moves": null,
+"computer": "planIdeas",
+"said": [
+"In the ending the king is a fighting piece: …Kf5 brings your king toward the centre.",
+"A good plan for you: …Kf5 brings your king toward the centre, then …Ke4 brings your king toward the centre.",
+"With the queens off, the plan is activity: …Kf5 brings your king toward the centre.",
+"In the ending the king is a fighting piece: …Kf5 brings your king toward the centre.",
+"A good plan for you: …Kf5 brings your king toward the centre, then …Ke4 brings your king toward the centre.",
+"With the queens off, the plan is activity: …Kf5 brings your king toward the centre."
+],
+"label": "partial",
+"why": "Gives the king march to f5/e4, but not b3 as White's try or that the march still wins."
+},
+{
+"id": "3nyxVHwDCTY#4",
+"idea": "Nc3 is an anti-Sicilian move, though not necessarily.",
+"fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+"moves": null,
+"computer": "openingAnnouncementForGame",
+"said": [
+"This game is the Sicilian Defense: Closed, Traditional.",
+"This game is the Sicilian Defense: Closed, Traditional."
+],
+"label": "partial",
+"why": "Names the Closed Sicilian, not that Nc3 is an anti-Sicilian only arguably."
+},
+{
+"id": "3nyxVHwDCTY#85",
+"idea": "Black can still castle queenside, and if the d-file opens, the queen becomes a target.",
+"fen": "r3kb1r/1bqn1ppp/p4n2/3pp3/Ppp1P3/1B1P1NB1/1PP1NPPP/R2QK2R w KQkq - 0 14",
+"moves": null,
+"computer": "boardJudgements",
+"said": [
+"The pawn trade on e4 (dxe4, then dxe4) is there for you to take, and it would open the d-file.",
+"The pawn trade on e4 (dxe4, then dxe4) is there for you to take, and it would open the d-file."
+],
+"label": "partial",
+"why": "Says the e4 trade would open the d-file, but not queenside castling still being there or the queen becoming a target."
+},
+{
+"id": "3nyxVHwDCTY#94",
+"idea": "Black can grab the bishop, and he notes that d7 is protected.",
+"fen": "r3kb1r/1b1n1ppp/p4n2/4B3/Ppq1P3/5N2/1PP1NPPP/R2QK2R b KQkq - 0 16",
+"moves": null,
+"computer": "moveAspects",
+"said": [
+"You play Nxe5 — it trades the knight for the bishop.",
+"You played Nxe5 — it trades the knight for the bishop."
+],
+"label": "partial",
+"why": "Says Nxe5 takes the bishop; the note that d7 stays protected is missing."
+},
+{
+"id": "3nyxVHwDCTY#269",
+"idea": "If Black tries ...Qf6, White can take a rook.",
+"fen": "5r1k/pr2qp1p/np1ppNpQ/4P3/2Pp4/P7/1P3PPP/R1B2RK1 b - - 1 20",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"Qxf6 gives up your rook on f8 — their queen on h6 can take it — and the engine still rates the move best. Judge a sacrifice by the board, not because the move looks good.",
+"Qxf6 gives up your rook on f8 — their queen on h6 can take it — and the engine still rates the move best. Judge a sacrifice by the board, not because the move looks good."
+],
+"label": "partial",
+"why": "Says the queen on h6 can take f8 after ...Qxf6, but frames it as an acceptable sacrifice rather than a refutation (it is mate)."
+},
+{
+"id": "3nyxVHwDCTY#453",
+"idea": "White cannot keep its centre pawns protected, especially once the queens are off.",
+"fen": "r3qrk1/1p3pbp/3p1np1/3Ppb2/1PP5/pQ3NP1/Pn1N1PBP/B1R2RK1 w - - 5 19",
+"moves": null,
+"computer": "whyNotMove",
+"said": [
+"c5 leaves their pawn on d5 with no pawn to guard it."
+],
+"label": "partial",
+"why": "Notes d5 loses its pawn guard after c5, but not White's general inability to hold the centre pawns, especially without queens."
+},
+{
+"id": "AtNlFBWBWPw#42",
+"idea": "Otherwise one bishop takes the other, and the queen takes the place of White's bishop as an attacker.",
+"fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PPQ2PP/R3KBNR b KQ - 2 7",
+"moves": null,
+"computer": "boardPlanFacts",
+"said": [
+"The plan from here is to trade off their bishop on g7, the guard of their king on g8. Here's how: put your bishop on h6 to offer the trade: once their bishop on g7 is gone, the dark squares around their king lose their bishop, and your h-pawn can march to h5 to hit their pawn on g6.",
+"The plan from here is to trade off their bishop on g7, the guard of their king on g8. Here's how: put your bishop on h6 to offer the trade: once their bishop on g7 is gone, the dark squares around their king lose their bishop, and your h-pawn can march to h5 to hit their pawn on g6."
+],
+"label": "partial",
+"why": "Gives the Bh6 trade plan but not the queen recapturing on h6 to take over as attacker."
+},
+{
+"id": "AtNlFBWBWPw#85",
+"idea": "The centre has been opened and White has to pay attention to that.",
+"fen": "rnbq1rk1/pp3Pbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R b KQ - 0 12",
+"moves": null,
+"computer": "moveAspects",
+"said": [
+"You go exf7+, which opens the e-file, a road for the rooks from now on.",
+"You went for exf7+, which opens the e-file, a road for the rooks from now on."
+],
+"label": "partial",
+"why": "Says exf7+ opens the e-file for rooks, but not that White now has to watch the open centre."
+},
+{
+"id": "AtNlFBWBWPw#86",
+"idea": "The e-file is open and White's king is on the e-file, which he does not like.",
+"fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/R3KB1R w KQ - 0 13",
+"moves": null,
+"computer": "detectCentralKingDanger",
+"said": [
+"Castle first: as long as your king stands in the middle, …Qh4+ is a check they can give you, and castling long takes it away.",
+"Castle first: as long as your king stands in the middle, …Qh4+ is a check they can give you, and castling long takes it away."
+],
+"label": "partial",
+"why": "Warns about the king in the middle via ...Qh4+, not about the open e-file with the king on it."
+},
+{
+"id": "AtNlFBWBWPw#158",
+"idea": "Black will struggle to coordinate the remaining pieces in time to stop the coming assault.",
+"fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+"moves": null,
+"computer": "coordinationGap",
+"said": [
+"Your pieces work together: every one is guarded and in the game. Theirs are scattered: the bishop on g7 does next to nothing, and the queen on d8 and the bishop on e6 have no guard.",
+"Your pieces work together: every one is guarded and in the game. Theirs are scattered: the bishop on g7 does next to nothing, and the queen on d8 and the bishop on e6 have no guard."
+],
+"label": "partial",
+"why": "Says their pieces are scattered, but not that they cannot coordinate in time to stop the coming attack."
+},
+{
+"id": "AtNlFBWBWPw#212",
+"idea": "A rook trade is welcome; otherwise the rook must move back, which gives White time for the attack.",
+"fen": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+"moves": null,
+"computer": "buildReviewMoveTeachingFact",
+"said": [
+"You play Rd2 — it hits their rook on e2, and nothing guards it.",
+"You played Rd2 — it hits their rook on e2, and nothing guards it."
+],
+"label": "partial",
+"why": "Says Rd2 hits the loose e2 rook, but not that a trade is welcome or that retreating gives White time."
+},
+{
+"id": "AtNlFBWBWPw#231",
+"idea": "Up a knight and two pawns, the rest is easy, but endgame wins are where players slip.",
+"fen": "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPRr1PP/2K4R b - - 0 27",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"You are a piece and two pawns up: convert by trading pieces or by attack. Every trade of their rook on a8 and rook on e2 brings the win closer and takes the risk out. Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice.",
+"You are a piece and two pawns up: convert by trading pieces or by attack. Every trade of their rook on a8 and rook on e2 brings the win closer and takes the risk out. Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice."
+],
+"label": "partial",
+"why": "Gives the conversion advice but not that endgame wins are where players slip."
+},
+{
+"id": "AtNlFBWBWPw#233",
+"idea": "Players in this spot often do not know how to convert the advantage.",
+"fen": "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPK2PP/7R b - - 0 28",
+"moves": null,
+"computer": "situationLesson",
+"said": [
+"A piece and two pawns ahead, your way to win is to convert by trading pieces or by attack, not by grabbing more: their rook on a8 are the pieces to trade off. Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice.",
+"A piece and two pawns ahead, your way to win is to convert by trading pieces or by attack, not by grabbing more: their rook on a8 are the pieces to trade off. Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice."
+],
+"label": "partial",
+"why": "Gives the conversion advice but not that players often do not know how to convert."
+},
+{
+"id": "AtNlFBWBWPw#267",
+"idea": "The essentials are to create the passed pawn, then use the king and knight to support it.",
+"fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+"moves": null,
+"computer": "habitMoments",
+"said": [
+"This ending is won, so name your priorities and chart their order before you play: the passed pawn will come from your queenside majority, so bring your king and rooks in first and push the majority after. With the plan set in advance you can play quickly, trusting judgement over calculation.",
+"This ending is won, so name your priorities and chart their order before you play: the passed pawn will come from your queenside majority, so bring your king and rooks in first and push the majority after. With the plan set in advance you can play quickly, trusting judgement over calculation."
+],
+"label": "partial",
+"why": "Has the passed pawn from the majority, but brings king and rooks first, not the king and knight escorting the pawn."
+},
+{
+"id": "25w0mYsx_Lk#121",
+"idea": "That is a weakening move, but at least White is not susceptible to f4.",
+"fen": "r1b2rk1/ppp1qpb1/5n1p/4p1p1/2N1P3/2PB2B1/PP3PPP/R2Q1RK1 b - - 1 13",
+"moves": null,
+"computer": "breakNotReady",
+"said": [
+"Your f-pawn has no lever on f4: their pawns on e5 and g5 both cover it.",
+"Your f-pawn has no lever on f4: their pawns on e5 and g5 both cover it."
+],
+"label": "partial",
+"why": "Says White's f-pawn has no lever on f4, but not that the move was weakening."
+}
+]
