@@ -129,3 +129,17 @@ describe('a win back that still leaves the side behind (#54)', () => {
     expect(t.some((x) => /does not level the material/.test(x))).toBe(false);
   });
 });
+
+describe('nearly trapped because its own king has the retreat square (#285)', () => {
+  // 20…Re8 21.Nh3 Bg4: with the king on g2 the queen cannot drop back there.
+  const BEST: L = { moves: ['d3e2', 'e8e4', 'f3e4', 'h4g5', 'g2h2', 'g5h4'], cp: 0 };
+  const NH3: L = { moves: ['g1h3', 'c8g4', 'h3f4', 'g4f3', 'g2f3', 'e8e5', 'f1h1', 'h4f6'], cp: -424 };
+  it('king on g2: the queen has only f4, and g2 is named as the square its king takes', () => {
+    const t = said('r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21', [BEST, NH3]);
+    expect(t.some((x) => /^After Nh3 …Bg4, your queen on f3 is (nearly|almost) trapped.*f4.* Your own king stands on g2, the square the queen would otherwise drop back to\.$/.test(x))).toBe(true);
+  });
+  it('king on h2: no such sentence (g2 is free for the queen)', () => {
+    const t = said('r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2P1K/R4RN1 w - - 2 21', [{ moves: ['d3e2', 'e8e4'], cp: 0 }, { moves: ['g1h3', 'c8g4', 'f3g2', 'g4h3'], cp: -100 }]);
+    expect(t.some((x) => /own king stands on/.test(x))).toBe(false);
+  });
+});

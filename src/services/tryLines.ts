@@ -178,7 +178,9 @@ export type TryClaim =
   | { kind: 'guarded-square'; square: Square; guard: TryUnit; take: string }
   /** NEARLY TRAPPED: on a board of the line, a piece (not a pawn or king) hit by the other side, with exactly
    *  one square it can go to without being lost (`out`) (MMEL #39: "only h6 open"; Nd2 #78). */
-  | { kind: 'nearly-trapped'; unit: TryUnit; out: Square }
+  | { kind: 'nearly-trapped'; unit: TryUnit; out: Square;
+    /** its own king stands on a square next to it that the unit covers and nothing of theirs hits: the retreat its king takes away (mirror -FRuDd_oXz4 #285) */
+    kingOn?: Square }
   /** STEP ASIDE, THEN RUN (mirror -FRuDd_oXz4 #313): the try moves a piece off `square`, a square next to its own
    *  king, and the king steps there later in the line (`kingMove`) with enemy pieces (`danger`) bearing on the
    *  squares round it. `inCheck`: the try answers a check, the king had no square, and `square` is one now (#306). */
@@ -1580,7 +1582,9 @@ function nearlyTrappedRead(w: LineWalk): { claim: TryClaim; at: number } | null 
       if (mv.color === col || !b.attackers(u.square, other(col)).includes(mv.to as Square)) continue;
       const safe = safeSquaresOf(b, u.square, col);
       if (safe.length !== 1 || safe[0] === mv.to || (w.boards[0].get(u.square)?.type === u.piece && w.boards[0].get(u.square)?.color === col && was(w.boards[0], u.square)) || safeSquaresOf(w.boards[i - 1], u.square, col).length <= 1) continue;
-      return { claim: { kind: 'nearly-trapped', unit: u, out: safe[0] }, at: i - 1 };
+      const k = kingOf(b, col);
+      const kingOn = k && nextTo(k, u.square) && b.attackers(k, col).includes(u.square) && b.attackers(k, other(col)).length === 0 ? k : undefined;
+      return { claim: { kind: 'nearly-trapped', unit: u, out: safe[0], ...(kingOn ? { kingOn } : {}) }, at: i - 1 };
     }
   }
   return null;

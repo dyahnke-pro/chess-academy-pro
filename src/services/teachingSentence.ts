@@ -4087,7 +4087,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'nearly-trapped': return rotateStem([
       `${lead}, ${tryUnit(c.unit, student)} is nearly trapped: only ${c.out} is open.`,
       `${lead}, ${tryUnit(c.unit, student)} is almost trapped, with only ${c.out} left to go to.`,
-    ], stem);
+    ], stem) + (c.kingOn ? ` ${c.unit.color === student ? 'Your' : 'Their'} own king stands on ${c.kingOn}, the square the ${TRY_PIECE[c.unit.piece]} would otherwise drop back to.` : '');
     case 'count': {
       const n = (x: number): string => (x === 1 ? 'once' : x === 2 ? 'twice' : x === 3 ? 'three times' : `${x} times`);
       if (c.take) return rotateStem([
