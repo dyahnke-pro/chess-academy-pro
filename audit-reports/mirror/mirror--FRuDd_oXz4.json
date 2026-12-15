@@ -1156,6 +1156,453 @@
    "ply": 34,
    "verdict": "missing",
    "note": "habit: sharp positions are calculated move by move"
+  },
+  "95": {
+   "ply": 35,
+   "verdict": "whole",
+   "coach": {
+    "ply": 35,
+    "computer": "moveAspects",
+    "text": "You went for gxf4, which wins a knight for a pawn."
+   }
+  },
+  "97": {
+   "ply": 35,
+   "verdict": "whole",
+   "coach": {
+    "ply": 35,
+    "computer": "evalWords",
+    "text": "gxf4 is clearly the best move here. The next best, Rb1, gives up about a pawn."
+   }
+  },
+  "98": {
+   "ply": 35,
+   "verdict": "whole",
+   "coach": {
+    "ply": 35,
+    "computer": "moveAspects",
+    "text": "You went for gxf4, which wins a knight for a pawn."
+   }
+  },
+  "262": {
+   "ply": 35,
+   "verdict": "whole",
+   "coach": {
+    "ply": 35,
+    "computer": "moveAspects",
+    "text": "You went for gxf4, which wins a knight for a pawn."
+   }
+  },
+  "263": {
+   "ply": 38,
+   "verdict": "missing",
+   "note": "after …exf4 no bishop hangs any more (because it was traded on c5 first)"
+  },
+  "100": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": 39,
+    "computer": "computeMoveFundamentals",
+    "text": "You play Qf3 — it makes h3 safe for your knight on g1: it can develop there next."
+   }
+  },
+  "104": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …Bh3+ Nxh3, you win their bishop on h3 and come out 2 pawns' worth up."
+   }
+  },
+  "105": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …Bh3+ Nxh3, you win their bishop on h3 and come out 2 pawns' worth up."
+   }
+  },
+  "270": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Qxf4 is a safe grab: nothing in the line wins the pawn on f4 back."
+   }
+  },
+  "271": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Bh3+ is a real mistake: the engine prefers …f5. The answer is Nxh3, and the engine rates …Bh3+ far worse."
+   }
+  },
+  "109": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Qxf4 is a safe grab: nothing in the line wins the pawn on f4 back."
+   }
+  },
+  "106": {
+   "ply": 39,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Qg5+ is the engine's own choice here, and the game stays about level."
+   },
+   "note": "the coach's line meets …Qg5+ with Kh1; his Kh2 …Qh4+ Nh3 block is not said from this board"
+  },
+  "107": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Bg4 is a real mistake: the engine prefers …Re8. The answer is Qg2, and the engine rates …Bg4 about a pawn and a half worse."
+   }
+  },
+  "274": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Bg4 is a real mistake: the engine prefers …Re8. The answer is Qg2, and the engine rates …Bg4 about a pawn and a half worse."
+   }
+  },
+  "264": {
+   "ply": 39,
+   "verdict": "missing",
+   "note": "taking on c5 first won a tempo, used to bring the queen out"
+  },
+  "266": {
+   "ply": 39,
+   "verdict": "missing",
+   "note": "Black missed an attacking idea here (he names it later: …Re8)"
+  },
+  "272": {
+   "ply": 39,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Bh3+ is a real mistake: the engine prefers …f5. The answer is Nxh3, and the engine rates …Bh3+ far worse."
+   },
+   "note": "the knight on g1 does the defending; not drawn as a point"
+  },
+  "273": {
+   "ply": 39,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Qg5+ is the engine's own choice here, and the game stays about level."
+   },
+   "note": "Nh3 works because the queen on f3 guards it — not said"
+  },
+  "275": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…f3 hits your queen on g2, but Qg3 steps it to g3."
+   }
+  },
+  "276": {
+   "ply": 39,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "The plan on this board, starting with …Qxh5 Rg1: After …Qxh3+, Kxh3 wins the material back."
+   },
+   "note": "'they must trade on h3 because g7 is threatened with mate' not said"
+  },
+  "277": {
+   "ply": 39,
+   "verdict": "missing",
+   "note": "habit: such positions have to be calculated"
+  },
+  "278": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "After …Bg4 Nh3, the knight is on h3, where it hits their queen on g5 and their pawn on f4. Moving it also frees your rook on f1."
+   }
+  },
+  "279": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "lineCompare",
+    "text": "After f5 exf5 Rxf5 Bxf5 Bxf5, they give up a rook for a bishop. Re8 keeps it."
+   },
+   "note": "plus the probe's plan: …Re5 heads for g5"
+  },
+  "280": {
+   "ply": 39,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 40,
+    "computer": "lineCompare",
+    "text": "(same)"
+   },
+   "note": "'keep the bishop, it is a main attacker' not said"
+  },
+  "281": {
+   "ply": 39,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "After …Re8 Rfb1: their plan in the best line: …Re5 heads for g5, …Rg5 brings more force toward your king, then …Qh2 brings more force toward your king."
+   },
+   "note": "rook to g5 then the queen in: said; 'so you have to run with the king' not"
+  },
+  "283": {
+   "ply": 39,
+   "verdict": "missing",
+   "note": "your task: get the king off g2"
+  },
+  "284": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Nh3 …Bg4 Nxf4 …Bxf3+, they win your queen on f3 and come out 5 pawns' worth up."
+   }
+  },
+  "285": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "After …Bg4, your queen on f3 is almost trapped, with only f4 left to go to."
+   }
+  },
+  "286": {
+   "ply": 39,
+   "verdict": "wait-map",
+   "note": "probe returned nothing I have read yet"
+  },
+  "288": {
+   "ply": 39,
+   "verdict": "wait-map",
+   "note": "same"
+  },
+  "287": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Ke2 …Bg4 Qxg4 …Rxg4, they win your queen on g4 and come out 6 pawns' worth up."
+   }
+  },
+  "289": {
+   "ply": 39,
+   "verdict": "set-aside",
+   "why": "about finding engine moves"
+  },
+  "290": {
+   "ply": 39,
+   "verdict": "set-aside",
+   "why": "a prompt to compare"
+  },
+  "291": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If e5 …Bg4 Qxf4 …Re8 Ke1 …dxe5 Qg3 …Qxh5, they win back your pawn on h5. The engine still rates e5 fine: you get enough for it."
+   }
+  },
+  "292": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If e5, …Bg4 hits your units on h5 and f3 at once."
+   }
+  },
+  "293": {
+   "ply": 39,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Qxf4 …dxe5, taking back with Qxe5 drops your queen on e5 to …Rxe5."
+   },
+   "note": "'with the rook on c1 Qxf4 works' not said as such"
+  },
+  "294": {
+   "ply": 39,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Qxf4 …dxe5, taking back with Qxe5 drops your queen on e5 to …Rxe5."
+   },
+   "note": "same as #293"
+  },
+  "295": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Qxf4 …Be2+ Rxe2 …Qxf4, they win your queen on f4 and come out 5 pawns' worth up."
+   }
+  },
+  "296": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Qxf4 …Be2+ Rxe2 …Qxf4, they win your queen on f4 and come out 5 pawns' worth up."
+   }
+  },
+  "297": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …Be2+ Rxe2 …Qxf4, they win your queen on f4 and come out 6 pawns' worth up."
+   }
+  },
+  "299": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …Be2+ Rxe2 …Qxf4, they win your queen on f4 and come out 6 pawns' worth up."
+   }
+  },
+  "300": {
+   "ply": 39,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …Be2+ Rxe2 …Qxf4, they win your queen on f4 and come out 6 pawns' worth up."
+   },
+   "note": "only the rook capture is shown losing the queen; the king and bishop captures are not"
+  },
+  "301": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Nxe2 is a real mistake: the engine prefers Rxe2. The answer is …Qh3#, and Nxe2 loses by force."
+   }
+  },
+  "302": {
+   "ply": 39,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Qh3+ is a real mistake: the engine prefers …Qh1+. The answer is Ke1, and the engine rates …Qh3+ far worse."
+   },
+   "note": "Ke1 is the answer; 'the rook on e1 would take that square away' not said"
+  },
+  "304": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Nxe2 is the engine's own choice here, and you stay clearly better."
+   }
+  },
+  "305": {
+   "ply": 39,
+   "verdict": "corrected",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Qh1+ is the engine's own choice here, and you stay clearly better."
+   },
+   "note": "he says …Qh1+ loses; the engine has it as their best try and you clearly better"
+  },
+  "306": {
+   "ply": 39,
+   "verdict": "missing",
+   "note": "Ng1 gives the king e2"
+  },
+  "307": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …Rxg1+ Ke2 …Rxb1 Rxb1 …Qxb1, they come out 8 pawns' worth up."
+   }
+  },
+  "308": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …Rxg1+ Ke2 …Rxc1 Rxc1, taking back with …Qxc1 drops their queen on c1 to Qxc1."
+   }
+  },
+  "311": {
+   "ply": 39,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Rxg1+ is the engine's own choice here, and you stay clearly better."
+   }
+  },
+  "312": {
+   "ply": 39,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Nxe2 is the engine's own choice here, and you stay clearly better."
+   },
+   "note": "the summary reason for Rfc1 is not drawn together"
+  },
+  "313": {
+   "ply": 39,
+   "verdict": "missing",
+   "note": "principle: step the rook aside first, then run with the king"
+  },
+  "314": {
+   "ply": 39,
+   "verdict": "missing",
+   "note": "habit: tactics turn on small details deep in a line"
+  },
+  "315": {
+   "ply": 39,
+   "verdict": "missing",
+   "note": "habit: train calculation"
   }
  }
 }

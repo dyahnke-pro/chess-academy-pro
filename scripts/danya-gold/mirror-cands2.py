@@ -29,10 +29,13 @@ def pool(p):
     return out
 ideas=[(i,it) for i,it in gold.items() if it.get('boardKind')=='game' and it.get('boardPly') is not None and lo<=it['boardPly']<=hi]
 ideas.sort(key=lambda x:(x[1]['boardPly'],x[1]['t']))
+PROBE={json.loads(l)['id']:json.loads(l) for l in open(R+f'audit-reports/mirror/probe-{V}.jsonl')}
 for i,it in ideas:
     p=it['boardPly']; P=pool(p); ti=toks(it['idea']+' '+' '.join(it.get('moves') or [])+' '+' '.join(it.get('squares') or []))
     sc=sorted(((len(ti&toks(t)),t,m) for t,m in P.items()),key=lambda x:-x[0])[:TOP]
     r0=rows.get(p); r1=rows.get(p+1)
     print(f"\n#{i} ply{p} (after {r0['san'] if r0 else 'start'}; next {r1['san'] if r1 else '-'}) t={int(it['t'])} [{it['kind']}/{it['about']}] moves={it.get('moves')}\n  HIS: {it['idea']}  LINE={' '.join(it.get('line') or [])}")
+    if i in PROBE:
+        for x in PROBE[i]['said'][:9]: print(f"   PROBE[{x['kind']}] {x['text'][:230]}")
     for s,t,m in sc:
         if s>0: print(f"   ({s}) p{m[0]} {m[1]} [{m[2]}] {t[:300]}")
