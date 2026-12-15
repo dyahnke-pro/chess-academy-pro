@@ -1,0 +1,4418 @@
+[
+{
+"id": "J4WzTSR3hmo#26",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 5,
+"idea": "After Bb5, d5 attacks the knight on c6, which is pinned to the king, so Black has to answer with Bd7 to unpin it.",
+"nearest": "tryLines: After d5 …Ne5 Bb5+ …Bd7 dxe6 …fxe6 Nd4: their plan in the best line: …c6 hits your bishop on b5 and takes d5 from your knight, then after Ba4, …b5 hits your bishop on a4."
+},
+{
+"id": "-Y5bZoD6TM0#204",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "Says after Nf6 and Re1, Black can safely play e6.",
+"nearest": "tryLines: After Nc3 …Nf6 e5 …dxe5 Nxe5 …e6: your plan in the best line: Re1 puts a rook on the half-open e-file and faces their king on e8 down the file, ready for when it opens, then d4 strikes at their pawn on c5."
+},
+{
+"id": "-Y5bZoD6TM0#368",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "After Bg4, h3 answers, and a pawn push to g4 kicks the bishop to a passive square.",
+"nearest": "tryLines: After a3 …O-O: your plan in the best line: O-O puts your king in safety, b4 opens b2 for your bishop on c1 and takes a5 from their knight, then after …Bg4, h3 hits their bishop on g4."
+},
+{
+"id": "-Y5bZoD6TM0#63",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "Says a6 forces White's bishop back to c4.",
+"nearest": "tryLines: After O-O …h6: their plan in the best line: …Rd8 puts a rook on the half-open d-file and faces your queen on d1 down the file, ready for when it opens, …a6 hits your bishop on b5, then after Bc4, …Nxc4 takes your bishop on c4."
+},
+{
+"id": "1671V8LrEwk#71",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "Bxb4 Nxb4 Bxf7+ Kxf7 Qb3+ regains the knight",
+"nearest": "tryLines: After Bxf7+ …Kxf7: a race: they need two moves to finish developing, you need two moves, and they are on move, so they strike first: Qb3+."
+},
+{
+"id": "1AMYr01rkHE#133",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "Says Nf6 would drop the e5 pawn and cut into his control of d4, so the knight goes to e7.",
+"nearest": "tryLines: After …a5 d3: your plan in the best line: …e5 takes d4 from their knight, …b6 opens b7 for your bishop on c8 and backs your pawn on a5, then …Ne7 develops."
+},
+{
+"id": "1AMYr01rkHE#77",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "Says Bh6 brings the bishop into play, but it was not great because of Be3.",
+"nearest": "tryLines: If …Bh6, Be3 hits your bishop on h6."
+},
+{
+"id": "3nyxVHwDCTY#322",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "Bf5 would force the rook back to a1 and so offer a draw, but the bishop on f5 would be misplaced, because e4 comes with tempo and the knight from f3 can jump to d4 to harass it.",
+"nearest": "habitMoments: After Bf5, e4 hits the bishop on f5, but Ra1 is better by about two pawns. A move is not good just because it comes with tempo — check the specifics."
+},
+{
+"id": "3nyxVHwDCTY#342",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "If White plays h3, Black answers Nxf2 and then Qb6 with check.",
+"nearest": "whyNotMove: h3 does nothing against the threat: their pawn on f2 was already hanging, and …Nxf2 takes it."
+},
+{
+"id": "3nyxVHwDCTY#438",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "Once the bishop reaches f5, White can aim a knight at d4.",
+"nearest": "tryLines: After …Re8 h3: your plan in the best line: …Bf5 hits their rook on b1 and centralises on f5, …e5 takes d4 from their knight, then after dxe6, …Bxe6 takes their pawn on e6."
+},
+{
+"id": "3nyxVHwDCTY#87",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "If White drops the bishop back, the simple reply is the capture on c4, though he has an alternative.",
+"nearest": "tryLines: After dxc4 …dxc4 Ba2 …Nxe4 O-O: your plan in the best line: …Be7 develops, then …b3 hits their bishop on a2."
+},
+{
+"id": "3nyxVHwDCTY#88",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "His alternative line, with the bishop back to a2 and a knight capture on e4, would have won the game.",
+"nearest": "tryLines: dxc4 …dxc4 Ba2 …Nxe4 wins their pawn on e4 for you. The engine still rates dxc4 fine: they get enough for it."
+},
+{
+"id": "DqBi8Zt412s#30",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "Qd4 is often a poor move in these positions, because of Qe7.",
+"nearest": "tryLines: After Qd4 …Qe7: their plan in the best line: after Bf4, …Ng6 hits your bishop on f4, …Nf6 develops, then …Bc5 hits your queen on d4 and drops back."
+},
+{
+"id": "HvrXmUORIcQ#62",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "White's Qd3 stops b6, because Nxc6 and then Bb5 would work against it.",
+"nearest": "tryLines: After …Qxc6 Qd3: your plan in the best line: …a6 takes b5 from their bishop, …b6 opens b7 for your bishop on c8, then …Bb7 develops."
+},
+{
+"id": "J4WzTSR3hmo#52",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "Stopping Black from castling reveals two checks on the e-file: rook to e1 and queen to e2.",
+"nearest": "tryLines: After Re1+ …Be7 Bxd7+ …Qxd7 a3: your plan in the best line: after …Na6, Qe2 hits their knight on a6 and faces their king on e8 down the file, ready for when it opens, b4 opens b2 for your bishop on c1, then b5 takes c6 from their knight."
+},
+{
+"id": "J4WzTSR3hmo#8",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 4,
+"idea": "Knight to f3 is the simplest way to keep developing; d5 or e5 can wait.",
+"nearest": "tryLines: After Nc3 …d6 Nf3 …Nf6 h3 …d5 e5 …Ne4, the knight is on e4, where it hits your knight on c3 and eyes d2, a hole no pawn can cover. Moving it also frees their queen on d8."
+},
+{
+"id": "-Y5bZoD6TM0#102",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says a6 aims to grab the bishop pair by compelling White to take on d7.",
+"nearest": "tryLines: After …a6 Bxd7+ …Bxd7 dxc5 …dxc5 Nc3: your plan in the best line: Ne5 brings more force toward their king and centralises on e5, then after …Qc7, Qxd7+ takes their bishop on d7 and hits their queen on c7."
+},
+{
+"id": "-Y5bZoD6TM0#115",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says with Nf6 and Nc3 included, White taking on d4 makes little sense.",
+"nearest": "whyNotMove: …Nf6 does nothing against the threat: their pawn on d4 was already hanging, and Qxd4 takes it. The engine prefers …dxc3."
+},
+{
+"id": "-Y5bZoD6TM0#195",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says White wants c3 and d4, a very hard idea to stop.",
+"nearest": "tryLines: After …e6 c3: their plan in the best line: …Be7 develops, after d4, …cxd4 takes your pawn on d4, then …b5 opens b7 for their bishop on c8 and takes c4 from your bishop."
+},
+{
+"id": "-Y5bZoD6TM0#206",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says Black can keep developing with Bb7.",
+"nearest": "tryLines: After a4 …e6: their plan in the best line: …b6 opens b7 for their bishop on c8 and backs their pawn on c5, …Be7 develops, then …Bb7 develops."
+},
+{
+"id": "-Y5bZoD6TM0#207",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says White's e5 push is no worry, since without a light bishop on d3 there is no battery against h7.",
+"nearest": "tryLines: After Qe2 …e5: your plan in the best line: Bc4 gets more active and centralises on c4, a4 stops their pawn coming to b5, then d3 backs your pawn on e4."
+},
+{
+"id": "-Y5bZoD6TM0#21",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says Nf6 comes first, waiting to see White's plan before playing a6.",
+"nearest": "tryLines: After …Nf6 a4: their plan in the best line: …a6 hits your bishop on b5, …e6 takes d5 from your knight, then …Be7 develops."
+},
+{
+"id": "-Y5bZoD6TM0#213",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says e6 and b5 beat White to the punch, so if c3 comes the bishop fianchettoes in time.",
+"nearest": "tryLines: After h3 …e6: their plan in the best line: …Be7 develops, …b5 opens b7 for their bishop on c8 and takes a4 from your bishop, then …Bb7 develops."
+},
+{
+"id": "-Y5bZoD6TM0#226",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says the correct move for White was simply to castle, and then Black pushes a6, a trade happens, and Black plants the bishop.",
+"nearest": "tryLines: After O-O …a6 Bxd7 …Bxd7 Qe2: Improve your pieces, one by one: Rae1 puts a rook on the half-open e-file and faces their queen on e7 down the file, ready for when it opens, then Qe5 aims at their pawn on g7 in front of their king, brings more force toward their king and centralises on e5."
+},
+{
+"id": "-Y5bZoD6TM0#240",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says taking on c4 and then playing f5 after Qg5 is also incorrect.",
+"nearest": "tryLines: After …f5 Qg5 …Qb4+ Nd2 …Nxc4 dxc4 …Qxb2 O-O: their bishop on c8 is still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing."
+},
+{
+"id": "-Y5bZoD6TM0#302",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Be6 invites the tempting reply d4.",
+"nearest": "tryLines: If …Be6, it hits your pawn on a2 but threatens nothing serious, so you have time for d4."
+},
+{
+"id": "-Y5bZoD6TM0#304",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Bg4 is a nasty reply to d4, even at the cost of a tempo, to force White to close the centre with d5.",
+"nearest": "tryLines: After a4 …Qd7: your plan in the best line: d4 strikes at their pawn on e5, then d5 hits their knight on c6 and takes e6 from their bishop."
+},
+{
+"id": "-Y5bZoD6TM0#324",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Qd3 keeps c4 protected.",
+"nearest": "tryLines: …c4 hits your queen on d3, but Qe2 steps it to e2."
+},
+{
+"id": "-Y5bZoD6TM0#335",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "A Ng4 check against White's king on h2 can arrive suddenly.",
+"nearest": "tryLines: After Qd4 …Qe5 Qxe5 …dxe5 Be3 …Ng4+, the knight is on g4, where it hits your bishop on e3 and eyes f2, a hole no pawn can cover."
+},
+{
+"id": "-Y5bZoD6TM0#343",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says White can take on g4 as long as g1 is not controlled.",
+"nearest": "tryLines: After …Bxg5 Qxg5: their plan in the best line: …f6 hits your queen on g5, …hxg4+ takes your pawn on g4, then after Kg1, …Qe3+ brings more force toward your king."
+},
+{
+"id": "-Y5bZoD6TM0#351",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Qc8 defends b7, a simpler way to hold than allowing Rxb7.",
+"nearest": "whyNotMove: …Qc8 runs into Rxb7+, a check that also hits their pawn on f7, which nothing guards."
+},
+{
+"id": "-Y5bZoD6TM0#41",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says Black now threatens to take the knight on e5.",
+"nearest": "whyNotMove: Nxe5 runs into …Ng4, which hits your knight on e5, so they gain a tempo. The engine prefers Nxf8."
+},
+{
+"id": "-Y5bZoD6TM0#64",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says Black could then trade on c4 and wreck White's queenside pawn structure.",
+"nearest": "tryLines: After O-O …h6: their plan in the best line: …Rd8 puts a rook on the half-open d-file and faces your queen on d1 down the file, ready for when it opens, …a6 hits your bishop on b5, then after Bc4, …Nxc4 takes your bishop on c4."
+},
+{
+"id": "-Y5bZoD6TM0#68",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says f5 can be met by Qg5, so f5 is not the answer.",
+"nearest": "tryLines: If …f5, their pawn on e6 has no pawn left to guard it, but nothing wins it at once: Qg5 comes instead."
+},
+{
+"id": "1671V8LrEwk#51",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Plan: queenside expansion with c5 then d4 for a passed pawn",
+"nearest": "tryLines: After Qd1 …c5: your plan in the best line: …Rad8 faces their queen on d1 down the file, ready for when it opens, …d4 strikes at their pawn on c3, then after cxd4, …Rxd4 takes their pawn on d4 and hits their queen on d1."
+},
+{
+"id": "1671V8LrEwk#53",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Qxc3 would allow Rec1 hitting c7 and give White activity",
+"nearest": "tryLines: If Rec1 …Qxa3 Rxc7, …Qd6 hits their units on c7 and h2 at once."
+},
+{
+"id": "1AMYr01rkHE#12",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Gives the second reason for ...Ne7: it keeps ...f5 available later.",
+"nearest": "tryLines: After d4 …fxe4, the pawn has left f5, so your bishop on c8 and your knight on e7 can use that square."
+},
+{
+"id": "1AMYr01rkHE#140",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says he played f6 to defend the e5 pawn.",
+"nearest": "buildReviewMoveTeachingFact: You play f6 — it guards the pawn on e5, which their knight attacks."
+},
+{
+"id": "1AMYr01rkHE#150",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Black's b4 would be met by cxb4, so he chose queen e6 instead.",
+"nearest": "tryLines: After …Qe6 Nb2 …cxb4 cxb4 …c5: their bishop on c1 is still at home and their rooks are not connected: you are ahead in development, so strike before they finish developing."
+},
+{
+"id": "1AMYr01rkHE#167",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says he does not want to capture on d4, because that opens the c-file for White's queen.",
+"nearest": "tryLines: If …cxd4 cxd4, taking back with …Rxd4 drops your rook on d4 to Bxd4."
+},
+{
+"id": "1AMYr01rkHE#184",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says his rook on d3 is strong, and he now starts improving his other pieces.",
+"nearest": "whyNotMove: Rd3 leaves their rook on d3 to be taken: …cxd3 wins it."
+},
+{
+"id": "1AMYr01rkHE#197",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Ng5 was meant as a prophylactic move to stop White's knight coming to f2.",
+"nearest": "tryLines: After …Ng5 Nf2 …Ne6 Nxd3 …cxd3 Nd2, the knight is on d2, where it hits your pawn on b3. Moving it also frees their queen on e1."
+},
+{
+"id": "1AMYr01rkHE#218",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Qf6 was a very good move: it ties White's piece to one diagonal, since moving it allows mate.",
+"nearest": "tryLines: After …Qf6 Bxf4 …exf4, the pawn has left e5, so your queen on f6 can use that square."
+},
+{
+"id": "1AMYr01rkHE#40",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says ...b4 would have been bad earlier, because White had a nasty check on b3.",
+"nearest": "whyNotMove: If Nc2, …b3 answers it: your pawn steps from b4 to b3, and from b3 it hits their knight on c2."
+},
+{
+"id": "1AMYr01rkHE#69",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says ...Nf7 opens up the rook so the rooks can add pressure.",
+"nearest": "tryLines: After …Nf7 Qe1 …Qe8 Rad1 …exd4, the pawn has left e5, so your queen on e8 and your knight on f7 can use that square."
+},
+{
+"id": "1AMYr01rkHE#74",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Says the d4 square is now the key, and that Black takes the rook.",
+"nearest": "tryLines: After Qxd2 …Rxd2: your plan in the best line: after Nxd2, …Bh6 develops and hits their knight on d2, then …c5 takes d4 from their bishop."
+},
+{
+"id": "26ZXZEiudhA#106",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "White's knight eyes g5 and the weak e6 square",
+"nearest": "tryLines: After …Bd7 Neg5, the knight is on g5, where it hits their rook on f7 and eyes e6, a hole no pawn can cover."
+},
+{
+"id": "26ZXZEiudhA#108",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "...d5 grabs the centre and drives the knight from e4 for good",
+"nearest": "tryLines: After …Nc6 d5: their plan in the best line: …Ne5 brings more force toward your king, offers the trade of knights on f3 and centralises on e5, after Nxe5, …dxe5 takes your knight on e5, then …Bf5 develops and hits your knight on e4."
+},
+{
+"id": "26ZXZEiudhA#111",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Develop ...Nc6 and bring the queen to guard e5 more",
+"nearest": "moveJob: They go Nc6, which prepares e5: after it, their pawn can come to e5 and hold there."
+},
+{
+"id": "26ZXZEiudhA#113",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "After ...Qd6, ...b6 evicts the knight since d3 is covered",
+"nearest": "tryLines: After O-O …b6: their plan in the best line: …Bf5 develops and hits your queen on d3, then …Rf8 puts a rook on the half-open f-file."
+},
+{
+"id": "26ZXZEiudhA#118",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Push ...a4-a3, drive the knight to a1, and lift the rook via a5-b5",
+"nearest": "tryLines: After …a5 Ne5 …a4 Qxf4 …axb3 Nd3 …bxa2 Qxd6 …exd6 Kc2: their queenside majority, five pawns against three, is the plan. …a1=N+ pushes for a passed pawn."
+},
+{
+"id": "26ZXZEiudhA#120",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Taking with the knight works: ...Nd3+ wins the queen if Qxf4",
+"nearest": "tryLines: After …a4 Qxf4: your plan in the best line: Nd3 drops back, Qxd6 takes their queen on d6 and hits their knight on c6, then Kc2 brings your king toward the centre."
+},
+{
+"id": "26ZXZEiudhA#141",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Vs Bd3, take on e4, then ...Nd7-c5 hits the pawn; Black fine",
+"nearest": "tryLines: After Bd3 …dxe4 Bxe4 …c5 dxc5 …Qxd1+ Kxd1 …Nd7 Be3 …Bxb2 Rb1: With the queens off, the plan is activity: Kd2 brings your king toward the centre and Re1 puts a rook on the half-open e-file."
+},
+{
+"id": "26ZXZEiudhA#147",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "...Qd6 controls e5 and stops Bf4, which would give two pieces for a rook",
+"nearest": "tryLines: After …Qd6 Qe3: your plan in the best line: Ne5 brings more force toward their king, offers the trade of knights on c6 and centralises on e5, Ncd3 hits their rook on f4 and drops back, then O-O-O puts your king in safety."
+},
+{
+"id": "26ZXZEiudhA#32",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Re1 x-rays the black queen on e7",
+"nearest": "tryLines: After Bxe7 …Qxe7: your plan in the best line: c3 backs your pawn on d4 and takes b4 from their knight, Re1 puts a rook on the half-open e-file and faces their queen on e7 down the file, ready for when it opens, then Ng3 gets more active."
+},
+{
+"id": "26ZXZEiudhA#72",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "After Bb3 ...Na5 the bishop must move and then ...Qxb2 becomes a problem; b3 avoids both",
+"nearest": "kingSiege: Their …Na5 hits your bishop on c4. Keep the bishop: on d3 or a2 the knight cannot take it, while on b3 it trades itself for your bishop."
+},
+{
+"id": "26ZXZEiudhA#79",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Recap: develop, stop Black's ideas with h3 and a4, secure d4 with c3",
+"nearest": "tryLines: After …h6 Bd3: your plan in the best line: Nb5 hits their queen on d6, c3 backs your pawn on d4 and takes b4 from their knight, then O-O puts your king in safety."
+},
+{
+"id": "26ZXZEiudhA#85",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Nfe5 would leave the c4 bishop stranded against ...b5",
+"nearest": "whyNotMove: After …a5, your bishop on c4 can come to b5, where it would hit their bishop on d7."
+},
+{
+"id": "3nyxVHwDCTY#106",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "In his line White castles, Black takes on c2, White plays Re1, and Black takes on f2 with check, which removes the rook.",
+"nearest": "tryLines: Qxc2 wins your queen on c2 for them."
+},
+{
+"id": "3nyxVHwDCTY#136",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "After d4, if Black takes on d4, the queen takes back on d4.",
+"nearest": "tryLines: After …a6 Nc3: your plan in the best line: …d6 backs your pawn on c5 and takes e5 from their knight, after d4, …cxd4 takes their pawn on d4 and hits their knight on c3, then …g6 opens g7 for your bishop on f8 and takes f5 from their knight."
+},
+{
+"id": "3nyxVHwDCTY#16",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Knight on c3 is a little inferior to knight on f3.",
+"nearest": "tryLines: After Nf3 …Bxb5: your plan in the best line: …g6 opens g7 for your bishop on f8, …Bg7 develops, then after d4, …cxd4 takes their pawn on d4 and hits their knight on c3."
+},
+{
+"id": "3nyxVHwDCTY#17",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "White does not have the typical plan of c3 followed by d4.",
+"nearest": "tryLines: After …Nc6 Nge2: your plan in the best line: …Nf6 develops, after d4, …cxd4 takes their pawn on d4 and hits their knight on c3, then …Bd7 develops."
+},
+{
+"id": "3nyxVHwDCTY#177",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "After the opponent plays d3, Black has no problems with the setup of knight to f6, knight to f3, e6 and queen to c7.",
+"nearest": "tryLines: After …e6 d3: your plan in the best line: …Nc6 develops, …d5 strikes at their pawn on e4, then …Nf6 develops."
+},
+{
+"id": "3nyxVHwDCTY#183",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "After dxc4, the knight jump to g5 is what he was pointing at, and the pawn on f7 is very hard to defend.",
+"nearest": "tryLines: After …Rd8 Ba2: your plan in the best line: …h6 hits their knight on g5, then after Nxf7, …Kxf7 takes their knight on f7."
+},
+{
+"id": "3nyxVHwDCTY#217",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Bg5 is tempting for some players, but after ...Be7 White has only helped Black develop the kingside.",
+"nearest": "habitMoments: After Bg5 the next move needs care, since your queen on d8 is under attack: Ne7 would cost about a pawn, Be7, Qc7 and f6 do not."
+},
+{
+"id": "3nyxVHwDCTY#239",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "If Black counterattacks the bishop on e4, White can ignore it, and ...f5 can also be ignored.",
+"nearest": "habitMoments: After f5 the next move needs care, since their bishop on e4 is under attack: Bxc6 would cost about two pawns, exf6 does not."
+},
+{
+"id": "3nyxVHwDCTY#28",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Black need not rush a6, since the bishop on b5 is not really a bother.",
+"nearest": "tryLines: After …e6 O-O: your plan in the best line: …a6 hits their bishop on b5, after Bxd7+, …Bxd7 takes their bishop on d7, then …Be7 develops."
+},
+{
+"id": "3nyxVHwDCTY#298",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "After Nf3 and ...Bg4, White should voluntarily take on c6 and then develop the queen's knight to d2.",
+"nearest": "moveJob: They play Nf3 — it adds a second guard to their pawn on e5, which your knight on c6 attacks."
+},
+{
+"id": "3nyxVHwDCTY#325",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "...a4 puts the heat on White's queenside pawn chain; if White plays b4, then ...cxd5 follows.",
+"nearest": "tryLines: After …cxd5 exd5: your plan in the best line: …Na4 heads for c3, …axb4 takes their pawn on b4, then …Nc3 hits their queen on d1 and gets more active."
+},
+{
+"id": "3nyxVHwDCTY#330",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "White plays b4, trying to push this pawn on to c5.",
+"nearest": "pawnBreak: …c5 is a pawn break: it attacks their pawn on b4. If they take, it half-opens the d-file for your rooks."
+},
+{
+"id": "3nyxVHwDCTY#379",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "A capture on f3 is also possible, but Rc1 fits the idea better.",
+"nearest": "tryLines: After …Rxc8 Nxf3: your plan in the best line: …Rc1+ hits their queen on b1, then after Qxc1, …Bxc1 takes their queen on c1."
+},
+{
+"id": "3nyxVHwDCTY#394",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Against the most popular White reply, Black's queen goes to a5.",
+"nearest": "tryLines: After …Qa5 Qc2 …exd4 Nxd4 …Qc5: your plan in the best line: …a5 stops their pawn coming to b4, then after b3, …a4 strikes at their pawn on b3."
+},
+{
+"id": "3nyxVHwDCTY#400",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Against b3, Black should push c5 rather than e5.",
+"nearest": "tryLines: After c3 …Qb6: your plan in the best line: …Nc6 develops, …d6 backs your pawn on c5 and takes e5 from their bishop, then …g6 opens g7 for your bishop on f8."
+},
+{
+"id": "3nyxVHwDCTY#423",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "the streamer resisted the urge to play Bf5 and kept that move in reserve.",
+"nearest": "tryLines: After …c6 dxc6 …bxc6 b3: your plan in the best line: …Bf5 hits their rook on b1, gets more active and centralises on f5, then …Bxb1 takes their rook on b1."
+},
+{
+"id": "3nyxVHwDCTY#43",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "a6 comes eventually, so a knight jump to b5 is not a worry.",
+"nearest": "tryLines: After …Be7 a4: your plan in the best line: …a6 hits their bishop on b5, after Bxd7+, …Nxd7 takes their bishop on d7, then …O-O puts your king in safety."
+},
+{
+"id": "3nyxVHwDCTY#444",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "After White's b4, the pawn was driven down to a3.",
+"nearest": "tryLines: After Nd4 …Bc8 b4 …a3 Ba1 …Na4, the knight is on a4, where it eyes b2 and c3, holes no pawn can cover. Moving it also frees your queen on d8."
+},
+{
+"id": "3nyxVHwDCTY#480",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Bh3 is played with simple tactics to trade off the bishops.",
+"nearest": "whyNotMove: …Bh3 leaves your bishop on h3 to be taken: Bxh3 wins it."
+},
+{
+"id": "3nyxVHwDCTY#72",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "After Bf4, the opponent clearly expected Black's d5.",
+"nearest": "whyNotMove: Bf4 runs into …e5, which hits their bishop on f4, so you gain a tempo. The engine prefers exd5."
+},
+{
+"id": "91lZ8sfu-XU#116",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "If White does not take on f5, the rook goes to h6 and the knight takes h2.",
+"nearest": "tryLines: After …h6 Rfe1: your plan in the best line: …Rf6 hits their queen on f5, …Re8 puts a rook on the half-open e-file, then …Rxf5 takes their queen on f5 and hits their knight on f3."
+},
+{
+"id": "91lZ8sfu-XU#28",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "The knight coming to f3 is the next thing Black has to watch.",
+"nearest": "buildReviewMoveTeachingFact: They go Nf3, which develops to f3, joining the game."
+},
+{
+"id": "91lZ8sfu-XU#92",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Knight to f6 straight away is possible, but White can answer h4 and keep the queen off h3.",
+"nearest": "tryLines: After Kh1 …Bxg3 Nxe4 …fxe4 fxg3 …exf3 Rxf3 …Nf6: their plan in the best line: Qg2 faces your king on g8 down the file, ready for when it opens and offers the trade of queens on h3, then Rdf1 puts a rook on the half-open f-file."
+},
+{
+"id": "91lZ8sfu-XU#96",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Knight from d7 to f6 is worth a moment to see whether it does anything.",
+"nearest": "tryLines: After …g5 Nhf3 …Ndf6 Nxe4 …dxe4 Ne5: your plan in the best line: …Nd5 gets more active and centralises on d5, …f6 hits their knight on e5 and backs your pawn on g5, then …f4 strikes at their pawn on e3."
+},
+{
+"id": "D7sbbap9lIc#143",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "The main move here is Bb6.",
+"nearest": "whyNotMove: Nb3 hits their bishop on c5, but …Bb6 just steps back to b6 and nothing is won: Nb3 does not run away, so there is no need to rush it."
+},
+{
+"id": "D7sbbap9lIc#180",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Black's queen on f6 throws more oil on the fire by allowing g5 with tempo.",
+"nearest": "moveJob: They play f6 — it adds a third attacker on your pawn on g5, and adds a second guard to their knight on e5, which your f-pawn attacks."
+},
+{
+"id": "D7sbbap9lIc#40",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "A knight arriving on g4 is no worry; Bf4 chases it away.",
+"nearest": "tryLines: If …Ng4, it hits your bishop on e3, your pawn on f2 and your pawn on h2 but threatens nothing serious, so you have time for Bf4."
+},
+{
+"id": "D7sbbap9lIc#46",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "h3 is worse than f3, because h3 does not support the e4 pawn.",
+"nearest": "tryLines: After h3 …Re8: your plan in the best line: g4 opens g2 for your bishop on f1 and takes f5 from their bishop, then after …Nxe4, Nxe4 takes their knight on e4."
+},
+{
+"id": "D7sbbap9lIc#97",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Bd3 is winning, so taking on c4 is not automatic.",
+"nearest": "tryLines: After …Qxf5 Bxc4: your plan in the best line: Bd3 hits their queen on f5, gxh6 takes their pawn on h6, then Rhe1 puts a rook on the open e-file and faces their queen on e6 down the file, ready for when it opens."
+},
+{
+"id": "D7sbbap9lIc#99",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "He asks what should take the knight on e3 and says a pawn can take it.",
+"nearest": "tryLines: After …Nxe3 Bxf5+: Improve your pieces, one by one: after …g6, Qh3 hits their knight on e3, aims at their pawn on h6 in front of their king and brings more force toward their king, then Rd3 lifts the rook."
+},
+{
+"id": "DqBi8Zt412s#145",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Ng6 is the only move, in his eyes.",
+"nearest": "tryLines: After …Bxc3+ Qxc3: your plan in the best line: Bd3 develops, after …Ng6, f5 hits their knight on g6, then Nf3 develops and offers the trade of knights on e5."
+},
+{
+"id": "DqBi8Zt412s#15",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "He prefers Nf3 to f4.",
+"nearest": "tryLines: After …Nxe5 Nc3: your plan in the best line: after …Bc5, Na4 hits their bishop on c5, f4 hits their knight on e5 and takes g5 from their bishop, then Nf3 develops."
+},
+{
+"id": "DqBi8Zt412s#201",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Qxd4 creates all this pressure again, the simplest path.",
+"nearest": "tryLines: After …Qe6 f5: their plan in the best line: …b6 hits your queen on c5 and opens b7 for their bishop on c8, …Qf6 offers the trade of queens on d4, then after Qxd4, …Qxd4 takes your queen on d4."
+},
+{
+"id": "DqBi8Zt412s#45",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Qf6 is Black's nasty response to the capture on g7.",
+"nearest": "moveJob: You go Qf6, which attacks their pawn on g7."
+},
+{
+"id": "DqBi8Zt412s#87",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Bb5 is the next move he is weighing.",
+"nearest": "whyNotMove: Bb5 leaves your bishop loose on b5: nothing guards it there, and …a6 hits it."
+},
+{
+"id": "DqBi8Zt412s#94",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Qxb4 leads to an endgame.",
+"nearest": "planIdeas: Your plan in the best line: Re1+ puts a rook on the open e-file, after …N8e7, Qxb4 takes their queen on b4, then f5 hits their knight on g6 and takes e6 from their bishop."
+},
+{
+"id": "HvrXmUORIcQ#114",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Nf6 is possible, but he sees no point, since it does not attack the rook.",
+"nearest": "whyNotMove: If …Nf6, Qh4 answers it: their queen steps from g4 to h4, and from h4 it hits your knight on f6."
+},
+{
+"id": "HvrXmUORIcQ#124",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "After Nf6 and Qf3, Black takes the queen, and then the knight on e2 hangs.",
+"nearest": "tryLines: After Qf3 …Qxf3: your plan in the best line: …Rc2 hits their knight on e2, …Rxb2 takes their pawn on b2, then …Nd5 centralises on d5."
+},
+{
+"id": "HvrXmUORIcQ#3",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Expects the opponent to open e4, then the d4 and d5 exchange, and his king to head to d7.",
+"nearest": "tryLines: After …e6 d4: their plan in the best line: …d5 strikes at your pawn on e4 and takes c4 from your bishop, …Bb4 develops, then …c5 strikes at your pawn on d4."
+},
+{
+"id": "J4WzTSR3hmo#105",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Rook takes e4 with check is a skewer pattern against the exposed king.",
+"nearest": "tryLines: After …Ne4 Rbd1+: your plan in the best line: after …Ke6, f3 hits their knight on e4, Rfe1 hits their knight on e4, puts a rook on the open e-file, brings more force toward their king and faces their king on e6 down the file, ready for when it opens, then Rxe4+ takes their knight on e4."
+},
+{
+"id": "J4WzTSR3hmo#132",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Simple development with Nf3 and Nc3 keeps the advantage under control.",
+"nearest": "tryLines: After Nc3 …d6: your plan in the best line: Nf3 develops, h3 takes g4 from their knight, then after …Nf6, e5 hits their knight on f6 and takes d6 from their bishop."
+},
+{
+"id": "J4WzTSR3hmo#146",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "The knight from d4 can jump to c6, using the pin on the knight.",
+"nearest": "tryLines: After Re1 …Bg4: your plan in the best line: h3 hits their bishop on g4, Nd4 centralises on d4, then Nc6 hits their queen on d8 and offers the trade of knights on e7."
+},
+{
+"id": "J4WzTSR3hmo#149",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Bishop to b7 gives up a pawn to get a castle, then slides to d6 to attack the rook.",
+"nearest": "tryLines: After a4 …O-O Nxe5 …dxe5 Rxe5 …Bg4: their plan in the best line: …Bh5 drops back, …Bd6 hits your rook on e5, then …Re8 puts a rook on the open e-file and offers the trade of rooks on e1."
+},
+{
+"id": "J4WzTSR3hmo#154",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Knight to d7 and then c6 would be game over, since c6 is a weakness.",
+"nearest": "planIdeas: A good plan for you: Bb5 hits their knight on c6, after …Bd7, dxc6 takes their knight on c6 and hits their bishop on d7, then Qe3 brings more force toward their king."
+},
+{
+"id": "J4WzTSR3hmo#156",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "A3 and queen to e2 threaten a fork, which is why Black must take on d7.",
+"nearest": "tryLines: After Qe2 …Be7: their plan in the best line: …Bd7 develops, …Ne5 brings more force toward your king, offers the trade of knights on f3 and centralises on e5, then after Bb5, …Bxb5 takes your bishop on b5 and hits your queen on e2."
+},
+{
+"id": "J4WzTSR3hmo#163",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Nd4 is a nice move that centralizes the knight.",
+"nearest": "tryLines: After Re1+ …Kd8 a3 …Na6 Qe2 …Nb8 Nd4, the knight is on d4, where it eyes c6, a hole no pawn can cover. Moving it also frees your queen on e2."
+},
+{
+"id": "J4WzTSR3hmo#165",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Nc6 wins both rooks and the pawn, and promoting to a queen converts easily.",
+"nearest": "tryLines: After …Nc6 dxc6: a race: they need two moves to finish developing, you need two moves, and they are on move, so they strike first: …Qxc6 takes your pawn on c6."
+},
+{
+"id": "J4WzTSR3hmo#36",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Rook to e1 gives check, and after Be7 the bishop is pinned to the king.",
+"nearest": "tryLines: After Re1+ …Be7 Bb5+ …Bd7 Bxd7+ …Qxd7 a3: your plan in the best line: after …Na6, Qe2 hits their knight on a6 and faces their king on e8 down the file, ready for when it opens, then b4 opens b2 for your bishop on c1."
+},
+{
+"id": "J4WzTSR3hmo#4",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Knight to c6 is not theory; he says the main move would be d5.",
+"nearest": "tryLines: d5 hits their knight on c6, but …Ne5 steps it to e5."
+},
+{
+"id": "Lkxw7bVvnHs#41",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "If Black goes to f5, g4 is another simple fork that just wins the queen.",
+"nearest": "whyNotMove: …f5 does nothing against the threat: your bishop on g4 was already hanging, and hxg4 takes it."
+},
+{
+"id": "Lkxw7bVvnHs#69",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "The rooks on c1 and d1 and a knight to b5 make a very nasty attack.",
+"nearest": "tryLines: After …Nfd7 exd6 …Nb6 Bb5+ …Nc6: your plan in the best line: …Rc8 puts a rook on the open c-file, …Bxf3 takes their knight on f3 and hits their queen on d1, then …a6 hits their bishop on b5."
+},
+{
+"id": "Lkxw7bVvnHs#94",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Bf5 is the move he means, perhaps the only one.",
+"nearest": "tryLines: After …Bf5 Nh4: your plan in the best line: …Be4 hits their rook on h1, …Bg6 drops back, then …e6 backs your pawn on d5 and takes f5 from their knight."
+},
+{
+"id": "Mre1JH64oWs#116",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Na6 followed by c5 is the route.",
+"nearest": "buildReviewMoveTeachingFact: You go Na6, which bears down on c5, backing your c-pawn's push there."
+},
+{
+"id": "Mre1JH64oWs#119",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Bg4 pins the knight and threatens e4.",
+"nearest": "lineTactics: …Bg4 hits their queen on f3, which is nearly trapped: only g4 is left for it."
+},
+{
+"id": "Mre1JH64oWs#30",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "The knight route to d7 was avoided because of g5.",
+"nearest": "tryLines: After a4 …Nd7: their pawn chain is the target, and your pawns are the tool. …b5 hits their pawn on a4. …g6 prepares …f5, which hits their pawn on g4. …b5 comes first: after …f5, their pawn on g4 steps on to g5 and …f5 hits nothing."
+},
+{
+"id": "Mre1JH64oWs#55",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Most players would grab the bishop on b2, but that is the automatic move.",
+"nearest": "tryLines: …Nxb2+ is a safe grab: nothing in the line wins the bishop on b2 back."
+},
+{
+"id": "Mre1JH64oWs#94",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "a4 and then b4 can lead to a creative tactical idea.",
+"nearest": "planIdeas: Your plan in the best line: …N7a6 heads for b4, then …b5 strikes at their pawn on a4 and opens b7 for your bishop on c8."
+},
+{
+"id": "OE2pJpVVzYw#148",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "If the knight takes c6, Black can still play Qf6, an intermediate move that threatens checkmate.",
+"nearest": "tryLines: After …Qf6 Nb3: your plan in the best line: f3 backs your pawn on e4, Bf4 develops, then after …d5, exd5 takes their pawn on d5 and hits their knight on c6."
+},
+{
+"id": "OE2pJpVVzYw#183",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "If Black takes on h4, White drops the rook to f4 and then gives check or takes on h4.",
+"nearest": "tryLines: After …gxh4 Rf4: your plan in the best line: Rg4+ brings more force toward their king, then after …Kf8, Qxh4 takes their pawn on h4 and hits their queen on f6."
+},
+{
+"id": "OMpuTbOzyoc#226",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "After Nd5 and the exchanges, White threatens c7.",
+"nearest": "tryLines: After Qb3 …Rb8 Nd5, the knight is on d5, where it hits their knight on f6 and their pawn on b4 and eyes c7 and b6, holes no pawn can cover."
+},
+{
+"id": "OMpuTbOzyoc#240",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "Nd5 is the tactical approach, and Nb1 is the positional approach.",
+"nearest": "habitMoments: After Nd5, e6 hits the knight on d5, but Nxd5 is better by about two pawns. A move is not good just because it comes with tempo — check the specifics."
+},
+{
+"id": "OMpuTbOzyoc#271",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "The point is not to hold on to the extra piece. White can play exf6, Bf6 and gxf3, and White is restored.",
+"nearest": "tryLines: After …Bxf3 Qxh6 …Bf8 Qg5+ …Bg7 exf6 …Qxf6 Qxf6 …Bxf6 gxf3 …Ne5: their …Ne5 hits your bishop on d3, but it can drop back to c2 or b1, aimed at their king on g8."
+},
+{
+"id": "OMpuTbOzyoc#309",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "After Ng5, an even nicer idea is d7.",
+"nearest": "tryLines: If …Ng5 dxe7, taking back with …Qxe7 drops their knight on g5 to Qxg5+."
+},
+{
+"id": "OMpuTbOzyoc#34",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 3,
+"idea": "If Black plays b4, White can win it with Qa4 check.",
+"nearest": "tryLines: …b4 Qa4+ …Bd7 Qxb4 wins their pawn on b4 for you."
+},
+{
+"id": "-Y5bZoD6TM0#1",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Calls the position a Sicilian after White's Nf3 and Black's d6.",
+"nearest": "tryLines: After Nf3 …d6: your plan in the best line: d4 strikes at their pawn on c5, after …cxd4, Nxd4 takes their pawn on d4, then Nc3 develops."
+},
+{
+"id": "-Y5bZoD6TM0#107",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says the c3 idea is very Alapin-like, aiming to control the centre.",
+"nearest": "tryLines: After …Nf6 e5 …Qa5+ Nc3: their plan in the best line: …Ne4 brings more force toward your king and centralises on e4, then …Nxc3 takes your knight on c3 and hits your queen on d1."
+},
+{
+"id": "-Y5bZoD6TM0#11",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Nd7 is the most challenging and most theoretically sound way for Black to fight for an advantage.",
+"nearest": "tryLines: After …Nd7 c4: your plan in the best line: Nc3 develops, Ba4 drops back, then d4 strikes at their pawn on c5."
+},
+{
+"id": "-Y5bZoD6TM0#116",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says that in the open Sicilian White usually recaptures on d4 with a knight.",
+"nearest": "tryLines: After Nxd4 …Nf6: your plan in the best line: O-O puts your king in safety, Bd3 drops back, then c4 takes d5 from their knight."
+},
+{
+"id": "-Y5bZoD6TM0#117",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says after c3, a6 comes with tempo and White loses time.",
+"nearest": "tryLines: After Nc3 …a6: their …a6 hits your bishop on b5, but it can drop back to c4 or a4, aimed at their king on e8."
+},
+{
+"id": "-Y5bZoD6TM0#128",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Bxd7 is virtually forced, with Black fine afterwards.",
+"nearest": "tryLines: After …Bxd7 Rab1 …Nxc4 Rxb7 …Bc6: your plan in the best line: Rc7 hits their bishop on c6, Rxc6 takes their bishop on c6, then Rd1 puts a rook on the open d-file."
+},
+{
+"id": "-Y5bZoD6TM0#141",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Nxc4 is simple but very instructive.",
+"nearest": "tryLines: a4 …axb5 axb5 …Rxa1 Rxa1 …Nxc4 wins your bishop on b5 for them. The engine still rates a4 fine: you get enough for it."
+},
+{
+"id": "-Y5bZoD6TM0#143",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says if the knight takes on c4, Black gets a clear extra exchange.",
+"nearest": "tryLines: a4 …axb5 axb5 …Rxa1 Rxa1 …Nxc4 wins your bishop on b5 for them. The engine still rates a4 fine: you get enough for it."
+},
+{
+"id": "-Y5bZoD6TM0#17",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says there is no big rush to play a6.",
+"nearest": "tryLines: After …Nf6 a4: their plan in the best line: …a6 hits your bishop on b5, …e6 takes d5 from your knight, then …Be7 develops."
+},
+{
+"id": "-Y5bZoD6TM0#188",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says after O-O, Black should play a6 in this position.",
+"nearest": "tryLines: If …b6, their pawn on a6 has no pawn left to guard it, but nothing wins it at once: c3 comes instead."
+},
+{
+"id": "-Y5bZoD6TM0#198",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says a6 now makes f1 unavailable to the white bishop.",
+"nearest": "openingTheoryFacts: The key decision: …a6. …Nf6 is the other road. It attacks your pawn on e4, and adds a fourth guard to their knight on d7, which your light-squared bishop pins."
+},
+{
+"id": "-Y5bZoD6TM0#199",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Be2 does not work, since Nf6 hits e4 and Re1 loses its effect.",
+"nearest": "tryLines: If …Ngf6, it hits your pawn on e4 but threatens nothing serious, so you have time for d3."
+},
+{
+"id": "-Y5bZoD6TM0#219",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says the game transposes back into the main line with Bg5 and e6.",
+"nearest": "tryLines: After O-O …a6 Bxd7+ …Nxd7 a4: your plan in the best line: Bg5 develops and hits their queen on d8, then after …Be7, Bxe7 takes their bishop on e7 and hits their queen on d8."
+},
+{
+"id": "-Y5bZoD6TM0#222",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Nxd7 was answered by the creative knight recapture, Nxd7.",
+"nearest": "tryLines: After Nxd7 …Bxd7 Bxd7 …Qxd7 a4 …Nd5, the knight is on d5, where it hits your knight on c3. Moving it also frees their bishop on e7."
+},
+{
+"id": "-Y5bZoD6TM0#23",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says a6 often saves a tempo, because White may take the knight voluntarily.",
+"nearest": "tryLines: After …a6 Bxd7+ …Nxd7 a4: their plan in the best line: …g6 opens g7 for their bishop on f8, …Bg7 develops, then after a5, …b6 strikes at your pawn on a5, opens b7 for their bishop on c8 and backs their pawn on c5."
+},
+{
+"id": "-Y5bZoD6TM0#233",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says after f5, White still has Qg5 and is totally fine.",
+"nearest": "buildReviewMoveTeachingFact: You go Qg5, which hits their queen on e7, and nothing guards it."
+},
+{
+"id": "-Y5bZoD6TM0#237",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Black can capture on d3 and then push e5 to open the light-squared bishop.",
+"nearest": "tryLines: After Qe3 …Nd5 Nxd5 …exd5 Be8: your plan in the best line: Qe5 aims at their pawn on g7 in front of their king, brings more force toward their king and centralises on e5, after …c3, bxc3 takes their pawn on c3 and hits their queen on b4, then Rde1 puts a rook on the open e-file."
+},
+{
+"id": "-Y5bZoD6TM0#251",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Nf3 check looks tempting but fails: after the bishop takes on f3, the e-pawn and then the queen recapture there.",
+"nearest": "tryLines: After O-O-O …cxd3 Bxd3 …Bd7: your plan in the best line: Ng5 brings more force toward their king, Nf3 drops back, then Ne5 brings more force toward their king."
+},
+{
+"id": "-Y5bZoD6TM0#298",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bc5, Bb4 and d5 are the three main Black lines in this system, and Bc5 was the topical one White faced.",
+"nearest": "tryLines: After …Bc5 Bg2: your plan in the best line: O-O puts your king in safety, d3 backs your pawn on e4, then Nd5 offers the trade of knights on f6, gets more active and centralises on d5."
+},
+{
+"id": "-Y5bZoD6TM0#3",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says the Rossolimo is a different opening, with Bb5 played after Nc6.",
+"nearest": "openingTheoryFacts: They go Nc6, which is a known alternative — masters choose it in about one in ten of their games here, and …Bd7 is the main move."
+},
+{
+"id": "-Y5bZoD6TM0#300",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Throwing in h3 at some point is not a major idea.",
+"nearest": "tryLines: After a3 …O-O: your plan in the best line: O-O puts your king in safety, b4 opens b2 for your bishop on c1 and takes a5 from their knight, then after …Bg4, h3 hits their bishop on g4."
+},
+{
+"id": "-Y5bZoD6TM0#303",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Pushing d4 needs care, though Black trading on d4 would suit White.",
+"nearest": "tryLines: If d4 …exd4, taking back with Qxd4 drops your queen on d4 to …Nxd4."
+},
+{
+"id": "-Y5bZoD6TM0#307",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Instead of d4, White has options: push d3, or keep options open with another move.",
+"nearest": "tryLines: After d4 …exd4: their queenside majority, five pawns against three, is the plan. …c4 and then …d3 push for a passed pawn."
+},
+{
+"id": "-Y5bZoD6TM0#308",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "White's h3 is played to prepare the next move.",
+"nearest": "buildReviewMoveTeachingFact: You go h3, which makes luft, a breathing hole for the king, so a back-rank check can never turn into mate."
+},
+{
+"id": "-Y5bZoD6TM0#309",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He notes Black's h6 and is about to move on.",
+"nearest": "tryLines: After …Nd7 b3 …O-O Re1 …Re8 Bb2 …h6 Nd5, the knight is on d5, where it hits their bishop on e7. Moving it also frees your bishop on b2."
+},
+{
+"id": "-Y5bZoD6TM0#310",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "d4 should work well because it threatens a fork.",
+"nearest": "tryLines: After a4 …Qd7: their plan in the best line: …d5 strikes at your pawn on e4, then after d4, …exd4 takes your pawn on d4 and hits your knight on c3."
+},
+{
+"id": "-Y5bZoD6TM0#311",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He says the recapture on d4 essentially compels a response.",
+"nearest": "tryLines: Qxd4 is a safe grab: nothing in the line wins the knight on d4 back."
+},
+{
+"id": "-Y5bZoD6TM0#316",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black threatens nothing after h4, so White can just push g4.",
+"nearest": "pictureCounterplay: Their one resource is the pawn break …g5, hitting your pawn on h4. But your Nxf6+ stops it."
+},
+{
+"id": "-Y5bZoD6TM0#320",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "f4 naturally stems from noticing that bishop has no squares.",
+"nearest": "tryLines: After …h4 g4: your g4 changes the plan: your pawn on f4 has no pawn left that can guard it, so it is a new target, next to e4."
+},
+{
+"id": "-Y5bZoD6TM0#321",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "f4 grabs space and creates a nasty threat of winning the game.",
+"nearest": "tryLines: If f4, …d5 strikes in the centre and hits your pawn on e4."
+},
+{
+"id": "-Y5bZoD6TM0#323",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The f5 idea shows where the White queen should go.",
+"nearest": "tryLines: After …Bd5 Qf2: they aim to take your pawn chain apart with their own pawns. …g6 hits your pawn on f5."
+},
+{
+"id": "-Y5bZoD6TM0#325",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Qd3 also stops Black's b5 push, though b5 would not be dangerous anyway because of e5.",
+"nearest": "kingSiege: Their …b5 stops your a4: now a pawn pushed to a4 is simply taken."
+},
+{
+"id": "-Y5bZoD6TM0#332",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black's c4 push does nothing concrete, so a simpler queen move is better.",
+"nearest": "whyNotMove: …Bc4 leaves their bishop loose on c4: nothing guards it there, and Bd5 hits it. The engine prefers …O-O-O."
+},
+{
+"id": "-Y5bZoD6TM0#339",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says White has no reason to take on e6, because that would repair Black's pawn structure and help Black build a central pawn chain.",
+"nearest": "whyNotMove: …Rd7 walks into a pin: your queen on e6 pins their rook on d7 to their king on c8. The engine prefers …fxe6."
+},
+{
+"id": "-Y5bZoD6TM0#353",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking on b7 is not needed at this moment.",
+"nearest": "moveAspects: You play Rxb7+: it wins a pawn — if …Qxb7, Bxb7."
+},
+{
+"id": "-Y5bZoD6TM0#354",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Rxb7+ wins the queen, and the rest of Black's pieces are left hanging.",
+"nearest": "tryLines: If their pawn on b7 falls (Rxb7+), no pawn can ever kick a knight from c5: a perfect square for your knight."
+},
+{
+"id": "-Y5bZoD6TM0#357",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Qf6+ is a check that drives the Black king toward the edge.",
+"nearest": "tryLines: After Qf2+ …Kd6 Qf6+ …Kd7 Qc6+, the queen is on c6, where it hits their pawn on c4 and stands next to their king's file."
+},
+{
+"id": "-Y5bZoD6TM0#36",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Black gets a clamp on d4, giving long-term positional pressure.",
+"nearest": "detectCentralKingDanger: d4 would open the centre, but it opens it on your own king on e1: castle first, then break."
+},
+{
+"id": "-Y5bZoD6TM0#361",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Nb5+ is the first check that comes to mind, and Black's king walks into the net.",
+"nearest": "buildReviewMoveTeachingFact: You go Nb5, which hits their pawn on a7, and nothing guards it."
+},
+{
+"id": "-Y5bZoD6TM0#369",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If d4 is the plan, Bg4 must be prevented, because the knight then jumps to d4.",
+"nearest": "tryLines: If …h6, d4 strikes in the centre and hits their pawn on e5."
+},
+{
+"id": "-Y5bZoD6TM0#375",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "White can push f4 and deploy the rooks into the centre.",
+"nearest": "tryLines: After …a6 f4: your f4 changes the plan: your pawn on e4 has no pawn left that can guard it, so it is a new target."
+},
+{
+"id": "-Y5bZoD6TM0#46",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Bxd7 and Nxd7 are both viable, but his instinct favours Nxd7.",
+"nearest": "habitMoments: Nxd7 is no mistake — it is a hair from Bxd7, the engine's choice. A level game does not mean someone went wrong: the position is simply balanced."
+},
+{
+"id": "-Y5bZoD6TM0#54",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Black can push b5 and chase the bishop back to b3.",
+"nearest": "tryLines: After …Nf6 Qf3: their plan in the best line: …a6 hits your bishop on b5, then …Nxe4 takes your knight on e4."
+},
+{
+"id": "-Y5bZoD6TM0#58",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says a6 becomes a big problem for White once the knight moves.",
+"nearest": "tryLines: After …Nf6 Qf3: their plan in the best line: …a6 hits your bishop on b5, then …Nxe4 takes your knight on e4."
+},
+{
+"id": "-Y5bZoD6TM0#59",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Names Ne5 and Nf6 as good squares for the knight.",
+"nearest": "tryLines: After …Ne5 d4: your plan in the best line: Qh5 hits their knight on e5, aims at their pawn on f7 in front of their king and brings more force toward their king, then after …Nc6, Qxc5 takes their pawn on c5."
+},
+{
+"id": "-Y5bZoD6TM0#61",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Ne5 may have been better, since Nb6 blocks the b7 pawn.",
+"nearest": "tryLines: After …Nd5 Bc4: their plan in the best line: …b6 opens b7 for their bishop on c8 and backs their pawn on c5, after Bxd5, …exd5 takes your bishop on d5 and hits your knight on e4, then …Qg5 brings more force toward your king and faces your king on g1 down the file, ready for when it opens."
+},
+{
+"id": "-Y5bZoD6TM0#69",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Black has a couple of other ideas instead of f5.",
+"nearest": "tryLines: After …h6 Qh5: their plan in the best line: …a6 hits your bishop on b5, after Bc4, …Nxc4 takes your bishop on c4, then …f5 hits your knight on e4."
+},
+{
+"id": "-Y5bZoD6TM0#73",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Qd8 or Qc7 aiming at a defended square would let White see the idea and escape.",
+"nearest": "habitMoments: Qd8 takes away the guard of their pawn on c5: your knight on e4 can take it now. Never assume a piece cannot capture — check whether it can."
+},
+{
+"id": "-Y5bZoD6TM0#75",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says he is hinting at c4, a very advanced move that many viewers may notice without seeing its point.",
+"nearest": "tryLines: …a6 hits your bishop on b5, but Bc4 steps it to c4."
+},
+{
+"id": "-Y5bZoD6TM0#76",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says c4 makes the check on b4 an unpleasant idea, since White's king is stuck in the centre.",
+"nearest": "tryLines: After Qg5 …Qxg5 Nxg5 …f6 Ne4 …cxd3, the pawn has left c4, so their knight on b6 can use that square."
+},
+{
+"id": "-Y5bZoD6TM0#77",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says the check opens an escape route for the queen, so it can avoid Qg5 with check.",
+"nearest": "buildReviewMoveTeachingFact: You go Qg5, which hits their queen on e7, and nothing guards it."
+},
+{
+"id": "-Y5bZoD6TM0#80",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says the fork on b2 does not win a minor piece right away.",
+"nearest": "tryLines: After Nd2 …Qxb5 dxc4 …Qxb2 O-O: your minor pieces are out and your king is safe, so the rooks go to the centre. Rad1 takes the open d-file. Rac1 backs your pawn on c4."
+},
+{
+"id": "-Y5bZoD6TM0#84",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says taking on b2 forks the knight and the rook.",
+"nearest": "tryLines: After Nd2 …Qxb5 dxc4 …Qxb2 O-O: your minor pieces are out and your king is safe, so the rooks go to the centre. Rad1 takes the open d-file. Rac1 backs your pawn on c4."
+},
+{
+"id": "-Y5bZoD6TM0#99",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Recommends Nd7 as the most principled move.",
+"nearest": "tryLines: After …Nd7 c4: your plan in the best line: Nc3 develops, Ba4 drops back, then d4 strikes at their pawn on c5."
+},
+{
+"id": "1671V8LrEwk#22",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After castling the d4 pawn can still be taken",
+"nearest": "boardPlanFacts: The plan from here is to win their weak pawn on d4. Here's how: plant your knight on d5, in front of it, so it can never advance. Then it cannot be hit down the file, so bring your pieces at it from the side. Count it: you hit it once and nothing of theirs guards it."
+},
+{
+"id": "1671V8LrEwk#23",
+"kind": "tactic-found",
+"hasFireRow": true,
+"overlap": 2,
+"idea": "Had White guarded d4, a check on the e-file would hurt their centred king",
+"nearest": "tryLines: After a3 …Re8+ Be2: your plan in the best line: …Bf8 drops back, …Nd4 centralises on d4, then …Nxe2+ takes their bishop on e2."
+},
+{
+"id": "1671V8LrEwk#43",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Qxc3 now allows Rxb7 and demands calculation; skip it",
+"nearest": "moveAspects: You go Qxc3, which wins a pawn, and nothing can take back."
+},
+{
+"id": "1671V8LrEwk#50",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Na5 hits the queen and puts the knight on a defended square",
+"nearest": "buildReviewMoveTeachingFact: You play Na5 — it trains on their queen on b3, worth more than the knight, so it has to move or be guarded."
+},
+{
+"id": "1671V8LrEwk#57",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "With d5 secured, Bf5 comes and White cannot take on d5",
+"nearest": "tryLines: After Qb4 …c5: your …c5 changes the plan: your pawn on d5 has no pawn left that can guard it, so it is a new target."
+},
+{
+"id": "1671V8LrEwk#63",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Other rook to d8 to support the d5 pawn",
+"nearest": "boardPlanFacts: The plan from here is to get your passed pawn on d5 promoting. It is four pushes from queening. Here's how: their knight on f3 covers d4, so drive it off or cover d4 yourself first. A rook belongs behind it: …Rad8 puts one there. Escort it with your pieces, and bring the king in once the queens come off. Push it one safe square at a time, and every push brings it closer to promotion."
+},
+{
+"id": "1AMYr01rkHE#1",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Calls Bb5 the Rossolimo, which he likens to the Ruy Lopez against the Sicilian.",
+"nearest": "computeMoveFundamentals: They go Bb5, which lines up on your king on e8 through c6 and d7: when those pieces move, the king is hit."
+},
+{
+"id": "1AMYr01rkHE#11",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Gives the first reason for ...Ne7: avoiding a blunder.",
+"nearest": "tryLines: After …a5 a4: your plan in the best line: …Ne7 develops, …b6 opens b7 for your bishop on c8 and backs your pawn on a5, then …f6 backs your pawn on e5."
+},
+{
+"id": "1AMYr01rkHE#111",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says his passed pawn on h3 is the winning idea and will promote.",
+"nearest": "tryLines: After …Kh5 Nxa6 …Nxg2 Nc5: their plan in the best line: Nd3 drops back, Nf2 brings more force toward your king, then after …h3, Nxh3 takes your pawn on h3."
+},
+{
+"id": "1AMYr01rkHE#126",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Notes many viewers think e5 blocks Black's own bishop.",
+"nearest": "boardPlanFacts: Here's the plan: bring your knight and both bishops into the game, since development comes first. Then break with f6 to hit their pawn on e5. And put a rook on the d file to hit their pawn on d2."
+},
+{
+"id": "1AMYr01rkHE#141",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says the f6 move weakened his kingside more than he had expected.",
+"nearest": "tryLines: After …Bxc4 dxc4 …Nc8: your plan in the best line: …Nd6 gets more active, …Re8 faces their queen on e2 down the file, ready for when it opens, then after Bg5, …f6 hits their bishop on g5 and backs your pawn on e5."
+},
+{
+"id": "1AMYr01rkHE#143",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says the weakened e6 square makes d4 easier for White, since the bishop no longer guards it.",
+"nearest": "tryLines: After b4 …Bxc4: they aim to take your pawn chain apart with their own pawns. d4 hits your pawn on e5."
+},
+{
+"id": "1AMYr01rkHE#145",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says White's a5 push gives White two ideas, the first arriving after b5.",
+"nearest": "tryLines: After Qe2 …a5: their plan in the best line: a4 strikes at your pawn on b5, then Nbd2 develops."
+},
+{
+"id": "1AMYr01rkHE#147",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says a rook move to f8 would let White counterattack the c5 pawn with Be3, which is hard to meet.",
+"nearest": "tryLines: After Qc2 …g5: they aim to take your pawn chain apart with their own pawns. b4 hits your pawn on c5. Then h4 hits your pawn on g5. b4 comes first: after h4, your pawn on g5 steps on to g4 and h4 hits nothing."
+},
+{
+"id": "1AMYr01rkHE#151",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says White then has the simple queen b3 check.",
+"nearest": "tryLines: After Ne3 …Rad8 Qb3+ …Kh8: your pawn chain is the target, and their pawns are the tool. c4 hits your pawn on b5."
+},
+{
+"id": "1AMYr01rkHE#168",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says c4 was meant to bury White's knight on a3.",
+"nearest": "moveJob: They go c4, which prepares d5: after it, their pawn can come to d5 and hold there."
+},
+{
+"id": "1AMYr01rkHE#173",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Kh2 improves White's king by moving it away from danger.",
+"nearest": "moveJob: They play Kh2 — it adds a second guard to their pawn on h3, which your queen attacks."
+},
+{
+"id": "1AMYr01rkHE#177",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says White's Rd2 could have been Rt1, and his own Bf8 was a waiting move.",
+"nearest": "tryLines: After …Bf8 dxe5 …fxe5 Bc5: their plan in the best line: Rd1 puts a rook on the open d-file, then after …Nb7, Rxd7 takes your rook on d7 and hits your knight on b7."
+},
+{
+"id": "1AMYr01rkHE#180",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says he drops his knight back to f7 so that it covers g5.",
+"nearest": "tryLines: After Kg1 …h5 dxe5 …fxe5 Nf1: their plan in the best line: Ng5 hits your queen on e6, brings more force toward your king and offers the trade of knights on f7, then Nxf7 takes your knight on f7 and hits your rook on d8."
+},
+{
+"id": "1AMYr01rkHE#183",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says a bishop trade on h6 would be fine for him, since he could drop his knight back to f7 with tempo.",
+"nearest": "tryLines: After …Nxh6 dxe5 …Rxd2 Nxd2 …Nf7: your plan in the best line: …Bh6 develops, …fxe5 takes their pawn on e5, then …Qe7 brings more force toward their king."
+},
+{
+"id": "1AMYr01rkHE#186",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black's h5 was meant to chase White's knight off g3 and push it back.",
+"nearest": "tryLines: After Qg1 …h5 Nh4 …exd4, the pawn has left e5, so your knight on f7 and your queen on e6 can use that square."
+},
+{
+"id": "1AMYr01rkHE#198",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After Ng5, Nxf3+ is check, so White cannot simply take on f3.",
+"nearest": "tryLines: After Kg1 …Be7: your plan in the best line: …Ng5 brings more force toward their king, …Rxf3 takes their pawn on f3 and puts a rook on the open f-file, then …Rd3 puts a rook on the open d-file and offers the trade of rooks on d1."
+},
+{
+"id": "1AMYr01rkHE#200",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "In the line where Black's rook takes f2, Black gives up the exchange; he says he will not dwell on it.",
+"nearest": "whyNotMove: …Ne6 does nothing against the threat: your rook on f3 was already hanging, and gxf3 takes it. The engine prefers …Rxf2."
+},
+{
+"id": "1AMYr01rkHE#205",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Pushing c4 is a tempting move, but it frees White's trapped bishop.",
+"nearest": "whyNotMove: c4 drops their pawn: …Bxc4 takes it."
+},
+{
+"id": "1AMYr01rkHE#209",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Qe6 was forced, and it lets White's bishop out of its trap.",
+"nearest": "buildReviewMoveTeachingFact: You play Qe6 — it guards the pawn on b3, which their knight attacks."
+},
+{
+"id": "1AMYr01rkHE#21",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The second way is to play ...Ba6 and double on the d-file.",
+"nearest": "computeMoveFundamentals: You go Ba6, which completes your development — every minor piece is out, so the rooks come next."
+},
+{
+"id": "1AMYr01rkHE#210",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking on d2 would be bad, because Black's dark-squared bishop is the main attacker.",
+"nearest": "moveStops: They play Nd2 — it keeps your pawn off d2, where it would hit their queen."
+},
+{
+"id": "1AMYr01rkHE#211",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He is unsure whether taking on d2 would have been the better choice.",
+"nearest": "tryLines: After Qf2 …d2: their plan in the best line: Rd1 puts a rook on the half-open d-file and faces your queen on d6 down the file, ready for when it opens, then Bxc5 takes your pawn on c5."
+},
+{
+"id": "1AMYr01rkHE#216",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Nxh3 is a good tactical idea that wins material back.",
+"nearest": "tryLines: After Bxc5 …Nxh3: their plan in the best line: Be3 offers the trade of bishops on f4 and drops back, Bxf4 takes your bishop on f4, then Qh4 brings more force toward your king and faces your king on h7 down the file, ready for when it opens."
+},
+{
+"id": "1AMYr01rkHE#220",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "White's queen on f2 threatens a run of checks that drives Black's king out.",
+"nearest": "purposeIdeas: Qf2 adds a guard to their pawn on f3, which your queen attacks. So their pawn is free to go to g3."
+},
+{
+"id": "1AMYr01rkHE#221",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Nd4 was played to cut off the queen's access to a7.",
+"nearest": "tryLines: If …g5 Qf2 …Nd4, Qg3 hits your units on e5 and g5 at once. …Qf6 guards both."
+},
+{
+"id": "1AMYr01rkHE#224",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He says Black left White's bishop out of its trap, and that is why Nd4 was played.",
+"nearest": "tryLines: If …g5 Qf2 …Nd4, Qg3 hits your units on e5 and g5 at once. …Qf6 guards both."
+},
+{
+"id": "1AMYr01rkHE#232",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "White's Rxb5 was a panicky choice; he should have brought the king around and won the pawn slowly.",
+"nearest": "allowedClause: They go Rxb5, which lets you play …Nxb5, winning a rook for a bishop and a pawn."
+},
+{
+"id": "1AMYr01rkHE#37",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Qe6 is his queen move, which he will explain after the game.",
+"nearest": "moveJob: You play Qe6 — it adds a second guard to your pawn on e5, which their knight on f3 attacks."
+},
+{
+"id": "1AMYr01rkHE#39",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says he wants to prepare ...b4.",
+"nearest": "tryLines: After …b4 cxb4 …cxb4 Nc2: their plan in the best line: d4 strikes at your pawn on e5, then after …Qd6, dxe5 takes your pawn on e5 and hits your queen on d6."
+},
+{
+"id": "1AMYr01rkHE#41",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says ...b4 can be combined with another idea, which he does not finish.",
+"nearest": "tryLines: After …b4 cxb4 …cxb4 Nc2: their plan in the best line: d4 strikes at your pawn on e5, then after …Qd6, dxe5 takes your pawn on e5 and hits your queen on d6."
+},
+{
+"id": "1AMYr01rkHE#44",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says the battle now revolves around White's d4 pawn.",
+"nearest": "tryLines: After Bxc5 …bxc3: their plan in the best line: d4 strikes at your pawn on e5, Rb1 puts a rook on the half-open b-file, then after …Qb3, Nd2 hits your queen on b3."
+},
+{
+"id": "1AMYr01rkHE#45",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Asks how to put maximum pressure on d4, and says there are many ways.",
+"nearest": "tryLines: After Bxc5 …bxc3: their plan in the best line: d4 strikes at your pawn on e5, Rb1 puts a rook on the half-open b-file, then after …Qb3, Nd2 hits your queen on b3."
+},
+{
+"id": "1AMYr01rkHE#46",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says doubling rooks is one valid way to pressure d4.",
+"nearest": "tryLines: After Bxc5 …bxc3: their plan in the best line: d4 strikes at your pawn on e5, Rb1 puts a rook on the half-open b-file, then after …Qb3, Nd2 hits your queen on b3."
+},
+{
+"id": "1AMYr01rkHE#59",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says ...Bb5 improves the bishop onto a square a pawn defends.",
+"nearest": "buildReviewMoveTeachingFact: You go Bb5, which takes a4 away from their rook on a1."
+},
+{
+"id": "1AMYr01rkHE#63",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says ...a6 cements the bishop on b5.",
+"nearest": "tryLines: After …Bf8 dxe5 …fxe5 Bc5 …a6 Rd1 …Nb7, the knight is on b7, where it hits their pawn on a5 and their bishop on c5. Moving it also frees your bishop on f8."
+},
+{
+"id": "1AMYr01rkHE#73",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says a knight recapture on e5 would have weakened Black, though he does not finish the point.",
+"nearest": "whyNotMove: After …Nxe5, their bishop on e3 can come to g5, where it would hit your rook on d8. The engine still rates it best, a little ahead of …Qxe5."
+},
+{
+"id": "1AMYr01rkHE#79",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says ...h5 pressures White's knight on g3.",
+"nearest": "tryLines: After …Bxe3 Nxe3 …Qf6 Qe1 …Qf4, the queen is on f4, where it hits their knight on e3 and their knight on g3."
+},
+{
+"id": "1AMYr01rkHE#8",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says the idea of ...e5 is to clamp down on the position.",
+"nearest": "tryLines: After …a5 d3: your plan in the best line: …e5 takes d4 from their knight, …b6 opens b7 for your bishop on c8 and backs your pawn on a5, then …Ne7 develops."
+},
+{
+"id": "1AMYr01rkHE#91",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Says Qe6 is there to defend something.",
+"nearest": "buildReviewMoveTeachingFact: You play Qe6 — it guards the pawn on b3, which their knight attacks."
+},
+{
+"id": "26ZXZEiudhA#142",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Without ...h6, Ng5-e6 forces Black to give up the light bishop",
+"nearest": "moveStops: They play h6 — it stops Neg5, which would hit their rook on f7."
+},
+{
+"id": "26ZXZEiudhA#157",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Nxa6 is not free: the knight gets stranded with no way back",
+"nearest": "moveAspects: You go Nxa6, which wins a pawn — if …Rxa6, Bxa6."
+},
+{
+"id": "26ZXZEiudhA#177",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If Nxa6 Bc8 hits the knight, Bxd5 then Nc7 frees it",
+"nearest": "squareReads: Bc8 drops their bishop back to defend: on c8 it guards their pawn on a6, which your bishop on c4 attacks."
+},
+{
+"id": "26ZXZEiudhA#185",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The Pirc move order often transposes into this Bd3 setup",
+"nearest": "tryLines: Bd3 guards c4, and then O-O holds: the line no longer wins your bishop on c4."
+},
+{
+"id": "26ZXZEiudhA#25",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Grabbing ...Qxb2 would be out of the question for Black",
+"nearest": "whyNotMove: Bd3 does nothing against the threat: your pawn on b2 was already hanging, and …Qxb2 takes it. The engine prefers Bb3."
+},
+{
+"id": "26ZXZEiudhA#34",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Ng3 develops and strengthens the e-file x-ray",
+"nearest": "tryLines: After Bxe7 …Qxe7 c3 …e5 Re1 …e4 Ng3, the knight is on g3, where it hits their pawn on e4. Moving it also frees your bishop on c4."
+},
+{
+"id": "26ZXZEiudhA#58",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Ignore ...Nc3: moving the queen lets ...Qxg4, so take the queen instead",
+"nearest": "tryLines: After …Nc3 gxf4 …Nxd1 Nge5 …Nd5 Rxd1 …Bh5 Re1 …Nxf4 Re7: their minor pieces are out and their king is safe, so the rooks go to the centre. …Re8 takes the open e-file. …Rac8 backs their pawn on c7."
+},
+{
+"id": "26ZXZEiudhA#64",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Knight to e6 then capture on g7",
+"nearest": "boardPlanFacts: The plan from here: put a rook on the g file to hit their pawn on g7. Then plant a knight on e6 or c6."
+},
+{
+"id": "26ZXZEiudhA#67",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Take d5 with the bishop; the a8 rook then hangs",
+"nearest": "tryLines: Bxd5 …Rxd7 Bc6 …h6 Nxd7 …Kd8 Ne6+ …Ke7 Bxa8 wins their rook on a8 for you. Even so, the engine prefers Rxg7."
+},
+{
+"id": "26ZXZEiudhA#80",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Recap: then just improve the pieces, Re1 x-ray, knights to central squares",
+"nearest": "tryLines: After Bxe7 …Qxe7: your plan in the best line: c3 backs your pawn on d4 and takes b4 from their knight, Re1 puts a rook on the half-open e-file and faces their queen on e7 down the file, ready for when it opens, then Ng3 gets more active."
+},
+{
+"id": "26ZXZEiudhA#86",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Nxa6 strands the knight; Black just guards c7",
+"nearest": "moveAspects: You go Nxa6, which wins a pawn — if …Rxa6, Bxa6."
+},
+{
+"id": "3nyxVHwDCTY#10",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "In the Najdorf, Black plays d6.",
+"nearest": "tryLines: After …e6 Nf3: their plan in the best line: d4 strikes at your pawn on c5 and takes e5 from your knight, Bb5 develops, then after …Nf6, e5 hits your knight on f6 and takes d6 from your bishop."
+},
+{
+"id": "3nyxVHwDCTY#101",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After a rook to e1, the queen and king could be pinned, so White's castling has a catch.",
+"nearest": "tryLines: After O-O …Rxd1: their minor pieces are out and their king is safe, so the rooks go to the centre. Re1 takes the open e-file. Rc1 backs their pawn on c2."
+},
+{
+"id": "3nyxVHwDCTY#107",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "A pinned piece still protects, and a king cannot move into check, so the king capture on f2 is illegal.",
+"nearest": "tryLines: After …Qe4 Rxe4+: their plan in the best line: after …Nxe4, Ng5 brings more force toward your king and offers the trade of knights on e4, Qf4 hits your bishop on f2, brings more force toward your king and centralises on f4, then Qxf2 takes your bishop on f2."
+},
+{
+"id": "3nyxVHwDCTY#137",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Queen to d2 is the move that makes the D4 idea look awkward, because the queen has to come back.",
+"nearest": "tryLines: After Qd2 …Nf6: their plan in the best line: Bd3 drops back, Nf3 develops, then Nh4 brings more force toward your king."
+},
+{
+"id": "3nyxVHwDCTY#139",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The check-over Sicilian, with queen takes on c4, is also popular in recent years.",
+"nearest": "tryLines: After …e5 Qd3: their plan in the best line: Nf3 develops, Bc4 drops back and centralises on c4, then Bg5 develops."
+},
+{
+"id": "3nyxVHwDCTY#140",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "In the main line of that setup, the bishop goes to b5 and exchanges for the knight.",
+"nearest": "computeMoveFundamentals: They go Bb5, which lines up on your king on e8 through d7: when that piece moves, the king is hit."
+},
+{
+"id": "3nyxVHwDCTY#143",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After queen to d2, White can push the f-pawn and develop the dark-squared bishop.",
+"nearest": "planIdeas: A good plan for you: …Bh6 develops and hits their queen on d2."
+},
+{
+"id": "3nyxVHwDCTY#148",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "A much easier way to neutralise the line is to push e6 and d5 quickly, starting with knight to f6.",
+"nearest": "buildReviewMoveTeachingFact: You play e6 — it bears down on d5, backing your d-pawn's push there, and backing your f-pawn's push."
+},
+{
+"id": "3nyxVHwDCTY#15",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The Moscow variation is the same position but with the knight on f3 instead of c3.",
+"nearest": "tryLines: After Nf3 …Bxb5: your plan in the best line: …g6 opens g7 for your bishop on f8, …Bg7 develops, then after d4, …cxd4 takes their pawn on d4 and hits their knight on c3."
+},
+{
+"id": "3nyxVHwDCTY#151",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black defends the pawn with bishop to e6, which also covers the e-file.",
+"nearest": "whyNotMove: …Bf5 runs into Bd3, which hits your bishop on f5, so they gain a tempo. The engine prefers …Be6."
+},
+{
+"id": "3nyxVHwDCTY#153",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After the knight is out of danger, Black's next move is the queen to a5, which he thinks is much easier to play.",
+"nearest": "tryLines: After …Bb4 Qf4: their plan in the best line: Bd3 develops, Nd4 offers the trade of knights on c6 and drops back, then Nxc6 takes your knight on c6 and hits your queen on a5."
+},
+{
+"id": "3nyxVHwDCTY#154",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "White has to find the knight to b5 to start the queen trade.",
+"nearest": "tryLines: …a6 hits their knight on b5, but Nc3 steps it to c3."
+},
+{
+"id": "3nyxVHwDCTY#155",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "A standard knight to f3 after bishop to b4 puts the knight under serious fire and leaves White in huge trouble.",
+"nearest": "moveStops: You play Bb4 — it stops Qe1, which would pin your light-squared bishop against your king."
+},
+{
+"id": "3nyxVHwDCTY#157",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop to b4 develops with tempo, and the move is a subtle one that must be known.",
+"nearest": "buildReviewMoveTeachingFact: They play b4 — it prepares b5, which would kick your knight."
+},
+{
+"id": "3nyxVHwDCTY#158",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After the king goes to d7, both pieces are hanging and the knight cannot get out, so the check is not to be feared.",
+"nearest": "tryLines: After …Bd7 Ngf3 …Ne4 Nxc6 …bxc6 Ne5: your plan in the best line: …Rde8 puts a rook on the open e-file, …Bc3 hits their knight on e5 and offers the trade of bishops on b2, then after Nxd7, …Kxd7 takes their knight on d7 and brings your king toward the centre."
+},
+{
+"id": "3nyxVHwDCTY#160",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop to g4 brings the other knight into play and makes things hard for White.",
+"nearest": "whyNotMove: Nge2 walks into a pin: your bishop on g4 pins their knight on e2 to their queen on d1. The engine prefers Qxg4."
+},
+{
+"id": "3nyxVHwDCTY#172",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking on d4 and recapturing with the queen is the main move in this structure.",
+"nearest": "computeMoveFundamentals: Their d4 opens up the center, challenging your pawn on c5."
+},
+{
+"id": "3nyxVHwDCTY#179",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Allowing White's queenside expansion is a serious mistake, so White should take on d7.",
+"nearest": "tryLines: …Bxd7 is a safe grab: nothing in the line wins the bishop on d7 back."
+},
+{
+"id": "3nyxVHwDCTY#182",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The bishop can park on c6, finish the kingside development, and aim at continued queenside expansion.",
+"nearest": "tryLines: After Nfd4 …Qb7 Nxc6 …Qxc6 a5: their plan in the best line: Ba4 hits your queen on c6, then after …Bd6, Bxd6 takes your bishop on d6 and hits your queen on c7."
+},
+{
+"id": "3nyxVHwDCTY#186",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop to d6 carries no threat, so White can take on d5 and Black's pawn chain collapses.",
+"nearest": "whyNotMove: …Bd6 does nothing against the threat: your pawn on c4 was already hanging, and Nxc4 takes it. The engine prefers …Nxe5."
+},
+{
+"id": "3nyxVHwDCTY#192",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If White takes on b3, Black takes the other pawn and goes after d3, and the real target is the e4 pawn, with a fork as the final prize.",
+"nearest": "tryLines: Bxb3 …dxe4 dxe4 …Bb4+ Nc3 …Bxc3+ bxc3 …Qxc3+ Nd2 …Nxe4 wins their pawn on e4 for you."
+},
+{
+"id": "3nyxVHwDCTY#195",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "A check on a5 unpins the knight, and the b3 push is what opened that check.",
+"nearest": "deflectionOn: Their rook on a1 guards the pawn on a5. cxb1=N drags it away, and Qxa5+ follows. Every answer loses material."
+},
+{
+"id": "3nyxVHwDCTY#199",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking with the knight on c4 is the better recapture, and giving the bishop pair in an open position is the real cost.",
+"nearest": "allowedClause: They go c4, which lets you play …Qxe5, winning a knight."
+},
+{
+"id": "3nyxVHwDCTY#207",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Pushing d4 is the move here, and it is the natural reply.",
+"nearest": "whyNotMove: e5 runs into …Nc6, which hits their pawn on d4 and their pawn on e5 at once."
+},
+{
+"id": "3nyxVHwDCTY#214",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If White pushed d5, Black would trade and then play d6, reaching a Benoni-like structure, which is not very impressive for White.",
+"nearest": "tryLines: If …Bb7, it hits their pawn on d5 but threatens nothing serious, so they have time for Bg5."
+},
+{
+"id": "3nyxVHwDCTY#215",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "d5 is counterproductive for White",
+"nearest": "tryLines: If …Bb7, it hits their pawn on d5 but threatens nothing serious, so they have time for Bg5."
+},
+{
+"id": "3nyxVHwDCTY#234",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The bishop goes to e4, and that can be played immediately.",
+"nearest": "whyNotMove: Be4 runs into …Ba6, which hits their rook on f1, so you gain a tempo."
+},
+{
+"id": "3nyxVHwDCTY#249",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Qxd4 is not the best capture for White, because it lets the knight rejoin the game through c5.",
+"nearest": "allowedClause: They go Qxd4, which lets you play …cxd4, winning a queen for a knight."
+},
+{
+"id": "3nyxVHwDCTY#25",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Knight to f6 is his next move.",
+"nearest": "tryLines: After Bf4 …Be7: a race: they need one move to finish developing, you need two moves, and they are on move, so they strike first: e5 hits your knight on f6 and strikes at your pawn on d6."
+},
+{
+"id": "3nyxVHwDCTY#253",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Knight to c3 comes to mind, to speed up getting the knight to one of the key squares while keeping the other knight out of play.",
+"nearest": "planIdeas: Nc3 develops, then Nb5 hits your queen on d6: a fair plan. The engine prefers Bf4, about half a pawn better."
+},
+{
+"id": "3nyxVHwDCTY#259",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking on b7 is the juicier route for White.",
+"nearest": "tryLines: After Bg5 …Nbc6 Nxd4 …cxd4 Qf3: their plan in the best line: Qf6 brings more force toward your king, Nd6+ hits your rook on b7, then after …Qxd6, exd6 takes your queen on d6."
+},
+{
+"id": "3nyxVHwDCTY#262",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bg5 might have won faster, but the aim here is checkmate.",
+"nearest": "tryLines: After …Kh8 Bg5: your minor pieces are out and your king is safe, so the rooks go to the centre. …Rd8 backs your pawn on d7."
+},
+{
+"id": "3nyxVHwDCTY#263",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "It is a good moment to take on d4.",
+"nearest": "tryLines: After Nxd4 …Qxe5 Nf3: your minor pieces are out and your king is safe, so the rooks go to the centre. …Rd8 backs your pawn on d7."
+},
+{
+"id": "3nyxVHwDCTY#266",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Queen to d2 is the obvious move.",
+"nearest": "tryLines: After …Qxf6 exf6 …e5 f4 …d6 fxe5, the pawn has left f4, so their queen on d2 and their rook on f1 can use that square."
+},
+{
+"id": "3nyxVHwDCTY#290",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "e5 here is not good, because it comes without tempo.",
+"nearest": "tryLines: If …Nc6, it hits their pawn on e5 and their pawn on d4 but threatens nothing serious, so they have time for h4."
+},
+{
+"id": "3nyxVHwDCTY#291",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Once Black plays ...Nf6, c4 chases the knight away.",
+"nearest": "boardPlanFacts: The plan: bring both knights and both bishops into the game, since development comes first. Then break with d5 to hit their pawn on c4."
+},
+{
+"id": "3nyxVHwDCTY#293",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "In this line you do not want to take on d5; you want to push e5 instead.",
+"nearest": "tryLines: If h4, …d5 strikes in the centre and hits their pawn on e4."
+},
+{
+"id": "3nyxVHwDCTY#296",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Qa5 is not a blunder, because it is met by Nc3.",
+"nearest": "tryLines: If Nc3, it hits your pawn on d5 but threatens nothing serious, so you have time for …a6."
+},
+{
+"id": "3nyxVHwDCTY#297",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The point of this line for White is to remove the pressure on the d4 pawn, which leaves Black with a dud of a dark-squared bishop.",
+"nearest": "boardPlanFacts: The plan from here is to win their weak pawn on d4. Here's how: your pawn on d5 already stops it from advancing. Then it cannot be hit down the file, so bring your pieces at it from the side and trade off the piece that guards it. Count it: you hit it once and they guard it once — add attackers until yours outnumber the guards."
+},
+{
+"id": "3nyxVHwDCTY#30",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "e6 builds a pawn wall, as in the Moscow game.",
+"nearest": "tryLines: After …a6 Bxd7+ …Bxd7 e5 …dxe5 Nxe5 …e6: their plan in the best line: O-O puts their king in safety, then Re1 puts a rook on the half-open e-file and faces your king on e8 down the file, ready for when it opens."
+},
+{
+"id": "3nyxVHwDCTY#300",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "In a situation like this White wins by force: Qa4 check, then Bd7, which is the important move that makes the line work.",
+"nearest": "whyNotMove: …f6 does nothing against the threat: your knight on c6 was already hanging, and Bxc6+ takes it. The engine prefers …Bd7."
+},
+{
+"id": "3nyxVHwDCTY#332",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Na4 is an escape for the knight, and it comes with tempo, which White is going to exploit straight away.",
+"nearest": "moveAspects: You go Na4, which threatens Nxc3 — wins a bishop and forks the rook on b1 and queen on d1."
+},
+{
+"id": "3nyxVHwDCTY#348",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The point of Nb2 is not an outpost, but to remove White's dark-squared bishop.",
+"nearest": "buildReviewMoveTeachingFact: You play Nb2 — it hits their queen on d1, and nothing guards it."
+},
+{
+"id": "3nyxVHwDCTY#356",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bh6 is the way to bring the dark-squared bishop into play.",
+"nearest": "buildReviewMoveTeachingFact: You play Bh6 — it trains on their rook on e3, worth more than the bishop, so it has to move or be guarded."
+},
+{
+"id": "3nyxVHwDCTY#360",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Queen to a7 is a retreat that uses every inch of the queenside.",
+"nearest": "tryLines: If …Qa7, it hits their pawn on a2 but threatens nothing serious, so they have time for Bh3."
+},
+{
+"id": "3nyxVHwDCTY#366",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The other rook will infiltrate to c2, and something will give.",
+"nearest": "tryLines: After …Rc7 a4: their plan in the best line: Bf1 gets more active, then after …Rc2, Qxc2 takes your rook on c2."
+},
+{
+"id": "3nyxVHwDCTY#369",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop to d3 is tempting, but it is only a one-move threat.",
+"nearest": "moveJob: You go Bd3, which attacks their queen on b1."
+},
+{
+"id": "3nyxVHwDCTY#393",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If White goes into the main line, he recommends c6 right away.",
+"nearest": "moveJob: Your c6 clears c7, so your queen can come to b6 next."
+},
+{
+"id": "3nyxVHwDCTY#399",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The belief that Black always plays e5 against whatever White does is not the case.",
+"nearest": "tryLines: dxe5 is a safe grab: nothing in the line wins the pawn on e5 back."
+},
+{
+"id": "3nyxVHwDCTY#413",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Playing c6 straight away is slightly more accurate.",
+"nearest": "tryLines: After …c6 dxc6: their plan in the best line: Nd4 centralises on d4, then after …bxc6, Nxc6 takes your pawn on c6 and hits your queen on d8."
+},
+{
+"id": "3nyxVHwDCTY#414",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If White plays Nd4 as well, Black answers with the bishop move.",
+"nearest": "tryLines: After Qd3 …Bf5: If they play Nd4 to hit your bishop, it drops back to e4, aimed at their king on g1."
+},
+{
+"id": "3nyxVHwDCTY#415",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After c6, the queen slides up to c7.",
+"nearest": "tryLines: After …Bd7 dxc6: their plan in the best line: Nd4 gets more active and centralises on d4, then after …Bxc6, Nxc6 takes your bishop on c6 and hits your queen on d8."
+},
+{
+"id": "3nyxVHwDCTY#419",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If White plays b3, Black can blast open the centre.",
+"nearest": "moveJob: Their b3 adds a second guard to their pawn on c4, which your knight on b6 attacks."
+},
+{
+"id": "3nyxVHwDCTY#428",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Rook to b2 is the next move he names.",
+"nearest": "tryLines: After …Re8 Re1: their plan in the best line: e4 backs their pawn on d5 and takes f5 from your bishop, after …e6, dxe6 takes your pawn on e6 and hits your bishop on d7, then b3 opens b2 for their bishop on c1, backs their pawn on c4 and takes a4 from your knight."
+},
+{
+"id": "3nyxVHwDCTY#443",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black can play Re8 to pressure the e-pawn.",
+"nearest": "tryLines: After h3 …Re8 Nd4 …axb3 axb3 …Ra2: your plan in the best line: …Nfd7 heads for c5, after Ra1, …Rxa1 takes their rook on a1 and hits their queen on d1, then …Nc5 centralises on c5."
+},
+{
+"id": "3nyxVHwDCTY#447",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bf5 is the move he plays next, and the situation looks visibly different.",
+"nearest": "buildReviewMoveTeachingFact: You go Bf5, which trains on their rook on b1, worth more than the bishop, so it has to move or be guarded."
+},
+{
+"id": "3nyxVHwDCTY#45",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bd2 reinforces the threat of b4.",
+"nearest": "boardPlanFacts: The plan: bring both bishops into the game, since development comes first. Then break with a5 to hit their pawn on b4."
+},
+{
+"id": "3nyxVHwDCTY#466",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After f5, White has no answer to the threat of f4, which wins the rook.",
+"nearest": "tryLines: After h3 …Ne4 Qc2 …f5 Nbd2, the knight is on d2, where it hits your knight on e4."
+},
+{
+"id": "3nyxVHwDCTY#483",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The queen jumps straight in to e6.",
+"nearest": "tryLines: After …c5 d5: Take their pawn chain apart with your own pawns. …e6 hits their pawn on d5. …a6 prepares …b5, which hits their pawn on c4."
+},
+{
+"id": "3nyxVHwDCTY#52",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black wants to stop White from opening the centre with d4.",
+"nearest": "computeMoveFundamentals: Their d4 opens up the center, challenging your pawn on c5."
+},
+{
+"id": "3nyxVHwDCTY#73",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He expects White to play e5 here, hitting the piece on the board.",
+"nearest": "depthClauses: Your queen on c7 is attacked, but the pawn to e5 neither moves it nor guards it — and their capture goes flat: taking it no longer works for them."
+},
+{
+"id": "3nyxVHwDCTY#77",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He plans c4 to shut the bishop out of the position.",
+"nearest": "moveJob: They go c4, which stops your pawn coming to c4, where it would hit their light-squared bishop."
+},
+{
+"id": "3nyxVHwDCTY#81",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bg3 followed by dxc4 lets the knight reach g5, and then the pawn becomes hard to defend.",
+"nearest": "tryLines: After Bg5 …c4 dxc4, the pawn has left d3, so their queen on d1 can use that square."
+},
+{
+"id": "3nyxVHwDCTY#84",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The c5 square becomes available for the dark-squared bishop to develop well.",
+"nearest": "tryLines: After Nxe5 …Nxe5: their plan in the best line: d4 hits your knight on e5 and takes c5 from your bishop, Rc1 faces your queen on c7 down the file, ready for when it opens, then dxe5 takes your knight on e5 and hits your knight on f6."
+},
+{
+"id": "3nyxVHwDCTY#89",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking with the bishop to hit the knight on f3 and damage White's kingside pawns is rejected for now.",
+"nearest": "tryLines: After …b3 Bb1 …bxc2 Qxc2 …Bb4+ Nc3 …cxd3 Qb3: your plan in the best line: …Ba5 drops back, then …dxe4 takes their pawn on e4 and hits their knight on f3."
+},
+{
+"id": "3nyxVHwDCTY#95",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking on e5 has three reasons: simplifying, which is almost always good, winning the bishop pair, and opening the d-file.",
+"nearest": "tryLines: After Qd2 …Qxe5: their plan in the best line: O-O-O puts their king in safety, Nd4 centralises on d4, then Rhe1 hits your queen on e5, puts a rook on the open e-file and faces your king on e8 down the file, ready for when it opens."
+},
+{
+"id": "3nyxVHwDCTY#99",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking on e4 undoes the contact between the white queen and the knight.",
+"nearest": "tryLines: After Qb1 …Bd6: their plan in the best line: O-O puts their king in safety, Re1 puts a rook on the open e-file and faces your queen on e4 down the file, ready for when it opens, then after …Qc6, Ned4 hits your queen on c6 and centralises on d4."
+},
+{
+"id": "91lZ8sfu-XU#10",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "White's c3 hands Black a chance to develop a piece onto a nice square.",
+"nearest": "computeMoveFundamentals: They go c3, which supports the center, guarding d4."
+},
+{
+"id": "91lZ8sfu-XU#115",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Lining up the queen and knight and jumping north to f6 wins a knight and then mates.",
+"nearest": "moveJob: Your f6 covers g5, where the knight to g5 would fork your queen on h3."
+},
+{
+"id": "91lZ8sfu-XU#117",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Knight takes h2 is a cool idea he points out.",
+"nearest": "tryLines: After Qxh7+ …Qxh7: your plan in the best line: …Rh6 puts a rook on the open h-file and brings more force toward their king, then after Nxh2, …Rxh2 takes their knight on h2."
+},
+{
+"id": "91lZ8sfu-XU#118",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Dropping the knight back to f3 is another cool tactic he has seen people play.",
+"nearest": "tryLines: After …Ne4 Nd3: your plan in the best line: …Rh6 brings more force toward their king, then …Nxh2 takes their pawn on h2 and hits their knight on f3."
+},
+{
+"id": "91lZ8sfu-XU#126",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop to a3 is the correct move here, in his view.",
+"nearest": "tryLines: After a3 …Ne4 c4 …dxc4 Qxc4 …Nc6: your plan in the best line: …O-O puts your king in safety, then …Na5 hits their queen on c4."
+},
+{
+"id": "91lZ8sfu-XU#134",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Knight from f6 to d7, and if White plays f4, Black answers f6.",
+"nearest": "tryLines: After …f4 Bxd6 …Qxd6 exf4 …Qxf4 Nbd2: your plan in the best line: …Nbd7 develops, …Qg4 brings more force toward their king and faces their king on g1 down the file, ready for when it opens, then …Ne4 brings more force toward their king, offers the trade of knights on d2, gets more active and centralises on e4."
+},
+{
+"id": "91lZ8sfu-XU#138",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black does not need to rush knight to c6, though in some positions it can get congested.",
+"nearest": "tryLines: After …Nc6 Bxd6 …cxd6 c4: your plan in the best line: …Ne4 brings more force toward their king, gets more active and centralises on e4, …dxc4 takes their pawn on c4 and hits their queen on d3, then …Rac8 puts a rook on the half-open c-file."
+},
+{
+"id": "91lZ8sfu-XU#14",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking on d3 is not forced; there is no need to rush it.",
+"nearest": "tryLines: If …Bxd3 Qxd3, they win back your bishop on d3. The engine still rates …Bxd3 fine: you get enough for it."
+},
+{
+"id": "91lZ8sfu-XU#15",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop to g6 is close to his idea but he does not pick it.",
+"nearest": "moveIntent: Your …g6 frees your bishop on f8 to come out with …Bg7 — a piece left at home cannot join the fight, and whoever has more pieces out wins the fights when the center opens."
+},
+{
+"id": "91lZ8sfu-XU#150",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Pawn to c5 is the decisive mistake, because it closes the queenside.",
+"nearest": "purposeIdeas: c5 hits your bishop on d6, but it lets go of your pawn on d5: the tension in the centre is gone."
+},
+{
+"id": "91lZ8sfu-XU#152",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Capturing on d5 is the best move for White, he says.",
+"nearest": "tryLines: After cxd5 …cxd5: your plan in the best line: …Rac8 hits their queen on c2 and puts a rook on the open c-file, then …g5 takes h4 from their knight."
+},
+{
+"id": "91lZ8sfu-XU#162",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Queen to h3 would end the game.",
+"nearest": "tryLines: After …Rad8 Ne5 …Ndf6 Nxe4 …Nxe4 Qe2: your plan in the best line: …f6 hits their knight on e5, …g5 takes f4 from their knight, then …g4 strikes at their pawn on h3 and stops their pawn coming to f3."
+},
+{
+"id": "91lZ8sfu-XU#27",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Queen to d7 is meant to defend two things, though the sentence breaks off before naming them.",
+"nearest": "moveJob: You play Qd7 — it adds one guard to your pawn on f5, which their queen attacks."
+},
+{
+"id": "91lZ8sfu-XU#3",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He starts to frame White's e3 as a Colle-type setup, then breaks off.",
+"nearest": "openingTheoryFacts: They go e3, which is a sideline — masters rarely play it, and c4 is the main move."
+},
+{
+"id": "91lZ8sfu-XU#50",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Pawn to g6 is not bad, but it is not really necessary.",
+"nearest": "tryLines: After Bb2 …g6: their plan in the best line: c4 strikes at your pawn on d5, c5 hits your bishop on d6, then Nc3 develops."
+},
+{
+"id": "91lZ8sfu-XU#55",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The knight from b8 will find a route, going to a6 and back to c7.",
+"nearest": "tryLines: After …g6 c4: In the best line, …Na6 brings your knight on b8 back into play."
+},
+{
+"id": "91lZ8sfu-XU#57",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He says the bishop move to b2 reinforces the d5 pawn.",
+"nearest": "tryLines: After …Qe7 c4 …c6 Nb1 …Nd7 cxd5 …cxd5 Nc3, the knight is on c3, where it hits your pawn on d5 and your knight on e4. Moving it also frees their rook on a1."
+},
+{
+"id": "91lZ8sfu-XU#80",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He expects White to play g3 anyway.",
+"nearest": "tryLines: After …Qh5 Rde1: your plan in the best line: …Ndf6 heads for g4, …Ng4 brings more force toward their king and gets more active, then …Nxg3 takes their pawn on g3 and hits their rook on f1."
+},
+{
+"id": "91lZ8sfu-XU#97",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Knight to g4 is still possible, though it gives up the f5 pawn.",
+"nearest": "tryLines: After Nhf3 …Ng4: your plan in the best line: …Re6 lifts the rook, …Nexf2 takes their pawn on f2, then …Qh5 drops back."
+},
+{
+"id": "D7sbbap9lIc#100",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After the knight takes on e3, the queen can recapture there.",
+"nearest": "buildReviewMoveTeachingFact: They play Qxd3 — it hits your bishop on e3, and nothing guards it."
+},
+{
+"id": "D7sbbap9lIc#11",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He expects Black to answer with Bc5.",
+"nearest": "tryLines: After …Bc5 Be3 …Bb4 Nxc6 …Bxc3+ bxc3 …bxc6 e5: their knight has a central square to go to: …Nd5, where no pawn of yours hits it. Put the pieces on central squares first."
+},
+{
+"id": "D7sbbap9lIc#12",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bc5 is one of several possible moves in the Four Knights Scotch.",
+"nearest": "habitMoments: Bc5 goes after your knight on d4. Ask what they want next and how the rest of their pieces will develop. The engine's line has them follow with Bb4. Their bishop on c8 still has to come out, so ask where it goes too."
+},
+{
+"id": "D7sbbap9lIc#135",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The queen on d8 is there to cover the promotion, so the pawn can push safely.",
+"nearest": "tryLines: Ne6 hits their pawn on g7, and it clears the way for your queen on d8."
+},
+{
+"id": "D7sbbap9lIc#142",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black's bishop on c5 would be hanging once White's bishop reaches e3.",
+"nearest": "whyNotMove: …Qd7 does nothing against the threat: their bishop on c5 was already hanging, and Bxc5 takes it. The engine prefers …Qd6."
+},
+{
+"id": "D7sbbap9lIc#146",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black's d6 is a weak answer, and White can still continue with the bishop move.",
+"nearest": "tryLines: If Nxc6 …bxc6 Qf3 …d6, e5 hits their units on d6 and f6 at once."
+},
+{
+"id": "D7sbbap9lIc#147",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop to d4 keeps the bishop safe and lets White castle.",
+"nearest": "tryLines: If f3 …Nxd4, taking back with Qxd4 drops your queen on d4 to …Bxd4."
+},
+{
+"id": "D7sbbap9lIc#150",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bd3 looks like it blocks the queen's route to d5, but a tactic shows it fails.",
+"nearest": "moveStops: Their d5 stops Bg5, which would pin their knight on f6 against their queen."
+},
+{
+"id": "D7sbbap9lIc#154",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If Black grabs on d5, a discovered attack on h7 follows.",
+"nearest": "tryLines: …d5 exd5 wins their pawn on d5 for you. The engine still rates …d5 fine: they get enough for it."
+},
+{
+"id": "D7sbbap9lIc#160",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black should simply develop with d6 and Bb6 instead of wasting time.",
+"nearest": "tryLines: After …Ne5 Be2: their plan in the best line: …d6 takes c5 from your bishop, …Be6 develops, then …Nc4 hits your queen on d2."
+},
+{
+"id": "D7sbbap9lIc#161",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop back to f4 followed by f3 chases the knight away and wins back the tempo lost on the bishop.",
+"nearest": "moveJob: Your f3 adds a second guard to your pawn on e4, which their knight on f6 attacks."
+},
+{
+"id": "D7sbbap9lIc#178",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop to b2 is the chosen move, because it prepares f4 and the pawns then roll up the board.",
+"nearest": "tryLines: After h4 …f5: your plan in the best line: f4 hits their knight on e5 and backs your pawn on g5, then h5 hits their queen on g6."
+},
+{
+"id": "D7sbbap9lIc#179",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "King to b1 is a possible move at some point, but it is not needed right away.",
+"nearest": "moveJob: You play Kb1 — it adds a second guard to your pawn on a2, which their bishop attacks."
+},
+{
+"id": "D7sbbap9lIc#181",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bg5 followed by f4 still wins, even if Black tries hxg5.",
+"nearest": "tryLines: After Kb1 …c6: your plan in the best line: f4 hits their knight on e5, fxe5 takes their knight on e5, then Rg1 puts a rook on the half-open g-file."
+},
+{
+"id": "D7sbbap9lIc#26",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Because of Black's castling, the streamer will retreat the bishop from d4.",
+"nearest": "buildReviewMoveTeachingFact: You play Be3 — it bears down on d4, keeping their knight off it, and backing your f-pawn's push."
+},
+{
+"id": "D7sbbap9lIc#39",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After Kh7, f3 is not playable.",
+"nearest": "tryLines: If f3 …a6 g4, …Ne5 hits your units on g4 and f3 at once."
+},
+{
+"id": "D7sbbap9lIc#53",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "g4 starts the attack.",
+"nearest": "tryLines: After g4 …Nd7: they aim to take your pawn chain apart with their own pawns. …f5 hits your pawn on e4."
+},
+{
+"id": "D7sbbap9lIc#60",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After g5, the queen on the g-file works with the rook and pressures g7.",
+"nearest": "moveJob: They go g5, which stops your pawn coming to g5, where it would hit their knight on f6."
+},
+{
+"id": "D7sbbap9lIc#64",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop to g4 is possible, but then White has two minor pieces against a rook.",
+"nearest": "tryLines: After Rg1 …Nxf3: your plan in the best line: h3 hits their bishop on g4, hxg4 takes their bishop on g4, then g5 hits their knight on f6 and strikes at their pawn on h6."
+},
+{
+"id": "D7sbbap9lIc#70",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He does not play g5 right away, although it is available.",
+"nearest": "tryLines: After …g5 h4: your plan in the best line: f4 hits their knight on e5 and strikes at their pawn on g5, after …gxf4, Bxf4 takes their pawn on f4, then Be3 gets more active."
+},
+{
+"id": "D7sbbap9lIc#73",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "g5 makes a lot more sense now.",
+"nearest": "tryLines: After Rhg1 …Ng6: your plan in the best line: g5 hits their queen on f6 and strikes at their pawn on h6, then gxh6 takes their pawn on h6."
+},
+{
+"id": "D7sbbap9lIc#83",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "f4 was played in order to enable f5.",
+"nearest": "tryLines: After Bxc4 …Bxc4 f5: they aim to take your pawn chain apart with their own pawns. …c6 prepares …d5, which hits your pawn on e4."
+},
+{
+"id": "D7sbbap9lIc#89",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bd3 pins the queen to the king.",
+"nearest": "lineTactics: Bd3 walks into …Nxe3, which forks your queen on g2 and your rook on d1, and the rook on d1 falls."
+},
+{
+"id": "DqBi8Zt412s#1",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Plays e4 to start, aiming for another Danish gambit.",
+"nearest": "buildReviewMoveTeachingFact: Your e4 stakes a claim in the center and opens lines for the pieces."
+},
+{
+"id": "DqBi8Zt412s#112",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "f5 wins a piece here.",
+"nearest": "moveJob: They go f5, which keeps your queen off e4, where it would pin their bishop on e6."
+},
+{
+"id": "DqBi8Zt412s#125",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "f4 is much stronger, because the queen's route to h4 is blocked.",
+"nearest": "tryLines: If …Ng6, it hits your pawn on f4 but threatens nothing serious, so you have time for e5."
+},
+{
+"id": "DqBi8Zt412s#128",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "e5 is incredibly nasty, because the knight has no squares.",
+"nearest": "tryLines: If …Qe7, it hits your pawn on e5 but threatens nothing serious, so you have time for Qe2."
+},
+{
+"id": "DqBi8Zt412s#147",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The priority now is to win, since Black gave up Qf6.",
+"nearest": "computeMoveFundamentals: They go Qf6, which takes aim at the center, hitting e5, holding back the e-pawn."
+},
+{
+"id": "DqBi8Zt412s#165",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black threatens g5, which traps the queen.",
+"nearest": "whyNotMove: …g5 does nothing against the threat: their knight on e5 was already hanging, and Qxe5+ takes it."
+},
+{
+"id": "DqBi8Zt412s#166",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "White would have to sacrifice on g5.",
+"nearest": "whyNotMove: …g5 does nothing against the threat: their knight on e5 was already hanging, and Qxe5+ takes it."
+},
+{
+"id": "DqBi8Zt412s#18",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Before committing to Nf3, look for a more flexible development.",
+"nearest": "tryLines: After Nf3 …d6 Nxe5 …dxe5 Qxd8+ …Kxd8 Bc4: your plan in the best line: a4 stops their pawn coming to b5, then f3 backs your pawn on e4 and takes g4 from their bishop."
+},
+{
+"id": "DqBi8Zt412s#184",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "With Black nowhere near castling, a rook on e1 is scarier.",
+"nearest": "whyNotMove: Be2 walks into a pin: their queen on e4 pins your bishop on e2 to your king on e1. The engine prefers Ne2."
+},
+{
+"id": "DqBi8Zt412s#19",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If Black plays Nf6, f4 becomes much stronger.",
+"nearest": "tryLines: After f4 …Nc6: your plan in the best line: Be3 develops, after …Bb4+, c3 hits their bishop on b4, then Na3 develops."
+},
+{
+"id": "DqBi8Zt412s#190",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "c6 is short-sighted, since he fears a pawn being taken.",
+"nearest": "tryLines: After Nh3 …d6: their plan in the best line: …Qc6 offers the trade of queens on c3 and drops back, after Qxc6+, …bxc6 takes your queen on c6 and opens b7 for their bishop on c8, then …Bb7 develops."
+},
+{
+"id": "DqBi8Zt412s#192",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He would not grab the pawn, since the knight on d5 would come with tempo.",
+"nearest": "whyNotMove: If …Nd5, Qd6 answers it: your queen steps from c7 to d6, and from d6 it hits their rook on f8. The engine prefers …Qc6."
+},
+{
+"id": "DqBi8Zt412s#203",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "f5 can be met by the bishop, so Black stays alive.",
+"nearest": "boardPlanFacts: Alongside that, aim to win their weak pawn on f5. Here's how: your pawn on f4 already stops it from advancing. Then it cannot be hit down the file, so bring your pieces at it from the side and trade off the piece that guards it. Count it: you hit it once and they guard it once — add attackers until yours outnumber the guards."
+},
+{
+"id": "DqBi8Zt412s#210",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Take his queen, then play f5 and f6 to win.",
+"nearest": "habitMoments: There is one clean way to cash in, and it has an order: f5 Kd7 Nxd4 Nf6 fxe6+. Work the order out before you start — the next best, Nxd4, wins clearly less."
+},
+{
+"id": "DqBi8Zt412s#22",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black taking on c3 is not scary, and queenside damage does not bother White.",
+"nearest": "whyNotMove: …Bb4 hits your knight on c3, but it is guarded: the pawn on b2 covers it."
+},
+{
+"id": "DqBi8Zt412s#35",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bf4 would not be as effective.",
+"nearest": "moveStops: You play Bf4 — it stops …c5, which would hit your queen."
+},
+{
+"id": "DqBi8Zt412s#36",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bd6 would blunder the bishop.",
+"nearest": "tryLines: If …Bd6, f4 strikes in the centre and hits their knight on e5."
+},
+{
+"id": "DqBi8Zt412s#37",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "f6 would be fine for Black in this line.",
+"nearest": "tryLines: After …Bxc3+ Qxc3 …d6 Nf3 …f6 Be3 …Bd7 Nd4, the knight is on d4, where it eyes e6, a hole no pawn can cover."
+},
+{
+"id": "DqBi8Zt412s#40",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Ng6 is Black's best move here.",
+"nearest": "purposeIdeas: …Ng6 guards their rook on h8, which faces your rook on h1 down the h-file: once the pawns there trade, the file opens and the rook is not left hanging."
+},
+{
+"id": "DqBi8Zt412s#44",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He does not like taking on g7 at first, then reconsiders.",
+"nearest": "tryLines: After Qxg7 …Qxe4+: your plan in the best line: Ne2 develops, a3 hits their bishop on b4, then after …Bxc3+, Nxc3 takes their bishop on c3."
+},
+{
+"id": "DqBi8Zt412s#46",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After Qxe4 check, White cannot take the queen because of the pin.",
+"nearest": "tryLines: After Qxg7 …Qxe4+: your plan in the best line: Ne2 develops, a3 hits their bishop on b4, then after …Bxc3+, Nxc3 takes their bishop on c3."
+},
+{
+"id": "DqBi8Zt412s#8",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "dxe5 forces the knight to relocate a second time.",
+"nearest": "buildReviewMoveTeachingFact: You play dxe5 — it half-opens the d-file for the rooks."
+},
+{
+"id": "DqBi8Zt412s#89",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "d4 is a super strong defensive move, and the only way Black stays alive.",
+"nearest": "whyNotMove: After Ba6, …d4 hits your queen on c3, and they gain a tempo. The engine prefers Bd3."
+},
+{
+"id": "DqBi8Zt412s#98",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Qc5 puts maximal pressure on Black's position.",
+"nearest": "moveThreat: You go Qc5, which threatens to win a queen and a pawn: you play Bxe4 and, two moves later, you play Qxd4."
+},
+{
+"id": "HvrXmUORIcQ#108",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Qxd5 builds a battery for the future.",
+"nearest": "moveAspects: You play Qxd5 — it wins a bishop back."
+},
+{
+"id": "HvrXmUORIcQ#112",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He might also play Nf6.",
+"nearest": "tryLines: After …Bxd5 Rac1: your plan in the best line: …Rbc8 puts a rook on the open c-file and offers the trade of rooks on c1, then …Nf6 hits their queen on g4 and drops back."
+},
+{
+"id": "HvrXmUORIcQ#130",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Once Black takes the knight on e2, the threat on g2 is devastating.",
+"nearest": "tryLines: After Nc3 …Rxg2+ Kf1 …Qc4+ Qe2, the queen is on e2, where it hits your queen on c4."
+},
+{
+"id": "HvrXmUORIcQ#151",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "White's b3 would be very nasty, because the bishop comes to a3.",
+"nearest": "whyNotMove: b3 runs into …Bg2+, a check that also hits their rook on h3, which nothing guards."
+},
+{
+"id": "HvrXmUORIcQ#152",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Re8 would lose the queen to the bishop from a3.",
+"nearest": "whyNotMove: a3 does nothing against the threat: their pawn on b2 was already hanging, and …Rxb2+ takes it."
+},
+{
+"id": "HvrXmUORIcQ#37",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black should begin by capturing on d4.",
+"nearest": "tryLines: After …cxd4 exd4: their plan in the best line: g4 backs their pawn on h5, h6 hits your bishop on g7, then after …dxc4, Bxc4 takes your pawn on c4."
+},
+{
+"id": "HvrXmUORIcQ#45",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black played c5 in order to open up the centre.",
+"nearest": "tryLines: After …Nc6 c5 …Ne4 Nxe4 …dxe4 Be3: your plan in the best line: …Bd7 develops, …f6 hits their knight on e5, then after Nxd7, …Qxd7 takes their knight on d7."
+},
+{
+"id": "HvrXmUORIcQ#58",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The queen can defend the knight from d6, keeping pressure on d4.",
+"nearest": "buildPriorityFirst: What's the priority here? ‖ Their pawn on d4 is isolated. No pawn beside it can defend it. Aim at it: Qd6 does. ‖"
+},
+{
+"id": "HvrXmUORIcQ#66",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Without the queen move, b6 fails: after Nxc6 and Bb5, the queen is pinned to the rook.",
+"nearest": "tryLines: After Qb3 …Nc6: your plan in the best line: …Rd8 puts a rook on the half-open d-file, …Nd5 centralises on d5, then …b6 opens b7 for your bishop on c8 and takes a5 from their bishop."
+},
+{
+"id": "HvrXmUORIcQ#77",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking on d4 would be dangerous, because it opens the centre, which favours White.",
+"nearest": "whyNotMove: Bb3 runs into …Nc6, which hits their pawn on d4 and their knight on e5 at once. The engine prefers f5."
+},
+{
+"id": "HvrXmUORIcQ#98",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The rook on e8 is valuable: it protects e6 and discourages the Nxf7 idea.",
+"nearest": "tryLines: If …Qf8, f5 hits your units on e6 and g6 at once. …Qxf7 guards both."
+},
+{
+"id": "J4WzTSR3hmo#12",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Knight to c3 is the simplest move here.",
+"nearest": "tryLines: After …a6 d5 …Ne5 dxe6, the pawn has left d5, so your knight on c3 and your queen on d1 can use that square."
+},
+{
+"id": "J4WzTSR3hmo#134",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Knight to f6 and then bishop to d3 is the continuation he chooses.",
+"nearest": "tryLines: After Bd3 …Nf6: Next comes development: Bd2."
+},
+{
+"id": "J4WzTSR3hmo#158",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "A knight with one free square is restricted, and b8 is fully restricted.",
+"nearest": "whyNotMove: Qd3 hits their knight on a6, but …Nb8 just steps back to b8 and nothing is won: Qd3 does not run away, so there is no need to rush it."
+},
+{
+"id": "J4WzTSR3hmo#17",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop on d3 and queen on e4 both aim at h7, a major mate threat.",
+"nearest": "tryLines: After Be3 …Ng4: their …Ng4 frees their pawn on f7: …f6 or …f5 can come now, and a push hits your pawn on e4."
+},
+{
+"id": "J4WzTSR3hmo#30",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The square d5 is defended twice, so the push is safe even as a sacrifice.",
+"nearest": "computeMoveFundamentals: Your d5 opens up the center, challenging their pawn on e6."
+},
+{
+"id": "J4WzTSR3hmo#39",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bishop to b5 with check avoids a trade, and the light-squared bishop is valuable.",
+"nearest": "whyNotMove: …Nd7 walks into a pin: your bishop on b5 pins their knight on d7 to their king on e8. The engine prefers …Bd7."
+},
+{
+"id": "J4WzTSR3hmo#66",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Knight from f3 to d4 could defend the pawn on d5 after the queen trade.",
+"nearest": "habitMoments: Nd4 hits their pawn on c6, so the next move needs care: cxb5 holds, while Nxd5 gives up about nine pawns."
+},
+{
+"id": "J4WzTSR3hmo#78",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Rook to c1 gives Black enough time to prepare against the knight jump to b5.",
+"nearest": "tryLines: After Nd4 …Ng4 Ndb5, the knight is on b5, where it hits their rook on c7. Moving it also frees your bishop on e3."
+},
+{
+"id": "J4WzTSR3hmo#98",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "It is not hard to notice a rook taking on d5 once you already know to look for it.",
+"nearest": "whyNotMove: …Rb6 lines up on your knight on c6, but that is no threat: the pawn on d5 guards it. The engine prefers …Rxc6."
+},
+{
+"id": "Lkxw7bVvnHs#100",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black's h6 has just been played.",
+"nearest": "planIdeas: Their king sits behind the fianchetto on g2, and your king is not on that wing, so the plan is a direct attack on it. …Qd7 lines up on the dark squares and you castle long. …Bh3 trades off their bishop on g2, the best defender of that king. The h-pawn goes from h6 to h4 to hit their pawn on g3 and open the h-file."
+},
+{
+"id": "Lkxw7bVvnHs#102",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Nc3 is a classic inaccuracy at this level, because it blocks the c-pawn from c4.",
+"nearest": "evalWords: Nc3 was not a big decision: five other moves were about equally good, Ne5, c4 and Re1 the closest."
+},
+{
+"id": "Lkxw7bVvnHs#110",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "c5 is the next idea, if White gives the chance.",
+"nearest": "tryLines: After …Be4 Nf3: your plan in the best line: …Bh7 drops back, …c5 strikes at their pawn on d4, then after dxc5, …Bxc5 takes their pawn on c5."
+},
+{
+"id": "Lkxw7bVvnHs#125",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "A rook on e4 could lift to g4, which is unpleasant.",
+"nearest": "tryLines: If Qg4, it hits your pawn on g7, your pawn on e6 and your pawn on e4 but threatens nothing serious, so you have time for …f5."
+},
+{
+"id": "Lkxw7bVvnHs#132",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Re4 is a great move.",
+"nearest": "moveJob: They play Re4 — it adds a second guard to their pawn on d4, which your queen attacks."
+},
+{
+"id": "Lkxw7bVvnHs#153",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "f4 is possible, but the point is the discovery.",
+"nearest": "tryLines: After …Ne6 Qe2: your plan in the best line: …f4 hits their rook on g3, …Qf6 drops back, then …b6 takes c5 from their bishop."
+},
+{
+"id": "Lkxw7bVvnHs#165",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Nxc2 takes on c2, and then the knight swings around to e1 with devastating effect.",
+"nearest": "alsoGood: …Nxc2 and …Qe4+ both hold here, and what separates them is that …Qe4+ comes with check, so they have no time for your pawn on a7 and your pawn on c7, and …Nxc2 leaves them hanging."
+},
+{
+"id": "Lkxw7bVvnHs#28",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "e5 comes very naturally here.",
+"nearest": "tryLines: After …Ng8 exd6, the pawn has left e5, so their knight on f3 can use that square."
+},
+{
+"id": "Lkxw7bVvnHs#56",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If Black wants to avoid the craziness, Nf6 is a very good move.",
+"nearest": "habitMoments: Their queen on f3 hits your knight on h5. The first question is whether to react at all: the engine's best, Qc7, leaves it there. Nf6 runs with the knight instead."
+},
+{
+"id": "Lkxw7bVvnHs#58",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He thinks Nf3 was wrong, or that he went wrong somewhere.",
+"nearest": "tryLines: After Bb5+ …Bd7: their plan in the best line: Bc4 drops back and centralises on c4, Nf3 develops, then O-O puts their king in safety."
+},
+{
+"id": "Lkxw7bVvnHs#59",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He thinks Bc4 is the move that stops Black's bishop from coming out.",
+"nearest": "moveJob: They go Bc4, which brings their bishop out."
+},
+{
+"id": "Lkxw7bVvnHs#60",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If Black goes Nc6, White has a very typical tactic on f7.",
+"nearest": "tryLines: After Nf3 …Nc6: their plan in the best line: Bb5 develops, Bxc6+ takes your knight on c6, then after …bxc6, e5 strikes at your pawn on d6 and takes f6 from your knight."
+},
+{
+"id": "Lkxw7bVvnHs#61",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "g5 wins the bishop, something to bear in mind.",
+"nearest": "tryLines: After …Nfd7 Nxe5: your plan in the best line: …Bh5 drops back, after Bf4, …g5 hits their bishop on f4 and opens g7 for your bishop on f8, then …a6 takes b5 from their bishop."
+},
+{
+"id": "Lkxw7bVvnHs#73",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "g4 is playable, but Black can answer with Nxg4.",
+"nearest": "tryLines: After Bb5+ …Nc6 Qxh5 …Qc7: your plan in the best line: …Be7 develops, then after Qg4, …h5 hits their queen on g4."
+},
+{
+"id": "Lkxw7bVvnHs#80",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After e5, d5 counterattacks the bishop.",
+"nearest": "tryLines: After Nxd5 …exd5 Qxd5 …Nc6, the knight is on c6, where it hits their pawn on e5 and eyes d4, a hole no pawn can cover. Moving it also frees your rook on a8."
+},
+{
+"id": "Lkxw7bVvnHs#84",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking the queen is available, and the g6 pawn just adds to the pressure.",
+"nearest": "tryLines: After …g6 Bg5: their minor pieces are out and their king is safe, so the rooks go to the centre. Rc1 takes the open c-file. Re1 backs their pawn on e5."
+},
+{
+"id": "Lkxw7bVvnHs#85",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "A bishop from c1 to g5 would set up a discovery.",
+"nearest": "tryLines: After …g5 Bxg5: their minor pieces are out and their king is safe, so the rooks go to the centre. Rc1 takes the open c-file. Re1 backs their pawn on e5."
+},
+{
+"id": "Lkxw7bVvnHs#90",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "g3 avoids the Queen's Gambit.",
+"nearest": "openingTheoryFacts: They go g3, which is a known alternative — masters choose it in about one in twenty of their games here, and c4 is the main move."
+},
+{
+"id": "Mre1JH64oWs#100",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "a4 with a knight sacrifice is the pattern he is looking for.",
+"nearest": "tryLines: After g6 …fxg6 h5 …h6 hxg6 …Nxb4 axb4 …Bxb4 c3: your plan in the best line: …Bf8 drops back, then …b5 opens b7 for your bishop on c8, backs your pawn on a4 and takes c4 from their knight."
+},
+{
+"id": "Mre1JH64oWs#103",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "a5 is the follow-up.",
+"nearest": "tryLines: After …a5 cxd5, the pawn has left c4, so their knight on d2 can use that square."
+},
+{
+"id": "Mre1JH64oWs#104",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "White believes a3 stops a4, but it does not.",
+"nearest": "moveJob: They play a3 — it keeps your bishop off b4, where it would pin their knight on d2."
+},
+{
+"id": "Mre1JH64oWs#108",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black does not sacrifice on b4 right away, but does so a couple of moves later.",
+"nearest": "buildReviewMoveTeachingFact: They play b4 — it prepares b5, which would kick your knight."
+},
+{
+"id": "Mre1JH64oWs#113",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Ba3 and Nb5 finish the attack.",
+"nearest": "tryLines: After …Bxb4 axb4 …dxc4 dxc4 …Qe7 Ba3 …Nxb4 Be4: your plan in the best line: …Be6 develops, then after Qh5, …g6 hits their queen on h5 and takes f5 from their bishop."
+},
+{
+"id": "Mre1JH64oWs#123",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Taking on f2 at once fails, because the queen defends that square.",
+"nearest": "whyNotMove: …Qe7 runs into Qf3, which hits your knight on f2, so they gain a tempo. The engine prefers …Nxg4."
+},
+{
+"id": "Mre1JH64oWs#29",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If White castles queenside, Black's knight on c7 would be lost.",
+"nearest": "tryLines: After …a4 b4: their plan in the best line: b5 takes a6 from your knight, then b6 hits your knight on c7."
+},
+{
+"id": "Mre1JH64oWs#32",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He is not worried about the attack with h4 and h5.",
+"nearest": "buildReviewMoveTeachingFact: They play h4 — it guards the pawn on g5, which your queen attacks."
+},
+{
+"id": "Mre1JH64oWs#34",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If White plays Nf3, he wants to answer with Bg4.",
+"nearest": "tryLines: After Ngf3 …Nc5: your plan in the best line: …Bg4 develops, then …Qe7 faces their king on e1 down the file, ready for when it opens."
+},
+{
+"id": "Mre1JH64oWs#35",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Next he will move the knight to c5.",
+"nearest": "tryLines: After …b5 Ngf3: their plan in the best line: O-O puts their king in safety, b4 takes c5 from your knight, then after …c5, bxc5 takes your pawn on c5 and hits your bishop on d6."
+},
+{
+"id": "Mre1JH64oWs#4",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Nd2 looks like a reverse hippo.",
+"nearest": "tryLines: After Nd2 …Nf6: their plan in the best line: g3 opens g2 for their bishop on f1, Bg2 develops, then b3 opens b2 for their bishop on c1."
+},
+{
+"id": "Mre1JH64oWs#41",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black's rook on e8 has an x-ray against White's queen on e2.",
+"nearest": "tryLines: After O-O-O …Nb5 Qf3 …Nc3, the knight is on c3, where it hits their rook on d1 and eyes e2 and a2, holes no pawn can cover."
+},
+{
+"id": "Mre1JH64oWs#51",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The knight on d3 wrecks White's queenside pawn cover.",
+"nearest": "depthClauses: The knight from f4 to d3: your knight sees c1, so they can't castle long."
+},
+{
+"id": "Mre1JH64oWs#53",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The knight on d3 forces White's king to move.",
+"nearest": "tryLines: After …a4 b4 …Nfd3+, the knight is on d3, where it hits their bishop on b2."
+},
+{
+"id": "Mre1JH64oWs#62",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The knight goes to c6.",
+"nearest": "tryLines: After Be2 …Nf6 Ngf3 …e4 Nd4, the knight is on d4, where it hits your knight on c6. Moving it also frees their bishop on e2."
+},
+{
+"id": "Mre1JH64oWs#63",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The f5 move gives an Austrian attack setup.",
+"nearest": "tryLines: After Be2 …Bd6: their plan in the best line: e4 strikes at your pawn on d5 and takes f5 from your bishop, b3 opens b2 for their bishop on c1, then Ngf3 develops."
+},
+{
+"id": "Mre1JH64oWs#67",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Nbd7 is not played because of g5.",
+"nearest": "tryLines: Ndf3 would hit your units on e5 and g5 at once. …f6 guards both."
+},
+{
+"id": "Mre1JH64oWs#73",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black can keep moving the knights back and forth, from f8 to d7.",
+"nearest": "tryLines: After Qg4 …Nf8: the development plan: …Bd7 first, then …Be6, …Bf5, …Ng6, …Nfe6 and …Nd7."
+},
+{
+"id": "Mre1JH64oWs#76",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After h5 and g6, Black can simply take on g6.",
+"nearest": "tryLines: After …Bg4 Bh3 …Bxh3 Rxh3 …Qe7: your plan in the best line: …Qe6 hits their rook on h3, …Nxg6 takes their pawn on g6, then …Rf8 puts a rook on the half-open f-file."
+},
+{
+"id": "Mre1JH64oWs#85",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bg4 is the preparation he has in mind; d4 is similar.",
+"nearest": "tryLines: After Qf3 …b5: they aim to take your pawn chain apart with their own pawns. a4 hits your pawn on b5. Then e4 hits your pawn on d5. a4 comes first: after e4, your pawn on d5 steps on to d4 and e4 hits nothing."
+},
+{
+"id": "Mre1JH64oWs#91",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Qe7 gives a target to attack the a3 pawn.",
+"nearest": "buildReviewMoveTeachingFact: You go Qe7, which aims at their pawn on g5."
+},
+{
+"id": "Mre1JH64oWs#92",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Moving the knight off c5 would open the queen's diagonal toward a3, and a4 could follow.",
+"nearest": "buildReviewMoveTeachingFact: You go a4, which aims at their pawn on b3."
+},
+{
+"id": "Mre1JH64oWs#98",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The other knight can come to b5 and the queen can drop into a5, with Black's pieces clustered on that side.",
+"nearest": "buildReviewMoveTeachingFact: Their b5 prepares b6, which would kick your knight."
+},
+{
+"id": "OE2pJpVVzYw#175",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After d5 and Bg5, if the pawn takes the bishop, White takes the queen and the knight with a fork.",
+"nearest": "computeMoveFundamentals: You play Bg5: it takes g5 while it is free — after …Bh6, their bishop would cover it."
+},
+{
+"id": "OE2pJpVVzYw#177",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The sequence he mentions is bishop to b7, a trade, bishop back, and castling.",
+"nearest": "moveJob: They go Bb7, which brings their bishop out."
+},
+{
+"id": "OE2pJpVVzYw#73",
+"kind": "threat-made",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After Black recaptures with the queen, the bishop on c4 would be attacked and must move.",
+"nearest": "counterThreat: You left your bishop on c4 and went after their queen on d8 instead — the bigger threat comes first. Answer a threat with a threat to something worth more."
+},
+{
+"id": "OE2pJpVVzYw#74",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "White now has to decide where to move the bishop from c4.",
+"nearest": "counterThreat: You left your bishop on c4 and went after their queen on d8 instead — the bigger threat comes first. Answer a threat with a threat to something worth more."
+},
+{
+"id": "OE2pJpVVzYw#76",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bd3 puts the bishop near the king's side, in case White castles there.",
+"nearest": "tryLines: If Bd3, it hits their pawn on g6 but threatens nothing serious, so they have time for …Rb8."
+},
+{
+"id": "OE2pJpVVzYw#99",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The move g5 is the change he is looking for in the position.",
+"nearest": "tryLines: If Qd2, it hits their pawn on g5 but threatens nothing serious, so they have time for …Rb8."
+},
+{
+"id": "OMpuTbOzyoc#10",
+"kind": "opening-name",
+"hasFireRow": true,
+"overlap": 2,
+"idea": "Nf6 transposes into a reputable line of the Alapin.",
+"nearest": "tryLines: After …a6 Nf3: their plan in the best line: …Nf6 develops, …g6 opens g7 for their bishop on f8, then …Bg7 develops."
+},
+{
+"id": "OMpuTbOzyoc#128",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "h4 seems less exposing than f4.",
+"nearest": "tryLines: After d5 …f6: your plan in the best line: Re3 lifts the rook, then h4 hits their knight on g5 and pushes the passed pawn."
+},
+{
+"id": "OMpuTbOzyoc#155",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The pawn on d4 does the job the bishop had, securing the fourth square.",
+"nearest": "guardRemovalConcept: Keep your knight on c3 where it is: it alone guards d5, and once it leaves, …Qd5 comes in against your pawn on d4."
+},
+{
+"id": "OMpuTbOzyoc#168",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "d5 would be less good, since after the capture on d5 the diagonal is blocked.",
+"nearest": "tryLines: After Rcd1 …Bc2: your plan in the best line: Rd2 hits their bishop on c2, d5 strikes at their pawn on e6, then Rde2 puts a rook on the half-open e-file."
+},
+{
+"id": "OMpuTbOzyoc#186",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "d3 is not quite as good, but it is a very solid line.",
+"nearest": "boardPlanFacts: The plan from here: bring both knights and both bishops into the game, since development comes first. Then put a rook on the d file to hit their pawn on d3."
+},
+{
+"id": "OMpuTbOzyoc#229",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "If the queen takes on c6, you just take the knight, because that square is not defended.",
+"nearest": "whyNotMove: …Nc6 leaves their knight loose on c6: nothing guards it there, and d5 hits it."
+},
+{
+"id": "OMpuTbOzyoc#251",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "After h6 and Qd2, Black parries Bxh6 with Bf8, which defends h6 by x-ray.",
+"nearest": "moveStops: They play h6 — it takes g5 from your knight on f3, where it would come at their king on g8."
+},
+{
+"id": "OMpuTbOzyoc#276",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bg5 creates pins, which he would consider as White.",
+"nearest": "buildReviewMoveTeachingFact: They play Bg5 — it hits your queen on d2, and nothing guards it."
+},
+{
+"id": "OMpuTbOzyoc#28",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bd3 defends the e4 pawn, so bad things cannot happen to it.",
+"nearest": "computeMoveFundamentals: You go Bd3, which develops into the game."
+},
+{
+"id": "OMpuTbOzyoc#33",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "b4 is also not a threat for a specific reason.",
+"nearest": "moveStops: You play b4 — it stops …Qa5, which would pin your knight on c3 against your king."
+},
+{
+"id": "OMpuTbOzyoc#330",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Bb4 paves the way for the knight to come to f6.",
+"nearest": "tryLines: …f6 hits your pawn on g5: a pawn break against the chain."
+},
+{
+"id": "OMpuTbOzyoc#35",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "Black could answer Qa4 with a knight move; he will go into it after the game.",
+"nearest": "evalWords: Qa4 is where the game turned: you were better, and now you are losing. e5 kept it."
+},
+{
+"id": "OMpuTbOzyoc#49",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "He says e5 comes now, with Black answering e6.",
+"nearest": "tryLines: After Qe2 …Be7: their plan in the best line: …Ne5 brings more force toward your king, offers the trade of knights on f3 and centralises on e5, then after dxe6, …fxe6 takes your pawn on e6."
+},
+{
+"id": "OMpuTbOzyoc#60",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "The bishop can go to f4 or g5, and a case can be made for both.",
+"nearest": "evalWords: The choice hardly mattered here: Bg5 and five other moves are about equally good, Bf4, d5 and a4 the closest."
+},
+{
+"id": "OMpuTbOzyoc#86",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 2,
+"idea": "There is something very interesting: a sacrifice on h6.",
+"nearest": "whyNotMove: Bxh6 opens a line for them: after …gxh6 e5 …dxe5 dxe5, …Bxf3 takes your knight on f3."
+},
+{
+"id": "-Y5bZoD6TM0#113",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says the point of the Moscow variation is to recapture on d4 with the queen.",
+"nearest": "tryLines: After Nxd4 …Nf6: their plan in the best line: …a6 hits your bishop on b5, …e6 takes f5 from your knight, then …Be7 develops."
+},
+{
+"id": "-Y5bZoD6TM0#142",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says if White's queen takes on c4, Black wins a pawn back on c3.",
+"nearest": "tryLines: a4 …axb5 axb5 …Rxa1 Rxa1 …Nxc4 wins your bishop on b5 for them. The engine still rates a4 fine: you get enough for it."
+},
+{
+"id": "-Y5bZoD6TM0#15",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says Black will eventually play a6 after Nd7.",
+"nearest": "computeMoveFundamentals: Their a6 kicks your bishop off b5, gaining time. If it keeps the pin from a4, …b5 breaks it."
+},
+{
+"id": "-Y5bZoD6TM0#176",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says Black can later bring the knight to f6.",
+"nearest": "planIdeas: A good plan: …Nd7 and then …Nf6, the route for their knight."
+},
+{
+"id": "-Y5bZoD6TM0#184",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says the check on a5 comes only after Bb5 is in place and the queen has moved.",
+"nearest": "computeMoveFundamentals: They play a5 — it grabs space on the queenside, taking b4 away from your pieces."
+},
+{
+"id": "-Y5bZoD6TM0#187",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says after Qb3, it is time to deliver the check on a5.",
+"nearest": "habitMoments: Their a5 looks natural, but a6 was stronger by about two pawns. Look for the strongest move every time, not the first one that comes to mind — unless the clock is short."
+},
+{
+"id": "-Y5bZoD6TM0#217",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says White should probably play d4 now, returning to theoretical lines.",
+"nearest": "detectCentralKingDanger: e5 or d4 would open the centre, but they open it on your own king on e1: castle first, then break."
+},
+{
+"id": "-Y5bZoD6TM0#22",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says Black can delay a6 and develop the whole kingside first.",
+"nearest": "computeMoveFundamentals: Their a6 kicks your bishop off b5, gaining time. If it keeps the pin from a4, …b5 breaks it."
+},
+{
+"id": "-Y5bZoD6TM0#223",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says Bxd7 was probably a little better than the knight recapture.",
+"nearest": "tryLines: After O-O …a6 Bxd7 …Bxd7 Qe2: their plan in the best line: …Bc6 gets more active, …Rfd8 puts a rook on the half-open d-file, then …b5 takes a4 from your knight."
+},
+{
+"id": "-Y5bZoD6TM0#235",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says a6 will not trap the bishop, since it can capture on c4.",
+"nearest": "tryLines: dxc4 puts a pawn where it guards your bishop on b5."
+},
+{
+"id": "-Y5bZoD6TM0#362",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Qe6 is checkmate against the king on e5.",
+"nearest": "whyNotMove: Qe5+ does nothing against the threat: your pawn on a2 was already hanging, and …Kxa2 takes it. The engine prefers Qa3+."
+},
+{
+"id": "-Y5bZoD6TM0#363",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Qc1 with Nc3 would also be a pretty mate.",
+"nearest": "detectCentralKingDanger: There is no mate yet against their king on b2: Na4+, Nd1+, Qb6+ and Qc1+ all have answers. Bring another piece before going for it."
+},
+{
+"id": "-Y5bZoD6TM0#373",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says Black can start preparing d5 on its own.",
+"nearest": "buildReviewMoveTeachingFact: They play d5: it strikes at your pawn on e4 — the break in the center."
+},
+{
+"id": "-Y5bZoD6TM0#45",
+"kind": "threat-answered",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says White's Nxd7 was forced by Black's threat to take the knight on e5.",
+"nearest": "lineTactics: If Nxe5, …Ng4 uncovers their bishop on e7 onto your bishop on g5."
+},
+{
+"id": "1AMYr01rkHE#153",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says he played queen e6 to cover the diagonal once and for all, so the rook could move to d8.",
+"nearest": "tryLines: If Nc4, it hits your pawn on e5 but threatens nothing serious, so you have time for …Rfd8."
+},
+{
+"id": "1AMYr01rkHE#155",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says his resources were getting stretched after White's bishop move, so he played b4 and doubled his rooks.",
+"nearest": "depthClauses: …b4 was not a big decision: …Qd6 or …Bc8 were about equally good."
+},
+{
+"id": "1AMYr01rkHE#157",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says the d4 push by White highlights the secondary problem with the move f6.",
+"nearest": "buildReviewMoveTeachingFact: Their d4 strikes at your pawn on c5 — the break in the center: if you take, their c-pawn takes back and they keep two pawns in the center."
+},
+{
+"id": "1AMYr01rkHE#162",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says doubling rooks increases the pressure on the d4 pawn.",
+"nearest": "tryLines: After Nfd4 …exd4, the pawn has left e5, so your queen on e6 can use that square."
+},
+{
+"id": "1AMYr01rkHE#166",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Finishing the doubling wins the d4 pawn, since White's knight defends it, so that knight is the piece to remove.",
+"nearest": "tryLines: After …cxd4 cxd4: their plan in the best line: d5 hits your queen on e6 and takes c6 from your knight, Bh6 offers the trade of bishops on g7, then Bxg7 takes your bishop on g7."
+},
+{
+"id": "1AMYr01rkHE#174",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says a6 reinforces his bishop, while the pawn on a7 is a worry for him.",
+"nearest": "coordinationGap: Their pieces work together: every one is guarded and in the game. Yours are scattered: your knight on e7 and your bishop on g7 do next to nothing, and your bishop on a6 and your queen on e6 have no guard."
+},
+{
+"id": "1AMYr01rkHE#181",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says the knight capture on e5 is tempting, but it would give the opponent a strong outpost.",
+"nearest": "tryLines: After Nf1 …Nc8 dxe5 …fxe5 N1h2: their plan in the best line: Ng4 brings more force toward your king, Ng5 hits your queen on e6, brings more force toward your king and offers the trade of knights on f7, then after …Nxg5, Bxg5 takes your knight on g5 and hits your rook on d8."
+},
+{
+"id": "1AMYr01rkHE#185",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Black's c5 is meant to shut White's bishop out of b5, leaving it trapped.",
+"nearest": "tryLines: After …Nf7 Qe1: Bh6 offers to trade your bishop on f8, the only piece guarding c5. With that bishop gone, their knight on f3 has a square on c5 no pawn can ever chase it from."
+},
+{
+"id": "1AMYr01rkHE#199",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "He says the knight on g5 has a fork that should be seen at once, though he first names the wrong pieces.",
+"nearest": "kingSiege: …g5 takes h4 away from them: now a pawn pushed to h4 is simply taken."
+},
+{
+"id": "1AMYr01rkHE#231",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Black expected to win the pawn on g2 later, so Black pushed a passed pawn ahead in advance.",
+"nearest": "pictureTarget: Aim at the pawn on g2: two of your pieces and pawns can get at it, and only one of theirs can guard it."
+},
+{
+"id": "1AMYr01rkHE#3",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says Black plays ...g6 anyway, because it keeps things consistent.",
+"nearest": "computeMoveFundamentals: You play g6 — it prepares to fianchetto the bishop to g7."
+},
+{
+"id": "1AMYr01rkHE#61",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says Black will do the same and reroute his own knight to d6.",
+"nearest": "tryLines: After Nf1 …Nc8: In the best line, …Nd6 brings your knight on c8 back into play."
+},
+{
+"id": "1AMYr01rkHE#80",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says ...c5 is another idea, to lock the position.",
+"nearest": "whyNotMove: After …c5, no pawn of yours can ever cover d5 again, a hole for their knight on f1. The engine still rates it best, a little ahead of …Bh6."
+},
+{
+"id": "1AMYr01rkHE#98",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Says the knight to h3 is a sacrifice.",
+"nearest": "readCriticalMoment: A hard position to play at the board: only Nxh3 holds, and a 400 player misses Nxh3 about 86% of the time. The natural Bxe3 gives up at least about a pawn."
+},
+{
+"id": "26ZXZEiudhA#107",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "...h6 weakens the kingside, but stopping Ng5 comes first",
+"nearest": "tryLines: After Bxh6 …Bxh6: your plan in the best line: O-O puts your king in safety, Re1 puts a rook on the half-open e-file, then Nfg5 hits their rook on f7 and brings more force toward their king."
+},
+{
+"id": "26ZXZEiudhA#143",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "A GM might just develop; ...h6 was to show prophylaxis",
+"nearest": "tryLines: After Bxh6 …Bxh6: your plan in the best line: O-O puts your king in safety, Re1 puts a rook on the half-open e-file, then Nfg5 hits their rook on f7 and brings more force toward their king."
+},
+{
+"id": "26ZXZEiudhA#168",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Rook can lift via a5 to b5",
+"nearest": "tryLines: After Ne5 …Nxe5: With the kings on opposite wings, their attacking plan is a pawn storm at your king on c1: …c6 and …b5."
+},
+{
+"id": "26ZXZEiudhA#42",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Nd3 heads for e5",
+"nearest": "readCriticalMoment: Nc3 is easy to miss: only Nc3 keeps the edge, and a 400 player misses Nc3 about 69% of the time. The natural e5 gives up at least about a pawn."
+},
+{
+"id": "26ZXZEiudhA#45",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Which knight goes to e5 depends on Black's reply",
+"nearest": "tryLines: After …Nf6 Nde5: your plan in the best line: c3 backs your pawn on d4 and takes b4 from their knight, after …Nxe5, Nxe5 takes their knight on e5, then Qc2 aims at their pawn on h7 in front of their king."
+},
+{
+"id": "26ZXZEiudhA#66",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Rd7: if he takes, recapture and capture on d5 hitting the a8 rook",
+"nearest": "tryLines: Bxd5 …Kxe7 Bxa8 …Rxa8 Nxh7 wins their pawn on h7 for you."
+},
+{
+"id": "3nyxVHwDCTY#105",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Bishop to c5 is even more accurate than Bishop to e7, and he finds it hard to explain why it works.",
+"nearest": "tryLines: After …Qc6 Qg5: your plan in the best line: …Be7 develops, then …Qc5 aims at their pawn on f2 in front of their king, offers the trade of queens on g5 and centralises on c5."
+},
+{
+"id": "3nyxVHwDCTY#112",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Fight for the file with the rook, aiming at e2.",
+"nearest": "tryLines: After Rxe8 …Rxe8: your plan in the best line: …Re2 aims at their pawn on h2 in front of their king and brings more force toward their king, …Kc6 brings your king toward the centre, then …Rxc2 takes their pawn on c2 and puts a rook on the open c-file."
+},
+{
+"id": "3nyxVHwDCTY#131",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "The Magnus Sicilian is the move d4, which he expects after this position.",
+"nearest": "openingTheoryFacts: Their d4 is a known alternative — masters choose it in about one in ten of their games here, and f4 is the main move."
+},
+{
+"id": "3nyxVHwDCTY#142",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "His recommendation is the knight to f6, and the ideas are completely different when the knight sits on c3.",
+"nearest": "tryLines: After a4 …Bg7: In the best line, …Nf6 brings your knight on g8 back into play."
+},
+{
+"id": "3nyxVHwDCTY#164",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Starting with f4 is the wrong order, because it allows d5, which immediately solves Black's problems.",
+"nearest": "allowedClause: Your d5 lets them play exd5, winning a pawn."
+},
+{
+"id": "3nyxVHwDCTY#166",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "He calls the fianchetto setup with the knight on e7 the Bobinik setup.",
+"nearest": "tryLines: After Nge2 …Bxb5 Nxb5 …Nf6: your plan in the best line: …e6 takes d5 from their knight, after d4, …cxd4 takes their pawn on d4 and hits their knight on c3, then …Be7 develops."
+},
+{
+"id": "3nyxVHwDCTY#169",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Playing d4 is not a move to punish the Sicilian; White's best try is d4, aiming to transpose into a Moscow-style position.",
+"nearest": "tryLines: If d4 …cxd4 Qxd4 …a6 Bxd7+ …Bxd7, you win back their bishop on d7. The engine still rates d4 fine: they get enough for it."
+},
+{
+"id": "3nyxVHwDCTY#191",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Black's best move is b3, an undermining idea against the c2 pawn.",
+"nearest": "boardPlanFacts: The plan: put a rook on the b file to hit their pawn on b3. Then post a bishop on b4."
+},
+{
+"id": "3nyxVHwDCTY#202",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Taking with the bishop on c4 and then castling queenside avoids that trick, which is what he would have played.",
+"nearest": "tryLines: After …e6 d4: your plan in the best line: …d5 strikes at their pawn on e4 and takes c4 from their bishop, …Bb4 develops, then …c5 strikes at their pawn on d4."
+},
+{
+"id": "3nyxVHwDCTY#211",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Pushing d5 is tempting, because it looks like a way to punish Black straight away.",
+"nearest": "tryLines: After Bd3 …d5: their plan in the best line: e5 takes d6 from your bishop, then Nf3 develops."
+},
+{
+"id": "3nyxVHwDCTY#257",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Leaving the knight on d4 keeps two different routes open for White's pieces.",
+"nearest": "boardPlanFacts: The plan from here is to make that knight on d4 the boss of the board. Here's how: keep your pawn on c5 guarding it and refuse trades that give it up — from there it presses on everything around it."
+},
+{
+"id": "3nyxVHwDCTY#299",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "White establishes a blockade on c5, so Black cannot undo the pawn chain with ...c6 and ...c5.",
+"nearest": "tryLines: After Bxc6+ …bxc6: their plan in the best line: Nf3 develops, O-O puts their king in safety, then after …f6, exf6 takes your pawn on f6 and hits your bishop on g7."
+},
+{
+"id": "3nyxVHwDCTY#329",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Whether to start preparing ...f7-f5 depends on what White does.",
+"nearest": "namedStructureFormed: That makes it the King's Indian pawn chain. Your plan is to attack on the kingside with …f5 and a pawn storm. Theirs is to open the queenside with c5 against the base on d6."
+},
+{
+"id": "3nyxVHwDCTY#333",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Black takes on d5 at the moment most inconvenient for White, because White's pieces have been pushed back.",
+"nearest": "computeMoveFundamentals: They play cxd5 — it takes toward the center."
+},
+{
+"id": "3nyxVHwDCTY#337",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "The move ...Ng4 looks mysterious, and the question is whether White can just play h3 and chase the knight away.",
+"nearest": "whyNotMove: After Nf1, your bishop on b5 can come to c4, where it would hit their pawn on a2. The engine prefers Bh3."
+},
+{
+"id": "3nyxVHwDCTY#378",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Either minor piece could be taken in that position, but taking on c8 is faster.",
+"nearest": "alsoGood: …Rxc8 and …Bxd2 both hold here, and what separates them is that …Rxc8 guards your pawn on b7, and …Bxd2 leaves it hanging."
+},
+{
+"id": "3nyxVHwDCTY#41",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Qa5 is awkward, because White plays Bd2.",
+"nearest": "breakStopped: …Qa5 takes the b4 break away from them. The pawn would just be lost there now."
+},
+{
+"id": "3nyxVHwDCTY#412",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "After White's knight goes to d2, the bishop move he names prepares c6.",
+"nearest": "tryLines: After …c6 dxc6: their development plan: Na3 first, then Nc3, Nbd2, Bd2, Be3, Bf4, Bg5 and Bh6."
+},
+{
+"id": "3nyxVHwDCTY#416",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Queen to d7 is apparently a better move, hitting the knight.",
+"nearest": "tryLines: After …Nfd7 Rb1: their plan in the best line: b3 opens b2 for their bishop on c1, backs their pawn on c4 and takes a4 from your knight, Ba3 develops, then after …Nd3, Qe2 hits your knight on d3."
+},
+{
+"id": "3nyxVHwDCTY#425",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "the streamer tried to provoke White into playing b3.",
+"nearest": "computeMoveFundamentals: They play b3 — it prepares to fianchetto the bishop to b2."
+},
+{
+"id": "3nyxVHwDCTY#450",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "The queen can swing over to e8, then reach a4.",
+"nearest": "coordinationGap: Your pieces work together: every one is guarded and in the game. Theirs are scattered: the knight on d2, the bishop on g2 and the bishop on a1 do next to nothing, and the queen on a4 has no guard."
+},
+{
+"id": "3nyxVHwDCTY#456",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "The check on b6 is not mate.",
+"nearest": "tryLines: After …Ng4 Bf1: your plan in the best line: …Qb6 aims at their pawn on f2 in front of their king, then …Nxf2 takes their pawn on f2 and hits their queen on d1."
+},
+{
+"id": "3nyxVHwDCTY#465",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "He says f5 is the move he finally plays.",
+"nearest": "whyNotMove: …Bf5 hits their knight on b1, but Nc3 just steps back to c3 and nothing is won: …Bf5 does not run away, so there is no need to rush it."
+},
+{
+"id": "3nyxVHwDCTY#479",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Most people would play f5, but that leaves the bishop imprisoned forever.",
+"nearest": "whyNotMove: …Bf5 hits their knight on b1, but Nc3 just steps back to c3 and nothing is won: …Bf5 does not run away, so there is no need to rush it."
+},
+{
+"id": "91lZ8sfu-XU#139",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "White could take with a pawn to defend the e5 square, which he finds interesting.",
+"nearest": "tryLines: After Ne5 …Qe6: their plan in the best line: c4 strikes at your pawn on d5, then after …Bxe5, dxe5 takes your bishop on e5."
+},
+{
+"id": "91lZ8sfu-XU#165",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Knight to g5 overstrains White's defensive resources, he says.",
+"nearest": "tryLines: After h3 …f6: your plan in the best line: …g5 takes h4 from their knight, …g4 strikes at their pawn on h3 and takes f3 from their knight, then after Nxe4, …Rxe4 takes their knight on e4."
+},
+{
+"id": "91lZ8sfu-XU#43",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Pawn to c5 defeats the purpose of this idea, so he prefers c6.",
+"nearest": "flexibleMove: That move keeps the c5 break open. Nc6 would have put the knight in front of your c-pawn."
+},
+{
+"id": "91lZ8sfu-XU#44",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "He would put the pawn on c6 rather than c5.",
+"nearest": "tryLines: After …Nc6 Ba3 …Rfe8 Bxd6 …cxd6 c4: Rc1 puts their rook behind their pawn on c4, backing the push to c5."
+},
+{
+"id": "D7sbbap9lIc#141",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "d5 is rejected because it blunders a piece.",
+"nearest": "detectTradeCreatesPin: Before you take on d5, look past the trade: your knight on d4 would stand between their queen and your queen, all on one file — a pin."
+},
+{
+"id": "D7sbbap9lIc#148",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Black's Re8 is, to him, the most testing reply.",
+"nearest": "tryLines: After Nxc6 …bxc6 Bxc5 …dxc5 Qxd8+ …Kxd8 O-O-O+ …Ke7: With the queens off, the plan is activity: …Ke6 brings their king toward the centre and …Rb8 and …Re8 put their rooks on the half-open b-file and half-open e-file."
+},
+{
+"id": "DqBi8Zt412s#127",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "A pawn push to f5 would be the storm.",
+"nearest": "tryLines: After f5 …Ne5: Nf3 brings your knight on g1 back into play."
+},
+{
+"id": "DqBi8Zt412s#135",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Nf3 is also very much possible.",
+"nearest": "tryLines: After …Ne7 Nf3 …Bxc3+ bxc3 …Nxf3+ Qxf3 …O-O: your plan in the best line: Bd3 develops, Qg3 aims at their pawn on g7 in front of their king, then O-O puts your king in safety."
+},
+{
+"id": "DqBi8Zt412s#172",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Qa5 is not accurate, because of Bd2.",
+"nearest": "tryLines: If …Nc6 Qd3 …d5 exd5 …Nxd5 Bd2 …Bxc3 Bxc3, you win back their bishop on c3."
+},
+{
+"id": "DqBi8Zt412s#177",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "g4 wins the knight, a good point.",
+"nearest": "tryLines: After Kd2 …Qxf4+ Ke2 …Qg4+ Ke1: their plan in the best line: …Bf8 hits your queen on g7 and drops back, then …Qxg2 takes your pawn on g2 and hits your rook on h1."
+},
+{
+"id": "DqBi8Zt412s#179",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Get a rook to e1, one of the main sources of pressure, by bringing the king out.",
+"nearest": "tryLines: After Kd2 …Qxf4+ Ke2 …Qg4+ Ke1: your plan in the best line: Be2 develops and hits their queen on g4, then after …Qxg2, Bf3 hits their queen on g2."
+},
+{
+"id": "HvrXmUORIcQ#21",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "After Bg7 the manual castle is only two steps away.",
+"nearest": "moveJob: You play Bg7 — it brings your bishop out."
+},
+{
+"id": "HvrXmUORIcQ#22",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Rook to f8 is ruled out, since it would block the king's route to f8.",
+"nearest": "habitMoments: Your Rf8 looks natural, but Ke8 was stronger by about a pawn. Look for the strongest move every time, not the first one that comes to mind — unless the clock is short."
+},
+{
+"id": "HvrXmUORIcQ#23",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "The rook should go to e8 instead.",
+"nearest": "tryLines: After …Ke8 Be2: their plan in the best line: O-O puts their king in safety, Nd3 drops back, then after …Ne4, Nxe4 takes your knight on e4."
+},
+{
+"id": "HvrXmUORIcQ#79",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Nc2 was also a possible option.",
+"nearest": "tryLines: …Nc6 is playable, a little below …Nc2, and they stay a little better."
+},
+{
+"id": "J4WzTSR3hmo#136",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "The bishop on d3 is set up so that e5 later opens its diagonal.",
+"nearest": "tryLines: After Bd3 …a6: their plan in the best line: …e5 strikes at your pawn on d4 and takes f4 from your bishop."
+},
+{
+"id": "J4WzTSR3hmo#147",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Knight to e5 is his instinct, giving up the pawn to focus on kingside development.",
+"nearest": "tryLines: After Qe1 …Be7 Nxe5 …dxe5 Qxe5 …O-O: your plan in the best line: Bf4 develops, then Qd4 drops back."
+},
+{
+"id": "J4WzTSR3hmo#16",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "After Black castles kingside, e5 aims the bishop at h7.",
+"nearest": "buildReviewMoveTeachingFact: Their e5 strikes at your pawn on d4 — the break in the center."
+},
+{
+"id": "J4WzTSR3hmo#160",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "After Qd7, a3 picks up the knight and ends the game.",
+"nearest": "tryLines: After b4 …Kc8: the kings are on opposite wings, but your pawn storm is slow here: the pawn on a3 needs two moves to reach a5 and touch the hook on b6. Attack with pieces instead: Qd3 is among the best moves."
+},
+{
+"id": "J4WzTSR3hmo#164",
+"kind": "move-purpose",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Rb1 does not look pretty but does a lot: it defends the pawn and keeps it from being given away.",
+"nearest": "habitMoments: Rb1 is a slip: c6 punishes it. A hallucination like this happens to strong players too — don't dwell on it, keep playing the position in front of you."
+},
+{
+"id": "J4WzTSR3hmo#7",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "The pawn push d5 is possible, but too concrete while none of his pieces are out.",
+"nearest": "buildReviewMoveTeachingFact: Your d5 strikes at their pawn on e6 — the break in the center."
+},
+{
+"id": "Lkxw7bVvnHs#1",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Black's c5 allows an open Sicilian, and the main line is the option.",
+"nearest": "tryLines: After Ne2 …d6: their plan in the best line: d4 strikes at your pawn on c5, Nbc3 develops, then after …cxd4, Nxd4 takes your pawn on d4."
+},
+{
+"id": "Lkxw7bVvnHs#106",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Complete development with Bd6, and Bb7 is fine.",
+"nearest": "moveJob: You play Bd6 — it brings your bishop out and clears the way to castle next move."
+},
+{
+"id": "Lkxw7bVvnHs#131",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "c6 would do the same thing, but the rook move also develops a piece.",
+"nearest": "whyNotMove: c3 gives up the d3 square for good: no pawn of theirs can cover it again, and your knight on c6 can get there. The engine still rates it best, a little ahead of Qd3+."
+},
+{
+"id": "Mre1JH64oWs#118",
+"kind": "why-not-move",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "White should take on d3 and go Kf1 instead.",
+"nearest": "whyNotMove: Qf3 runs into …Nfd3+, a check that also hits their bishop on b2, which nothing guards."
+},
+{
+"id": "Mre1JH64oWs#19",
+"kind": "opening-name",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "g4 is a hippo on steroids.",
+"nearest": "tryLines: After g4 …d4: their plan in the best line: Qf3 brings more force toward your king, Ne2 develops, then Bg2 develops."
+},
+{
+"id": "Mre1JH64oWs#6",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Against these openings his setup is the pawn on c6 with the bishop on d6, played immediately or in either order.",
+"nearest": "tryLines: After …Bd6 e4: the development plan: …Nbd7 first, then …Nc6, …Na6, …Bd7 and …Be6."
+},
+{
+"id": "Mre1JH64oWs#97",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Na6 with b4 and a3 are the ideas he has in mind.",
+"nearest": "tryLines: After g6 …fxg6 h5 …h6 hxg6 …Nxb4 axb4 …Bxb4 c3: your queenside majority, four pawns against two, is the plan. …a3 pushes for a passed pawn."
+},
+{
+"id": "OE2pJpVVzYw#91",
+"kind": "decision-weight",
+"hasFireRow": true,
+"overlap": 1,
+"idea": "He thinks f5 is the best move.",
+"nearest": "tryLines: After …Qe7 Qe1 …Qc5+ Kh1: their plan in the best line: …Bf5 develops and offers the trade of bishops on d3, then …Bxd3 takes your bishop on d3 and hits your rook on f1."
+},
+{
+"id": "OMpuTbOzyoc#111",
+"kind": "tactic-found",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "After Bf6, White has a potential fork of both of Black's pieces.",
+"nearest": "moveJob: They play Bf6 — it takes their bishop out of reach of your d-pawn on d6."
+},
+{
+"id": "OMpuTbOzyoc#154",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Rh3 comes too slowly if Black takes the pawn, because Black's queen swings back to g7.",
+"nearest": "tryLines: After Re5 …Ngh7 Bxh7+ …Nxh7 Rh5 …Qxd4 Qxh7+ …Kf8: your plan in the best line: Rd1 hits their queen on d4 and puts a rook on the open d-file, then after …Qg7, f3 takes e4 from their bishop."
+},
+{
+"id": "OMpuTbOzyoc#200",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Black's a6 gives White full control of the centre and nice piece development.",
+"nearest": "tryLines: After …dxc3 Nxc3 …Nc6: their plan in the best line: …e6 takes d5 from your knight, …d6 takes e5 from your bishop, then …a6 takes b5 from your knight."
+},
+{
+"id": "OMpuTbOzyoc#218",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "e6 sacrifices the pawn to slow down Black's bishop.",
+"nearest": "tryLines: After …fxe6 O-O: their plan in the best line: …g6 opens g7 for their bishop on f8 and takes f5 from your bishop, then …Bg7 develops."
+},
+{
+"id": "OMpuTbOzyoc#263",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Building a battery is one of the plans White can consider, to eventually threaten the knight on d5.",
+"nearest": "buildReviewMoveTeachingFact: They play d5: it strikes at your pawn on e4 — the break in the center."
+},
+{
+"id": "OMpuTbOzyoc#282",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "Black's idea is Nc5, challenging the queen standoff.",
+"nearest": "tryLines: After …Bxf3 gxf3 …dxe5 dxe5 …Bf8 exf6 …Nc5 Rcd1 …Qxf6 Bb1: they improve their pieces, one by one: …Qh4 aims at your pawn on f2 in front of your king and brings more force toward your king."
+},
+{
+"id": "OMpuTbOzyoc#299",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 1,
+"idea": "The idea of d7 could come in very handy.",
+"nearest": "boardPlanFacts: Your passed pawn on d6 can't advance yet: their queen on d8 covers d7. For now it needs guarding, not pushing."
+},
+{
+"id": "-Y5bZoD6TM0#57",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 0,
+"idea": "Says moving the knight away from d7 maximises pressure, removing White's escape ramp.",
+"nearest": "tryLines: After …Ne5 d4: their plan is development: …Bd7."
+},
+{
+"id": "1AMYr01rkHE#103",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 0,
+"idea": "Says he is trying to checkmate White on h4.",
+"nearest": "tryLines: After …Qd6 Rc8+: In the best line, Qh4 swings their queen to the kingside, toward your king."
+},
+{
+"id": "1AMYr01rkHE#89",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 0,
+"idea": "Says the rook on d3 will be replaced by something, but the sentence is cut off.",
+"nearest": "tryLines: After …Qxd3 Qf2 …Ne6 Bxc5 …Nxc5 Qxc5 …Qc2: their plan in the best line: Qe7 brings more force toward your king, Qe6+ heads for f7, then after …Kh7, Qf7+ brings more force toward your king."
+},
+{
+"id": "1AMYr01rkHE#94",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 0,
+"idea": "Says Black is going to sacrifice on h3.",
+"nearest": "tryLines: After Rd1 …Kh7 Nb1 …Nxh3 Bxc5 …Qxc5 gxh3 …Qc8: your pawn on b3 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: Nd2 brings a knight onto it, and Qc3 or Qb4 adds another attacker."
+},
+{
+"id": "3nyxVHwDCTY#149",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 0,
+"idea": "Bishop to e7 is too passive; Black should play d6 and d5 at once to punish White for taking liberties in the opening.",
+"nearest": "tryLines: After a3 …Qa5: the development plan: …Be7 first, then …Bd6 and …Bc5."
+},
+{
+"id": "3nyxVHwDCTY#70",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 0,
+"idea": "Bishop to d6 is a natural-looking choice, and it is safe.",
+"nearest": "tryLines: e5 is a clear step down from Bxd6, and you stay clearly better."
+},
+{
+"id": "91lZ8sfu-XU#58",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 0,
+"idea": "The queen has done its job on d7 and now looks awkward, so it could move aside to free d7 for the knight.",
+"nearest": "tryLines: After …Qe7 c4: your plan in the best line: …c6 backs your pawn on d5, …Nd7 develops, then after cxd5, …cxd5 takes their pawn on d5."
+},
+{
+"id": "91lZ8sfu-XU#61",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 0,
+"idea": "Moving the queen off d7 is mainly meant to free the square for the knight.",
+"nearest": "tryLines: After c4 …Qe6: Next comes development: …Nd7."
+},
+{
+"id": "DqBi8Zt412s#182",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 0,
+"idea": "Kd1 defends the c2 pawn, but that matters less, since pawns are often sacrificed.",
+"nearest": "tryLines: After Be2 …Qxg2 Bf3 …Qxc2 Qd4 …c5 Qe3+ …N6e7: In the best line, …Nf6 brings their knight on g8 back into play."
+},
+{
+"id": "J4WzTSR3hmo#111",
+"kind": "plan",
+"hasFireRow": false,
+"overlap": 0,
+"idea": "Rook takes e7 is the simplest move, since it cuts the king off from the bishop.",
+"nearest": "tryLines: After …Kf6 Nd7+ …Kg6 Rxe7 …Kh5: your queenside majority, three pawns against one, is the plan. a4 pushes for a passed pawn."
+},
+{
+"id": "Mre1JH64oWs#52",
+"kind": "decision-weight",
+"hasFireRow": false,
+"overlap": 0,
+"idea": "It does not really matter which knight goes to d3.",
+"nearest": "depthClauses: …Nfd3+ was not a big decision: …a4 or …Ncd3+ were about equally good."
+}
+]
