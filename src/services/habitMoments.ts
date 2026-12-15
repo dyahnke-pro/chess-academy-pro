@@ -41,6 +41,7 @@ import { wcGap } from './winChance';
 import { loadedCaptures, decisionWeightOf } from './evalWords';
 import OPENING_CHARACTER from '../data/opening-character.json';
 import { rawFiring } from './firingSwitch';
+import { namedStructureStanding } from './namedStructure';
 import { plyOfFen } from '../utils/plyOfFen';
 import { humanMoveProbabilities } from './humanMove';
 import CLUB_PRACTICE from '../data/club-practice.json';
@@ -146,6 +147,19 @@ export type HabitMoment =
   /** mirror build 6 (-FRuD #351): they grab a pawn, the engine had a better
    *  move by `gapCp`, and the student's best reply is a check: the attack
    *  moves first. `played`/`best`/`reply` carry Black's dots. */
+  /** The student's development is complete on the board the move is played
+   *  on (no minor at home, king castled): the plan starts. `brk`: the pawn
+   *  break the standing structure gives the student, with the pawn it hits
+   *  and, when the structure's usual break is held, that square. */
+  | { kind: 'development-done'; seat: 'student'; first: boolean; brk: { square: string; hits: string; held: string | null; wing: 'kingside' | 'queenside' | 'centre'; dot: '…' | '' } | null }
+  /** The move played passes over a rook move the engine rates clearly
+   *  better, and from that square the rook has a lift to the enemy king:
+   *  up the file to `via`, across to `to`, where it gives check. */
+  | { kind: 'missed-lift'; mine: boolean; best: string; from: string; via: string; to: string; king: string; costCp: number }
+  /** A pawn break played too soon: it costs real value now, and a line the
+   *  engine rates about as good as its best plays the same push later,
+   *  after `first`. */
+  | { kind: 'break-too-soon'; mine: boolean; first: string[]; target: string; costCp: number }
   | { kind: 'grab-lets-attack'; seat: 'student'; played: string; best: string; reply: string; gapCp: number; pawn: string; mate: boolean }
 
 export type CheckAnswer = 'king' | 'block' | 'capture';
@@ -488,6 +502,51 @@ const fullmoveAt = (fen: string): number => Number(fen.split(' ')[5] ?? 99);
 const GRAB_COST_CP = 50;
 /** …and the student stands at least this well after it. */
 const GRAB_STUDENT_AHEAD_CP = 150;
+
+/** A move must give up at least this much for a missed idea to be named. */
+const LIFT_COST_CP = 150;
+/** THE ROOK LIFT behind a quiet rook move (`uci`, played on `fen`): from its
+ *  new square the rook can go along the file to `via` and from there along
+ *  the rank to `to`, where it gives check — each step on empty squares and
+ *  onto a square where the rook is not lost by the count. Null when the move
+ *  is not a quiet rook move, or no such lift exists. Geometry only: it names
+ *  where the rook can go, never that it wins. */
+export function rookLift(fen: string, uci: string): { from: string; via: string; to: string; king: string } | null {
+  const b = boardOf(fen);
+  if (!b) return null;
+  const side = b.turn();
+  let m: Move;
+  try { m = b.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }); } catch { return null; }
+  if (m.piece !== 'r' || m.captured || b.inCheck()) return null;
+  const them: Color = side === 'w' ? 'b' : 'w';
+  // An attacking idea: the queens are still on, and the rook changes file to
+  // get there (a rook already on the file had the lift before the move).
+  if (m.from[0] === m.to[0] || !b.board().flat().some((p) => p?.type === 'q' && p.color === side)) return null;
+  const one = boardOf(asIfToMove(b.fen(), side));
+  if (!one) return null;
+  const king = kingSquare(one, them);
+  if (!king) return null;
+  for (const up of one.moves({ square: m.to as Square, verbose: true })) {
+    if (up.captured || up.to[0] !== m.to[0]) continue;
+    // A lift goes forward, into the middle of the board.
+    const rank = Number(up.to[1]);
+    const fwd = side === 'w' ? rank - Number(m.to[1]) : Number(m.to[1]) - rank;
+    if (fwd < 2 || rank < 3 || rank > 6) continue;
+    const x = new Chess(one.fen());
+    x.move(up);
+    if (x.inCheck() || legalSeeGainFor(x.fen(), up.to as Square, them) > 0) continue;
+    const two = boardOf(asIfToMove(x.fen(), side));
+    if (!two) continue;
+    for (const across of two.moves({ square: up.to as Square, verbose: true })) {
+      if (across.captured || across.to[1] !== up.to[1] || !across.san.includes('+') || Math.abs(across.to.charCodeAt(0) - king.charCodeAt(0)) > 1) continue;
+      const y = new Chess(two.fen());
+      y.move(across);
+      if (legalSeeGainFor(y.fen(), across.to as Square, them) > 0) continue;
+      return { from: m.to, via: up.to, to: across.to, king };
+    }
+  }
+  return null;
+}
 
 /** THE ATTACKER TRADED OFF: on `fenAfter` (the student to move) the engine's
  *  line `uci` has the student take a piece of theirs with a piece worth the
@@ -1023,6 +1082,24 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
         out.push({ kind: 'grab-lets-attack', seat: 'student', played: d(mv.san, mover), best: d(best, mover), reply: d(reply.san, other(mover)), gapCp: moverBefore - playedCp, pawn: mv.to, mate: r.isCheckmate() });
       }
     }
+  }
+  // DEVELOPMENT IS DONE, SO THE PLAN STARTS (his "development is complete, so
+  // White starts operating on the side where he is stronger"): the student
+  // moves on a board where every minor is out and the king is castled, still
+  // in the first twenty moves with the queens on. Said on the first such
+  // board; on later ones only with the WHEN rules lifted.
+  if (mine && Number(i.fenBefore.split(' ')[5] ?? 99) <= 20 && minorsHome(before, i.student) === 0 && castled(before, i.student)
+    && before.board().flat().filter((p) => p?.type === 'q').length === 2) {
+    let first = i.history.length > 0;
+    try {
+      const r = new Chess();
+      for (const h of i.history) { if (r.turn() === i.student && minorsHome(r, i.student) === 0 && castled(r, i.student)) { first = false; break; } r.move(h); }
+      if (first && r.fen().split(' ').slice(0, 2).join(' ') !== i.fenBefore.split(' ').slice(0, 2).join(' ')) first = false;
+    } catch { first = false; }
+    const st = namedStructureStanding(i.fenBefore, i.san);
+    const o = st?.instead?.[i.student] ?? null;
+    const brk = o ? { square: o.square, hits: o.hits, held: st?.held?.[i.student]?.square ?? null, wing: (o.square[0] >= 'f' ? 'kingside' : o.square[0] <= 'c' ? 'queenside' : 'centre') as 'kingside' | 'queenside' | 'centre', dot: (i.student === 'b' ? '…' : '') as '…' | '' } : null;
+    if (first || (rawFiring() && brk)) out.push({ kind: 'development-done', seat: 'student', first, brk });
   }
   if (!mine && i.after[0]) {
     const t = attackerTrade(i.fenBefore, i.san, i.after[0].moves, i.student);
@@ -1597,6 +1674,42 @@ function roundFour(x: R4): HabitMoment[] {
     out.push({ kind: 'autopilot', mine, best: moverLines[0].san, costCp: playedCost });
   }
 
+  // THE ROOK LIFT PASSED OVER (his "missed a key attacking idea"): the
+  // engine's first choice is a quiet rook move worth clearly more than the
+  // move played, and from its new square the rook can lift up the file and
+  // swing across to give check.
+  if (!isBest && playedCost != null && playedCost >= LIFT_COST_CP && playedCost <= 700 && moverBefore != null && Math.abs(moverBefore) < 5000 && i.before[0]?.moves[0]) {
+    const lift = rookLift(i.fenBefore, i.before[0].moves[0]);
+    if (lift && moverLines[0]?.san) out.push({ kind: 'missed-lift', mine, best: `${mover === 'b' ? '…' : ''}${moverLines[0].san}`, ...lift, costCp: playedCost });
+  }
+  // THE RIGHT BREAK, TOO SOON: a pawn push against an enemy pawn that costs
+  // real value now, while a line the engine keeps within a third of a pawn
+  // of its best plays the very same push after other moves first.
+  if (!isBest && playedCost != null && playedCost >= LIFT_COST_CP && playedCost <= 500 && mv.piece === 'p' && !mv.captured && moverBefore != null && Math.abs(moverBefore) < 5000) {
+    const playedUci = `${mv.from}${mv.to}${mv.promotion ?? ''}`;
+    const dirP = mover === 'w' ? 1 : -1;
+    const target = [-1, 1].map((df) => `${String.fromCharCode(mv.to.charCodeAt(0) + df)}${Number(mv.to[1]) + dirP}`)
+      .find((sq) => { if (!/^[a-h][1-8]$/.test(sq)) return false; const p = after.get(sq as Square); return p?.type === 'p' && p.color !== mover; });
+    const bestCp = cpFor(i.before[0], mover);
+    if (target && bestCp != null) {
+      for (const l of i.before) {
+        const cp = cpFor(l, mover);
+        if (cp == null || bestCp - cp > SOUND_CP) continue;
+        const at = l.moves.findIndex((u, k) => k >= 2 && k % 2 === 0 && u === playedUci);
+        if (at < 0 || at > 4) continue;
+        const b = boardOf(i.fenBefore);
+        const first: string[] = [];
+        let ok = !!b;
+        for (let k = 0; b && k < at; k++) {
+          try { const m = b.move({ from: l.moves[k].slice(0, 2), to: l.moves[k].slice(2, 4), promotion: l.moves[k][4] }); if (m.color === mover) first.push(`${mover === 'b' ? '…' : ''}${m.san}`); } catch { ok = false; break; }
+        }
+        // The target must still be an enemy pawn when the push lands.
+        const tp = ok && b ? b.get(target as Square) : null;
+        if (ok && first.length > 0 && tp?.type === 'p' && tp.color !== mover) { out.push({ kind: 'break-too-soon', mine, first, target, costCp: playedCost }); break; }
+      }
+    }
+  }
+
   // THE MOVE LEFT A UNIT LOOSE (his "don't sacrifice pawns just because it
   // looks good", "don't assume a piece cannot capture"): the moved piece was
   // guarding a unit that the other side can now win.
@@ -1940,6 +2053,9 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'left-loose': return [m.unit.square, m.by.square];
     case 'hurry-shield': return [m.shield.square, m.by.square, m.behind.square];
     case 'attacker-traded': return [m.from, m.aim, m.king];
+    case 'missed-lift': return [m.from, m.via, m.to, m.king];
+    case 'development-done': return m.brk ? [m.brk.square, m.brk.hits] : [];
+    case 'break-too-soon': return [m.target];
     case 'grab-lets-attack': return [m.pawn];
     case 'escape-squares': return [m.to, ...m.bad];
     case 'retreat-or-trade': return [m.from, m.pawn];

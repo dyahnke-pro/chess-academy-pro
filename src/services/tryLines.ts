@@ -196,6 +196,8 @@ export type TryClaim =
   /** A discovered check whose moved piece hits `target`, and the reply is `target` itself stepping into the line
    *  of the check (mirror #355). */
   | { kind: 'check-blocked'; checker: TryUnit; target: TryUnit; reply: string }
+  /** the reply to the try is a check with exactly one legal answer, a king step, and the try still stands (mirror -FRuDd_oXz4 #304: the check that is no longer mate) */
+  | { kind: 'check-one-way-out'; check: string; king: TryUnit; to: string; /** the check is the engine's own reply in the try's line (else: a queen check on the board after the try, read off the board alone) */ engine: boolean }
   /** The try hits `back`, the piece that gives the check once `front` steps off its line to the mover's king; in
    *  the line `front` does move with that check (`discovery`) and the try's piece takes `back` (`take`) (#179). */
   | { kind: 'back-piece'; front: TryUnit; back: TryUnit; discovery: string; take: string }
@@ -906,6 +908,29 @@ function clearsFlightRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return null;
 }
 
+/** The reply is a check that looks final and is not: the mover has exactly
+ *  one legal answer, a step of the king. Said only where the try still
+ *  stands by the engine's score (the caller's guard). */
+function checkOneWayOutRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const r = w.moves[1];
+  if (!t || !w.boards[1]) return null;
+  const oneOut = (c: Chess): Move | null => { const outs = c.moves({ verbose: true }); return outs.length === 1 && outs[0].piece === 'k' && !outs[0].captured ? outs[0] : null; };
+  if (r && r.san.includes('+') && w.boards[2]) {
+    const out = oneOut(w.boards[2]);
+    if (out) return { claim: { kind: 'check-one-way-out', check: dotted(r.san, r.color), king: { piece: 'k', square: out.from, color: t.color }, to: out.to, engine: true }, at: 1 };
+  }
+  // A queen check the engine does not play, yet the one a player fears: it
+  // leaves the king a single square. The board alone says it is not mate.
+  for (const q of w.boards[1].moves({ verbose: true })) {
+    if (q.piece !== 'q' || q.captured || !q.san.endsWith('+') || (r && q.san === r.san)) continue;
+    const c = new Chess(w.boards[1].fen());
+    c.move(q);
+    const out = oneOut(c);
+    if (out) return { claim: { kind: 'check-one-way-out', check: dotted(q.san, q.color), king: { piece: 'k', square: out.from, color: t.color }, to: out.to, engine: false }, at: 1 };
+  }
+  return null;
+}
+
 /** A discovered check that also hits a piece, answered by that piece stepping into the line of the check. */
 function checkBlockedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0]; const r = w.moves[1];
@@ -1486,6 +1511,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'eyes-hole': return [c.hole];
     case 'clears-flight': return [c.square, ...c.danger.map((d) => d.square)];
     case 'check-blocked': return [c.checker.square, c.target.square];
+    case 'check-one-way-out': return [c.king.square, c.to];
     case 'takes-all-lose': return [c.checker.square, c.lost.square];
     case 'tied-guard': return [c.guarded.square, c.attacker.square];
     case 'discovery-harmless': return [c.front.square, c.back.square, c.queen];
@@ -1793,7 +1819,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);

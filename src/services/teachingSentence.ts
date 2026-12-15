@@ -4214,6 +4214,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const keeps = !c.keeps ? '' : c.keeps.mated ? ` ${c.keeps.name} is the one capture that keeps the ${TRY_PIECE[c.lost.piece]} guarded, and the engine has it running into mate.` : ` ${c.keeps.name} is the one capture that keeps the ${TRY_PIECE[c.lost.piece]} guarded.`;
       return head + keeps;
     }
+    case 'check-one-way-out': return c.engine
+      ? `If ${t.name}, ${c.check} looks like the end, but it is a check and not mate: ${c.king.color === student ? 'your' : 'their'} king on ${c.king.square} has one square, ${c.to}, and that is enough.`
+      : `After ${t.name}, ${c.check} is a check and not mate: ${c.king.color === student ? 'your' : 'their'} king on ${c.king.square} still has ${c.to}.`;
     case 'check-blocked': return `${t.name} uncovers a check from ${tryUnit(c.checker, student)} and hits ${tryUnit(c.target, student)}, but the ${TRY_PIECE[c.target.piece]} is not lost: ${c.reply} puts the attacked ${TRY_PIECE[c.target.piece]} itself in the way of the check.`;
     case 'back-piece': return `${t.name} goes after the piece at the back: ${tryUnit(c.back, student)} is the one that gives the check when ${tryUnit(c.front, student).replace(/^(your|their) /, 'the ')} moves. ${c.discovery} does uncover that check, but ${c.take} then takes the checking ${TRY_PIECE[c.back.piece]}.`;
     case 'take-opens-line': {
@@ -4586,6 +4589,17 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'clock': return renderClockRead(m.read);
     case 'grab-lets-attack':
       return `Their ${m.played} takes a pawn, but the engine prefers ${m.best}${m.gapCp >= 500 ? ', by a wide margin' : ` by ${habitCpWords(m.gapCp)}`}: your reply ${m.reply} ${m.mate ? 'is mate' : 'comes with check, so your attack moves first'}. A pawn is not worth a move when the king is under fire.`;
+    case 'development-done': {
+      const head = 'Your development is done: every minor piece is out and your king is castled.';
+      if (!m.brk) return `${head} From here each move should serve a plan, not development.`;
+      const dot = m.brk.dot;
+      const where = m.brk.wing === 'centre' ? 'in the centre' : `on the ${m.brk.wing}`;
+      return `${head} So the plan starts now, and it is ${where}: ${m.brk.held ? `${dot}${m.brk.held} is held, so your` : 'your'} pawn break is ${dot}${m.brk.square}, against their pawn on ${m.brk.hits}.`;
+    }
+    case 'missed-lift':
+      return `${m.mine ? 'Your' : 'Their'} ${san} passes over an attacking idea: ${m.best}. From ${m.from} the rook can lift to ${m.via} and swing across to ${m.to}, where it gives check to ${m.mine ? 'their' : 'your'} king on ${m.king}. The engine rates ${m.best} ${habitCpWords(m.costCp)} better.`;
+    case 'break-too-soon':
+      return `${m.mine ? 'Your' : 'Their'} ${san} is the right break at the wrong moment: it does hit ${m.mine ? 'their' : 'your'} pawn on ${m.target}, but the engine plays ${andList(m.first)} first and only then the same push. Played at once it costs ${habitCpWords(m.costCp)}. A good idea still has to be timed.`;
     case 'attacker-traded': {
       const piece = PIECE_NAMES[m.piece] ?? 'piece';
       return `Their ${m.played} lets you trade off an attacker: after ${m.line.join(' ')} their ${piece} from ${m.from} is gone, and from there it was aimed at ${m.aim}, next to your king on ${m.king}. Each attacker traded makes the defence easier.`;

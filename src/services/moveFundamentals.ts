@@ -1710,6 +1710,30 @@ function openingIdeas(
     }
   }
 
+  // THE RECAPTURING PAWN HAS A JOB (mirror -FRuDd_oXz4 #15: after bxc3 "the
+  // c-pawn can go to c4 to support the centre"). A pawn takes and lands in
+  // its own half; the square in front of it is empty and no pawn of theirs
+  // covers it; and from there it would guard an own pawn that already stands
+  // past the middle on the c- to f-files.
+  if (mv.piece === 'p' && mv.captured && mv.from[0] !== mv.to[0] && relRank(mv.to, mover) <= 4) {
+    const dirB = mover === 'w' ? 1 : -1;
+    const push = `${mv.to[0]}${Number(mv.to[1]) + dirB}`;
+    const theirs = mover === 'w' ? 'b' : 'w';
+    const free = /^[a-h][1-8]$/.test(push) && !after.get(push as Square) && !after.attackers(push as Square, theirs).some((a) => after.get(a)?.type === 'p');
+    const backed = free ? pawnAttackSquares(push, mover).find((sq) => { const q = after.get(sq as Square); return !!q && q.type === 'p' && q.color === mover && relRank(sq, mover) >= 5 && sq[0] >= 'c' && sq[0] <= 'f'; }) : undefined;
+    if (backed) {
+      out.push({
+        id: 'center',
+        weight: 52,
+        led: `puts a pawn on ${mv.to} with a job of its own: ${push} next would back your pawn on ${backed}`,
+        selfContained: `puts a pawn on ${mv.to} with a job of its own: ${push} next would back the pawn on ${backed}`,
+        imperative: `take back with the pawn, so ${push} can back your pawn on ${backed}`,
+        pointer: `see where the pawn that takes back on ${mv.to} can go next`,
+        squares: [mv.to, push, backed],
+      });
+    }
+  }
+
   // DEVELOPMENT COMPLETE — the last minor off its home square.
   // Only from a starting square: on move 39 a bishop that wandered back to its
   // home rank and out again "completed your development" (review walk 2026-09-27).
