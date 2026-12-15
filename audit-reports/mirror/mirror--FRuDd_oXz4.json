@@ -2241,6 +2241,584 @@
     "computer": "moveAspects",
     "text": "You went for Nxf7, which wins a rook for a knight."
    }
+  },
+  "18": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …Bg4, it hits your knight on f3 but threatens nothing serious, so you have time for h3."
+   }
+  },
+  "178": {
+   "ply": null,
+   "verdict": "wait-map",
+   "note": "Sicilian detour: no engine read of that board yet"
+  },
+  "180": {
+   "ply": null,
+   "verdict": "wait-map",
+   "note": "Sicilian detour: no engine read of that board yet"
+  },
+  "181": {
+   "ply": null,
+   "verdict": "wait-map",
+   "note": "Sicilian detour: no engine read of that board yet"
+  },
+  "182": {
+   "ply": null,
+   "verdict": "wait-map",
+   "note": "Sicilian detour: no engine read of that board yet"
+  },
+  "183": {
+   "ply": null,
+   "verdict": "wait-map",
+   "note": "Sicilian detour: no engine read of that board yet"
+  },
+  "179": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "principle: defuse a discovered check by hitting the piece at the back"
+  },
+  "184": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Qxb4 …Nd5, Qg4 hits their units on d7 and g7 at once."
+   }
+  },
+  "185": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "the queen-to-g4 fork as a recurring pattern"
+  },
+  "186": {
+   "ply": null,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Qg4 would hit their units on d7 and g7 at once."
+   },
+   "note": "'Bh6 is coming' not said"
+  },
+  "187": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "188": {
+   "ply": null,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Nxe4 is the engine's own choice here, and the game stays about level."
+   },
+   "note": "'they cannot take back on e5' (why) not said from this board"
+  },
+  "189": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Qg4 would hit their units on d7 and g7 at once."
+   }
+  },
+  "190": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "a3 hits their bishop on b4."
+   }
+  },
+  "191": {
+   "ply": null,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Bd2 is the engine's own choice here, and you stay a little better."
+   },
+   "note": "'it wins the knight back' not said"
+  },
+  "192": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "193": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "194": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "196": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …Qe7, it hits your knight on e5 but threatens nothing serious, so you have time for Qd3."
+   }
+  },
+  "197": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Bd2 is the engine's own choice here, and you stay a little better."
+   }
+  },
+  "209": {
+   "ply": null,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "c5 is playable, a little below Be3, and they stay a little better."
+   },
+   "note": "c5 is priced; his condition (a weaker e5 pawn) is not said"
+  },
+  "210": {
+   "ply": null,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Ng5 is the engine's own choice here, and you stay clearly better."
+   },
+   "note": "Ng5 is best; the general rule (an early …f5 lets a knight into g5 and e6) is not drawn"
+  },
+  "211": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "why …h6 is often played first: to keep the knight out of g5 and e6"
+  },
+  "212": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Ng5 hits their pawn on h7, and it clears the way for your queen on d1, and it opens the line for your queen on d1 to hit their knight on h5."
+   },
+   "note": "his …f4 sub-line is not walked"
+  },
+  "213": {
+   "ply": null,
+   "verdict": "no-why",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If exf5 …e4 fxg6 …exd3 gxh7+ …Nxh7 Nxh7 …Kxh7 cxd3, you come out 2 pawns' worth up."
+   },
+   "note": "the pawn win said; the e6 square for the knight not"
+  },
+  "214": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If exf5 …e4 fxg6 …exd3 gxh7+ …Nxh7 Nxh7 …Kxh7 cxd3, you come out 2 pawns' worth up."
+   }
+  },
+  "215": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "g4 is a clear step down from Nd2, and they stay a little better."
+   }
+  },
+  "216": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Rxf3 is the engine's own choice here, and they stay a little better."
+   }
+  },
+  "217": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "218": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "219": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "220": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "221": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "222": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "223": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "g4 is a clear step down from Nd2, and they stay a little better."
+   }
+  },
+  "224": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Ng5 is the engine's own choice here, and you stay clearly better."
+   }
+  },
+  "227": {
+   "ply": null,
+   "verdict": "corrected",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Nxe5 is a real mistake: the engine prefers Ng5. The answer is …Nxg3, and the engine rates Nxe5 about two pawns worse."
+   },
+   "note": "his refutation runs Nxe5 …Nxe5 Qxh5; the engine's is …Nxg3"
+  },
+  "228": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "habit: always look at the tempting capture"
+  },
+  "229": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "habit: do not stop the line at 'I am a pawn up'"
+  },
+  "230": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "231": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "235": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "232": {
+   "ply": null,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …Ng4+ hxg4 …Qxe4, they win back your bishop on e4."
+   }
+  },
+  "233": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "an idea about a board inside his line; only the try computer has been pointed at line boards so far — the other computers (structure, plans, king safety) have not been run there"
+  },
+  "234": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "praise for a viewer"
+  },
+  "358": {
+   "ply": null,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 9,
+    "computer": "planIdeas",
+    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, a little better."
+   },
+   "note": "he calls d5 possibly a serious inaccuracy; the engine has it a little worse"
+  },
+  "73": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: off-board: opponent-tendency (a guess about what the opponen"
+  },
+  "84": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: judgement (summary verdict; the reasons are #79, #82, #83)"
+  },
+  "87": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (praise of the opponent; no board reason)"
+  },
+  "90": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: not-chess (thinking aloud, no content)"
+  },
+  "99": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: not-chess (caption artefact: the words are the moves …Qh4+ K"
+  },
+  "101": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: judgement (his feeling about the position; no board reason)"
+  },
+  "102": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (doubt about his own calculation)"
+  },
+  "103": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (personal)"
+  },
+  "108": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: judgement (summary verdict; its lines are #104–#107)"
+  },
+  "112": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: judgement (verdict, no board reason)"
+  },
+  "120": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (analogy; the board half, keep the king on g2, is #12"
+  },
+  "124": {
+   "ply": 48,
+   "verdict": "wait-map",
+   "note": "board certain, either rook to g1; to judge"
+  },
+  "125": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (a fragment: no move is named, so there is no claim t"
+  },
+  "132": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: off-board: clock"
+  },
+  "137": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (reminder to himself, no board claim)"
+  },
+  "139": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (reminder to himself)"
+  },
+  "145": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (he withdraws the sentence himself)"
+  },
+  "146": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: off-board: clock"
+  },
+  "153": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: judgement (relief; no board reason beyond the trade in #152)"
+  },
+  "154": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: off-board: clock"
+  },
+  "155": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (praise of the opponent plus a verdict)"
+  },
+  "156": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: judgement"
+  },
+  "157": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: judgement (follows from the queen trade, #152)"
+  },
+  "159": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (reminder to himself)"
+  },
+  "160": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: off-board: clock"
+  },
+  "161": {
+   "ply": 70,
+   "verdict": "set-aside",
+   "why": "unfinished fragment"
+  },
+  "164": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark"
+  },
+  "165": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: off-board: clock"
+  },
+  "166": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (feeling)"
+  },
+  "195": {
+   "ply": null,
+   "verdict": "wait-map",
+   "note": "unmapped"
+  },
+  "226": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: judgement (verdict on …Nf6 with no reason given; the move it"
+  },
+  "236": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (recap of the moves, no idea of its own; the ideas ar"
+  },
+  "258": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (about his own calculation)"
+  },
+  "265": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: judgement (engine verdict with no board reason)"
+  },
+  "282": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (prompt to the viewers)"
+  },
+  "298": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (prompt to the viewers; the answer is #297)"
+  },
+  "303": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: judgement (exclamation)"
+  },
+  "309": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: judgement (exclamation)"
+  },
+  "310": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (about himself)"
+  },
+  "316": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (training anecdote)"
+  },
+  "317": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (training anecdote)"
+  },
+  "318": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (training anecdote)"
+  },
+  "319": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (training anecdote)"
+  },
+  "320": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (advice to the viewer, not a board claim)"
+  },
+  "336": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (recap of the moves with a verdict; no idea of its ow"
+  },
+  "357": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (recap; the idea is #353)"
+  },
+  "368": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (praise; the board claim, …Nf4 was best, is #240)"
+  },
+  "369": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (study advice, not a claim about a board)"
+  },
+  "370": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (study advice)"
+  },
+  "371": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (study advice)"
+  },
+  "372": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "mapper: remark (study advice)"
   }
  }
 }
