@@ -3755,9 +3755,13 @@ export function renderKnightReroute(d: { mine: boolean; at: string; next: string
 }
 
 /** A queen deep in the other half with nothing loose to hit and few safe squares. */
-export function renderQueenAdrift(d: { mine: boolean; queen: string; safe: readonly string[] }): string {
+export function renderQueenAdrift(d: { mine: boolean; queen: string; safe: readonly string[]; boxedRook?: { square: string; by: ReadonlyArray<{ piece: string; square: string }> } }): string {
   const back = d.safe.length === 0 ? 'and it has no safe square to go to' : `and only ${andList([...d.safe])} ${d.safe.length === 1 ? 'is' : 'are'} safe for it`;
-  return `${sqOwnerCap(d.mine)} queen on ${d.queen} is stranded in no man's land: it hits nothing loose there, ${back}.`;
+  const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+  const rook = d.boxedRook
+    ? ` ${sqOwnerCap(d.mine)} rook on ${d.boxedRook.square} is stuck beside it: its own ${andList(d.boxedRook.by.map((b) => `${NAME[b.piece]} on ${b.square}`))} stand on every square next to it, so it cannot move at all.`
+    : '';
+  return `${sqOwnerCap(d.mine)} queen on ${d.queen} is stranded in no man's land: it hits nothing loose there, ${back}.${rook}`;
 }
 
 /** A bishop captured: the colour left unopposed, or the bad bishop left over. */
@@ -4122,6 +4126,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'safe-grab': return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.`;
     case 'level-ending': return `${lead}, the queens are off and the engine has the ending about level.`;
     case 'reply-pins': return `If ${t.name}, ${c.reply} pins ${tryUnit(c.pinned, student)} to ${tryUnit(c.behind, student).replace(/ on [a-h][1-8]$/, '')}.`;
+    case 'reply-regains': {
+      const what = `${TRY_PIECE[c.taken.piece] === 'pawn' ? 'a pawn' : `the ${TRY_PIECE[c.taken.piece]} on ${c.taken.square}`}`;
+      const why = c.pinned ? `: ${tryUnit(c.pinned, student)}, the guard of ${c.taken.square}, is pinned to ${c.pinned.color === student ? 'your' : 'their'} king and cannot take back` : `, and nothing can punish it on ${c.taken.square}`;
+      return `If ${t.name}, ${c.reply} takes ${what} straight back${why}. So ${t.name} wins nothing.`;
+    }
     case 'reply-hits': return c.takesBack ? `If ${t.name}, ${c.reply} takes back and hits ${tryUnit(c.target, student)} as it does.` : `If ${t.name}, ${c.reply} hits ${tryUnit(c.target, student)}.`;
     case 'kicked': return `${t.name} hits ${tryUnit(c.target, student)}, but ${c.reply} steps it to ${c.to}.`;
     case 'threats': return `${c.moves[0].startsWith('…') === (student === 'b') ? 'Your' : 'Their'} threats here are ${andList(c.moves)}: each wins material against a move that does not meet it.`;
@@ -5769,6 +5778,12 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     }
     case 'mate-in-two-threat': {
       const chk = `${poss(l.attacker)} ${PIECE_WORD[l.checker.piece]} on ${l.checker.square}`;
+      if (l.lead) {
+        // A check with one answer first, then the net: the whole chain is forced, so the first check is the threat.
+        const foe = l.attacker === 'w' ? 'b' : 'w';
+        const first = `${poss(l.attacker)} ${PIECE_WORD[l.lead.checker.piece]} on ${l.lead.checker.square}`;
+        return `${Poss(l.attacker)} pieces threaten a forced mate, and it starts with the check on ${l.lead.checkOn}: ${first} checks there, the only answer is ${dotted(l.lead.only, foe)}, and then ${chk} checks on ${l.checkOn} and every answer allows mate next move. A mate threat comes first, so it has to be answered now.`;
+      }
       return rotateStem([
         `${Poss(l.attacker)} pieces threaten mate in two: ${chk} checks on ${l.checkOn}, and every answer allows mate next move. After ${dotted(l.reply, l.attacker === 'w' ? 'b' : 'w')}, the ${PIECE_WORD[l.mater.piece]} on ${l.mater.square} mates on ${l.mateOn}. It is a pattern worth knowing: a check that drives the king into the mating net.`,
         `A mating pattern: ${chk} can check on ${l.checkOn}, and every answer runs into mate next move: after ${dotted(l.reply, l.attacker === 'w' ? 'b' : 'w')}, the ${PIECE_WORD[l.mater.piece]} mates on ${l.mateOn}. A mate threat comes first, so it has to be answered now.`,

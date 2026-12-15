@@ -941,6 +941,24 @@ export function buildReviewMoveTeachingFact(
       : way.awayFromCentre
         ? { key: 'king-shelter', idea: 'king-safety' as const, lines: ['The king steps toward safety, out of the crossfire before it starts.', 'The king steps toward safety again.'] }
         : null;
+    // THE CHECKS IT LEAVES BEHIND (mirror -FRuDd_oXz4 #131): in the middlegame, a king
+    // step after which two or more of the squares they could check it from no longer
+    // give check, and they have fewer checks than before. That is the concrete reason,
+    // so it is said in place of the general "toward safety".
+    if (!outOfCheck && heavyMinor > 6) {
+      try {
+        const parts = mv.before.split(' ');
+        parts[1] = mv.color === 'w' ? 'b' : 'w'; parts[3] = '-';
+        const isCheck = (m: Move): boolean => m.san.includes('+') || m.san.includes('#');
+        const before = new Chess(parts.join(' ')).moves({ verbose: true }).filter(isCheck);
+        const after = new Chess(mv.after).moves({ verbose: true }).filter(isCheck);
+        const still = new Set(after.map((m) => `${m.from}${m.to}`));
+        const gone = [...new Set(before.filter((m) => !still.has(`${m.from}${m.to}`) && !m.captured).map((m) => m.to))].sort();
+        if (gone.length >= 2 && after.length < before.length) {
+          return out('king-safety', `The king steps out of the checks: on ${mv.from} it could be checked from ${andList(gone)}, and on ${mv.to} none of those reaches it.`, [mv.to, ...gone]);
+        }
+      } catch { /* no read: the general words below */ }
+    }
     if (said) {
       const fact = out(said.idea, sayIdea(phrases, said.key, said.lines));
       return fact && (phrases?.get(said.key) ?? 0) > 1 ? { ...fact, restates: true } : fact;

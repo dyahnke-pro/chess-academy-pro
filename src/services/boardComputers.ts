@@ -155,7 +155,8 @@ import { deflectionOn } from './deflection';
 import { frozenTarget } from './frozenTarget';
 import { pictureLedger, pictureCounterplay, pictureTarget, ledgerKey, ledgerText, ledgerSquares, counterplayText, targetText, moveAnswersTarget, planTargetText, moveWorksOnPlan } from './pictureLedger';
 import { centreDuo } from './centreDuo';
-import { noSafeChecks } from './noSafeChecks';
+import { noSafeChecks, checksRunOut, noWayIn } from './noSafeChecks';
+import { rookBoxes } from './rookBox';
 import { promotionWithCheck } from './promotionWithCheck';
 import { kingRace } from './kingRace';
 import { fortress, fortressLine, fortressSquares } from './fortress';
@@ -8129,7 +8130,7 @@ export const BOARD_COMPUTERS = {
         out.push(placedAs(fact({ key: `${kind}~${idea}~${weight}~0~${squares.join(',')}~${claim}`, claims: [claim], text, proof: squaresProof(text, [...squares]) ?? NO_PROOF.description, squares: [...squares], stakes: null,
           seat: seatStudent ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), kind, null));
       };
-      for (const q of sr.board?.adrift ?? []) boardFact('judgement', 'pressure', 50, renderQueenAdrift({ mine: q.side === student, queen: q.queen, safe: q.safe }), [q.queen, ...q.safe], `queen-adrift:${q.queen}`, q.side === student);
+      for (const q of sr.board?.adrift ?? []) boardFact('judgement', 'pressure', 50, renderQueenAdrift({ mine: q.side === student, queen: q.queen, safe: q.safe, boxedRook: q.boxedRook }), [q.queen, ...q.safe, ...(q.boxedRook ? [q.boxedRook.square] : [])], `queen-adrift:${q.queen}`, q.side === student);
       for (const ks of sr.board?.stuck ?? []) boardFact('king', 'king-safety', 52, renderKingStuck({ mine: ks.side === student, king: ks.king, home: ks.home, pieces: ks.home.map(typeAt), blocksCastle: ks.blocksCastle }), [ks.king, ...ks.home], `king-stuck:${ks.king}:${ks.home.join(',')}`, ks.side === student);
       for (const op of sr.board?.outpost ?? []) boardFact('judgement', 'outpost', 48, renderOutpostWatch({ mine: op.side === student, knight: op.knight, square: op.square, pawn: op.pawn, watcher: op.watcher }, `${key}|outpost:${op.square}`), [op.knight, op.square, op.pawn, ...(op.watcher ? [op.watcher.square] : [])], `outpost-watch:${op.knight}${op.square}`, op.side === student);
       for (const cs of sr.board?.shorn ?? []) boardFact('king', 'king-safety', 46, renderCastleShorn({ mine: cs.side === student, king: cs.king, castleTo: cs.castleTo }, `${key}|shorn`), [cs.king, cs.castleTo, `f${cs.castleTo[1]}`], `castle-shorn:${cs.king}`, cs.side === student);
@@ -9240,7 +9241,21 @@ export const BOARD_COMPUTERS = {
     // has only checks that hand the piece over, the other side safe ones.
     read: ({ fen, student }, fact) => safe(() => {
       const n = noSafeChecks(fen, student);
-      if (!n) return null;
+      if (!n) {
+        // The other answer to "can they keep checking?": the safe checks end in a guarded block.
+        const out = checksRunOut(fen, student);
+        if (!out) {
+          // …or their checks all lose the checker: who covers which square.
+          const shut = noWayIn(fen, student);
+          if (!shut) return null;
+          const sk = `no-way-in:${shut.attacker}`;
+          return fact({ key: sk, claims: [sk], text: shut.text, proof: NO_PROOF.description, squares: [...shut.squares], stakes: null,
+            seat: shut.attacker === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+        }
+        const k = `checks-run-out:${out.side}`;
+        return fact({ key: k, claims: [k], text: out.text, proof: NO_PROOF.description, squares: [...out.squares], stakes: null,
+          seat: out.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+      }
       const side = n.side;
       // Said once a game for each side: the next board where it still holds
       // is the same lesson again (colle800 Bh6, then Bf6).
@@ -9712,7 +9727,14 @@ export const BOARD_COMPUTERS = {
   kingInOpen: {
     // "With the king exposed, material equality doesn't matter": a king off its shelter with checks against it. Both seats.
     read: (ctx, fact) => safe(() => {
-      return kingsInOpen(ctx.fen, ctx.lines, ctx.student).flatMap((r) => {
+      // The king shut on its file or rank by two heavy pieces (the two-rook ladder), read beside the open king.
+      const boxed = rookBoxes(ctx.fen, ctx.student).flatMap((b) => {
+        const bk = `king-boxed:${b.owner}:${b.on}`;
+        const bf = fact({ key: bk, claims: [bk], text: b.text, proof: squaresProof(b.text, [...b.squares]) ?? NO_PROOF.description, squares: [...b.squares], stakes: null,
+          seat: (b.owner === ctx.student ? 'student' : 'opponent'), namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen });
+        return bf ? [bf] : [];
+      });
+      return [...boxed, ...kingsInOpen(ctx.fen, ctx.lines, ctx.student).flatMap((r) => {
       const key = `king-open:${r.king}`;
       const f = fact({ key, claims: [key], text: r.text, proof: squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description, squares: [...r.squares], stakes: null,
         seat: (r.side === ctx.student ? 'student' : 'opponent'), namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen,
@@ -9720,7 +9742,7 @@ export const BOARD_COMPUTERS = {
         // safety held or broken on the move (both ways).
         ...(r.side === ctx.student ? { skill: 'weakened-king-safety' } : {}) });
       return f ? [f] : [];
-      });
+      })];
     }),
     computer: 'kingInOpen',
     kind: 'king-read',
