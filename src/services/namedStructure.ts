@@ -24,6 +24,10 @@ export interface NamedStructure {
   squares: string[];
   /** Each side's plan, from that side ("the minority attack, b4 and b5"). */
   plan: Record<Color, string>;
+  /** A side's planned pawn break that is HELD on this board (mirror of
+   *  -FRuDd_oXz4 #36, "c5 can never work"): the square, and the pawns of the
+   *  other side that cover it while no pawn of the side can back the push. */
+  held?: Partial<Record<Color, { square: string; guards: string[] }>>;
 }
 
 type Pawns = Record<Color, Set<string>>;
@@ -47,6 +51,26 @@ interface Rule {
   title: string;
   match: (p: Pawns) => { owner: Color; squares: string[] } | null;
   plan: Record<Color, string>;
+  /** The square of each side's planned pawn break, where the plan names one. */
+  lever?: Partial<Record<Color, string>>;
+}
+
+/** IS THE BREAK HELD? The push to `sq` is covered by a pawn of the other side
+ *  and no pawn of `side` stands where it could back it (an adjacent file, at
+ *  or behind the supporting rank) — so the push just gives the pawn up. Not
+ *  held when the pawn already stands there, or the side has no pawn left on
+ *  the file to push. */
+function heldBreak(p: Pawns, side: Color, sq: string): { square: string; guards: string[] } | null {
+  const them: Color = side === 'w' ? 'b' : 'w';
+  if (p[side].has(sq)) return null;
+  const f = sq.charCodeAt(0); const r = Number(sq[1]); const dir = side === 'w' ? 1 : -1;
+  const behind = (rank: number, lim: number): boolean => (side === 'w' ? rank <= lim : rank >= lim);
+  if (![...p[side]].some((x) => x[0] === sq[0] && behind(Number(x[1]), r - dir))) return null;
+  const adj = [f - 1, f + 1].filter((c) => c >= 97 && c <= 104).map((c) => String.fromCharCode(c));
+  const guards = adj.map((a) => `${a}${r + dir}`).filter((x) => p[them].has(x));
+  if (guards.length === 0) return null;
+  const backed = [...p[side]].some((x) => adj.includes(x[0]) && behind(Number(x[1]), r - dir));
+  return backed ? null : { square: sq, guards: guards.sort() };
 }
 
 const RULES: readonly Rule[] = [
@@ -63,12 +87,14 @@ const RULES: readonly Rule[] = [
     name: 'french-chain', title: 'the French pawn chain',
     match: (p) => (has(p.w, 'd4', 'e5') && has(p.b, 'd5', 'e6') ? { owner: 'w', squares: ['d4', 'e5', 'd5', 'e6'] } : null),
     plan: { w: 'use the space the chain gives on the kingside and attack there with f4 and f5', b: 'hit the chain at its base with …c5, then at its head with …f6' },
+    lever: { b: 'c5' },
   },
   {
     // The King's Indian chain: White d5 + e4, Black d6 + e5.
     name: 'kid-chain', title: "the King's Indian pawn chain",
     match: (p) => (has(p.w, 'd5', 'e4') && has(p.b, 'd6', 'e5') ? { owner: 'b', squares: ['d5', 'e4', 'd6', 'e5'] } : null),
     plan: { w: 'open the queenside with c5 against the base on d6', b: 'attack on the kingside with …f5 and a pawn storm' },
+    lever: { w: 'c5', b: 'f5' },
   },
   {
     // The Maróczy bind: White c4 + e4, no d-pawn; Black has no c-pawn.
@@ -109,7 +135,14 @@ function structuresOn(fen: string): NamedStructure[] {
   const out: NamedStructure[] = [];
   for (const r of RULES) {
     const m = r.match(p);
-    if (m) out.push({ name: r.name, title: r.title, owner: m.owner, squares: m.squares, plan: r.plan });
+    if (!m) continue;
+    const held: NamedStructure['held'] = {};
+    for (const side of ['w', 'b'] as const) {
+      const sq = r.lever?.[side];
+      const h = sq ? heldBreak(p, side, sq) : null;
+      if (h) held[side] = h;
+    }
+    out.push({ name: r.name, title: r.title, owner: m.owner, squares: m.squares, plan: r.plan, ...(Object.keys(held).length ? { held } : {}) });
   }
   return out;
 }
@@ -134,5 +167,14 @@ export function namedStructureStanding(fenBefore: string, san: string): NamedStr
  *  your plan is …; theirs is …". */
 export function namedStructureLine(s: NamedStructure, student: Color, standing = false): string {
   const them: Color = student === 'w' ? 'b' : 'w';
-  return `${standing ? 'This is' : 'That makes it'} ${s.title}. Your plan is to ${s.plan[student]}. Theirs is to ${s.plan[them]}`;
+  const and = (xs: string[]): string => (xs.length === 1 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  const part = (side: Color): string => {
+    const mine = side === student;
+    const h = s.held?.[side];
+    const dot = side === 'b' ? '…' : '';
+    if (!h) return `${mine ? 'Your plan is' : 'Theirs is'} to ${s.plan[side]}`;
+    const guards = `${mine ? 'their' : 'your'} ${h.guards.length === 1 ? 'pawn' : 'pawns'} on ${and(h.guards)} ${h.guards.length === 1 ? 'covers' : 'cover'} it`;
+    return `${mine ? 'Your plan would be' : 'Theirs would be'} to ${s.plan[side]}, but ${dot}${h.square} is held for now: ${guards} and no pawn of ${mine ? 'yours' : 'theirs'} can back the push`;
+  };
+  return `${standing ? 'This is' : 'That makes it'} ${s.title}. ${part(student)}. ${part(them)}`;
 }

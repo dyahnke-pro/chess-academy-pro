@@ -24,3 +24,23 @@ describe('namedStructureFormed', () => {
     expect(namedStructureFormed(new Chess().fen(), 'e4')).toBeNull();
   });
 });
+
+// A plan's break is checked on the board (mirror of -FRuDd_oXz4 #36: with the
+// b-pawn gone and …b6 played, "c5 can never work").
+import { namedStructureStanding as standing2, namedStructureLine as line2 } from './namedStructure';
+describe('a held break is said as held', () => {
+  it('KID chain, White has no b-pawn and Black has b6 + d6: c5 is held', () => {
+    const fen = 'r1bq1rk1/p1p2ppp/1p1p1nn1/3Pp3/2P1P3/3B1N1P/P1P2PP1/R1BQ1RK1 w - - 0 11';
+    const s = standing2(fen, 'Be3');
+    expect(s?.held?.w).toEqual({ square: 'c5', guards: ['b6', 'd6'] });
+    const t = line2(s!, 'w', true);
+    expect(t).toContain('but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push');
+    expect(t).not.toContain('Your plan is to open the queenside');
+  });
+  it('with a b-pawn to back it the plan stands as before', () => {
+    const fen = 'r1bq1rk1/ppp2ppp/3p1nn1/3Pp3/2P1P3/3B1N1P/PP3PP1/R1BQ1RK1 w - - 0 11';
+    const s = standing2(fen, 'Be3');
+    expect(s?.held?.w).toBeUndefined();
+    expect(line2(s!, 'w', true)).toContain('Your plan is to open the queenside with c5 against the base on d6');
+  });
+});

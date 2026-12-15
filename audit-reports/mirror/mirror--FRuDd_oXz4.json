@@ -359,8 +359,137 @@
   },
   "205": {
    "ply": 19,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "They go b6, which bears down on c5, holding back your c-pawn."
+   }
+  },
+  "32": {
+   "ply": 20,
+   "verdict": "whole",
+   "coach": {
+    "ply": 18,
+    "computer": "planIdeas",
+    "text": "A good plan for you: c4 backs your pawn on d5, then Be3 develops."
+   }
+  },
+  "33": {
+   "ply": 20,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 20,
+    "computer": "situationLesson",
+    "text": "Your bishop on g5 could pin their knight on f6 to the queen on d8, but the queen on d8 can step off the line, and the pin costs only a tempo: pins are often less than they look."
+   },
+   "note": "his reason is …h6 chasing the bishop; coach gives a different reason"
+  },
+  "206": {
+   "ply": 20,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 20,
+    "computer": "namedStructureFormed",
+    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 …, but c5 is held for now … (after today's fix)"
+   },
+   "note": "his condition 'if e5 were weaker' not said"
+  },
+  "34": {
+   "ply": 21,
+   "verdict": "whole",
+   "coach": {
+    "ply": 21,
+    "computer": "evalWords",
+    "text": "Be3 brings out your bishop, and it is the natural, best move here."
+   }
+  },
+  "35": {
+   "ply": 22,
    "verdict": "missing",
-   "note": "'…b6 stops c5'. Coach says '…b6 takes c5 from your bishop' — the wrong piece: the point is your c-pawn's break. Fix at stepDoes/moveStops."
+   "note": "'development is done, so play on the kingside where the advantage lies' — coach said the opposite (queenside c5) until today's fix; kingside plan first appears at ply 25"
+  },
+  "36": {
+   "ply": 22,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 22,
+    "computer": "namedStructureFormed",
+    "text": "… but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. (after today's fix)"
+   },
+   "note": "WAS FALSE before the fix: coach said 'your plan is to open the queenside with c5'. Kingside half still missing here."
+  },
+  "37": {
+   "ply": 22,
+   "verdict": "set-aside",
+   "why": "about his pace"
+  },
+  "359": {
+   "ply": 9,
+   "verdict": "whole",
+   "coach": {
+    "ply": 9,
+    "computer": "planIdeas",
+    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, a little better."
+   },
+   "note": "review remark about move 5"
+  },
+  "360": {
+   "ply": 22,
+   "verdict": "set-aside",
+   "why": "about the opponent"
+  },
+  "361": {
+   "ply": 22,
+   "verdict": "missing",
+   "note": "principle: not space but who has the easier plan"
+  },
+  "363": {
+   "ply": 22,
+   "verdict": "set-aside",
+   "why": "names no move"
+  },
+  "38": {
+   "ply": 23,
+   "verdict": "set-aside",
+   "why": "about the video"
+  },
+  "40": {
+   "ply": 23,
+   "verdict": "whole",
+   "coach": {
+    "ply": 23,
+    "computer": "moveOrder",
+    "text": "Kh2 first — g3 straight away would have run into …Bxh3, and the pawn on h3 would simply have dropped."
+   },
+   "note": "with ply 25 pieceCage: g3 takes f4 from the knight"
+  },
+  "39": {
+   "ply": 24,
+   "verdict": "whole",
+   "coach": {
+    "ply": 23,
+    "computer": "moveOrder",
+    "text": "Kh2 comes first because it makes Ng1 possible: before it, Ng1 could not be played."
+   }
+  },
+  "50": {
+   "ply": 23,
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "planOfTheBoard",
+    "text": "Your plan builds to f4: it attacks their pawn on e5 in the centre. If they take, a file opens on the kingside for your rooks …"
+   }
+  },
+  "207": {
+   "ply": 23,
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "planOfTheBoard",
+    "text": "(same sentence as #50)"
+   }
   }
  }
 }
