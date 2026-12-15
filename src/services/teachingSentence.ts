@@ -4167,6 +4167,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.${why}`;
     }
     case 'level-ending': return `${lead}, the queens are off and the engine has the ending about level.`;
+    case 'pinned-pressure': {
+      const times = (k: number): string => (k === 1 ? 'once' : k === 2 ? 'twice' : `${k} times`);
+      return `${t.name} piles on ${tryUnit(c.pinned, student)}: pinned to ${c.pinned.color === student ? 'your' : 'their'} king by ${tryUnit(c.pinner, student)}, it is now hit ${times(c.attackers)} and ${c.guards ? `guarded ${times(c.guards)}` : 'not guarded at all'}.`;
+    }
     case 'reply-pins': return `If ${t.name}, ${c.reply} pins ${tryUnit(c.pinned, student)} to ${tryUnit(c.behind, student).replace(/ on [a-h][1-8]$/, '')}.`;
     case 'reply-regains': {
       const what = `${TRY_PIECE[c.taken.piece] === 'pawn' ? 'a pawn' : `the ${TRY_PIECE[c.taken.piece]} on ${c.taken.square}`}`;

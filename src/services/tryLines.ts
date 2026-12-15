@@ -202,6 +202,12 @@ export type TryClaim =
    *  c- to f-files) that no pawn of theirs can ever cover, that a pawn of the mover's backs, and that the knight did not eye before (mirror #210:
    *  after …f5, Ng5 heads for e6). `guard`: a piece of theirs that covers the hole. */
   | { kind: 'eyes-hole'; hole: Square; guard: TryUnit | null }
+  /** THE PRESSURE ON A PINNED PIECE (mirror -FRuDd_oXz4 #12, "…Nxe4 with
+   *  pressure on the knight on c3"): the try lands hitting a piece of theirs
+   *  that is pinned to its king, and on the board it leaves that piece is hit
+   *  more often than it is guarded — it cannot step away, so it must be
+   *  guarded again. */
+  | { kind: 'pinned-pressure'; pinned: TryUnit; pinner: TryUnit; attackers: number; guards: number }
   /** A discovered check whose moved piece hits `target`, and the reply is `target` itself stepping into the line
    *  of the check (mirror #355). */
   | { kind: 'check-blocked'; checker: TryUnit; target: TryUnit; reply: string }
@@ -871,6 +877,26 @@ function around(s: Square): Square[] {
   return out;
 }
 
+/** The try hits a piece pinned to its king, which now stands hit more often
+ *  than it is guarded (counted on the board the try leaves). Pawns pinned are
+ *  not read: the piece must be worth the pressure. */
+function pinnedPressureRead(fen: string, m: Move): TryClaim | null {
+  const b = boardOf(fen); if (!b || !b.move(m.san)) return null;
+  const mover = m.color as Color;
+  for (const p of pinsOn(b, mover)) {
+    if (p.behind.piece !== 'k' || p.pinned.piece === 'p') continue;
+    const at = p.pinned.square as Square;
+    const hitters = b.attackers(at, mover);
+    // Piling on: the try is a SECOND hitter, never the pinner itself (that is
+    // the pin being made, a different fact).
+    if (!hitters.includes(m.to as Square) || m.to === p.pinner.square || hitters.length < 2) continue;
+    const guards = b.attackers(at, other(mover)).length;
+    if (hitters.length <= guards) continue;
+    return { kind: 'pinned-pressure', pinned: p.pinned, pinner: p.pinner, attackers: hitters.length, guards };
+  }
+  return null;
+}
+
 /** A knight try that comes within one jump of a hole deep in their camp. */
 function eyesHoleRead(fen: string, m: Move): TryClaim | null {
   if (m.piece !== 'n') return null;
@@ -1518,6 +1544,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'nearly-trapped': return [c.unit.square, c.out];
     case 'count': return c.take ? [c.unit.square] : [c.unit.square, c.unit.square];
     case 'eyes-hole': return [c.hole];
+    case 'pinned-pressure': return [c.pinned.square, c.pinner.square];
     case 'clears-flight': return [c.square, ...c.danger.map((d) => d.square)];
     case 'check-blocked': return [c.checker.square, c.target.square];
     case 'takes-all-lose': return [c.checker.square, c.lost.square];
@@ -1847,7 +1874,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (wins && wins.claim.kind === 'wins' && wins.claim.gainer !== mover && !wins.claim.back) {
       lossTries.push({ name: dotted(m.san, m.color), uci, lost: wins.claim.unit, line: read.moves.slice(0, wins.at + 1) });
     }
-    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
+    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (!isBest && cost >= 100 && m.piece === 'p' && !m.captured) {
