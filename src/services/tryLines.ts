@@ -197,6 +197,8 @@ export type TryClaim =
    *  of the check (mirror #355). */
   | { kind: 'check-blocked'; checker: TryUnit; target: TryUnit; reply: string }
   /** the reply to the try is a check with exactly one legal answer, a king step, and the try still stands (mirror -FRuDd_oXz4 #304: the check that is no longer mate) */
+  /** the try is the engine's capture, and another capture, of a piece by a piece worth no more, is rated clearly worse (mirror -FRuDd_oXz4 #188: they cannot just take back on e5) */
+  | { kind: 'other-capture-worse'; other: string; costCp: number; reply: string | null; hits: TryUnit | null }
   | { kind: 'check-one-way-out'; check: string; king: TryUnit; to: string; /** the check is the engine's own reply in the try's line (else: a queen check on the board after the try, read off the board alone) */ engine: boolean }
   /** The try hits `back`, the piece that gives the check once `front` steps off its line to the mover's king; in
    *  the line `front` does move with that check (`discovery`) and the try's piece takes `back` (`take`) (#179). */
@@ -1438,6 +1440,29 @@ function freesSquareRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return null;
 }
 
+/** The engine's capture against the natural one: the try takes, and a
+ *  different capture — a piece taken by a piece worth no more — is read at
+ *  least a pawn worse. `reply` is the engine's answer to that other capture
+ *  and `hits` a piece of the mover's that answer attacks from its square. */
+function otherCaptureRead(fen: string, m: Move, reads: readonly WeighRead[], mover: Color, tryCp: number): { claim: TryClaim; at: number } | null {
+  if (!m.captured) return null;
+  const b = boardOf(fen);
+  if (!b) return null;
+  for (const x of b.moves({ verbose: true })) {
+    if (!x.captured || x.captured === 'p' || uciOf(x) === uciOf(m) || x.piece === 'k' || x.piece === 'p') continue;
+    if ((LEDGER_VALUE[x.piece] ?? 9) > (LEDGER_VALUE[x.captured] ?? 0)) continue;
+    const r = reads.find((y) => y.moves[0] === uciOf(x));
+    if (!r || r.mate !== null) continue;
+    const cost = Math.round(tryCp - seatCp(r, mover));
+    if (cost < 100) continue;
+    const w = walk(fen, r.moves, 2);
+    const rep = w?.moves[1] ?? null;
+    const hit = rep && w?.boards[2] ? hitsFrom(w.boards[2], rep.to).find((u) => u.color === mover && u.piece !== 'p' && u.piece !== 'k') ?? null : null;
+    return { claim: { kind: 'other-capture-worse', other: dotted(x.san, x.color), costCp: cost, reply: rep ? dotted(rep.san, rep.color) : null, hits: hit }, at: 0 };
+  }
+  return null;
+}
+
 /** The try is a quiet pawn push, and the square the pawn leaves is the way
  *  out for a minor piece or rook of the mover's that had at most one move
  *  before it (mirror -FRuDd_oXz4 #243: the knight on h8 and …f5). */
@@ -1530,6 +1555,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'clears-flight': return [c.square, ...c.danger.map((d) => d.square)];
     case 'check-blocked': return [c.checker.square, c.target.square];
     case 'check-one-way-out': return [c.king.square, c.to];
+    case 'other-capture-worse': return c.hits ? [c.hits.square] : [];
     case 'takes-all-lose': return [c.checker.square, c.lost.square];
     case 'tied-guard': return [c.guarded.square, c.attacker.square];
     case 'discovery-harmless': return [c.front.square, c.back.square, c.queen];
@@ -1837,7 +1863,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
     for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);

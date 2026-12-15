@@ -4214,6 +4214,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const keeps = !c.keeps ? '' : c.keeps.mated ? ` ${c.keeps.name} is the one capture that keeps the ${TRY_PIECE[c.lost.piece]} guarded, and the engine has it running into mate.` : ` ${c.keeps.name} is the one capture that keeps the ${TRY_PIECE[c.lost.piece]} guarded.`;
       return head + keeps;
     }
+    case 'other-capture-worse': return `${t.name} is the capture to make, not ${c.other}: ${c.reply ? `after ${c.other} ${c.reply}${c.hits ? `, which hits ${tryUnit(c.hits, student)}` : ''}, ` : ''}the engine rates ${c.other} ${habitCpWords(c.costCp)} worse.`;
     case 'check-one-way-out': return c.engine
       ? `If ${t.name}, ${c.check} looks like the end, but it is a check and not mate: ${c.king.color === student ? 'your' : 'their'} king on ${c.king.square} has one square, ${c.to}, and that is enough.`
       : `After ${t.name}, ${c.check} is a check and not mate: ${c.king.color === student ? 'your' : 'their'} king on ${c.king.square} still has ${c.to}.`;
@@ -4595,6 +4596,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const dot = m.brk.dot;
       const where = m.brk.wing === 'centre' ? 'in the centre' : `on the ${m.brk.wing}`;
       return `${head} So the plan starts now, and it is ${where}: ${m.brk.held ? `${dot}${m.brk.held} is held, so your` : 'your'} pawn break is ${dot}${m.brk.square}, against their pawn on ${m.brk.hits}.`;
+    }
+    case 'pawn-for-initiative': {
+      const upWords = m.up < 1.5 ? 'a pawn' : m.up < 2.5 ? 'two pawns' : 'material';
+      return `${san} leaves you ${upWords} up, but the initiative is theirs: the engine's line goes ${andList(m.moves)}, all on the ${m.wing}, at your king on ${m.king}, and it has them ${habitCpWords(m.cp)} better. Material is not worth it when it hands over the attack.`;
     }
     case 'liquidation':
       return `${m.mine ? 'Your' : 'Their'} ${san} leads to a liquidation on and around ${m.square}: the engine's line is ${m.line.join(' ')}. You give up ${m.off[0]}, they give up ${m.off[1]}, and the game stays level. Before a pawn break, count what comes off.`;

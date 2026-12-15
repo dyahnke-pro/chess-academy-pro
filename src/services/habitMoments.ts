@@ -161,6 +161,10 @@ export type HabitMoment =
    *  the engine's line steps elsewhere and later blocks a check on `square`
    *  with `block`; the move played costs `costCp` and is met by `check`. */
   | { kind: 'blocking-square-taken'; mine: boolean; square: string; better: string; block: string; check: string; costCp: number }
+  /** The student's capture leaves them material up, and the engine still
+   *  has them clearly worse: their next moves in its line (`moves`, at least
+   *  one a check) all come on the wing of the student's king. */
+  | { kind: 'pawn-for-initiative'; seat: 'student'; up: number; moves: string[]; wing: 'kingside' | 'queenside'; king: string; cp: number }
   /** The move played passes over a rook move the engine rates clearly
    *  better, and from that square the rook has a lift to the enemy king:
    *  up the file to `via`, across to `to`, where it gives check. */
@@ -512,6 +516,8 @@ const GRAB_COST_CP = 50;
 /** …and the student stands at least this well after it. */
 const GRAB_STUDENT_AHEAD_CP = 150;
 
+/** The engine must have the student at least this much worse for the initiative to be called theirs. */
+const INITIATIVE_CP = 150;
 const LIQ_NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
 const countWordsG = (n: number): string => ['no', 'one', 'two', 'three', 'four', 'five', 'six'][n] ?? String(n);
 /** A move must give up at least this much for a missed idea to be named. */
@@ -1731,6 +1737,28 @@ function roundFour(x: R4): HabitMoment[] {
       out.push({ kind: 'blocking-square-taken', mine, square: mv.to, better: d(better, mover), block: d(block, mover), check: d(chk.san, other(mover)), costCp: playedCost });
     }
   }
+  // MATERIAL UP, INITIATIVE GONE (his "it wins a pawn but gives Black a
+  // massive initiative on the kingside"): the student takes, stands at least
+  // a pawn up, and the engine has them clearly worse, with their next three
+  // moves of its line all on the wing of the student's king, one a check.
+  if (mine && mv.captured && i.after[0] && i.after[0].mate == null) {
+    const up = sign(i.student) * materialBalance(fenAfter);
+    const sCp = cpFor(i.after[0], i.student);
+    const k = kingSquare(after, i.student);
+    if (up >= 1 && sCp != null && sCp <= -INITIATIVE_CP && k && (k[0] >= 'f' || k[0] <= 'c')) {
+      const b = boardOf(fenAfter);
+      const theirs: Move[] = [];
+      for (let n = 0; b && n < Math.min(6, i.after[0].moves.length); n++) {
+        const u = i.after[0].moves[n];
+        let m: Move; try { m = b.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { break; }
+        if (m.color !== i.student) theirs.push(m);
+      }
+      const near = (m: Move): boolean => Math.abs(m.to.charCodeAt(0) - k.charCodeAt(0)) <= 3;
+      if (theirs.length >= 3 && theirs.slice(0, 3).every(near) && theirs.slice(0, 3).some((m) => m.san.includes('+'))) {
+        out.push({ kind: 'pawn-for-initiative', seat: 'student', up, moves: theirs.slice(0, 3).map((m) => `${m.color === 'b' ? '…' : ''}${m.san}`), wing: k[0] >= 'f' ? 'kingside' : 'queenside', king: k, cp: -sCp });
+      }
+    }
+  }
   // THE ROOK LIFT PASSED OVER (his "missed a key attacking idea"): the
   // engine's first choice is a quiet rook move worth clearly more than the
   // move played, and from its new square the rook can lift up the file and
@@ -2112,6 +2140,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'attacker-traded': return [m.from, m.aim, m.king];
     case 'missed-lift': return [m.from, m.via, m.to, m.king];
     case 'liquidation': case 'blocking-square-taken': return [m.square];
+    case 'pawn-for-initiative': return [m.king];
     case 'development-done': return m.brk ? [m.brk.square, m.brk.hits] : [];
     case 'break-too-soon': return [m.target];
     case 'grab-lets-attack': return [m.pawn];
