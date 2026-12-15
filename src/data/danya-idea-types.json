@@ -36,6 +36,7 @@
   "attack s p on m before it gets out",
   "plant a p on m or m",
   "put s p on m to offer the trade",
+  "the plan from here is to win s weak p on m",
   "trade p every trade makes the p weaker"
  ],
  "boxedPiece": [
@@ -483,13 +484,15 @@
   "m walks into m which traps s p on m",
   "m works because the p on m guards m",
   "ready for a discovered check",
+  "s p on m guards s p on m so m no longer wins it",
   "s p on m is pinned to s p on m by the p on m so it cannot take s p on m",
   "s p on m lines up on s p on m",
   "s p on m lines up on s p on m behind s p on m",
   "s p on m lines up on s p on m behind s p on m when the p moves the p hits s p on m",
   "s p on m onto s p on m",
   "traps s p on m",
-  "uncovers s p on m onto s p on m"
+  "uncovers s p on m onto s p on m",
+  "walks into m which gives check but the pin is the point"
  ],
  "loadedDiscovery": [
   "every p move is check"
@@ -597,6 +600,7 @@
   "alekhine defense modern variation larsen variation",
   "is an anti sicilian s does not open the centre with an early m",
   "moscow variation",
+  "s the nimzowitsch system of the french defense",
   "the pirc is a sister of the modern defense",
   "this game is the philidor defense",
   "this game is the sicilian defense bowdler attack"
@@ -716,10 +720,12 @@
   "central square to go to",
   "central square to go to m",
   "changes the plan s p on m has no p left that can guard it so it is a new target it is also the p in front of s p on m",
+  "changes the plan s p on m has no p left that can guard it so it is a new target next to m",
   "drops back to m aimed at",
   "drove s p back from m but it no longer presses on s p on m",
   "finish development before going after s p on m",
   "hits s p on m but it can drop back to m",
+  "if s castle short s p on m is already aimed at m",
   "m backs s p on m then m strikes at s p on m",
   "m brings more force toward s p and adds pressure on s p on m",
   "m brings s p on m back into play",
@@ -750,6 +756,7 @@
   "m then m brings s p toward the centre as good as the engine s m",
   "m then m hits s p on m a fair plan the engine prefers m about half a p better",
   "m trades off s p on m the best defender of that p",
+  "n ways to meet the pressure on s p on m m keeps a p behind it while m develops and lets m take the base of s chain",
   "next comes development m",
   "next comes development m the p to safety",
   "next comes development m the p to safety and a p toward the centre",
@@ -761,11 +768,13 @@
   "s p on m is a little weak",
   "s p on m is a little weak the light squares round it",
   "s p on m is already aimed at m",
+  "s p on m stands in s half and no p of s is left that can guard it that makes it a target to surround and win",
   "s plan in the best line after m m heads for m then m brings more force toward s p",
   "s plan in the best line m hits s p on m then after m m takes s p on m",
   "s plan in the best line m hits s p on m then after m m takes s p on m and hits s p on m",
   "s plan in the best line m hits s p on m then m takes s p on m and hits s p on m",
   "s plan in the best line m puts a p on the half open e file faces s p on m down the file ready for when it opens and piles on s pinned p on m",
+  "that makes it a target to surround and win",
   "the engine prefers m about half a p better",
   "then m hits s p on m",
   "though the p is a little passive there",
@@ -1105,6 +1114,7 @@
   "s p on m can jump to m an outpost s p on m backs it up and no p of s can ever kick it nothing of s covers m yet",
   "s p on m cannot use m where s own p stands",
   "s p on m keeps watch on m",
+  "s p on m takes m from s p on m and m from s p on m",
   "so it is overextended m hits it at once"
  ],
  "standingColour": [

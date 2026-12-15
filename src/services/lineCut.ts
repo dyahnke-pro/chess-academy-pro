@@ -55,6 +55,10 @@ export function lineCut(fenBefore: string, san: string, mine: boolean): LineCut 
       const occ = before.get(sq);
       if (occ && occ.color === mover && occ.type !== 'k' && (CENTER.has(sq) || after.attackers(sq, mover === 'w' ? 'b' : 'w').length > 0)) candidates.push({ sq, lost: `${own} ${NAME[occ.type]} on ${sq}`, weight: 3 });
       else if (occ && occ.color !== mover && occ.type !== 'p') candidates.push({ sq, lost: `${other} ${NAME[occ.type]} on ${sq}`, weight: 2 });
+      // A centre pawn of theirs the piece was hitting (Danya build 2, 358s #15:
+      // …Bd7 "cuts the queen's connection with the d5 pawn" — the queen no
+      // longer attacks it, so it is hit one time fewer).
+      else if (occ && occ.color !== mover && occ.type === 'p' && CENTER.has(sq)) candidates.push({ sq, lost: `${other} pawn on ${sq}`, weight: 2 });
       else if (!occ && CENTER.has(sq)) candidates.push({ sq, lost: sq, weight: 1 });
     }
     candidates.sort((a, b) => b.weight - a.weight);
