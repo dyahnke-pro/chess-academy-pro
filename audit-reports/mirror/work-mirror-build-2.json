@@ -1,0 +1,1397 @@
+[
+ {
+  "id": 9,
+  "ply": 8,
+  "verdict": "no-why",
+  "idea": "White should not answer …Bb4 by taking on e5, because that allows Black's knight to take on e4.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1b1PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 5",
+   "move": "dxe5",
+   "moveIsGameMove": false,
+   "then": [
+    "Nxe4"
+   ],
+   "ply": 8,
+   "fenPly": 8,
+   "from": {
+    "ply": 8,
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1b1PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 5"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "the line dxe5 …Nxe4 is walked, but no sentence says '…Nxe4 takes the e-pawn straight back'",
+  "coachNow": {
+   "ply": 8,
+   "computer": "tryLines",
+   "text": "dxe5 is a clear step down from Nxe5, and they stay a little better."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 12,
+  "ply": 10,
+  "verdict": "needs-correction",
+  "idea": "White does not want to grab the e5 pawn with the knight, because Black replies …Nxe4 with pressure on the knight on c3.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqk2r/ppppnppp/5n2/3Pp3/1b2P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+   "move": "Nxe5",
+   "moveIsGameMove": false,
+   "then": [
+    "Nxe4"
+   ],
+   "ply": 10,
+   "fenPly": 10,
+   "from": {
+    "ply": 10,
+    "fen": "r1bqk2r/ppppnppp/5n2/3Pp3/1b2P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 6"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "he rejects Nxe5 because of …Nxe4; the engine rates Nxe5 best (he says so himself in the review) — needs a true sentence about Nxe5 …Nxe4 on this board (the coach follows …d6 instead)",
+  "coachNow": {
+   "ply": 10,
+   "computer": "tryLines",
+   "text": "Nxe5 is the engine's own choice here, and the game stays about level."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 263,
+  "ply": 38,
+  "verdict": "missing",
+  "idea": "Now when Black plays …exf4, as happened in the game, no bishop is hanging any more.",
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1p2ppp/3p4/2pPp2P/2P1PP1q/3B4/P1P2PK1/R2Q1RN1 b - - 2 19",
+   "move": "exf4",
+   "moveIsGameMove": true,
+   "ply": 38,
+   "fenPly": 37,
+   "from": {
+    "ply": 37,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pPp2P/2P1PP1q/3B4/P1P2PK1/R2Q1RN1 b - - 2 19"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "after …exf4 no bishop hangs any more (because it was traded on c5 first)",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 106,
+  "ply": 39,
+  "verdict": "no-why",
+  "idea": "If Black tries for perpetual check with the queen on g5, the king goes to h2, and when the queen returns to h4 that same knight blocks on h3.",
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+   "move": "Qg5+",
+   "moveIsGameMove": false,
+   "then": [
+    "Kh2",
+    "Qh4+",
+    "Nh3"
+   ],
+   "ply": 39,
+   "fenPly": 39,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "the coach's line meets …Qg5+ with Kh1; his Kh2 …Qh4+ Nh3 block is not said from this board",
+  "coachNow": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "…Qg5+ is the engine's own choice here, and the game stays about level."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 264,
+  "ply": 39,
+  "verdict": "missing",
+  "idea": "He has in effect slipped that capture in, and it gives him an extra tempo, which he uses to bring the queen into the game.",
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B4/P1P2PK1/R2Q1RN1 w - - 0 20",
+   "move": "Qf3",
+   "moveIsGameMove": true,
+   "ply": 39,
+   "fenPly": 38,
+   "from": {
+    "ply": 38,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B4/P1P2PK1/R2Q1RN1 w - - 0 20"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "taking on c5 first won a tempo, used to bring the queen out",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 266,
+  "ply": 39,
+  "verdict": "missing",
+  "idea": "Black overlooked a key attacking idea at this point.",
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+   "ply": 39,
+   "fenPly": 39,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "Black missed an attacking idea here (he names it later: …Re8)",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 273,
+  "ply": 39,
+  "verdict": "no-why",
+  "idea": "If Black checks and then checks again, White has Nh3, again thanks to the queen on f3, which guards the knight.",
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+   "move": "Qg5+",
+   "moveIsGameMove": false,
+   "then": [
+    "Kh2",
+    "Qh4+",
+    "Nh3"
+   ],
+   "ply": 39,
+   "fenPly": 39,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "Nh3 works because the queen on f3 guards it — not said",
+  "coachNow": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "…Qg5+ is the engine's own choice here, and the game stays about level."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 277,
+  "ply": 39,
+  "verdict": "missing",
+  "idea": "Positions like this simply have to be calculated; there is no way round it.",
+  "board": {
+   "kind": "general",
+   "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+   "ply": 39,
+   "fenPly": 39,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [],
+   "saidOn": "game",
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "habit: such positions have to be calculated",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 280,
+  "ply": 39,
+  "verdict": "no-why",
+  "idea": "Since that bishop is one of Black's main attacking pieces and should be kept.",
+  "board": {
+   "kind": "general",
+   "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+   "move": "Re8",
+   "moveIsGameMove": false,
+   "ply": 39,
+   "fenPly": 39,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [],
+   "saidOn": "game",
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "'keep the bishop, it is a main attacker' not said",
+  "coachNow": {
+   "ply": 40,
+   "computer": "lineCompare",
+   "text": "(same)"
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 313,
+  "ply": 39,
+  "verdict": "missing",
+  "idea": "The general takeaway for a newer player: first step the rook aside, then run with the king.",
+  "board": {
+   "kind": "general",
+   "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+   "move": "Rfc1",
+   "moveIsGameMove": false,
+   "then": [
+    "Re5",
+    "Kf1"
+   ],
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8"
+   ],
+   "saidOn": "line",
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "principle: step the rook aside first, then run with the king",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 314,
+  "ply": 39,
+  "verdict": "missing",
+  "idea": "The specific takeaway: tactics are this hard because it all comes down to minute details six or seven moves into a variation.",
+  "board": {
+   "kind": "general",
+   "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+   "move": "Rfc1",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8"
+   ],
+   "saidOn": "line",
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "habit: tactics turn on small details deep in a line",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 315,
+  "ply": 39,
+  "verdict": "missing",
+  "idea": "That is why one's calculation must be highly trained.",
+  "board": {
+   "kind": "general",
+   "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+   "move": "Rfc1",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8"
+   ],
+   "saidOn": "line",
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "habit: train calculation",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 267,
+  "ply": 40,
+  "verdict": "no-why",
+  "idea": "…f5 was the biggest culprit, nearly the decisive mistake, since it invites the bishops to be traded.",
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+   "move": "f5",
+   "moveIsGameMove": true,
+   "ply": 40,
+   "fenPly": 39,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "the sentence is muddled (it skips their …Rxf5 and reads as if bishops recapture twice); his point — …f5 lets the bishops come off — is not said cleanly. FIX the wording at whyNotMove.",
+  "coachNow": {
+   "ply": 40,
+   "computer": "whyNotMove",
+   "text": "…f5 fails: you play exf5 and Bxf5 a move later, and they answer Bxf5 — you win the exchange."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 268,
+  "ply": 40,
+  "verdict": "no-why",
+  "idea": "It is very close to the decisive mistake.",
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+   "move": "f5",
+   "moveIsGameMove": true,
+   "ply": 40,
+   "fenPly": 39,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "same sentence; 'close to the losing mistake' not weighed",
+  "coachNow": {
+   "ply": 40,
+   "computer": "whyNotMove",
+   "text": "…f5 fails: you play exf5 and Bxf5 a move later, and they answer Bxf5 — you win the exchange."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 321,
+  "ply": 40,
+  "verdict": "no-why",
+  "idea": "…f5 was the right idea with the wrong execution.",
+  "board": {
+   "kind": "game",
+   "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+   "move": "f5",
+   "moveIsGameMove": true,
+   "ply": 40,
+   "fenPly": 39,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "right idea said; 'wrong way to do it' not joined to it",
+  "coachNow": {
+   "ply": 40,
+   "computer": "kingSiege",
+   "text": "(same)"
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 118,
+  "ply": 45,
+  "verdict": "no-why",
+  "idea": "So the knight comes out to h3 to defend the g5 square.",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q2/P1P2PK1/R4RN1 w - - 0 23",
+   "move": "Nh3",
+   "moveIsGameMove": true,
+   "ply": 45,
+   "fenPly": 44,
+   "from": {
+    "ply": 44,
+    "fen": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q2/P1P2PK1/R4RN1 w - - 0 23"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "'to guard g5' not said",
+  "coachNow": {
+   "ply": 45,
+   "computer": "moveJob",
+   "text": "You go Nh3, which brings your knight out."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 322,
+  "ply": 45,
+  "verdict": "missing",
+  "idea": "Since with the bishops gone and the knight is on h3, there is no …Bg4 any more.",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q1N/P1P2PK1/R4R2 b - - 1 23",
+   "ply": 45,
+   "fenPly": 45,
+   "from": {
+    "ply": 45,
+    "fen": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q1N/P1P2PK1/R4R2 b - - 1 23"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "with the bishops off and the knight on h3 there is no …Bg4 any more",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 323,
+  "ply": 46,
+  "verdict": "missing",
+  "idea": "Black can pick up another pawn, but at this point the attack starts to fizzle, because there are no entry points.",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R4R2 w - - 0 24",
+   "ply": 46,
+   "fenPly": 46,
+   "from": {
+    "ply": 46,
+    "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R4R2 w - - 0 24"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "their attack fizzles: no way in",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 324,
+  "ply": 46,
+  "verdict": "no-why",
+  "idea": "The knight guards g5 and the queen guards g4: that is all it takes.",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R4R2 w - - 0 24",
+   "ply": 46,
+   "fenPly": 46,
+   "from": {
+    "ply": 46,
+    "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R4R2 w - - 0 24"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "the danger is said; 'the knight holds g5 and the queen holds g4, and that is enough' is not",
+  "coachNow": {
+   "ply": 46,
+   "computer": "lineTactics",
+   "text": "Rae1 and Rab1 both allow …g5 Rg1, and …g4 forks your queen on f3 and your knight on h3 …"
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 121,
+  "ply": 47,
+  "verdict": "missing",
+  "idea": "He wants the king to stay on g2 for as long as it can.",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R4R2 w - - 0 24",
+   "move": "Rh1",
+   "moveIsGameMove": true,
+   "ply": 47,
+   "fenPly": 46,
+   "from": {
+    "ply": 46,
+    "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R4R2 w - - 0 24"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "keep the king on g2 as long as possible",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 122,
+  "ply": 47,
+  "verdict": "missing",
+  "idea": "The king is surrounded by its own pieces: friendly forces all around it on the kingside.",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+   "ply": 47,
+   "fenPly": 47,
+   "from": {
+    "ply": 47,
+    "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "the king is safe among its own pieces",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 123,
+  "ply": 47,
+  "verdict": "no-why",
+  "idea": "The rook protects the knight, and the knight defends g5.",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+   "ply": 47,
+   "fenPly": 47,
+   "from": {
+    "ply": 47,
+    "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "'the rook guards the knight, the knight guards g5' not said",
+  "coachNow": {
+   "ply": 47,
+   "computer": "lineTactics",
+   "text": "Your rook on h1 lines up on their queen on h4 behind your knight on h3: when the knight moves, the rook hits their queen on h4."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 128,
+  "ply": 49,
+  "verdict": "missing",
+  "idea": "Each such improvement raises the chances of a successful defence.",
+  "board": {
+   "kind": "game",
+   "fen": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R w - - 2 25",
+   "move": "Rae1",
+   "moveIsGameMove": true,
+   "ply": 49,
+   "fenPly": 48,
+   "from": {
+    "ply": 48,
+    "fen": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R w - - 2 25"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "each quiet improvement makes the defence more likely to hold",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 131,
+  "ply": 51,
+  "verdict": "no-why",
+  "idea": "So the king runs to f1: at first he calls it bad, then an interesting, safe move, chosen because he is getting short of time.",
+  "board": {
+   "kind": "game",
+   "fen": "5rk1/p1p3p1/3p3p/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R w - - 0 26",
+   "move": "Kf1",
+   "moveIsGameMove": true,
+   "ply": 51,
+   "fenPly": 50,
+   "from": {
+    "ply": 50,
+    "fen": "5rk1/p1p3p1/3p3p/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R w - - 0 26"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "why the king steps to f1 (out of the checks, the safe choice) is not said",
+  "coachNow": {
+   "ply": 51,
+   "computer": "tryLines",
+   "text": "After Kf1 …Rff5: …"
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 332,
+  "ply": 52,
+  "verdict": "no-why",
+  "idea": "Many players, newer ones especially, would in time pressure be tempted to move the knight and so lose the rook, or to blunder the knight itself.",
+  "board": {
+   "kind": "general",
+   "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27",
+   "ply": 52,
+   "fenPly": 52,
+   "from": {
+    "ply": 52,
+    "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27"
+   },
+   "line": [],
+   "saidOn": "game",
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "the trap is said; the warning about what a hurried player does is not",
+  "coachNow": {
+   "ply": 52,
+   "computer": "lineTactics",
+   "text": "Qd3 and Qe4 both run into …g4, which hits your knight on h3, pinned to your rook on h1: it cannot move without losing the rook."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 135,
+  "ply": 53,
+  "verdict": "no-why",
+  "idea": "You can feel Black's attack running dry: Black's queen and rook are completely stuck on the kingside, and suddenly it is Black's king that is very weak.",
+  "board": {
+   "kind": "game",
+   "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+   "ply": 53,
+   "fenPly": 53,
+   "from": {
+    "ply": 53,
+    "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "their king's weakness said; 'their queen and rook are stuck on the kingside' not",
+  "coachNow": {
+   "ply": 53,
+   "computer": "kingInOpen",
+   "text": "Their king on g8 is out in the open, with only one pawn of its own near it. Your rook on e6 has a check, and a king like that matters more than a pawn."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 330,
+  "ply": 53,
+  "verdict": "missing",
+  "idea": "Re6 is a really nice move that uses indirect defence.",
+  "board": {
+   "kind": "game",
+   "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27",
+   "move": "Re6",
+   "moveIsGameMove": true,
+   "ply": 53,
+   "fenPly": 52,
+   "from": {
+    "ply": 52,
+    "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "Re6 defends indirectly (the knight is not moved or guarded; the counter-threat holds it)",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 331,
+  "ply": 53,
+  "verdict": "missing",
+  "idea": "Remember that indirect defence exists: when a threat makes you start to panic, the attacked piece does not always have to be defended or moved.",
+  "board": {
+   "kind": "general",
+   "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27",
+   "move": "Re6",
+   "moveIsGameMove": true,
+   "ply": 53,
+   "fenPly": 52,
+   "from": {
+    "ply": 52,
+    "fen": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27"
+   },
+   "line": [],
+   "saidOn": "game",
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "principle: indirect defence",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 140,
+  "ply": 56,
+  "verdict": "missing",
+  "idea": "If Black plays …g4, he sees no forced mate, but a very promising idea: suddenly White is the one attacking.",
+  "board": {
+   "kind": "game",
+   "fen": "6k1/p1p2r2/3pR2p/2pP2pr/2P1Qp1q/7N/P1P2P2/5K1R b - - 3 28",
+   "move": "g4",
+   "moveIsGameMove": true,
+   "ply": 56,
+   "fenPly": 55,
+   "from": {
+    "ply": 55,
+    "fen": "6k1/p1p2r2/3pR2p/2pP2pr/2P1Qp1q/7N/P1P2P2/5K1R b - - 3 28"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "after …g4 there is no forced mate, but now you are the one attacking",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 339,
+  "ply": 58,
+  "verdict": "no-why",
+  "idea": "Nothing else works, since the knight is en prise.",
+  "board": {
+   "kind": "game",
+   "fen": "5k2/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 2 30",
+   "ply": 58,
+   "fenPly": 58,
+   "from": {
+    "ply": 58,
+    "fen": "5k2/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 2 30"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "WORDING BUG: the pawn on g4 makes that threat, not …Kf8. His point (you must act because the knight hangs) is half there.",
+  "coachNow": {
+   "ply": 58,
+   "computer": "moveAspects",
+   "text": "They go Kf8, which threatens gxh3 — wins a knight."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 341,
+  "ply": 58,
+  "verdict": "missing",
+  "idea": "That was the downside of dropping the king back to f1: the rook on h1 gave up its defender.",
+  "board": {
+   "kind": "game",
+   "fen": "5k2/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 2 30",
+   "ply": 58,
+   "fenPly": 58,
+   "from": {
+    "ply": 58,
+    "fen": "5k2/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 2 30"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "the cost of Kf1 earlier: the rook on h1 lost its guard",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 337,
+  "ply": 59,
+  "verdict": "no-why",
+  "idea": "He had to see this one: according to the engine the queen to e6 is the only winning move.",
+  "board": {
+   "kind": "game",
+   "fen": "5k2/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 2 30",
+   "move": "Qe6",
+   "moveIsGameMove": true,
+   "ply": 59,
+   "fenPly": 58,
+   "from": {
+    "ply": 58,
+    "fen": "5k2/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 2 30"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "'the only winning move' not said",
+  "coachNow": {
+   "ply": 59,
+   "computer": "situationLesson",
+   "text": "Your pieces threaten mate in two: your queen on e6 checks on c8, and every answer allows mate next move. After …Ke7, the rook on g6 mates on e6. …"
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 346,
+  "ply": 61,
+  "verdict": "no-why",
+  "idea": "In the game line the rook is on g4 instead of h4: another subtlety, a slightly inferior version.",
+  "board": {
+   "kind": "game",
+   "fen": "5k2/p1p2r2/3pQ1Rp/2pPr3/2P2ppq/7N/P1P2P2/5K1R w - - 4 31",
+   "move": "Qc8+",
+   "moveIsGameMove": true,
+   "then": [
+    "Re8",
+    "Qxg4",
+    "Qxg4",
+    "Rxg4"
+   ],
+   "ply": 61,
+   "fenPly": 60,
+   "from": {
+    "ply": 60,
+    "fen": "5k2/p1p2r2/3pQ1Rp/2pPr3/2P2ppq/7N/P1P2P2/5K1R w - - 4 31"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "which square the rook ends on (g4 against h4) is not compared",
+  "coachNow": {
+   "ply": 61,
+   "computer": "habitMoments",
+   "text": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo."
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 150,
+  "ply": 63,
+  "verdict": "missing",
+  "idea": "After taking on g4 White threatens a devastating rook check on g8.",
+  "board": {
+   "kind": "game",
+   "fen": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+   "ply": 63,
+   "fenPly": 63,
+   "from": {
+    "ply": 63,
+    "fen": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "after Qxg4 the threat is the rook check on g8",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 151,
+  "ply": 63,
+  "verdict": "missing",
+  "idea": "That check on g8 would be devastating.",
+  "board": {
+   "kind": "game",
+   "fen": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+   "ply": 63,
+   "fenPly": 63,
+   "from": {
+    "ply": 63,
+    "fen": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "same as #150",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 347,
+  "ply": 65,
+  "verdict": "no-why",
+  "idea": "It is still technically winning, although a few queenside pawns will fall to Black.",
+  "board": {
+   "kind": "game",
+   "fen": "4rk2/p1p2r2/3p3p/2pP4/2P2pR1/7N/P1P2P2/5K1R b - - 0 33",
+   "ply": 65,
+   "fenPly": 65,
+   "from": {
+    "ply": 65,
+    "fen": "4rk2/p1p2r2/3p3p/2pP4/2P2pR1/7N/P1P2P2/5K1R b - - 0 33"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "'still winning even though those pawns fall' not said",
+  "coachNow": {
+   "ply": 65,
+   "computer": "harmlessWeakPawns",
+   "text": "Your queenside pawns on a2, c2 and c4 are crippled …"
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 158,
+  "ply": 67,
+  "verdict": "no-why",
+  "idea": "After a short think: White can get away with Kg2, then the rook and the knight are to be brought into the game.",
+  "board": {
+   "kind": "game",
+   "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34",
+   "move": "Kg2",
+   "moveIsGameMove": true,
+   "then": [
+    "Rxc4",
+    "Re1"
+   ],
+   "ply": 67,
+   "fenPly": 66,
+   "from": {
+    "ply": 66,
+    "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "said for them; your plan (king in, then rook and knight) not",
+  "coachNow": {
+   "ply": 67,
+   "computer": "tryLines",
+   "text": "After Kg2 …Rxc4: With the queens off, the plan is activity …"
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 348,
+  "ply": 67,
+  "verdict": "no-why",
+  "idea": "What he did with his last seconds: first the king comes in, then the rook.",
+  "board": {
+   "kind": "game",
+   "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34",
+   "move": "Kg2",
+   "moveIsGameMove": true,
+   "ply": 67,
+   "fenPly": 66,
+   "from": {
+    "ply": 66,
+    "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "same as #158",
+  "coachNow": {
+   "ply": 67,
+   "computer": "tryLines",
+   "text": "(same)"
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 349,
+  "ply": 67,
+  "verdict": "missing",
+  "idea": "An important detail of the king move: the rook on h1 is now protected.",
+  "board": {
+   "kind": "game",
+   "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34",
+   "move": "Kg2",
+   "moveIsGameMove": true,
+   "ply": 67,
+   "fenPly": 66,
+   "from": {
+    "ply": 66,
+    "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "Kg2 guards the rook on h1",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 351,
+  "ply": 71,
+  "verdict": "no-why",
+  "idea": "Look at all the threats: Black can grab a bunch of pawns, but the king gets massacred and Black loses more material.",
+  "board": {
+   "kind": "game",
+   "fen": "5k2/p1p2r2/3p3p/2pP4/5NR1/8/P1r2PK1/4R3 b - - 0 36",
+   "ply": 71,
+   "fenPly": 71,
+   "from": {
+    "ply": 71,
+    "fen": "5k2/p1p2r2/3p3p/2pP4/5NR1/8/P1r2PK1/4R3 b - - 0 36"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "'they can take pawns but lose more to the attack' not said",
+  "coachNow": {
+   "ply": 71,
+   "computer": "kingSiege",
+   "text": "(same)"
+  },
+  "lineIdea": false
+ },
+ {
+  "id": 162,
+  "ply": 72,
+  "verdict": "missing",
+  "idea": "Now he goes for the ladder mate with the two rooks.",
+  "board": {
+   "kind": "game",
+   "fen": "5k2/p1p2r2/3p3p/2pP4/5NR1/8/r4PK1/4R3 w - - 0 37",
+   "ply": 72,
+   "fenPly": 72,
+   "from": {
+    "ply": 72,
+    "fen": "5k2/p1p2r2/3p3p/2pP4/5NR1/8/r4PK1/4R3 w - - 0 37"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "the two rooks mate by the ladder",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 355,
+  "ply": 73,
+  "verdict": "missing",
+  "idea": "Remember when defending: you can block the check with the very piece that is being attacked in the discovery. Players often forget it and just assume the rook is lost.",
+  "board": {
+   "kind": "general",
+   "fen": "4k3/p1p2r2/3pN2p/2pP4/6R1/8/r4PK1/4R3 w - - 2 38",
+   "move": "Ng5+",
+   "moveIsGameMove": false,
+   "then": [
+    "Re7"
+   ],
+   "from": {
+    "ply": 73,
+    "fen": "5k2/p1p2r2/3pN2p/2pP4/6R1/8/r4PK1/4R3 b - - 1 37"
+   },
+   "line": [
+    "Ke8"
+   ],
+   "saidOn": "line",
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "principle: a discovered check can be blocked by the very piece under attack",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 356,
+  "ply": 74,
+  "verdict": "missing",
+  "idea": "Quite often a particular square must be left open for that piece (here e7, which the king has just occupied).",
+  "board": {
+   "kind": "general",
+   "fen": "5k2/p1p2r2/3pN2p/2pP4/6R1/8/r4PK1/4R3 b - - 1 37",
+   "move": "Ke7",
+   "moveIsGameMove": true,
+   "ply": 74,
+   "fenPly": 73,
+   "from": {
+    "ply": 73,
+    "fen": "5k2/p1p2r2/3pN2p/2pP4/6R1/8/r4PK1/4R3 b - - 1 37"
+   },
+   "line": [],
+   "saidOn": "game",
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "habit: keep the blocking square free (the king has just taken it)",
+  "coachNow": null,
+  "lineIdea": false
+ },
+ {
+  "id": 272,
+  "ply": 39,
+  "verdict": "no-why",
+  "idea": "Notice the defensive power of the knight on g1.",
+  "board": {
+   "kind": "line",
+   "fen": "r4rk1/p1p2ppp/3p4/2pP3P/2P1PQbq/3B4/P1P2PK1/R4RN1 b - - 0 21",
+   "move": "Bh3+",
+   "moveIsGameMove": false,
+   "then": [
+    "Nxh3"
+   ],
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Bg4",
+    "Qxf4"
+   ],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "the knight on g1 does the defending; not drawn as a point",
+  "coachNow": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "…Bh3+ is a real mistake: the engine prefers …f5. The answer is Nxh3, and the engine rates …Bh3+ far worse."
+  },
+  "lineIdea": true
+ },
+ {
+  "id": 276,
+  "ply": 39,
+  "verdict": "no-why",
+  "idea": "If the queen takes on h5, Rg1, and Black has to exchange on h3 since g7 is threatened with mate.",
+  "board": {
+   "kind": "line",
+   "fen": "r4rk1/p1p2ppp/3p4/2pP3P/2P1P1bq/3B1pQN/P1P2P1K/R4R2 b - - 1 24",
+   "move": "Qxh5",
+   "moveIsGameMove": false,
+   "then": [
+    "Rg1"
+   ],
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Qg5+",
+    "Kh2",
+    "Qh4+",
+    "Nh3",
+    "Bg4",
+    "Qg2",
+    "f3",
+    "Qg3"
+   ],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "'they must trade on h3 because g7 is threatened with mate' not said",
+  "coachNow": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "The plan on this board, starting with …Qxh5 Rg1: After …Qxh3+, Kxh3 wins the material back."
+  },
+  "lineIdea": true
+ },
+ {
+  "id": 281,
+  "ply": 39,
+  "verdict": "no-why",
+  "idea": "The plan is a rook lift to g5 followed by mate, so White has to run.",
+  "board": {
+   "kind": "line",
+   "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8"
+   ],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "rook to g5 then the queen in: said; 'so you have to run with the king' not",
+  "coachNow": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "After …Re8 Rfb1: their plan in the best line: …Re5 heads for g5, …Rg5 brings more force toward your king, then …Qh2 brings more force toward your king."
+  },
+  "lineIdea": true
+ },
+ {
+  "id": 283,
+  "ply": 39,
+  "verdict": "missing",
+  "idea": "White's task is to get the king away from g2, the idea he carried out in the game.",
+  "board": {
+   "kind": "line",
+   "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8"
+   ],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "your task: get the king off g2",
+  "coachNow": null,
+  "lineIdea": true
+ },
+ {
+  "id": 293,
+  "ply": 39,
+  "verdict": "no-why",
+  "idea": "Now move the rook to c1 instead.",
+  "board": {
+   "kind": "line",
+   "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R1R2KN1 w - - 1 24",
+   "move": "Qxf4",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8",
+    "Rfc1",
+    "Re5",
+    "Kf1",
+    "Rg5",
+    "e5",
+    "Bg4"
+   ],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "'with the rook on c1 Qxf4 works' not said as such",
+  "coachNow": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "If Qxf4 …dxe5, taking back with Qxe5 drops your queen on e5 to …Rxe5."
+  },
+  "lineIdea": true
+ },
+ {
+  "id": 294,
+  "ply": 39,
+  "verdict": "no-why",
+  "idea": "With the rook on c1, after e5 and …Bg4 White has the queen capture on f4.",
+  "board": {
+   "kind": "line",
+   "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R1R2KN1 w - - 1 24",
+   "move": "Qxf4",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8",
+    "Rfc1",
+    "Re5",
+    "Kf1",
+    "Rg5",
+    "e5",
+    "Bg4"
+   ],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "same as #293",
+  "coachNow": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "If Qxf4 …dxe5, taking back with Qxe5 drops your queen on e5 to …Rxe5."
+  },
+  "lineIdea": true
+ },
+ {
+  "id": 300,
+  "ply": 39,
+  "verdict": "no-why",
+  "idea": "If White takes the bishop with any of three pieces (king, rook or bishop), White loses the queen.",
+  "board": {
+   "kind": "line",
+   "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Q1q/3B4/P1P1bP2/R3RKN1 w - - 1 25",
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8",
+    "Rfe1",
+    "Re5",
+    "Kf1",
+    "Rg5",
+    "e5",
+    "Bg4",
+    "Qxf4",
+    "Be2+"
+   ],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "only the rook capture is shown losing the queen; the king and bishop captures are not",
+  "coachNow": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "If …Be2+ Rxe2 …Qxf4, they win your queen on f4 and come out 6 pawns' worth up."
+  },
+  "lineIdea": true
+ },
+ {
+  "id": 302,
+  "ply": 39,
+  "verdict": "no-why",
+  "idea": "That is how the rook on e1 hurts White: had the rook been on c1, the king would have the escape square e1.",
+  "board": {
+   "kind": "line",
+   "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Q1q/3B4/P1P1NP2/R1R2K2 b - - 0 25",
+   "move": "Qh3+",
+   "moveIsGameMove": false,
+   "then": [
+    "Ke1"
+   ],
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8",
+    "Rfc1",
+    "Re5",
+    "Kf1",
+    "Rg5",
+    "e5",
+    "Bg4",
+    "Qxf4",
+    "Be2+",
+    "Nxe2"
+   ],
+   "sideToMove": "black"
+  },
+  "coordinatorNote": "Ke1 is the answer; 'the rook on e1 would take that square away' not said",
+  "coachNow": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "…Qh3+ is a real mistake: the engine prefers …Qh1+. The answer is Ke1, and the engine rates …Qh3+ far worse."
+  },
+  "lineIdea": true
+ },
+ {
+  "id": 306,
+  "ply": 39,
+  "verdict": "missing",
+  "idea": "The knight returning to g1 frees e2 for the king.",
+  "board": {
+   "kind": "line",
+   "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Q2/3B4/P1P1NP2/R1R2K1q w - - 1 26",
+   "move": "Ng1",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8",
+    "Rfc1",
+    "Re5",
+    "Kf1",
+    "Rg5",
+    "e5",
+    "Bg4",
+    "Qxf4",
+    "Be2+",
+    "Nxe2",
+    "Qh1+"
+   ],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "Ng1 gives the king e2",
+  "coachNow": null,
+  "lineIdea": true
+ },
+ {
+  "id": 312,
+  "ply": 39,
+  "verdict": "no-why",
+  "idea": "That is the simple reason White has to evacuate with the rook going to c1.",
+  "board": {
+   "kind": "line",
+   "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+   "move": "Rfc1",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 39,
+    "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20"
+   },
+   "line": [
+    "Re8"
+   ],
+   "sideToMove": "white"
+  },
+  "coordinatorNote": "the summary reason for Rfc1 is not drawn together",
+  "coachNow": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "Nxe2 is the engine's own choice here, and you stay clearly better."
+  },
+  "lineIdea": true
+ }
+]
