@@ -143,3 +143,16 @@ describe('nearly trapped because its own king has the retreat square (#285)', ()
     expect(t.some((x) => /own king stands on/.test(x))).toBe(false);
   });
 });
+
+describe('a guard that is tied down, and the attacker with it (#64/#65)', () => {
+  const FEN = 'r1b2rk1/p1pq1ppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14';
+  const NG1: L = { moves: ['f3g1', 'h5f6', 'a2a4', 'a7a5', 'f2f4', 'e5f4', 'g3f4', 'f8e8'], cp: 51 };
+  const KG1: L = { moves: ['h2g1', 'h5f6', 'h3h4', 'd7h3', 'f3g5', 'h3g4', 'd3e2'], cp: -35 };
+  it('Ng1: the knight is tied to g1 while the queen aims at h3, and free once it leaves', () => {
+    expect(said(FEN, [NG1, KG1])).toContain('Ng1 gives your pawn on h3 the guard it needs: without the knight, …Qxh3+ wins it. So the knight is tied to g1 for as long as their queen on d7 aims at h3. The tie runs both ways: the moment the queen leaves that line, your knight is free again.');
+  });
+  it('not said when the pawn is not hit (their queen on d8)', () => {
+    const t = said('r1bq1rk1/p1p2ppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14', [NG1, KG1]);
+    expect(t.some((x) => /tied to g1/.test(x))).toBe(false);
+  });
+});

@@ -4080,7 +4080,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       if (c.targets.length) parts.push(`${t.name} ${c.took ? `takes ${tryUnit(c.took, student)} and ` : ''}hits ${andList(c.targets.map((h) => tryUnit(h, student)))}`);
       if (c.frees) parts.push(`${parts.length ? 'and it' : t.name} clears the way for ${tryUnit(c.frees, student)}`);
       if (c.pins.length) parts.push(`${c.targets.length ? 'and it' : t.name} pins ${andList(c.pins.map((h) => tryUnit(h, student)))} to the king`);
-      if (c.discovered) parts.push(`${c.targets.length ? 'and it' : t.name} opens the line for ${tryUnit(c.discovered.by, student)} to hit ${tryUnit(c.discovered.target, student)}`);
+      if (c.discovered) parts.push(`${parts.length ? 'and it' : t.name} opens the line for ${tryUnit(c.discovered.by, student)} to hit ${tryUnit(c.discovered.target, student)}`);
       return closeSentence(parts.join(', '));
     }
     case 'frees-queen': return `${t.name} clears the way for ${t.mover === student ? 'your' : 'their'} queen on ${c.queen} to swing over to ${c.to}, toward ${t.mover === student ? 'their' : 'your'} king.`;
@@ -4178,6 +4178,12 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const mine = t.mover === student;
       const f = TRY_PIECE[c.front.piece];
       return `${t.name} leaves ${mine ? 'them' : 'you'} a discovered check, ${tryUnit(c.front, student)} stepping off the line of ${tryUnit(c.back, student)}, but it does no harm: no square the ${f} can go to with check hits ${mine ? 'your' : 'their'} queen on ${c.queen} or takes a piece. The engine's line lets ${c.check} happen and still has ${mine ? 'you' : 'them'} ahead.`;
+    }
+    case 'tied-guard': {
+      const mine = t.mover === student;
+      const g = TRY_PIECE[t.piece]; const a2 = TRY_PIECE[c.attacker.piece];
+      const to = t.uci.slice(2, 4);
+      return `${t.name} gives ${tryUnit(c.guarded, student)} the guard it needs: without the ${g}, ${c.take} wins it. So the ${g} is tied to ${to} for as long as ${tryUnit(c.attacker, student)} aims at ${c.guarded.square}. The tie runs both ways: the moment the ${a2} leaves that line, ${mine ? 'your' : 'their'} ${g} is free again.`;
     }
     case 'takes-all-lose': {
       const mine = t.mover === student;

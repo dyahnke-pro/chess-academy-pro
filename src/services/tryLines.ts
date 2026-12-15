@@ -232,6 +232,10 @@ export type TryClaim =
    *  two or more ways; none of those moves takes a piece, mates or hits the mover's queen (`queen`), and the
    *  engine's line plays one of them (`check`) with the mover still ahead. */
   | { kind: 'discovery-harmless'; front: TryUnit; back: TryUnit; queen: Square; check: string }
+  /** A GUARD THAT IS TIED DOWN, AND THE ATTACKER WITH IT (mirror -FRuDd_oXz4 #64/#65): the try (the engine's move or
+   *  close to it) adds the guard `left` needs — before it the exchange on `guarded` won it for them (`take`), after
+   *  it it does not — against one distant attacker (`attacker`); with that attacker gone the guard is not needed. */
+  | { kind: 'tied-guard'; guarded: TryUnit; attacker: TryUnit; take: string }
   /** THE COUNT: at the line's quiet end, the unit on the square the line's capture run ended on is attacked
    *  and defended the same number of times (two or more): taking it does not win it (Nd2 #63/#64). */
   | { kind: 'count'; unit: TryUnit; attackers: number; defenders: number; take: string | null };
@@ -1483,6 +1487,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'clears-flight': return [c.square, ...c.danger.map((d) => d.square)];
     case 'check-blocked': return [c.checker.square, c.target.square];
     case 'takes-all-lose': return [c.checker.square, c.lost.square];
+    case 'tied-guard': return [c.guarded.square, c.attacker.square];
     case 'discovery-harmless': return [c.front.square, c.back.square, c.queen];
     case 'leaves-guard': return [c.left.square, c.from];
     case 'drops-hit': return [c.target.square, c.from];
@@ -1810,6 +1815,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     }
     const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
+    if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (!isBest && cost >= 100 && m.piece === 'p' && !m.captured) {
       const dh = dropsHitRead(args.fen, m, best);
       if (dh) push(m, dh, null, 0, read);
@@ -1988,6 +1994,36 @@ function discoveryHarmlessRead(w: LineWalk): { claim: TryClaim; at: number } | n
     if (!queenThen || queenThen.square !== queen.square || w.boards[i + 1].attackers(queen.square, them).length > w.boards[i].attackers(queen.square, them).length) continue;
     const fp = b1.get(from)!; const bp = b1.get(list[0].back)!;
     return { claim: { kind: 'discovery-harmless', front: { piece: fp.type, square: from, color: them }, back: { piece: bp.type, square: list[0].back, color: them }, queen: queen.square, check: dotted(w.moves[i].san, them) }, at: 0 };
+  }
+  return null;
+}
+
+/** `tied-guard`: see the claim. Every count is the legal exchange on the square (`legalSeeGainFor`). */
+function tiedGuardRead(fen: string, m: Move): TryClaim | null {
+  if (m.captured || m.piece === 'p' || m.piece === 'k') return null;
+  const b = boardOf(fen); const after = boardOf(fen);
+  if (!b || !after || !play(after, uciOf(m))) return null;
+  const mover = m.color; const them = other(mover);
+  const see = (x: Chess | null, s: Square): number | null => { const y = x ? asTurn(x, them) : null; return y ? legalSeeGainFor(y.fen(), s, them) : null; };
+  for (const u of units(after, mover)) {
+    if (u.piece === 'k' || u.square === m.to || !after.attackers(u.square, mover).includes(m.to) || b.attackers(u.square, mover).includes(m.from)) continue;
+    const hitters = after.attackers(u.square, them);
+    if (hitters.length !== 1) continue;
+    const ap = after.get(hitters[0])!;
+    const far = Math.max(Math.abs(FILES.indexOf(hitters[0][0]) - FILES.indexOf(u.square[0])), Math.abs(+hitters[0][1] - +u.square[1])) >= 2;
+    if (!far || !['q', 'r', 'b'].includes(ap.type)) continue;
+    const before = see(b, u.square); const now = see(after, u.square);
+    if (before === null || now === null || before < 1 || now > 0) continue;
+    // with the attacker gone and the guard gone too, nothing is lost there: the guard is free once the attacker leaves
+    const freed = boardOf(after.fen());
+    if (!freed) continue;
+    freed.remove(hitters[0]); freed.remove(m.to);
+    const free = (() => { try { return see(new Chess(freed.fen()), u.square); } catch { return null; } })();
+    if (free === null || free > 0) continue;
+    const pass = asTurn(b, them);
+    const take = pass?.moves({ verbose: true }).find((x) => x.from === hitters[0] && x.to === u.square);
+    if (!take) continue;
+    return { kind: 'tied-guard', guarded: u, attacker: { piece: ap.type, square: hitters[0], color: them }, take: dotted(take.san, them) };
   }
   return null;
 }
