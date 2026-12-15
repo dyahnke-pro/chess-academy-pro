@@ -1393,6 +1393,10 @@ function squareBehindPushLesson(fenBefore: string, san: string, c: Chess): Situa
   // No enemy pawn can ever attack the square: the one test (`outpost.noPawnCanChallenge`).
   if (!noPawnCanChallenge(c, to, m.color)) return null;
   const adj = pieces(c, foe).filter((p) => p.piece === 'p' && Math.abs(fileOf(p.square) - fileOf(to)) === 1);
+  // A square on the foe's first two ranks was never a pawn's to guard, so no
+  // push "left it behind" (the bishop on d7 beside their home pawn on c7 was
+  // said to stand on a square that pawn "has gone past").
+  if (fwd(foe, to) < 2) return null;
   const past = adj.find((p) => 'cdef'.includes(p.square[0]) && fwd(foe, p.square) >= fwd(foe, to));
   if (!past) return null;
   return { id: 'square-behind-push', owner: m.color, piece: { square: to, piece: m.piece }, pawn: past.square };

@@ -246,8 +246,11 @@ export function openingIdentityLine(name: string, student: 'w' | 'b', voice: 'se
     // A pawn square or a bishop square of the student's is a move of theirs
     // until it is played: said live only once the board shows it.
     if (live && a.kind === 'locked-centre' && !a.squares.every((sq) => live.pieceAt(sq)?.type === 'p')) continue;
-    if (live && a.kind === 'fianchetto' && a.side === student && !has(a.squares[0], student, 'b')) {
-      if (has(FIANCHETTO_HOME[a.squares[0]] ?? '', student, 'b')) pending = true;
+    // (Either seat: "They put the bishop on g7" was said of a Scandinavian
+    // whose bishop still stood on f8 — a bishop is said on the long diagonal
+    // only once the board shows it there.)
+    if (live && a.kind === 'fianchetto' && a.side && !has(a.squares[0], a.side, 'b')) {
+      if (a.side === student && has(FIANCHETTO_HOME[a.squares[0]] ?? '', student, 'b')) pending = true;
       continue;
     }
     if (a.kind === 'locked-centre') {
