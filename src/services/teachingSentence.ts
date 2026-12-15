@@ -4601,6 +4601,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const upWords = m.up < 1.5 ? 'a pawn' : m.up < 2.5 ? 'two pawns' : 'material';
       return `${san} leaves you ${upWords} up, but the initiative is theirs: the engine's line goes ${andList(m.moves)}, all on the ${m.wing}, at your king on ${m.king}, and it has them ${habitCpWords(m.cp)} better. Material is not worth it when it hands over the attack.`;
     }
+    case 'colour-gone':
+      return `${san} hits their pawn on ${m.pawn}, and their ${m.colour}-squared bishop is gone: the engine's defence, ${m.push}, leaves ${andList(m.holes)} with no pawn and no bishop of theirs to cover ${m.holes.length === 1 ? 'it' : 'them'}, and your ${m.colour}-squared bishop has no rival there.`;
+    case 'punish-many':
+      return `Their ${san} can be punished in more than one way: ${andList(m.answers)} ${m.answers.length === 2 ? 'both' : 'all'} leave you a pawn or more ahead by the engine's count. ${m.answers[0]} is the strongest; choose the one you can calculate to the end.`;
     case 'liquidation':
       return `${m.mine ? 'Your' : 'Their'} ${san} leads to a liquidation on and around ${m.square}: the engine's line is ${m.line.join(' ')}. You give up ${m.off[0]}, they give up ${m.off[1]}, and the game stays level. Before a pawn break, count what comes off.`;
     case 'blocking-square-taken':

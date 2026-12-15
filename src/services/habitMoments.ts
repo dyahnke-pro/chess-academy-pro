@@ -165,6 +165,15 @@ export type HabitMoment =
    *  has them clearly worse: their next moves in its line (`moves`, at least
    *  one a check) all come on the wing of the student's king. */
   | { kind: 'pawn-for-initiative'; seat: 'student'; up: number; moves: string[]; wing: 'kingside' | 'queenside'; king: string; cp: number }
+  /** The student hits a pawn; the engine's defence is to push it one step,
+   *  and the squares that pawn covered (`holes`) are then covered by no pawn
+   *  of theirs — squares of the colour on which they have no bishop left and
+   *  the student still has one. */
+  | { kind: 'colour-gone'; seat: 'student'; pawn: string; push: string; holes: string[]; colour: 'dark' | 'light' }
+  /** Their costly move has more than one good answer: each of `answers`
+   *  (strongest first) leaves the student at least a pawn ahead by the
+   *  engine's read of the board after it. */
+  | { kind: 'punish-many'; seat: 'student'; answers: string[]; costCp: number }
   /** The move played passes over a rook move the engine rates clearly
    *  better, and from that square the rook has a lift to the enemy king:
    *  up the file to `via`, across to `to`, where it gives check. */
@@ -1759,6 +1768,38 @@ function roundFour(x: R4): HabitMoment[] {
       }
     }
   }
+  // THE BISHOP THAT IS MISSED (his "Black suffers on the dark squares, having
+  // lost the dark-squared bishop"): the student's move hits a pawn, the
+  // engine answers by pushing it one step, and the squares it covered are
+  // left to the student's bishop of that colour, which has no rival.
+  if (mine && mv.piece !== 'p' && i.after[0]?.moves[0]) {
+    const u = i.after[0].moves[0];
+    const pawn = after.get(u.slice(0, 2) as Square);
+    const one = Math.abs(Number(u[3]) - Number(u[1])) === 1 && u[0] === u[2];
+    if (pawn?.type === 'p' && pawn.color === them && one && after.attackers(u.slice(0, 2) as Square, mover).includes(mv.to as Square) && !before.attackers(u.slice(0, 2) as Square, mover).length) {
+      const dark = (sq: string): boolean => (sq.charCodeAt(0) - 96 + Number(sq[1])) % 2 === 0;
+      const colour = dark(u.slice(0, 2)) ? 'dark' : 'light';
+      const bishops = (side: Color): number => after.board().flat().filter((p) => p && p.type === 'b' && p.color === side && dark(p.square) === (colour === 'dark')).length;
+      const b = boardOf(fenAfter);
+      let ok = false;
+      try { ok = !!b?.move({ from: u.slice(0, 2), to: u.slice(2, 4) }); } catch { ok = false; }
+      if (ok && b && bishops(them) === 0 && bishops(mover) > 0) {
+        const dirT = them === 'w' ? 1 : -1;
+        const covered = [-1, 1].map((df) => `${String.fromCharCode(u.charCodeAt(0) + df)}${Number(u[1]) + dirT}`).filter((sq) => /^[a-h][1-8]$/.test(sq));
+        const holes = covered.filter((sq) => !b.get(sq as Square) && !b.attackers(sq as Square, them).some((a) => b.get(a)?.type === 'p'));
+        if (holes.length > 0) out.push({ kind: 'colour-gone', seat: 'student', pawn: u.slice(0, 2), push: `${them === 'b' ? '…' : ''}${u.slice(2, 4)}`, holes, colour });
+      }
+    }
+  }
+  // SEVERAL WAYS TO PUNISH IT (his "if Black plays …f5, White has several
+  // options"): their move costs real value and at least two of the student's
+  // replies are read a pawn or more ahead.
+  if (!mine && playedCost != null && playedCost >= LIFT_COST_CP && i.after.length >= 2) {
+    const good = i.after.filter((l) => l.mate == null && (cpFor(l, i.student) ?? -9999) >= 100 && (cpFor(l, i.student) ?? 9999) < 5000)
+      .sort((x, y) => (cpFor(y, i.student) ?? 0) - (cpFor(x, i.student) ?? 0));
+    const answers = good.map((l) => sanOf(fenAfter, l.moves[0])).filter((x): x is string => !!x).map((x) => `${i.student === 'b' ? '…' : ''}${x}`);
+    if (answers.length >= 2 && answers.length <= 3) out.push({ kind: 'punish-many', seat: 'student', answers, costCp: playedCost });
+  }
   // THE ROOK LIFT PASSED OVER (his "missed a key attacking idea"): the
   // engine's first choice is a quiet rook move worth clearly more than the
   // move played, and from its new square the rook can lift up the file and
@@ -2141,6 +2182,8 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'missed-lift': return [m.from, m.via, m.to, m.king];
     case 'liquidation': case 'blocking-square-taken': return [m.square];
     case 'pawn-for-initiative': return [m.king];
+    case 'punish-many': return [];
+    case 'colour-gone': return [m.pawn, ...m.holes];
     case 'development-done': return m.brk ? [m.brk.square, m.brk.hits] : [];
     case 'break-too-soon': return [m.target];
     case 'grab-lets-attack': return [m.pawn];
