@@ -201,7 +201,11 @@ export function squareSatOn(fen: string, side: Color): SquareSatOnRead | null {
 }
 
 // ───────────── vacatedFor ─────────────
-export interface VacatedRead { mover: Color; square: Square; piece: PieceSymbol; from: Square; nextSan: string }
+export interface VacatedRead { mover: Color; square: Square; piece: PieceSymbol; from: Square; nextSan: string;
+  /** THE WEAK PAWN STEPS OFF ITS SQUARE (mirror -FRuDd_oXz4 #83): the mover is a
+   *  pawn no pawn guarded on the square it leaves, the piece that comes there
+   *  next was one of its guards, and on its new square a pawn guards it. */
+  relieved?: { to: Square; guard: Square } }
 
 /** The square the move leaves, taken by the mover's NEXT move in the line by
  *  another piece (`line`: the reply first, then the mover's next move). */
@@ -216,7 +220,12 @@ export function vacatedFor(fenBefore: string, san: string, line: readonly string
     c.move(line[0]);
     const next = c.move(line[1]);
     if (!next || next.to !== m.from || next.from === m.to || next.piece === 'p' || next.piece === 'k') return null;
-    return { mover: m.color, square: m.from as Square, piece: next.piece, from: next.from as Square, nextSan: next.san };
+    let relieved: VacatedRead['relieved'];
+    if (m.piece === 'p' && pawnGuards(p.before, m.from as Square, m.color).length === 0 && p.before.attackers(m.from as Square, m.color).includes(next.from as Square)) {
+      const guard = pawnGuards(after, m.to as Square, m.color)[0];
+      if (guard) relieved = { to: m.to as Square, guard };
+    }
+    return { mover: m.color, square: m.from as Square, piece: next.piece, from: next.from as Square, nextSan: next.san, ...(relieved ? { relieved } : {}) };
   } catch { return null; }
 }
 

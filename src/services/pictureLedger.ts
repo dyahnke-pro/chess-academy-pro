@@ -1145,7 +1145,53 @@ export function counterplayText(c: Counterplay, student: Color, fen: string, lin
     const san = c.stoppedBy && stopperSide !== c.side ? sanOf(fen, lines[0]?.moves ?? [], ply) : null;
     if (san) stopper = { who: stopperSide === student ? 'your' : 'their', named: `${stopperSide === 'b' ? '…' : ''}${san}` };
   }
-  return renderCounterplay({ mine, alive: c.state === 'alive', piece: NAME[c.piece], from: c.from, to: c.to, hits, brk, whose, stopper, stem: key });
+  const said = renderCounterplay({ mine, alive: c.state === 'alive', piece: NAME[c.piece], from: c.from, to: c.to, hits, brk, whose, stopper, stem: key });
+  const tie = stopper ? mutualTie(c, fen, lines[0]?.moves ?? []) : null;
+  if (!tie) return said;
+  const guardOwner = mine ? 'their' : 'your';
+  const owner = mine ? 'your' : 'their';
+  return `${said} If the ${NAME[c.piece]} comes to ${c.to} anyway, both pieces are tied: ${guardOwner} ${NAME[tie.guard.piece]} must stay on ${tie.guard.square} to guard ${c.hits[0]}, and ${owner} ${NAME[c.piece]} must stay on ${c.to} to keep it there. Once the ${NAME[c.piece]} leaves, the ${NAME[tie.guard.piece]} is free again.`;
+}
+
+/** THE MUTUAL TIE (mirror -FRuDd_oXz4 #64, #65). A piece resource with one
+ *  target, stopped by a move that brings a piece to guard that target. Read on
+ *  the board after the stopper with the resource piece on its square: the
+ *  guard holds the target (with it, the capture can be taken back by it), and
+ *  it alone does (lifted off the board, the capture is legal and nothing can
+ *  take back). Then the guard cannot leave while the attacker stays, and the
+ *  attacker is all that keeps it there. */
+export function mutualTie(c: Counterplay, fen: string, pv: readonly string[]): { guard: { square: Square; piece: PieceSymbol } } | null {
+  if (c.kind !== 'piece' || c.state !== 'dead' || c.ply === null || !c.stoppedBy || c.hits.length !== 1 || c.hitPieces[0] === 'k') return null;
+  const hit = c.hits[0] as Square;
+  try {
+    const line = new Chess(fen);
+    for (let i = 0; i <= c.ply; i++) line.move({ from: pv[i].slice(0, 2), to: pv[i].slice(2, 4), promotion: pv[i][4] });
+    const at = c.stoppedBy.slice(2, 4) as Square;
+    const guard = line.get(at);
+    if (!guard || guard.color === c.side || guard.type === 'p' || guard.type === 'k') return null;
+    const asSide = sideToMoveAs(line.fen(), c.side);
+    if (!asSide) return null;
+    const there = new Chess(asSide);
+    const mover = there.get(c.from as Square);
+    if (!mover || mover.color !== c.side || mover.type !== c.piece) return null;
+    there.move({ from: c.from, to: c.to });
+    if (there.inCheck() || !there.attackers(hit, guard.color).includes(at)) return null;
+    // with the guard lifted off: the capture is legal and nothing takes back
+    const lifted = new Chess(there.fen());
+    lifted.remove(at);
+    const asAttacker = sideToMoveAs(lifted.fen(), c.side);
+    if (!asAttacker) return null;
+    const bare = new Chess(asAttacker);
+    bare.move({ from: c.to, to: hit });
+    if (bare.moves({ verbose: true }).some((m) => m.to === hit)) return null;
+    // with the guard there: the same capture can be taken back by it
+    const asAttacker2 = sideToMoveAs(there.fen(), c.side);
+    if (!asAttacker2) return null;
+    const held = new Chess(asAttacker2);
+    held.move({ from: c.to, to: hit });
+    if (!held.moves({ verbose: true }).some((m) => m.to === hit && m.from === at)) return null;
+    return { guard: { square: at, piece: guard.type } };
+  } catch { return null; }
 }
 
 /** The SAN of ply `n` of a UCI line from `fen`. */

@@ -59,7 +59,7 @@ export type SituationLesson =
   | { id: 'loose-pieces'; loose: Array<PieceAt & { color: Color }>; weakKing: { owner: Color; king: Square } | null }
   /** A pin (on the board, or one move away) that the pinned side can break for a tempo. */
   /** `duty`: the pinned piece's own units it guards that the pinner's side attacks — the pressure the pin adds there. */
-  | { id: 'pin-breakable'; pinnerSide: Color; pinner: PieceAt; pinned: PieceAt; behind: PieceAt; how: 'castle' | 'step-off' | 'block'; threat: boolean; via: Square | null; duty?: Square[]; atFen?: string }
+  | { id: 'pin-breakable'; pinnerSide: Color; pinner: PieceAt; pinned: PieceAt; behind: PieceAt; how: 'castle' | 'step-off' | 'block'; threat: boolean; via: Square | null; duty?: Square[]; atFen?: string; /** a pawn push of the pinned side that hits the pinner and cannot be taken for nothing: the pinner must trade itself or go back */ kick?: { san: string; to: Square } }
   /** The king, with castling rights, in check on a line or walking: a king move gives castling up. */
   | { id: 'king-walk'; owner: Color; king: Square; to: Square | null; line: 'file' | 'rank' | 'diagonal' | null; lineName: string | null; blocks: Square[]; checker: PieceAt | null }
   /** The bishop pair against fewer bishops, with the centre files open. */
@@ -524,6 +524,28 @@ function pinBreak(fen: string, owner: Color, pin: [Square, Square, Square], toKi
   return null;
 }
 
+/** THE PAWN THAT CHASES THE PINNER (mirror -FRuDd_oXz4 #20, #33): a quiet pawn
+ *  push of the pinned side that attacks the pinning piece, the pawn worth less
+ *  than the pinner and either not attacked on its new square or guarded there,
+ *  so the pinner cannot simply take it: it must trade itself off or go back. */
+export function pinKick(fen: string, owner: Color, pinnerSq: Square): { san: string; to: Square } | null {
+  const asOwner = sideToMoveAs(fen, owner);
+  if (!asOwner) return null;
+  const c = new Chess(asOwner);
+  const pinner = c.get(pinnerSq);
+  if (!pinner || pinner.color === owner || pinner.type === 'p') return null;
+  for (const m of c.moves({ verbose: true })) {
+    if (m.piece !== 'p' || m.captured || m.promotion || m.san.includes('+')) continue;
+    const n = new Chess(asOwner); n.move(m.san);
+    const to = m.to as Square;
+    if (!n.attackers(pinnerSq, owner).includes(to)) continue;
+    if (c.attackers(pinnerSq, owner).includes(m.from as Square)) continue;
+    if (n.attackers(to, other(owner)).length > 0 && n.attackers(to, owner).length === 0) continue;
+    return { san: m.san, to };
+  }
+  return null;
+}
+
 function pinLesson(c: Chess): SituationLesson | null {
   const fen = c.fen();
   const make = (side: Color, sq: [Square, Square, Square], threat: boolean, on: Chess): SituationLesson | null => {
@@ -541,7 +563,8 @@ function pinLesson(c: Chess): SituationLesson | null {
     // ties it, so those units lose a guard that cannot move without the
     // piece behind (26ZX #4: …Bg4 pins Nf3, which guards d4 against …Nc6).
     const duty = pieces(on, b.color).filter((u) => u.piece !== 'k' && u.square !== sq[2] && on.attackers(u.square, b.color).includes(sq[1]) && on.attackers(u.square, side).length > 0).map((u) => u.square);
-    return { id: 'pin-breakable', pinnerSide: side, pinner: { square: sq[0], piece: a.type }, pinned: { square: sq[1], piece: b.type }, behind: { square: sq[2], piece: k.type }, how: br.how, threat, via: br.via, ...(duty.length ? { duty } : {}), ...(threat ? { atFen: on.fen() } : {}) };
+    const kick = pinKick(on.fen(), other(side), sq[0]);
+    return { id: 'pin-breakable', pinnerSide: side, pinner: { square: sq[0], piece: a.type }, pinned: { square: sq[1], piece: b.type }, behind: { square: sq[2], piece: k.type }, how: br.how, threat, via: br.via, ...(duty.length ? { duty } : {}), ...(threat ? { atFen: on.fen() } : {}), ...(kick ? { kick } : {}) };
   };
   for (const p of PINS(fen)) { const l = make(p.side, p.sq, false, c); if (l) return l; }
   // one move away: a quiet slider move of the side to move that makes a new pin

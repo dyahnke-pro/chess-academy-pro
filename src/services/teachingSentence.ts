@@ -3049,6 +3049,7 @@ function stepDoesWords(d: StepDoes, your: string, their: string): string {
     case 'activates': return 'gets more active';
     case 'faces': return `faces ${their} ${d.piece === 'k' ? 'king' : 'queen'} on ${d.square} down the file, ready for when it opens`;
     case 'offers-trade': return `offers the trade of ${PIECE[d.piece]}s on ${d.square}`;
+    case 'backed': return `is backed by ${your} pawn on ${d.pawn} against ${unit(d.against.piece, d.against.square)}`;
     case 'presses': return d.pinned ? `piles on ${their} pinned ${PIECE[d.piece] ?? 'pawn'} on ${d.square}${d.behind ? `, lined up behind ${your} piece on ${d.behind}` : ''}` : `adds pressure on ${unit(d.piece, d.square)}`;
   }
 }
@@ -3063,7 +3064,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
   const opp = (s: string): string => dotted(s, p.side === 'w' ? 'b' : 'w');
   const ownN = (s: string | null): string | null => (s === null ? null : own(s));
   switch (p.kind) {
-    case 'chain-lever': return { ...p, levers: p.levers.map((l) => ({ ...l, move: own(l.move), prep: ownN(l.prep) })), order: p.order ? { ...p.order, first: own(p.order.first), later: own(p.order.later) } : null };
+    case 'chain-lever': return { ...p, ...(p.dead ? { dead: p.dead.map((x) => ({ ...x, move: own(x.move), taken: opp(x.taken) })) } : {}), levers: p.levers.map((l) => ({ ...l, move: own(l.move), prep: ownN(l.prep) })), order: p.order ? { ...p.order, first: own(p.order.first), later: own(p.order.later) } : null };
     case 'pawn-guard': return { ...p, move: own(p.move) };
     case 'pawn-target': return { ...p, hitters: p.hitters.map((h) => ({ ...h, move: own(h.move) })) };
     case 'capture-target': return { ...p, capture: own(p.capture), recapture: opp(p.recapture) };
@@ -3122,7 +3123,10 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
         return `${openSentence(prep)}hits ${their} pawn on ${l.hits}.`;
       });
       const why = p.order ? `${p.order.first} comes first: after ${p.order.later}, ${their} pawn on ${p.order.link} steps on to ${p.order.step} and ${p.order.later} hits nothing.` : null;
-      return [lead, ...steps, ...(why ? [why] : [])].join(' ');
+      // A lever that only loses its pawn is said as what it is.
+      const dead = (p.dead ?? []).map((x) => `${x.move} is no break ${p.levers.length ? 'yet' : 'here'}: ${x.taken} just takes the pawn, and nothing of ${mine ? 'yours' : 'theirs'} can take back.`);
+      if (p.levers.length === 0) return dead.join(' ');
+      return [lead, ...steps, ...(why ? [why] : []), ...dead].join(' ');
     }
     case 'pawn-guard':
       return `${Your} pawn on ${p.pawn} has no pawn guarding it, and ${their} pieces hit it ${p.attackers === 1 ? 'once' : p.attackers === 2 ? 'twice' : `${NUM[p.attackers] ?? p.attackers} times`}. A pawn is the steadiest guard: ${p.blocker ? `once ${your} ${PIECE[p.blocker.piece]} on ${p.blocker.square} moves, ` : ''}${p.move} gives it one.`;
@@ -3725,8 +3729,13 @@ export function renderSquareSatOn(d: { mine: boolean; knight: string; square: st
 }
 
 /** The move clears its square for the mover's next piece. */
-export function renderVacatedFor(d: { mine: boolean; square: string; piece: string; from: string }, subject: string): string {
-  return `${subject} clears ${d.square} for ${sqOwner(d.mine)} ${SQ_PIECE[d.piece] ?? 'piece'} on ${d.from}, which goes there next.`;
+export function renderVacatedFor(d: { mine: boolean; square: string; piece: string; from: string; relieved?: { to: string; guard: string } }, subject: string): string {
+  const own = sqOwner(d.mine);
+  const piece = SQ_PIECE[d.piece] ?? 'piece';
+  const lead = `${subject} clears ${d.square} for ${own} ${piece} on ${d.from}, which goes there next.`;
+  if (!d.relieved) return lead;
+  // The weak pawn has stepped off: the piece that watched it is free to go.
+  return `${lead} On ${d.square} the pawn had no pawn to guard it, so the ${piece} had to watch it. On ${d.relieved.to} ${own} pawn on ${d.relieved.guard} guards it, and nothing is left on ${d.square} for ${d.mine ? 'them' : 'you'} to take: the ${piece} is free to leave ${d.from}.`;
 }
 
 /** A pawn move hands a knight a guarded rim square that still eyes a hole. */
@@ -5633,6 +5642,19 @@ export function renderDeadWing(t: { mine: boolean; wing: 'queenside' | 'kingside
   return `The ${t.wing} is closed and quiet${king}: every file is blocked, no pawns touch and nothing there is attacked. The play is ${andList(zones)}, where ${t.mine ? 'your' : 'their'} targets are ${andList([...t.action])}.`;
 }
 
+/** The quiet wing (`wingWithoutPieces.quietWing`): what really stands there, and the pushes that would open it. */
+export function renderQuietWing(t: { wing: 'queenside' | 'kingside'; student: 'w' | 'b'; held: ReadonlyArray<{ square: string; color: 'w' | 'b' }>; pushes: { w: readonly string[]; b: readonly string[] } }): string {
+  const other = t.wing === 'queenside' ? 'kingside' : 'queenside';
+  const whose = (c: 'w' | 'b'): string => (c === t.student ? 'your' : 'their');
+  const fire = t.held.length === 0 ? 'nothing there is attacked'
+    : t.held.length === 1 ? `the only unit under fire, ${whose(t.held[0].color)} pawn on ${t.held[0].square}, has a pawn guarding it`
+      : `the only units under fire, the pawns on ${andList(t.held.map((h) => h.square))}, each have a pawn guarding them`;
+  const named = (c: 'w' | 'b'): string | null => (t.pushes[c].length ? `${orList(t.pushes[c].map((m) => `${c === 'b' ? '…' : ''}${m}`))} for ${c === t.student ? 'you' : 'them'}` : null);
+  const pushes = [named(t.student), named(t.student === 'w' ? 'b' : 'w')].filter((x): x is string => !!x);
+  const opens = pushes.length ? ` It opens only with a pawn push: ${andList(pushes)}.` : ' No pawn push can open it for now.';
+  return `The ${t.wing} is quiet for now: no pawns touch there, and ${fire}. Both kings are on the ${other}, and that is where the play is.${opens}`;
+}
+
 /** 475QvJRimkI#83: the sideline's practical frame, once a game. */
 export function renderOffMainRoad(t: { mine: boolean; san: string; moveNo: number; pct: number; mainSan: string; games: number }): string {
   const share = t.pct < 1 ? 'under one in a hundred' : `about ${Math.round(t.pct)}%`;
@@ -5755,6 +5777,15 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const how = l.how === 'castle' ? 'castling breaks it' : l.how === 'step-off' ? `${behind} can step off the line` : `a piece can come in between${l.via ? ` on ${l.via}` : ''}`;
       const verb = l.threat ? 'could pin' : 'pins';
       const duty = l.duty?.length ? ` The ${PIECE_WORD[l.pinned.piece]} guards ${andList([...l.duty])}, which ${poss(l.pinnerSide)} pieces attack, so the pin ${l.threat ? 'would add' : 'adds'} pressure on ${andList([...l.duty])}.` : '';
+      // The pawn that chases the pinner leads the reason: it is the answer played on the board.
+      if (l.kick) {
+        const pw = PIECE_WORD[l.pinner.piece];
+        const kick = `${l.pinnerSide === 'w' ? '…' : ''}${l.kick.san}`;
+        return rotateStem([
+          `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${kick} chases it: the pawn hits the ${pw}, which must trade itself off or go back, so the pin is no worry.${duty}`,
+          `A pin can often be chased away: ${pinner} ${verb} ${pinned} to ${behind}, yet ${kick} hits the ${pw} with a pawn, and it must trade itself off or go back.${duty}`,
+        ], k);
+      }
       return rotateStem([
         `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${how}, and the pin costs only a tempo: pins are often less than they look.${duty}`,
         `A pin can often be broken: ${pinner} ${verb} ${pinned} to ${behind}, yet ${how} for the price of one tempo.${duty}`,
