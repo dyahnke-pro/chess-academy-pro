@@ -31,7 +31,9 @@
   "student": "w",
   "computer": "tryLines",
   "claim": "…f5 is a real mistake: the engine prefers …Nf6",
-  "said": "…f5 is a real mistake: the engine prefers …Nf6."
+  "said": "…f5 is a real mistake: the engine prefers …Nf6.",
+  "status": "not-built",
+  "why": "Said on its board, but the sentence carries no why (\"…f5 is a real mistake: the engine prefers …Nf6\"): under the why rule (David 12-15) it is not closed. The why is on the board (after …f5, Ng5 uncovers the queen on the h5 knight; Stockfish d18: +1.88 for White against 0.00) and lineTactics says it in a separate sentence there."
  },
  {
   "video": "-FRuDd_oXz4",
