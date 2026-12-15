@@ -104,6 +104,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
         if k in LESSON:
             lab = labels.get(i)
             if lab == 'remark': inc('set aside (remark)')
+            elif lab == 'unsure': inc('OPEN lesson (labelled unsure)'); opn.append(i)   # w8: a word check found a close sentence, no labeller has read it
             elif lab and lab != 'none': inc('said')
             elif lab == 'none': inc('OPEN lesson'); opn.append(i)
             else: inc('OPEN lesson (unlabelled)'); opn.append(i)
@@ -111,6 +112,7 @@ for jp in sorted(glob.glob(f'{ROOT}/audit-reports/danya-grade-jobs-r*.json')):
         elif i in blabels:
             lab = blabels[i]
             if lab == 'none': inc('OPEN board'); opn.append(i)
+            elif lab == 'unsure': inc('OPEN board (labelled unsure)'); opn.append(i)
             elif lab.startswith('partial:'): inc('OPEN board (partly said: strengthen)'); opn.append(i)
             elif lab == 'board-doubt':
                 v = reboard.get(i)

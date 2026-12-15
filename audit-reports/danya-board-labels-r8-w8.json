@@ -1,0 +1,1472 @@
+[
+{
+"id": "PmStO-m1Eu4#0",
+"round": "r8",
+"label": "none",
+"why": "no sentence recommends this Sicilian or says who it suits"
+},
+{
+"id": "PmStO-m1Eu4#2",
+"round": "r8",
+"label": "none",
+"why": "a line names the Delayed Alapin; nothing says the game has left the open Sicilian"
+},
+{
+"id": "PmStO-m1Eu4#3",
+"round": "r8",
+"label": "not-chess",
+"why": "about how well he knows a line"
+},
+{
+"id": "PmStO-m1Eu4#4",
+"round": "r8",
+"label": "tryLines",
+"why": "names the check on b5 as the Moscow Variation (the second name is not given)"
+},
+{
+"id": "PmStO-m1Eu4#10",
+"round": "r8",
+"label": "computeMoveFundamentals",
+"why": "says Nf6 develops and attacks the pawn on e4"
+},
+{
+"id": "PmStO-m1Eu4#11",
+"round": "r8",
+"label": "none",
+"why": "nothing says Nc3 rules out the c3-d4 setup"
+},
+{
+"id": "PmStO-m1Eu4#12",
+"round": "r8",
+"label": "none",
+"why": "nothing says d4 gives an open Sicilian structure Black is glad of"
+},
+{
+"id": "PmStO-m1Eu4#13",
+"round": "r8",
+"label": "none",
+"why": "closest sentences are about d5 staying possible, not that e5 weakens d5 here"
+},
+{
+"id": "PmStO-m1Eu4#14",
+"round": "r8",
+"label": "none",
+"why": "the structure after d4 is described, not that it is the one Black wanted"
+},
+{
+"id": "PmStO-m1Eu4#15",
+"round": "r8",
+"label": "none",
+"why": "nothing names the Scheveningen pawn pair"
+},
+{
+"id": "PmStO-m1Eu4#16",
+"round": "r8",
+"label": "none",
+"why": "nothing says Black waits for d4"
+},
+{
+"id": "PmStO-m1Eu4#17",
+"round": "r8",
+"label": "partial:moveJob",
+"why": "says d3 guards e4; not that it is the modest way to play"
+},
+{
+"id": "PmStO-m1Eu4#18",
+"round": "r8",
+"label": "none",
+"why": "d3 is described; nothing says Be7 develops or that d3 is no threat"
+},
+{
+"id": "PmStO-m1Eu4#19",
+"round": "r8",
+"label": "none",
+"why": "nothing says Black can answer d3 with d5"
+},
+{
+"id": "PmStO-m1Eu4#22",
+"round": "r8",
+"label": "none",
+"why": "a6 is said to kick the bishop; nothing says it can wait for the right moment"
+},
+{
+"id": "PmStO-m1Eu4#27",
+"round": "r8",
+"label": "none",
+"why": "a knight on b5 hitting the queen is in a line; not that White does not want the bishop there"
+},
+{
+"id": "PmStO-m1Eu4#28",
+"round": "r8",
+"label": "none",
+"why": "a6 attacking the bishop is said; not a6 as cover for b5 once the bishop leaves"
+},
+{
+"id": "PmStO-m1Eu4#29",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#30",
+"round": "r8",
+"label": "none",
+"why": "the queen on d4 is described; the structure is not named"
+},
+{
+"id": "PmStO-m1Eu4#33",
+"round": "r8",
+"label": "none",
+"why": "nothing says the b5 bishop is common across Sicilians"
+},
+{
+"id": "PmStO-m1Eu4#36",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "says after Bf4 there is time for e5 and plays the line; not that it wins a piece"
+},
+{
+"id": "PmStO-m1Eu4#39",
+"round": "r8",
+"label": "none",
+"why": "lines after the capture on d7 are played; nothing says d6 stays easy to defend"
+},
+{
+"id": "PmStO-m1Eu4#40",
+"round": "r8",
+"label": "none",
+"why": "d5 is called the break; nothing says not to force it"
+},
+{
+"id": "PmStO-m1Eu4#41",
+"round": "r8",
+"label": "pawnBreak",
+"why": "says d5 is the central break against e4"
+},
+{
+"id": "PmStO-m1Eu4#43",
+"round": "r8",
+"label": "none",
+"why": "the order sentence says a6 before Qc7, the opposite of his order"
+},
+{
+"id": "PmStO-m1Eu4#44",
+"round": "r8",
+"label": "none",
+"why": "Qc7 is not described as a developing move"
+},
+{
+"id": "PmStO-m1Eu4#45",
+"round": "r8",
+"label": "none",
+"why": "nothing says the queen looks through to c2"
+},
+{
+"id": "PmStO-m1Eu4#46",
+"round": "r8",
+"label": "moveJob",
+"why": "says Qc7 adds a guard to d6"
+},
+{
+"id": "PmStO-m1Eu4#47",
+"round": "r8",
+"label": "none",
+"why": "the Qc5 sentence is about the other side's move"
+},
+{
+"id": "PmStO-m1Eu4#48",
+"round": "r8",
+"label": "none",
+"why": "opening still named as the Moscow; the change of structure is not said"
+},
+{
+"id": "PmStO-m1Eu4#49",
+"round": "r8",
+"label": "partial:boardPlanFacts",
+"why": "says the plan is to hit c2; not the Bd7 and Nb5 line"
+},
+{
+"id": "PmStO-m1Eu4#50",
+"round": "r8",
+"label": "partial:boardPlanFacts",
+"why": "c2 is named as the target; not that it is hard to defend"
+},
+{
+"id": "PmStO-m1Eu4#51",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "says after a6 the bishop retreats; not the bishop-pair choice"
+},
+{
+"id": "PmStO-m1Eu4#52",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "b6 and Bb7 are in the plan; not the hedgehog idea after a6"
+},
+{
+"id": "PmStO-m1Eu4#53",
+"round": "r8",
+"label": "none",
+"why": "the knight on c3 is a target in lines; not said to be tied down"
+},
+{
+"id": "PmStO-m1Eu4#54",
+"round": "r8",
+"label": "none",
+"why": "a5 is described from the wrong side; not as an attack on the chain"
+},
+{
+"id": "PmStO-m1Eu4#55",
+"round": "r8",
+"label": "none",
+"why": "nothing says a6 and b6 take the sting out of a5"
+},
+{
+"id": "PmStO-m1Eu4#58",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "Bb7 develops is in the plan; not that development must be finished first"
+},
+{
+"id": "PmStO-m1Eu4#59",
+"round": "r8",
+"label": "none",
+"why": "nothing names the hedgehog"
+},
+{
+"id": "PmStO-m1Eu4#60",
+"round": "r8",
+"label": "none",
+"why": "nothing names the hedgehog"
+},
+{
+"id": "PmStO-m1Eu4#61",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#62",
+"round": "r8",
+"label": "none",
+"why": "nothing compares the c-pawn's square with the true hedgehog"
+},
+{
+"id": "PmStO-m1Eu4#63",
+"round": "r8",
+"label": "partial:boardJudgements",
+"why": "says the b7 bishop aims at e4; not that it slows the queenside"
+},
+{
+"id": "PmStO-m1Eu4#65",
+"round": "r8",
+"label": "none",
+"why": "Bf4 is said to prepare their e5, not Black's reply e5"
+},
+{
+"id": "PmStO-m1Eu4#66",
+"round": "r8",
+"label": "none",
+"why": "the bishop route is in a line; its purpose is not said"
+},
+{
+"id": "PmStO-m1Eu4#68",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "says Bf4 hits d6 and e5 answers; not that it is the only way to attack d6"
+},
+{
+"id": "PmStO-m1Eu4#69",
+"round": "r8",
+"label": "none",
+"why": "Nc4 is in lines; the reroute's purpose is not said"
+},
+{
+"id": "PmStO-m1Eu4#70",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "says the rook backs d6 after Bb7 and Nc4; not that prevention is unneeded"
+},
+{
+"id": "PmStO-m1Eu4#72",
+"round": "r8",
+"label": "partial:pawnBreak",
+"why": "says d5 is the break; not the isolated pawn or the dynamic chances"
+},
+{
+"id": "PmStO-m1Eu4#73",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "plays Ne5, Nxc4, Bb7; not that it stops the attack on d6"
+},
+{
+"id": "PmStO-m1Eu4#74",
+"round": "r8",
+"label": "none",
+"why": "both lines are played; the choice is not weighed"
+},
+{
+"id": "PmStO-m1Eu4#75",
+"round": "r8",
+"label": "none",
+"why": "Bb7 appears in lines; nothing says it is the more exciting choice"
+},
+{
+"id": "PmStO-m1Eu4#79",
+"round": "r8",
+"label": "none",
+"why": "their capture on d6 is called a threat; his idea of allowing it is not said"
+},
+{
+"id": "PmStO-m1Eu4#82",
+"round": "r8",
+"label": "none",
+"why": "d5 is described; the complications are not"
+},
+{
+"id": "PmStO-m1Eu4#84",
+"round": "r8",
+"label": "planIdeas",
+"why": "says the rook goes to the d-file facing the queen on d4"
+},
+{
+"id": "PmStO-m1Eu4#85",
+"round": "r8",
+"label": "none",
+"why": "the engine's rook is the other one; his choice is not said"
+},
+{
+"id": "PmStO-m1Eu4#86",
+"round": "r8",
+"label": "none",
+"why": "nothing says the f8 rook stays for the kingside"
+},
+{
+"id": "PmStO-m1Eu4#88",
+"round": "r8",
+"label": "partial:habitMoments",
+"why": "says b4 hits the knight on c5; not that the discovered attack fails"
+},
+{
+"id": "PmStO-m1Eu4#91",
+"round": "r8",
+"label": "partial:kingSiege",
+"why": "says h6 hits the bishop and it steps to h4; not that the result is hard to judge"
+},
+{
+"id": "PmStO-m1Eu4#92",
+"round": "r8",
+"label": "moveJob",
+"why": "says e5 attacks the queen on d4"
+},
+{
+"id": "PmStO-m1Eu4#97",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "plays h6, Bxf6, Nxf6; not as a nuisance for Black"
+},
+{
+"id": "PmStO-m1Eu4#99",
+"round": "r8",
+"label": "none",
+"why": "b6 is a target in lines; not said to be hanging now"
+},
+{
+"id": "PmStO-m1Eu4#101",
+"round": "r8",
+"label": "none",
+"why": "b6 is named as weak; the three-against-one majority is not"
+},
+{
+"id": "PmStO-m1Eu4#102",
+"round": "r8",
+"label": "none",
+"why": "the order sentence is about Bc6 before Nc5"
+},
+{
+"id": "PmStO-m1Eu4#103",
+"round": "r8",
+"label": "whyNotMove",
+"why": "says b5 does not work, they take and win a pawn"
+},
+{
+"id": "PmStO-m1Eu4#104",
+"round": "r8",
+"label": "none",
+"why": "nothing says Nc5 is the only move"
+},
+{
+"id": "PmStO-m1Eu4#105",
+"round": "r8",
+"label": "none",
+"why": "Nc4 is in lines; the pressure on both major pieces is not said"
+},
+{
+"id": "PmStO-m1Eu4#106",
+"round": "r8",
+"label": "none",
+"why": "a line shows Nc4 arriving; nothing says it should have been prevented"
+},
+{
+"id": "PmStO-m1Eu4#108",
+"round": "r8",
+"label": "whyNotMove",
+"why": "says the e4 pawn was already hanging and the knight takes it"
+},
+{
+"id": "PmStO-m1Eu4#109",
+"round": "r8",
+"label": "playedEarly",
+"why": "says first Bxf6, then b4"
+},
+{
+"id": "PmStO-m1Eu4#111",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "b4 is played out; not that it wins a pawn he missed"
+},
+{
+"id": "PmStO-m1Eu4#113",
+"round": "r8",
+"label": "partial:habitMoments",
+"why": "says Nd7 gives up about a pawn; not that it keeps the game complex"
+},
+{
+"id": "PmStO-m1Eu4#116",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "says the bishop is the only guard of d5 and the knight gets it once the bishop goes; in another line"
+},
+{
+"id": "PmStO-m1Eu4#118",
+"round": "r8",
+"label": "none",
+"why": "Nc4 is described; nothing calls allowing it the mistake"
+},
+{
+"id": "PmStO-m1Eu4#119",
+"round": "r8",
+"label": "moveOrder",
+"why": "says e5 had to come before Nc5"
+},
+{
+"id": "PmStO-m1Eu4#120",
+"round": "r8",
+"label": "none",
+"why": "nothing describes the knight retreat or the two loose pieces"
+},
+{
+"id": "PmStO-m1Eu4#121",
+"round": "r8",
+"label": "none",
+"why": "one loose knight is named; not that both cannot be held"
+},
+{
+"id": "PmStO-m1Eu4#124",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "plays Qd3 and the capture on a6; not the full refutation"
+},
+{
+"id": "PmStO-m1Eu4#126",
+"round": "r8",
+"label": "none",
+"why": "no sentence on Nb5 closing the escape"
+},
+{
+"id": "PmStO-m1Eu4#127",
+"round": "r8",
+"label": "none",
+"why": "no sentence says the reply is forced"
+},
+{
+"id": "PmStO-m1Eu4#128",
+"round": "r8",
+"label": "none",
+"why": "no sentence on the capture on b6 freeing the bishop"
+},
+{
+"id": "PmStO-m1Eu4#129",
+"round": "r8",
+"label": "none",
+"why": "c2 is a plan target; the queen capture is not weighed"
+},
+{
+"id": "PmStO-m1Eu4#131",
+"round": "r8",
+"label": "none",
+"why": "no sentence on the queen being trapped on c2"
+},
+{
+"id": "PmStO-m1Eu4#132",
+"round": "r8",
+"label": "none",
+"why": "no sentence weighs the risk of the capture"
+},
+{
+"id": "PmStO-m1Eu4#133",
+"round": "r8",
+"label": "none",
+"why": "the order sentence is about another move"
+},
+{
+"id": "PmStO-m1Eu4#135",
+"round": "r8",
+"label": "none",
+"why": "no sentence says the knight guards the c8 bishop"
+},
+{
+"id": "PmStO-m1Eu4#138",
+"round": "r8",
+"label": "moveJob",
+"why": "says Nf5 attacks the bishop on e7"
+},
+{
+"id": "PmStO-m1Eu4#139",
+"round": "r8",
+"label": "none",
+"why": "no sentence on a repetition"
+},
+{
+"id": "PmStO-m1Eu4#142",
+"round": "r8",
+"label": "none",
+"why": "a queen fork on g5 is said with other targets"
+},
+{
+"id": "PmStO-m1Eu4#143",
+"round": "r8",
+"label": "none",
+"why": "no sentence weighs the capture on b4"
+},
+{
+"id": "PmStO-m1Eu4#145",
+"round": "r8",
+"label": "none",
+"why": "c2 is a plan target only"
+},
+{
+"id": "PmStO-m1Eu4#146",
+"round": "r8",
+"label": "none",
+"why": "no sentence says the e7 bishop hangs"
+},
+{
+"id": "PmStO-m1Eu4#147",
+"round": "r8",
+"label": "partial:habitMoments",
+"why": "says g6 gives up about a pawn; not why"
+},
+{
+"id": "PmStO-m1Eu4#148",
+"round": "r8",
+"label": "partial:moveAspects",
+"why": "says Qg3 threatens mate; not that it is the quieter single threat"
+},
+{
+"id": "PmStO-m1Eu4#149",
+"round": "r8",
+"label": "partial:planIdeas",
+"why": "says Qg6 offers the queen trade; not when that is good"
+},
+{
+"id": "PmStO-m1Eu4#152",
+"round": "r8",
+"label": "partial:moveJob",
+"why": "says c3 attacks the bishop; not that it is a one-move threat"
+},
+{
+"id": "PmStO-m1Eu4#153",
+"round": "r8",
+"label": "none",
+"why": "a critical-moment line only"
+},
+{
+"id": "PmStO-m1Eu4#155",
+"round": "r8",
+"label": "none",
+"why": "the queen trade is in a line; not that it wins a piece"
+},
+{
+"id": "PmStO-m1Eu4#159",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "the captures on c8 are played in a line"
+},
+{
+"id": "PmStO-m1Eu4#161",
+"round": "r8",
+"label": "none",
+"why": "no sentence says b6 is left weak"
+},
+{
+"id": "PmStO-m1Eu4#163",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "says the king heads for e7; not the entry squares"
+},
+{
+"id": "PmStO-m1Eu4#165",
+"round": "r8",
+"label": "partial:boardPlanFacts",
+"why": "e4 is a plan target; not called weak"
+},
+{
+"id": "PmStO-m1Eu4#166",
+"round": "r8",
+"label": "none",
+"why": "no sentence on the kingside dark squares"
+},
+{
+"id": "PmStO-m1Eu4#167",
+"round": "r8",
+"label": "partial:defenderInTime",
+"why": "a4 is weighed as a target; c3 is not"
+},
+{
+"id": "PmStO-m1Eu4#168",
+"round": "r8",
+"label": "none",
+"why": "no sentence on a mating attack"
+},
+{
+"id": "PmStO-m1Eu4#169",
+"round": "r8",
+"label": "none",
+"why": "a pawn move to f6 is read, not the knight idea"
+},
+{
+"id": "PmStO-m1Eu4#170",
+"round": "r8",
+"label": "none",
+"why": "no sentence on the knight route to e6"
+},
+{
+"id": "PmStO-m1Eu4#171",
+"round": "r8",
+"label": "none",
+"why": "no sentence says the rooks are out of play"
+},
+{
+"id": "PmStO-m1Eu4#172",
+"round": "r8",
+"label": "moveAspects",
+"why": "says g4 loosens the king and leaves f4 and h4 unguarded"
+},
+{
+"id": "PmStO-m1Eu4#173",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#174",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "Rh8 is played out; not called a one-move threat"
+},
+{
+"id": "PmStO-m1Eu4#175",
+"round": "r8",
+"label": "none",
+"why": "closest sentence is about another move"
+},
+{
+"id": "PmStO-m1Eu4#176",
+"round": "r8",
+"label": "openingStoryAt",
+"why": "says f4 can no longer be covered and a knight there hits h3"
+},
+{
+"id": "PmStO-m1Eu4#177",
+"round": "r8",
+"label": "none",
+"why": "g5 is described; not as fixing the pawn"
+},
+{
+"id": "PmStO-m1Eu4#178",
+"round": "r8",
+"label": "none",
+"why": "no sentence on the tempo"
+},
+{
+"id": "PmStO-m1Eu4#179",
+"round": "r8",
+"label": "partial:moveJob",
+"why": "g5 is described; not recommended"
+},
+{
+"id": "PmStO-m1Eu4#180",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#181",
+"round": "r8",
+"label": "none",
+"why": "no sentence on the knight route through the centre"
+},
+{
+"id": "PmStO-m1Eu4#183",
+"round": "r8",
+"label": "none",
+"why": "no sentence carries this"
+},
+{
+"id": "PmStO-m1Eu4#184",
+"round": "r8",
+"label": "none",
+"why": "Ne6 is described; the check it allows is not"
+},
+{
+"id": "PmStO-m1Eu4#186",
+"round": "r8",
+"label": "none",
+"why": "a king walk is in a plan; not weighed as risky"
+},
+{
+"id": "PmStO-m1Eu4#187",
+"round": "r8",
+"label": "none",
+"why": "no sentence carries this"
+},
+{
+"id": "PmStO-m1Eu4#188",
+"round": "r8",
+"label": "none",
+"why": "g5 is described; not as a candidate"
+},
+{
+"id": "PmStO-m1Eu4#189",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "plays Bc6 and Na7; not that the trade still favours Black"
+},
+{
+"id": "PmStO-m1Eu4#190",
+"round": "r8",
+"label": "none",
+"why": "no sentence on Bb7 as the next move"
+},
+{
+"id": "PmStO-m1Eu4#191",
+"round": "r8",
+"label": "none",
+"why": "no sentence says the knight guards d7"
+},
+{
+"id": "PmStO-m1Eu4#192",
+"round": "r8",
+"label": "none",
+"why": "a4 is a plan target; not through the bishop"
+},
+{
+"id": "PmStO-m1Eu4#194",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "plays Ra8 and Nc7; not that the knight does nothing there"
+},
+{
+"id": "PmStO-m1Eu4#197",
+"round": "r8",
+"label": "none",
+"why": "no sentence calls Nd6 a one-move threat"
+},
+{
+"id": "PmStO-m1Eu4#198",
+"round": "r8",
+"label": "partial:computeMoveFundamentals",
+"why": "says Bc6 saves the bishop; not that the knight is left alone"
+},
+{
+"id": "PmStO-m1Eu4#199",
+"round": "r8",
+"label": "none",
+"why": "no sentence says the bishop covers d7"
+},
+{
+"id": "PmStO-m1Eu4#200",
+"round": "r8",
+"label": "situationLesson",
+"why": "says the knight reaches f4 by e6 and hits h3 from there"
+},
+{
+"id": "PmStO-m1Eu4#201",
+"round": "r8",
+"label": "none",
+"why": "no sentence says the bishop takes on d6"
+},
+{
+"id": "PmStO-m1Eu4#202",
+"round": "r8",
+"label": "none",
+"why": "the capture on b6 is in a line only"
+},
+{
+"id": "PmStO-m1Eu4#204",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#205",
+"round": "r8",
+"label": "none",
+"why": "no sentence on going for mate"
+},
+{
+"id": "PmStO-m1Eu4#206",
+"round": "r8",
+"label": "partial:computeMoveFundamentals",
+"why": "f4 for the knight is named; not as a free extra move"
+},
+{
+"id": "PmStO-m1Eu4#207",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#212",
+"round": "r8",
+"label": "partial:moveJob",
+"why": "says the check also attacks c3; not the tunnel-vision point"
+},
+{
+"id": "PmStO-m1Eu4#213",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#214",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#215",
+"round": "r8",
+"label": "partial:openingTheoryFacts",
+"why": "e6 is in the main line given; not said as part of this structure"
+},
+{
+"id": "PmStO-m1Eu4#216",
+"round": "r8",
+"label": "none",
+"why": "no sentence names the Keres attack"
+},
+{
+"id": "PmStO-m1Eu4#218",
+"round": "r8",
+"label": "none",
+"why": "no sentence names the structure"
+},
+{
+"id": "PmStO-m1Eu4#219",
+"round": "r8",
+"label": "none",
+"why": "no sentence names the hedgehog"
+},
+{
+"id": "PmStO-m1Eu4#221",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#222",
+"round": "r8",
+"label": "none",
+"why": "no sentence names the hedgehog"
+},
+{
+"id": "PmStO-m1Eu4#223",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#227",
+"round": "r8",
+"label": "none",
+"why": "no sentence names the bind"
+},
+{
+"id": "PmStO-m1Eu4#228",
+"round": "r8",
+"label": "none",
+"why": "no sentence on the knight sacrifice"
+},
+{
+"id": "PmStO-m1Eu4#230",
+"round": "r8",
+"label": "computeMoveFundamentals",
+"why": "says Nd7 is played and what it does"
+},
+{
+"id": "PmStO-m1Eu4#232",
+"round": "r8",
+"label": "openingTheoryFacts",
+"why": "says castling is one of the main moves here"
+},
+{
+"id": "PmStO-m1Eu4#241",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#242",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "says there is time for e6; not that it is the logical move"
+},
+{
+"id": "PmStO-m1Eu4#247",
+"round": "r8",
+"label": "none",
+"why": "no sentence names the Dragon setup"
+},
+{
+"id": "PmStO-m1Eu4#249",
+"round": "r8",
+"label": "none",
+"why": "no sentence says the knight move was missed"
+},
+{
+"id": "PmStO-m1Eu4#251",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "d6 is named as a hole; not the line he gives"
+},
+{
+"id": "PmStO-m1Eu4#253",
+"round": "r8",
+"label": "none",
+"why": "no sentence says Be7 delays a6"
+},
+{
+"id": "PmStO-m1Eu4#254",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#259",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#262",
+"round": "r8",
+"label": "planIdeas",
+"why": "says the engine prefers a6 over b6"
+},
+{
+"id": "PmStO-m1Eu4#263",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "the bishop dropping back to f1 is in a plan line"
+},
+{
+"id": "PmStO-m1Eu4#264",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#265",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#266",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#270",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#273",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#275",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#277",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "a line shows e5 failing; not the size of the swing or why it was played"
+},
+{
+"id": "PmStO-m1Eu4#278",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "says e5 is a real mistake; not the run of smaller ones before it"
+},
+{
+"id": "PmStO-m1Eu4#279",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#280",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#283",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#284",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#286",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#287",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#289",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#291",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#292",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#294",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#295",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#296",
+"round": "r8",
+"label": "partial:whyNotMove",
+"why": "says the knight gets into d4; on a different move"
+},
+{
+"id": "PmStO-m1Eu4#297",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#298",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#299",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#300",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#301",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#302",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#303",
+"round": "r8",
+"label": "partial:openingStoryAt",
+"why": "says e5 gives up d5 for good; not that it helps the queen"
+},
+{
+"id": "PmStO-m1Eu4#306",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#307",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#308",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#309",
+"round": "r8",
+"label": "partial:computeMoveFundamentals",
+"why": "says what Nb8 uncovers; not that it is the correct move"
+},
+{
+"id": "PmStO-m1Eu4#310",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#311",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "plays the capture on c8 and Na7; not that the fork fails"
+},
+{
+"id": "PmStO-m1Eu4#316",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#317",
+"round": "r8",
+"label": "partial:whyNotMove",
+"why": "says Nf5 is the answer and hits the bishop"
+},
+{
+"id": "PmStO-m1Eu4#318",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "plays Bf6 and the second knight to d6; not the bishop's lost retreat"
+},
+{
+"id": "PmStO-m1Eu4#319",
+"round": "r8",
+"label": "partial:tryLines",
+"why": "plays the captures on c8; not that it is winning"
+},
+{
+"id": "PmStO-m1Eu4#320",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#321",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#322",
+"round": "r8",
+"label": "partial:moveAspects",
+"why": "says the rook capture on f6 sets up a knight fork with the c8 rook; other details differ"
+},
+{
+"id": "PmStO-m1Eu4#324",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#325",
+"round": "r8",
+"label": "partial:purposeIdeas",
+"why": "says what Qg5 aims at; not as the move to play"
+},
+{
+"id": "PmStO-m1Eu4#326",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#327",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#328",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#329",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#330",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#331",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#332",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#334",
+"round": "r8",
+"label": "partial:whyNotMove",
+"why": "says Qb3 leaves e4 to be taken; not that it is equal"
+},
+{
+"id": "PmStO-m1Eu4#338",
+"round": "r8",
+"label": "habitMoments",
+"why": "says Re1 looks natural but Qb3 was far stronger"
+},
+{
+"id": "PmStO-m1Eu4#339",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#340",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#341",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#342",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#343",
+"round": "r8",
+"label": "partial:habitMoments",
+"why": "says Nd6 is a pawn better than the natural move; not that it is the only chance"
+},
+{
+"id": "PmStO-m1Eu4#344",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#345",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#351",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#352",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#353",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#354",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#356",
+"round": "r8",
+"label": "none",
+"why": "word check: no computed sentence on its board names its move, its square or its words"
+},
+{
+"id": "PmStO-m1Eu4#358",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#359",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#360",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#361",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#362",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#363",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#367",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#368",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#369",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#371",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#372",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#373",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#376",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#377",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#383",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#384",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#386",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#387",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+},
+{
+"id": "PmStO-m1Eu4#388",
+"round": "r8",
+"label": "partial:evalReading",
+"why": "says the bishop on a6 is trapped; not that Ba6 is correct but risky"
+},
+{
+"id": "PmStO-m1Eu4#389",
+"round": "r8",
+"label": "none",
+"why": "read: the closest computed sentence on its board does not say this"
+}
+]
