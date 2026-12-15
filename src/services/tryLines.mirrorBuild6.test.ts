@@ -151,3 +151,11 @@ describe('only a rook stepping aside is read as making room for the king', () =>
     expect(t.some((x) => /never uses it/.test(x))).toBe(false);
   });
 });
+
+describe('a take-back that is itself taken is a trade, not a piece dropped', () => {
+  it('exf5 …Bxf5 Bxf5 …Rxf5 is bishop for bishop: no "drops your bishop"', () => {
+    const fen = 'r1b2rkn/p1p1q1pp/1p1p4/2nPpp1P/2P1P3/3BBPP1/P1P4K/R2Q1RN1 w - - 0 18';
+    const t = said(fen, [{ moves: ['e4f5', 'c8f5', 'd1e2', 'a8e8', 'g1h3', 'f5h3', 'h2h3', 'h8f7', 'a1e1', 'f7g5'], cp: -33 }, { moves: ['e3c5', 'b6c5', 'e4f5', 'c8f5', 'g1h3', 'f5h3', 'h2h3', 'h8f7', 'd1d2', 'e5e4'], cp: -70 }]);
+    expect(t.some((x) => /drops your bishop on f5/.test(x))).toBe(false);
+  });
+});

@@ -1349,6 +1349,10 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
       for (const y of c.moves({ verbose: true })) {
         if (!y.captured || y.captured === 'p' || y.captured === 'k') continue;
         const gain = legalSeeGainFor(c.fen(), y.to, other(mover));
+        // …over and above what the take-back itself took: a bishop that takes a bishop and is taken is a trade, not
+        // a piece dropped (mirror -FRuDd_oXz4 #251's board: "exf5 …Bxf5, taking back with Bxf5 drops your bishop
+        // on f5 to …Rxf5" — bishop for bishop).
+        if (gain - V[x.captured as PieceSymbol] < 2) continue;
         if (gain >= 2 && (!best || gain > best.gain)) best = { san: y.san, gain, unit: { piece: y.captured as PieceSymbol, square: y.to, color: mover }, discovered: false };
       }
       if (!best) best = discoveryPunish(c, x.to, other(mover));
