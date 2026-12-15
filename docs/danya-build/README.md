@@ -23,6 +23,8 @@ This is the plan. Every older "plan", "next" and "to do" section below is histor
 4. Test on the held-out videos (KNwKz9Ssi8c, Y-a6cV08zDM, lLkqjBOGgek), which are never built or fitted on.
 5. The human lines (remarks that make the coach sound like a person) are a pool, 1–2 a game; timing need not match his.
 
+**Where the engine does not bear out his claim, the coach says what is true (David 2026-12-15: "We have the benefit of always being right. Danya does not.").** Such an idea is marked `engine-differs` in the mirror: his claim is not mirrored, the true sentence on that board is, and it does not count against the mirror. Every chess verdict is engine-checked before it is marked.
+
 **Where the work lives (branch danya-build-r1, folder audit-reports/mirror/):** `map-<video>.json` (the map), `walk-<video>.jsonl` (every sentence the coach computes on every move, from the real Review walk), `mirror-<video>.json` (the verdict per idea, with the sentence that carries it).
 
 **Saving usage (David 2026-12-15: "If we have any cached data that we can use, let's use it").** The recorded walk is the cache: judge from it, and after a fix re-record only the moves the fix touches (`walk-dump.ts <video> <out> <plies>`), never the whole game. Engine reads are made once and stored in the bench folder. A long job is run inside a working turn; a job left running when the turn ends is killed.
