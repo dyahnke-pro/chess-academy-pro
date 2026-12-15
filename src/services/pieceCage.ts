@@ -76,6 +76,9 @@ export function pieceCage(fenBefore: string, san: string, mine: boolean): PieceC
   } catch { return null; }
   const side: Color = mover === 'w' ? 'b' : 'w';
   const theirs = mine ? 'their' : 'your';
+  // EVERY piece the move cages is said (a first hit returned alone dropped the
+  // second knight: g3 takes f4 from the knight on g6 AND from the one on h5).
+  const found: PieceCage[] = [];
   for (const row of after.board()) for (const cell of row) {
     if (!cell || cell.color !== side || (cell.type !== 'n' && cell.type !== 'b')) continue;
     const sq = cell.square;
@@ -103,7 +106,12 @@ export function pieceCage(fenBefore: string, san: string, mine: boolean): PieceC
       : rotateStem([`${takes}, which has only ${left[0]} left`, `${takes} — ${left[0]} is the one square it has left`], key);
     // The piece's whole reach, for the board: where it stands and what it lost.
     const reach = cell.type === 'n' ? knightReach(sq).filter((s) => taken.includes(s) || left.includes(s)) : [...taken, ...left];
-    return { knight: sq, taken, left, clause, squares: [...new Set([to, sq, ...reach])] };
+    // A second caged piece rides on the first clause, in one plain form.
+    const extra = `${andList(taken)} from ${theirs} ${name} on ${sq}, which has ${left.length === 0 ? 'no safe square left' : `only ${left[0]} left`}`;
+    found.push({ knight: sq, taken, left, clause: found.length === 0 ? clause : extra, squares: [...new Set([to, sq, ...reach])] });
   }
-  return null;
+  if (found.length === 0) return null;
+  const [first, ...rest] = found;
+  if (rest.length === 0) return first;
+  return { ...first, clause: `${first.clause}, and ${rest.map((r) => r.clause).join(', and ')}`, squares: [...new Set(found.flatMap((r) => r.squares))] };
 }
