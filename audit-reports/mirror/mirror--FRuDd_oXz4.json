@@ -1,6 +1,6 @@
 {
  "video": "-FRuDd_oXz4",
- "note": "One record per idea of his. verdict: whole | no-why | missing | set-aside | wait-map. coach = the computed sentence that carries it (ply, computer). Judged by reading, coordinator. engine-differs = the engine does not bear out his claim on that board; the coach says what is true there and his claim is not mirrored.",
+ "note": "One record per idea of his. verdict: whole | no-why | missing | set-aside | wait-map. coach = the computed sentence that carries it (ply, computer). Judged by reading, coordinator. corrected = the engine does not bear out his claim, and the coach says the TRUE thing about his exact move or line (counts as mirrored). needs-correction = same, but no true sentence about his exact subject exists yet (to fix).",
  "ideas": {
   "0": {
    "ply": 0,
@@ -180,13 +180,13 @@
   },
   "12": {
    "ply": 10,
-   "verdict": "engine-differs",
+   "verdict": "needs-correction",
    "coach": {
     "ply": 10,
     "computer": "tryLines",
     "text": "Nxe5 is the engine's own choice here, and the game stays about level."
    },
-   "note": "he rejects Nxe5 because of …Nxe4; the engine rates Nxe5 best (he says so himself in the review)"
+   "note": "he rejects Nxe5 because of …Nxe4; the engine rates Nxe5 best (he says so himself in the review) — needs a true sentence about Nxe5 …Nxe4 on this board (the coach follows …d6 instead)"
   },
   "13": {
    "ply": 10,
@@ -521,7 +521,7 @@
   },
   "43": {
    "ply": 25,
-   "verdict": "engine-differs",
+   "verdict": "corrected",
    "coach": {
     "ply": 25,
     "computer": "tryLines",
@@ -531,7 +531,7 @@
   },
   "45": {
    "ply": 25,
-   "verdict": "engine-differs",
+   "verdict": "corrected",
    "coach": {
     "ply": 25,
     "computer": "tryLines",
@@ -743,13 +743,13 @@
   },
   "70": {
    "ply": 27,
-   "verdict": "engine-differs",
+   "verdict": "needs-correction",
    "coach": {
     "ply": 28,
     "computer": "tryLines",
     "text": "(same)"
    },
-   "note": "'not ready for f4' rests on #72"
+   "note": "'not ready for f4' rests on #72 — same as #72"
   },
   "364": {
    "ply": 27,
@@ -772,23 +772,23 @@
   },
   "72": {
    "ply": 28,
-   "verdict": "engine-differs",
+   "verdict": "needs-correction",
    "coach": {
     "ply": 28,
     "computer": "tryLines",
     "text": "f4 is about as good as Rb1, and the game stays about level."
    },
-   "note": "he calls f4 a severe tactical flaw; at depth 18 f4 is level, and so is his …f5 reply"
+   "note": "he calls f4 a severe tactical flaw; at depth 18 f4 is level, and so is his …f5 reply — needs a true sentence about f4 …exf4 gxf4 …f5 (the coach's line goes …Nc5 instead)"
   },
   "365": {
    "ply": 28,
-   "verdict": "engine-differs",
+   "verdict": "needs-correction",
    "coach": {
     "ply": 28,
     "computer": "tryLines",
     "text": "(same)"
    },
-   "note": "same as #72"
+   "note": "same as #72 — same as #72"
   },
   "74": {
    "ply": 28,
