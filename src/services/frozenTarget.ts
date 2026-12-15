@@ -163,6 +163,11 @@ export function frozenTarget(fen: string, student: Color, read?: FrozenTargetRea
   let c: Chess;
   try { c = new Chess(fen); } catch { return null; }
   if (c.isGameOver()) return null;
+  // The count hands each side the move in turn; with the side to move in
+  // check the other side cannot be handed it, so its pieces would all read as
+  // unable to guard (a king beside its own pawn counted as no guard). No count,
+  // no claim.
+  if (c.isCheck()) return null;
   const toMove = c.turn();
   // The side to move's chance first: it moves first in the count.
   for (const side of [toMove, toMove === 'w' ? 'b' : 'w'] as Color[]) {

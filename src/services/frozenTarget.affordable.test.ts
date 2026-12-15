@@ -41,3 +41,18 @@ describe('frozenTarget: a pawn the student can afford to lose', () => {
     expect(r!.text).not.toContain('afford');
   });
 });
+
+describe('frozenTarget: no count while the side to move is in check', () => {
+  // After Qc8+ the old read said "Your pawn on f2 will fall … none of yours can
+  // guard it" with the king on f1 right beside it: White could not be handed
+  // the move while Black stood in check, so every White guard read as absent.
+  const CHECK = '2Q2k2/p1p2r2/3p2Rp/2pPr3/2P2ppq/7N/P1P2P2/5K1R b - - 5 31';
+  it('says nothing on the board with the check on', () => {
+    expect(frozenTarget(CHECK, 'w')).toBeNull();
+  });
+  it('control: the same board without the check counts the king as the guard of f2', () => {
+    const QUIET = '5k2/p1p2r2/2Qp2Rp/2pPr3/2P2ppq/7N/P1P2P2/5K1R b - - 5 31';
+    const r = frozenTarget(QUIET, 'w');
+    expect(r === null || r.pawn !== 'f2').toBe(true);
+  });
+});
