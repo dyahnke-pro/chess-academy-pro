@@ -1603,6 +1603,352 @@
    "ply": 39,
    "verdict": "missing",
    "note": "habit: train calculation"
+  },
+  "111": {
+   "ply": 40,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Qh3 …Qg5+ Kh1 …fxe4 Nf3 …exf3, they win your knight on f3."
+   }
+  },
+  "114": {
+   "ply": 40,
+   "verdict": "corrected",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Rae1 is a real mistake: the engine prefers exf5. The answer is …fxe4, and the engine rates Rae1 far worse."
+   },
+   "note": "he calls Rae1 possible; the engine has it far worse than exf5"
+  },
+  "267": {
+   "ply": 40,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 40,
+    "computer": "whyNotMove",
+    "text": "…f5 fails: you play exf5 and Bxf5 a move later, and they answer Bxf5 — you win the exchange."
+   },
+   "note": "the sentence is muddled (it skips their …Rxf5 and reads as if bishops recapture twice); his point — …f5 lets the bishops come off — is not said cleanly. FIX the wording at whyNotMove."
+  },
+  "268": {
+   "ply": 40,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 40,
+    "computer": "whyNotMove",
+    "text": "…f5 fails: you play exf5 and Bxf5 a move later, and they answer Bxf5 — you win the exchange."
+   },
+   "note": "same sentence; 'close to the losing mistake' not weighed"
+  },
+  "269": {
+   "ply": 40,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "kingSiege",
+    "text": "With their rook on f8 behind it, the pawn on f5 aims at e4: the point is to rip open the f-file in front of your king."
+   }
+  },
+  "321": {
+   "ply": 40,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 40,
+    "computer": "kingSiege",
+    "text": "(same)"
+   },
+   "note": "right idea said; 'wrong way to do it' not joined to it"
+  },
+  "110": {
+   "ply": 41,
+   "verdict": "whole",
+   "coach": {
+    "ply": 41,
+    "computer": "evalWords",
+    "text": "exf5 takes the pawn, and it is clearly the best move here. The next best, e5, gives up about a pawn and a half."
+   }
+  },
+  "113": {
+   "ply": 41,
+   "verdict": "whole",
+   "coach": {
+    "ply": 41,
+    "computer": "pictureVerdict",
+    "text": "You're clearly better, and the direct way works now: exf5."
+   }
+  },
+  "115": {
+   "ply": 43,
+   "verdict": "whole",
+   "coach": {
+    "ply": 43,
+    "computer": "readTrade",
+    "text": "Bxf5 trades pieces while you're ahead. The catch: taking back brings their rook from f8 to f5, much closer to your king."
+   }
+  },
+  "116": {
+   "ply": 43,
+   "verdict": "whole",
+   "coach": {
+    "ply": 43,
+    "computer": "readTrade",
+    "text": "(same)"
+   }
+  },
+  "117": {
+   "ply": 44,
+   "verdict": "whole",
+   "coach": {
+    "ply": 44,
+    "computer": "situationLesson",
+    "text": "Once their rook from f5 reaches g5 (…Rg5), the only answer is to give up the queen, and the game is over."
+   },
+   "note": "the mapper flagged his 'mate' as not exact; the coach's version is the engine's"
+  },
+  "119": {
+   "ply": 44,
+   "verdict": "corrected",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Rfe1 is playable, a little below Nh3, and you stay clearly better."
+   },
+   "note": "he calls Nh3 the only move; Rfe1 also holds"
+  },
+  "118": {
+   "ply": 45,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 45,
+    "computer": "moveJob",
+    "text": "You go Nh3, which brings your knight out."
+   },
+   "note": "'to guard g5' not said"
+  },
+  "322": {
+   "ply": 45,
+   "verdict": "missing",
+   "note": "with the bishops off and the knight on h3 there is no …Bg4 any more"
+  },
+  "323": {
+   "ply": 46,
+   "verdict": "missing",
+   "note": "their attack fizzles: no way in"
+  },
+  "324": {
+   "ply": 46,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 46,
+    "computer": "lineTactics",
+    "text": "Rae1 and Rab1 both allow …g5 Rg1, and …g4 forks your queen on f3 and your knight on h3 …"
+   },
+   "note": "the danger is said; 'the knight holds g5 and the queen holds g4, and that is enough' is not"
+  },
+  "121": {
+   "ply": 47,
+   "verdict": "missing",
+   "note": "keep the king on g2 as long as possible"
+  },
+  "122": {
+   "ply": 47,
+   "verdict": "missing",
+   "note": "the king is safe among its own pieces"
+  },
+  "123": {
+   "ply": 47,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 47,
+    "computer": "lineTactics",
+    "text": "Your rook on h1 lines up on their queen on h4 behind your knight on h3: when the knight moves, the rook hits their queen on h4."
+   },
+   "note": "'the rook guards the knight, the knight guards g5' not said"
+  },
+  "325": {
+   "ply": 47,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…g5 is a real mistake: the engine prefers …Rf8. The answer is Nxf4, and the engine rates …g5 far worse."
+   }
+  },
+  "326": {
+   "ply": 47,
+   "verdict": "whole",
+   "coach": {
+    "ply": 47,
+    "computer": "tryLines",
+    "text": "If Rae1 …g5 Rg1, …g4 hits your units on f3 and h3 at once."
+   }
+  },
+  "327": {
+   "ply": 47,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If …g5 Nxf4, taking back with …Qxf4 drops their rook on h5 to Qxh5."
+   }
+  },
+  "328": {
+   "ply": 48,
+   "verdict": "whole",
+   "coach": {
+    "ply": 48,
+    "computer": "computeMoveFundamentals",
+    "text": "They play Rf8: it puts the rook behind their f4 pawn — it guards it now, and owns the f-file when it opens."
+   }
+  },
+  "126": {
+   "ply": 49,
+   "verdict": "whole",
+   "coach": {
+    "ply": 49,
+    "computer": "principleLine",
+    "text": "Your Rae1 takes the open e-file, where the rook belongs."
+   }
+  },
+  "127": {
+   "ply": 49,
+   "verdict": "whole",
+   "coach": {
+    "ply": 49,
+    "computer": "principleLine",
+    "text": "(same)"
+   }
+  },
+  "128": {
+   "ply": 49,
+   "verdict": "missing",
+   "note": "each quiet improvement makes the defence more likely to hold"
+  },
+  "129": {
+   "ply": 50,
+   "verdict": "corrected",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "Re6 is the engine's own choice here, and you stay clearly better."
+   },
+   "note": "he rejects Re6 here; the engine has it best"
+  },
+  "130": {
+   "ply": 50,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Re4, it hits their pawn on f4 but threatens nothing serious, so they have time for …g5."
+   }
+  },
+  "131": {
+   "ply": 51,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 51,
+    "computer": "tryLines",
+    "text": "After Kf1 …Rff5: …"
+   },
+   "note": "why the king steps to f1 (out of the checks, the safe choice) is not said"
+  },
+  "134": {
+   "ply": 52,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Rg6+ …Kh8 Rxg4, you win their pawn on g4."
+   }
+  },
+  "136": {
+   "ply": 52,
+   "verdict": "whole",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "If Rg6+ …Kh8 Rxg4, you win their pawn on g4."
+   }
+  },
+  "332": {
+   "ply": 52,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 52,
+    "computer": "lineTactics",
+    "text": "Qd3 and Qe4 both run into …g4, which hits your knight on h3, pinned to your rook on h1: it cannot move without losing the rook."
+   },
+   "note": "the trap is said; the warning about what a hurried player does is not"
+  },
+  "333": {
+   "ply": 52,
+   "verdict": "whole",
+   "coach": {
+    "ply": 52,
+    "computer": "situationLesson",
+    "text": "Their king on g8 has almost no pawn cover. Against a weak king, look for tactics first …"
+   }
+  },
+  "334": {
+   "ply": 52,
+   "verdict": "whole",
+   "coach": {
+    "ply": 52,
+    "computer": "whyNotMove",
+    "text": "…g5 leaves their pawn on h6 with no pawn to guard it, on a file open to your rooks."
+   }
+  },
+  "133": {
+   "ply": 53,
+   "verdict": "whole",
+   "coach": {
+    "ply": 53,
+    "computer": "deepFact",
+    "text": "You went for Re6, heading on to g6 a move later, where it gives check to their king."
+   },
+   "note": "the walk HELD this as 'not his idea' — it is his idea"
+  },
+  "335": {
+   "ply": 53,
+   "verdict": "whole",
+   "coach": {
+    "ply": 53,
+    "computer": "deepFact",
+    "text": "You went for Re6, heading on to g6 a move later, where it gives check to their king."
+   }
+  },
+  "135": {
+   "ply": 53,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 53,
+    "computer": "kingInOpen",
+    "text": "Their king on g8 is out in the open, with only one pawn of its own near it. Your rook on e6 has a check, and a king like that matters more than a pawn."
+   },
+   "note": "their king's weakness said; 'their queen and rook are stuck on the kingside' not"
+  },
+  "329": {
+   "ply": 53,
+   "verdict": "whole",
+   "coach": {
+    "ply": 53,
+    "computer": "kingInOpen",
+    "text": "(same)"
+   }
+  },
+  "330": {
+   "ply": 53,
+   "verdict": "missing",
+   "note": "Re6 defends indirectly (the knight is not moved or guarded; the counter-threat holds it)"
+  },
+  "331": {
+   "ply": 53,
+   "verdict": "missing",
+   "note": "principle: indirect defence"
   }
  }
 }
