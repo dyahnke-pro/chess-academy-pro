@@ -4581,7 +4581,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
     case 'clock': return renderClockRead(m.read);
     case 'hurry-shield': {
-      const nm = (u: { piece: string }): string => PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+      const nm = (u: { piece: string }): string => PIECE_NAMES[u.piece] ?? 'piece';
       return `With ${m.leftSec} seconds left, the quick move here is the wrong one: your ${nm(m.shield)} on ${m.shield.square} is hit by their ${nm(m.by)} on ${m.by.square}, but it is guarded, and it shields your ${nm(m.behind)} on ${m.behind.square}. Move the ${nm(m.shield)} and their ${nm(m.by)} takes the ${nm(m.behind)}.`;
     }
     case 'won-not-simple': {
