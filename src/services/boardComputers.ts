@@ -3502,7 +3502,24 @@ export const BOARD_COMPUTERS = {
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
       }
       // THE UNCASTLED KING, A TARGET (his "…Qe7+ targets the uncastled king").
-      const ut = uncastledTarget(fen);
+      const ut0 = uncastledTarget(fen);
+      // A check is recommended only where the engine agrees it is a good
+      // start (6si_sctYAS0 #130: Qc6+ …Kf7 throws +4 away to +0.6): with the
+      // engine's lines in hand, a check whose line falls a pawn or more below
+      // the best is not offered.
+      const ut = ((): typeof ut0 => {
+        if (!ut0 || !ckdLines || ckdLines.length === 0) return ut0;
+        const side = ut0.side;
+        const score = (l: EngineLine): number => (l.mate !== null ? (l.mate > 0 ? 1 : -1) * 100000 : (l.cp ?? 0)) * (side === 'w' ? 1 : -1);
+        const best = Math.max(...ckdLines.map(score));
+        const keep = ut0.checks.filter((san) => {
+          let uci: string | null = null;
+          try { const m = new Chess(fen).move(san); uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return false; }
+          const l = ckdLines.find((x) => x.moves[0] === uci);
+          return !!l && score(l) >= best - 100;
+        });
+        return keep.length ? { ...ut0, checks: keep } : null;
+      })();
       if (ut && (ut.side !== student || names)) {
         const mine = ut.side === student;
         const text = renderUncastledTarget({ mine, king: ut.king, checks: ut.side === 'b' ? ut.checks.map((x) => `…${x}`) : ut.checks });
