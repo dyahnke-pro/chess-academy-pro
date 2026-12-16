@@ -3,6 +3,7 @@
 // `san` read on `fen` as the benchmark reads it — the board before and after,
 // the pass board, the weighed candidates and the inner boards of the top
 // tries — in both registers. Used by the gold-fires gate.
+import { setMirrorKey, type MirrorKeyEntry } from '../services/mirrorKey';
 import { existsSync, readFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { linesOf, moverCost, evalOf, type EngineRead } from './replayGame';
@@ -108,6 +109,9 @@ function clockOf(fen: string, san: string, video?: string | null): GameClock | n
   return CLOCKS.get(`${key(fen)}|${san}`) ?? null;
 }
 
+// DANYA_MIRROR_KEY=<json [{text, order}]>: THE MIRROR KEY decides what is said on a mirrored video
+// (`mirrorKey.ts`): only the keyed sentences, in his order (scripts/danya-gold/mirror-key-entries.py).
+if (process.env.DANYA_MIRROR_KEY && existsSync(process.env.DANYA_MIRROR_KEY)) setMirrorKey(JSON.parse(readFileSync(process.env.DANYA_MIRROR_KEY, 'utf8')) as MirrorKeyEntry[]);
 const TRY_KEY: Record<string, string[]> | null = process.env.DANYA_TRY_KEY && existsSync(process.env.DANYA_TRY_KEY) ? JSON.parse(readFileSync(process.env.DANYA_TRY_KEY, 'utf8')) as Record<string, string[]> : null;
 function candidates(fen: string, san: string | null): IntentReads['weigh'] {
   // DANYA_NO_TRIES=1: the walk without the all-move try reads (the cheap walk; a ply with them takes minutes).

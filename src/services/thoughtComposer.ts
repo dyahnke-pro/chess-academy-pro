@@ -26,6 +26,7 @@
 //      interface talk).
 // Surfaces differ only in which steps they ask for and whose record they
 // read; the order and the choice are this file's.
+import { mirrorKeyOn, mirrorOrder } from './mirrorKey';
 import { Chess } from 'chess.js';
 import { rawFiring } from './firingSwitch';
 import { composerSelect } from './danyaSelect';
@@ -787,7 +788,8 @@ export function composeThought(
   const handed = surface === 'chat'
     ? handedToVoice(given2, GATE.bar, false)
     : ((): { facts: ThoughtFact[]; held: ComposedThought['held'] } => {
-      const his = given2.filter((f) => hisVoiceOf(f));
+      // THE MIRROR KEY decides on a mirrored video (`mirrorKey.ts`): his keyed sentences only.
+      const his = mirrorKeyOn() ? given2.filter((f) => mirrorOrder(f.text) !== null) : given2.filter((f) => hisVoiceOf(f));
       const notHis = given2.filter((f) => !his.includes(f)).map((f) => ({ fact: f, why: 'not-his-idea' as const }));
       // EVERY BUILT IDEA OF HIS IS HANDED TO THE VOICE: nothing fitted may
       // veto it (the fitted selector held built rows as not-his-idea — Fixer
@@ -1043,6 +1045,8 @@ export function composeThought(
   // thought order, against everything already said (the memory, then this
   // thought's own earlier facts) — so a kept line is known by the fact it came
   // from, never matched back by its words.
+  // HIS ORDER on a mirrored video: the key says when in the video he says each idea.
+  if (mirrorKeyOn()) picked.sort((a, b) => (mirrorOrder(a.text) ?? Infinity) - (mirrorOrder(b.text) ?? Infinity));
   const said = new Set<string>(memory?.keys ?? []);
   const kept: ThoughtFact[] = [];
   const keptVoice: VoiceFact[] = [];
