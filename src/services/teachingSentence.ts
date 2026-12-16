@@ -3840,10 +3840,18 @@ export function renderKingGuard(d: { mine: boolean; to: string; gains: ReadonlyA
 }
 
 /** An advanced pawn that takes two development squares from their minors. */
-export function renderPawnClamp(d: { mine: boolean; pawn: string; taken: Array<{ square: string; piece: string; from: string }> }): string {
+export function renderPawnClamp(d: { mine: boolean; pawn: string; taken: Array<{ square: string; piece: string; from: string }>;
+  hit: { by: Array<{ square: string; piece: string }>; guards: Array<{ square: string; piece: string }> } | null }): string {
   const whose = d.mine ? 'their' : 'your';
+  const own = d.mine ? 'your' : 'their';
   const parts = d.taken.map((t) => `${t.square} from ${whose} ${PIECE_NAMES[t.piece] ?? 'piece'} on ${t.from}`);
-  return `${d.mine ? 'Your' : 'Their'} pawn on ${d.pawn} takes ${andList(parts)}: it clamps ${whose} development.`;
+  const head = `${d.mine ? 'Your' : 'Their'} pawn on ${d.pawn} takes ${andList(parts)}: it clamps ${whose} development.`;
+  if (!d.hit) return head;
+  // The clamp under fire: the pawn the whole set-up rests on, so it is held,
+  // never handed over for nothing.
+  const u = (x: { square: string; piece: string }, w: string): string => `${w} ${PIECE_NAMES[x.piece] ?? 'piece'} on ${x.square}`;
+  const guards = d.hit.guards.length ? `${d.hit.guards.length === 1 ? 'only ' : ''}${andList(d.hit.guards.map((x) => u(x, own)))} ${d.hit.guards.length === 1 ? 'guards' : 'guard'} it` : 'nothing guards it';
+  return `${head} That makes it the pawn ${d.mine ? 'you have' : 'they have'} to hold: ${andList(d.hit.by.map((x) => u(x, whose)))} ${d.hit.by.length === 1 ? 'hits' : 'hit'} it, and ${guards}.`;
 }
 
 /** A knight one hop from an outpost its pawn backs and no enemy pawn can

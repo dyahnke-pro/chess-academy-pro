@@ -131,3 +131,18 @@ describe('a try that keeps the king in the centre while castling runs into the G
     expect(said(FEN, reads, 'h7h6').join(' ')).not.toContain('castling would still run');
   });
 });
+
+describe('the clamp pawn under fire is the one to hold', async () => {
+  const { pawnClamp } = await import('./squareReads');
+  const { renderPawnClamp } = await import('./teachingSentence');
+  it('e5 is hit by the knight on c6 and held by the knight on f3 alone', () => {
+    const FEN = 'r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6';
+    const c = pawnClamp(FEN, 'w')!;
+    expect(renderPawnClamp({ mine: true, pawn: c.pawn, taken: c.taken, hit: c.hit })).toBe('Your pawn on e5 takes d6 from their bishop on f8 and f6 from their knight on g8: it clamps their development. That makes it the pawn you have to hold: their knight on c6 hits it, and only your knight on f3 guards it.');
+  });
+  it('control: a clamp nothing hits says only the clamp', () => {
+    const FEN = 'rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 5';
+    const c = pawnClamp(FEN, 'w');
+    expect(c?.hit ?? null).toBeNull();
+  });
+});

@@ -8209,7 +8209,7 @@ export const BOARD_COMPUTERS = {
       // the knight from reaching a square"), unless the move itself did it
       // (`taken`, said above).
       for (const so of sr.board?.satOn ?? []) if (!(t && t.to === so.square)) boardFact('judgement', 'develop', 46, renderSquareSatOn({ mine: so.side === student, knight: so.knight, square: so.square, left: so.left }, `${key}|sat-on:${so.square}`), [so.knight, so.square, ...so.left], `sat-on:${so.knight}:${so.square}`, so.side === student);
-      for (const pc of sr.board?.clamp ?? []) boardFact('judgement', 'space', 46, renderPawnClamp({ mine: pc.side === student, pawn: pc.pawn, taken: pc.taken }), [pc.pawn, ...pc.taken.map((t) => t.square)], `pawn-clamp:${pc.pawn}`, pc.side === student);
+      for (const pc of sr.board?.clamp ?? []) boardFact('judgement', 'space', 46, renderPawnClamp({ mine: pc.side === student, pawn: pc.pawn, taken: pc.taken, hit: pc.hit }), [pc.pawn, ...pc.taken.map((t) => t.square)], `pawn-clamp:${pc.pawn}`, pc.side === student);
       const l = sr.board?.luft ?? null;
       if (l) boardFact('king', 'king-safety', 48, renderLuft({ mine: l.side === student, push: l.push, flight: l.flight, instead: l.instead, weakened: l.weakened }), [l.flight, ...(l.instead ? [l.instead.flight, l.instead.bishop] : [])], `luft:${l.king}:${l.push}`, l.side === student);
       return out;
