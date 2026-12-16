@@ -93,7 +93,11 @@ export type PlanIdea =
   | { kind: 'move-order'; side: Color; first: string; reply: string; name: string }
   | { kind: 'tension-gone'; side: Color; pawn: string; kicked: string; piece: string; released: string }
   | { kind: 'if-kicked'; side: Color; their: string; piece: string; from: string; to: string; king: string; also: readonly string[]; played: boolean }
-  | { kind: 'target-shift'; side: Color; move: string; pawn: string; was: string[]; shieldsKing: string | null }
+  | { kind: 'target-shift'; side: Color; move: string; pawn: string; was: string[]; shieldsKing: string | null;
+    /** Set by the try computer only: the pawn try that makes the target is itself
+     *  sound (the engine's best or close to it), so the cost it accepts is said
+     *  with its verdict (6si_sctYAS0#110). */
+    sound?: boolean }
   | { kind: 'line-plan'; side: Color; steps: PlanStep[]; best: boolean; improve: boolean }
   | { kind: 'cannot-stop'; side: Color; move: string; lines: number }
   | { kind: 'target-gone'; side: Color; move: string; pawn: string; king: string }

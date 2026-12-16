@@ -30,6 +30,8 @@
 //
 // PURE: chess.js and the shared board readers.
 import { clockReads, type ClockRead, type GameClock } from './timeTroubleDetector';
+import { moveJob, THEIRS } from './bookMoveWhy';
+import { NO_FOLLOW } from './exchangeLedger';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { legalSeeGainFor } from './positionReadingService';
@@ -89,7 +91,10 @@ export type HabitMoment =
   | { kind: 'punish-order'; seat: 'student'; order: string[]; next: string; gapCp: number }
   | { kind: 'key-issue'; seat: 'student'; lost: number; threat: { by: Unit; target: Unit } | null; watch: string | null; band: EvalBand }
   | { kind: 'keep-going'; seat: 'student'; reply: string | null; costCp: number }
-  | { kind: 'level-not-mistake'; mine: false; best: string | null; costCp: number }
+  | { kind: 'level-not-mistake'; mine: false; best: string | null; costCp: number;
+    /** The move's own job (`moveJob`, their seat, compact form) when it is not the engine's
+     *  own choice: what makes a non-best move sound is what it does. Null when none. */
+    job: string | null }
   | { kind: 'quiet'; mine: boolean }
   | { kind: 'squeeze'; seat: 'student'; only: string; next: string; gapCp: number; squares: string[] }
   | { kind: 'centre-piece'; seat: 'student'; piece: PieceSymbol; square: string; eyes: string[]; theirKing?: string | null }
@@ -1213,7 +1218,12 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // LEVEL IS NOT THEIR MISTAKE. Their move is within a hair of the best and the
   // game is level.
   if (!mine && fullmoveNo >= 5 && fullmoveNo <= 15 && playedCost != null && playedCost <= 15 && moverAfter != null && evalBand(moverAfter) === 'level') {
-    out.push({ kind: 'level-not-mistake', mine: false, best: playedLine === i.before[0] ? null : moverLines[0]?.san ?? null, costCp: playedCost });
+    const best = playedLine === i.before[0] ? null : moverLines[0]?.san ?? null;
+    // A MOVE THAT IS NOT THE ENGINE'S OWN CHOICE CARRIES ITS JOB (6si_sctYAS0#21,
+    // "…b5 is a decent move" with his reasons): the verdict says what the move does.
+    const j = best ? moveJob(i.fenBefore, i.san, mover, THEIRS, null, NO_FOLLOW) : null;
+    const job = j ? (j.compact ?? j.clause).replace(/^it\s+/i, '') : null;
+    out.push({ kind: 'level-not-mistake', mine: false, best, costCp: playedCost, job });
   }
 
   // TOOTHLESS, NOT A BLUNDER. Their quiet move gives up a little and with it

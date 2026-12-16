@@ -3336,7 +3336,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return `${mine ? 'You are' : 'They are'} material down, but ${their} pawn on ${p.pawn} can wait: it is guarded ${times(p.guarded)} and hit ${times(p.hit)}, so ${p.capture} now loses material. ${andList(p.prep)} ${p.prep.length > 1 ? 'come' : 'comes'} first and ${p.prep.length > 1 ? 'add' : 'adds'} an attacker; win it back later.`;
     }
     case 'target-shift':
-      return `${openSentence(their)} ${p.move} changes the plan: ${their} pawn on ${p.pawn} has no pawn left that can guard it, so it is a new target${p.was.length ? `, next to ${andList(p.was)}` : ''}.${p.shieldsKing ? ` It is also the pawn in front of ${their} king on ${p.shieldsKing}.` : ''}`;
+      return `${openSentence(their)} ${p.move} ${p.sound ? 'is a sound move, but it ' : ''}changes the plan: ${their} pawn on ${p.pawn} has no pawn left that can guard it, so it is a new target${p.was.length ? `, next to ${andList(p.was)}` : ''}.${p.shieldsKing ? ` It is also the pawn in front of ${their} king on ${p.shieldsKing}.` : ''}`;
   }
 }
 
@@ -3493,6 +3493,14 @@ export function renderTakeBackDrop(d: DropRead, student: 'w' | 'b'): string {
   const other = d.mover === 'w' ? '…' : '';
   const own = d.mover === 'w' ? '' : '…';
   return closeSentence(`If ${other}${d.defence}, ${own}${d.capture}, and taking back with ${other}${d.takeBack} leaves ${unitWords(d.lost, student)} to ${own}${d.drop}`);
+}
+
+/** The lever comes before the guard (`guardsInTime`): their moves that would
+ *  guard the dropped piece and close the trick, so the lever cannot wait. */
+export function renderLeverBeforeGuard(d: DropRead, guards: readonly string[], lever: string, student: 'w' | 'b'): string | null {
+  if (guards.length === 0) return null;
+  const own = d.mover === 'w' ? '' : '…';
+  return `${own}${lever} comes in time: one move later, ${orList([...guards])} would guard ${unitWords(d.lost, student)}, and then ${d.mover === 'w' ? '…' : ''}${d.defence} would hold.`;
 }
 
 /** Why the dropped piece has no guard (`DropRead.cutOff`): its own minor
@@ -4454,7 +4462,7 @@ const pawnsWord = (n: number): string => `${countWord(n)} pawn${n === 1 ? '' : '
 /** A side behind in development with its king in the middle: the move that
  *  puts a heavy piece on that king's file, or the king walk that gives up
  *  castling. `mine`: the lagging side is the student's. */
-export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-time' | 'queen-out' | 'opens'; king: string; home: readonly string[]; homeTypes: readonly string[]; heavy: { square: string; piece: string; file: string; open: 'open' | 'half-open' } | null; edgePawns: number; queen?: string; breakSan?: string }, key: string): string {
+export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-time' | 'queen-out' | 'opens'; king: string; home: readonly string[]; homeTypes: readonly string[]; heavy: { square: string; piece: string; file: string; open: 'open' | 'half-open' } | null; edgePawns: number; queen?: string; breakSan?: string; isolated?: { lag: readonly string[]; ahead: readonly string[] } }, key: string): string {
   const lag = sqOwner(d.mine); const Lag = sqOwnerCap(d.mine); const ahead = sqOwner(!d.mine);
   const at = pieceAt(d.home, d.homeTypes);
   const edge = `the engine has ${d.mine ? 'them' : 'you'} over ${pawnsWord(d.edgePawns)} ahead`;
@@ -4467,7 +4475,11 @@ export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-t
   if (d.kind === 'opens' && d.breakSan) {
     // The break by the side behind: the open centre helps the developed side.
     const san = `${d.mine ? '' : '…'}${d.breakSan}`;
-    return `${san} opens the centre while ${lag} king is still on ${d.king} and ${lag} ${at} have not moved. An open centre helps the side that is ahead in development with its king castled — ${ahead === 'your' ? 'you' : 'them'} — and ${edge}.`;
+    // Its second count, fewer pawn weaknesses, joins the same sentence when the board shows it.
+    const iso = d.isolated && d.isolated.lag.length > 0
+      ? ` and with fewer pawn weaknesses — ${ahead === 'your' ? 'you' : 'them'}: ${lag} pawn${d.isolated.lag.length === 1 ? ` on ${d.isolated.lag[0]} is` : `s on ${andList([...d.isolated.lag])} are`} isolated, ${d.isolated.ahead.length === 0 ? `${ahead === 'your' ? 'yours' : 'theirs'} are not` : `${ahead === 'your' ? 'yours' : 'theirs'} only on ${andList([...d.isolated.ahead])}`} —`
+      : ` — ${ahead === 'your' ? 'you' : 'them'} —`;
+    return `${san} opens the centre while ${lag} king is still on ${d.king} and ${lag} ${at} have not moved. An open centre helps the side that is ahead in development with its king castled${iso} and ${edge}.`;
   }
   if (d.kind === 'queen-out' && d.queen) {
     const minors = d.home.filter((_, i) => d.homeTypes[i] !== 'r');
@@ -4791,7 +4803,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'keep-going':
       return `${san} is a slip${m.reply ? `: ${m.reply} punishes it` : ''}. A hallucination like this happens to strong players too — don't dwell on it, keep playing the position in front of you.`;
     case 'level-not-mistake':
-      return `${san} is no mistake${m.best ? ` — it is a hair from ${m.best}, the engine's choice` : ' — it is the engine\'s own choice'}. A level game does not mean someone went wrong: the position is simply balanced.`;
+      return `${san} is no mistake${m.best ? (m.job ? ` — it ${m.job}, and it is a hair from ${m.best}, the engine's choice` : ` — it is a hair from ${m.best}, the engine's choice`) : ' — it is the engine\'s own choice'}. A level game does not mean someone went wrong: the position is simply balanced.`;
     case 'past-book':
       return `The master games stop at their ${m.theirs}: from here you are past the book. When you don't know the theory, fall back on a sound move you know — ${san} develops a piece and is among the engine's best.`;
     case 'toothless':

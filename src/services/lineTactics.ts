@@ -707,6 +707,37 @@ export function takeBackDrops(fenBefore: string, san: string): DropRead[] {
   return out;
 }
 
+/** THE LEVER BEFORE THE GUARD (6si_sctYAS0#31, his "a4 has to come before
+ *  …Bb7 guards a8"): the moves of theirs (not a pawn, not the king) that, played
+ *  instead of letting the lever come now, would close this take-back trick — on
+ *  the board after their move the same lever no longer drops the piece. Read on
+ *  `fenBefore` with the turn passed to them. Empty when no such move exists. */
+export function guardsInTime(fenBefore: string, san: string, d: DropRead): string[] {
+  let b: Chess;
+  try { b = new Chess(fenBefore); } catch { return []; }
+  const them = other(d.mover);
+  const t = withTurn(b, them);
+  if (!t) return [];
+  const out: string[] = [];
+  for (const g of t.moves({ verbose: true })) {
+    // A developing minor (his …Bb7 / …Bd7), never the dropped piece itself.
+    if ((g.piece !== 'b' && g.piece !== 'n') || g.captured || g.from === d.lost.square) continue;
+    const a = new Chess(t.fen());
+    a.move(g);
+    if (!a.attackers(d.lost.square as Square, them).length) continue;
+    const back = withTurn(a, d.mover);
+    if (!back) continue;
+    let lever: Move;
+    try { lever = new Chess(back.fen()).move(san); } catch { continue; }
+    if (takeBackDrops(back.fen(), lever.san).some((x) => x.lost.square === d.lost.square)) continue;
+    // …and their pawn defence is still there to play: it is what "would hold".
+    const after = new Chess(back.fen()); after.move(lever.san);
+    if (!after.moves().includes(d.defence)) continue;
+    out.push(`${them === 'b' ? '…' : ''}${g.san}`);
+  }
+  return out;
+}
+
 /** The first piece along the back rank from `sq` toward the centre, when it
  *  is the side's own minor still on its starting square. */
 function homeCutOff(b: Chess, sq: string, side: Color): { piece: PieceSymbol; square: string } | null {

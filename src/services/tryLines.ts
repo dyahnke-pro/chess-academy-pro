@@ -2482,7 +2482,10 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       if (off) f.claim.offside = off;
     }
     for (const f of lineFacts) push(m, f.claim, w, f.at, read);
-    for (const f of linePlans(w, read, rootPlans)) push(m, f.claim, w, f.at, read);
+    const plans = linePlans(w, read, rootPlans);
+    for (const f of plans) push(m, f.claim, w, f.at, read);
+    // The target the try ITSELF makes (read at 0 with the try as the move just played).
+    const shift = plans.find((f) => f.at === 0 && f.claim.kind === 'plan' && f.claim.idea.kind === 'target-shift' && f.claim.idea.side !== mover);
     const rl = lineFacts.find((f) => f.claim.kind === 'recapture-loses');
     if (rl && rl.claim.kind === 'recapture-loses') {
       const c = boardOf(args.fen);
@@ -2545,6 +2548,9 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
         && !best.ownBoard && !ranked[1].ownBoard
         && seatCp(best, mover) - seatCp(ranked[1], mover) <= TRY_EQUAL_CP ? legal.get(ranked[1].moves[0]) ?? null : null;
       push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), tiedWith: rival ? dotted(rival.san, mover) : null }, null, 0, read);
+      // A SOUND MOVE THAT ACCEPTS A WEAKNESS (6si_sctYAS0#110, "…f6 holds with exact play,
+      // but e6 becomes a target"): the try's own target sentence carries its verdict.
+      if (shift && shift.claim.kind === 'plan' && shift.claim.idea.kind === 'target-shift' && (band === 'best' || band === 'close' || band === 'playable' || band === 'viable')) shift.claim.idea.sound = true;
       const second = isBest && band === 'best' && ranked.length >= 3 && best.mate === null && ranked[1].mate === null ? ranked[1] : null;
       const secondMove = second ? legal.get(second.moves[0]) : null;
       const aloneGap = second ? Math.round(seatCp(best, mover) - seatCp(second, mover)) : 0;

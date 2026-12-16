@@ -12,6 +12,7 @@
   "once the p leaves m the p steps on to m"
  ],
  "boardJudgements": [
+  "an open centre helps the side that is ahead in development with its p castled and with fewer p weaknesses",
   "its long diagonal runs into s p on m",
   "looks down the long diagonal at m but that does not rule out m",
   "m gives up castling for good s p on m will be weak in the centre",
@@ -320,6 +321,7 @@
   "m is a fully respected master line n of master games here choose it the other road beside the main move m n",
   "m is n of the answers that hold with m while blocking with m costs about n p",
   "m is no mistake",
+  "m is no mistake it adds a second guard to s p on m and it is a hair from m the engine s choice",
   "m is no mistake it is the engine s own choice a level game does not mean someone went wrong",
   "m is no mistake it is the engine s own choice a level game does not mean someone went wrong the position is simply balanced",
   "m is the autopilot move m was about a p better",
@@ -460,6 +462,7 @@
   "leaves s p on m without a guard",
   "leaves the p only m or m and m mates",
   "m and m both run into m",
+  "m comes in time n move later m would guard s p on m and then m would hold",
   "m does not hang s p on m",
   "m forks s p on m",
   "m forks s p on m and s p on m",
@@ -808,6 +811,9 @@
   "only m keeps the edge",
   "only m keeps the win",
   "the win is real but not easy only m keeps it"
+ ],
+ "readPosition": [
+  "the b file is open and no p is on it yet once s p leaves m m puts s p on m there ready to use the file later"
  ],
  "replyPushStopped": [
   "is there to stop m"
@@ -1200,6 +1206,7 @@
   "if m s win back s p on m even so the engine prefers m",
   "if m s win s p on m",
   "if s play m and m s hold",
+  "is a sound move but it changes the plan s p on m has no p left that can guard it so it is a new target",
   "m a discovered check",
   "m and m bring s p toward the centre",
   "m clears the way for s p on m to swing over to m toward s p",
