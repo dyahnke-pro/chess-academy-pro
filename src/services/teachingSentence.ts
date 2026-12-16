@@ -4010,6 +4010,13 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${Sub} adds ${x.attackers === 2 ? 'a second' : x.attackers === 3 ? 'a third' : 'another'} attacker on ${other} ${P(x.target.piece)} on ${x.target.square}. Now it is hit as often as it is guarded, so no guard can leave it.`;
     case 'twoThreats':
       return `${Sub} makes two threats at once: ${x.threats[0]} and ${x.threats[1]}. One move cannot meet both.`;
+    case 'savesLeavesTwo': {
+      const same = x.loose.every((l) => l.piece === x.loose[0].piece);
+      const theirs = same
+        ? `${other} ${P(x.loose[0].piece)}s on ${andList(x.loose.map((l) => l.square))}`
+        : andList(x.loose.map((l) => `${other} ${P(l.piece)} on ${l.square}`));
+      return `${Sub} takes ${own} ${P(x.piece)} off ${x.from}, where it hung, and ${theirs} still hang. They cannot save them all.`;
+    }
     case 'kickSafe': {
       const k = x.kicks[0];
       return `On ${x.square} ${own} ${P(x.piece)} is safe from ${k.san}: ${own} pawn on ${k.cover} covers ${k.to}.`;
