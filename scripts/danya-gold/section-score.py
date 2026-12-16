@@ -22,7 +22,7 @@ W=[json.loads(l) for f in sys.argv[1:] for l in open(f)]
 key=collections.defaultdict(list)  # sentence -> every idea id it carries (one sentence can carry two of his ideas)
 for k,v in K.items():
   if v['verdict'] in ('whole','corrected','no-why') and (v.get('coach') or {}).get('text'):
-    for s in sents(v['coach']['text']):
+    for s in [x for tx in [v['coach']['text'],*v['coach'].get('alts',[])] for x in sents(tx)]:
       if k not in key[s]: key[s].append(k)
 spoken={'review':set(),'learn':set()}; extras={'review':0,'learn':0}; total={'review':0,'learn':0}
 for r in W:

@@ -303,9 +303,12 @@
     "ply": 18,
     "computer": "tryLines",
     "text": "…Nxd4 is one of the engine's top moves here, with …O-O just as good, and you stay clearly better.",
-    "where": "ply 18"
+    "where": "ply 18",
+    "alts": [
+     "…Nxd4 is about as good as …O-O, and you stay clearly better."
+    ]
    },
-   "note": "v2: text found word for word at the same place; verdict kept. castle or take d4, both fine",
+   "note": "v2: text found word for word at the same place; verdict kept. castle or take d4, both fine | b26 alt: Review's record fan ranks the two as equal instead of naming the engine's top moves; same idea.",
    "section": "play",
    "saidReview": false,
    "saidLearn": false,
@@ -693,9 +696,12 @@
     "ply": 32,
     "computer": "moveJob",
     "text": "Your b6 puts your pawn where your a-pawn guards it from their rook on b1.",
-    "where": "ply 32"
+    "where": "ply 32",
+    "alts": [
+     "You played b6 — it moves your pawn where your a-pawn covers it against their rook on b1."
+    ]
    },
-   "note": "v2: text found word for word at the same place; verdict kept. …b6 defends the pawn and the b1 rook now hits a guarded pawn",
+   "note": "v2: text found word for word at the same place; verdict kept. …b6 defends the pawn and the b1 rook now hits a guarded pawn | b26 alt: Review's moveJob rotates to this wording on the same board.",
    "section": "play",
    "saidReview": false,
    "saidLearn": false,
@@ -931,10 +937,10 @@
    "coach": {
     "ply": 43,
     "computer": "tryLines",
-    "text": "Ng5 sets up a mate: Qxh7#. …g6 is the answer that stops it.",
+    "text": "If Ng5, they threaten mate with Qxh7#. …g6 stops it.",
     "where": "ply 43"
    },
-   "note": "v2 (build 21 threatens-mate): the mate threat is named and the easy parry given. Checked on the board: with the f8 rook boxing the king, Ng5 then Qxh7 is mate; …g6 shuts the b1-h7 diagonal. The old false \"threatens nothing serious\" for Ng5 is gone from ply 44 (now \"Ng5 sets up a mate: Qxh7+ …Kf8 Qh8#.\" on the board after …Rfe8 — also true, Re1 covers e7).",
+   "note": "v2 (build 21 threatens-mate): the mate threat is named and the easy parry given. Checked on the board: with the f8 rook boxing the king, Ng5 then Qxh7 is mate; …g6 shuts the b1-h7 diagonal. The old false \"threatens nothing serious\" for Ng5 is gone from ply 44 (now \"Ng5 sets up a mate: Qxh7+ …Kf8 Qh8#.\" on the board after …Rfe8 — also true, Re1 covers e7). | b26: key text updated word for word from the current recording (tryLines now words the mate threat this way; same board, same idea).",
    "ply": 43,
    "section": "play",
    "saidReview": false,
