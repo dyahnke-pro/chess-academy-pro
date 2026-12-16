@@ -1,0 +1,4 @@
+00:59 map3 6si_sctYAS0: started, read references, set up /home/claude/mapwork3
+01:06 live part: 89 records written (gold 0-81 + sweep ideas said live + 1 added), build clean; engine batch running
+01:07 all 167 records built (162 gold + 5 added), build 0 failures; engine batch 1 done (48 boards)
+01:08 first full map written: 167 records (148 mapped, 19 set aside, 0 unmapped), self-check 0 failures, six-word guard 0 hits; starting second pass
