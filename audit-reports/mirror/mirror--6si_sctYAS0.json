@@ -71,22 +71,22 @@
   "86": {
    "ply": 6,
    "verdict": "whole",
-   "note": "c3 is the move that keeps a pawn to take back on d4; Nf3 instead gives up the base of the chain [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
+   "note": "c3 is the move that keeps a pawn to take back on d4; Nf3 instead gives up the base of the chain [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] [b24: coach text updated word for word from the current recording (was: Two ways to meet the pressure on your pawn on d4: c3 keeps a…)]",
    "coach": {
     "ply": 6,
     "computer": "planIdeas",
-    "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Nf3 develops and lets …cxd4 take the base of your chain. The engine rates the developing line about half a pawn lower: that is the price of the time.",
+    "text": "Nf3 or c3: two ways to meet the pressure on your pawn on d4. Nf3 develops at once and lets …cxd4 take the base of your chain, while c3 keeps a pawn behind it. The engine rates Nf3 about half a pawn lower than c3: that is the price of the time.",
     "where": "ply 6"
    }
   },
   "7": {
    "ply": 7,
    "verdict": "whole",
-   "note": "Nf3 skips c3 and develops instead [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
+   "note": "Nf3 skips c3 and develops instead [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] [b24: coach text updated word for word from the current recording (was: Two ways to meet the pressure on your pawn on d4: c3 keeps a…)]",
    "coach": {
     "ply": 6,
     "computer": "planIdeas",
-    "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Nf3 develops and lets …cxd4 take the base of your chain. The engine rates the developing line about half a pawn lower: that is the price of the time.",
+    "text": "Nf3 or c3: two ways to meet the pressure on your pawn on d4. Nf3 develops at once and lets …cxd4 take the base of your chain, while c3 keeps a pawn behind it. The engine rates Nf3 about half a pawn lower than c3: that is the price of the time.",
     "where": "ply 6"
    }
   },
@@ -412,11 +412,11 @@
   "9": {
    "ply": 8,
    "verdict": "whole",
-   "note": "Bd3 ignores the pressure on d4 and develops, paying the pawn for time [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
+   "note": "Bd3 ignores the pressure on d4 and develops, paying the pawn for time [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] [b24: coach text updated word for word from the current recording (was: Two ways to meet the pressure on your pawn on d4: c3 keeps a…)]",
    "coach": {
     "ply": 8,
     "computer": "planIdeas",
-    "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Bd3 develops and lets …cxd4 take the base of your chain. The engine rates the developing line about half a pawn lower: that is the price of the time.",
+    "text": "Bd3 or c3: two ways to meet the pressure on your pawn on d4. Bd3 develops at once and lets …cxd4 take the base of your chain, while c3 keeps a pawn behind it. The engine rates Bd3 about half a pawn lower than c3: that is the price of the time.",
     "where": "ply 8"
    }
   },
@@ -1194,10 +1194,10 @@
    "coach": {
     "ply": 24,
     "computer": "boardJudgements",
-    "text": "…f6 opens the centre while their king is still on e8 and their rook on a8, bishop on f8, knight on g8 and rook on h8 have not moved. An open centre helps the side that is ahead in development with its king castled — you — and the engine has you over three pawns ahead.",
+    "text": "…f6 opens the centre while their king is still on e8 and their rook on a8, bishop on f8, knight on g8 and rook on h8 have not moved. An open centre helps the side that is ahead in development with its king castled and with fewer pawn weaknesses — you: their pawns on a7 and c4 are isolated, yours are not — and the engine has you over four pawns ahead.",
     "where": "ply 24"
    },
-   "note": "…f6 opens the centre while they are undeveloped and uncastled, which favours White (b17 re-record; d18 +3.8 after …f6 — the main v2 walk words it 'over four pawns', which d18 does not support, the b17 'over three pawns' does) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
+   "note": "…f6 opens the centre while they are undeveloped and uncastled, which favours White (b17 re-record; d18 +3.8 after …f6 — the main v2 walk words it 'over four pawns', which d18 does not support, the b17 'over three pawns' does) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] [b24: coach text updated word for word from the current recording (was: …f6 opens the centre while their king is still on e8 and the…)]"
   },
   "52": {
    "ply": 24,
@@ -1282,10 +1282,10 @@
    "coach": {
     "ply": 27,
     "computer": "boardJudgements",
-    "text": "Re1 threatens Rxe6+, and winning the pawn on e6 is not just material: the engine's line after it leaves you over four pawns up.",
+    "text": "Re1 threatens Rxe6+, and winning the pawn on e6 is not just material: if they let it happen, the engine's line after Rxe6+ leaves you over four pawns up.",
     "where": "ply 27"
    },
-   "note": "he guesses mate soon after e6 falls; the engine shows a decisive material gain (over four pawns), not a forced mate [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
+   "note": "he guesses mate soon after e6 falls; the engine shows a decisive material gain (over four pawns), not a forced mate [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] [b24: coach text updated word for word from the current recording (was: Re1 threatens Rxe6+, and winning the pawn on e6 is not just …)]"
   },
   "60": {
    "ply": null,
@@ -1436,10 +1436,10 @@
    "coach": {
     "ply": 33,
     "computer": "boardJudgements",
-    "text": "d5 threatens dxc6+, and winning the knight on c6 is not just material: the engine's line after it leaves you over twelve pawns up.",
+    "text": "d5 threatens dxc6+, and winning the knight on c6 is not just material: if they let it happen, the engine's line after dxc6+ leaves you over twelve pawns up.",
     "where": "ply 33"
    },
-   "note": "d5 decides (d18 +6.9). That it wins without the c1 bishop is not borne out: the mate that follows is dxc6+ …Kc7 Bf4+ …Bd6 Qxd6#, with the c1 bishop giving the key check. NB ply 33/35 also compute 'finish development first / finish developing before anything else' with a forced win on the board, which reads wrong here. [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
+   "note": "d5 decides (d18 +6.9). That it wins without the c1 bishop is not borne out: the mate that follows is dxc6+ …Kc7 Bf4+ …Bd6 Qxd6#, with the c1 bishop giving the key check. NB ply 33/35 also compute 'finish development first / finish developing before anything else' with a forced win on the board, which reads wrong here. [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] [b24: coach text updated word for word from the current recording (was: d5 threatens dxc6+, and winning the knight on c6 is not just…)]"
   },
   "75": {
    "ply": 34,
@@ -1645,10 +1645,10 @@
    "coach": {
     "ply": 27,
     "computer": "tryLines",
-    "text": "…Nd8 guards their pawn on e6, which nothing guarded before; then Nbd2 comes.",
+    "text": "…Nd8 guards their pawn on e6, which nothing guarded before; then c3 and Qe2 come.",
     "where": "ply 27"
    },
-   "note": "…Nd8 holds e6 and White goes back to the knight plan (b17 re-record of ply 27; the main v2 walk words it 'then c3 and Qe2 come'); engine d18 agrees …Nd8 is the best defence [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
+   "note": "…Nd8 holds e6 and White goes back to the knight plan (b17 re-record of ply 27; the main v2 walk words it 'then c3 and Qe2 come'); engine d18 agrees …Nd8 is the best defence [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] [b24: coach text updated word for word from the current recording (was: …Nd8 guards their pawn on e6, which nothing guarded before; …)]"
   },
   "136": {
    "ply": null,

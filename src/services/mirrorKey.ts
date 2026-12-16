@@ -26,8 +26,13 @@ const OWN = new RegExp(String.raw`^(Your|Their) (${SAN}) `);
 // surface's own engine read, so Learn and Review word it by their own band; the idea is the
 // verdict before it.
 const STANDING_TAIL = /, and (?:the game stays|you stay|they stay) [^.]*\.$/;
+// The same for a cost the sentence prices ("…, and the engine rates it about half a pawn worse"): the
+// number is the surface's own engine read (Learn and Review read the board at their own depth, so the
+// same refutation is "a pawn" on one and "half a pawn" on the other — 6si_sctYAS0 #154); the idea is
+// the refutation the sentence names, so the price is read as one token.
+const PRICE = /\bthe engine rates (\S+) (?:(?:about|close to|nearly|roughly|far|much|more than|a little|slightly) )?(?:(?:a|half a|one|two|three|four|five|six|seven|eight|nine|ten|\d+(?:\.\d+)?) (?:pawns?|points?)(?: and a half)? )?(worse|lower|better)\b/g;
 const normOne = (raw: string): string => {
-  const s = raw.replace(STANDING_TAIL, '.');
+  const s = raw.replace(STANDING_TAIL, '.').replace(PRICE, 'the engine rates $1 ~ $2');
   const a = INTRO.exec(s);
   if (a) return `${a[1]}|${a[2]}|${s.slice(a[0].length)}`;
   const b = OWN.exec(s);
@@ -69,4 +74,29 @@ export function mirrorOrderWithin(text: string): number | null {
   let best: number | null = null;
   for (const [k, o] of key) if (k.length > 0 && t.includes(k) && (best === null || o < best)) best = o;
   return best;
+}
+
+/** The keyed part of a fact (a fact can carry his idea in some of its sentences and say more besides —
+ *  "b3 adds a second attacker on their pawn on c4." keyed, "Now it is hit as often as it is guarded…"
+ *  not): every run of the fact's own sentences that is a keyed sentence, in the fact's order, with the
+ *  earliest order among them. The whole text when the whole fact is keyed; null when nothing is. */
+export function mirrorKeyedText(text: string): { text: string; order: number } | null {
+  if (!key) return null;
+  const whole = key.get(norm(text));
+  if (whole !== undefined) return { text, order: whole };
+  const ss = text.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/);
+  const kept: string[] = [];
+  let order: number | null = null;
+  for (let i = 0; i < ss.length;) {
+    let hit = -1;
+    // the longest keyed run starting here
+    for (let j = ss.length; j > i; j -= 1) {
+      const o = key.get(norm(ss.slice(i, j).join(' ')));
+      if (o !== undefined) { hit = j; if (order === null || o < order) order = o; break; }
+    }
+    if (hit < 0) { i += 1; continue; }
+    kept.push(ss.slice(i, hit).join(' '));
+    i = hit;
+  }
+  return order === null ? null : { text: kept.join(' '), order };
 }

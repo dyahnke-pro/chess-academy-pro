@@ -10168,7 +10168,10 @@ export const BOARD_COMPUTERS = {
       if (ps.length === 0) return null;
       return ps.map((p) => {
         const squares = planIdeaSquares(p);
-        const key = `plan-idea:${p.kind}:${p.side}:${squares.join('-')}`;
+        // THE CHOICE AND THE MOVE THAT MADE IT ARE TWO IDEAS (6si_sctYAS0 #8): "two ways to meet the
+        // pressure on d4" before the move and "your Nf3 lets …cxd4 take the base" after it read one plan
+        // on one structure, and one claim held the second as already said.
+        const key = `plan-idea:${p.kind}:${p.side}:${squares.join('-')}${p.kind === 'base-choice' && p.played ? ':played' : ''}`;
         const text = renderPlanIdea(p, ctx.student, `${ctx.fen}|${key}`);
         return fact({ key, claims: [key, ...(p.kind === 'central-squares' ? squares.map((s) => `centre-square:${s}`) : [])], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
           seat: p.side === ctx.student ? 'student' : 'opponent', namesStudentMove: p.side === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen });

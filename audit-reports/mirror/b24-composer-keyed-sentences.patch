@@ -1,0 +1,35 @@
+diff --git a/src/services/thoughtComposer.ts b/src/services/thoughtComposer.ts
+index 85dd0324..58b4ebbe 100644
+--- a/src/services/thoughtComposer.ts
++++ b/src/services/thoughtComposer.ts
+@@ -26,7 +26,7 @@
+ //      interface talk).
+ // Surfaces differ only in which steps they ask for and whose record they
+ // read; the order and the choice are this file's.
+-import { mirrorKeyOn, mirrorOrder } from './mirrorKey';
++import { mirrorKeyOn, mirrorKeyedText } from './mirrorKey';
+ import { Chess } from 'chess.js';
+ import { rawFiring } from './firingSwitch';
+ import { composerSelect } from './danyaSelect';
+@@ -789,8 +789,10 @@ export function composeThought(
+     ? handedToVoice(given2, GATE.bar, false)
+     : ((): { facts: ThoughtFact[]; held: ComposedThought['held'] } => {
+       // THE MIRROR KEY decides on a mirrored video (`mirrorKey.ts`): his keyed sentences only.
+-      const his = mirrorKeyOn() ? given2.filter((f) => mirrorOrder(f.text) !== null) : given2.filter((f) => hisVoiceOf(f));
+-      const notHis = given2.filter((f) => !his.includes(f)).map((f) => ({ fact: f, why: 'not-his-idea' as const }));
++      const his = mirrorKeyOn()
++        ? given2.flatMap((f) => { const k = mirrorKeyedText(f.text); return k ? [k.text === f.text ? f : { ...f, text: k.text, alsoText: undefined }] : []; })
++        : given2.filter((f) => hisVoiceOf(f));
++      const notHis = given2.filter((f) => !his.some((h) => h.id === f.id)).map((f) => ({ fact: f, why: 'not-his-idea' as const }));
+       // EVERY BUILT IDEA OF HIS IS HANDED TO THE VOICE: nothing fitted may
+       // veto it (the fitted selector held built rows as not-his-idea — Fixer
+       // D, 1671V8LrEwk#65, 26ZXZEiudhA#11).
+@@ -1051,7 +1053,7 @@ export function composeThought(
+   // fact may be reworded as a second job), and everything else is held as not-his-idea.
+   if (mirrorKeyOn()) {
+     const order = new Map<string, number>();
+-    for (const f of facts) { const o = mirrorOrder(f.text); if (o !== null) order.set(f.id, o); }
++    for (const f of facts) { const o = mirrorKeyedText(f.text)?.order ?? null; if (o !== null) order.set(f.id, o); }
+     for (let i = picked.length - 1; i >= 0; i--) {
+       if (order.has(picked[i].id)) continue;
+       const [gone] = picked.splice(i, 1);
