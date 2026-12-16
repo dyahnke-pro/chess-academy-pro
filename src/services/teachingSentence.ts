@@ -682,7 +682,7 @@ export function renderDeflection(t: {
     if (t.mine) {
       return rotateStem([
         `Your move threatens ${t.move}: if their ${D} takes back, the ${T} on ${t.square} loses its guard, and ${t.follow} comes next.`,
-        `Next you threaten ${t.move}, pulling their ${D} off ${t.square}. That leaves the ${T} there for ${t.follow}.`,
+        `Next you threaten ${t.move}, pulling their ${D} on ${t.from} away from guarding ${t.square}. That leaves the ${T} there for ${t.follow}.`,
       ], t.stem);
     }
     return rotateStem([
@@ -698,12 +698,12 @@ export function renderDeflection(t: {
       ], t.stem);
     }
     return rotateStem([
-      `${t.move} pulls their ${D} off ${t.square}: once it takes back, the ${T} there has lost its guard, and ${t.follow} follows. Every answer loses material.`,
+      `${t.move} pulls their ${D} on ${t.from} away from guarding ${t.square}: once it takes back, the ${T} there has lost its guard, and ${t.follow} follows. Every answer loses material.`,
       `Their ${D} on ${t.from} guards the ${T} on ${t.square}. ${t.move} drags it away, and ${t.follow} follows. Every answer loses material.`,
     ], t.stem);
   }
   return rotateStem([
-    `Their ${t.move} pulls your ${D} off ${t.square}: if it takes back, your ${T} there loses its guard, and ${t.follow} follows. Every answer loses material.`,
+    `Their ${t.move} pulls your ${D} on ${t.from} away from guarding ${t.square}: if it takes back, your ${T} there loses its guard, and ${t.follow} follows. Every answer loses material.`,
     `Your ${D} on ${t.from} is guarding the ${T} on ${t.square}. Their ${t.move} pulls it away, and ${t.follow} follows. Every answer loses material.`,
   ], t.stem);
 }
