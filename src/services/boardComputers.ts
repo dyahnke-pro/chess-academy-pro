@@ -10945,6 +10945,9 @@ function perpetualInLines(fenBefore: string, san: string, fenAfter: string, stud
     if (l.moves.length < 3) return;
     const r = perpetualInLine(from, l.moves, l.cp, l.mate);
     if (!r) return;
+    // The line's own score: the side with the checks winning anyway does not
+    // take the draw (a queen up, the perpetual is no idea of its own).
+    if (winningAnyway([l], r.p.side)) return;
     const k = `${r.p.side}:${r.p.from.map((f) => f.square).sort().join('')}:${isTry ? l.moves[0] : 'line'}`;
     if (seen.has(k)) return;
     seen.add(k);
