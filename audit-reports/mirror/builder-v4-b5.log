@@ -1,0 +1,3 @@
+23:21 G6 (g1 p77) cause: leverPasser counted a promotion as a lever (the new queen on h1 'touches' f3), so h1=Q was called the lever for a g-pawn the queen frees by taking f3 | FIXED | leverPasser | (silent: a promotion is never a lever)
+23:21 G7 (g1 p61) cause: none — checked on the board after Rxb6: the read is …g4 Kc2 …gxf3, so …gxf3 makes a passed black pawn on f3 (no white pawn on e/f/g below it); the sentence is true | ALREADY | leverPasser | (unchanged; control test added)
+23:21 G4 (g1 p75) cause: none — planIdeas reads the board AFTER Kxc3 (Black to move), where …Rc1+ is check (c2 empty, king c3); on a before-board the code already strips the + (i>0) | ALREADY | planIdeas | (unchanged)
