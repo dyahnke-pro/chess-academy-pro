@@ -302,6 +302,10 @@ export type TryClaim =
    *  slider and their king — a discovered check ready — and the line's reply
    *  is the king stepping off that line, so the check never comes. */
   | { kind: 'discovery-dodged'; front: TryUnit; back: TryUnit; king: Square; reply: string; to: Square }
+  /** THE HASTY CHECK (6si_sctYAS0 #130, Qc6+ …Kf7): the try checks, and the
+   *  king's answer steps off its back rank and connects their rooks, which
+   *  the king stood between. */
+  | { kind: 'check-connects'; reply: string; rooks: [Square, Square] }
   /** A GUARD THAT IS TIED DOWN, AND THE ATTACKER WITH IT (mirror -FRuDd_oXz4 #64/#65): the try (the engine's move or
    *  close to it) adds the guard `left` needs — before it the exchange on `guarded` won it for them (`take`), after
    *  it it does not — against one distant attacker (`attacker`); with that attacker gone the guard is not needed. */
@@ -1978,6 +1982,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'tied-guard': return [c.guarded.square, c.attacker.square];
     case 'discovery-harmless': return [c.front.square, c.back.square, c.queen];
     case 'discovery-dodged': return [c.front.square, c.back.square, c.king, c.to];
+    case 'check-connects': return [...c.rooks];
     case 'leaves-guard': return [c.left.square, c.from];
     case 'drops-hit': return [c.target.square, c.from];
     case 'forced-give': return [c.forker.square, c.forked[0].square, c.forked[1].square];
@@ -2289,7 +2294,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, cost >= 60 ? discoveryDodgedRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, cost >= 60 ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     if (!isBest && cost >= 60 && bestWalk) { const lw = landsWorseRead(w, bestWalk, mover); if (lw) lineFacts.push(lw); }
@@ -2511,6 +2516,23 @@ function discoveryHarmlessRead(w: LineWalk): { claim: TryClaim; at: number } | n
     return { claim: { kind: 'discovery-harmless', front: { piece: fp.type, square: from, color: them }, back: { piece: bp.type, square: list[0].back, color: them }, queen: queen.square, check: dotted(w.moves[i].san, them) }, at: 0 };
   }
   return null;
+}
+
+/** `check-connects`: see the claim. */
+function checkConnectsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const r = w.moves[1];
+  if (!t || !r || !t.san.includes('+') || r.piece !== 'k') return null;
+  const them = r.color;
+  const back = them === 'w' ? '1' : '8';
+  if (r.from[1] !== back || r.to[1] === back) return null;
+  const b2 = w.boards[2];
+  const rooks = units(b2, them).filter((u) => u.piece === 'r' && u.square[1] === back).map((u) => u.square).sort();
+  if (rooks.length !== 2) return null;
+  const [a, z] = rooks;
+  const between = (b: Chess): boolean => { for (let f = a.charCodeAt(0) + 1; f < z.charCodeAt(0); f += 1) if (b.get(`${String.fromCharCode(f)}${back}` as Square)) return true; return false; };
+  // Connected after the king's step, not before (the king stood between).
+  if (between(b2) || !between(w.boards[1]) || r.from < a || r.from > z) return null;
+  return { claim: { kind: 'check-connects', reply: dotted(r.san, them), rooks: [a, z] }, at: 1 };
 }
 
 /** `discovery-dodged`: see the claim. */

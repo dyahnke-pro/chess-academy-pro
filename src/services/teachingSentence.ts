@@ -4254,6 +4254,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const f = TRY_PIECE[c.front.piece];
       return `${t.name} leaves ${mine ? 'them' : 'you'} a discovered check, ${tryUnit(c.front, student)} stepping off the line of ${tryUnit(c.back, student)}, but it does no harm: no square the ${f} can go to with check hits ${mine ? 'your' : 'their'} queen on ${c.queen} or takes a piece. The engine's line lets ${c.check} happen and still has ${mine ? 'you' : 'them'} ahead.`;
     }
+    case 'check-connects':
+      return `${t.name} is a hasty check: ${c.reply} steps out of it and connects ${t.mover === student ? 'their' : 'your'} rooks on ${c.rooks[0]} and ${c.rooks[1]}, which the king stood between${t.bestName ? `. The engine prefers ${t.bestName}` : ''}.`;
     case 'discovery-dodged': {
       const ord = (n: string): string => ({ '1': '1st', '2': '2nd', '3': '3rd' } as Record<string, string>)[n] ?? `${n}th`;
       const line = c.front.square[0] === c.king[0] ? `${c.king[0]}-file` : c.front.square[1] === c.king[1] ? `${ord(c.king[1])} rank` : 'diagonal';
