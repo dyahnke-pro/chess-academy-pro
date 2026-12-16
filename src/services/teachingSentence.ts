@@ -3190,7 +3190,12 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return out.join(' ');
     }
     case 'develop-next':
-      if (p.then) return `${mine ? 'Finish development' : 'They finish development'} before going after ${their} pawn on ${p.then}: ${p.moves.length === 1 ? p.moves[0] : `${p.moves[0]}, then ${andList(p.moves.slice(1))}`}${p.moves.length === 1 ? castleWords(p.moves[0]) : ''} first.`;
+      if (p.then) {
+        const w = p.whyFirst;
+        const reasons = [w?.king ? `${your} king is still on ${w.king}` : null, w?.pawn ? `${your} pawn on ${w.pawn} has no pawn to guard it` : null].filter((x): x is string => !!x);
+        const why = reasons.length ? ` While ${andList(reasons)}, ${mine ? 'you cannot' : 'they cannot'} go after ${p.then} at full strength.` : '';
+        return `${mine ? 'Finish development' : 'They finish development'} before going after ${their} pawn on ${p.then}: ${p.moves.length === 1 ? p.moves[0] : `${p.moves[0]}, then ${andList(p.moves.slice(1))}`}${p.moves.length === 1 ? castleWords(p.moves[0]) : ''} first.${why}`;
+      }
       return p.moves.length === 1
         ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.`)
         : p.groups

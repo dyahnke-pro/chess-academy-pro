@@ -64,7 +64,7 @@ export type PlanIdea =
   | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string; storm: { king: string; moves: readonly string[]; hope?: boolean } | null }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
   | { kind: 'rooks-centre'; side: Color; open: { file: string; move: string; presses?: { piece: string; square: string; pinned: boolean; behind?: string } } | null; behind: { pawn: string; move: string } | null }
-  | { kind: 'develop-next'; side: Color; moves: string[]; then?: string; blocked?: string; groups?: string[][] }
+  | { kind: 'develop-next'; side: Color; moves: string[]; then?: string; whyFirst?: { king: string | null; pawn: string | null }; blocked?: string; groups?: string[][] }
   | { kind: 'swing'; side: Color; move: string; piece: string; king: string; gain: number; first: boolean; best: boolean }
   | { kind: 'castle-signal'; side: Color; move: string; king: string }
   | { kind: 'pawn-freed'; side: Color; move: string; pawn: string; pushes: string[]; hits: string }
@@ -2273,7 +2273,23 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   for (const p of out) {
     if (p.kind !== 'develop-next') continue;
     const t = out.find((x) => x.kind === 'pawn-target' && x.side === p.side);
-    if (t && t.kind === 'pawn-target') p.then = t.pawn;
+    if (t && t.kind === 'pawn-target') {
+      p.then = t.pawn;
+      // Why development comes first (his "White cannot work at full strength
+      // yet"): the king still on its home square, and a pawn of the side hit
+      // by their pieces with no pawn to guard it.
+      const k = c.findPiece({ type: 'k', color: p.side })[0] ?? null;
+      const home = p.side === 'w' ? 'e1' : 'e8';
+      const foe: Color = p.side === 'w' ? 'b' : 'w';
+      let pawn: string | null = null;
+      for (const row of c.board()) for (const cell of row) {
+        if (pawn || !cell || cell.color !== p.side || cell.type !== 'p') continue;
+        if (c.attackers(cell.square, foe).length === 0) continue;
+        if (c.attackers(cell.square, p.side).some((g) => c.get(g)?.type === 'p')) continue;
+        pawn = cell.square;
+      }
+      p.whyFirst = { king: k === home ? k : null, pawn };
+    }
   }
   if (input.prior) {
     for (const p of [guard(() => targetGone(input.prior!, input.fen), null), castleSignal(input.prior, input.fen), pawnFreed(input.prior, input.fen), targetShift(input.prior, input.fen), input.ownBefore ? guard(() => planHeld(input.ownBefore!, input.prior!), null) : null]) if (p) out.push(p);
