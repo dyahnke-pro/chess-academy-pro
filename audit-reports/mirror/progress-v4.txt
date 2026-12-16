@@ -1,3 +1,4 @@
 12-16 12:03 PM CT started: branch danya-v4 from danya-build-r1; seats.json +26ZXZEiudhA:w
 12-16 12:28 PM CT step1: try probe done (32 tries, 6 extra try reads made, 0 no-read); game walk + line walk (6 game-1 line boards, seat b) running
 12-16 12:49 PM CT step2 game 0 judged: live 59 whole+3 corrected of 75 (10 no-why, 3 missing); review 4 whole+10 corrected of 23 (8 no-why, 1 missing); 19 set-aside. Game 1 walk running.
+12-16 02:21 PM CT step1 done: game walk 149 plies (both games, 0 errors). Builder 1 finished game-0 rows: 18 fixed, 2 corrected, 2 blocked (#33 no read of …e5, #80 needs reviewSegmentSteps); 2 false sentences fixed (…Qb4 two threats, Nxd7 achieves nothing). Judging game 1.
