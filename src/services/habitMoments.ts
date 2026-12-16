@@ -119,7 +119,12 @@ export type HabitMoment =
   | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[]; guards: Unit[] }>; gaveUp: boolean }
   | { kind: 'king-xray-flight'; mine: boolean; king: string; flight: string; slider: Unit; again: Unit | null }
   | { kind: 'undefended'; mine: boolean; target: Unit; how: 'hit' | 'xray'; move: string | null; check: boolean; homeBishop: string | null; via: Unit | null; slider: Unit | null; /** mirror build 6 (-FRuD #228/#229): the student's front piece can step off the x-ray WITH A CAPTURE (`san`, Black's with dots), so the capture uncovers the hit. No verdict on the capture: the line has to be worked out. */ uncover: { san: string; takes: PieceSymbol } | null }
-  | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null; exposedKing?: string | null }
+  | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null; exposedKing?: string | null;
+      /** WHAT THEIR THREAT COSTS THEM (Danya v4 …Nc3 against gxf4: "ask what
+       *  the defence costs them"): the material the engine's line, its
+       *  ignoring move first, nets the mover at its settled end — two pawns'
+       *  worth or more — in pieces; null otherwise. */
+      nets: string | null }
   | { kind: 'pawn-storm-calm'; seat: 'student'; pawn: string; king: string; cp: number }
   | { kind: 'question-automatic'; mine: boolean; auto: string; gapCp: number }
   | { kind: 'autopilot'; mine: boolean; best: string; costCp: number }
@@ -1803,7 +1808,15 @@ function roundFour(x: R4): HabitMoment[] {
         const canCastle = them === 'w' ? /[KQ]/.test(rights) : /[kq]/.test(rights);
         const moverQueen = before.board().flat().some((p) => p && p.type === 'q' && p.color === mover);
         const exposedKing = t.piece === 'p' && gk && gk[1] !== backRk && !canCastle && moverQueen ? gk : null;
-        out.push({ kind: 'threat-ignored', mine, unit: t, by, best: counterSan, played: isBest, moved: mv.from === t.square, counter: newThreat(i.fenBefore, counterSan), exposedKing });
+        let nets: string | null = null;
+        {
+          const sans: string[] = [];
+          try { const c = new Chess(i.fenBefore); for (const u of i.before[0].moves) sans.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { /* the playable prefix */ }
+          const net = settledNetForLine(i.fenBefore, sans, mover);
+          const ledger = net !== null && net >= 2 ? computeExchangeLedger(i.fenBefore, sans, mover) : null;
+          nets = ledger ? materialGainWords(ledger) : null;
+        }
+        out.push({ kind: 'threat-ignored', mine, unit: t, by, best: counterSan, played: isBest, moved: mv.from === t.square, counter: newThreat(i.fenBefore, counterSan), exposedKing, nets });
       }
     }
   }

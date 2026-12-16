@@ -4980,9 +4980,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
           `A pawn can be given up when the enemy king is really in danger: ${kingOwner} king on ${m.exposedKing} has lost castling, so ${m.best} ignores the hit on ${unitOwner} ${habitUnitWords(m.unit)}.${playedNote}`,
         ], stemKeyOf(key));
       }
+      // What the threat costs the side that made it, when the line settles it.
+      const costs = m.nets ? ` Ask what ${m.mine ? 'their' : 'your'} threat costs ${m.mine ? 'them' : 'you'}: the engine's line from ${m.best} nets ${m.mine ? 'you' : 'them'} ${m.nets}.` : '';
       return rotateStem([
-        `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}. The first question is whether to react at all: the engine's best, ${m.best}, leaves it there${counter}.${playedNote}`,
-        `Don't get scared of a threat automatically. ${unitOwner[0].toUpperCase()}${unitOwner.slice(1)} ${habitUnitWords(m.unit)} is attacked by ${byOwner} ${habitUnitWords(m.by)}, yet ${m.best} ignores it${counter} — first ask whether to react at all.${playedNote}`,
+        `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}. The first question is whether to react at all: the engine's best, ${m.best}, leaves it there${counter}.${costs}${playedNote}`,
+        `Don't get scared of a threat automatically. ${unitOwner[0].toUpperCase()}${unitOwner.slice(1)} ${habitUnitWords(m.unit)} is attacked by ${byOwner} ${habitUnitWords(m.by)}, yet ${m.best} ignores it${counter} — first ask whether to react at all.${costs}${playedNote}`,
       ], stemKeyOf(key));
     }
     case 'pawn-storm-calm':
