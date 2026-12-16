@@ -103,7 +103,17 @@ export function kingTuck(fen: string): KingTuck | null {
  *  against it. Past move eight: early on every king is at home. */
 export interface KingTarget { side: Color; king: string; checks: string[] }
 
-export function uncastledTarget(fen: string): KingTarget | null {
+/** A check said as where to start must not throw the game away: with the
+ *  engine's lines in hand, only a check among them within this of the best
+ *  (mirror 6si #5: "checks first — Qc6+" at +4, where Qc6+ …Kf7 is +0.6). */
+const CHECK_KEEPS_CP = 100;
+
+export function uncastledTarget(
+  fen: string,
+  /** REQUIRED: the engine's top lines on `fen` (White's view, UCI), or null
+   *  where the surface has none (then the board's safe checks stand). */
+  lines: ReadonlyArray<{ moves: readonly string[]; cp: number | null; mate: number | null }> | null,
+): KingTarget | null {
   let c: Chess;
   try { c = new Chess(fen); } catch { return null; }
   if (c.inCheck() || c.isGameOver()) return null;
@@ -113,7 +123,18 @@ export function uncastledTarget(fen: string): KingTarget | null {
   const home = them === 'w' ? 'e1' : 'e8';
   const k = c.get(home);
   if (!k || k.type !== 'k' || k.color !== them) return null;
-  const checks = safeChecks(fen, side).map((x) => x.san);
+  let checks = safeChecks(fen, side).map((x) => x.san);
+  if (lines && lines.length) {
+    const score = (l: { cp: number | null; mate: number | null }): number => (l.mate !== null ? (l.mate > 0 ? 100000 : -100000) : (l.cp ?? 0)) * (side === 'w' ? 1 : -1);
+    const best = Math.max(...lines.map(score));
+    const kept = new Set<string>();
+    for (const l of lines) {
+      const u = l.moves[0];
+      if (!u || best - score(l) > CHECK_KEEPS_CP) continue;
+      try { const m = new Chess(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); if (m) kept.add(m.san); } catch { /* not a move here */ }
+    }
+    checks = checks.filter((s) => kept.has(s));
+  }
   if (checks.length === 0) return null;
   return { side, king: home, checks };
 }

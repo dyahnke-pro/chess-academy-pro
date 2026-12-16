@@ -3499,7 +3499,7 @@ export const BOARD_COMPUTERS = {
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
       }
       // THE UNCASTLED KING, A TARGET (his "…Qe7+ targets the uncastled king").
-      const ut = uncastledTarget(fen);
+      const ut = uncastledTarget(fen, ckdLines ?? null);
       if (ut && (ut.side !== student || names)) {
         const mine = ut.side === student;
         const text = renderUncastledTarget({ mine, king: ut.king, checks: ut.side === 'b' ? ut.checks.map((x) => `…${x}`) : ut.checks });

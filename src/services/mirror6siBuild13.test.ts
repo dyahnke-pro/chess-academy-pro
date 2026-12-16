@@ -166,3 +166,17 @@ describe('#2 between two winning moves a third of a pawn is not "a little below"
     expect(t.some((x) => /Re1 is playable, a little below Ba3/.test(x))).toBe(true);
   });
 });
+
+import { uncastledTarget } from './castleFirst';
+
+describe('#5 "checks first" names only a check that keeps the game', () => {
+  const FEN = 'r3k2r/p3b1pp/4Qn2/8/2pq4/8/2P2PPP/RNB2RK1 w kq - 1 17';
+  const L = (cp: number, u: string) => ({ moves: [u], cp, mate: null });
+  it('after …Be7: Qc6+ is not among the engine\'s keeping moves, so it is not advised', () => {
+    expect(uncastledTarget(FEN, [L(399, 'f1e1'), L(345, 'a1a5'), L(302, 'c1a3'), L(255, 'a1a6'), L(135, 'c1h6')])?.checks ?? []).not.toContain('Qc6+');
+  });
+  it('control: a check the engine ranks near its best stays', () => {
+    expect(uncastledTarget(FEN, [L(420, 'e6c6'), L(399, 'f1e1')])?.checks).toContain('Qc6+');
+    expect(uncastledTarget(FEN, null)?.checks).toContain('Qc6+');
+  });
+});
