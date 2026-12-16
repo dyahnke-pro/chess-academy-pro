@@ -774,7 +774,29 @@ function challengeJob(mv: NonNullable<ReturnType<typeof after>>, mover: Color, w
     if (!mv.board.attackers(c.square, mover).includes(mv.to)) continue;
     const guarded = mv.board.attackers(mv.to, mover).length > 0;
     const trade = me.type === 'q' ? 'queens' : `${NAME[me.type]}s`;
-    return { kind: 'attack', squares: [mv.to, c.square], clause: guarded ? `it challenges ${w.other} ${NAME[c.type]} on ${c.square}, offering to trade ${trade}` : `it challenges ${w.other} ${NAME[c.type]} on ${c.square}` };
+    // THE TRADE'S POINT (6si_sctYAS0 #124, Ba3 against …Be7: clear d6 for the
+    // e4 knight): a square in their half the challenged piece guards, which a
+    // knight of the mover can jump to next and no pawn of theirs can hit.
+    const point = ((): string => {
+      if (!guarded || c.type === 'q') return '';
+      const half = (sq: string): boolean => (mover === 'w' ? Number(sq[1]) >= 5 : Number(sq[1]) <= 4);
+      const VAL: Record<string, number> = { n: 3, b: 3, r: 5, q: 9, k: 100 };
+      let best: { sq: string; from: string; hits: string[]; v: number } | null = null;
+      for (const k of mv.board.board().flat()) {
+        if (!k || k.color !== mover || k.type !== 'n') continue;
+        for (const sq of knightSquares(k.square)) {
+          if (!half(sq) || mv.board.get(sq as Square)?.color === mover) continue;
+          if (!mv.board.attackers(sq as Square, them).includes(c.square)) continue;
+          if (mv.board.attackers(sq as Square, them).some((a) => mv.board.get(a)?.type === 'p')) continue;
+          // What the knight would hit from there: their pieces, the king too.
+          const hit = knightSquares(sq).map((t) => ({ t, p: mv.board.get(t as Square) })).filter((x) => x.p && x.p.color === them && x.p.type !== 'p');
+          const v = hit.reduce((a, x) => a + VAL[x.p!.type], 0);
+          if (hit.length >= 2 && (!best || v > best.v)) best = { sq, from: k.square, hits: hit.map((x) => `${NAME[x.p!.type]} on ${x.t}`), v };
+        }
+      }
+      return best ? `: it guards ${best.sq}, where ${w.own} knight on ${best.from} would hit ${w.other} ${andList(best.hits)}` : '';
+    })();
+    return { kind: 'attack', squares: [mv.to, c.square], clause: guarded ? `it challenges ${w.other} ${NAME[c.type]} on ${c.square}, offering to trade ${trade}${point}` : `it challenges ${w.other} ${NAME[c.type]} on ${c.square}` };
   }
   return null;
 }
@@ -960,4 +982,15 @@ function rankedMoveJob(fen: string, san: string, mv: NonNullable<ReturnType<type
     ?? preparesJob(mv.board, pass, mover, mv.to, w)
     ?? castlesNext
     ?? develops;
+}
+
+/** The squares a knight on `sq` jumps to. */
+function knightSquares(sq: string): string[] {
+  const f = sq.charCodeAt(0) - 97; const r = Number(sq[1]);
+  const out: string[] = [];
+  for (const [df, dr] of [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]]) {
+    const nf = f + df; const nr = r + dr;
+    if (nf >= 0 && nf < 8 && nr >= 1 && nr <= 8) out.push(`${String.fromCharCode(97 + nf)}${nr}`);
+  }
+  return out;
 }
