@@ -114,7 +114,12 @@ export type TryClaim =
   | { kind: 'harmless-hole'; hole: Square; by: TryUnit }
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
-  | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null; reply?: string }
+  | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null; reply?: string;
+    /** On the engine's best: another move sits within `TRY_EQUAL_CP` of it on
+     *  the same read, so "the engine's own choice" would outrun the read
+     *  (mirror 6si #3: Qxd4 −9 beside Nxd4 −13 at depth 12; Nbd2 leads at 18).
+     *  Null otherwise. */
+    tiedWith: string | null }
   /** THE BEST MOVE STANDS ALONE (mirror -FRuDd_oXz4 #291, his "the correct move
    *  is e5"): the try is the engine's first choice and the second-ranked read is
    *  a real point (100 cp) or more behind. Read off the two reads; nothing
@@ -2344,7 +2349,9 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       // prefers X" (David 2026-12-15: the why is an absolute must).
       const band = verdictBand(cost, isBest, sameStanding, decided);
       const rep = band === 'bad' && w.moves[1] ? dotted(w.moves[1].san, w.moves[1].color) : undefined;
-push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}) }, null, 0, read);
+      const rival = isBest && band === 'best' && ranked.length >= 2 && best.mate === null && ranked[1].mate === null
+        && seatCp(best, mover) - seatCp(ranked[1], mover) <= TRY_EQUAL_CP ? legal.get(ranked[1].moves[0]) ?? null : null;
+      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), tiedWith: rival ? dotted(rival.san, mover) : null }, null, 0, read);
       const second = isBest && band === 'best' && ranked.length >= 3 && best.mate === null && ranked[1].mate === null ? ranked[1] : null;
       const secondMove = second ? legal.get(second.moves[0]) : null;
       const aloneGap = second ? Math.round(seatCp(best, mover) - seatCp(second, mover)) : 0;

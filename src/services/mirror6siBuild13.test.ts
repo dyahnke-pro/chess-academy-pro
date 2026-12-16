@@ -134,3 +134,19 @@ describe('#6 a check that wins a pawn does not "only chase the king"', () => {
     expect(kinds(fen, reads, 'Ra8+')).toContain('king-runs');
   });
 });
+
+import { tryLines } from './tryLines';
+import { renderTryLine } from './teachingSentence';
+import { DEFAULT_STUDENT_RATING } from './ratingBands';
+
+describe('#3 a best move four centipawns clear is not "the engine\'s own choice"', () => {
+  const said = (fen: string, lines: Array<[number, string[]]>): string[] =>
+    tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null })
+      .map((t) => renderTryLine(t, 'w', 1)).filter((x): x is string => !!x);
+  it('after …cxd4: Qxd4 −9, Nxd4 −13 — one of the top moves, Nxd4 just as good', () => {
+    const fen = 'rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5';
+    const t = said(fen, [[-9, ['d1d4', 'g8e7', 'f1d3', 'b8c6']], [-13, ['f3d4', 'g8e7', 'b1d2', 'e7g6']], [-25, ['f1b5', 'b8c6', 'f3d4', 'd8c7']]]);
+    expect(t.some((x) => /Qxd4 is the engine's own choice/.test(x))).toBe(false);
+    expect(t).toContain('Qxd4 is one of the engine\'s top moves here, with Nxd4 just as good, and the game stays about level.');
+  });
+});
