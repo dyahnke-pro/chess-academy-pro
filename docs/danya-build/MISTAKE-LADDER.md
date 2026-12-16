@@ -56,6 +56,10 @@ The same ladder, two directions:
 
 One composer, one style, the seat flips the words ("your" / "their"). Every rung keeps its why. Parked with the rest of the ladder until the voice is locked.
 
+## Sound like him (David 2026-12-16 1:39 PM CT)
+
+"Be mindful of how Danya speaks when he is teaching through the speed runs." When the ladder is built, study how he walks a viewer to a move in the mirrored videos — what he names first, when he asks, how he points, how much he gives before the answer — and shape the rungs' order and wording to match, in our own words (never his sentences). The mirror keys of the finished videos are the data for it.
+
 ## What needs building
 
 1. **The ladder:** rungs 0–6 on the Learn mistake moment, Play's answer to a tap, and the puzzle family, one composer for all of them.
