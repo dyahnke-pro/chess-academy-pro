@@ -900,7 +900,7 @@
   "order": 1132.8
  },
  {
-  "text": "Your pawn on f5 will fall. Four of their pieces can reach it, their bishop, rook on f8, queen and king, and only two of yours can guard it. It is frozen in place, and no pawn can step up to guard it. You can afford to let it go: the engine's best line gives it up to …Bxf5, and you are still clearly better after it.",
+  "text": "Your pawn on f5 will fall. Four of their pieces can reach it, their bishop, rook on f8, queen and king, and only two of yours can guard it. A step forward only drops it to their pawn on g7, and no pawn can step up to guard it. You can afford to let it go: the engine's best line gives it up to …Bxf5, and you are still clearly better after it.",
   "order": 2452.2
  },
  {
