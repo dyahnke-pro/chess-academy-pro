@@ -42,7 +42,7 @@ Where the engine agrees, the record's `engine` field says so: #30 (…a6 fails, 
 ## What was wrong in the gold (checked, not trusted)
 
 - #0 had the start position as its board; it is the board after …e6.
-- #12 and #14 sat one or two plies late (Bb5 and the Greek-gift remark are about the boards before Bd3 / …c4).
+- #12 and #14 sat one ply late (Bb5 and the Greek-gift remark are about the boards before Bd3 / …c4).
 - #30, #31 and #33 had the board before …Qb6 for ideas about the boards after a4 / the …Bb7 try. #31–#32 really are on the rewound board 13 (the bank shows his rewind at 366.5 s).
 - #71's gold text repeats the caption's "Nxc6", which is impossible on the board.
 - The review gold attached frame reads to neighbouring ideas, because the screen lags his words. #116's screenFen is the h5 board of the …Nf5/g4 comparison (now #162), not the …Bd7/axb5 board, and #117's is the …Bd7 a4 …a6 board, not the h-pawn push. Each record here sits on the board its words describe, and its screen claim is checked against the read that really shows that board.
@@ -50,7 +50,7 @@ Where the engine agrees, the record's `engine` field says so: #30 (…a6 fails, 
 
 ## Set-asides, the rule used
 
-The rule is the same as in videos 1 and 2-old. An idea with a real board half is mapped, even when it is phrased as a verdict. Bare development plans stay mapped as plans (#20, #42, #87, #92, #103). Set aside are verdicts with no board reason, remarks about history, popularity, himself or players in general, study advice, the opponent's pace, stream format, and the talk about cheaters (off-board: people). Five set-asides and records carry human lines.
+The rule is the same as in videos 1 and 2-old. An idea with a real board half is mapped, even when it is phrased as a verdict. Bare development plans stay mapped as plans (#20, #42, #87, #92, #103). Set aside are verdicts with no board reason, remarks about history, popularity, himself or players in general, study advice, the opponent's pace, stream format, and the talk about cheaters (off-board: people). All 5 human lines sit on set-aside records (#69, #140, #142, #143, #158).
 
 ## For David to decide
 
