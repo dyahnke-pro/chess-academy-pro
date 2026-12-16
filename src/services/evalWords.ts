@@ -539,12 +539,16 @@ function oddLooking(_fen: string, m: { piece: string; from: string; to: string; 
 
 // ───────────────────────── develop before grabbing ─────────────────────────
 
+/** The mover's lead (cp) for "the pawn can wait". */
+const FIRST_AHEAD_CP = 100;
 /** The opening's choice is read this far. */
 const DEVELOP_LAST_MOVE = 20;
 
 export interface DevelopOverGrab {
-  /** The move played is the developing move, or the grab. */
-  played: 'develop' | 'grab';
+  /** The move played is the developing move, or the grab — or, `first`, the
+   *  developing move with the grab just as good and still on offer after
+   *  their reply (the pawn can wait, nothing to work out now). */
+  played: 'develop' | 'grab' | 'first';
   /** The developing move (minor off its home square, or castling) and the
    *  pawn capture, SAN. */
   developSan: string;
@@ -567,7 +571,7 @@ const isDeveloping = (m: { piece: string; from: string; captured?: string; flags
  * on the board; or the grab, an inaccuracy or worse, where the best move
  * develops.
  */
-export function developOverGrab(fenBefore: string, san: string, before: readonly EvalLine[]): DevelopOverGrab | null {
+export function developOverGrab(fenBefore: string, san: string, before: readonly EvalLine[], after: readonly EvalLine[] = []): DevelopOverGrab | null {
   if (before.length < 2 || before[0].mate != null) return null;
   if (Number(fenBefore.split(' ')[5] ?? 1) > DEVELOP_LAST_MOVE) return null;
   let c: Chess;
@@ -592,6 +596,23 @@ export function developOverGrab(fenBefore: string, san: string, before: readonly
       // worse than the developing move played.
       if (!m || !isGrab(m) || best - es(l) < INACCURACY_ES || seatCp(own, mover) - seatCp(l, mover) < 25) continue;
       return { played: 'develop', developSan: played.san, grabSan: m.san, costCp: Math.round(seatCp(own, mover) - seatCp(l, mover)), mover };
+    }
+    // THE PAWN CAN WAIT (mirror 1671V8LrEwk #21, castling a pawn up with
+    // …Nxd4 on offer): the grab is just as good as the move played, the mover
+    // is already ahead, and the engine's line after the move played answers
+    // their best reply with that same grab — it does not run away, so there
+    // is nothing to work out now.
+    if (seatCp(before[0], mover) < FIRST_AHEAD_CP || !after[0] || after[0].mate != null) return null;
+    for (const l of before) {
+      const m = moveOf(l);
+      if (!m || !isGrab(m) || best - es(l) >= SAME_CHOICE_ES) continue;
+      const g = uciOfMove(m);
+      if (after[0].moves[1] !== g) continue;
+      const probe = new Chess(fenBefore);
+      try { probe.move(san); probe.move({ from: after[0].moves[0].slice(0, 2), to: after[0].moves[0].slice(2, 4), promotion: after[0].moves[0][4] }); } catch { continue; }
+      const again = probe.moves({ verbose: true }).find((x) => uciOfMove(x) === g);
+      if (!again || again.captured !== 'p' || seatCp(after[0], mover) < FIRST_AHEAD_CP) continue;
+      return { played: 'first', developSan: played.san, grabSan: m.san, costCp: Math.round(seatCp(own, mover) - seatCp(l, mover)), mover };
     }
     return null;
   }

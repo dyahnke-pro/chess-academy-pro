@@ -5441,8 +5441,14 @@ export function renderSimplifyAhead(v: { mine: boolean; lead: number; leadWords:
 /** DEVELOPMENT BEFORE THE PAWN (`evalWords.developOverGrab`). `subject`
  *  names the move played; `develop` / `grab` come marked; `costWords` what
  *  the grab gives up. */
-export function renderDevelopOverGrab(v: { played: 'develop' | 'grab'; subject: string; develop: string; grab: string; costWords: string; mine: boolean }): string {
+export function renderDevelopOverGrab(v: { played: 'develop' | 'grab' | 'first'; subject: string; develop: string; grab: string; costWords: string; mine: boolean }): string {
   const k = stemKeyOf(`${v.develop}|${v.grab}`);
+  if (v.played === 'first') {
+    return rotateStem([
+      `${v.subject} keeps it simple: ${v.grab} is just as good, but that pawn is still there to take after their reply, so there is nothing to work out yet.`,
+      `The pawn can wait: ${v.grab} is just as good, but it is still on offer after their reply, so there is nothing to calculate yet.`,
+    ], k);
+  }
   if (v.played === 'develop') {
     return rotateStem([
       `${v.subject} gets on with development and leaves the pawn: ${v.grab} would grab it but costs ${v.costWords}.`,
