@@ -3486,6 +3486,14 @@ export function renderTakeBackDrop(d: DropRead, student: 'w' | 'b'): string {
   return closeSentence(`If ${other}${d.defence}, ${own}${d.capture}, and taking back with ${other}${d.takeBack} leaves ${unitWords(d.lost, student)} to ${own}${d.drop}`);
 }
 
+/** Why the dropped piece has no guard (`DropRead.cutOff`): its own minor
+ *  still at home beside it on the back rank. Null when there is no such cause. */
+export function renderDropCutOff(d: DropRead, student: 'w' | 'b'): string | null {
+  if (!d.cutOff) return null;
+  const owner = d.lost.color === student ? 'your' : 'their';
+  return `Nothing guards ${unitWords(d.lost, student)}: ${owner} ${STRIKE_PIECE[d.cutOff.piece]} on ${d.cutOff.square} is still at home, cutting it off along the back rank.`;
+}
+
 /** THE CAPTURE A LINE FORBIDS (`pinnedCaptures`, read by `lineTactics`): a
  *  pinned piece that cannot take, a capture that pins its own piece, a capture
  *  that opens a line onto a unit behind it. Said from the student's seat; the

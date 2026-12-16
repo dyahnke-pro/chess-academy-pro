@@ -632,7 +632,11 @@ function hasSafeStep(b: Chess, sq: Square, mover: Color): boolean {
  *  of theirs; their pawn move that guards it (`defence`) is met by the capture
  *  of the unit, and taking back with that pawn opens a line onto a loose piece
  *  of theirs worth three or more, which the mover then takes (`drop`). */
-export interface DropRead { defence: string; capture: string; takeBack: string; drop: string; lost: StrikeUnit; mover: Color }
+export interface DropRead { defence: string; capture: string; takeBack: string; drop: string; lost: StrikeUnit; mover: Color;
+  /** Why the lost piece has no guard: its own minor still on its starting
+   *  square, next along its back rank (6si_sctYAS0 #157, the bishop on c8
+   *  that leaves the rook on a8 unguarded), or null. */
+  cutOff: { piece: PieceSymbol; square: string } | null }
 export function takeBackDrops(fenBefore: string, san: string): DropRead[] {
   let b: Chess;
   let m: Move;
@@ -662,10 +666,26 @@ export function takeBackDrops(fenBefore: string, san: string): DropRead[] {
         && !guarded(b3, x.to, other(mover)) && lineThrough(x.from, x.to, d.from));
       const drop = drops.sort((x, y) => STRIKE_VALUE[y.captured as PieceSymbol] - STRIKE_VALUE[x.captured as PieceSymbol])[0];
       if (!drop) continue;
-      out.push({ defence: d.san, capture: cap.san, takeBack: tb.san, drop: drop.san, lost: { piece: drop.captured as PieceSymbol, square: drop.to, color: other(mover) }, mover });
+      out.push({ defence: d.san, capture: cap.san, takeBack: tb.san, drop: drop.san, lost: { piece: drop.captured as PieceSymbol, square: drop.to, color: other(mover) }, mover, cutOff: homeCutOff(b3, drop.to, other(mover)) });
     }
   }
   return out;
+}
+
+/** The first piece along the back rank from `sq` toward the centre, when it
+ *  is the side's own minor still on its starting square. */
+function homeCutOff(b: Chess, sq: string, side: Color): { piece: PieceSymbol; square: string } | null {
+  const back = side === 'w' ? '1' : '8';
+  if (sq[1] !== back) return null;
+  const HOME: Record<string, PieceSymbol> = { b: 'n', c: 'b', f: 'b', g: 'n' };
+  const step = sq[0] <= 'd' ? 1 : -1;
+  for (let f = sq.charCodeAt(0) + step; f >= 97 && f <= 104; f += step) {
+    const at = `${String.fromCharCode(f)}${back}`;
+    const p = b.get(at as Square);
+    if (!p) continue;
+    return p.color === side && HOME[at[0]] === p.type ? { piece: p.type, square: at } : null;
+  }
+  return null;
 }
 
 /** The read of one board: the move that reached it (`prior`, with the fan

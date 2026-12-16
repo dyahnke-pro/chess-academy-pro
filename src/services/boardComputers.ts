@@ -127,7 +127,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderTradeCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderTradeCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderDropCutOff, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
 import { boxedPiece } from './boxedPiece';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
@@ -10267,6 +10267,13 @@ export const BOARD_COMPUTERS = {
           const text = renderTakeBackDrop(d, ctx.student);
           out.push(fact({ key, claims: [key], text, proof: squaresProof(text, [d.lost.square]) ?? NO_PROOF.description, squares: [d.lost.square], stakes: null,
             seat: d.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
+          // Why the piece has no guard: its own minor still at home (#157).
+          const why = renderDropCutOff(d, ctx.student);
+          if (why && d.cutOff) {
+            const k2 = `drop-cut-off:${d.lost.square}:${d.cutOff.square}`;
+            out.push(fact({ key: k2, claims: [k2], text: why, proof: squaresProof(why, [d.lost.square, d.cutOff.square]) ?? NO_PROOF.description, squares: [d.lost.square, d.cutOff.square], stakes: null,
+              seat: d.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
+          }
         }
       }
       return out.length > 0 ? out : null;
