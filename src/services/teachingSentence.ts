@@ -4234,6 +4234,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const [x, y] = c.forked;
       return `${t.name} gives up the ${TRY_PIECE[c.gives.piece]} for ${tryUnit(c.for, student)}, and nothing else saves material: ${tryUnit(c.forker, student)} hits ${tryUnit(x, student)} and ${tryUnit(y, student)} at once, and no move saves both. The engine rates every other move at least ${worse} worse for ${mine ? 'you' : 'them'}, ${c.next} the next best.`;
     }
+    case 'gambit': {
+      const mine = t.mover === student;
+      const head = `${t.name} develops instead of taking back on ${c.pawn.square}: the line leaves ${mine ? 'you' : 'them'} a pawn down for quicker development, and the engine still has the game about level.`;
+      return c.recapture ? `${head} ${c.recapture} takes the pawn back at once and gives up that idea; the engine rates it the best move.` : head;
+    }
     case 'castle-waits': return `${t.name} keeps ${t.mover === student ? 'your' : 'their'} king in the centre for now: castling would still run into ${c.shot}.`;
     case 'fork-answered': return c.blockGuards
       ? `${t.name} does not hang ${tryUnit(c.piece, student)}: ${c.check} hits it with check, but ${c.reply} blocks the check and guards the ${TRY_PIECE[c.piece.piece]}.`

@@ -158,3 +158,16 @@ describe('a line board with no game history is not named by its last move', asyn
     expect(historyReachesBoard(['e4', 'e6'], 'rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2')).toBe(true);
   });
 });
+
+describe('a developing try that leaves the pawn: the gambit', () => {
+  // After …cxd4 (d18: Nxd4 -0.02, Bd3 -0.14, Qxd4 -0.22).
+  const FEN = 'rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5';
+  const reads = [r(-2, 'f3d4 g8e7 f2f4 b8c6'), r(-14, 'f1d3 g8e7 e1g1 e7c6 f1e1 b8d7 a2a3 a7a5'), r(-22, 'd1d4 b8c6 d4f4 g8e7')];
+  it('Bd3 gives the pawn for development; Nxd4 takes it back and is best', () => {
+    expect(said(FEN, reads, 'f1d3').join(' ')).toContain('Bd3 develops instead of taking back on d4: the line leaves you a pawn down for quicker development, and the engine still has the game about level. Nxd4 takes the pawn back at once and gives up that idea; the engine rates it the best move.');
+  });
+  it('control: Bd3 in a line that wins the pawn back is no gambit', () => {
+    const rr = [r(-2, 'f3d4 g8e7'), r(-14, 'f1d3 g8e7 f3d4 e7c6 d4c6 b7c6')];
+    expect(said(FEN, rr, 'f1d3').join(' ')).not.toContain('develops instead of taking back');
+  });
+});

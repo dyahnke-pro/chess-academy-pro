@@ -301,6 +301,11 @@ export type TryClaim =
    *  Greek gift), and the try leaves that shot standing: the king stays in
    *  the centre for now (…Bd7 against Bxh7+). */
   | { kind: 'castle-waits'; castle: string; shot: string }
+  /** A pawn of theirs on `pawn` could be taken back now; the try develops a
+   *  piece instead, the line leaves the mover a pawn down, and the engine
+   *  still has the game level (`moverCp` within half a pawn): a gambit.
+   *  `recapture`: the taking-back move the engine rates best, said beside. */
+  | { kind: 'gambit'; pawn: TryUnit; recapture: string | null }
   | { kind: 'fork-answered'; check: string; piece: TryUnit; reply: string;
     /** The reply steps between the checker and the king and itself guards
      *  the piece. */
@@ -1760,6 +1765,27 @@ function forkAnsweredRead(fen: string, m: Move): TryClaim | null {
   return { kind: 'fork-answered', check: dotted(f.check, other(m.color)), piece: { piece: f.piece.piece, square: f.piece.square, color: f.piece.color }, reply: dotted(f.reply, m.color), blockGuards };
 }
 
+/** THE GAMBIT A TRY MAKES: a pawn of theirs stands where the mover could take
+ *  it now, the try is a quiet developing move (a knight or bishop off its home
+ *  rank), the try's line never wins the pawn back (the mover ends a pawn
+ *  down on material), and the engine keeps the game level for the mover. */
+function gambitRead(fen: string, m: Move, w: LineWalk, moverCp: number, best: WeighRead, legal: Map<string, Move>): TryClaim | null {
+  if (m.captured || !'nb'.includes(m.piece) || m.from[1] !== (m.color === 'w' ? '1' : '8')) return null;
+  if (Math.abs(moverCp) > 50) return null;
+  const b = boardOf(fen);
+  if (!b) return null;
+  const them = other(m.color);
+  const pawnCaps = b.moves({ verbose: true }).filter((x) => x.captured === 'p' && legalSeeGainFor(fen, x.to as Square, m.color) >= 1);
+  if (!pawnCaps.length) return null;
+  const sq = pawnCaps[0].to as Square;
+  const end = w.boards[w.boards.length - 1];
+  const bal = (f: string): number => sideMaterial(f, m.color) - sideMaterial(f, them);
+  if (bal(fen) > -1 || bal(end.fen()) > bal(fen)) return null;
+  const bm = legal.get(best.moves[0]);
+  const recapture = bm && bm.to === sq && bm.captured ? dotted(bm.san, m.color) : null;
+  return { kind: 'gambit', pawn: { piece: 'p', square: sq, color: them }, recapture };
+}
+
 /** Castling among the reads is a mistake (a pawn or more) and the engine's
  *  answer takes a shield pawn with check. */
 function castleShotOf(fen: string, uniq: readonly WeighRead[], best: WeighRead, mover: Color, legal: Map<string, Move>): { castle: string; shot: string; uci: string; sq: Square } | null {
@@ -2101,6 +2127,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'pin-loose': return [c.pinned.square, c.behind.square];
     case 'fork-answered': return [c.piece.square];
     case 'castle-waits': return [];
+    case 'gambit': return [c.pawn.square];
     case 'back-piece': return [c.back.square, c.front.square];
     case 'take-opens-line': return [c.slider.square, c.target.square];
     case 'compare': return c.mode === 'max-back' && c.lost ? [c.lost.square] : [];
@@ -2439,6 +2466,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
+    if (cost < 60) { const gb = gambitRead(args.fen, m, w, seatCp(read, mover), best, legal); if (gb) push(m, gb, null, 0, read); }
     if (cost < 60 && castleShot && m.piece !== 'k' && !m.flags.includes('k') && !m.flags.includes('q') && castleShotStands(args.fen, m, castleShot)) push(m, { kind: 'castle-waits', castle: castleShot.castle, shot: castleShot.shot }, null, 0, read);
     if (!isBest && cost >= 100 && m.piece === 'p' && !m.captured) {
       const dh = dropsHitRead(args.fen, m, best);
