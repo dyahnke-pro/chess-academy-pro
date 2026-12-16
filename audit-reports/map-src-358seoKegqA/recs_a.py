@@ -27,7 +27,7 @@ r(25,'9',"The point of the check and retreat was only to force Black's bishop to
 r(26,'9',"On d7 the bishop is awkward: it blocks Black's queen from the centre along the d-file.",'s',facts='bBd7 bQd8')
 r(27,'9',"It also takes d7 away from Black's knight on b8, so it is simply on a poor square.",'s',facts='bBd7 bNb8')
 r(28,'9||Bf5',"That is why experienced Scandinavian players often move this bishop on to f5.",'o',facts='bBd7 -e6 -f5',note="The caption runs straight on into the next game move, …c5; the gold took c5 as a second square for the bishop")
-r(29,'9||c5',"…c5 is new to him, but sensible: it attacks White's d4 pawn.",'o',facts='wPd4',why=True,note="His reason, the threat on d4, is spelled out in #30")
+r(29,'9||c5',"…c5 is new to him, but sensible: it challenges White's centre.",'o',facts='wPd4',why=True,note="His reason, the threat on d4, is spelled out in #30")
 r(30,'10||dxc5|Qa5+',"If White takes on c5, Black checks from a5 and takes the pawn back, fighting for the centre.",'o',facts='V:Bd2,Qxc5')
 r(31,'10',"White can meet …c5 by ignoring it and developing, but he does not want to give up the d4 pawn without a fight.",'s',facts='wPd4 bPc5')
 r(32,'G:10||c4|Nf6 d5',"As in a similar Alapin Sicilian idea, White pushes c4 and then advances the d-pawn to d5.",'s',facts='wPd4')

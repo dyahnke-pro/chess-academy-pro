@@ -3,7 +3,7 @@
  "title": "Settle for a Draw!?! | Scandinavian Defense | GM Naroditsky’s Theory Speed Run",
  "seat": "white",
  "ideas": 357,
- "generatedAt": "2026-12-15 00:36 UTC",
+ "generatedAt": "2026-12-15 00:37 UTC",
  "counts": {
   "mapped": 234,
   "set-aside": 123,
@@ -1079,7 +1079,7 @@
    "id": 29,
    "t": 182.6,
    "link": "https://youtu.be/358seoKegqA?t=182",
-   "gist": "…c5 is new to him, but sensible: it attacks White's d4 pawn.",
+   "gist": "…c5 is new to him, but sensible: it challenges White's centre.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -4012,10 +4012,6 @@
     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
     "move": "Bf1",
     "moveIsGameMove": true,
-    "then": [
-     "Ne4",
-     "Bg2"
-    ],
     "ply": 33,
     "fenPly": 32,
     "from": {
@@ -4027,14 +4023,12 @@
    },
    "whose": "student",
    "evidenceKind": "words+game-order",
-   "inferredMoves": [
-    "…Ne4 is a filler Black move to show the bishop reaching g2 the next move; he names only the route"
-   ],
    "checks": [
     "-g2",
-    "wPg3"
+    "wPg3",
+    "N:Bg2"
    ],
-   "evidence": "live game; chunk c010 — no screen read at 653.2s (entry i=48): the source timeline shows ply 32 but that board was recovered from move order and lags behind the game, so the board here is fixed by the moves he names, in game order. checked by code: Bf1 is legal on the board and is the game move (ply 33); the continuation Ne4 Bg2 is legal move by move; g2 is empty; White pawn on g3",
+   "evidence": "live game; chunk c010 — no screen read at 653.2s (entry i=48): the source timeline shows ply 32 but that board was recovered from move order and lags behind the game, so the board here is fixed by the moves he names, in game order. checked by code: Bf1 is legal on the board and is the game move (ply 33); g2 is empty; White pawn on g3; if it were the other side's move, Bg2 is legal",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -7385,7 +7379,7 @@
    "id": 201,
    "t": 1464.2,
    "link": "https://youtu.be/358seoKegqA?t=1464",
-   "gist": "Some would choose the rook capture, drawn by the check on e8.",
+   "gist": "Some would choose the rook capture, which also hits Black's queen and looks toward a check on e8.",
    "kind": "practical",
    "board": {
     "kind": "game",
@@ -7403,7 +7397,11 @@
    },
    "whose": "student",
    "evidenceKind": "words+game-order",
-   "evidence": "live game; chunk c022 — no screen read at 1423.8s (entry i=97): the source timeline shows ply 73 but that board was recovered from move order and lags behind the game, so the board here is fixed by the moves he names, in game order. checked by code: Rxe4 is legal on the board. His objection is #202-#203",
+   "checks": [
+    "bQe6",
+    "-e5"
+   ],
+   "evidence": "live game; chunk c022 — no screen read at 1423.8s (entry i=97): the source timeline shows ply 73 but that board was recovered from move order and lags behind the game, so the board here is fixed by the moves he names, in game order. checked by code: Rxe4 is legal on the board; Black queen on e6; e5 is empty. His objection is #202-#203",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -11469,7 +11467,7 @@
    "id": 320,
    "t": 2688.3,
    "link": "https://youtu.be/358seoKegqA?t=2688",
-   "gist": "He had to find b4: after …Ra4 the rook steps to f4 with check and then takes on a5, and everything liquidates to a draw.",
+   "gist": "He had to find b4: after …Ra4 the rook steps to f4 with check, then the b-pawn takes on a5, and everything liquidates to a draw.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -11518,7 +11516,7 @@
    "id": 321,
    "t": 2688.3,
    "link": "https://youtu.be/358seoKegqA?t=2688",
-   "gist": "What he forgot: the rook can go to a defended square with check before taking on a5.",
+   "gist": "What he forgot: the rook can step to a defended square with check before the pawn takes on a5.",
    "kind": "tactic-missed",
    "board": {
     "kind": "game",
@@ -12133,6 +12131,9 @@
    },
    "whose": "both",
    "evidenceKind": "words+replay",
+   "inferredMoves": [
+    "Black's …a4 before the capture is not named; it is the engine's choice and the move that makes …Rxb3+ work in #339"
+   ],
    "evidence": "post-game review, chunk c045; no screen read exists for the review (the chunks hold only the final position after the game), so the board is rebuilt from the moves he names and replayed. checked by code: Rxb7+ is legal on the board",
    "continues": 336,
    "status": "mapped",
@@ -12176,6 +12177,9 @@
    },
    "whose": "opponent",
    "evidenceKind": "words+replay",
+   "inferredMoves": [
+    "…a4 and the recaptures Rxb3 axb3 are not named; …a4 is the engine's first choice (−2.80) and his words (a forced rook trade, then the pawn runs) fit the recaptures"
+   ],
    "evidence": "post-game review, chunk c045; no screen read exists for the review (the chunks hold only the final position after the game), so the board is rebuilt from the moves he names and replayed. checked by code: Rxb3+ is legal on the board; the continuation Rxb3 axb3 is legal move by move. Engine d18 after Rd6 …Ra3 Rb6: …a4 −2.80",
    "continues": 338,
    "status": "mapped",
