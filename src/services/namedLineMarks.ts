@@ -39,7 +39,10 @@ export function namedLineMarks(
       return a && c.fen ? [{ a, move: { from: c.from, to: c.to, fen: c.fen } }] : [];
     });
     // A line drawn only in part would show moves out of order: all or nothing.
-    if (drawn.length === l.plies.length && drawn.length >= 2) lines.push({ arrows: drawn.map((d) => d.a), moves: drawn.map((d) => d.move), said: l.said });
+    // One ply is a line too when it is played on another board than the one
+    // shown (the alternative whose piece has since moved).
+    const another = drawn.length === 1 && drawn[0].move.fen.split(' ')[0] !== fenAfter.split(' ')[0];
+    if (drawn.length === l.plies.length && (drawn.length >= 2 || another)) lines.push({ arrows: drawn.map((d) => d.a), moves: drawn.map((d) => d.move), said: l.said });
   }
   return { arrows, lines };
 }

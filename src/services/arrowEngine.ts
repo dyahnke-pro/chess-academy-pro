@@ -144,8 +144,11 @@ const NON_MOVE_PHRASE_PRECEDERS = new Set([
   'off', 'onto', 'into', 'past',
 ]);
 
-/** The direction words of the list above, which precede a piece's move too. */
-const DIRECTION_PRECEDERS = new Set(['off', 'onto', 'into', 'past']);
+/** The direction words of the list above, which precede a piece's move too:
+ *  "…Ke7 runs into Ng5+", and a move weighed against another, "gives up two
+ *  pawns next to Rxh6" (mirror-key marks 2026-12-16: the better move it was
+ *  weighed against went unarrowed). A bare square after them is a square. */
+const DIRECTION_PRECEDERS = new Set(['off', 'onto', 'into', 'past', 'to']);
 
 /** Strip `[BOARD: ...]` directives so the SAN scan doesn't match the
  *  coordinates inside an arrow marker (and so we can re-derive arrows

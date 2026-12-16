@@ -1,0 +1,6 @@
+04:13 #marks-41 cause: the alternative from the board before whose piece has since moved (same pawn) was dropped, not drawn on its own board | FIXED | learnBoardTeaching.namedMarks + namedLineMarks (one-ply line on the board before) | e4e5 arrowed on the board before
+04:13 #marks-61 cause: a piece move after "to" ("next to Rxh6") was read as a square reference | FIXED | arrowEngine DIRECTION_PRECEDERS += to | g6h6 arrowed
+04:13 #marks-28 cause: a sentence whose first move no board here can play did not go on from the last sentence's move (f4), so the line lost exf4/gxf4/Qxe3 | FIXED | learnBoardTeaching.namedMarks lastChain | line f4 exf4 gxf4 f5 exf5 Qxe3 fxg6, each ply on its own board
+04:13 #marks-17/25/31 cause: checker read the played move as subject as a square to light; the review board lights its from/to (CoachGameReview highlightSquares) | FIXED (checker) | check-marks.ts | -
+04:13 #item5 cause: crippled-wing fact carried the space verdict as a second idea | FIXED | boardComputers harmlessWeakPawns row: space-no-edge is its own fact | first fact = the two wing sentences
+04:24 re-record marks-key2-b12.jsonl (full walk, mirror key): before 67 fails (53 hl-unnamed, 4 move-no-arrow, 3 square-not-lit, 7 unresolved) -> after 60 (53 hl-unnamed, 7 unresolved); 0 move-no-arrow, 0 square-not-lit | check marks-check-key2-b12.json

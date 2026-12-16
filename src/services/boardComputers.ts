@@ -9300,12 +9300,18 @@ export const BOARD_COMPUTERS = {
       if (w) {
         const mine = w.side === student;
         const wingText = renderCrippledWing({ mine, wing: w.wing, pawns: w.pawns, doubled: w.doubled, theirs: w.theirs.length, files: w.files, boardKey: fen });
-        // The lesson the board draws from it, said after the fact it rests on.
-        const lesson = spaceWithoutPlay(fen, w, student, best);
-        const text = lesson ? `${wingText} ${lesson}` : wingText;
         const key = `crippled-wing:${w.side}:${w.wing}`;
-        out.push(fact({ key, claims: [key, `weak-pawns:${w.side}:${w.doubled}`], text, proof: squaresProof(text, w.pawns) ?? NO_PROOF.description, squares: [...w.pawns], stakes: null,
+        out.push(fact({ key, claims: [key, `weak-pawns:${w.side}:${w.doubled}`], text: wingText, proof: squaresProof(wingText, w.pawns) ?? NO_PROOF.description, squares: [...w.pawns], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+        // The lesson the board draws from it — space with no plan to use it is
+        // no edge — is ONE IDEA, its own fact after the one it rests on, so the
+        // decider can say the wing without it (one idea a fact).
+        const lesson = spaceWithoutPlay(fen, w, student, best);
+        if (lesson) {
+          const sk = `space-no-edge:${w.side}:${w.wing}`;
+          out.push(fact({ key: sk, claims: [sk], text: lesson, proof: NO_PROOF.description, squares: [], stakes: null,
+            seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+        }
       }
       return out.length ? out : null;
     }),
