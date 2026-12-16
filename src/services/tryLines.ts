@@ -1903,7 +1903,12 @@ function verdictBand(cost: number, isBest: boolean, sameStanding = false, decide
   // BOTH MOVES DECIDE THE GAME (OMpuTbOzyoc#158, "the move to play is Nf6"):
   // Nf6+ at +9.6 beside Rxc7 at +10.2 (depth 18) is not "a little less" —
   // the expected-score gap is nil, so it is said as winning just as surely.
-  if (decided && cost >= PLAYABLE_CP) return 'decides';
+  // …and from the close bar up (mirror 6si #2: Re1 +3.05 "a little below"
+  // Ba3 +3.39 at depth 12; at depth 18 Re1 +3.99 leads Ba3 +3.02): between two
+  // winning moves a third of a pawn is inside the read's own noise and weighs
+  // nothing in expected score, so "a little below" is a claim the read cannot
+  // carry. Both decide.
+  if (decided && cost >= CLOSE_CP) return 'decides';
   if (cost < CLOSE_CP) return 'close';
   if (cost < PLAYABLE_CP) return 'playable';
   if (cost < WORSE_CP) return sameStanding ? 'viable' : 'worse';

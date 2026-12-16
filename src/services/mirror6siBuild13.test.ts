@@ -150,3 +150,19 @@ describe('#3 a best move four centipawns clear is not "the engine\'s own choice"
     expect(t).toContain('Qxd4 is one of the engine\'s top moves here, with Nxd4 just as good, and the game stays about level.');
   });
 });
+
+describe('#2 between two winning moves a third of a pawn is not "a little below"', () => {
+  const said = (fen: string, lines: Array<[number, string[]]>): string[] =>
+    tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null })
+      .map((t) => renderTryLine(t, 'w', 1)).filter((x): x is string => !!x);
+  const FEN = 'r3k2r/p3b1pp/4Qn2/8/2pq4/8/2P2PPP/RNB2RK1 w kq - 1 17';
+  it('Re1 +3.05 beside Ba3 +3.39: Re1 decides as surely', () => {
+    const t = said(FEN, [[339, ['c1a3', 'd4d7']], [332, ['a1a5', 'd4d7']], [305, ['f1e1', 'd4d7', 'e6c4']]]);
+    expect(t.some((x) => /Re1 is playable/.test(x))).toBe(false);
+    expect(t.some((x) => /Re1 decides the game as surely as Ba3/.test(x))).toBe(true);
+  });
+  it('control: on a level board the same gap is still "a little below"', () => {
+    const t = said(FEN, [[39, ['c1a3', 'd4d7']], [32, ['a1a5', 'd4d7']], [5, ['f1e1', 'd4d7', 'e6c4']]]);
+    expect(t.some((x) => /Re1 is playable, a little below Ba3/.test(x))).toBe(true);
+  });
+});
