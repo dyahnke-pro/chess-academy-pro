@@ -1,0 +1,1 @@
+20:36 #117 cause: the kick read never looked at the kicked knight's retreat squares | FIXED | moveFundamentals (tempo, blockedRetreatWords) | Your b6 kicks their knight off c5, gaining time, and its retreat to d3 is blocked by their own queen. (sample r3: 3 fires / 4738 pawn moves, all true)
