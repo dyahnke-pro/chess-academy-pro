@@ -4073,6 +4073,16 @@ function tryStanding(cp: number | null, mate: number | null, student: 'w' | 'b')
   return `and ${who} stay winning`;
 }
 
+/** Where a mistake leaves the game, from the student's seat (White's cp). */
+function tryStandingAfter(cp: number | null, mate: number | null, student: 'w' | 'b'): string {
+  if (mate !== null) return (mate > 0) === (student === 'w') ? 'After it, you have a forced mate.' : 'After it, they have a forced mate.';
+  if (cp === null) return '';
+  const mine = student === 'w' ? cp : -cp;
+  if (Math.abs(mine) < 40) return 'After it, the game is about level.';
+  const who = mine > 0 ? 'you are' : 'they are';
+  return `After it, ${who} ${Math.abs(mine) < 120 ? 'a little better' : Math.abs(mine) < 300 ? 'clearly better' : 'winning'}.`;
+}
+
 /** The verdict clause ("…h6 is about as good as …Qc7, and the game stays level."). */
 function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
   if (t.claim.kind !== 'verdict') return null;
@@ -4093,7 +4103,10 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
       const c = t.costCp;
       const price = c >= 900 ? `${t.name} loses by force` : c >= 250 ? `the engine rates ${t.name} far worse` : `the engine rates ${t.name} ${c < 75 ? 'about half a pawn' : c < 125 ? 'about a pawn' : c < 175 ? 'about a pawn and a half' : 'about two pawns'} worse`;
       const why = t.claim.reply ? ` The answer is ${t.claim.reply}, and ${price}.` : '';
-      return `${t.name} is a real mistake: the engine prefers ${t.bestName}.${why}`;
+      // WHERE THE MISTAKE LEAVES THE GAME (Danya v4 …c5 c4: "still miserable"):
+      // the standing after it, said as it is, never "stay".
+      const after = tryStandingAfter(t.claim.cp, t.claim.mate, student);
+      return `${t.name} is a real mistake: the engine prefers ${t.bestName}.${why}${after ? ` ${after}` : ''}`;
     }
   }
   return null;
