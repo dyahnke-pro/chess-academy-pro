@@ -40,6 +40,7 @@ import { leadUpWords } from './exchangeLedger';
 /** A point count as pawns, only where the board has no pieces to name. */
 const pawnsWords = (n: number): string => (n === 1 ? 'a pawn' : `${n} pawns' worth`);
 import { legalSeeGainFor, bestCaptureGainFor, asIfToMove } from './positionReadingService';
+import { pawnGuardPlan } from './planIdeas';
 import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
 import { mastersMovesSync, respectedMasterMove } from './masterPlayLookup';
@@ -197,7 +198,12 @@ export type HabitMoment =
    *  "develop, then h3 and a4 to take their ideas away"): the student's moves
    *  this game, the move played included, that took a pin, kick or fork of
    *  theirs away — two or more. */
-  | { kind: 'opening-recap'; seat: 'student'; stops: ReadonlyArray<{ san: string; stops: string; now: boolean }> }
+  | { kind: 'opening-recap'; seat: 'student'; stops: ReadonlyArray<{ san: string; stops: string; now: boolean }>;
+      /** The plan the recap hands on (Danya v4 game 0: "and secure d4 with
+       *  c3"): the student's central pawn, hit hard with no pawn guard, and
+       *  the push that gives it one (`pawnGuardPlan`, on the board after the
+       *  move); the minor that must step off first. Null when none. */
+      guard: { pawn: string; move: string; blocker: { piece: string; square: string } | null } | null }
   /** A pawn break after which the engine's line is a run of trades: at
    *  least four captures in its first six moves, material level at the end
    *  and the score level. `line` is the run, dotted; `off` what each side
@@ -1325,7 +1331,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     } catch { stops.length = 0; }
     if (!mv.captured) { const st = stopOf(i.fenBefore, i.san); if (st) stops.push({ san: mv.san, stops: st, now: true }); }
     if (first || (rawFiring() && brk)) out.push({ kind: 'development-done', seat: 'student', first, brk });
-    if (first && stops.length >= 2) out.push({ kind: 'opening-recap', seat: 'student', stops });
+    if (first && stops.length >= 2) out.push({ kind: 'opening-recap', seat: 'student', stops, guard: pawnGuardPlan(fenAfter, i.student, []) });
   }
   if (!mine && i.after[0]) {
     const t = attackerTrade(i.fenBefore, i.san, i.after[0].moves, i.student);

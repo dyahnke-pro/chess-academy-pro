@@ -4887,7 +4887,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'opening-recap': {
       const past = m.stops.filter((x) => !x.now).map((x) => `${x.san} took ${x.stops} away`);
       const now = m.stops.find((x) => x.now);
-      return `With development done, look back at the opening: ${andList(past)}${now ? `, and ${san} takes ${now.stops} away now` : ''}. Quiet moves that take their ideas away are a plan too.`;
+      const next = m.guard
+        ? ` Next, your pawn on ${m.guard.pawn} wants a pawn guard: ${m.guard.blocker ? `once your ${PIECE_NAMES[m.guard.blocker.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${m.guard.blocker.square} moves, ` : ''}${m.guard.move} secures it.`
+        : '';
+      return `With development done, look back at the opening: ${andList(past)}${now ? `, and ${san} takes ${now.stops} away now` : ''}. Quiet moves that take their ideas away are a plan too.${next}`;
     }
     case 'development-done': {
       const head = 'Your development is done: every minor piece is out and your king is castled.';
