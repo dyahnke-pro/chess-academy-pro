@@ -72,6 +72,7 @@ export const FUNDAMENTAL_IDEA: Record<MoveFundamentalId, IdeaKind> = {
   'queen-off-file': 'file',
   'pile-on-pin': 'pressure',
   'remove-guard': 'tactic',
+  'pawn-job': 'prepare',
 };
 
 /** The claim an idea makes on its squares — the say-once key. */

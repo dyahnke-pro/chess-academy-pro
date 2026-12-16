@@ -109,7 +109,9 @@ export type MoveFundamentalId =
    *  of a piece of theirs, and the computer proved every answer loses a piece.
    *  The positive half of `missed-guard-removal`; one computer
    *  (`guardRemoval`) for both. */
-  | 'remove-guard';
+  | 'remove-guard'
+  /** A pawn that takes back toward the centre and can back a centre pawn next (`c4` after `bxc3`). */
+  | 'pawn-job';
 
 /** Which review facet family each fundamental RESTATES, when it does — the
  *  join that lets the door see two lanes saying one thing (review walk 2065,
@@ -149,6 +151,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   'queen-off-file': null,
   'pile-on-pin': null,
   'remove-guard': null,
+  'pawn-job': null,
 };
 
 export interface MoveFundamental {
@@ -260,6 +263,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   // Taking or chasing a lone guard is the move whose absence files
   // `missed-guard-removal` under your guard removal.
   'remove-guard': 'missed-your-guard-removal',
+  'pawn-job': null,
   'rook-behind-pawn': 'passive-rook',
   // Opening the file with the queens facing hands them the trade — the break
   // came too early.
@@ -1723,7 +1727,7 @@ function openingIdeas(
     const backed = free ? pawnAttackSquares(push, mover).find((sq) => { const q = after.get(sq as Square); return !!q && q.type === 'p' && q.color === mover && relRank(sq, mover) >= 5 && sq[0] >= 'c' && sq[0] <= 'f'; }) : undefined;
     if (backed) {
       out.push({
-        id: 'center',
+        id: 'pawn-job',
         weight: 52,
         led: `puts a pawn on ${mv.to} with a job of its own: ${push} next would back your pawn on ${backed}`,
         selfContained: `puts a pawn on ${mv.to} with a job of its own: ${push} next would back the pawn on ${backed}`,
@@ -1948,6 +1952,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   'queen-off-file': null,
   'pile-on-pin': 'a pinned piece cannot step away, so a second attacker usually wins it',
   'remove-guard': 'a piece with one guard is only as safe as that guard',
+  'pawn-job': 'a pawn that takes back toward the centre can back the centre a move later',
   'king-activity': null,
   promotion: null,
   'passed-pawn': null,
@@ -2031,6 +2036,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   'queen-off-file': false,
   'pile-on-pin': false,
   'remove-guard': false,
+  'pawn-job': false,
   'king-activity': false,
   promotion: false,
   'passed-pawn': false,
@@ -2121,6 +2127,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   // A pile-on is a consequence the opponent must answer — it teaches each time.
   'pile-on-pin': true,
   'remove-guard': true,
+  'pawn-job': true,
   'king-activity': false,
   promotion: false,
   'passed-pawn': false,
@@ -2177,6 +2184,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   // staple), said once a game like the rest.
   'pile-on-pin': true,
   'remove-guard': true,
+  'pawn-job': true,
 };
 
 /** The first opening principle this move follows that has not been taught
