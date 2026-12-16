@@ -500,7 +500,15 @@ function kickRouteLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLes
     if (r.from !== hit || r.captured) continue;
     const d = new Chess(x.fen()); d.move(r.san);
     if (pawnHits(d, r.to as Square) || legalSeeGainFor(d.fen(), r.to as Square, owner) > 0) continue;
-    const reaches = knightFrom(r.to).filter((t) => t !== hit && dist(t, king) <= 2 && !pawnHits(d, t) && (!d.get(t) || d.get(t)!.color === owner));
+    // A square it can stand on: no pawn of theirs hits it, and no piece wins it
+    // there either (Danya v4 26ZX 9…d5: e6 from c5 is the bishop on c8's).
+    const safeOn = (t: Square): boolean => {
+      const e = asSide(d.fen(), foe);
+      if (!e) return false;
+      try { e.move({ from: r.to, to: t }); } catch { return false; }
+      return legalSeeGainFor(e.fen(), t, owner) <= 0;
+    };
+    const reaches = knightFrom(r.to).filter((t) => t !== hit && dist(t, king) <= 2 && !pawnHits(d, t) && (!d.get(t) || d.get(t)!.color === owner) && safeOn(t));
     if (reaches.length && (!best || reaches.length > best.reaches.length)) best = { via: r.to as Square, reaches };
   }
   if (!best) return null;
