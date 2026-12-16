@@ -155,7 +155,7 @@ export type TryClaim =
   /** A piece steps off `square`, next to its own king, and the king could legally go there at once — but in the
    *  engine's line the mover's very next move puts the same piece back on `square` (after `reply`): the flight
    *  square is never used (mirror #124: Rhg1 "so the king gets a way out", and the rook returns to h1). */
-  | { kind: 'flight-unused'; square: Square; piece: PieceSymbol; reply: string; back: string }
+  | { kind: 'flight-unused'; square: Square; piece: PieceSymbol; reply: string; back: string; /** mirror build 8c (-FRuD #124): `back` puts the rook straight back, or `king` = the king steps to another square while the freed one stays open. */ how: 'back' | 'king' }
   /** After the line has won `gainer` material and the other side has replied, a second capture of the gainer's
    *  (`capture`, of `unit`) wins `gain` more by the exchange count, on that board and still two moves later in the
    *  line; the engine's line plays `first` instead (mirror #183: the knight falls and Qxf8+ stays in reserve). */
@@ -1603,12 +1603,18 @@ function flightUnusedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   // A ROOK only: a queen, bishop or knight leaving its square beside the king is development, and "frees the
   // square for the king" would name a motive the move never had (…Qc7 and …Qd8, read in the firing scan).
   if (!r || !back || t.piece !== 'r' || t.captured || /[+#]/.test(t.san)) return null;
-  if (back.piece !== t.piece || back.from !== t.to || back.to !== t.from || back.captured) return null;
   const king = kingOf(w.boards[0], t.color);
   if (!king || !nextTo(king, t.from) || w.boards[0].isCheck()) return null;
+  // The mover's next move: the rook straight back, or the king stepping to a
+  // different square while the freed one is still a legal step for it.
+  const rookBack = back.piece === t.piece && back.from === t.to && back.to === t.from && !back.captured;
+  const kingElsewhere = back.piece === 'k' && back.from === king && back.to !== t.from && !back.captured && !back.san.startsWith('O-O');
+  if (!rookBack && !kingElsewhere) return null;
   const asMover = asTurn(w.boards[1], t.color);
   if (!asMover || !asMover.moves({ verbose: true, square: king }).some((x) => x.to === t.from)) return null;
-  return { claim: { kind: 'flight-unused', square: t.from as Square, piece: t.piece, reply: dotted(r.san, r.color), back: dotted(back.san, back.color) }, at: 2 };
+  // The king going elsewhere is a choice only when the freed square is still a legal step on the board where it moves.
+  if (kingElsewhere && !(w.boards[2]?.moves({ verbose: true, square: king }) ?? []).some((x) => x.to === t.from)) return null;
+  return { claim: { kind: 'flight-unused', square: t.from as Square, piece: t.piece, reply: dotted(r.san, r.color), back: dotted(back.san, back.color), how: rookBack ? 'back' : 'king' }, at: 2 };
 }
 
 /** A second capture left in reserve after a line that already won material. */
