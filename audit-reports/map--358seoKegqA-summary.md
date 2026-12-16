@@ -1,23 +1,24 @@
-# Map of 358seoKegqA — summary (2026-12-15, UTC)
+# Map of 358seoKegqA: summary (2026-12-16, UTC; refreshed to the current method)
 
-Video: *Settle for a Draw!?! | Scandinavian Defense* (theory speedrun). He is White. One game, 136 plies, drawn; then a post-game review (t ≥ 2025 s) that is half engine review, half a talk about suspicion of cheating.
+Video: the Scandinavian theory speedrun (on David's theory playlist; title in map.json). He is White. One game, 136 plies, drawn (clocks.json index 0, bench r4, chess.com 76621176643); then a post-game review (t ≥ 2025 s), half engine review, half a talk about suspected cheating.
 
-Map: `audit-reports/map--358seoKegqA.json` (357 records, ids 0–356, one per idea of the gold list). Sources and checker: `audit-reports/map-src-358seoKegqA/` (`recs_a..d.py` hold every record, `build.py` replays and proves them, `selfcheck.py` replays the finished map from the game record alone, `qg.py` is the six-word guard). Human lines: `audit-reports/human-lines-map--358seoKegqA.jsonl` (18).
+Map: `audit-reports/map--358seoKegqA.json`, 358 records (ids 0–356 are the gold ideas in order; #357 is an idea the gold lacks, marked `added`). Sources: `audit-reports/map-src-358seoKegqA/` (the 2026-12-15 build, `recs_a..d.py`) and `map-src-358seoKegqA/v2/` (this refresh: `map-v1.json` the old map, `recs_e.py` the re-mapped set-asides and the what-if, `upgrade.py`, `eng18.py` + `eng18.jsonl` Stockfish depth 18 multipv 3 on every record board, `engnotes_e.py`, `selfcheck.py`). Human lines: `human-lines-map--358seoKegqA.jsonl` (18).
 
 ## Counts
 
-- **Mapped (board proven): 234** — game boards 194, line boards 14, general ideas tied to the board he says them on 26. (As in video 1, a try played from a game board stays a *game* board with `move`/`then`; *line* means the board itself is off the game.)
-- **Set aside: 123** — judgement 46, remark 32, off-board: people 24, not-chess 8, off-board: clock 7, off-board: opponent-tendency 6. Most of the off-board ones are the review's cheating discussion (#257–#273, #332–#335, #342–#344, #352–#356).
-- **Unmapped: 0.** Every idea is mapped or set aside with its reason, so by the map's own rules the video is **100% mapped: 357 of 357**. The interpretations to look at first are listed below; none of them is a guess between two boards, but they rest on my reading of a garbled caption or on a move he implies.
-- 84 records are marked `continues`.
-- 30 mapped ideas carry `hasWhy: false` (he gives no reason there, or the reason comes in a later record named in the note): #13, #16, #17, #59, #61, #77, #78, #80, #82, #101, #105, #121, #141, #179, #204, #208, #216, #220, #225, #226, #228, #231, #232, #238, #246, #283, #294, #300, #308, #319.
+- **Mapped (board proven): 260.** By board kind: game 186, line 45, general 28, what-if 1.
+- **Set aside: 98.** off-board: people 24, judgement 31, remark 23, not-chess 7, off-board: clock 7, off-board: opponent tendency 6 (the old detailed reason is kept in `whyDetail`).
+- **Unmapped: 0. 100% mapped: 358 of 358.**
+- **Screen-confirmed: 45 of 260** mapped boards (#2, #5, #6, #7, #8, #13, #14, #15, #16, #17, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #38, #40, #41, #42, #43, #44, #46, #47, #54, #56, #57, #59, #60, #61, #62, #64, #65, #66, #67, #166). Words+game-order 152, words+replay 63.
+- **hasWhy:false: 46.** Whose (mapped): student 167, opponent 87, both 6. 87 records are marked `continues`.
+- **Engine:** every mapped record carries an `engine` note at depth 18 (auto from eng18.jsonl, hand-written for the re-mapped ones); `checkerFlag` on 11.
 
-## How sure the boards are — the source timeline drifts
+## What changed from the 2026-12-15 map
 
-- **t ≤ 484 s (58 mapped):** the bank boards are real screen reads; each idea sits on the board on screen or on a line from it (`screen+words`). At t = 420–474 he had rewound the screen to the board after d5 (ply 13) to point at the d5 pawn; the bishop discussion there (#71–#77) is on the game board after castling (ply 22), noted on #71.
-- **t ≥ 484.6 s (119 mapped, `words+game-order`):** the bank marks every later board `recovered` (inferred from move order at caption times, not read off the screen), and it **lags the game**: about 1 ply at t≈800, 5 by t≈1170, about 16 plies at the end (the game ends near t≈2030 while the bank says ply 120). So these boards are fixed by the moves he names, matched to the game order, and the screen ply is not used. Example that settles the direction of the drift: at t≈1166 he analyses "Kg2, then …e3" — only legal-and-meaningful after …Qe6+ (ply 62), while the bank shows ply 57.
-- **Review (57 mapped, `words+replay`):** no screen read exists; boards are rebuilt from the moves he names and replayed. Engine checks (local Stockfish, depth 16–18) were run on every review board where he cites the engine.
-- **Moves he implies but does not name (`inferredMoves`, 7 records):** #39 (Nc3 as the block to …Qa5+), #134 (the bishop recapture on e4 in the threat line), #280 (…e6 before White castles), #299 (…Rad8, engine reply), #313 (Qd1 as "covering f3", and a filler b3), #338–#339 (…a4 and the recaptures on b3 in the Ke7/Ke8 comparison; …a4 is the engine's choice at −2.80 and the only move that makes his "Rxb3+ wins on the spot" true).
+- **25 set-asides re-mapped** under the current rule (an idea sitting on a board he names is mapped, even as a verdict): #24, #41, #42, #75, #79, #81, #99, #113, #116, #125, #145, #170, #180, #192, #213, #214, #224, #227, #249, #250, #302, #325, #345, #347, #348. Each keeps its old reason in `setAsideBefore`. Mapped 235 → 260, set aside 123 → 98.
+- **One what-if board: #249** — the real board after …a2 (ply 126) with White's king moved a7→a8, checked legal by code. Real board 0.00 (draw); with the king on a8, Ra4 is +4.88 for White: d18 agrees with him.
+- **Screen evidence is now the 30-second rule:** the only frame reads for this video are the 26 bank boards not marked recovered (30–420 s, plus one at 1123 s). The old map called 58 boards screen+words because they sat after a screen read in the chunks; 17 of those have no frame read of their exact board within 30 s (#19, #39, #45, #48–#52, #68–#74, #76, #77, mostly the stretch where he had rewound the screen to ply 13) and are now words+game-order; #166 gains a confirmation (the 1123 s read). Every claim is re-verified by selfcheck.
+- `board.game` / `board.from.game` = 0 on every board; set-aside reasons normalised to the six categories; engine notes at depth 18 on all 260 mapped records (the old map had them only where he cites the engine).
 
 ## Readings to check first (caption garbles settled by the board)
 
@@ -35,35 +36,28 @@ Map: `audit-reports/map--358seoKegqA.json` (357 records, ids 0–356, one per id
 - #346 '95' = …Ne5; #347 is the gold's reversed duplicate, set aside.
 - #126–#127: the gold had the Bd5 pin failing "for Black" and …Rxd5 as the tempting move; it is White's try and Black's refutation.
 
-## Where the engine disagrees with him (`checkerFlag`)
+## Where the engine disagrees with him (`checkerFlag`, 11)
 
-- #276 …c5 "top engine move": d18 has …Bf5 +0.37, …e6 +0.43, …c5 +0.57 (close).
-- #294 "after Bg5 White is struggling": d18 +0.11 for White.
-- #301 g3 "second best": not in d18's top three (Bd3 −0.49, Ne5 −0.80, Ne4 −0.92).
-- #305 …Nd4 "top move": second (−1.21 against …Bh5 −1.51).
-- #307 …Ne5 "the best move": among the best (…d3 −1.47, …Qf7 −1.45, …Ne5 −1.26).
-- #319 Rf5 "wrong direction": a 0.06-pawn difference.
-Where the engine agrees, the note says so (e.g. #172 Kg2 …e3 −2.0 vs Qg4 −0.1; #290 …Bxe6 +0.57 vs …fxe6 +0.17; #310 …Nf3+ −1.39; #327–#328 …Rc3 −2.75 then −2.98; #336/#341 …Ke8 −0.39 vs …Ke7 −0.07 and …Ke6 0.00; #349 …Ke7 −2.66).
+- #54: engine d18: …fxe6 +0.31 is the better recapture (…Bxe6 +0.72); he later reverses his view himself (#166, #345)
+- #125: …Nd4 is d18's second choice: it costs about half a pawn (-1.07 against -1.56 for …Bh5) and Black stays better; not a real mistake
+- #170: Not crushing: d18 has the position after …Qe6+ at -0.15
+- #192: The game is not nearly over: d18 has the board after …Qe6 at -0.15, close to level
+- #232: engine d18: after …Kc8 Kxc6 the position is −0.06, a draw, not lost for White
+- #276: Engine d18 here: …Bf5 +0.37, …e6 +0.43, …c5 +0.57; all three are close, so 'top move' is his engine's reading
+- #294: Engine d18 after Bg5: +0.11 for White, so 'struggling to equalize' is his engine's reading
+- #301: Engine d18 here does not have g3 in its top three (Bd3 −0.49, Ne5 −0.80, Ne4 −0.92)
+- #305: Engine d18: …Bh5 −1.51, …Nd4 −1.21; second best
+- #307: Engine d18: …d3 −1.47, …Qf7 −1.45, …Ne5 −1.26; all close, so …Ne5 is among the best rather than the single best
+- #319: Engine d18: Rf4 −0.07, Qf5 −0.10, Rf5 −0.13: a tiny difference
 
-## What was wrong in the gold (checked, not trusted)
+## Set-asides David may want to rule on (one line each)
 
-- Of 234 mapped ideas, the gold board is kept for 148; 86 have a different board here (mostly the drifting live boards after t≈500 and all 14 'unreadable' review boards, which are cheating talk and set aside).
-- Gold texts that misread his words (each record's evidence says what and why): #3, #28, #35, #84, #96, #126, #127, #171, #172, #175, #180, #210, #219, #234, #255, #256, #347.
-- A read of the full transcript found no board idea missing from the gold list (the g3-overloaded point at t≈606 is folded into #97/#100).
-
-## Set-asides, the rule used
-
-Same rule as video 1: an idea with a real board half is mapped, even phrased as a verdict. Set aside only verdicts with no board reason (judgement), remarks about himself / the opponent / players in general, the clock, stream notes, and the review's accuracy scores and cheating discussion (off-board: people). 18 set-asides carry a human-line record (feelings, opponent praise, pace, study advice); none of the cheating talk was made a human line.
-
-## For David to decide
-
-1. The `inferredMoves` records (#39, #134, #280, #299, #313, #338, #339): accept as mapped, or hold them.
-2. #120 (e5 outpost vs e6 target): accept the caption's e5.
-3. The bare "keep improving / develop" plan records (#59, #101, #105): mapped as general plans with `hasWhy: false`; say if these should be set aside as having no board content.
-4. The review's cheating discussion is set aside whole as off-board; confirm none of it should reach the coach.
+- Verdicts that sit on the game board but name no move or square (kept set aside under the rule; mapping them would add 22 records with hasWhy:false): #95, #132, #135, #139, #160, #161, #176, #177, #178, #207, #212, #221, #230, #239, #241, #245, #256, #257, #279, #296, #333, #63.
+- #211 and #243: "another very good move" / "Black finds the drawing move" refer to the move just played without naming it; they could sit on the Black move just played (…a5, ply 84; …Rb3, ply 122) if David counts that as naming it.
+- #278: his engine's +0.2 on the review line board (d18 gives about +0.6) — a number on a named board; set aside as a verdict.
+- #4: …Nf6 less popular than …Qxd5 — a popularity statistic on a named board (rule: popularity stays set aside).
+- #151 and #285: announce reasons that are mapped in the next records.
 
 ## Self-check
 
-- `selfcheck.py` replays every record from the game record alone: `from.fen` is the game position at `from.ply`; the line is legal and reaches `board.fen`; the move and the `then` moves are legal (check / mate marks verified); every `checks` token holds; six-word guard over every text field. **Result: 357 records, 0 failures.**
-- Six-word guard against his captions: **0 hits** (19 gists reworded to get there; the guard counts square names as words, so it is strict).
-- Fixed by the checker while building: #15 (board one ply early), #23, #56, #66, #106, #120, #121 (f2 attacked once, not twice), #148, #153, #167 (wrong piece/square facts in my own evidence).
+`map-src-358seoKegqA/v2/selfcheck.py` replays every record from the game record alone (from.fen, line/move/then legality with check and mate marks, every `checks` token, the what-if change reaching board.fen), verifies every screenConfirmed claim against a frame read within 30 s, and runs the six-word guard against his captions. **Result: 358 records, 0 failures; 45 screen confirmations verified.** `qg.py` six-word guard: **0 hits.**
