@@ -20,7 +20,7 @@ import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'che
 import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, temptingRefuted, temptingOnBoard, squareChoiceSiblings, type WeighRead } from './weighedMoves';
 import { seatCp } from './winChance';
 import { legalSeeGainFor, asIfToMove } from './positionReadingService';
-import { MATERIAL_VALUE } from './pieceValues';
+import { MATERIAL_VALUE, materialBalance } from './pieceValues';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { temptingKey } from './conceptKey';
 import { isOutpost } from './outpost';
@@ -944,6 +944,11 @@ function kingRunsReason(fen: string, m: Move, line: readonly string[]): WhyNotRe
     const c = new Chess(after.fen());
     const wins = c.moves({ square: m.to, verbose: true }).some((x) => !!x.captured && legalSeeGainFor(after.fen(), x.to as Square, m.color) > 0);
     if (wins) return null;
+    // NOR WHEN THE CHECK OPENS AN ATTACK THAT WINS (mirror 6si v2 #4: Ba3+
+    // …Kd8 Ne6+ and Nxf8): over the mover's next two moves of the line, once
+    // the king has stepped, the mover comes out at least a pawn up, or mates.
+    const rest = boardAfter(fen, line.slice(0, 6));
+    if (rest && line.length > 2 && (rest.isCheckmate() || (m.color === 'w' ? 1 : -1) * (materialBalance(rest.fen()) - materialBalance(after.fen())) >= 1)) return null;
   }
   return { kind: 'king-runs', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', to: rm.to };
 }
