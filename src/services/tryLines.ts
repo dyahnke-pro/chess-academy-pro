@@ -32,6 +32,7 @@ import { planIdeas, planIdeaSquares, type PlanIdea } from './planIdeas';
 import { openingAtPosition } from './openingPositions';
 import { recaptureDamage } from './tradeQuality';
 import { noPawnCanChallenge } from './outpost';
+import { pieceSafeSquares } from './queenNet';
 import { dropsShifted, forkAnswered, type DropShift } from './lineTactics';
 
 export interface TryUnit { piece: PieceSymbol; square: Square; color: Color }
@@ -40,6 +41,8 @@ export type TryClaim =
   /** The line wins a unit for `gainer` (net, at its quiet end); `back`: the
    *  gainer had been behind in the line and the capture levels it. */
   | { kind: 'wins'; gainer: Color; unit: TryUnit; back: boolean; net: number; named: boolean;
+    /** The gainer's pieces (minor and up) the other side takes in the line, through the gainer's last capture. */
+    paid: readonly PieceSymbol[];
     /** The engine's score of the try, the mover's seat (cp; a mate is ±MATE_CP): "gets enough for it" is said only when the mover is not left clearly worse. */
     moverCp?: number;
     /** A win BACK that still leaves the gainer behind on the board: its material balance at the line's quiet end (pawns' worth, negative = behind), set when it is two or more behind although the gainer stood no further behind on the board than the unit is worth and a pawn — the win back looks as if it levels the game and does not (mirror -FRuDd_oXz4 #54). */
@@ -99,8 +102,32 @@ export type TryClaim =
   | { kind: 'open-file'; file: string; open: boolean }
   /** The line's first reply is a pawn break in the centre. */
   | { kind: 'break-reply'; reply: string; target: TryUnit }
+  /** THE PIECE THE BEST MOVE TAKES GETS AWAY (Danya v4 Qe1 against gxf4: the
+   *  queen on f4 escapes with …Qxf3): the engine's best captures `unit`, and
+   *  the try's reply moves that very piece. */
+  | { kind: 'lets-escape'; unit: TryUnit; reply: string; best: string }
+  /** THE PIECE THE BEST MOVE SAVES IS TAKEN (Danya v4 Rxd1 against Nge5: the
+   *  knight on g4 stays, and …fxg4 takes it): the engine's best moves `unit`
+   *  off its square, the try leaves it there, and the reply takes it. */
+  | { kind: 'leaves-taken'; unit: TryUnit; reply: string; best: string }
+  /** THE RECAPTURE BRINGS A ROOK TO THE FILE (Danya v4 Nxd7 …Rxd7: their
+   *  other rook can join on d8): the reply takes back with a rook, and their
+   *  other rook can step onto the same file, which holds no pawn of theirs. */
+  | { kind: 'rooks-double'; reply: string; rook: Square; join: Square; file: string; open: boolean }
+  /** THE HIT PIECE GETS OUT (Danya v4 …Bc8 against the knight on a6: Bxd5
+   *  …exd5 Nxc7 gets it out): the try hits a piece of theirs, and the line
+   *  takes that piece off its square to a square the try's side cannot win
+   *  it on. `line` runs from the reply to the escape. */
+  | { kind: 'hit-escapes'; unit: TryUnit; line: readonly string[]; to: Square }
+  /** THE TRADE FOR THEIR POOREST PIECE (Danya v4 Nxd7: their bishop on d7
+   *  had only c8 and e8 to go to): the try takes a bishop with a minor, and
+   *  the bishop, unpinned, had two safe squares or fewer. */
+  | { kind: 'trades-poor'; taken: TryUnit; by: PieceSymbol; squares: readonly Square[] }
   /** A capture whose line gives nothing back: no fork, nothing won back. */
   | { kind: 'safe-grab'; unit: TryUnit;
+      /** A pawn taken with both queens on, and the engine has the mover only
+       *  a little better after it (under `SMALL_EDGE_CP`). */
+      smallEdge: boolean;
       /** WHY NOTHING TAKES BACK (mirror -FRuDd_oXz4 #12, his "…Nxe4 with pressure
        *  on the knight on c3"): a unit of theirs stands guard over the square
        *  but is pinned to its king, so the capture is not a legal move. */
@@ -632,7 +659,12 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     const unitSq = (pick.x.flags.includes('e') ? `${pick.x.to[0]}${pick.x.from[1]}` : pick.x.to) as Square;
     const unit: TryUnit = { piece: pick.x.captured as PieceSymbol, square: unitSq, color: other(gainer) };
     const abs = material(w.boards[q + 1], gainer) - material(w.boards[q + 1], other(gainer));
-    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, ...(back && abs <= -2 && startFor >= -V[unit.piece] - 1.5 ? { stillBehind: abs } : {}) }, at };
+    // WHAT THE GAINER PAID FOR IT in the line (Danya v4 …fxg4 gxf4 …gxf3:
+    // the queen goes for two knights): the other side's captures, minor
+    // pieces and up.
+    // …through the gainer's last capture, the line the sentence says.
+    const paid = w.moves.slice(0, at + 1).filter((x) => x.color !== gainer && x.captured && x.captured !== 'p').map((x) => x.captured as PieceSymbol);
+    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, paid, ...(back && abs <= -2 && startFor >= -V[unit.piece] - 1.5 ? { stillBehind: abs } : {}) }, at };
   }
   return null;
 }
@@ -802,6 +834,81 @@ function trackTo(w: LineWalk, from: Square, upTo: number): Square | null {
     else if (x.to === at) return null;
   }
   return at;
+}
+/** The try takes a bishop with a minor, and the bishop — not pinned — had
+ *  two safe squares or fewer on the board before it (`pieceSafeSquares`). */
+function tradesPoorRead(fen: string, m: Move): TryClaim | null {
+  // A BISHOP short of squares is a bad piece; a knight or bishop held by a
+  // pin is not (it is pinned, not passive: Bxd7+ on a pinned knight).
+  if (m.captured !== 'b' || (m.piece !== 'n' && m.piece !== 'b')) return null;
+  const b = boardOf(fen);
+  if (!b || pinsOn(b, m.color).some((p) => p.pinned.square === m.to)) return null;
+  // A bishop beside its own king guards it: that is work, not idleness.
+  const king = units(b, m.color === 'w' ? 'b' : 'w').find((u) => u.piece === 'k');
+  if (king && Math.max(Math.abs(FILES.indexOf(king.square[0]) - FILES.indexOf(m.to[0])), Math.abs(+king.square[1] - +m.to[1])) <= 1) return null;
+  const safe = pieceSafeSquares(fen, m.to);
+  if (!safe || safe.length > 2) return null;
+  return { kind: 'trades-poor', taken: { piece: m.captured, square: m.to, color: m.color === 'w' ? 'b' : 'w' }, by: m.piece, squares: safe };
+}
+/** The try hits a piece of theirs it did not hit before (a minor or more)
+ *  that then has no safe square, and within the next four moves the line
+ *  moves that piece away to a square the try's side cannot win it on. */
+function hitEscapesRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t0 = w.moves[0];
+  if (!t0 || t0.captured || !w.boards[1]) return null;
+  const b0 = w.boards[0]; const b1 = w.boards[1];
+  const them = other(t0.color);
+  const hit = units(b1, them).find((u) => u.piece !== 'p' && u.piece !== 'k' && b1.attackers(u.square, t0.color).includes(t0.to) && !b0.attackers(u.square, t0.color).includes(t0.from));
+  if (!hit) return null;
+  // …and the piece has no safe square right then: a plain retreat is no
+  // escape worth naming.
+  const safe = pieceSafeSquares(b1.fen(), hit.square);
+  if (!safe || safe.length > 0) return null;
+  for (let i = 1; i < Math.min(w.moves.length, 5); i += 1) {
+    const x = w.moves[i];
+    if (x.color === t0.color && x.to === hit.square) return null; // taken first
+    if (x.color !== them || x.from !== hit.square) continue;
+    const there = w.boards[i + 1];
+    try { if (legalSeeGainFor(there.fen(), x.to, t0.color) >= 1) return null; } catch { return null; }
+    return { claim: { kind: 'hit-escapes', unit: hit, line: w.moves.slice(1, i + 1).map((y) => dotted(y.san, y.color)), to: x.to }, at: i };
+  }
+  return null;
+}
+/** The try captures, the reply takes back with a rook, and their other rook
+ *  can then step onto the same file — a file with no pawn of theirs on it. */
+function rooksDoubleRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t0 = w.moves[0]; const r = w.moves[1]; const b = w.boards[2];
+  if (!t0 || !r || !b || !t0.captured || r.piece !== 'r' || !r.captured || r.to !== t0.to) return null;
+  const file = r.to[0];
+  const pawns = (c: Color): boolean => [1, 2, 3, 4, 5, 6, 7, 8].some((k) => { const x = b.get(`${file}${k}` as Square); return !!x && x.type === 'p' && x.color === c; });
+  if (pawns(r.color)) return null;
+  const own = asTurn(b, r.color);
+  if (!own) return null;
+  const join = own.moves({ verbose: true }).find((x) => x.piece === 'r' && x.from !== r.to && x.to[0] === file && x.from[0] !== file && !x.captured);
+  if (!join) return null;
+  return { claim: { kind: 'rooks-double', reply: dotted(r.san, r.color), rook: join.from, join: join.to, file, open: !pawns(t0.color) }, at: 1 };
+}
+/** The engine's best moves a piece of the mover's (a minor or more) off a
+ *  square the other side attacks, the try does not move it, and the try's
+ *  reply takes it there. */
+function leavesTakenRead(w: LineWalk, bw: LineWalk): { claim: TryClaim; at: number } | null {
+  const b0 = bw.moves[0]; const t0 = w.moves[0]; const r = w.moves[1];
+  if (!b0 || !t0 || !r || b0.captured || (LEDGER_VALUE[b0.piece] ?? 0) < 3) return null;
+  if (t0.from === b0.from || r.to !== b0.from || r.captured !== b0.piece) return null;
+  return { claim: { kind: 'leaves-taken', unit: { piece: b0.piece, square: b0.from, color: b0.color }, reply: dotted(r.san, r.color), best: dotted(b0.san, b0.color) }, at: 1 };
+}
+/** The engine's best takes a piece of theirs (a minor or more), the try does
+ *  not, and the try's reply moves that very piece off its square. */
+function letsEscapeRead(w: LineWalk, bw: LineWalk): { claim: TryClaim; at: number } | null {
+  const b0 = bw.moves[0]; const t0 = w.moves[0]; const r = w.moves[1];
+  if (!b0 || !t0 || !r || !b0.captured || (LEDGER_VALUE[b0.captured] ?? 0) < 3) return null;
+  if (t0.to === b0.to || r.from !== b0.to) return null;
+  // GETS AWAY means it stays: a queen that "escapes" into a trade (…Qxd2
+  // Nxd2) was not saved. The mover cannot win it on its new square.
+  const there = w.boards[2];
+  if (!there) return null;
+  try { if (legalSeeGainFor(there.fen(), r.to, other(r.color)) >= 1) return null; } catch { return null; }
+  return { claim: { kind: 'lets-escape', unit: { piece: b0.captured, square: b0.to, color: r.color }, reply: dotted(r.san, r.color), best: dotted(b0.san, b0.color) }, at: 1 };
 }
 /** THE SAME TRADE, A WORSE LANDING SQUARE (mirror -FRuDd_oXz4 #346): the try
  *  and the best each end their first capture run (the mover's last capture)
@@ -1363,7 +1470,9 @@ function kickedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return { claim: { kind: 'kicked', target: hit, reply: dotted(r.san, r.color), to: r.to, covered }, at: 1 };
 }
 
-/** The try moves a piece off its queen's line toward their king's side. */
+/** The try moves a piece off its queen's line toward their king's side: a
+ *  square on the king's file or beside it, from the board's middle rank on
+ *  (Danya v4 Nfe5: the queen on d1 can swing to g4, facing the king on g8). */
 function freesQueenRead(fen: string, m: Move): TryClaim | null {
   if (m.piece === 'q' || m.piece === 'k') return null;
   const b = boardOf(fen); const after = boardOf(fen);
@@ -1375,7 +1484,7 @@ function freesQueenRead(fen: string, m: Move): TryClaim | null {
   if (!pass || !pb) return null;
   const before = new Set(pb.moves({ square: q.square, verbose: true }).map((x) => x.to));
   const kf = FILES.indexOf(k.square[0]);
-  const gained = pass.moves({ square: q.square, verbose: true }).filter((x) => !before.has(x.to) && !x.captured && Math.abs(FILES.indexOf(x.to[0]) - kf) <= 1 && (m.color === 'w' ? Number(x.to[1]) >= 5 : Number(x.to[1]) <= 4) && pass.attackers(x.to, other(m.color)).length === 0);
+  const gained = pass.moves({ square: q.square, verbose: true }).filter((x) => !before.has(x.to) && !x.captured && Math.abs(FILES.indexOf(x.to[0]) - kf) <= 1 && (m.color === 'w' ? Number(x.to[1]) >= 4 : Number(x.to[1]) <= 5) && pass.attackers(x.to, other(m.color)).length === 0);
   if (!gained.length) return null;
   return { kind: 'frees-queen', queen: q.square, to: gained[gained.length - 1].to };
 }
@@ -1462,7 +1571,9 @@ function breakReplyRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return { claim: { kind: 'break-reply', reply: dotted(r.san, r.color), target: t }, at: 1 };
 }
 
-function safeGrabRead(w: LineWalk, mover: Color): TryClaim | null {
+/** Under this, a pawn up is "a little better": the engine's own band. */
+const SMALL_EDGE_CP = 120;
+function safeGrabRead(w: LineWalk, mover: Color, moverCp: number): TryClaim | null {
   const m = w.moves[0];
   if (!m.captured || m.captured === 'p' && false) return null;
   const q = quietIndex(w);
@@ -1474,7 +1585,14 @@ function safeGrabRead(w: LineWalk, mover: Color): TryClaim | null {
   const after = w.boards[1];
   const legalBack = new Set(after.moves({ verbose: true }).filter((x) => x.to === m.to).map((x) => x.from as string));
   const pin = pinsOn(after, mover).find((p) => p.behind.piece === 'k' && after.attackers(m.to as Square, other(mover)).includes(p.pinned.square) && !legalBack.has(p.pinned.square));
-  return { kind: 'safe-grab', unit: { piece: m.captured as PieceSymbol, square: (m.flags.includes('e') ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) }, ...(pin ? { pinnedGuard: { guard: pin.pinned, pinner: pin.pinner } } : {}) };
+  // A PAWN IN THE MIDDLEGAME IS NOT MUCH (Danya v4 Nxa6: the pawn is safe to
+  // take, and the engine still has the mover only a little better): both
+  // queens on, and the read under 1.2 pawns for the mover.
+  const queens = units(w.boards[0], 'w').some((u) => u.piece === 'q') && units(w.boards[0], 'b').some((u) => u.piece === 'q');
+  // …and the pawn puts the mover a pawn up, not level again (a recapture).
+  const ahead = material(w.boards[q + 1], mover) - material(w.boards[q + 1], other(mover)) >= 1;
+  const smallEdge = m.captured === 'p' && queens && ahead && moverCp > 0 && moverCp < SMALL_EDGE_CP;
+  return { kind: 'safe-grab', smallEdge, unit: { piece: m.captured as PieceSymbol, square: (m.flags.includes('e') ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) }, ...(pin ? { pinnedGuard: { guard: pin.pinned, pinner: pin.pinner } } : {}) };
 }
 
 function levelEndingRead(w: LineWalk, read: WeighRead): { claim: TryClaim; at: number } | null {
@@ -2147,6 +2265,11 @@ function squaresOf(c: TryClaim): string[] {
     case 'hits': return [...c.targets.map((t) => t.square), ...c.pins.map((t) => t.square), ...(c.discovered ? [c.discovered.target.square] : [])];
     case 'frees-queen': return [c.queen, c.to];
     case 'break-reply': return [c.target.square];
+    case 'lets-escape': return [c.unit.square];
+    case 'leaves-taken': return [c.unit.square];
+    case 'rooks-double': return [c.rook, c.join];
+    case 'hit-escapes': return [c.unit.square, c.to];
+    case 'trades-poor': return [c.taken.square, ...c.squares];
     case 'safe-grab': return [c.unit.square];
     case 'outpost-if-falls': return [c.pawn.square, c.square];
     case 'harmless-hole': return [c.hole, c.by.square];
@@ -2527,6 +2650,10 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       if (g && Math.abs(seatCp(read, mover)) < MATERIAL_BORNE_CP) lineFacts.splice(k, 1);
     }
     if (!isBest && cost >= 60 && bestWalk) { const lw = landsWorseRead(w, bestWalk, mover); if (lw) lineFacts.push(lw); }
+    if (!isBest && cost >= 60 && bestWalk) { const le = letsEscapeRead(w, bestWalk); if (le) lineFacts.push(le); }
+    if (!isBest && cost >= 60 && bestWalk) { const lt = leavesTakenRead(w, bestWalk); if (lt) lineFacts.push(lt); }
+    { const rd = rooksDoubleRead(w); if (rd) lineFacts.push(rd); }
+    if (!isBest && cost >= 100) { const he = hitEscapesRead(w); if (he) lineFacts.push(he); }
     for (const f of lineFacts) {
       if (f.claim.kind !== 'wins' || f.at + 1 >= w.boards.length) continue;
       const off = queenOutOfPlay(w.boards[f.at + 1], other(f.claim.gainer));
@@ -2553,8 +2680,9 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (wins && wins.claim.kind === 'wins' && wins.claim.gainer !== mover && !wins.claim.back) {
       lossTries.push({ name: dotted(m.san, m.color), uci, lost: wins.claim.unit, line: read.moves.slice(0, wins.at + 1) });
     }
-    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m)].filter((x): x is TryClaim => !!x);
+    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover, seatCp(read, mover)), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
+    if (!isBest && cost >= 20) { const tp = tradesPoorRead(args.fen, m); if (tp) push(m, tp, null, 0, read); }
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (cost < 60) { const gb = gambitRead(args.fen, m, w, seatCp(read, mover), best, legal); if (gb) push(m, gb, null, 0, read); }
     if (cost < 60 && castleShot && m.piece !== 'k' && !m.flags.includes('k') && !m.flags.includes('q') && castleShotStands(args.fen, m, castleShot)) push(m, { kind: 'castle-waits', castle: castleShot.castle, shot: castleShot.shot }, null, 0, read);

@@ -235,7 +235,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKingHeldOff, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderSiegeJoin, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKingHeldOff, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures, guardOnPaper } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
@@ -2066,10 +2066,10 @@ const timesWord = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' :
 /** The idea each purpose states, in the ONE vocabulary, and its weight. */
 const PURPOSE_IDEA: Record<PurposeIdea['kind'], IdeaKind> = {
   room: 'prepare', heads: 'route', route: 'route', lineUp: 'diagonal', unpin: 'unpin', queenOut: 'develop', pressure: 'pressure',
-  twoThreats: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard', aimsKing: 'diagonal', clearsLine: 'diagonal', wrongWing: 'king-safety', takesRetreat: 'choice', guardsRookFile: 'file', tradesRouter: 'prevent', closeButWeakens: 'weakness', releasesTension: 'tempo', backsGuard: 'guard',
+  twoThreats: 'threat', savesLeavesTwo: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard', aimsKing: 'diagonal', clearsLine: 'diagonal', wrongWing: 'king-safety', takesRetreat: 'choice', guardsRookFile: 'file', tradesRouter: 'prevent', closeButWeakens: 'weakness', releasesTension: 'tempo', backsGuard: 'guard',
 };
 const PURPOSE_WEIGHT: Record<PurposeIdea['kind'], number> = {
-  room: 58, heads: 54, route: 52, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, wrongWing: 56, takesRetreat: 50, guardsRookFile: 50, tradesRouter: 52, closeButWeakens: 48, releasesTension: 50, backsGuard: 50,
+  room: 58, heads: 54, route: 52, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, savesLeavesTwo: 66, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, wrongWing: 56, takesRetreat: 50, guardsRookFile: 50, tradesRouter: 52, closeButWeakens: 48, releasesTension: 50, backsGuard: 50,
 };
 
 export const BOARD_COMPUTERS = {
@@ -5240,6 +5240,28 @@ export const BOARD_COMPUTERS = {
         const key = `siege-balance:${sb.ahead}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: sb.theirs.map((x) => x.square), stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // THE MOVE JOINS THE ATTACK IN AN ENDING (Danya v4 Ng5, queens off): the
+      // moved piece was not at their king before and is now, the mover leads
+      // the count by two, and the engine has the mover winning.
+      if (sb) {
+        let mv: Move | null = null;
+        try { mv = new Chess(fenBefore).move(san); } catch { mv = null; }
+        const queensOff = !/[qQ]/.test(fenAfter.split(' ')[0]);
+        const moverCp = whiteCp === null || !mv ? null : mv.color === 'w' ? whiteCp : -whiteCp;
+        // …at the king itself now (bearing on its squares), not before.
+        const atNow = mv ? kingSiege(fenAfter, mv.color === 'w' ? 'b' : 'w') : null;
+        const atWas = mv ? kingSiege(fenBefore, mv.color === 'w' ? 'b' : 'w') : null;
+        const joins = !!mv && !!atNow && atNow.attackers.some((x) => x.square === mv?.to) && !(atWas?.attackers.some((x) => x.square === mv?.from));
+        if (mv && mv.piece !== 'p' && mv.piece !== 'k' && joins && queensOff && sb.ahead === mv.color
+          && sb.theirs.length >= sb.against.length + 2 && sb.theirs.length >= 3 && moverCp !== null && moverCp >= 300) {
+          const mine = mv.color === student;
+          const NAMES: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen', p: 'pawn', k: 'king' };
+          const text = renderSiegeJoin({ mine, moveSan: mv.color === 'b' ? `…${mv.san}` : mv.san, piece: NAMES[mv.piece] ?? 'piece', n: sb.theirs.length, m: sb.against.length });
+          const key = `siege-join:${mv.color}:${mv.to}`;
+          out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: sb.theirs.map((x) => x.square), stakes: null,
+            seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
+        }
       }
       for (const defender of ['w', 'b'] as const) {
         const atkCp = whiteCp === null ? null : defender === 'b' ? whiteCp : -whiteCp;

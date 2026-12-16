@@ -739,7 +739,7 @@ export function resultShift(bestCp: number, tryCp: number, mine: boolean, subjec
  *  "keeps only a slight edge"): it gives back part of the edge, or leaves the
  *  side a little worse than the better move would. Said only where the result
  *  holds (`resultShift` is null) and the try costs half a pawn at least. */
-export function smallerShift(bestCp: number, mine: boolean, nothingSaid: boolean, costCp: number, subject: string): string {
+export function smallerShift(bestCp: number, mine: boolean, nothingSaid: boolean, costCp: number, subject: string, won: string | null): string {
   const from = bandStep(bestCp);
   const own = mine ? 'your' : 'their';
   const them = mine ? 'you' : 'them';
@@ -750,7 +750,10 @@ export function smallerShift(bestCp: number, mine: boolean, nothingSaid: boolean
     if (from === 0) return `${subject} leaves ${them} clearly worse than the better move would.`;
     return `${subject} makes ${own} position a lot harder.`;
   }
-  const lead = nothingSaid ? subject : `${subject} achieves nothing, and`;
+  // A TRY WHOSE OWN LINE WINS MATERIAL ACHIEVES SOMETHING (Danya v4, Nxd7
+  // wins a rook for a knight at +6.5 while Bc6+ is +7.7): what it wins is
+  // said, and the cost against the better move after it.
+  const lead = won ? `${subject} wins ${won}, but` : nothingSaid ? subject : `${subject} achieves nothing, and`;
   if (from > 0) return `${lead} gives back part of ${own} edge.`;
   if (from === 0) return `${lead} leaves ${them} a little worse than the better move would.`;
   return `${lead} makes ${own} position harder still.`;
@@ -1077,7 +1080,11 @@ export function standingRefutations(args: {
     // The result sentence is written with "It": the renderer names the try
     // once (the lead) and says ONE cost.
     const bandSaid = story?.kind === 'mates' ? null : shiftOf('It');
-    const shift = story?.kind === 'mates' ? null : bandSaid ?? smallerShift(bestCp, mine, !!kept && /wins nothing/.test(kept), cost, 'It');
+    // What the try's own line wins for its mover, by the one ledger namer.
+    const wonWords = net !== null && net > 0
+      ? ((): string | null => { const l = computeExchangeLedger(args.fen, sans, mover); return l ? materialGainWords(l) : null; })()
+      : null;
+    const shift = story?.kind === 'mates' ? null : bandSaid ?? smallerShift(bestCp, mine, !!kept && /wins nothing/.test(kept), cost, 'It', wonWords);
     const tryData: TryData = {
       san: c.san, name: `${mover === 'b' ? '…' : ''}${c.san}`, reply, mine, stem: stemKeyOf(`${args.fen}|result|${c.uci}`),
       plan: plan ? { aim: planAim(plan, mine), storm: plan.storm } : null,

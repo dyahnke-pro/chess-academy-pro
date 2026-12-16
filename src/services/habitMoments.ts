@@ -31,7 +31,8 @@
 // PURE: chess.js and the shared board readers.
 import { clockReads, type ClockRead, type GameClock } from './timeTroubleDetector';
 import { moveJob, THEIRS } from './bookMoveWhy';
-import { NO_FOLLOW } from './exchangeLedger';
+import { NO_FOLLOW, settledNetForLine, computeExchangeLedger, materialGainWords } from './exchangeLedger';
+import { moveStops } from './moveStops';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { leadUpWords } from './exchangeLedger';
@@ -65,7 +66,10 @@ export type HabitMoment =
   | { kind: 'king-walk'; mine: boolean; king: string }
   | { kind: 'assets'; material: string; passers: string[]; bishopPair: boolean; kingHome: string | null }
   | { kind: 'won-ending'; wing: 'queenside' | 'kingside' | null; passers: string[] }
-  | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number }
+  | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number;
+      /** What each line nets for the student at its settled end, in pieces
+       *  ("a knight", "a pawn"), or null when the ledger cannot say. */
+      bestWins: string | null; nextWins: string | null }
   // ── need 14-16 (2026-12-08) ──
   | { kind: 'castling-opens'; mine: boolean; wing: 'kingside' | 'queenside'; castle: string; both: boolean }
   | { kind: 'grab-or-simple'; seat: 'student'; piece: PieceSymbol; square: string; rim: boolean; alt: string; gapCp: number; best: boolean }
@@ -115,10 +119,21 @@ export type HabitMoment =
   | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[]; guards: Unit[] }>; gaveUp: boolean }
   | { kind: 'king-xray-flight'; mine: boolean; king: string; flight: string; slider: Unit; again: Unit | null }
   | { kind: 'undefended'; mine: boolean; target: Unit; how: 'hit' | 'xray'; move: string | null; check: boolean; homeBishop: string | null; via: Unit | null; slider: Unit | null; /** mirror build 6 (-FRuD #228/#229): the student's front piece can step off the x-ray WITH A CAPTURE (`san`, Black's with dots), so the capture uncovers the hit. No verdict on the capture: the line has to be worked out. */ uncover: { san: string; takes: PieceSymbol } | null }
-  | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null; exposedKing?: string | null }
+  | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null; exposedKing?: string | null;
+      /** WHAT THEIR THREAT COSTS THEM (Danya v4 …Nc3 against gxf4: "ask what
+       *  the defence costs them"): the material the engine's line, its
+       *  ignoring move first, nets the mover at its settled end — two pawns'
+       *  worth or more — in pieces; null otherwise. */
+      nets: string | null }
   | { kind: 'pawn-storm-calm'; seat: 'student'; pawn: string; king: string; cp: number }
   | { kind: 'question-automatic'; mine: boolean; auto: string; gapCp: number }
   | { kind: 'autopilot'; mine: boolean; best: string; costCp: number }
+  /** A plain move that stops their move, a little below the engine's best
+   *  (Danya v4 h3 against …Bg4: unpleasant to face; d5 is the engine's). */
+  | { kind: 'practical-stop'; mine: boolean; best: string; costCp: number; stops: string; would: string; squares: string[] }
+  /** The student's move stops their idea, and an earlier move of this game
+   *  did too (Danya v4: h3 against …Bg4, a4 against …b5). */
+  | { kind: 'prophylaxis-thread'; seat: 'student'; stops: string; would: string; earlierSan: string; earlierStops: string; squares: string[] }
   | { kind: 'left-loose'; mine: boolean; unit: Unit; by: Unit; costCp: number | null }
   | { kind: 'escape-squares'; seat: 'student'; piece: PieceSymbol; from: string; to: string; bad: string[]; safe: number }
   | { kind: 'queen-hunted'; queenMine: boolean; queen: string; by: Unit; safe: string[] }
@@ -162,6 +177,11 @@ export type HabitMoment =
    *  break the standing structure gives the student, with the pawn it hits
    *  and, when the structure's usual break is held, that square. */
   | { kind: 'development-done'; seat: 'student'; first: boolean; brk: { square: string; hits: string; held: string | null; wing: 'kingside' | 'queenside' | 'centre'; dot: '…' | '' } | null }
+  /** THE OPENING'S STOPS, RECAPPED where development is done (Danya v4:
+   *  "develop, then h3 and a4 to take their ideas away"): the student's moves
+   *  this game, the move played included, that took a pin, kick or fork of
+   *  theirs away — two or more. */
+  | { kind: 'opening-recap'; seat: 'student'; stops: ReadonlyArray<{ san: string; stops: string; now: boolean }> }
   /** A pawn break after which the engine's line is a run of trades: at
    *  least four captures in its first six moves, material level at the end
    *  and the score level. `line` is the run, dotted; `off` what each side
@@ -410,6 +430,10 @@ const SLIP_STAKES = 0.08;
 const DECIDED_CP = 1000;
 const AUTOPILOT_STAKES = 0.03;
 const WINNING_CP = 300;
+/** Under a pawn below the best: a practical move, not a mistake. */
+const PRACTICAL_STOP_CP = 100;
+/** A prophylactic move is sound: within a third of a pawn of the best. */
+const PROPHYLAXIS_COST_CP = 35;
 const SOUND_CP = 30;
 
 /** No pawn on c–f can take a pawn on c–f, and a head-to-head pair stands there. */
@@ -833,11 +857,28 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   }
 
   // SEVERAL MOVES WIN — THE BEST WINS THE MOST.
+  // A QUIET BEST MOVE THAT WINS MORE THAN THE GRAB (Danya v4 Nge5 against
+  // Rxd1: the knight move nets a knight, the capture only a pawn): the
+  // comparison is with the best capture among the lines.
   if (mine && playedLine === i.before[0]) {
-    const a = cpFor(i.before[0], mover); const b = cpFor(i.before[1], mover);
-    const nextSan = sanOf(i.fenBefore, i.before[1]?.moves[0]);
-    if (a != null && b != null && nextSan && a >= 150 && b >= 40 && a - b >= 100 && a < 10000 && mv.captured) {
-      out.push({ kind: 'win-most', seat: 'student', best: mv.san, next: nextSan, gapCp: a - b });
+    const a0 = cpFor(i.before[0], mover);
+    // The grab compared is a capture the engine has clearly below the best.
+    const nextLine = mv.captured ? i.before[1] : i.before.slice(1, 5).find((l) => { const c = cpFor(l, mover); return (sanOf(i.fenBefore, l.moves[0]) ?? '').includes('x') && a0 != null && c != null && a0 - c >= 100; });
+    const a = cpFor(i.before[0], mover); const b = nextLine ? cpFor(nextLine, mover) : null;
+    const nextSan = sanOf(i.fenBefore, nextLine?.moves[0]);
+    if (nextLine && a != null && b != null && nextSan && a >= 150 && b >= 40 && a - b >= 100 && a < 10000) {
+      const nets = (l: AnalysisLine): { net: number | null; words: string | null } => {
+        const sans: string[] = [];
+        try { const c = new Chess(i.fenBefore); for (const u of l.moves) sans.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { /* the playable prefix */ }
+        const net = settledNetForLine(i.fenBefore, sans, mover);
+        const ledger = net !== null && net > 0 ? computeExchangeLedger(i.fenBefore, sans, mover) : null;
+        return { net, words: ledger ? materialGainWords(ledger) : null };
+      };
+      const x = nets(i.before[0]); const y = nets(nextLine);
+      // The pieces are said only where the count agrees with the engine: the
+      // best nets more than the other line.
+      const said = x.words && y.words && x.net !== null && y.net !== null && x.net > y.net;
+      out.push({ kind: 'win-most', seat: 'student', best: mv.san, next: nextSan, gapCp: a - b, bestWins: said ? x.words : null, nextWins: said ? y.words : null });
     }
   }
   // IT LOOKS SCARY — JUDGE IT CONCRETELY. After the move, three or more of
@@ -1168,7 +1209,16 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const st = namedStructureStanding(i.fenBefore, i.san);
     const o = st?.instead?.[i.student] ?? null;
     const brk = o ? { square: o.square, hits: o.hits, held: st?.held?.[i.student]?.square ?? null, wing: (o.square[0] >= 'f' ? 'kingside' : o.square[0] <= 'c' ? 'queenside' : 'centre') as 'kingside' | 'queenside' | 'centre', dot: (i.student === 'b' ? '…' : '') as '…' | '' } : null;
+    const stops: Array<{ san: string; stops: string; now: boolean }> = [];
+    const PROPHYLAXIS = new Set(['pin', 'kick', 'fork']);
+    const stopOf = (fen: string, san: string): string | null => moveStops(fen, san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would))?.san ?? null;
+    try {
+      const g = new Chess();
+      for (const h of i.history) { const fb = g.fen(); const m = g.move(h); if (m.color !== i.student || m.captured) continue; const st = stopOf(fb, m.san); if (st) stops.push({ san: m.san, stops: st, now: false }); }
+    } catch { stops.length = 0; }
+    if (!mv.captured) { const st = stopOf(i.fenBefore, i.san); if (st) stops.push({ san: mv.san, stops: st, now: true }); }
     if (first || (rawFiring() && brk)) out.push({ kind: 'development-done', seat: 'student', first, brk });
+    if (first && stops.length >= 2) out.push({ kind: 'opening-recap', seat: 'student', stops });
   }
   if (!mine && i.after[0]) {
     const t = attackerTrade(i.fenBefore, i.san, i.after[0].moves, i.student);
@@ -1493,6 +1543,28 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       if (aim) out.push({ kind: 'calm-threat', mine, piece: mv.piece, to: mv.to, aim, king, gainCp: moverAfter - moverBefore });
     }
   }
+  // THE PROPHYLAXIS THREAD (Danya v4: h3 against …Bg4, then a4 against …b5 —
+  // "this game is about stopping their ideas"): the student's move takes a
+  // pin, kick or fork of theirs away, sound (within a third of a pawn), and
+  // an earlier student move of this game did the same.
+  if (mine && !mv.captured && i.history.length > 0 && (cost === null || cost <= PROPHYLAXIS_COST_CP)) {
+    const PROPHYLAXIS = new Set(['pin', 'kick', 'fork']);
+    const now = moveStops(i.fenBefore, i.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would));
+    if (now) {
+      let earlier: { san: string; stops: string } | null = null;
+      try {
+        const g = new Chess();
+        for (const h of i.history) {
+          const fb = g.fen();
+          const m = g.move(h);
+          if (m.color !== i.student || m.captured) continue;
+          const st = moveStops(fb, m.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would));
+          if (st) earlier = { san: m.san, stops: st.san };
+        }
+      } catch { earlier = null; }
+      if (earlier) out.push({ kind: 'prophylaxis-thread', seat: 'student', stops: now.san, would: now.would, earlierSan: earlier.san, earlierStops: earlier.stops, squares: now.squares });
+    }
+  }
   out.push(...roundFour({ i, before, after, mv, mover, mine, fenAfter, moverLines, playedLine, playedCost, playedCp, moverBefore, moverAfter, fullmoveNo }));
   return out;
 }
@@ -1736,7 +1808,15 @@ function roundFour(x: R4): HabitMoment[] {
         const canCastle = them === 'w' ? /[KQ]/.test(rights) : /[kq]/.test(rights);
         const moverQueen = before.board().flat().some((p) => p && p.type === 'q' && p.color === mover);
         const exposedKing = t.piece === 'p' && gk && gk[1] !== backRk && !canCastle && moverQueen ? gk : null;
-        out.push({ kind: 'threat-ignored', mine, unit: t, by, best: counterSan, played: isBest, moved: mv.from === t.square, counter: newThreat(i.fenBefore, counterSan), exposedKing });
+        let nets: string | null = null;
+        {
+          const sans: string[] = [];
+          try { const c = new Chess(i.fenBefore); for (const u of i.before[0].moves) sans.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { /* the playable prefix */ }
+          const net = settledNetForLine(i.fenBefore, sans, mover);
+          const ledger = net !== null && net >= 2 ? computeExchangeLedger(i.fenBefore, sans, mover) : null;
+          nets = ledger ? materialGainWords(ledger) : null;
+        }
+        out.push({ kind: 'threat-ignored', mine, unit: t, by, best: counterSan, played: isBest, moved: mv.from === t.square, counter: newThreat(i.fenBefore, counterSan), exposedKing, nets });
       }
     }
   }
@@ -1767,7 +1847,15 @@ function roundFour(x: R4): HabitMoment[] {
   // better move unless you are short of time"): the move played is not the
   // engine's first choice and costs real value.
   if (!isBest && playedCost != null && playedCost >= 40 && playedCost <= 700 && playedStakes != null && playedStakes >= AUTOPILOT_STAKES && moverLines[0]?.san && moverBefore != null && Math.abs(moverBefore) < 5000 && !(playedCost < 100 && respectedMasterMove(i.fenBefore, mv.san))) {
-    out.push({ kind: 'autopilot', mine, best: moverLines[0].san, costCp: playedCost });
+    // A PLAIN MOVE THAT TAKES THEIR MOVE AWAY is not autopilot (Danya v4 h3,
+    // half a pawn below d5, against …Bg4): under a pawn below the best, a
+    // quiet move that stops a pin, fork or hit of theirs is said as what it
+    // is — unpleasant to face — with the engine's better move beside it.
+    const stop = playedCost < PRACTICAL_STOP_CP && !mv.captured && !after.inCheck()
+      ? moveStops(i.fenBefore, i.san, mine).find((x) => x.kind === 'pin' || x.kind === 'fork' || x.kind === 'kick') ?? null
+      : null;
+    if (stop && !/answers/.test(stop.would)) out.push({ kind: 'practical-stop', mine, best: moverLines[0].san, costCp: playedCost, stops: stop.san, would: stop.would, squares: stop.squares });
+    else out.push({ kind: 'autopilot', mine, best: moverLines[0].san, costCp: playedCost });
   }
 
   // THE BREAK LIQUIDATES (his "most likely there is some liquidation on f5"):
@@ -2300,6 +2388,9 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'castle-pick': return [m.king];
     case 'win-objective': return [m.to, ...m.targets.map((u) => u.square)];
     case 'question-automatic': case 'autopilot': case 'convert-pawns': return [];
+    case 'practical-stop': return m.squares;
+    case 'prophylaxis-thread': return m.squares;
+    case 'opening-recap': return [];
     default: return null;
   }
 }

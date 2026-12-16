@@ -4010,6 +4010,13 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${Sub} adds ${x.attackers === 2 ? 'a second' : x.attackers === 3 ? 'a third' : 'another'} attacker on ${other} ${P(x.target.piece)} on ${x.target.square}. Now it is hit as often as it is guarded, so no guard can leave it.`;
     case 'twoThreats':
       return `${Sub} makes two threats at once: ${x.threats[0]} and ${x.threats[1]}. One move cannot meet both.`;
+    case 'savesLeavesTwo': {
+      const same = x.loose.every((l) => l.piece === x.loose[0].piece);
+      const theirs = same
+        ? `${other} ${P(x.loose[0].piece)}s on ${andList(x.loose.map((l) => l.square))}`
+        : andList(x.loose.map((l) => `${other} ${P(l.piece)} on ${l.square}`));
+      return `${Sub} takes ${own} ${P(x.piece)} off ${x.from}, where it hung, and ${theirs} still hang. They cannot save them all.`;
+    }
     case 'kickSafe': {
       const k = x.kicks[0];
       return `On ${x.square} ${own} ${P(x.piece)} is safe from ${k.san}: ${own} pawn on ${k.cover} covers ${k.to}.`;
@@ -4073,6 +4080,16 @@ function tryStanding(cp: number | null, mate: number | null, student: 'w' | 'b')
   return `and ${who} stay winning`;
 }
 
+/** Where a mistake leaves the game, from the student's seat (White's cp). */
+function tryStandingAfter(cp: number | null, mate: number | null, student: 'w' | 'b'): string {
+  if (mate !== null) return (mate > 0) === (student === 'w') ? 'After it, you have a forced mate.' : 'After it, they have a forced mate.';
+  if (cp === null) return '';
+  const mine = student === 'w' ? cp : -cp;
+  if (Math.abs(mine) < 40) return 'After it, the game is about level.';
+  const who = mine > 0 ? 'you are' : 'they are';
+  return `After it, ${who} ${Math.abs(mine) < 120 ? 'a little better' : Math.abs(mine) < 300 ? 'clearly better' : 'winning'}.`;
+}
+
 /** The verdict clause ("…h6 is about as good as …Qc7, and the game stays level."). */
 function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
   if (t.claim.kind !== 'verdict') return null;
@@ -4093,7 +4110,10 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
       const c = t.costCp;
       const price = c >= 900 ? `${t.name} loses by force` : c >= 250 ? `the engine rates ${t.name} far worse` : `the engine rates ${t.name} ${c < 75 ? 'about half a pawn' : c < 125 ? 'about a pawn' : c < 175 ? 'about a pawn and a half' : 'about two pawns'} worse`;
       const why = t.claim.reply ? ` The answer is ${t.claim.reply}, and ${price}.` : '';
-      return `${t.name} is a real mistake: the engine prefers ${t.bestName}.${why}`;
+      // WHERE THE MISTAKE LEAVES THE GAME (Danya v4 …c5 c4: "still miserable"):
+      // the standing after it, said as it is, never "stay".
+      const after = tryStandingAfter(t.claim.cp, t.claim.mate, student);
+      return `${t.name} is a real mistake: the engine prefers ${t.bestName}.${why}${after ? ` ${after}` : ''}`;
     }
   }
   return null;
@@ -4101,6 +4121,13 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
 
 /** One try fact as a sentence, from the student's seat. */
 /** The win of a try line, worded (the `wins` claim; the offside queen is added by the caller). */
+/** Pieces counted in words: "two knights", "a rook and a bishop". */
+function piecesWords(ps: readonly string[]): string {
+  const NUM = ['', 'a', 'two', 'three', 'four'];
+  const order = ['q', 'r', 'b', 'n'];
+  const parts = order.filter((p) => ps.includes(p)).map((p) => { const k = ps.filter((x) => x === p).length; return k === 1 ? `a ${TRY_PIECE[p]}` : `${NUM[k] ?? k} ${TRY_PIECE[p]}s`; });
+  return andList(parts);
+}
 function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student: 'w' | 'b', line: string, stem: number): string {
       const who = tryWho(c.gainer, student);
       const what = tryUnit(c.unit, student);
@@ -4120,7 +4147,9 @@ function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student
       if (c.back) return `If ${line}, ${who} win back ${what}.${verdict}`;
       const up = c.net === 1 ? 'a pawn' : `${c.net} pawns' worth`;
       if (!c.named) return `If ${line}, ${who} come out ${up} up.${verdict}`;
-      if (c.net < worth) return `If ${line}, ${who} win ${what} and come out ${up} up.${verdict}`;
+      // What was paid for it, in pieces ("for two knights"), when the line took any.
+      const paid = c.paid.length > 0 ? ` for ${piecesWords(c.paid)}` : '';
+      if (c.net < worth) return `If ${line}, ${who} win ${what}${paid} and come out ${up} up.${verdict}`;
       return `${rotateStem([`If ${line}, ${who} win ${what}.`, `${line} wins ${what} for ${c.gainer === student ? 'you' : 'them'}.`], stem)}${verdict}`;
     }
 
@@ -4225,10 +4254,24 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     ], stem);
     case 'open-file': return `${t.name} puts the rook on the ${c.open ? 'open' : 'half-open'} ${c.file}-file.`;
     case 'break-reply': return `If ${t.name}, ${c.reply} strikes in the centre and hits ${tryUnit(c.target, student)}.`;
+    case 'lets-escape': return `If ${t.name}, ${tryUnit(c.unit, student)} gets away with ${c.reply}. ${c.best} takes it first.`;
+    case 'hit-escapes':
+      return `If ${t.name} hits ${tryUnit(c.unit, student)}, it has no safe square, but ${c.line.join(' ')} gets it out.`;
+    case 'trades-poor': {
+      const own = t.mover === student ? 'your' : 'their';
+      const where = c.squares.length === 0 ? 'with no safe square at all' : `with only ${andList([...c.squares])} to go to`;
+      return `${t.name} trades ${own} ${TRY_PIECE[c.by]} for ${tryUnit(c.taken, student)}, a piece ${where}: it rids ${t.mover === student ? 'them' : 'you'} of a piece doing little.`;
+    }
+    case 'rooks-double': {
+      const whose = t.mover === student ? 'their' : 'your';
+      return `If ${t.name} ${c.reply}, ${whose} other rook can join on ${c.join}: two rooks on the ${c.open ? 'open' : 'half-open'} ${c.file}-file.`;
+    }
+    case 'leaves-taken': return `If ${t.name}, ${c.reply} takes ${tryUnit(c.unit, student)}. ${c.best} moves it away first.`;
     case 'safe-grab': {
       const pg = c.pinnedGuard;
       const why = pg ? ` ${openSentence(tryUnit(pg.guard, student))} guards ${c.unit.square} but is pinned to ${pg.guard.color === student ? 'your' : 'their'} king by ${tryUnit(pg.pinner, student)}, so it cannot take.` : '';
-      return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.${why}`;
+      const small = c.smallEdge ? ` In the middlegame one pawn counts for little: after it the engine has ${t.mover === student ? 'you' : 'them'} only a little better.` : '';
+      return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.${why}${small}`;
     }
     case 'level-ending': return `${lead}, the queens are off and the engine has the ending about level.`;
     case 'pinned-pressure': {
@@ -4728,7 +4771,9 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         `${m.took} invites ${m.recapture}, but before you take back on ${m.square}, see what else is on offer: ${m.best} wins their ${habitUnitWords(m.wins)}, which is worth more.`,
       ], stemKeyOf(key));
     case 'win-most':
-      return `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
+      return m.bestWins && m.nextWins
+        ? `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} nets ${m.bestWins}, ${m.next} only ${m.nextWins}.`
+        : `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
     case 'two-jobs': {
       const job = (j: HabitJob): string => j.job === 'blocks-check' ? 'blocks the check'
         : j.job === 'defends' ? `guards ${yours(m.mine)} ${habitUnitWords(j.unit)}`
@@ -4758,6 +4803,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'clock': return renderClockRead(m.read);
     case 'grab-lets-attack':
       return `Their ${m.played} takes a pawn, but the engine prefers ${m.best}${m.gapCp >= 500 ? ', by a wide margin' : ` by ${habitCpWords(m.gapCp)}`}: your reply ${m.reply} ${m.mate ? 'is mate' : 'comes with check, so your attack moves first'}. A pawn is not worth a move when the king is under fire.`;
+    case 'opening-recap': {
+      const past = m.stops.filter((x) => !x.now).map((x) => `${x.san} took ${x.stops} away`);
+      const now = m.stops.find((x) => x.now);
+      return `With development done, look back at the opening: ${andList(past)}${now ? `, and ${san} takes ${now.stops} away now` : ''}. Quiet moves that take their ideas away are a plan too.`;
+    }
     case 'development-done': {
       const head = 'Your development is done: every minor piece is out and your king is castled.';
       if (!m.brk) return `${head} From here each move should serve a plan, not development.`;
@@ -4942,9 +4992,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
           `A pawn can be given up when the enemy king is really in danger: ${kingOwner} king on ${m.exposedKing} has lost castling, so ${m.best} ignores the hit on ${unitOwner} ${habitUnitWords(m.unit)}.${playedNote}`,
         ], stemKeyOf(key));
       }
+      // What the threat costs the side that made it, when the line settles it.
+      const costs = m.nets ? ` Ask what ${m.mine ? 'their' : 'your'} threat costs ${m.mine ? 'them' : 'you'}: the engine's line from ${m.best} nets ${m.mine ? 'you' : 'them'} ${m.nets}.` : '';
       return rotateStem([
-        `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}. The first question is whether to react at all: the engine's best, ${m.best}, leaves it there${counter}.${playedNote}`,
-        `Don't get scared of a threat automatically. ${unitOwner[0].toUpperCase()}${unitOwner.slice(1)} ${habitUnitWords(m.unit)} is attacked by ${byOwner} ${habitUnitWords(m.by)}, yet ${m.best} ignores it${counter} — first ask whether to react at all.${playedNote}`,
+        `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}. The first question is whether to react at all: the engine's best, ${m.best}, leaves it there${counter}.${costs}${playedNote}`,
+        `Don't get scared of a threat automatically. ${unitOwner[0].toUpperCase()}${unitOwner.slice(1)} ${habitUnitWords(m.unit)} is attacked by ${byOwner} ${habitUnitWords(m.by)}, yet ${m.best} ignores it${counter} — first ask whether to react at all.${costs}${playedNote}`,
       ], stemKeyOf(key));
     }
     case 'pawn-storm-calm':
@@ -4959,6 +5011,16 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         `${m.auto} is the move that comes first to mind, yet ${san} gains ${habitCpWords(m.gapCp)} more. Question each move instead of playing it automatically.`,
       ], stemKeyOf(key));
     }
+    case 'prophylaxis-thread':
+      return rotateStem([
+        `Your ${san} stops ${m.stops}, which ${m.would}. Earlier your ${m.earlierSan} stopped ${m.earlierStops}: this game you keep taking their ideas away before they come.`,
+        `Again you stop their idea before it comes: ${san} takes ${m.stops} away, which ${m.would}, as ${m.earlierSan} took ${m.earlierStops} away earlier.`,
+      ], stemKeyOf(key));
+    case 'practical-stop':
+      return rotateStem([
+        `${m.mine ? 'Your' : 'Their'} ${san} is a plain move, but an unpleasant one to face: it stops ${m.stops}, which ${m.would}. The engine prefers ${m.best}, by ${habitCpWords(m.costCp)}.`,
+        `${m.mine ? 'Your' : 'Their'} ${san} looks modest, yet it takes ${m.stops} away, which ${m.would}. Moves like this are annoying to meet, though the engine rates ${m.best} ${habitCpWords(m.costCp)} better.`,
+      ], stemKeyOf(key));
     case 'autopilot':
       return rotateStem([
         `${m.mine ? 'Your' : 'Their'} ${san} looks natural, but ${m.best} was stronger by ${habitCpWords(m.costCp)}. Look for the strongest move every time, not the first one that comes to mind — unless the clock is short.`,
@@ -7547,6 +7609,30 @@ export function renderSiegeBalance(v: { mine: boolean; ahead: readonly string[];
       `The attacks are not equal: ${count(n)} of your pieces are at their king or one move away (${andList(v.ahead.slice())}), ${vs}.`,
     ], stemKeyOf(`${v.ahead.join(',')}|${m}`))
     : `Their attacking chances are greater than yours: ${count(n)} of their pieces bear on your king or are a move from it (${andList(v.ahead.slice())}), ${vs}.`;
+}
+
+/** WHO COVERS THE NETTED QUEEN'S SQUARES (`queenNet` cover), one piece a
+ *  sentence — two lists of squares in one sentence read as one. `piece` is
+ *  already worded from the seat; `also` marks the moved piece, the lead's
+ *  subject. Empty when there is nothing to add. */
+export function renderQueenCover(groups: ReadonlyArray<{ piece: string; also: boolean; squares: readonly string[] }>): string {
+  return groups.map((g) => ` ${openSentence(g.piece)} ${g.also ? 'also covers' : 'covers'} ${andList([...g.squares])}.`).join('');
+}
+/** A CROWDED QUEEN IS THE SIGN TO COUNT (`queenNet` crowd): two rotated
+ *  habit lines, from the seat of the side whose pieces crowd it. */
+export function renderCrowdHabit(count: string, moverIsStudent: boolean): [string, string] {
+  return moverIsStudent
+    ? [`${openSentence(count)} of your pieces bear on the queen's squares: a crowded queen is short of air, so count its squares.`, `With ${count} of your pieces bearing on its squares, the queen is short of air: count its squares.`]
+    : [`${openSentence(count)} of their pieces bear on your queen's squares: a crowded queen is short of air, so count its squares.`, `With ${count} of their pieces bearing on its squares, your queen is short of air: count its squares.`];
+}
+
+/** THE KING STAYS THE TARGET IN AN ENDING (Danya v4 Ng5: queens off, and
+ *  still the knight goes at the king, with so many pieces there). The move
+ *  `moveSan` brings `piece` into the attack; `n` against `m` at the kings. */
+export function renderSiegeJoin(v: { mine: boolean; moveSan: string; piece: string; n: number; m: number }): string {
+  const own = v.mine ? 'your' : 'their';
+  const other = v.mine ? 'their' : 'your';
+  return `${v.moveSan} brings ${own} ${v.piece} to ${other} king too. The queens are off, but ${countWord(v.n)} of ${own} pieces are at ${other} king or a move from it, against ${v.m === 0 ? 'none' : countWord(v.m)} at ${v.mine ? 'yours' : 'theirs'}: the king is still the target, even in an ending.`;
 }
 
 /** THE FORK SQUARE TAKEN AWAY (`latentFork.forkDefused`). `mine`: the student
