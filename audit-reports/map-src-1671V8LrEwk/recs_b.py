@@ -1,0 +1,16 @@
+# review, t > 917.7 s: the Rosentalis example (another game) and the theory of …Nxe4. Ids 70-74, 77-79, 86-89 are gold; 94+ are added.
+OG='off-board: other game (the Rosentalis–McNab example, a position not from this game and not on any board of it; David 2026-12-07: example games from another board are cut)'
+r(77,None,"Side example: in the Rosentalis endgame, …b6 to save b7 runs into endless rook checks.",'n','sa:'+OG)
+r(94,None,"Side example: …Ra2+ gains nothing there, as the king goes back to f3 and moves repeat.",'n','sa:'+OG,t=917.7)
+r(78,None,"Side example: Black's real edge is White's weak e4/e5 pawns and the a3 rook cutting off the king.",'n','sa:'+OG)
+r(79,None,"Side example: …g5 makes luft on g7 and fixes White's kingside pawns so the king can walk via g6; …g6 lets h4 cage the king.",'n','sa:'+OG)
+r(95,None,"Side example: later …g4 leaves White a weak pawn on g3, all because of …g5.",'n','sa:'+OG,t=1000.0)
+r(86,None,"Rosentalis gave back the b7 pawn to keep his positional trumps.",'n','sa:'+OG)
+r(87,None,"In the Rosentalis example …g5 gives winning chances, not a forced win; with best defence it should be a draw.",'n','sa:'+OG)
+r(88,None,"Endgame lesson: look for moves that do two jobs at once.",'n','sa:'+OG.replace('a position not from this game','the lesson is drawn from that example')+'; the same idea is mapped in this game at #56 (…c6) and #37 (…Be6)')
+r(70,'14||Bxb4',"The main line answers …Nxe4 with Bxb4.",'o',facts='bBb4 wBd2')
+r(71,'14||Bxb4|Nxb4 Bxf7+ Kxf7 Qb3+ Kf8 Qxb4+',"After Bxb4 …Nxb4, Bxf7+ …Kxf7 Qb3+ wins the knight back.",'o',cont=70,facts='V:Qe7',note="He names …Kf8 and Qxb4+ as the continuation; the check on b3 hits the b4 knight with the king in check")
+r(72,'14|Bxb4 Nxb4 Bxf7+ Kxf7 Qb3+ Kf8 Qxb4+ Qe7|Qxe7+|Kxe7',"After …Qe7 White has to trade queens, because otherwise the e4 knight moves with a discovered check.",'o',cont=71,facts='bQe7 bNe4 wKe1 U:Qa4,Nc3+')
+r(73,'14|Bxb4 Nxb4 Bxf7+ Kxf7 Qb3+ Kf8 Qxb4+ Qe7 Qxe7+ Kxe7',"That forced line reaches an equal endgame.",'b',cont=72,facts='-d8 -d1')
+r(74,'13||Nxe4',"…Nxe4 is a full alternative to …Bxd2+.",'s',facts='U:Bxd2+')
+r(89,'18||O-O|Nxd4',"Castling gave up the second pawn, and after that the game was soon over.",'o',facts='wPd4',note="Said in the review about White's O-O on board 18; the pawn on d4 then falls (#24)")
