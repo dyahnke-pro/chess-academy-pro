@@ -8,7 +8,8 @@ def one(s):
   if b: return ('You' if b[1]=='Your' else 'They')+f"|{b[2]}|"+s[b.end():]
   return s
 def norm(t): return ' '.join(one(x) for x in re.split(r'(?<=[.!?])\s+',re.sub(r'\s+',' ',t).strip()))
-K=json.load(open('audit-reports/mirror/mirror--FRuDd_oXz4.json'))['ideas']
+import os
+K=json.load(open('audit-reports/mirror/mirror--'+os.environ.get('V','FRuDd_oXz4').lstrip('-')+'.json'))['ideas']
 keyed={norm(v['coach']['text']):k for k,v in K.items() if v['verdict'] in ('whole','corrected','no-why') and (v.get('coach') or {}).get('text')}
 W=[json.loads(l) for f in sys.argv[1:] for l in open(f)]
 said=extra=his=0; extras=[]; reworded=[]; seen=set()

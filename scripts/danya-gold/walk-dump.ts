@@ -25,6 +25,8 @@ games.forEach((g, gi) => {
       said: spoken.review.map((f) => ({ computer: f.computer, text: f.text })),
       // the Learn (live play) surface on the same move, for the play-side mirror
       saidLive: spoken.live.map((f) => ({ computer: f.computer, text: f.text })),
+      // what Learn held on this move and why (quiet-turn = the moment gate): testing reads said + held together, gates off
+      heldLive: held.live.map((h) => ({ why: h.why, computer: h.fact.computer, text: h.fact.text })),
       held: held.review.map((h) => ({ why: h.why, computer: h.fact.computer, text: h.fact.text })) }) + '\n');
     if (ONLY || k % 5 === 0) console.log(`game ${gi} ply ${k + 1}/${g.moves.length - 1}`);
   }
