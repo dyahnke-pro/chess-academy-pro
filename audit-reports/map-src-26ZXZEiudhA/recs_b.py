@@ -1,0 +1,45 @@
+# review of game 1 (t 540-965) and the second game (t 979-1886). Ids 70, 72, 78-80, 82-104, 161-166, 183, 184 are gold review ideas; 105-160, 167-181, 185-191 are the second game.
+OG='off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)'
+WI='what-if about a different position (Black playing …f6 at another moment; his words do not fix the board)'
+r(78,None,"The …Qd6 Scandinavian now even has a book of its own.",'n','sa:remark (history of the line, no board reason)')
+r(79,'G:20',"Recap: develop, stop Black's ideas with h3 and a4, and secure d4 with c3.",'s',facts='wPh3 wPa4 U:Ne2')
+r(70,'20||Ne2',"A retreat like Ne2 can be perfectly good; do not judge moves superficially.",'s',cont=22,facts='wNc3')
+r(72,'22||Bb3|Na5 Ba2 Qxb2',"After Bb3 …Na5 the bishop must move and then …Qxb2 comes; b3 avoids both problems.",'s',facts='X:b:b3:1')
+r(80,'G:26',"Recap: then just improve the pieces: Re1 x-ray, knights to central squares.",'s',facts='U:Re1')
+r(82,'34||Nxd7',"No need for Nxd7: White's knight is good and Black's bishop is bad.",'s',facts='bBd7 wNc5')
+r(83,'34||Nxd7|Rxd7',"A trade on d7 would also help Black put a rook on the open d-file.",'s',cont=82,facts='bRa8')
+r(84,'34||Nd3|Nce7 Nde5',"Nd3 only looks like a retreat: the knight reroutes to e5.",'s',cont=42)
+r(193,'34||Nd3',"The c5 knight had no other good square.",'s',cont=84,facts='wNc5',why=False,t=622.0,note="Reason to be computed from the board: Nxd7 trades the good knight for the bad bishop and Nxa6 strands it")
+r(85,'36||Nfe5|b5',"Nfe5 would leave the c4 bishop stranded against …b5.",'s',facts='X:b:c4:1')
+r(161,'34||Nxa6',"Nxa6 is not a free pawn: the knight is stuck with no way back.",'s',cont=41,facts='bPa6')
+r(86,'34||Nxa6|Rdc8',"After Nxa6 Black simply guards c7.",'s',cont=161,facts='X:b:c7:1')
+r(183,'34||Nxa6|Bc8 Bxd5 exd5 Nc7',"If …Bc8 hits the a6 knight, Bxd5 and Nc7 get it out.",'s',cont=86)
+r(162,'34||Nxa6',"Nxa6 brings complications not worth one pawn, above all in blitz.",'s',cont=161)
+r(87,'G:34',"Do not take on messy complications for a single pawn, least of all in blitz.",'s',cont=162,hl=('practical-advice','offered a pawn in blitz','A lone pawn is rarely worth a mess of complications at speed.'))
+r(88,'G:34',"In the middlegame one pawn is not worth much.",'s',cont=87,why=False)
+r(89,'39||f6',"…f6 was Black's decisive mistake.",'o')
+r(90,None,"Learn to spot mistakes you once made yourself in formative games.",'n','sa:remark (study advice, his own history)',hl=('study-advice','after the game','Your own old errors are the ones you will spot fastest in others.'))
+r(91,None,"He made an almost identical …f6 mistake against Jakovenko in 2015.",'n','sa:'+OG)
+r(95,None,"Even his 2700-rated opponent missed the overloading shot there.",'n','sa:'+OG)
+r(92,None,"There, chasing a knight with …f6 weakened his e6 pawn.",'n','sa:'+OG)
+r(93,None,"There, the bishop guarding e6 had two heavy jobs at once.",'n','sa:'+OG)
+r(163,None,"There, …f6 weakened e6 although a bishop seemed to guard it.",'n','sa:'+OG)
+r(94,None,"There, Nxc6 and then Qxe6 wins pawns and the bishop.",'n','sa:'+OG)
+r(164,None,"There, two pawns up against scattered black pieces, White was winning.",'n','sa:'+OG)
+r(96,'G:39||f6',"Be careful about weakening central pawns.",'o',facts='bPe6')
+r(97,None,"Had …f6 come at another moment, e6 could not be won at once; White would centralise instead.",'s','sa:'+WI)
+r(165,None,"In that earlier-…f6 case, no direct pawn win: just centralise the queen.",'s','sa:'+WI)
+r(184,None,"In that earlier-…f6 case, Re4 would allow a knight fork on c3.",'s','sa:'+WI)
+r(98,None,"In that case a queen trade after …Nc3 would not be bad for White.",'s','sa:'+WI)
+r(99,'G:44||g3',"A queen can be trapped even in the centre in the middlegame.",'s',facts='bQf4')
+r(100,'G:44||g3',"Many pieces around the queen warn that it may run out of squares.",'s',cont=99,facts='X:w:f4:1')
+r(166,'G:44||g3',"A queen surrounded by heavy traffic may be short of air.",'s',cont=100,facts='bQf4')
+r(102,'48||Nge5',"After …Nc3 White turned the edge into a whole extra knight.",'s',facts='bNd1')
+r(103,'43||c5',"Instead of …f5, …c5 or …c6 gives the queen escape squares.",'o',facts='U:c6',flag="d18: …c5 leaves White far better; Black's real resource was …fxg4, which both players missed (see engine)")
+r(104,'43||c5|c4',"Then c4 drives one knight away; Black is still miserable.",'s',cont=103,facts='X:w:d5:1')
+# the second game of the video (6017411483, Modern Defence, he plays Black): not the benchmark game
+SG='off-board: other game (the video\'s second game, chess.com 6017411483, Modern Defence; not the benchmark game, so no board of this game)'
+import json as _j
+_g=_j.load(open('/home/claude/wt-map5/data/danya-gold-transcript/26ZXZEiudhA.json'))['ideas']
+for _i in list(range(105,161))+list(range(167,182))+list(range(185,192)):
+    r(_i,None,_g[_i]['idea'],'s','sa:'+SG)
