@@ -430,6 +430,9 @@ export interface AllowedData {
   /** The line ends in a mark that already says mate ("#"). */
   saysMate: boolean;
   trusted: boolean;
+  /** REQUIRED: the method of a mating line its moves show (`mateMethod`), or
+   *  null — the queen and rook taking turns to check, the ladder. */
+  method: 'ladder' | null;
 }
 
 /** The move's predicate: ONE sentence with the move as its subject — the
@@ -439,7 +442,11 @@ export interface AllowedData {
 export function renderAllowedClause(a: AllowedData): string | null {
   if (a.sans.length === 0) return null;
   if (!a.trusted) return /x|\+|#/.test(a.sans[0]) ? `lets ${a.whom} play ${a.sans[0]}` : null;
-  if (a.mate) return `walks into mate: ${a.lineWords}${a.saysMate ? '' : ", and it's mate"}`;
+  if (a.mate) {
+    const mine = a.whom === 'you' ? 'your' : 'their';
+    const how = a.method === 'ladder' ? `, with ${mine} queen and rook taking turns to check: the ladder mate, each check taking another line from the king` : '';
+    return `walks into mate: ${a.lineWords}${a.saysMate ? '' : ", and it's mate"}${how}`;
+  }
   return a.won ? `lets ${a.whom} play ${a.sans[0]}, winning ${a.won}` : null;
 }
 

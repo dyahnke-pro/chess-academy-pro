@@ -348,7 +348,26 @@ export function allowedClause(r: CostReason, studentWB: 'w' | 'b'): string | nul
     lineWords: trusted && r.mate ? lineShape(sans, lineSeatAt(r.fen, studentWB), r.fen, 'first') : '',
     won: trusted && !r.mate ? reasonWinWords(r, []) : null,
     mate: r.mate, saysMate: markSaysMate(sans[sans.length - 1]), trusted,
+    method: trusted && r.mate ? mateMethod(r.plies) : null,
   });
+}
+
+/** THE LADDER (mirror 26ZXZEiudhA #143): the mating side's moves are all
+ *  checks, three or more, by a queen and a rook taking turns — the two heavy
+ *  pieces checking one after the other so the king never gets a free move. */
+export function mateMethod(plies: readonly ReasonPly[]): 'ladder' | null {
+  const winner = plies[0]?.moverColor;
+  const mine = plies.filter((p) => p.moverColor === winner);
+  if (mine.length < 3 || !/#$/.test(mine[mine.length - 1].san)) return null;
+  const kinds: string[] = [];
+  for (const p of mine) {
+    if (!/[+#]$/.test(p.san)) return null;
+    const k = p.san[0];
+    if (k !== 'Q' && k !== 'R') return null;
+    if (kinds.length > 0 && kinds[kinds.length - 1] === k) return null;
+    kinds.push(k);
+  }
+  return kinds.includes('Q') && kinds.includes('R') ? 'ladder' : null;
 }
 
 /** The line to the blow, as SAN with the black move marked (…Nxe5). */
