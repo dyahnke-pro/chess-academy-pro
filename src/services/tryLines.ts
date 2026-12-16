@@ -1400,7 +1400,9 @@ function kickedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return { claim: { kind: 'kicked', target: hit, reply: dotted(r.san, r.color), to: r.to, covered }, at: 1 };
 }
 
-/** The try moves a piece off its queen's line toward their king's side. */
+/** The try moves a piece off its queen's line toward their king's side: a
+ *  square on the king's file or beside it, from the board's middle rank on
+ *  (Danya v4 Nfe5: the queen on d1 can swing to g4, facing the king on g8). */
 function freesQueenRead(fen: string, m: Move): TryClaim | null {
   if (m.piece === 'q' || m.piece === 'k') return null;
   const b = boardOf(fen); const after = boardOf(fen);
@@ -1412,7 +1414,7 @@ function freesQueenRead(fen: string, m: Move): TryClaim | null {
   if (!pass || !pb) return null;
   const before = new Set(pb.moves({ square: q.square, verbose: true }).map((x) => x.to));
   const kf = FILES.indexOf(k.square[0]);
-  const gained = pass.moves({ square: q.square, verbose: true }).filter((x) => !before.has(x.to) && !x.captured && Math.abs(FILES.indexOf(x.to[0]) - kf) <= 1 && (m.color === 'w' ? Number(x.to[1]) >= 5 : Number(x.to[1]) <= 4) && pass.attackers(x.to, other(m.color)).length === 0);
+  const gained = pass.moves({ square: q.square, verbose: true }).filter((x) => !before.has(x.to) && !x.captured && Math.abs(FILES.indexOf(x.to[0]) - kf) <= 1 && (m.color === 'w' ? Number(x.to[1]) >= 4 : Number(x.to[1]) <= 5) && pass.attackers(x.to, other(m.color)).length === 0);
   if (!gained.length) return null;
   return { kind: 'frees-queen', queen: q.square, to: gained[gained.length - 1].to };
 }
