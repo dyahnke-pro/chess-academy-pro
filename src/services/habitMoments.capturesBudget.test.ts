@@ -24,3 +24,13 @@ it('…Nxe5 on a loaded board: go through each capture, and this one works', () 
 it('a quiet move on the same board says no capture habit (control)', () => {
   expect(run('a4').some((x) => x.kind === 'think-budget' && x.band === 'captures')).toBe(false);
 });
+
+it('their knight only moved to e5 (no capture): taking it is no take-back, the habit still speaks', () => {
+  const r = habitMoments({ fenBefore: FEN, san: 'Nxe5', history: ['Rhg1', 'Ne5'], student: 'b', before, after: [], every: null, clock: null } as never);
+  expect(r.some((x) => x.kind === 'think-budget' && x.band === 'captures')).toBe(true);
+});
+
+it('a take-back on the square their capture landed on says no capture habit (control)', () => {
+  const r = habitMoments({ fenBefore: FEN, san: 'Nxe5', history: ['Rhg1', 'Nxe5'], student: 'b', before, after: [], every: null, clock: null } as never);
+  expect(r.some((x) => x.kind === 'think-budget' && x.band === 'captures')).toBe(false);
+});

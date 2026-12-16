@@ -750,10 +750,12 @@ export function shieldTrap(fen: string, side: Color): { shield: Unit; by: Unit; 
 const CAPTURE_WORKS_CP = 50;
 /** A quiet move this close to the best (cp) keeps the plan: a pawn at most. */
 const PLAN_KEEP_COST_CP = 100;
-/** The last move of `history` (SAN) went to `sq`: a capture there is a take-back. */
+/** The last move of `history` (SAN) CAPTURED on `sq`: a capture there is a
+ *  take-back. A piece that merely moved there (Ne5, offering a trade) is no
+ *  take-back: taking it is a choice among the captures (v4 …Nxe5). */
 const lastMoveLandedOn = (history: readonly string[], sq: string): boolean => {
   const last = history[history.length - 1] ?? '';
-  return (last.match(/[a-h][1-8]/g) ?? []).pop() === sq;
+  return last.includes('x') && (last.match(/[a-h][1-8]/g) ?? []).pop() === sq;
 };
 /** A capture this much below the replier's best (cp) is refuted. */
 const IMPOSSIBLE_GAP_CP = 150;

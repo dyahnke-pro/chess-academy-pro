@@ -1,0 +1,2 @@
+23:21 #123 cause: lastMoveLandedOn called any capture on the square their last move reached a take-back, so taking a piece that only moved there (Ne5 offering a trade) lost the captures habit | FIXED | habitMoments lastMoveLandedOn (take-back = their last move captured there) | Eleven captures are on the board for the two sides: go through each one for its tactics before you choose. Nxe5 is one that works.
+23:21 #175 cause: same as #123 | FIXED | habitMoments lastMoveLandedOn | (same sentence, on the …Nxe5 board)
