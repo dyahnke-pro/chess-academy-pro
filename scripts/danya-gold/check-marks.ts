@@ -81,7 +81,8 @@ for (const r of rows) {
       }
       // the move just played, named again ("…and Qf3 spends it"), is lit by the board itself
       const playedAgain = tryMove(r.fenBefore, tk.san);
-      if (playedAgain && placement(playedAgain.after) === placement(r.fenAfter)) { chain = r.fenAfter; continue; }
+      // (its two squares are the board's last-move highlight, CoachGameReview `highlightSquares`)
+      if (playedAgain && placement(playedAgain.after) === placement(r.fenAfter)) { chain = r.fenAfter; moveSquaresHere.add(playedAgain.m.from); moveSquaresHere.add(playedAgain.m.to); continue; }
       const where = placement(got.m.fen) === placement(r.fenAfter) ? 'after' : got.m.fen === r.fenBefore ? 'before' : 'line';
       const m: Move = { ...got.m, where };
       chain = got.after;

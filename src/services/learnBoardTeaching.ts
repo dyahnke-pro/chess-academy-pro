@@ -613,7 +613,7 @@ export function namedMarks(text: string, fen: string, student: 'w' | 'b', prevFe
   };
   const screenBoards = [fen, flipSideToMove(fen)].filter((x): x is string => !!x);
   type Ply = { san: string; from: string; to: string; color: 'w' | 'b'; fen: string; after: string; played: boolean };
-  const single = (p: Ply): void => {
+  const single = (p: Ply, said: string): void => {
     if (p.played) return;
     const k = `${p.from}${p.to}`;
     if (seen.has(k)) return;
@@ -629,9 +629,16 @@ export function namedMarks(text: string, fen: string, student: 'w' | 'b', prevFe
     // stands on its square (an arrow from an empty square shows nothing).
     let still = false;
     try { const p0 = new Chess(prevFen).get(p.from as Square); const p1 = new Chess(fen).get(p.from as Square); still = !!p0 && !!p1 && p0.type === p1.type && p0.color === p1.color; } catch { still = false; }
-    if (!still) return;
     seen.add(k);
-    onScreen.push({ from: p.from, to: p.to, role: p.color === student ? 'missed' : 'theirs', fen: prevFen, vouchedBy: 'engine', source: 'learn.namedMissed' });
+    if (still) {
+      onScreen.push({ from: p.from, to: p.to, role: p.color === student ? 'missed' : 'theirs', fen: prevFen, vouchedBy: 'engine', source: 'learn.namedMissed' });
+      return;
+    }
+    // Its piece has left that square on the board shown (the alternative to
+    // the move played, made by the same pawn: "The next best, e5, …" after
+    // exf5): drawn on the board it is played on, as a one-ply line the walk
+    // shows there (mirror-key marks 2026-12-16: it drew nothing).
+    lines.push({ said, plies: [{ from: p.from, to: p.to, role: 'line' as const, fen: prevFen, source: 'learn.namedLine' }] });
   };
   const close = (group: Ply[], said: string): void => {
     const plies = group.filter((p) => !p.played);
@@ -645,12 +652,18 @@ export function namedMarks(text: string, fen: string, student: 'w' | 'b', prevFe
     // the board shown (the board it was read on only when that is the board shown).
     for (const p of plies) {
       if (ruledOut.has(p.san) || ruledOutText.has(p.san)) continue;
-      if (placementOf(p.fen) === placementOf(fen) || p.fen === prevFen) { single(p); continue; }
+      if (placementOf(p.fen) === placementOf(fen) || p.fen === prevFen) { single(p, said); continue; }
       const here = [...screenBoards, ...(prevFen ? [prevFen] : [])].map((f) => { const m = tryMove(f, p.san); return m ? { ...p, ...m, fen: f } : null; }).find((x) => x !== null);
-      if (here) single(here);
+      if (here) single(here, said);
     }
   };
   let chain: string | null = null;
+  // Where the last sentence's moves left the board, and its last move: a
+  // sentence whose first move no board here can play goes on from there ("f4
+  // takes the pawn guard away … The line opens with …exf4 gxf4 and then …f5":
+  // mirror-key marks 2026-12-16 lost the line and drew it on the wrong board).
+  let lastChain: string | null = null;
+  let lastTail: Ply | null = null;
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {
     const spans = extractMentionedSanSpans(sentence);
     ruledOut = ruledOutSans(sentence);
@@ -705,12 +718,26 @@ export function namedMarks(text: string, fen: string, student: 'w' | 'b', prevFe
         }
         continue;
       }
+      if (!ply && i === 0 && lastChain) {
+        for (const b of [lastChain, flipSideToMove(lastChain)]) {
+          if (!b) continue;
+          const m = tryMove(b, san);
+          if (!m) continue;
+          const tail = lastTail && !lastTail.played && placementOf(lastTail.after) === placementOf(b) ? [lastTail] : [];
+          group = [...tail, { san, ...m, fen: b, played: false }];
+          chain = m.after;
+          break;
+        }
+        continue;
+      }
       if (!ply) continue;
       close(group, sentence);
       group = [ply];
       chain = ply.played ? fen : ply.after;
     }
     close(group, sentence);
+    lastChain = chain;
+    lastTail = group[group.length - 1] ?? null;
   }
   return { onScreen, lines };
 }
