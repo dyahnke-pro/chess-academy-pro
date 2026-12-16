@@ -388,6 +388,14 @@ import { habitMoments, habitRoundFourSquares } from './habitMoments';
 /** A habit about the move's own standing in the book is a claim about that
  *  move: …d5's master share is not c3's (Dj_hLEdDpAg#8 was held as already
  *  said behind the sideline line on c3, one move before). */
+/** A STOCK PHRASE IS ITS WORDING (`STOCK_PHRASE`): the say-once key is the fundamental's own
+ *  words up to its first clause break, squares taken out — "supports the center" twice is the same
+ *  phrase, "closes the centre" and "puts a pawn on c3 with a job of its own" are two different
+ *  centre ideas and both speak (mirror -FRuDd_oXz4 #15, 2026-12-16). */
+function stockStem(led: string): string {
+  return (led.split(/[:,—]/)[0] ?? led).replace(/\b[a-h][1-8]\b/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
 const BOOK_HABITS: ReadonlySet<string> = new Set(['book-standing', 'book-compare', 'club-practice']);
 import { renderHabitMoment } from './teachingSentence';
 import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderKingGuard, renderQuietWing, renderOpeningRoads, renderFileTarget, renderStandingColour } from './teachingSentence';
@@ -7509,7 +7517,7 @@ export const BOARD_COMPUTERS = {
         // say-once could not see them as one. Measured on three turns: colle
         // 800 ply 53, sicilianClosed 1000 plies 45 and 56.
         const safeRoute = f.id === 'outpost' && f.squares.length > 0 ? [`safe-route:${f.squares[0]}`] : [];
-        const made = moveIdeaFact(fact, w, { kind: 'fundamental', idea, weight: f.weight, text: moveLead(w, seated(f.led)), alsoText: `It also ${seated(f.led)}`, squares: f.squares, extraClaims: [...(STOCK_PHRASE.has(idea) ? [`phrase:${idea}`] : []), ...safeRoute] });
+        const made = moveIdeaFact(fact, w, { kind: 'fundamental', idea, weight: f.weight, text: moveLead(w, seated(f.led)), alsoText: `It also ${seated(f.led)}`, squares: f.squares, extraClaims: [...(STOCK_PHRASE.has(idea) ? [`phrase:${idea}:${stockStem(f.led)}`] : []), ...safeRoute] });
         if (made) out.push(made);
       }
       return out;
