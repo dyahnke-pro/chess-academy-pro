@@ -115,12 +115,15 @@
   "83": {
    "ply": 7,
    "verdict": "whole",
-   "note": "the line is named for Nimzowitsch on the move Nf3; why it carries his name is history and cannot be checked on a board [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
+   "note": "the line is named for Nimzowitsch on the move Nf3; why it carries his name is history and cannot be checked on a board [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] | b26 alt: Review's announcement names the full line on the same board.",
    "coach": {
     "ply": 7,
     "computer": "openingAnnouncementForGame",
     "text": "It's the Nimzowitsch System of the French Defense.",
-    "where": "ply 7"
+    "where": "ply 7",
+    "alts": [
+     "It's the Advance Variation, Nimzowitsch System of the French Defense."
+    ]
    }
   },
   "159": {
@@ -1161,10 +1164,10 @@
    "coach": {
     "ply": 23,
     "computer": "tryLines",
-    "text": "The plan on this board, starting with c3 …Nge7: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker.",
+    "text": "After c3 …Nge7: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker.",
     "where": "ply 23"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] | b26: key text updated word for word from the current recording (tryLines now opens 'After c3 …Nge7:'; same board, same idea)."
   },
   "49": {
    "ply": 23,

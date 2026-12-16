@@ -44,6 +44,10 @@
   "order": 935.2
  },
  {
+  "text": "It's the Advance Variation, Nimzowitsch System of the French Defense.",
+  "order": 935.2
+ },
+ {
   "text": "Nxd4 is about as good as Bd3, and the game stays about level.",
   "order": 1001.9
  },
@@ -392,7 +396,7 @@
   "order": 540.2
  },
  {
-  "text": "The plan on this board, starting with c3 …Nge7: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker.",
+  "text": "After c3 …Nge7: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker.",
   "order": 528.1
  },
  {
