@@ -20,7 +20,7 @@ import { sideToMoveAs } from './threatOut';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { seatPieceWords } from './pieceRef';
-import { andList } from '../utils/andList';
+import { renderQueenCover, renderCrowdHabit } from './teachingSentence';
 
 export interface QueenNet {
   /** Their queen. */
@@ -177,20 +177,15 @@ export function queenNetLine(n: QueenNet, moverIsStudent: boolean, fenAfter: str
   // Who covers the squares the lead has not named, piece by piece.
   const said = new Set<Square>(n.taken);
   const groups = n.cover.map((g) => ({ by: g.by, squares: g.squares.filter((s) => !said.has(s)) })).filter((g) => g.squares.length > 0);
-  const coverText = groups.length === 0 ? '' : ((): string => {
-    // One piece a sentence: two lists of squares in one sentence read as one.
-    // The moved piece is the lead's subject: what else it covers is "also".
-    return groups.map((g) => ` ${cap(seatPieceWords(fenAfter, g.by, own, `${own} piece on ${g.by}`))} ${g.by === n.to ? 'also covers' : 'covers'} ${andList(g.squares)}.`).join('');
-  })();
+  // The words are the renderer's (`renderQueenCover`, `renderCrowdHabit`).
+  const coverText = renderQueenCover(groups.map((g) => ({ piece: seatPieceWords(fenAfter, g.by, own, `${own} piece on ${g.by}`), also: g.by === n.to, squares: g.squares })));
   // A CROWDED QUEEN IS THE SIGN TO COUNT (his "lots of traffic round the
   // queen"): four or more of the mover's pieces bear on its squares.
   const crowded = n.crowd >= CROWD;
-  const habit = moverIsStudent
-    ? crowded
-      ? [`${cap(numberWord(n.crowd))} of your pieces bear on the queen's squares: a crowded queen is short of air, so count its squares.`, `With ${numberWord(n.crowd)} of your pieces bearing on its squares, the queen is short of air: count its squares.`]
-      : ['List the queen\'s escapes.', 'Count the queen\'s squares.']
-    : crowded
-      ? [`${cap(numberWord(n.crowd))} of their pieces bear on your queen's squares: a crowded queen is short of air, so count its squares.`, `With ${numberWord(n.crowd)} of their pieces bearing on its squares, your queen is short of air: count its squares.`]
+  const habit = crowded
+    ? renderCrowdHabit(numberWord(n.crowd), moverIsStudent)
+    : moverIsStudent
+      ? ['List the queen\'s escapes.', 'Count the queen\'s squares.']
       : ['Count your queen\'s squares before it goes raiding.', 'List your queen\'s escapes.'];
   return rotateStem([
     `${lead} ${left}${coverText}`,

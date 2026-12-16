@@ -7611,6 +7611,21 @@ export function renderSiegeBalance(v: { mine: boolean; ahead: readonly string[];
     : `Their attacking chances are greater than yours: ${count(n)} of their pieces bear on your king or are a move from it (${andList(v.ahead.slice())}), ${vs}.`;
 }
 
+/** WHO COVERS THE NETTED QUEEN'S SQUARES (`queenNet` cover), one piece a
+ *  sentence — two lists of squares in one sentence read as one. `piece` is
+ *  already worded from the seat; `also` marks the moved piece, the lead's
+ *  subject. Empty when there is nothing to add. */
+export function renderQueenCover(groups: ReadonlyArray<{ piece: string; also: boolean; squares: readonly string[] }>): string {
+  return groups.map((g) => ` ${openSentence(g.piece)} ${g.also ? 'also covers' : 'covers'} ${andList([...g.squares])}.`).join('');
+}
+/** A CROWDED QUEEN IS THE SIGN TO COUNT (`queenNet` crowd): two rotated
+ *  habit lines, from the seat of the side whose pieces crowd it. */
+export function renderCrowdHabit(count: string, moverIsStudent: boolean): [string, string] {
+  return moverIsStudent
+    ? [`${openSentence(count)} of your pieces bear on the queen's squares: a crowded queen is short of air, so count its squares.`, `With ${count} of your pieces bearing on its squares, the queen is short of air: count its squares.`]
+    : [`${openSentence(count)} of their pieces bear on your queen's squares: a crowded queen is short of air, so count its squares.`, `With ${count} of their pieces bearing on its squares, your queen is short of air: count its squares.`];
+}
+
 /** THE KING STAYS THE TARGET IN AN ENDING (Danya v4 Ng5: queens off, and
  *  still the knight goes at the king, with so many pieces there). The move
  *  `moveSan` brings `piece` into the attack; `n` against `m` at the kings. */
