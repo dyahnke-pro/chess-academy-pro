@@ -8,6 +8,7 @@
 // Every computer here is a pure board read (G0); the composer only orders and
 // joins. Lines are returned as WalkableLine so every spoken line is arrowed.
 import { seatCp } from './winChance';
+import { DECIDED_EVAL_CP } from './engineConstants';
 import { rotateStem } from '../utils/rotateStem';
 import { inBookCachedSync } from './masterPlayLookup';
 import { MIN_BOOK_GAMES } from './bookDeparture';
@@ -249,6 +250,25 @@ export function habitsOf(
   return out;
 }
 
+/** THE ENGINE HAS THE SIDE WINNING BY ANOTHER PLAN (mirror 6si v2 #3: "bring
+ *  them out before anything else" beside d5 at nearly +7): on the board the
+ *  moves reach, the read has `side` decisively ahead (`DECIDED_EVAL_CP`, or a
+ *  mate) and — when `side` is to move — its best move develops no minor from
+ *  home. Then development is not the first job. Null or empty read: unknown,
+ *  false. */
+export function winsByAnotherPlan(fen: string, side: 'w' | 'b', lines: ReadonlyArray<{ evaluation: number; mate: number | null; moves: readonly string[] }> | null): boolean {
+  const top = lines?.[0];
+  if (!top || seatCp(top, side) < DECIDED_EVAL_CP) return false;
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return false; }
+  if (c.turn() !== side) return true;
+  const u = top.moves[0];
+  if (!u) return false;
+  const home = homeMinorCount(c, side);
+  try { c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return false; }
+  return homeMinorCount(c, side) >= home;
+}
+
 /** Counted off the moves: how many of their moves left a piece of theirs
  *  winnable by exchange (a capture in progress is a trade, not a habit; a move
  *  the grader called sound — a sacrifice that holds — is not one either), and
@@ -363,7 +383,7 @@ export function depthClauses(args: {
     // rising number cannot slip a repeat past the say-once ledger.
     if (habit) out.push({ kind: 'their-habit', text: habit.text, claim: habit.claims[0] });
     // …and the student's own, read by the same computer (A-plan P4).
-    const mine = readBoardAll('yourHabit', { history: args.history, student: args.studentColor, sound: args.sound })[0];
+    const mine = readBoardAll('yourHabit', { history: args.history, student: args.studentColor, sound: args.sound, lines: args.topLines.length ? args.topLines : null })[0];
     if (mine) out.push({ kind: 'your-habit', text: mine.text, claim: mine.claims[0] });
     if (args.lastStudentMove) {
       // Counted on the board as it stands now, after their reply.

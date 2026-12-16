@@ -1188,8 +1188,8 @@ export function computeMoveFacets(
   // …and the student's own, by the same computer (A-plan P4): the move that
   // made it twice is the one to name it on.
   if (isStudent && studentColorWB) {
-    const before = new Set(readBoardAll('yourHabit', { history: ctx.allSans.slice(0, ply - 1), student: studentColorWB, sound: ctx.teaching.soundPlies }).map(readKey));
-    const fresh = readBoardAll('yourHabit', { history: ctx.allSans.slice(0, ply), student: studentColorWB, sound: ctx.teaching.soundPlies }).find((h) => !before.has(readKey(h)));
+    const before = new Set(readBoardAll('yourHabit', { history: ctx.allSans.slice(0, ply - 1), student: studentColorWB, sound: ctx.teaching.soundPlies, lines: null }).map(readKey));
+    const fresh = readBoardAll('yourHabit', { history: ctx.allSans.slice(0, ply), student: studentColorWB, sound: ctx.teaching.soundPlies, lines: ctx.evaluation !== null ? [{ evaluation: ctx.evaluation, mate: null, moves: ctx.playedLineUci }] : null }).find((h) => !before.has(readKey(h)));
     if (fresh) {
       const f = made('habitsOf', 'your-habit', fresh.text);
       facets.push(f);

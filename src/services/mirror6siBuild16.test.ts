@@ -19,3 +19,25 @@ describe('#4 a check whose attack wins material after the king steps does not "o
     expect(kinds(fen, reads, 'Ra8+')).toContain('king-runs');
   });
 });
+
+import { readBoardAll } from './boardComputers';
+
+describe('#3 "bring your pieces out first" is not said where the engine wins by another plan', () => {
+  // The game of 6si_sctYAS0 to the board before d5 (White: Nb1 and Bc1 at home).
+  const GAME = ['e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Nf3', 'Nc6', 'Bd3', 'c4', 'Be2', 'b5', 'b3', 'Qb6', 'a4', 'Ba6', 'axb5', 'Bxb5', 'bxc4', 'Bxc4', 'Bxc4', 'dxc4', 'O-O', 'f6', 'exf6', 'Nxf6', 'Re1', 'Kf7', 'Ng5+', 'Ke7', 'Rxe6+', 'Kd7'];
+  const kinds = (lines: Array<{ evaluation: number; mate: number | null; moves: string[] }> | null): string[] =>
+    readBoardAll('yourHabit', { history: GAME, student: 'w', sound: null, lines }).map((f) => f.claims[0]);
+  it('d5 at +6.92 (depth 20): the develop habit is held', () => {
+    const lines = [{ evaluation: 692, mate: null, moves: ['d4d5', 'b6d4'] }, { evaluation: 594, mate: null, moves: ['b1c3'] }];
+    expect(kinds(lines)).not.toContain('habit:your:undeveloped');
+  });
+  it('control: with no read, the habit is said', () => {
+    expect(kinds(null)).toContain('habit:your:undeveloped');
+  });
+  it('control: winning, but the best move IS a development (Nc3 on top) — said', () => {
+    expect(kinds([{ evaluation: 692, mate: null, moves: ['b1c3'] }])).toContain('habit:your:undeveloped');
+  });
+  it('control: a level read — said', () => {
+    expect(kinds([{ evaluation: 40, mate: null, moves: ['d4d5'] }])).toContain('habit:your:undeveloped');
+  });
+});
