@@ -245,7 +245,7 @@ export function moveOrder(
 
   const rUci = yFirst.moves?.[0];
   if (!rUci) return null;
-  let r; let mates = false; let removesTaker = false; let squareReady = false;
+  let r; let mates = false; let removesTaker = false; let squareReady = false; let laterLoss: string | null = null;
   try {
     const c = new Chess(yFen);
     r = c.move(moveOf(rUci));
@@ -275,9 +275,34 @@ export function moveOrder(
         squareReady = true;
       }
     }
+    // THE UNIT Y MOVED IS WON A MOVE LATER (mirror build 9, -FRuD #244: g4
+    // at once meets …Qh4+ and …Bxg4; f3 first guards g4): R does not take
+    // Y's unit itself, but the engine's line after Y wins it on Y's square
+    // within their next two moves, the line's ledger nets at least that
+    // unit, and after X (the other side passing) X's own piece guards that
+    // square and Y lands there safely. Then the order is the guard, and X
+    // need not stay playable after R (the loss is the point, not a swap).
+    if (!mates && !removesTaker && !squareReady && !(r.captured && r.to === y.to)) {
+      try {
+        const w = new Chess(yFen); const sans: string[] = []; let won: string | null = null;
+        for (const [k, u] of (yFirst.moves ?? []).entries()) {
+          const m = w.move(moveOf(u)); if (!m) break; sans.push(m.san);
+          if (k <= 2 && m.color === opp && m.to === y.to && m.captured === y.piece && !won) won = m.san;
+        }
+        const proof = won && sans.length ? proofCut(yFen, sans, opp) : null;
+        const net = proof && !proof.mate && proof.ledger ? proof.ledger.netPawns : 0;
+        if (won && net >= (MATERIAL_VALUE[y.piece] ?? 0)) {
+          const p0 = new Chess(fenBefore); p0.move(playedSan);
+          const pass = sideToMoveAs(p0.fen(), mover);
+          const p1 = pass ? new Chess(pass) : null;
+          const yy = p1 ? p1.move(moveOf(followUpUci)) : null;
+          if (p1 && yy && p1.attackers(yy.to as Square, mover).includes(x.to as Square) && legalSeeGainFor(p1.fen(), yy.to, opp) <= 0) laterLoss = won;
+        }
+      } catch { laterLoss = null; }
+    }
     // The order must really swap: X still playable after Y and R.
     // (not when X's target is the very piece R moved: it has left the square)
-    if (!mates && !removesTaker && !c.move(playedSan)) return null;
+    if (!mates && !removesTaker && !laterLoss && !c.move(playedSan)) return null;
   } catch { return null; }
 
   // What R wins, counted by exchange on its square (their gain, in pawns).
@@ -383,6 +408,38 @@ export function moveOrder(
     } catch { pinned = false; }
   }
 
+  // THE ANSWER IT READIES (mirror build 9, -FRuD #39: the king step gets g3
+  // ready to meet …Nh5, since from h2 the king guards h3): in the engine's
+  // own line after X, Y is X's side's answer to their very next move R1, and
+  // on that board X's piece guards the square R would have won a unit on, so
+  // R no longer wins it by exchange count.
+  let readies: string | null = null;
+  if (drops && r.captured && !(seat === 'student' && !namesStudentMoves)) {
+    try {
+      const pv = xLine.moves ?? [];
+      if (pv.length >= 2 && pv[1] === followUpUci) {
+        const c = new Chess(fenBefore); c.move(playedSan);
+        const r1 = c.move(moveOf(pv[0]));
+        const yy = r1 && !r1.captured && !c.inCheck() ? c.move(moveOf(pv[1])) : null;
+        const unit = yy ? c.get(r.to as Square) : null;
+        // Y ANSWERS R1: Y is a quiet pawn push that takes away a square R1's
+        // piece could go to next (the pawn now hits it, no pawn of the
+        // mover's did before) — "g3 keeps the knight out of f4".
+        let keepsOut: string | null = null;
+        if (r1 && yy && yy.piece === 'p' && !yy.captured && r1.piece !== 'p' && r1.piece !== 'k') {
+          const before = new Chess(fenBefore); before.move(playedSan); before.move(moveOf(pv[0]));
+          const theirTurn = sideToMoveAs(before.fen(), opp);
+          const reach = theirTurn ? new Chess(theirTurn).moves({ square: r1.to as Square, verbose: true }).map((m) => m.to) : [];
+          const dir = mover === 'w' ? 1 : -1;
+          const hits = [-1, 1].map((df) => `${String.fromCharCode(yy.to.charCodeAt(0) + df)}${Number(yy.to[1]) + dir}`)
+            .filter((sq) => /^[a-h][1-8]$/.test(sq));
+          keepsOut = hits.find((sq) => reach.includes(sq as Square) && !before.attackers(sq as Square, mover).some((a) => before.get(a)?.type === 'p')) ?? null;
+        }
+        if (r1 && yy && unit && keepsOut && unit.color === mover && c.attackers(r.to as Square, mover).includes(x.to as Square)
+          && legalSeeGainFor(c.fen(), r.to, opp) <= 0) readies = `${r1.san}|${keepsOut}|${NAME[r1.piece] ?? 'piece'}`;
+      }
+    } catch { readies = null; }
+  }
   const dot = (san: string, side: 'w' | 'b'): string => (side === 'b' ? `…${san}` : san);
   const X = dot(x.san, mover); const Y = dot(y.san, mover); const R = dot(r.san, opp);
   const key = stemKeyOf(fenBefore);
@@ -415,6 +472,16 @@ export function moveOrder(
       : seat === 'student'
       ? `${X} first: it removes their ${NAME[r.piece] ?? 'piece'} on ${r.from}, the piece that would meet ${Y} with ${R}.`
       : `Their ${X} comes first: it removes your ${NAME[r.piece] ?? 'piece'} on ${r.from}, which would meet ${Y} with ${R}.`)
+    : laterLoss
+    ? (held
+      ? `${X} has to come first: it guards the square your ${NAME[y.piece] ?? 'piece'} goes to next, which would be lost there right now.`
+      : seat === 'student'
+      ? `${X} has to come first: it guards ${y.to}, so ${Y} can follow safely. ${Y} straight away would lose the ${NAME[y.piece] ?? 'piece'} to ${R} and ${dot(laterLoss, opp)}.`
+      : `Their ${X} has to come first: it guards ${y.to}, so ${Y} can follow safely. ${Y} straight away would lose the ${NAME[y.piece] ?? 'piece'} to your ${R} and ${dot(laterLoss, opp)}.`)
+    : readies && !held
+    ? (seat === 'student'
+      ? `${X} first: it gets ${Y} ready to meet ${dot(readies.split('|')[0], opp)} by keeping their ${readies.split('|')[2]} out of ${readies.split('|')[1]}, since from ${x.to} your ${x.piece === 'k' ? 'king' : NAME[x.piece] ?? 'piece'} guards ${r.to}. ${Y} straight away would have run into ${R}, ${cost}.`
+      : `Their ${X} comes first: it gets ${Y} ready to meet your ${dot(readies.split('|')[0], opp)} by keeping your ${readies.split('|')[2]} out of ${readies.split('|')[1]}, since from ${x.to} their ${x.piece === 'k' ? 'king' : NAME[x.piece] ?? 'piece'} guards ${r.to}. ${Y} straight away would have run into your ${R}, ${cost}.`)
     : pinned && !held
     ? (seat === 'student'
       ? `${X} first: it pins their ${NAME[r.piece] ?? 'piece'} on ${r.from} to their king, so after it ${Y} can no longer be met by ${R}. ${Y} straight away would have run into ${R}, ${cost}.`
