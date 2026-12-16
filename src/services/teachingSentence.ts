@@ -3336,7 +3336,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return `${mine ? 'You are' : 'They are'} material down, but ${their} pawn on ${p.pawn} can wait: it is guarded ${times(p.guarded)} and hit ${times(p.hit)}, so ${p.capture} now loses material. ${andList(p.prep)} ${p.prep.length > 1 ? 'come' : 'comes'} first and ${p.prep.length > 1 ? 'add' : 'adds'} an attacker; win it back later.`;
     }
     case 'target-shift':
-      return `${openSentence(their)} ${p.move} changes the plan: ${their} pawn on ${p.pawn} has no pawn left that can guard it, so it is a new target${p.was.length ? `, next to ${andList(p.was)}` : ''}.${p.shieldsKing ? ` It is also the pawn in front of ${their} king on ${p.shieldsKing}.` : ''}`;
+      return `${openSentence(their)} ${p.move} ${p.sound ? 'is a sound move, but it ' : ''}changes the plan: ${their} pawn on ${p.pawn} has no pawn left that can guard it, so it is a new target${p.was.length ? `, next to ${andList(p.was)}` : ''}.${p.shieldsKing ? ` It is also the pawn in front of ${their} king on ${p.shieldsKing}.` : ''}`;
   }
 }
 
@@ -4791,7 +4791,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'keep-going':
       return `${san} is a slip${m.reply ? `: ${m.reply} punishes it` : ''}. A hallucination like this happens to strong players too — don't dwell on it, keep playing the position in front of you.`;
     case 'level-not-mistake':
-      return `${san} is no mistake${m.best ? ` — it is a hair from ${m.best}, the engine's choice` : ' — it is the engine\'s own choice'}. A level game does not mean someone went wrong: the position is simply balanced.`;
+      return `${san} is no mistake${m.best ? (m.job ? ` — it ${m.job}, and it is a hair from ${m.best}, the engine's choice` : ` — it is a hair from ${m.best}, the engine's choice`) : ' — it is the engine\'s own choice'}. A level game does not mean someone went wrong: the position is simply balanced.`;
     case 'past-book':
       return `The master games stop at their ${m.theirs}: from here you are past the book. When you don't know the theory, fall back on a sound move you know — ${san} develops a piece and is among the engine's best.`;
     case 'toothless':
