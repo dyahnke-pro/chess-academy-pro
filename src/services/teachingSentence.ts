@@ -5050,6 +5050,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ? `${san} gives up your ${u} — their ${habitUnitWords(m.by)} can take it — and the engine still rates the move ${m.costCp != null && m.costCp <= 10 ? 'best' : 'about level with the best'}. Judge a sacrifice by the board, not because the move looks good.`
         : `${san} leaves your ${u} for their ${habitUnitWords(m.by)} to take, and the engine says it costs ${habitCpWords(m.costCp ?? 0)}. Don't give material away just because the move looks good — judge a sacrifice by the board.`;
     }
+    case 'square-first':
+      return rotateStem([
+        `${san} takes ${m.square} before their knight on ${m.knight} can jump there. Before each move, ask where their pieces want to go, and take that square first.`,
+        `Their knight on ${m.knight} had its eye on ${m.square}, and ${san} takes it away first. Ask where their pieces want to go, then get there before them.`,
+      ], stemKeyOf(key));
     case 'knight-not-rim': {
       // gaps-r6 (KwbA #61): with the usual square taken, the knight still heads for the centre.
       return rotateStem([

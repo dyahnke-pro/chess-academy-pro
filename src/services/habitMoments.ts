@@ -152,6 +152,8 @@ export type HabitMoment =
   /** A minor kicked by a pawn can trade itself off or step back, and stepping back is as good (KwbA #66/#71). */
   /** A knight leaves home toward the centre though its usual square is taken and the rim square was open (KwbA #61). */
   | { kind: 'knight-not-rim'; mine: boolean; from: string; to: string; rim: string; usual: string }
+  /** mirror 26ZXZEiudhA #157: the student's pawn push takes a central square their knight could jump to next. */
+  | { kind: 'square-first'; square: string; knight: string }
   /** gaps-r7 (QVw8 #51): their move answers a check, and a unit of the
    *  student's that was already hit before the check is still hit — the
    *  engine's best saves it. */
@@ -508,6 +510,17 @@ function lineSans(fen: string, uci: readonly string[], n: number): string[] {
   return out;
 }
 /** `fen` with `side` to move and no en passant square. */
+/** A non-pawn, non-king unit of `side` the knight on `sq` attacks. */
+function attackedPieces(b: Chess, sq: Square, side: Color): boolean {
+  const f = sq.charCodeAt(0); const r = Number(sq[1]);
+  return [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].some(([df, dr]) => {
+    const ff = f + df; const rr = r + dr;
+    if (ff < 97 || ff > 104 || rr < 1 || rr > 8) return false;
+    const p = b.get(`${String.fromCharCode(ff)}${rr}` as Square);
+    return !!p && p.color === side && p.type !== 'p' && p.type !== 'k';
+  });
+}
+
 function asIfToMove(fen: string, side: Color): string {
   const p = fen.split(' '); p[1] = side; p[3] = '-'; return p.join(' ');
 }
@@ -2055,6 +2068,33 @@ function roundFour(x: R4): HabitMoment[] {
     if (uniqBad.length > 0 && !uniqBad.includes(mv.to)) out.push({ kind: 'escape-squares', seat: 'student', piece: mv.piece, from: mv.from, to: mv.to, bad: uniqBad, safe });
   }
 
+  // TAKE THE SQUARE FIRST (his habit, mirror 26ZXZEiudhA #157): the
+  // student's quiet pawn push, near the best, now covers a central square
+  // (c- to f-file, ranks 3–6) that a knight of theirs could jump to on its
+  // next move and that no pawn of the student's covered before.
+  // Past the opening (move 12), and the knight there would hit a piece of
+  // the student's: a square it really wants, not a developing square.
+  if (mine && mv.piece === 'p' && !mv.captured && (playedCost == null || playedCost <= 50) && Number(i.fenBefore.split(' ')[5] ?? 0) >= 12) {
+    const them = mover === 'w' ? 'b' : 'w';
+    const probe = boardOf(asIfToMove(i.fenBefore, them));
+    const b0 = boardOf(i.fenBefore)!;
+    const dir = mover === 'w' ? 1 : -1;
+    const f = mv.to.charCodeAt(0); const r = Number(mv.to[1]) + dir;
+    for (const df of [-1, 1]) {
+      const sq = `${String.fromCharCode(f + df)}${r}` as Square;
+      if (!'cdef'.includes(sq[0]) || r < 3 || r > 6) continue;
+      if (b0.attackers(sq, mover).some((a) => b0.get(a)?.type === 'p')) continue;
+      const jump = probe?.moves({ verbose: true }).find((x) => x.piece === 'n' && x.to === sq && !x.captured);
+      const hitsPiece = (): boolean => {
+        const k = boardOf(asIfToMove(i.fenBefore, them));
+        if (!k || !jump) return false;
+        try { k.move({ from: jump.from, to: jump.to }); } catch { return false; }
+        return k.moves({ verbose: true }).some((x) => x.from === sq && !!x.captured && x.captured !== 'p') || attackedPieces(k, sq, mover);
+      };
+      if (jump && hitsPiece()) { out.push({ kind: 'square-first', square: sq, knight: jump.from }); break; }
+    }
+  }
+
   // KNIGHTS TOWARD THE CENTRE, NOT THE RIM (his "knights should not be
   // developed to the rim", KwbA #61): a knight leaves b1/g1 (b8/g8) for a
   // square off the rim while its usual square (c3/f3, c6/f6) holds a piece of
@@ -2380,6 +2420,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'escape-squares': return [m.to, ...m.bad];
     case 'retreat-or-trade': return [m.from, m.pawn];
     case 'knight-not-rim': return [m.to, m.rim, m.usual];
+    case 'square-first': return [m.square, m.knight];
     case 'threat-after-check': return [m.unit.square, m.by.square];
     case 'calm-threat': return [m.to, m.aim, m.king];
     case 'queen-hunted': return [m.queen, m.by.square, ...m.safe];
