@@ -30,7 +30,7 @@ import { planIdeas, planIdeaSquares, type PlanIdea } from './planIdeas';
 import { openingAtPosition } from './openingPositions';
 import { recaptureDamage } from './tradeQuality';
 import { noPawnCanChallenge } from './outpost';
-import { dropsShifted, forkAnswered } from './lineTactics';
+import { dropsShifted, forkAnswered, type DropShift } from './lineTactics';
 
 export interface TryUnit { piece: PieceSymbol; square: Square; color: Color }
 
@@ -1724,7 +1724,8 @@ function newGuardRead(fen: string, m: Move, w: LineWalk | null = null): TryClaim
   if (!b || !after || !play(after, uciOf(m))) return out;
   const them = other(m.color);
   // The take-back trick a new guard shuts (computed once per try).
-  const closed = dropsShifted(fen, m.san)?.closed ?? [];
+  let closedMemo: DropShift['closed'] | null = null;
+  const closedOf = () => (closedMemo ??= dropsShifted(fen, m.san)?.closed ?? []);
   for (const u of units(after, m.color)) {
     if (u.piece === 'k' || u.square === m.to) continue;
     if (u.piece === 'p' && after.attackers(u.square, them).length === 0) continue;
@@ -1734,7 +1735,8 @@ function newGuardRead(fen: string, m: Move, w: LineWalk | null = null): TryClaim
     const g = guards.includes(m.to) ? m.to : guards[0];
     const gp = after.get(g)!;
     const then = u.piece === 'p' && w ? theirQuietMoves(w, them, 2) : [];
-    const shut = closed.find((d) => d.lost.square === u.square);
+    // Only a piece of 3+ can be the trick's loss (`takeBackDrops`).
+    const shut = V[u.piece] >= 3 ? closedOf().find((d) => d.lost.square === u.square) : undefined;
     const tsq = shut ? /([a-h][1-8])(?=[+#=]|[QRBN]?$)/.exec(shut.capture.replace(/[+#]$/, ''))?.[1] as Square | undefined : undefined;
     const tu = tsq ? after.get(tsq) : null;
     const closes = shut && tsq && tu && tu.color === m.color ? { lever: shut.lever, defence: shut.defence, capture: shut.capture, takeBack: shut.takeBack, drop: shut.drop, target: { piece: tu.type, square: tsq, color: tu.color } } : null;
