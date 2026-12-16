@@ -4788,7 +4788,14 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'attacked-not-threat': {
       const h = m.hits[0];
       const by = andList(h.by.map(habitUnitWords));
-      const more = m.hits.length > 1 ? ` The same goes for your ${andList(m.hits.slice(1).map((x) => habitUnitWords(x.unit)))}.` : '';
+      // Each further unit carries its own reason: what hits it and what
+      // guards it, so "it is no threat" is said with the guard that makes it so.
+      const more = m.hits.slice(1).map((x) => {
+        const xb = andList(x.by.map(habitUnitWords));
+        return x.guards.length > 0
+          ? ` Your ${habitUnitWords(x.unit)} is safe too: their ${xb} ${x.by.length === 1 ? 'hits' : 'hit'} it, but your ${andList(x.guards.map(habitUnitWords))} ${x.guards.length === 1 ? 'guards' : 'guard'} it.`
+          : ` The same goes for your ${habitUnitWords(x.unit)}.`;
+      }).join('');
       const gave = m.gaveUp ? ' even with one guard fewer after your move' : '';
       return rotateStem([
         `Their ${by} ${h.by.length === 1 ? 'hits' : 'hit'} your ${habitUnitWords(h.unit)}, but it stays guarded well enough${gave}: they cannot win it.${more} Ask whether a capture is really a threat before you react.`,

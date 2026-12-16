@@ -102,7 +102,7 @@ export type HabitMoment =
   | { kind: 'reply-findable'; best: string; band: 'natural' | 'hard'; p1400: number; p2000: number; rank: number }
   | { kind: 'club-practice'; mine: boolean; band: 'most-played' | 'dubious-scores' | 'scores-well'; pct: number; score: number; others: number; games: number; best: string | null; costCp: number | null; motif: 'greek-gift' | null }
   // ── round 4 (games 6–10 habits, 2026-12-08) ──
-  | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[] }>; gaveUp: boolean }
+  | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[]; guards: Unit[] }>; gaveUp: boolean }
   | { kind: 'king-xray-flight'; mine: boolean; king: string; flight: string; slider: Unit; again: Unit | null }
   | { kind: 'undefended'; mine: boolean; target: Unit; how: 'hit' | 'xray'; move: string | null; check: boolean; homeBishop: string | null; via: Unit | null; slider: Unit | null; /** mirror build 6 (-FRuD #228/#229): the student's front piece can step off the x-ray WITH A CAPTURE (`san`, Black's with dots), so the capture uncovers the hit. No verdict on the capture: the line has to be worked out. */ uncover: { san: string; takes: PieceSymbol } | null }
   | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null; exposedKing?: string | null }
@@ -1486,7 +1486,7 @@ function roundFour(x: R4): HabitMoment[] {
   // before reacting"): after the student's move nothing of theirs can be won,
   // yet their pieces hit units the move did not run from or add a guard to.
   if (mine && !before.inCheck() && !after.inCheck() && looseUnits(fenAfter, i.student).length === 0) {
-    const hits: Array<{ unit: Unit; by: Unit[] }> = [];
+    const hits: Array<{ unit: Unit; by: Unit[]; guards: Unit[] }> = [];
     let gaveUp = false;
     for (const row of after.board()) for (const p of row) {
       if (!p || p.color !== mover || p.type === 'k' || p.square === mv.to) continue;
@@ -1496,7 +1496,9 @@ function roundFour(x: R4): HabitMoment[] {
       const guardsAfter = after.attackers(p.square, mover).length;
       if (guardsAfter > guardsBefore) continue;
       if (guardsAfter < guardsBefore) gaveUp = true;
-      hits.push({ unit: { square: p.square, piece: p.type }, by });
+      // The guards are the reason it is no threat (his "…Nxe5 is not on:
+      // the knight on f3 guards e5"), so they ride with the hit.
+      hits.push({ unit: { square: p.square, piece: p.type }, by, guards: attackersOf(after, p.square, mover) });
     }
     if (hits.length > 0) out.push({ kind: 'attacked-not-threat', seat: 'student', hits: hits.sort((a, b) => MATERIAL_VALUE[b.unit.piece] - MATERIAL_VALUE[a.unit.piece]), gaveUp });
   }
@@ -2204,7 +2206,7 @@ function roundFour(x: R4): HabitMoment[] {
 /** The squares a round-4 habit points at (null: not a round-4 kind). */
 export function habitRoundFourSquares(m: HabitMoment): string[] | null {
   switch (m.kind) {
-    case 'attacked-not-threat': return m.hits.flatMap((h) => [h.unit.square, ...h.by.map((u) => u.square)]);
+    case 'attacked-not-threat': return m.hits.flatMap((h) => [h.unit.square, ...h.by.map((u) => u.square), ...h.guards.map((u) => u.square)]);
     case 'undefended': return [m.target.square, ...(m.via ? [m.via.square] : []), ...(m.slider ? [m.slider.square] : []), ...(m.homeBishop ? [m.homeBishop] : [])];
     case 'threat-ignored': return [m.unit.square, m.by.square, ...(m.counter ? [m.counter.square] : [])];
     case 'pawn-storm-calm': return [m.pawn, m.king];

@@ -1,0 +1,1 @@
+12:32 #50 cause: attacked-not-threat dropped the guards of every unit after the first ('the same goes for') | FIXED | habitMoments.roundFour attacked-not-threat (+guards) | Your pawn on e5 is safe too: their knight on c6 hits it, but your pawn on d4 and knight on f3 guard it.
