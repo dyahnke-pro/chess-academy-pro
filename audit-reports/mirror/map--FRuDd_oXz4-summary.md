@@ -10,6 +10,17 @@ Map: `audit-reports/map--FRuDd_oXz4.json` (373 records, ids 0–372). Sources an
 - 126 records are marked `continues` (same thought as an earlier idea on the same move).
 - 21 mapped ideas carry `hasWhy: false`: he gives no reason at that moment (the note points to where his reason comes, if it does): #16, #22, #32, #60, #70, #93, #95, #98, #100, #138, #162, #163, #208, #240, #242, #246, #266, #283, #288, #289, #291.
 
+## Sections: play and review
+
+Every record has `section` ('play' = said while the game is played; 'review' = said after the game ended, including talk about the finished game). Boundary **1178.5 s**. Evidence: the gold's gameEndsAt is 1178.5. The game record has 85 plies (chess.com 79776002825), and the bank's last move (ply 85) is at 1179.5 s. His words close the game at 1171–1178 s and the review opens at 1179.5 s, where he starts going through the mistakes. #164–#166 (1171–1178 s) are said while the last moves are played, so they count as play.
+
+| section | records | mapped | set aside | unmapped |
+|---|---|---|---|---|
+| play | 167 | 125 | 40 | 2 |
+| review | 206 | 177 | 28 | 1 |
+
+Checked by `audit-reports/map-sections/sectioncheck.py` (every record has a section matching the boundary, no review record says "live game" and no play record says "post-game review", counts agree): 0 failures.
+
 ## Unmapped — link, exact reason, what would settle it
 
 - **#124** [16:17](https://youtu.be/-FRuDd_oXz4?t=977) — A rook move to g1 comes to mind, so that the king gets a way out.

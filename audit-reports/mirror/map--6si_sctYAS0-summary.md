@@ -13,6 +13,17 @@ Map: `audit-reports/map--6si_sctYAS0.json`, 169 records. Ids 0–161 are the gol
 - **hasWhy:false: 4.** #79 (the g5 knight guarding the e6 rook), #112 (…b5 an inaccuracy), #135 (…Ne7-f5 typical), #137 (Qe2 the simplest answer to …Qb5). Each carries "reason to be computed from the board" and the computed reason in its note.
 - 62 records are marked `continues`.
 
+## Sections: play and review
+
+Every record has `section` ('play' = said while the game is played; 'review' = said after the game ended, including talk about the finished game). Boundary **915 s**. Evidence: the gold's gameEndsAt is 900, where he says the bishop check ends the game (901 s). The bank shows the mate Qxd6# at 915 s, and the review opens at 915 s, where he says they will quickly go over the game. No idea falls between 900.6 and 925.8 s, so either second gives the same split.
+
+| section | records | mapped | set aside | unmapped |
+|---|---|---|---|---|
+| play | 88 | 82 | 6 | 0 |
+| review | 81 | 72 | 9 | 0 |
+
+Checked by `audit-reports/map-sections/sectioncheck.py` (every record has a section matching the boundary, no review record says "live game" and no play record says "post-game review", counts agree): 0 failures.
+
 ## How sure the boards are: screen-confirmed
 
 - **132 of the 154 mapped boards are screen-confirmed** (`screenConfirmed`): the idea board, before or after the named move, is a board read off the video frames within 30 s of the idea. Live: 76 of 79. Review: 50 of 69. Sources are the bank timeline (every live board, and the review boards up to t≈1303), the gold's frame reads of analysis lines (`screenFen`, 17), and the gold's per-second frame checks (`match`). `selfcheck.py` re-verifies all 143 screen claims (132 mapped + 11 set-aside), with 0 failures.

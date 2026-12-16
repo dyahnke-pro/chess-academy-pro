@@ -32,7 +32,21 @@
    166,
    167,
    168
-  ]
+  ],
+  "bySection": {
+   "play": {
+    "records": 88,
+    "mapped": 82,
+    "setAside": 6,
+    "unmapped": 0
+   },
+   "review": {
+    "records": 81,
+    "mapped": 72,
+    "setAside": 9,
+    "unmapped": 0
+   }
+  }
  },
  "how": {
   "ids": "0-161 are the gold ideas (data/danya-gold-transcript/6si_sctYAS0.json) in its order; 162+ are ideas in the transcript the gold lacks (added, tEstimated)",
@@ -45,7 +59,8 @@
   },
   "checks": "tokens verified by code: wNf3 piece on square before the move; pwNf3 after the move; -f4 empty; N:x legal for the side not to move after move/then (a threat); V:a,b variation legal after the line/move/then; U:a,b legal from the idea board; X:w:h3:2 side attacks square at least n times after move/then; Z:w:h3:0 exactly n times",
   "engine": "engine notes and checkerFlag use local Stockfish, depth 18, multipv 3, on the record board; scores are from White's side",
-  "selfCheck": "audit-reports/map-src-6si_sctYAS0/selfcheck.py replays every record from the game record alone and verifies every screenConfirmed claim; qg.py is the six-word guard against his captions"
+  "selfCheck": "audit-reports/map-src-6si_sctYAS0/selfcheck.py replays every record from the game record alone and verifies every screenConfirmed claim; qg.py is the six-word guard against his captions",
+  "section": "section: play = said while the game is being played, review = said after the game ended (post-game review, and talk about the finished game); boundaries per video in audit-reports/map-sections/sections.py and the summary"
  },
  "records": [
   {
@@ -88,7 +103,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 1,
@@ -127,7 +143,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 2,
@@ -170,7 +187,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 3,
@@ -213,7 +231,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 4,
@@ -256,7 +275,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 5,
@@ -301,7 +321,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 6,
@@ -345,7 +366,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 7,
@@ -388,7 +410,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 8,
@@ -435,7 +458,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 9,
@@ -479,7 +503,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 10,
@@ -519,7 +544,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 11,
@@ -567,7 +593,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 12,
@@ -615,7 +642,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 13,
@@ -659,7 +687,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 14,
@@ -703,7 +732,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 15,
@@ -746,7 +776,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 16,
@@ -788,7 +819,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 17,
@@ -830,7 +862,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 18,
@@ -876,7 +909,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 19,
@@ -919,7 +953,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 20,
@@ -963,7 +998,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 21,
@@ -1006,7 +1042,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 22,
@@ -1051,7 +1088,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 23,
@@ -1095,7 +1133,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 24,
@@ -1143,7 +1182,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 25,
@@ -1186,7 +1226,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 26,
@@ -1230,7 +1271,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 27,
@@ -1274,7 +1316,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 28,
@@ -1318,7 +1361,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 29,
@@ -1362,7 +1406,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 30,
@@ -1412,7 +1457,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 31,
@@ -1458,7 +1504,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 32,
@@ -1501,7 +1548,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 33,
@@ -1545,7 +1593,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 34,
@@ -1587,7 +1636,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 35,
@@ -1630,7 +1680,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 36,
@@ -1673,7 +1724,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 37,
@@ -1717,7 +1769,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 38,
@@ -1760,7 +1813,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 39,
@@ -1800,7 +1854,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 40,
@@ -1848,7 +1903,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 41,
@@ -1893,7 +1949,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 42,
@@ -1935,7 +1992,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 43,
@@ -1980,7 +2038,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 44,
@@ -2022,7 +2081,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 45,
@@ -2063,7 +2123,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 46,
@@ -2112,7 +2173,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 47,
@@ -2157,7 +2219,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 48,
@@ -2204,7 +2267,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 49,
@@ -2250,7 +2314,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 50,
@@ -2289,7 +2354,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 51,
@@ -2334,7 +2400,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 52,
@@ -2375,7 +2442,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 53,
@@ -2419,7 +2487,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 54,
@@ -2459,7 +2528,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 55,
@@ -2503,7 +2573,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 56,
@@ -2544,7 +2615,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 57,
@@ -2589,7 +2661,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 58,
@@ -2629,7 +2702,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 59,
@@ -2673,7 +2747,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 60,
@@ -2716,7 +2791,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 61,
@@ -2759,7 +2835,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 62,
@@ -2800,7 +2877,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 63,
@@ -2842,7 +2920,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 64,
@@ -2885,7 +2964,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 65,
@@ -2923,7 +3003,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 66,
@@ -2966,7 +3047,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 67,
@@ -3010,7 +3092,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 68,
@@ -3052,7 +3135,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 69,
@@ -3094,7 +3178,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 70,
@@ -3141,7 +3226,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 71,
@@ -3189,7 +3275,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 72,
@@ -3235,7 +3322,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 73,
@@ -3282,7 +3370,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 74,
@@ -3326,7 +3415,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 75,
@@ -3370,7 +3460,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 76,
@@ -3416,7 +3507,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 77,
@@ -3457,7 +3549,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 78,
@@ -3501,7 +3594,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 79,
@@ -3544,7 +3638,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 80,
@@ -3588,7 +3683,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 81,
@@ -3627,7 +3723,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 82,
@@ -3672,7 +3769,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 83,
@@ -3712,7 +3810,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 84,
@@ -3756,7 +3855,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 85,
@@ -3801,7 +3901,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 86,
@@ -3845,7 +3946,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 87,
@@ -3884,7 +3986,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 88,
@@ -3930,7 +4033,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 89,
@@ -3971,7 +4075,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 90,
@@ -4014,7 +4119,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 91,
@@ -4060,7 +4166,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 92,
@@ -4104,7 +4211,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 93,
@@ -4151,7 +4259,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 94,
@@ -4196,7 +4305,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 95,
@@ -4244,7 +4354,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 96,
@@ -4296,7 +4407,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 97,
@@ -4358,7 +4470,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 98,
@@ -4409,7 +4522,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 99,
@@ -4464,7 +4578,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 100,
@@ -4518,7 +4633,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 101,
@@ -4578,7 +4694,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 102,
@@ -4635,7 +4752,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 103,
@@ -4676,7 +4794,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 104,
@@ -4721,7 +4840,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 105,
@@ -4766,7 +4886,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 106,
@@ -4810,7 +4931,8 @@
     "screenCheck": "screen not in bank",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 107,
@@ -4854,7 +4976,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 108,
@@ -4906,7 +5029,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 109,
@@ -4950,7 +5074,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 110,
@@ -4995,7 +5120,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 111,
@@ -5036,7 +5162,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 112,
@@ -5077,7 +5204,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 113,
@@ -5117,7 +5245,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 114,
@@ -5155,7 +5284,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 115,
@@ -5199,7 +5329,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 116,
@@ -5242,7 +5373,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn1P/2pP2P1/1P3N2/P1P1BP2/RNBQK2R b KQkq - 0 10"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 117,
@@ -5285,7 +5417,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r2qkbnr/3b1ppp/p1n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 9"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 118,
@@ -5336,7 +5469,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 119,
@@ -5379,7 +5513,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 120,
@@ -5416,7 +5551,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r1bqkbnr/p4ppp/2n1p3/3pP3/P1pP4/1pP2N2/1P2BPPP/RNBQK2R w KQkq - 0 9"
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 121,
@@ -5455,7 +5591,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 122,
@@ -5495,7 +5632,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 123,
@@ -5547,7 +5685,8 @@
     "screenCheck": "analysis line",
     "screenFen": "3rkb1r/p3nppp/2n1p3/1q2P3/2pP4/2P2N2/3NQPPP/R1B2RK1 b k - 4 15"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 124,
@@ -5602,7 +5741,8 @@
     "screenCheck": "analysis line",
     "screenFen": "3rk2r/p3bppp/2n1p3/1q1nP3/2pPN3/2P5/3NQPPP/R1B2RK1 b k - 4 17"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 125,
@@ -5645,7 +5785,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 126,
@@ -5686,7 +5827,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 127,
@@ -5723,7 +5865,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 128,
@@ -5768,7 +5911,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 129,
@@ -5802,7 +5946,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16"
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 130,
@@ -5857,7 +6002,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r3k2r/p3b1pp/4Qn2/8/2pq4/8/2P2PPP/RNB2RK1 w kq - 0 17"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 131,
@@ -5894,7 +6040,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r3k2r/p2qb1pp/5n2/8/2Q5/8/2P2PPP/RNB1R1K1 b kq - 0 18"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 132,
@@ -5936,7 +6083,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 133,
@@ -5974,7 +6122,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 134,
@@ -6021,7 +6170,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 135,
@@ -6067,7 +6217,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r2qkbnr/3b1ppp/p1n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 9"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 136,
@@ -6120,7 +6271,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r3k2r/p2qb1pp/5n2/8/2Q5/8/2P2PPP/RNB1R1K1 b kq - 0 18"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 137,
@@ -6170,7 +6322,8 @@
     "screenCheck": "analysis line",
     "screenFen": "3rkb1r/p3nppp/1qn1p3/4P3/2pP4/2P2N2/3N1PPP/R1BQ1RK1 b k - 0 14"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 138,
@@ -6226,7 +6379,8 @@
     "screenCheck": "analysis line",
     "screenFen": "3rk2r/p3bppp/4p3/nq1nP3/2pPN3/B1P5/3NQPPP/R4RK1 b k - 4 18"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 139,
@@ -6281,7 +6435,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 140,
@@ -6325,7 +6480,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 141,
@@ -6368,7 +6524,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 142,
@@ -6410,7 +6567,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 143,
@@ -6456,7 +6614,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 144,
@@ -6479,7 +6638,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 145,
@@ -6518,7 +6678,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 146,
@@ -6564,7 +6725,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 147,
@@ -6607,7 +6769,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 148,
@@ -6648,7 +6811,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 149,
@@ -6700,7 +6864,8 @@
     "screenCheck": "analysis line",
     "screenFen": "3rkb1r/p4ppp/2n1p3/1q1nP3/2pP4/2P2N2/3NQPPP/R1B2RK1 w k - 1 16"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 150,
@@ -6752,7 +6917,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 151,
@@ -6784,7 +6950,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 152,
@@ -6833,7 +7000,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r2nk2r/p3b1pp/1q2pn2/8/2pP4/2P2N2/5PPP/RNBQR1K1 w kq - 1 16"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 153,
@@ -6866,7 +7034,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 154,
@@ -6905,7 +7074,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 155,
@@ -6948,7 +7118,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 156,
@@ -6983,7 +7154,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 157,
@@ -7024,7 +7196,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r2qkbnr/3b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 10"
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 158,
@@ -7068,7 +7241,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 159,
@@ -7112,7 +7286,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 160,
@@ -7135,7 +7310,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 161,
@@ -7180,7 +7356,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 162,
@@ -7222,7 +7399,8 @@
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "engine": "d18 after g4: …Nh6 +0.16 is the engine's choice, …Nfe7 +0.64: agrees the knight goes back; before g4, g4 is among White's top three (+0.21)"
+   "engine": "d18 after g4: …Nh6 +0.16 is the engine's choice, …Nfe7 +0.64: agrees the knight goes back; before g4, g4 is among White's top three (+0.21)",
+   "section": "review"
   },
   {
    "id": 163,
@@ -7266,7 +7444,8 @@
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "engine": "d18 after a4 …b4 c3 …b3: -0.25: agrees it is less bad but gives White nothing"
+   "engine": "d18 after a4 …b4 c3 …b3: -0.25: agrees it is less bad but gives White nothing",
+   "section": "review"
   },
   {
    "id": 164,
@@ -7301,7 +7480,8 @@
    "evidence": "live game. the idea board (before the named move) is the board read off the screen at 733.2s (frame check 'match' for gold idea 68 at 733.2s). checked by code: Kg8 is legal on the board",
    "status": "set-aside",
    "why": "judgement (a guess at the reply, no reason)",
-   "confidence": "proven"
+   "confidence": "proven",
+   "section": "play"
   },
   {
    "id": 165,
@@ -7348,7 +7528,8 @@
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "engine": "d18 after …Qxc4 (Black to move): +3.91 to +4.43"
+   "engine": "d18 after …Qxc4 (Black to move): +3.91 to +4.43",
+   "section": "review"
   },
   {
    "id": 166,
@@ -7367,7 +7548,8 @@
    "evidence": "post-game review",
    "status": "set-aside",
    "why": "off-board: people",
-   "confidence": "proven"
+   "confidence": "proven",
+   "section": "review"
   },
   {
    "id": 167,
@@ -7402,7 +7584,8 @@
    "evidence": "post-game review. the idea board (after the named move) is the board read off the screen at 1001.9s (frame check 'match' for gold idea 159 at 1001.9s). checked by code: cxd4 is legal on the board",
    "status": "set-aside",
    "why": "remark (chess history, a statistic about old games)",
-   "confidence": "proven"
+   "confidence": "proven",
+   "section": "review"
   },
   {
    "id": 168,
@@ -7421,7 +7604,8 @@
    "evidence": "post-game review",
    "status": "set-aside",
    "why": "judgement (summary verdict, no board reason)",
-   "confidence": "proven"
+   "confidence": "proven",
+   "section": "review"
   }
  ]
 }
