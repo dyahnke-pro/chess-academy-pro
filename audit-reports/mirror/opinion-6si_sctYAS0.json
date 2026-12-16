@@ -1,0 +1,1080 @@
+{
+ "0": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "2": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "3": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "4": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "5": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "6": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "7": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "8": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "9": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "10": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "11": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "12": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "13": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "14": {
+  "class": "mixed",
+  "half_dropped": "the likeliest plan for Black",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "Bd3 has the Greek gift ready against short castling is said"
+ },
+ "15": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "16": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "17": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "18": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "19": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "20": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "21": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "22": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "23": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "24": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "25": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "26": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "27": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "28": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "29": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "30": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "31": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "32": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "33": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "34": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "35": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "36": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "37": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "38": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "39": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "40": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "41": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "42": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "43": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "44": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "45": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "46": {
+  "class": "mixed",
+  "half_dropped": "he likes castling first",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "castling rules out checks on b4 is said"
+ },
+ "47": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "48": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "49": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "50": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "51": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "52": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "53": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "54": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "55": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "56": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "57": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "58": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "59": {
+  "class": "mixed",
+  "half_dropped": "juicy",
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": "the mate claim is corrected with the engine line"
+ },
+ "60": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "61": {
+  "class": "mixed",
+  "half_dropped": "the more controlled move",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "the queen stays home guarding d4 is said"
+ },
+ "62": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "63": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "64": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "65": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "66": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "67": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "68": {
+  "class": "mixed",
+  "half_dropped": "it is not over, it needs technique",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "the queenside pieces have not developed is said"
+ },
+ "70": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "71": {
+  "class": "mixed",
+  "half_dropped": "tempting",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "the king escapes to f7 and g8 is said"
+ },
+ "72": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "73": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "74": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "75": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "76": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "77": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "78": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "79": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "80": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "82": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "83": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "84": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "85": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "86": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "87": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "88": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "89": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "90": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "91": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "92": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "93": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "94": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "95": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "96": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "97": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "98": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "99": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "100": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "101": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "102": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "103": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "104": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "105": {
+  "class": "mixed",
+  "half_dropped": "strong players know",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "…f6 to remove e5 is said"
+ },
+ "106": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "107": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "108": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "109": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "110": {
+  "class": "mixed",
+  "half_dropped": "risky",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "with exact play Black holds is said"
+ },
+ "111": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "112": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "113": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "114": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "115": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "116": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "117": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "118": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "119": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "120": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "121": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "122": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "123": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "124": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "125": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "126": {
+  "class": "mixed",
+  "half_dropped": "the simplest choice",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "exf6 is not the strongest is said"
+ },
+ "127": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "128": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "129": {
+  "class": "mixed",
+  "half_dropped": "the complications after …Nxd4 that he avoided",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "Qe2 was also fine is said"
+ },
+ "130": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "131": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "132": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "133": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "134": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "135": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "136": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "137": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "138": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "139": {
+  "class": "mixed",
+  "half_dropped": "the line has real substance",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "several ways to stay close to level is said"
+ },
+ "141": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "143": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "148": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "149": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "150": {
+  "class": "mixed",
+  "half_dropped": "he was unsure",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "the queen was the only attacking piece is said"
+ },
+ "151": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "152": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "153": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "154": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "155": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "opinion",
+  "reason": "why he chose to analyse it (club-level interest); no board claim of its own"
+ },
+ "156": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "157": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "159": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "161": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "162": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "163": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "165": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ }
+}

@@ -8,6 +8,7 @@ Read first: /home/claude/chess-academy-pro/docs/danya-build/README.md section "T
 - A sentence must be TRUE on its board. If you doubt a chess claim (his or ours), check it with Stockfish (/usr/games/stockfish, depth 18, one process at a time) — never from memory. He can be wrong; we say the true version.
 - Only the ideas he SAID. Do not credit an idea to a sentence that says something nearby but different. Be strict: a partial match is no-why, not whole.
 - Never copy 6+ of his words into any file. His transcript is reference only.
+- OPINIONS DO NOT COUNT (David 2026-12-16, docs/danya-build/OPINION-TEST.md). An idea that is pure taste, character, risk, style, practicality for humans or difficulty to play ("the sharpest", "most reward", "dry", "ambitious", "fun", "annoying", "I like it", "easier to play in blitz", a maxim no read can settle) is `set-aside` with why "opinion" — NOT COUNTED, even if a sentence of ours says something like it. A MIXED idea is judged on its CHECKABLE half only: drop the opinion half, and if the checkable half is said it is `whole`; never mark no-why because only the opinion half is missing. Name the dropped half in the note ("opinion half dropped: ...").
 
 Inputs (all in /home/claude/wt-r1/audit-reports/mirror/):
 - your candidates file (given below): each idea with his gist, its board, and the top computed sentences on that board (from the game walk, the try probe, `PROBE[...]`).
