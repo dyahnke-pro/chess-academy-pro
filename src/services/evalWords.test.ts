@@ -168,3 +168,34 @@ describe('the choice that hardly mattered, in a player\'s words (reviewer, 2026-
     expect(renderDecisionWeight({ moves: ['Nc6', 'Ne6', 'd5'], played: 'Nc6', mine: true, mover: 'w' }, 'x')).toMatch(/Ne6.*d5|d5.*Ne6/);
   });
 });
+
+describe('settledCountFen (mirror 1671V8LrEwk ply 22/46)', () => {
+  it('counts the material after the take-back, not mid-trade', async () => {
+    const { settledCountFen, standingOf } = await import('./evalWords');
+    const { materialBalance } = await import('./pieceValues');
+    const fen = 'r1bq1rk1/pppp1ppp/8/8/2Bn4/P1b5/1P1N1PPP/R2Q1RK1 w - - 0 12';
+    const top = { evaluation: -250, mate: null, moves: ['b2c3', 'd4e6', 'd2e4'] };
+    expect(materialBalance(fen)).toBe(-5);
+    expect(materialBalance(settledCountFen(fen, top))).toBe(-2);
+    const st = standingOf(fen, [top]);
+    expect(st?.materialEdge).toBe(2);
+    expect(st?.lead).toBe('two pawns');
+  });
+  it('leaves a board whose line grabs more (the gap widens) as it is', async () => {
+    const { settledCountFen } = await import('./evalWords');
+    const fen = 'rnbqkbnr/pppp1ppp/8/4p3/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2';
+    expect(settledCountFen(fen, { evaluation: 0, mate: null, moves: ['e5d4', 'd1d4'] })).toBe(fen);
+  });
+});
+
+describe('developOverGrab — the pawn can wait (mirror 1671V8LrEwk #21)', () => {
+  it('castling a pawn up, with …Nxd4 just as good and the engine taking it after their reply', async () => {
+    const { developOverGrab } = await import('./evalWords');
+    const fen = 'r1bqk2r/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R b KQkq - 0 9';
+    const before = [['c6d4', -162], ['e8g8', -159], ['d7d5', -147], ['d7d6', -119], ['d8e7', -112]].map(([u, cp]) => ({ evaluation: cp as number, mate: null, moves: [u as string] }));
+    const after = [{ evaluation: -165, mate: null, moves: ['e1g1', 'c6d4', 'c3d5', 'b4d2'] }];
+    expect(developOverGrab(fen, 'O-O', before, after)).toMatchObject({ played: 'first', grabSan: 'Nxd4' });
+    // the engine's line does not take it after their reply: nothing said
+    expect(developOverGrab(fen, 'O-O', before, [{ evaluation: -165, mate: null, moves: ['e1g1', 'd7d5'] }])).toBeNull();
+  });
+});

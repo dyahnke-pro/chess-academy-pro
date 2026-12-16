@@ -44,6 +44,10 @@ import { boardIdeaLessons, boardIdeaSquares, type BoardIdeaLesson } from './boar
 export interface PieceAt { square: Square; piece: PieceSymbol }
 
 export type SituationLesson =
+  /** WHERE THE EXTRA PAWN CAME FROM (mirror 1671V8LrEwk #98, "a pawn up — the
+   *  e4 pawn fell to …Nxe4"): the one-pawn lead, and the leader's capture of
+   *  a pawn a few moves back that made it, never given back since. */
+  | { id: 'lead-from'; leader: Color; square: Square; san: string; pliesAgo: number }
   /** A small, clean lead (one or two pawns, nothing else unequal): keep it simple. */
   | { id: 'pawn-up-simple'; leader: Color; pawns: number; ownPawns: number; theirPawns: number; undeveloped: PieceAt[] }
   /** A lead of a piece or more: convert by trading or by attack; the trailing side's pieces to trade off. */
@@ -2563,6 +2567,7 @@ export function situationLessons(fenBefore: string, san: string, history: readon
   const add = (l: SituationLesson | null): void => { if (l) out.push(l); };
   const guard = <T>(f: () => T): T | null => { try { return f(); } catch { return null; } };
   out.push(...(guard(() => materialLessons(fenBefore, san, c)) ?? []));
+  add(guard(() => leadFromLesson(fenBefore, san, history, c)));
   add(guard(() => mateLesson(c, mover)));
   add(guard(() => batteryLesson(c, mover)));
   add(guard(() => looseLesson(c, fenBefore, san)));
@@ -2649,10 +2654,53 @@ export function situationLessons(fenBefore: string, san: string, history: readon
   return out;
 }
 
+/** How far back the capture that made the lead is still named. */
+const LEAD_FROM_PLIES = 6;
+
+/** WHERE THE EXTRA PAWN CAME FROM: the game's moves from the start (they must
+ *  reach `fenBefore`), the count at each quiet point (the next move takes
+ *  nothing); the leader is a pawn up (settled, pawns only), and the last time
+ *  the quiet count rose to that lead was the leader's own capture of a pawn,
+ *  one to `LEAD_FROM_PLIES` plies before this move. */
+function leadFromLesson(fenBefore: string, san: string, history: readonly string[], c: Chess): SituationLesson | null {
+  if (history.length === 0) return null;
+  const bal = settledBalance(fenBefore, san, c.fen());
+  if (Math.abs(bal) !== 1) return null;
+  const leader: Color = bal > 0 ? 'w' : 'b';
+  const a = count(c, leader); const b = count(c, other(leader));
+  if (!(a.q === b.q && a.r === b.r && a.n + a.b === b.n + b.b && a.p === b.p + 1)) return null;
+  const g = new Chess();
+  const moves: Array<{ san: string; color: Color; captured?: string; to: Square; bal: number }> = [];
+  for (const x of [...history, san]) {
+    const m = g.move(x);
+    if (!m) return null;
+    moves.push({ san: m.san, color: m.color as Color, captured: m.captured, to: m.to as Square, bal: materialBalance(g.fen()) * (leader === 'w' ? 1 : -1) });
+    if (moves.length === history.length && g.fen().split(' ')[0] !== fenBefore.split(' ')[0]) return null;
+  }
+  // The quiet count after each ply (the next ply takes nothing, or none comes).
+  let gain = -1;
+  for (let i = 0; i < moves.length; i += 1) {
+    const quiet = i + 1 >= moves.length || !moves[i + 1].captured;
+    if (!quiet) continue;
+    const prevQuiet = (() => { for (let j = i - 1; j >= 0; j -= 1) if (j + 1 >= moves.length || !moves[j + 1].captured) return moves[j].bal; return 0; })();
+    if (moves[i].bal >= 1 && prevQuiet < 1) gain = i;
+    if (moves[i].bal < 1) gain = -1;
+  }
+  if (gain < 0) return null;
+  // The capture that made it: the leader's pawn capture in the run ending at `gain`.
+  let k = gain;
+  while (k >= 0 && !(moves[k].color === leader && moves[k].captured === 'p')) { if (k < gain && !moves[k + 1]?.captured) return null; k -= 1; }
+  if (k < 0) return null;
+  const pliesAgo = moves.length - 1 - k;
+  if (pliesAgo < 1 || pliesAgo > LEAD_FROM_PLIES) return null;
+  return { id: 'lead-from', leader, square: moves[k].to, san: moves[k].san, pliesAgo };
+}
+
 /** The squares a lesson names (its proof, and the board's marks). */
 export function lessonSquares(l: SituationLesson): Square[] {
   switch (l.id) {
     case 'pawn-up-simple': return l.undeveloped.map((p) => p.square);
+    case 'lead-from': return [l.square];
     case 'far-ahead-convert': return l.theirPieces.map((p) => p.square);
     case 'far-ahead-give-back': return l.pawnsAttacked;
     case 'mate-threat-first': return [l.piece.square, ...l.mateOn, ...(l.backer ? [l.backer.square] : [])];

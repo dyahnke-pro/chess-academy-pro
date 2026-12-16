@@ -139,6 +139,11 @@ export type TryClaim =
   /** Whatever the side to move plays, the other side has these replies that
    *  win something: their threats. */
   | { kind: 'threats'; moves: string[] }
+  /** RETREATS THAT RUN INTO ONE REPLY (mirror 1671V8LrEwk #99, a3 …Bc5 / …Bd6
+   *  Nde4): two or more tries of the same piece are each met by the same
+   *  reply, which hits that piece and, by moving, uncovers `slider` onto
+   *  `onto` — two units hit at once. */
+  | { kind: 'retreats-into'; tries: string[]; reply: string; piece: PieceSymbol; slider: TryUnit; onto: TryUnit }
   /** At the best line's quiet end a bishop is hemmed by its own pawns on its
    *  colour. */
   | { kind: 'bad-bishop'; bishop: TryUnit; pawns: Square[] }
@@ -2200,6 +2205,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'gambit': return [c.pawn.square];
     case 'back-piece': return [c.back.square, c.front.square];
     case 'take-opens-line': return [c.slider.square, c.target.square];
+    case 'retreats-into': return [c.slider.square, c.onto.square];
     case 'compare': return c.mode === 'max-back' && c.lost ? [c.lost.square] : [];
     default: return [];
   }
@@ -2647,6 +2653,44 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
   if (replies.size >= 2) {
     const moves = [...replies.keys()].slice(0, 3).map((x) => dotted(x, other(mover)));
     out.push({ name: moves[0], uci: '', piece: 'p', mover, path: moves, pathUci: [], claim: { kind: 'threats', moves }, costCp: 0, bestName: null, squares: [], key: `try:threats:${moves.join(',')}`, claims: [`try:threats:${moves.join(',')}`], candidateWhy: 'tempting' });
+  }
+  // RETREATS THAT RUN INTO ONE REPLY: the reply-hits facts of tries by one
+  // piece from one square, grouped by the reply; said when two or more share
+  // it and the reply, by leaving its square, uncovers a slider of theirs onto
+  // a unit of the mover's (a discovered attack on top of the hit).
+  {
+    const groups = new Map<string, TryLine[]>();
+    for (const t of out) {
+      if (t.claim.kind !== 'reply-hits' || t.claim.takesBack || !t.uci) continue;
+      const g = `${t.uci.slice(0, 2)}|${t.claim.reply}`;
+      groups.set(g, [...(groups.get(g) ?? []), t]);
+    }
+    for (const [g, ts] of groups) {
+      const uniqTries = [...new Map(ts.map((t) => [t.uci, t])).values()];
+      if (uniqTries.length < 2) continue;
+      const first = uniqTries[0];
+      const b1 = boardOf(args.fen);
+      if (!b1 || !play(b1, first.uci)) continue;
+      const before = new Chess(b1.fen());
+      const r = first.claim.kind === 'reply-hits' ? (() => { try { return b1.move(first.claim.reply.replace(/^…/, '')); } catch { return null; } })() : null;
+      if (!r) continue;
+      let found: { slider: TryUnit; onto: TryUnit } | null = null;
+      for (const u of units(b1, mover)) {
+        if (u.piece === 'k' || u.square === first.uci.slice(2, 4)) continue;
+        for (const a of b1.attackers(u.square, r.color as Color)) {
+          const pc = b1.get(a);
+          if (!pc || !'bqr'.includes(pc.type) || a === r.to || before.attackers(u.square, r.color as Color).includes(a)) continue;
+          found = { slider: { piece: pc.type, square: a, color: pc.color }, onto: u };
+          break;
+        }
+        if (found) break;
+      }
+      if (!found) continue;
+      const tries = uniqTries.map((t) => t.name);
+      const reply = g.split('|')[1];
+      const k = `try:retreats-into:${tries.join(',')}:${reply}`;
+      out.push({ name: tries[0], uci: '', piece: first.piece, mover, path: [tries[0], reply], pathUci: [], claim: { kind: 'retreats-into', tries, reply, piece: first.piece, slider: found.slider, onto: found.onto }, costCp: 0, bestName: null, squares: [found.slider.square, found.onto.square], key: k, claims: [k], candidateWhy: 'tempting' });
+    }
   }
   // THE COMPARISON: the move played against the moves that go on, or the
   // moves the engine cannot tell apart.

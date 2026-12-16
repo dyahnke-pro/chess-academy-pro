@@ -2907,7 +2907,7 @@ export function renderKingDefender(d: { kingSq: string; guarded: string; piece: 
 
 /** The standing in one short sentence, from the student's seat. `owner`
  *  'you' = the student is the favoured side. */
-export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean | null; materialEdge: number; endgame: boolean; mate: boolean }, key: string): string {
+export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean | null; materialEdge: number; endgame: boolean; mate: boolean; lead?: string | null }, key: string): string {
   const k = stemKeyOf(key);
   if (d.favoursStudent === null || d.band === 'level') {
     return d.endgame ? rotateStem(['It is a level endgame.', 'The endgame is level.'], k) : rotateStem(['It is level.', 'The game is balanced.'], k);
@@ -2916,7 +2916,7 @@ export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean
   if (d.mate) return d.favoursStudent ? 'You have a forced mate.' : 'They have a forced mate.';
   const words = d.band === 'decisive' ? 'winning' : d.band === 'clearly' ? 'clearly better' : 'slightly better';
   const count = d.materialEdge >= 1 && d.band !== 'slightly'
-    ? ` — ${d.favoursStudent ? 'you are' : 'they are'} ${d.materialEdge === 1 ? 'a pawn' : d.materialEdge === 2 ? 'two pawns' : d.materialEdge === 3 ? 'a piece' : `${countWord(d.materialEdge)} points`} up`
+    ? ` — ${d.favoursStudent ? 'you are' : 'they are'} ${d.lead ?? (d.materialEdge === 1 ? 'a pawn' : d.materialEdge === 2 ? 'two pawns' : `${countWord(d.materialEdge)} pawns' worth`)} up`
     : '';
   const ending = d.endgame ? ' in this endgame' : '';
   return `${who} ${words}${ending}${count}.`;
@@ -4345,6 +4345,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const lineName = c.line === 'diagonal' ? 'the diagonal' : c.line === 'file' ? `the ${c.slider.square[0]}-file` : `the ${c.slider.square[1]}${c.slider.square[1] === '1' ? 'st' : c.slider.square[1] === '2' ? 'nd' : c.slider.square[1] === '3' ? 'rd' : 'th'} rank`;
       return `If ${t.name}, ${c.reply} opens ${lineName}: ${tryUnit(c.slider, student)} was lined up on ${tryUnit(c.target, student)} behind the ${TRY_PIECE[c.by]}, and ${c.take} takes it.`;
     }
+    case 'retreats-into': {
+      const nm = PIECE_NAMES[c.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+      return `${andList(c.tries)} ${c.tries.length === 2 ? 'both' : 'all'} run into ${c.reply}: it hits the ${nm}, and by moving it opens ${tryUnit(c.slider, student)} onto ${tryUnit(c.onto, student)}.`;
+    }
     case 'threats': return `${c.moves[0].startsWith('…') === (student === 'b') ? 'Your' : 'Their'} threats here are ${andList(c.moves)}: each wins material against a move that does not meet it.`;
     case 'bad-bishop': return `${lead}, ${tryUnit(c.bishop, student)} is a bad bishop: ${c.bishop.color === student ? 'your' : 'their'} own pawns on ${andList(c.pawns)} stand on its colour and block it.`;
     case 'plan': {
@@ -5455,8 +5459,14 @@ export function renderSimplifyAhead(v: { mine: boolean; lead: number; leadWords:
 /** DEVELOPMENT BEFORE THE PAWN (`evalWords.developOverGrab`). `subject`
  *  names the move played; `develop` / `grab` come marked; `costWords` what
  *  the grab gives up. */
-export function renderDevelopOverGrab(v: { played: 'develop' | 'grab'; subject: string; develop: string; grab: string; costWords: string; mine: boolean }): string {
+export function renderDevelopOverGrab(v: { played: 'develop' | 'grab' | 'first'; subject: string; develop: string; grab: string; costWords: string; mine: boolean }): string {
   const k = stemKeyOf(`${v.develop}|${v.grab}`);
+  if (v.played === 'first') {
+    return rotateStem([
+      `${v.subject} keeps it simple: ${v.grab} is just as good, but that pawn is still there to take after their reply, so there is nothing to work out yet.`,
+      `The pawn can wait: ${v.grab} is just as good, but it is still on offer after their reply, so there is nothing to calculate yet.`,
+    ], k);
+  }
   if (v.played === 'develop') {
     return rotateStem([
       `${v.subject} gets on with development and leaves the pawn: ${v.grab} would grab it but costs ${v.costWords}.`,
@@ -6069,6 +6079,13 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
   const subjAre = (c: 'w' | 'b'): string => (c === student ? 'You are' : 'They are');
   const named = (c: 'w' | 'b', ps: ReadonlyArray<{ square: string; piece: string }>): string => andList(ps.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`).map((x, i) => (i === 0 ? `${poss(c)} ${x}` : x)));
   switch (l.id) {
+    case 'lead-from': {
+      const mv = l.leader === 'b' ? `…${l.san}` : l.san;
+      return rotateStem([
+        `${Poss(l.leader)} extra pawn is the one from ${l.square}: ${mv} took it, and it has not been won back.`,
+        `The extra pawn came from ${l.square}, taken with ${mv}, and ${l.leader === student ? 'they have' : 'you have'} not won it back.`,
+      ], k);
+    }
     case 'pawn-up-simple': {
       const pawns = l.pawns === 1 ? 'a pawn' : `${countWord(l.pawns)} pawns`;
       const tally = `${countWord(l.ownPawns)} pawns against ${countWord(l.theirPawns)}`;
@@ -7482,7 +7499,7 @@ export function renderVerdictWord(v: import('./evalWords').VerdictWord, student:
   const dot = (san: string, s: 'w' | 'b'): string => (s === 'b' ? `…${san}` : san);
   switch (v.kind) {
     case 'decided': {
-      const up = v.edge === 1 ? 'a pawn' : v.edge >= 3 ? `${countWord(Math.round(v.edge))} pawns' worth` : `${countWord(Math.round(v.edge))} pawns`;
+      const up = v.lead ?? (v.edge === 1 ? 'a pawn' : v.edge >= 3 ? `${countWord(Math.round(v.edge))} pawns' worth` : `${countWord(Math.round(v.edge))} pawns`);
       const rest = v.easy ? ` It is an easy conversion now: several moves keep it, so ${who(v.favours)} can pick the simple ones.` : ' The rest is technique.';
       return v.endgame
         ? `${are(v.favours)} ${up} up in an ending: the game is basically decided, though not over yet.${rest}`

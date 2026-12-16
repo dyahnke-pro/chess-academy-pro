@@ -21,6 +21,7 @@ import { Chess, type Square } from 'chess.js';
 import { evalBand, type EvalBand } from './evalBand';
 import { expectedScore, seatCp } from './winChance';
 import { materialBalance } from './pieceValues';
+import { leadUpWords } from './exchangeLedger';
 import { hasMateThreat, mustDefendPieces } from './threatOut';
 import { tradeGifts, type TradeGift } from './tradeQuality';
 import { respectedMasterMove } from './masterPlayLookup';
@@ -79,6 +80,30 @@ export interface Standing {
   endgame: boolean;
   /** A forced mate is on the board for `favours`. */
   mate: boolean;
+  /** The lead `materialEdge` counts, by piece ("the exchange and three
+   *  pawns"), null when the count is not the reason. */
+  lead: string | null;
+}
+
+/** THE COUNT WHERE A TRADE IN PROGRESS SETTLES: a board whose engine line
+ *  opens with a run of captures that brings the count nearer level (the
+ *  take-back of a piece just taken, "…Bxc3, bxc3") is counted after that
+ *  run, at its quiet end — never mid-trade (mirror 1671V8LrEwk: "five points
+ *  up" read with the bishop on c3 not yet taken back). A run that widens the
+ *  gap is a grab still to come, and the board stands as it is. */
+export function settledCountFen(fen: string, top: EvalLine | undefined): string {
+  if (!top) return fen;
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return fen; }
+  const now = materialBalance(fen);
+  let end = fen;
+  for (const u of top.moves.slice(0, 8)) {
+    let m;
+    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { break; }
+    if (!m.captured) break;
+    end = c.fen();
+  }
+  return end !== fen && Math.abs(materialBalance(end)) < Math.abs(now) ? end : fen;
 }
 
 export function standingOf(fen: string, lines: readonly EvalLine[]): Standing | null {
@@ -89,13 +114,14 @@ export function standingOf(fen: string, lines: readonly EvalLine[]): Standing | 
   const cp = seatCp(top, 'w');
   const band = evalBand(cp);
   const favours: Side | null = band === 'level' ? null : cp > 0 ? 'w' : 'b';
-  const bal = materialBalance(fen);
+  const counted = settledCountFen(fen, top);
+  const bal = materialBalance(counted);
   const edge = favours ? (favours === 'w' ? bal : -bal) : 0;
   const queens = board.board().flat().filter((c) => c?.type === 'q').length;
   // The count is the reason only when it carries most of the engine's number
   // (a pawn up at +7 is winning for another reason).
   const explains = edge > 0 && edge >= Math.abs(cp) / 100 - 1.5;
-  return { cp, band, favours, materialEdge: explains ? edge : 0, endgame: queens === 0, mate: top.mate != null };
+  return { cp, band, favours, materialEdge: explains ? edge : 0, endgame: queens === 0, mate: top.mate != null, lead: explains && favours ? leadUpWords(counted, favours) : null };
 }
 
 // ───────────────────────── the standing in his words ─────────────────────────
@@ -513,12 +539,16 @@ function oddLooking(_fen: string, m: { piece: string; from: string; to: string; 
 
 // ───────────────────────── develop before grabbing ─────────────────────────
 
+/** The mover's lead (cp) for "the pawn can wait". */
+const FIRST_AHEAD_CP = 100;
 /** The opening's choice is read this far. */
 const DEVELOP_LAST_MOVE = 20;
 
 export interface DevelopOverGrab {
-  /** The move played is the developing move, or the grab. */
-  played: 'develop' | 'grab';
+  /** The move played is the developing move, or the grab — or, `first`, the
+   *  developing move with the grab just as good and still on offer after
+   *  their reply (the pawn can wait, nothing to work out now). */
+  played: 'develop' | 'grab' | 'first';
   /** The developing move (minor off its home square, or castling) and the
    *  pawn capture, SAN. */
   developSan: string;
@@ -541,7 +571,7 @@ const isDeveloping = (m: { piece: string; from: string; captured?: string; flags
  * on the board; or the grab, an inaccuracy or worse, where the best move
  * develops.
  */
-export function developOverGrab(fenBefore: string, san: string, before: readonly EvalLine[]): DevelopOverGrab | null {
+export function developOverGrab(fenBefore: string, san: string, before: readonly EvalLine[], after: readonly EvalLine[] = []): DevelopOverGrab | null {
   if (before.length < 2 || before[0].mate != null) return null;
   if (Number(fenBefore.split(' ')[5] ?? 1) > DEVELOP_LAST_MOVE) return null;
   let c: Chess;
@@ -566,6 +596,23 @@ export function developOverGrab(fenBefore: string, san: string, before: readonly
       // worse than the developing move played.
       if (!m || !isGrab(m) || best - es(l) < INACCURACY_ES || seatCp(own, mover) - seatCp(l, mover) < 25) continue;
       return { played: 'develop', developSan: played.san, grabSan: m.san, costCp: Math.round(seatCp(own, mover) - seatCp(l, mover)), mover };
+    }
+    // THE PAWN CAN WAIT (mirror 1671V8LrEwk #21, castling a pawn up with
+    // …Nxd4 on offer): the grab is just as good as the move played, the mover
+    // is already ahead, and the engine's line after the move played answers
+    // their best reply with that same grab — it does not run away, so there
+    // is nothing to work out now.
+    if (seatCp(before[0], mover) < FIRST_AHEAD_CP || !after[0] || after[0].mate != null) return null;
+    for (const l of before) {
+      const m = moveOf(l);
+      if (!m || !isGrab(m) || best - es(l) >= SAME_CHOICE_ES) continue;
+      const g = uciOfMove(m);
+      if (after[0].moves[1] !== g) continue;
+      const probe = new Chess(fenBefore);
+      try { probe.move(san); probe.move({ from: after[0].moves[0].slice(0, 2), to: after[0].moves[0].slice(2, 4), promotion: after[0].moves[0][4] }); } catch { continue; }
+      const again = probe.moves({ verbose: true }).find((x) => uciOfMove(x) === g);
+      if (!again || again.captured !== 'p' || seatCp(after[0], mover) < FIRST_AHEAD_CP) continue;
+      return { played: 'first', developSan: played.san, grabSan: m.san, costCp: Math.round(seatCp(own, mover) - seatCp(l, mover)), mover };
     }
     return null;
   }
@@ -797,7 +844,7 @@ export function evalWords(fenBefore: string, san: string, fenAfter: string, befo
 // reads the grade uses; worded by the renderer (`renderVerdictWord`).
 
 export type VerdictWord =
-  | { kind: 'decided'; favours: Side; edge: number; endgame: boolean; easy: boolean }
+  | { kind: 'decided'; favours: Side; edge: number; endgame: boolean; easy: boolean; lead: string | null }
   | { kind: 'dire'; loser: Side; bestSan: string; cp: number }
   | { kind: 'recaptures'; played: string; other: string; square: string; bothWin: boolean }
   | { kind: 'empty-threat'; san: string; target: string; answer: string };
@@ -826,7 +873,7 @@ export function verdictWords(fenBefore: string, san: string, before: readonly Ev
       // the mover is the side ahead, else on the board after.
       const pool = mover === st.favours ? before : sideToMove(fenAfter) === st.favours ? after : [];
       const keep = pool.filter((l) => seatCp(l, st.favours as Side) >= Math.max(ENDING_DECIDED_CP, a - 150)).length;
-      out.push({ kind: 'decided', favours: st.favours, edge: st.materialEdge, endgame: st.endgame, easy: keep >= 3 });
+      out.push({ kind: 'decided', favours: st.favours, edge: st.materialEdge, endgame: st.endgame, easy: keep >= 3, lead: st.lead });
     }
   }
   // DIRE: the side to move after the move is clearly lost in every top line.

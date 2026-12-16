@@ -8064,7 +8064,7 @@ export const BOARD_COMPUTERS = {
       if (st) {
         const favoursStudent = st.favours === null ? null : st.favours === student;
         const studentCp = st.cp * (student === 'w' ? 1 : -1);
-        const text = renderStandingWords({ band: st.band, favoursStudent, materialEdge: st.materialEdge, endgame: st.endgame, mate: st.mate }, fenAfter);
+        const text = renderStandingWords({ band: st.band, favoursStudent, materialEdge: st.materialEdge, endgame: st.endgame, mate: st.mate, lead: st.lead }, fenAfter);
         // The standing is a fact about the board the move made, not a job of
         // the move: its own claim (one claim with `standingRead`), never the
         // move's `move:<from><to>:idea:eval` claim the grade carries.
@@ -8092,10 +8092,10 @@ export const BOARD_COMPUTERS = {
       }
       // DEVELOPMENT BEFORE THE PAWN (his "prioritize development over
       // grabbing pawns", "keeps developing as if no pressure exists").
-      const dg = developOverGrab(w.fenBefore, w.san, before);
+      const dg = developOverGrab(w.fenBefore, w.san, before, after);
       if (dg) {
         const text = renderDevelopOverGrab({ played: dg.played, subject, develop: dotted(dg.developSan, mover), grab: dotted(dg.grabSan, mover), costWords: pawnsWords(dg.costCp), mine });
-        const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 50, text, squares: [], extraClaims: [`develop-over-grab:${dg.developSan}:${dg.grabSan}`] });
+        const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 50, text, squares: [], extraClaims: [`${dg.played === 'first' ? 'pawn-can-wait' : 'develop-over-grab'}:${dg.developSan}:${dg.grabSan}`] });
         if (f) out.push(f);
       }
       // WHAT THE BEST LINE COMES TO (his "turned the edge into a whole extra
