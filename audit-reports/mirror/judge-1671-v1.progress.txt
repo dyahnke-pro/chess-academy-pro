@@ -1,0 +1,5 @@
+16:19 UTC start: reading map + recordings
+16:20 UTC judged 0-15,74,82
+16:24 UTC judged through #57; engine check on ply 42 (Qxc3)
+16:26 UTC first pass nearly done
+16:27 UTC done: judge-1671-v1.json written
