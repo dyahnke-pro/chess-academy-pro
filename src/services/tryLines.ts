@@ -109,6 +109,10 @@ export type TryClaim =
    *  knight on g4 stays, and …fxg4 takes it): the engine's best moves `unit`
    *  off its square, the try leaves it there, and the reply takes it. */
   | { kind: 'leaves-taken'; unit: TryUnit; reply: string; best: string }
+  /** THE RECAPTURE BRINGS A ROOK TO THE FILE (Danya v4 Nxd7 …Rxd7: their
+   *  other rook can join on d8): the reply takes back with a rook, and their
+   *  other rook can step onto the same file, which holds no pawn of theirs. */
+  | { kind: 'rooks-double'; reply: string; rook: Square; join: Square; file: string; open: boolean }
   /** A capture whose line gives nothing back: no fork, nothing won back. */
   | { kind: 'safe-grab'; unit: TryUnit;
       /** A pawn taken with both queens on, and the engine has the mover only
@@ -821,6 +825,20 @@ function trackTo(w: LineWalk, from: Square, upTo: number): Square | null {
   }
   return at;
 }
+/** The try captures, the reply takes back with a rook, and their other rook
+ *  can then step onto the same file — a file with no pawn of theirs on it. */
+function rooksDoubleRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t0 = w.moves[0]; const r = w.moves[1]; const b = w.boards[2];
+  if (!t0 || !r || !b || !t0.captured || r.piece !== 'r' || !r.captured || r.to !== t0.to) return null;
+  const file = r.to[0];
+  const pawns = (c: Color): boolean => [1, 2, 3, 4, 5, 6, 7, 8].some((k) => { const x = b.get(`${file}${k}` as Square); return !!x && x.type === 'p' && x.color === c; });
+  if (pawns(r.color)) return null;
+  const own = asTurn(b, r.color);
+  if (!own) return null;
+  const join = own.moves({ verbose: true }).find((x) => x.piece === 'r' && x.from !== r.to && x.to[0] === file && x.from[0] !== file && !x.captured);
+  if (!join) return null;
+  return { claim: { kind: 'rooks-double', reply: dotted(r.san, r.color), rook: join.from, join: join.to, file, open: !pawns(t0.color) }, at: 1 };
+}
 /** The engine's best moves a piece of the mover's (a minor or more) off a
  *  square the other side attacks, the try does not move it, and the try's
  *  reply takes it there. */
@@ -1522,7 +1540,9 @@ function safeGrabRead(w: LineWalk, mover: Color, moverCp: number): TryClaim | nu
   // take, and the engine still has the mover only a little better): both
   // queens on, and the read under 1.2 pawns for the mover.
   const queens = units(w.boards[0], 'w').some((u) => u.piece === 'q') && units(w.boards[0], 'b').some((u) => u.piece === 'q');
-  const smallEdge = m.captured === 'p' && queens && moverCp > 0 && moverCp < SMALL_EDGE_CP;
+  // …and the pawn puts the mover a pawn up, not level again (a recapture).
+  const ahead = material(w.boards[q + 1], mover) - material(w.boards[q + 1], other(mover)) >= 1;
+  const smallEdge = m.captured === 'p' && queens && ahead && moverCp > 0 && moverCp < SMALL_EDGE_CP;
   return { kind: 'safe-grab', smallEdge, unit: { piece: m.captured as PieceSymbol, square: (m.flags.includes('e') ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) }, ...(pin ? { pinnedGuard: { guard: pin.pinned, pinner: pin.pinner } } : {}) };
 }
 
@@ -2198,6 +2218,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'break-reply': return [c.target.square];
     case 'lets-escape': return [c.unit.square];
     case 'leaves-taken': return [c.unit.square];
+    case 'rooks-double': return [c.rook, c.join];
     case 'safe-grab': return [c.unit.square];
     case 'outpost-if-falls': return [c.pawn.square, c.square];
     case 'harmless-hole': return [c.hole, c.by.square];
@@ -2580,6 +2601,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!isBest && cost >= 60 && bestWalk) { const lw = landsWorseRead(w, bestWalk, mover); if (lw) lineFacts.push(lw); }
     if (!isBest && cost >= 60 && bestWalk) { const le = letsEscapeRead(w, bestWalk); if (le) lineFacts.push(le); }
     if (!isBest && cost >= 60 && bestWalk) { const lt = leavesTakenRead(w, bestWalk); if (lt) lineFacts.push(lt); }
+    { const rd = rooksDoubleRead(w); if (rd) lineFacts.push(rd); }
     for (const f of lineFacts) {
       if (f.claim.kind !== 'wins' || f.at + 1 >= w.boards.length) continue;
       const off = queenOutOfPlay(w.boards[f.at + 1], other(f.claim.gainer));
