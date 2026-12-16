@@ -4634,6 +4634,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const check = m.loose.length === 0
         ? 'Nothing of yours is loose right now, so the simple, sound move is enough.'
         : `Your ${andList(m.loose.map(habitUnitWords))} ${m.loose.length === 1 ? 'is' : 'are'} loose, so deal with that before anything sharp.`;
+      if (m.when === 'luft') return `With ${san} your king has its breathing square, and you are ${m.leadWords} up: this is when players relax. Before you do, ask what is loose and what they threaten. ${check}`;
       return `${rotateStem(['You are', 'You\'re now', 'You sit'], stemKeyOf(key))} ${m.leadWords} up. The moves right after winning material are where most players slip, so before you relax, ask what is loose and what they threaten. ${check} With a lead like this you need sound moves, not brilliant calculation.`;
     }
     case 'fork-scan': {

@@ -51,7 +51,9 @@ import CLUB_PRACTICE from '../data/club-practice.json';
 
 export interface Unit { square: string; piece: PieceSymbol }
 export type HabitMoment =
-  | { kind: 'ahead-check'; seat: 'student'; lead: number; leadWords: string; loose: Unit[] }
+  | { kind: 'ahead-check'; seat: 'student'; lead: number; leadWords: string; loose: Unit[];
+    /** what brings the check now: material just won, or the luft move that gives the castled king its first flight square */
+    when: 'won' | 'luft' }
   | { kind: 'fork-scan'; seat: 'student'; grab: string; forks: Array<{ knight: string; square: string; targets: Unit[] }> }
   | { kind: 'threat-bias'; seat: 'student'; threatSan: string; hit: Unit; quietSan: string; gapCp: number }
   | { kind: 'centre-locked'; mine: boolean; white: string; black: string; early: boolean }
@@ -239,6 +241,25 @@ function runLength(bals: readonly number[], ok: (b: number) => boolean): number 
 }
 
 /** Units of `side` the other side can win outright on `fen`. */
+/** Squares the king of `side`, on its back rank, has on the rank in front of it: empty or holding a piece of the
+ *  other side, and not attacked by it. 0 when the king is off its back rank. */
+function flightSquares(fen: string, side: Color): number {
+  const b = boardOf(fen); if (!b) return 0;
+  const k = b.findPiece({ type: 'k', color: side })[0]; if (!k) return 0;
+  const back = side === 'w' ? '1' : '8'; const front = side === 'w' ? 2 : 7;
+  if (k[1] !== back) return 0;
+  const them: Color = side === 'w' ? 'b' : 'w';
+  let n = 0;
+  for (const df of [-1, 0, 1]) {
+    const f = k.charCodeAt(0) + df; if (f < 97 || f > 104) continue;
+    const sq = `${String.fromCharCode(f)}${front}` as Square;
+    const p = b.get(sq);
+    if (p && p.color === side) continue;
+    if (!b.isAttacked(sq, them)) n += 1;
+  }
+  return n;
+}
+
 function looseUnits(fen: string, side: Color): Unit[] {
   const c = boardOf(fen);
   if (!c) return [];
@@ -693,7 +714,13 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const lead = sign(i.student) * materialBalance(i.fenBefore);
     const run = runLength(bals, (b) => b >= LEAD);
     if (lead >= LEAD && run > 0 && run <= JUST_WON_PLIES && moverBefore != null && moverBefore >= 150) {
-      out.push({ kind: 'ahead-check', seat: 'student', lead, leadWords: leadUpWords(i.fenBefore, i.student) ?? pawnsWords(lead), loose: looseUnits(i.fenBefore, i.student) });
+      out.push({ kind: 'ahead-check', seat: 'student', lead, leadWords: leadUpWords(i.fenBefore, i.student) ?? pawnsWords(lead), loose: looseUnits(i.fenBefore, i.student), when: 'won' });
+    } else if (lead >= LEAD && run > JUST_WON_PLIES && moverBefore != null && moverBefore >= 150 && cost != null && cost <= 50
+      && mv.piece === 'p' && !mv.captured && flightSquares(i.fenBefore, mover) === 0 && flightSquares(fenAfter, mover) > 0) {
+      // …and when the last safety move is made (mirror 1671V8LrEwk #83): the luft that gives the castled king its
+      // first square off the back rank, played with a lead — the moment the danger looks over. Checked on the board
+      // after the move: what is loose then.
+      out.push({ kind: 'ahead-check', seat: 'student', lead, leadWords: leadUpWords(fenAfter, i.student) ?? pawnsWords(lead), loose: looseUnits(fenAfter, i.student), when: 'luft' });
     }
   }
 
