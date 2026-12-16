@@ -1,0 +1,2 @@
+17:29 CT #28 cause: the reason (the bishop leaves d7, which unblocks the queen) is already computed on that board but held by the key | ALREADY | tryLines (new-guard, uncovered) | …Bf5 clears the line, so their queen on d8 now guards their knight on d5.
+17:29 CT #84 cause: the two-bishops fact is already computed on the board after …Nxg3 hxg3 (line board) but held | ALREADY | situationLesson | They have the two bishops, on d7 and e7, and the d-file is open: an open board suits the two bishops.
