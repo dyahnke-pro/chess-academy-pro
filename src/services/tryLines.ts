@@ -73,7 +73,12 @@ export type TryClaim =
   | { kind: 'stuck'; unit: TryUnit; safe: number }
   /** A move of the line hits two units at once; `guard`: the next move of the
    *  other side that guards them both. */
-  | { kind: 'double-hit'; by: string; targets: TryUnit[]; guard: string | null }
+  | { kind: 'double-hit'; by: string; targets: TryUnit[]; guard: string | null;
+    /** THE FORK TRICK (video 4, …Nxe4 Nxe4 …d5): the line opens with a
+     *  capture, the piece is taken back on that square, and a pawn then hits
+     *  the recapturer and another unit at once. `square`: where the trick
+     *  takes; `other`: the second unit the pawn hits. Null otherwise. */
+    trick: { square: Square; other: TryUnit } | null }
   /** The try takes a piece off the line of a pin (standing, or the one a
    *  move of theirs would make next). */
   | { kind: 'unpin'; pinned: TryUnit; pinner: TryUnit | null; threat: string | null }
@@ -996,7 +1001,15 @@ function doubleHitRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number
       const nb = w.boards[j + 1];
       if (t.every((u) => nb.get(u.square)?.color === g.color && nb.attackers(u.square, g.color).includes(g.to))) guard = dotted(g.san, g.color);
     }
-    return { claim: { kind: 'double-hit', by: dotted(m.san, m.color), targets: t.slice(0, 2), guard }, at: i };
+    const m0 = w.moves[0]; const m1 = w.moves[1];
+    const two = t.slice(0, 2);
+    const otherUnit = two.find((u) => u.square !== m0?.to) ?? null;
+    // The capture on the square the pawn then hits: the line's own opening
+    // capture taken back there (…Nxe4 Nxe4 …d5), or the line opening on that
+    // recapture (Nxe4 …d5).
+    const capSq = i === 2 && m0?.captured && m1?.captured && m1.to === m0.to ? m0.to : i === 1 && m0?.captured && m0.color !== m.color ? m0.to : null;
+    const trick = m.piece === 'p' && capSq && two.some((u) => u.square === capSq) && otherUnit ? { square: capSq, other: otherUnit } : null;
+    return { claim: { kind: 'double-hit', by: dotted(m.san, m.color), targets: two, guard, trick }, at: i };
   }
   return null;
 }

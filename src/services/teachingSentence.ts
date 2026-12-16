@@ -4188,7 +4188,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const targets = c.targets.map((u) => `${u.square}`).join(' and ');
       const owner = c.targets[0].color === student ? 'your' : 'their';
       const first = t.path.length > 1 ? `If ${t.path.slice(0, -1).join(' ')}, ${c.by} hits ${owner} units on ${targets} at once` : `${c.by} would hit ${owner} units on ${targets} at once`;
-      return c.guard ? `${first}. ${c.guard} guards both.` : `${first}.`;
+      // THE FORK TRICK, named as the pattern to look for next time.
+      const trick = c.trick && !c.guard
+        ? ` That is the fork trick to look for: when one push of ${owner === 'their' ? 'your' : 'their'} pawn would hit both ${owner} ${TRY_PIECE[c.trick.other.piece]} on ${c.trick.other.square} and the ${c.trick.square} square, a capture on ${c.trick.square} can be met by that fork.`
+        : '';
+      return c.guard ? `${first}. ${c.guard} guards both.` : `${first}.${trick}`;
     }
     case 'unpin': return c.threat
       ? `${t.name} takes the ${TRY_PIECE[t.piece]} off the line, so ${c.threat} would no longer pin ${tryUnit(c.pinned, student)}.`
