@@ -1046,7 +1046,20 @@ export function composeThought(
   // thought's own earlier facts) — so a kept line is known by the fact it came
   // from, never matched back by its words.
   // HIS ORDER on a mirrored video: the key says when in the video he says each idea.
-  if (mirrorKeyOn()) picked.sort((a, b) => (mirrorOrder(a.text) ?? Infinity) - (mirrorOrder(b.text) ?? Infinity));
+  // ON A MIRRORED VIDEO NOTHING COMES BACK: the passes above re-admit from every fact (the move's
+  // job, a second job), so the key is applied once more here, by the fact's identity (a re-admitted
+  // fact may be reworded as a second job), and everything else is held as not-his-idea.
+  if (mirrorKeyOn()) {
+    const order = new Map<string, number>();
+    for (const f of facts) { const o = mirrorOrder(f.text); if (o !== null) order.set(f.id, o); }
+    for (let i = picked.length - 1; i >= 0; i--) {
+      if (order.has(picked[i].id)) continue;
+      const [gone] = picked.splice(i, 1);
+      const orig = facts.find((f) => f.id === gone.id) ?? gone;
+      if (!held.some((h) => h.fact.id === orig.id)) held.push({ fact: orig, why: 'not-his-idea' });
+    }
+    picked.sort((a, b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
+  }
   const said = new Set<string>(memory?.keys ?? []);
   const kept: ThoughtFact[] = [];
   const keptVoice: VoiceFact[] = [];

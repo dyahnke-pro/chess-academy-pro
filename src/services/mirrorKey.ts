@@ -16,7 +16,20 @@ export interface MirrorKeyEntry { text: string; order: number }
 
 let key: Map<string, number> | null = null;
 
-const norm = (t: string): string => t.replace(/\s+/g, ' ').trim();
+// One fact, said in either register: the lesson says "You play d5 — it …" / "Your d5 …" / "You go
+// d5, which …", Review says "You played d5 — it …". The key matches the fact, not the register, so the
+// move's intro is read as one form (subject, move, then the clause).
+const SAN = String.raw`…?(?:O-O(?:-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?)[+#]?`;
+const INTRO = new RegExp(String.raw`^(You|They) (?:play|played|go|went|went for|chose|choose) (${SAN})(?: —|,|:)? (?:which|it) `);
+const OWN = new RegExp(String.raw`^(Your|Their) (${SAN}) `);
+const normOne = (s: string): string => {
+  const a = INTRO.exec(s);
+  if (a) return `${a[1]}|${a[2]}|${s.slice(a[0].length)}`;
+  const b = OWN.exec(s);
+  if (b) return `${b[1] === 'Your' ? 'You' : 'They'}|${b[2]}|${s.slice(b[0].length)}`;
+  return s;
+};
+const norm = (t: string): string => t.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/).map(normOne).join(' ');
 
 /** Load a key: every keyed sentence with his order (seconds into the video). `null` clears it. */
 export function setMirrorKey(entries: readonly MirrorKeyEntry[] | null): void {
@@ -38,4 +51,17 @@ export function mirrorKeyOn(): boolean {
 export function mirrorOrder(text: string): number | null {
   if (!key) return null;
   return key.get(norm(text)) ?? null;
+}
+
+/** His order for a passage that CARRIES keyed sentences — the moment door's facets hand a whole
+ *  composed thought as one fact (`moveThoughtFacts`), whose kept sentences the composer already
+ *  chose from the key. The earliest keyed sentence inside it, or null when it carries none. */
+export function mirrorOrderWithin(text: string): number | null {
+  if (!key) return null;
+  const t = norm(text);
+  const exact = key.get(t);
+  if (exact !== undefined) return exact;
+  let best: number | null = null;
+  for (const [k, o] of key) if (k.length > 0 && t.includes(k) && (best === null || o < best)) best = o;
+  return best;
 }
