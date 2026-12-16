@@ -4487,7 +4487,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const up = c.lead === 1 ? 'a pawn' : `${c.lead} pawns' worth`;
       const who = c.side === student ? 'you are' : 'they are';
       const tail = c.side !== t.mover ? ` ${t.name} wins nothing back.` : '';
-      return `After ${line}, every capture has been answered, and ${who} still ${up} up, exactly as before.${tail}`;
+      const opened = c.opens ? ` And ${c.opens.san} opens the ${c.opens.file}-file onto ${c.side === student ? 'their' : 'your'} pawn on ${c.opens.target}.` : '';
+      return `After ${line}, every capture has been answered, and ${who} still ${up} up, exactly as before.${tail}${opened}`;
     }
     case 'backs-hole': {
       const mine = t.mover === student;
