@@ -31,7 +31,7 @@
 // PURE: chess.js and the shared board readers.
 import { clockReads, type ClockRead, type GameClock } from './timeTroubleDetector';
 import { moveJob, THEIRS } from './bookMoveWhy';
-import { NO_FOLLOW, settledNetForLine, computeExchangeLedger, materialGainWords } from './exchangeLedger';
+import { NO_FOLLOW, settledNetForLine, computeExchangeLedger, materialGainWords, heardProofCut } from './exchangeLedger';
 import { moveStops } from './moveStops';
 import { pieceSafeSquares } from './queenNet';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
@@ -1919,9 +1919,22 @@ function roundFour(x: R4): HabitMoment[] {
         {
           const sans: string[] = [];
           try { const c = new Chess(i.fenBefore); for (const u of i.before[0].moves) sans.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { /* the playable prefix */ }
+          // What the line nets is counted only as far as a listener can
+          // follow it (`heardProofCut`, the one heard-proof rule): a quiet
+          // line's far tail is the engine's guess (mirror v4 game 0 ply 48:
+          // the 14-ply line's …Nxe6 Bxe6+ said "a queen and a rook for two
+          // knights", which a deeper read does not play).
+          // The claim is the SMALLER of the two counts, the heard cut and the
+          // whole line's settled end: a tail that hands material back (the
+          // f4 pawn retaken on ply 8) lowers it, a tail the engine only
+          // guesses never raises it.
+          const cut = heardProofCut(i.fenBefore, sans, mover);
+          const heard = cut && !cut.mate && cut.ledger?.settled ? cut.ledger : null;
           const net = settledNetForLine(i.fenBefore, sans, mover);
-          const ledger = net !== null && net >= 2 ? computeExchangeLedger(i.fenBefore, sans, mover) : null;
-          nets = ledger ? materialGainWords(ledger) : null;
+          const whole = net !== null ? computeExchangeLedger(i.fenBefore, sans, mover) : null;
+          const wholeLedger = whole && whole.netPawns === net ? whole : null;
+          const ledger = heard && wholeLedger ? (wholeLedger.netPawns < heard.netPawns ? wholeLedger : heard) : heard;
+          nets = ledger && ledger.netPawns >= 2 ? materialGainWords(ledger) : null;
         }
         out.push({ kind: 'threat-ignored', mine, unit: t, by, best: counterSan, played: isBest, moved: mv.from === t.square, counter: newThreat(i.fenBefore, counterSan), exposedKing, nets });
       }

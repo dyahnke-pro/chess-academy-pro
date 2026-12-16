@@ -25,3 +25,20 @@ describe('what their threat costs them', () => {
     expect(m ? renderHabitMoment(m, 'gxf4', 'k') : '').not.toMatch(/costs them/);
   });
 });
+
+// Mirror v4 game 0 ply 48 (Black to move …Nxd1, the student is White): the
+// 14-ply depth-12 read ends …Nxe6 Bxe6+, which a depth-18 read does not play.
+// What the line nets is counted only as far as it can be followed.
+describe('what ignoring your threat gains them, counted as far as it is heard', () => {
+  const FEN48 = 'r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1PN1/1PnB1N1P/2P2P2/R2Q2K1 b - - 0 24';
+  const before48 = L([{ evaluation: 486, moves: ['c3d1', 'g4e5', 'e7d5', 'a1d1', 'b6b5', 'd1e1', 'd5f4', 'd3f5', 'f4e6', 'f5e6', 'g8f8', 'a4a5', 'd8d6', 'e6f5'] }]);
+  const after48 = L([{ evaluation: 496, moves: ['g4e5', 'e7d5', 'a1d1', 'd5f4', 'e6e7', 'f4h3', 'g1f1', 'b6b5', 'd3f5', 'h3f4'] }]);
+  it('never claims the far tail (no rook in the count)', () => {
+    const m = habitMoments({ fenBefore: FEN48, san: 'Nxd1', history: [], student: 'w', before: before48, after: after48 }).find((x) => x.kind === 'threat-ignored');
+    expect(m).toBeTruthy();
+    const t = renderHabitMoment(m!, 'Nxd1', 'k');
+    expect(t).not.toMatch(/a queen and a rook/);
+    expect(t).toMatch(/Ignoring your threat pays them: the engine's line from Nxd1 nets them a queen/);
+    expect(t).not.toMatch(/your threat costs you/);
+  });
+});

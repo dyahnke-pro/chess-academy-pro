@@ -5074,7 +5074,12 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ], stemKeyOf(key));
       }
       // What the threat costs the side that made it, when the line settles it.
-      const costs = m.nets ? ` Ask what ${m.mine ? 'their' : 'your'} threat costs ${m.mine ? 'them' : 'you'}: the engine's line from ${m.best} nets ${m.mine ? 'you' : 'them'} ${m.nets}.` : '';
+      // The seat: the student ignoring their threat asks what it costs them;
+      // their side ignoring the student's threat is what it gains them (mirror
+      // v4 game 0 ply 48 read "what your threat costs you" of their move).
+      const costs = !m.nets ? ''
+        : m.mine ? ` Ask what their threat costs them: the engine's line from ${m.best} nets you ${m.nets}.`
+          : ` Ignoring your threat pays them: the engine's line from ${m.best} nets them ${m.nets}.`;
       return rotateStem([
         `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}. The first question is whether to react at all: the engine's best, ${m.best}, leaves it there${counter}.${costs}${playedNote}`,
         `Don't get scared of a threat automatically. ${unitOwner[0].toUpperCase()}${unitOwner.slice(1)} ${habitUnitWords(m.unit)} is attacked by ${byOwner} ${habitUnitWords(m.by)}, yet ${m.best} ignores it${counter} — first ask whether to react at all.${costs}${playedNote}`,
