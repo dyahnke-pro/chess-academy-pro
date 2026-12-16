@@ -14,3 +14,4 @@ r(72,'14|Bxb4 Nxb4 Bxf7+ Kxf7 Qb3+ Kf8 Qxb4+ Qe7|Qxe7+|Kxe7',"After …Qe7 White
 r(73,'14|Bxb4 Nxb4 Bxf7+ Kxf7 Qb3+ Kf8 Qxb4+ Qe7 Qxe7+ Kxe7',"That forced line reaches an equal endgame.",'b',cont=72,facts='-d8 -d1')
 r(74,'13||Nxe4',"…Nxe4 is a full alternative to …Bxd2+.",'s',facts='U:Bxd2+')
 r(89,'18||O-O|Nxd4',"Castling gave up the second pawn, and after that the game was soon over.",'o',facts='wPd4',note="Said in the review about White's O-O on board 18; the pawn on d4 then falls (#24)")
+r(102,None,"Side example: Rosentalis later won the e4 pawn and then the e5 pawn, and the game.",'n','sa:'+OG,t=1080.0)

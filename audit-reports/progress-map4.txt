@@ -1,2 +1,3 @@
 12:04 UTC start: inputs read (94 gold ideas, 56-ply game, Black), engine reads running (37 boards)
 12:07 UTC first full map: 98 records (94 gold + 4 added), 75 mapped / 23 set aside / 0 unmapped, selfcheck 0 failures, guard 0 hits; next: second pass
+12:09 UTC second pass: 103 records (9 added), 78 mapped / 25 set aside / 0 unmapped; selfcheck 0 failures; next: summary + mapcheck

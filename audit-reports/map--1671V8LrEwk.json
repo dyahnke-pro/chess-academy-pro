@@ -4,14 +4,14 @@
  "seat": "black",
  "game": "Bizcreeper (White, 1175) - SenseiDanya (Black, 970), 10+5, chess.com 33116376041: 0-1, White resigned after 28...d4 (ply 56)",
  "ideas": 94,
- "records_total": 98,
- "generatedAt": "2026-12-16 12:07 UTC",
+ "records_total": 103,
+ "generatedAt": "2026-12-16 12:09 UTC",
  "counts": {
-  "mapped": 75,
-  "set-aside": 23,
+  "mapped": 78,
+  "set-aside": 25,
   "unmapped": 0,
   "mappedByBoard": {
-   "game": 70,
+   "game": 73,
    "line": 3,
    "general": 2
   },
@@ -19,17 +19,22 @@
    "judgement": 2,
    "remark": 9,
    "what-if": 2,
-   "off-board: other game": 8,
-   "off-board: clock": 1,
+   "off-board: other game": 9,
+   "off-board: clock": 2,
    "not-chess": 1
   },
-  "hasWhyFalse": 3,
-  "screenConfirmedMapped": 69,
+  "hasWhyFalse": 6,
+  "screenConfirmedMapped": 72,
   "added": [
    94,
    95,
    96,
-   97
+   97,
+   98,
+   99,
+   100,
+   101,
+   102
   ]
  },
  "how": {
@@ -1155,9 +1160,7 @@
    "board": {
     "kind": "game",
     "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/2N5/PP1N1PPP/R2Q1RK1 w - - 0 11",
-    "move": "a3",
-    "moveIsGameMove": true,
-    "ply": 21,
+    "ply": 20,
     "fenPly": 20,
     "from": {
      "ply": 20,
@@ -1179,7 +1182,7 @@
     "wNd2",
     "bNd4"
    ],
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 224.1s (frame check 'match' for gold idea 25 at 224.1s). checked by code: a3 is legal on the board and is the game move (ply 21); White queen on d1; White knight on d2; Black knight on d4",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 224.1s (frame check 'match' for gold idea 25 at 224.1s). checked by code: White queen on d1; White knight on d2; Black knight on d4",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -1859,9 +1862,7 @@
    "board": {
     "kind": "game",
     "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/R2QRBK1 w - - 4 16",
-    "move": "Rb1",
-    "moveIsGameMove": true,
-    "ply": 31,
+    "ply": 30,
     "fenPly": 30,
     "from": {
      "ply": 30,
@@ -1874,18 +1875,19 @@
    "screenConfirmed": {
     "t": 401.8,
     "gapSeconds": 0.0,
-    "boardPart": "after",
-    "source": "frame check 'match' for gold idea 42 at 401.8s"
+    "boardPart": "before",
+    "source": "frame check 'match' for gold idea 41 at 401.8s"
    },
    "evidenceKind": "screen+words",
    "checks": [
     "bRa8",
-    "bRf8"
+    "bRf8",
+    "-e7"
    ],
-   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 401.8s (frame check 'match' for gold idea 42 at 401.8s). checked by code: Rb1 is legal on the board and is the game move (ply 31); Black rook on a8; Black rook on f8. Said on the board after …Qf6 (White to move); a plan for Black's next moves",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 401.8s (frame check 'match' for gold idea 41 at 401.8s). checked by code: Black rook on a8; Black rook on f8; e7 is empty. Said on the board after …Qf6 (White to move); a plan for Black's next moves. Reason to be computed from the board: the e-file is open and a rook on d8 backs the d5 pawn. Reason to be computed from the board",
    "status": "mapped",
    "confidence": "proven",
-   "hasWhy": true,
+   "hasWhy": false,
    "goldBoardWas": {
     "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/R2QRBK1 w - - 4 16",
     "screenCheck": "match",
@@ -2296,9 +2298,7 @@
    "board": {
     "kind": "game",
     "fen": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/PQP2N2/5PPP/1R2RBK1 w - - 2 18",
-    "move": "Qb5",
-    "moveIsGameMove": true,
-    "ply": 35,
+    "ply": 34,
     "fenPly": 34,
     "from": {
      "ply": 34,
@@ -2319,7 +2319,7 @@
     "bPc7",
     "bPd5"
    ],
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 514.6s (frame read ('set from screen') for gold idea 51 at 514.6s). checked by code: Qb5 is legal on the board and is the game move (ply 35); Black pawn on c7; Black pawn on d5",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 514.6s (frame read ('set from screen') for gold idea 51 at 514.6s). checked by code: Black pawn on c7; Black pawn on d5",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2334,14 +2334,12 @@
    "id": 52,
    "t": 523.8,
    "link": "https://youtu.be/1671V8LrEwk?t=523",
-   "gist": "The a5 knight is not misplaced on the edge: the b6 pawn anchors it and it eyes c4.",
+   "gist": "The a5 knight is not misplaced on the edge: the b6 pawn anchors it, it eyes c4 and it covers squares on the queenside.",
    "kind": "piece-square",
    "board": {
     "kind": "game",
     "fen": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/PQP2N2/5PPP/1R2RBK1 w - - 2 18",
-    "move": "Qb5",
-    "moveIsGameMove": true,
-    "ply": 35,
+    "ply": 34,
     "fenPly": 34,
     "from": {
      "ply": 34,
@@ -2363,7 +2361,7 @@
     "X:b:a5:1",
     "wPa3"
    ],
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 523.8s (frame check 'match' for gold idea 90 at 523.8s). checked by code: Qb5 is legal on the board and is the game move (ply 35); Black knight on a5; Black attacks a5 1 time(s) on the board after the line; White pawn on a3",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 523.8s (frame check 'match' for gold idea 90 at 523.8s). checked by code: Black knight on a5; Black attacks a5 1 time(s) on the board after the line; White pawn on a3",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -2450,12 +2448,14 @@
    },
    "evidenceKind": "screen+words",
    "checks": [
-    "wQb5"
+    "wQb5",
+    "bNa5",
+    "bPd5"
    ],
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 560.2s (frame read ('set from screen') for gold idea 54 at 560.2s). checked by code: c6 is legal on the board and is the game move (ply 36); White queen on b5",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 560.2s (frame read ('set from screen') for gold idea 54 at 560.2s). checked by code: c6 is legal on the board and is the game move (ply 36); White queen on b5; Black knight on a5; Black pawn on d5. Reason to be computed from the board: the b5 queen hits the a5 knight and the d5 pawn and eyes the c-file squares; …c6 attacks it. Reason to be computed from the board",
    "status": "mapped",
    "confidence": "proven",
-   "hasWhy": true,
+   "hasWhy": false,
    "engine": "d18 on board 35: …Qxc3 -3.52, …c6 -3.23, …Rfe8 -3.04; after …Qxc3 Rec1: …Qxa3 -3.91",
    "goldBoardWas": {
     "fen": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
@@ -2763,12 +2763,17 @@
    "evidenceKind": "screen+words",
    "checks": [
     "wRe1",
-    "-e7"
+    "-e7",
+    "-e6",
+    "-e5",
+    "-e4",
+    "-e3",
+    "-e2"
    ],
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 674.9s (source timeline entry at 674.9s). checked by code: Rfe8 is legal on the board and is the game move (ply 44); White rook on e1; e7 is empty",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 674.9s (source timeline entry at 674.9s). checked by code: Rfe8 is legal on the board and is the game move (ply 44); White rook on e1; e7 is empty; e6 is empty; e5 is empty; e4 is empty; e3 is empty; e2 is empty. Reason to be computed from the board: the e-file is the only fully open file and White's rook already stands on it. Reason to be computed from the board",
    "status": "mapped",
    "confidence": "proven",
-   "hasWhy": true,
+   "hasWhy": false,
    "goldBoardWas": {
     "fen": "r4rk1/p4ppp/1pp2q2/n2p4/8/P1P2N2/5PPP/1Q2RBK1 b - - 0 21",
     "screenCheck": "set from screen",
@@ -3549,6 +3554,11 @@
    "status": "set-aside",
    "why": "remark (repertoire advice for his viewers)",
    "confidence": "proven",
+   "humanLine": {
+    "kind": "opening-advice",
+    "moment": "opening",
+    "gist": "At this level, solid classical openings are all you need."
+   },
    "goldBoardWas": {
     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
     "screenCheck": null,
@@ -3885,9 +3895,7 @@
    "board": {
     "kind": "game",
     "fen": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/PQP2N2/5PPP/1R2RBK1 w - - 2 18",
-    "move": "Qb5",
-    "moveIsGameMove": true,
-    "ply": 35,
+    "ply": 34,
     "fenPly": 34,
     "from": {
      "ply": 34,
@@ -3908,7 +3916,7 @@
     "bRa8",
     "bRf8"
    ],
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 523.8s (frame check 'match' for gold idea 90 at 523.8s). checked by code: Qb5 is legal on the board and is the game move (ply 35); Black rook on a8; Black rook on f8",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 523.8s (frame check 'match' for gold idea 90 at 523.8s). checked by code: Black rook on a8; Black rook on f8",
    "continues": 51,
    "status": "mapped",
    "confidence": "proven",
@@ -4151,6 +4159,180 @@
    "evidence": "live game. the idea board (before the named move) is the board read off the screen at 72.5s (source timeline entry at 72.5s). checked by code: Bb4+ is legal on the board and is the game move (ply 12)",
    "status": "set-aside",
    "why": "remark (history of the series)",
+   "confidence": "proven"
+  },
+  {
+   "id": 98,
+   "t": 205.0,
+   "link": "https://youtu.be/1671V8LrEwk?t=205",
+   "gist": "Black is already a pawn up: the e4 pawn fell to …Nxe4.",
+   "kind": "added",
+   "tEstimated": true,
+   "added": "by the mapper (idea in the transcript the gold list lacks)",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R b KQkq - 0 9",
+    "move": "O-O",
+    "moveIsGameMove": true,
+    "ply": 18,
+    "fenPly": 17,
+    "from": {
+     "ply": 17,
+     "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R b KQkq - 0 9"
+    },
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 205,
+    "gapSeconds": 0.0,
+    "boardPart": "after",
+    "source": "source timeline entry at 205s"
+   },
+   "evidenceKind": "screen+words",
+   "checks": [
+    "-e4",
+    "-e5"
+   ],
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 205s (source timeline entry at 205s). checked by code: O-O is legal on the board and is the game move (ply 18); e4 is empty; e5 is empty. Material on this board: Black has seven pawns to White's six, pieces level",
+   "status": "mapped",
+   "confidence": "proven",
+   "hasWhy": true
+  },
+  {
+   "id": 99,
+   "t": 244.0,
+   "link": "https://youtu.be/1671V8LrEwk?t=244",
+   "gist": "a3 attacks the b4 bishop, so Black has to choose its square with care because of the Nde4 discovery.",
+   "kind": "added",
+   "tEstimated": true,
+   "added": "by the mapper (idea in the transcript the gold list lacks)",
+   "board": {
+    "kind": "game",
+    "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/2N5/PP1N1PPP/R2Q1RK1 w - - 0 11",
+    "move": "a3",
+    "moveIsGameMove": true,
+    "ply": 21,
+    "fenPly": 20,
+    "from": {
+     "ply": 20,
+     "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/2N5/PP1N1PPP/R2Q1RK1 w - - 0 11"
+    },
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "opponent",
+   "screenConfirmed": {
+    "t": 244,
+    "gapSeconds": 0.0,
+    "boardPart": "after",
+    "source": "source timeline entry at 244s"
+   },
+   "evidenceKind": "screen+words",
+   "checks": [
+    "bBb4",
+    "X:w:b4:1"
+   ],
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 244s (source timeline entry at 244s). checked by code: a3 is legal on the board and is the game move (ply 21); Black bishop on b4; White attacks b4 1 time(s) on the board after the line",
+   "continues": 25,
+   "status": "mapped",
+   "confidence": "proven",
+   "hasWhy": true
+  },
+  {
+   "id": 100,
+   "t": 701.3,
+   "link": "https://youtu.be/1671V8LrEwk?t=701",
+   "gist": "Bring the other rook to e8 as well, keeping the open e-file.",
+   "kind": "added",
+   "tEstimated": true,
+   "added": "by the mapper (idea in the transcript the gold list lacks)",
+   "board": {
+    "kind": "game",
+    "fen": "r5k1/p4ppp/1pp5/n2p4/P7/2q4P/5PP1/1Q2NBK1 b - - 0 24",
+    "move": "Re8",
+    "moveIsGameMove": true,
+    "ply": 48,
+    "fenPly": 47,
+    "from": {
+     "ply": 47,
+     "fen": "r5k1/p4ppp/1pp5/n2p4/P7/2q4P/5PP1/1Q2NBK1 b - - 0 24"
+    },
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 701.3,
+    "gapSeconds": 0.0,
+    "boardPart": "after",
+    "source": "source timeline entry at 701.3s"
+   },
+   "evidenceKind": "screen+words",
+   "checks": [
+    "bRa8",
+    "-e2",
+    "-e7"
+   ],
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 701.3s (source timeline entry at 701.3s). checked by code: Re8 is legal on the board and is the game move (ply 48); Black rook on a8; e2 is empty; e7 is empty",
+   "continues": 61,
+   "status": "mapped",
+   "confidence": "proven",
+   "hasWhy": true
+  },
+  {
+   "id": 101,
+   "t": 701.3,
+   "link": "https://youtu.be/1671V8LrEwk?t=701",
+   "gist": "He is playing faster now because the moves are very simple.",
+   "kind": "added",
+   "tEstimated": true,
+   "added": "by the mapper (idea in the transcript the gold list lacks)",
+   "board": {
+    "kind": "game",
+    "fen": "r5k1/p4ppp/1pp5/n2p4/P7/2q4P/5PP1/1Q2NBK1 b - - 0 24",
+    "move": "Re8",
+    "moveIsGameMove": true,
+    "ply": 48,
+    "fenPly": 47,
+    "from": {
+     "ply": 47,
+     "fen": "r5k1/p4ppp/1pp5/n2p4/P7/2q4P/5PP1/1Q2NBK1 b - - 0 24"
+    },
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "n/a",
+   "screenConfirmed": {
+    "t": 701.3,
+    "gapSeconds": 0.0,
+    "boardPart": "after",
+    "source": "source timeline entry at 701.3s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 701.3s (source timeline entry at 701.3s). checked by code: Re8 is legal on the board and is the game move (ply 48)",
+   "status": "set-aside",
+   "why": "off-board: clock (his pace)",
+   "confidence": "proven"
+  },
+  {
+   "id": 102,
+   "t": 1080.0,
+   "link": "https://youtu.be/1671V8LrEwk?t=1080",
+   "gist": "Side example: Rosentalis later won the e4 pawn and then the e5 pawn, and the game.",
+   "kind": "added",
+   "tEstimated": true,
+   "added": "by the mapper (idea in the transcript the gold list lacks)",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review",
+   "status": "set-aside",
+   "why": "off-board: other game (the Rosentalis–McNab example, a position not from this game and not on any board of it; David 2026-12-07: example games from another board are cut)",
    "confidence": "proven"
   }
  ]
