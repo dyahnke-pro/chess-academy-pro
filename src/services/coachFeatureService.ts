@@ -3653,7 +3653,10 @@ function* reviewSegmentSteps(
         for (const f of pkg.kept) {
           const whole = facts.find((x) => x.factId === f.factId);
           const squares = whole && whole.text !== f.text ? cutMarksWithWords(whole.text, f.text, { squares: f.squares ?? [] }, fenPair.fenAfter, null).squares : (f.squares ?? []);
-          for (const sq of squares) if (!litSaid.some((x) => x.square === sq)) litSaid.push({ square: sq, said: f.text });
+          // A square is lit only where the words NAME it (David 2026-12-15 21:17, the marks rule: every
+          // square a line names gets a highlight) — a square the sentence only describes ("almost no pawn
+          // cover", "the chain") stays dark; its piece or its move carries the mark instead.
+          for (const sq of squares) if (new RegExp(`(?<![A-Za-z0-9…])${sq}(?![0-9])`).test(f.text) && !litSaid.some((x) => x.square === sq)) litSaid.push({ square: sq, said: f.text });
         }
         for (const f of pkg.kept) if ('causalChain' in f && f.causalChain === true) causalSaid = f.text;
         for (const k of spokenSentenceKeys(pkg)) reviewSpokenKeys.add(k);
