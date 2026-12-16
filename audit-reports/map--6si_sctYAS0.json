@@ -5,25 +5,25 @@
  "game": "FrankfurtAirport (White, 1256) - nubpiyu (1134), 15+10, chess.com 64218791327: 1-0, mate on ply 39",
  "ideas": 162,
  "records_total": 169,
- "generatedAt": "2026-12-16 01:11 UTC",
+ "generatedAt": "2026-12-16 12:51 UTC",
  "counts": {
-  "mapped": 148,
-  "set-aside": 21,
+  "mapped": 154,
+  "set-aside": 15,
   "unmapped": 0,
   "mappedByBoard": {
-   "game": 95,
-   "line": 43,
-   "general": 10
+   "game": 98,
+   "line": 45,
+   "general": 11
   },
   "setAsideBy": {
-   "judgement": 8,
+   "judgement": 5,
    "off-board: clock": 1,
-   "remark": 10,
+   "remark": 7,
    "not-chess": 1,
    "off-board: people": 1
   },
   "hasWhyFalse": 4,
-  "screenConfirmedMapped": 126,
+  "screenConfirmedMapped": 132,
   "added": [
    162,
    163,
@@ -969,7 +969,7 @@
    "id": 21,
    "t": 280.5,
    "link": "https://youtu.be/6si_sctYAS0?t=280",
-   "gist": "…b5 is a decent move in itself.",
+   "gist": "…b5 is a decent move in itself: it backs the c4 pawn and gains queenside space.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -993,16 +993,20 @@
     "source": "frame check 'match' for gold idea 21 at 280.5s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 280.5s (frame check 'match' for gold idea 21 at 280.5s). checked by code: b5 is legal on the board and is the game move (ply 12)",
-   "status": "set-aside",
-   "why": "judgement (verdict with no board reason; he goes on to explain why the plan behind it overreaches, #22)",
+   "checks": [
+    "bPc4",
+    "pbPb5"
+   ],
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 280.5s (frame check 'match' for gold idea 21 at 280.5s). checked by code: b5 is legal on the board and is the game move (ply 12); Black pawn on c4; after the move: Black pawn on b5. Engine d18 on this board: …Nge7 +0.41, …b5 +0.47, …Bd7 +0.49: …b5 is the engine's second choice, within a tenth of a pawn of the best. The overreach he explains next (#22) is the plan behind it",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
    "goldBoardWas": {
     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true
   },
   {
    "id": 22,
@@ -4952,7 +4956,7 @@
    "id": 110,
    "t": 1288.9,
    "link": "https://youtu.be/6si_sctYAS0?t=1288",
-   "gist": "…f6 is not a cure-all; it is risky, though an informed Black can get away with it.",
+   "gist": "…f6 is not a cure-all: it is risky, but with exact play Black gets away with it.",
    "kind": "evaluation",
    "board": {
     "kind": "line",
@@ -4978,10 +4982,14 @@
     "source": "source timeline entry at 1288s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1288s (source timeline entry at 1288s)",
-   "status": "set-aside",
-   "why": "judgement (no board reason)",
+   "checks": [
+    "wPe5",
+    "pbPf6"
+   ],
+   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1288s (source timeline entry at 1288s). checked by code: White pawn on e5; after the move: Black pawn on f6. Engine d18: before …f6 the best move …a6 is -0.14; after …f6 White's best Bb5 gives +0.11 (…Qc7 Qxd4 …fxe5 Qxe5), Qe2 -0.17, Re1 -0.20. The margin is narrow: about a quarter of a pawn worse than the best move, still close to level",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
    "goldBoardWas": {
     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
     "screenCheck": "match",
@@ -6224,7 +6232,7 @@
    "id": 139,
    "t": 1205.6,
    "link": "https://youtu.be/6si_sctYAS0?t=1205",
-   "gist": "Black has several ways to equalise, but the line has real substance.",
+   "gist": "Black has several ways to stay close to level here, but the line has real substance.",
    "kind": "evaluation",
    "board": {
     "kind": "line",
@@ -6251,7 +6259,7 @@
     ],
     "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "opponent",
    "screenConfirmed": {
     "t": 1188,
     "gapSeconds": 17.6,
@@ -6259,10 +6267,15 @@
     "source": "source timeline entry at 1188s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1188s (source timeline entry at 1188s)",
-   "status": "set-aside",
-   "why": "judgement (no board reason)",
+   "checks": [
+    "bBb6",
+    "bNc6"
+   ],
+   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1188s (source timeline entry at 1188s). checked by code: Black bishop on b6; Black knight on c6. Engine d18 on this board, Black to move: …Rh5 +0.28, …Bd7 +0.32, …f6, …a6 and …a5 all +0.56",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
+   "checkerFlag": "Several moves keep it close, but none fully equalises at depth 18: the best is …Rh5 at +0.28, the rest +0.32 to +0.57 for White",
    "goldBoardWas": {
     "fen": "r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12",
     "screenCheck": "set from screen",
@@ -6318,34 +6331,38 @@
    "id": 141,
    "t": 125.6,
    "link": "https://youtu.be/6si_sctYAS0?t=125",
-   "gist": "The Advance French is fully playable and has become popular, even at the very top.",
+   "gist": "The Advance (e5) is fully playable and popular at the top: the engine rates it level with the main moves, and masters have played it in about 15,900 games here.",
    "kind": "history",
    "board": {
     "kind": "game",
-    "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
-    "move": "c3",
-    "moveIsGameMove": false,
-    "ply": 6,
-    "fenPly": 6,
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+    "move": "e5",
+    "moveIsGameMove": true,
+    "ply": 5,
+    "fenPly": 4,
     "from": {
-     "ply": 6,
-     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4"
+     "ply": 4,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3"
     },
     "line": [],
     "sideToMove": "white"
    },
-   "whose": "n/a",
+   "whose": "student",
    "screenConfirmed": {
-    "t": 115.3,
-    "gapSeconds": 10.3,
-    "boardPart": "before",
-    "source": "frame check 'match' for gold idea 5 at 115.3s"
+    "t": 112.5,
+    "gapSeconds": 13.1,
+    "boardPart": "after",
+    "source": "source timeline entry at 112.5s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 115.3s (frame check 'match' for gold idea 5 at 115.3s). checked by code: c3 is legal on the board",
-   "status": "set-aside",
-   "why": "remark (popularity of the opening, a statistic the board cannot show)",
+   "checks": [
+    "wPe4",
+    "bPd5"
+   ],
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 112.5s (source timeline entry at 112.5s). checked by code: e5 is legal on the board and is the game move (ply 5); White pawn on e4; Black pawn on d5. Engine d18 on this board: Nc3 +0.39, e5 +0.33, Nd2 +0.31, exd5 +0.22. Masters database: Nc3 70,617 games, Nd2 43,735, e5 15,864 (third, about 11%), exd5 8,188",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
    "goldBoardWas": {
     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
     "screenCheck": null,
@@ -6399,10 +6416,10 @@
    "id": 143,
    "t": 850.8,
    "link": "https://youtu.be/6si_sctYAS0?t=850",
-   "gist": "Try to see a mating line from start to finish in your head before you move.",
+   "gist": "Before you move, see the mating line from start to finish: here dxc6+ …Kc7 Bf4+ …Bd6 Qxd6 is mate in three.",
    "kind": "habit",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
     "ply": 34,
     "fenPly": 34,
@@ -6411,9 +6428,10 @@
      "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18"
     },
     "line": [],
+    "saidOn": "game",
     "sideToMove": "white"
    },
-   "whose": "n/a",
+   "whose": "student",
    "screenConfirmed": {
     "t": 844.5,
     "gapSeconds": 6.3,
@@ -6421,10 +6439,13 @@
     "source": "source timeline entry at 844.5s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 844.5s (source timeline entry at 844.5s)",
-   "status": "set-aside",
-   "why": "remark (study advice)",
+   "checks": [
+    "U:dxc6+,Kc7,Bf4+,Bd6,Qxd6#"
+   ],
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 844.5s (source timeline entry at 844.5s). checked by code: from the idea board: dxc6+ Kc7 Bf4+ Bd6 Qxd6# is legal and ends in mate. A calculation habit said on the board where the mate is there to be seen; engine d18: mate in 3 (dxc6+ …Kc7 Bf4+ …Bd6 Qxd6#)",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
    "humanLine": {
     "kind": "study-advice",
     "moment": "mating line",
@@ -6435,7 +6456,7 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true
   },
   {
    "id": 144,
@@ -6890,7 +6911,7 @@
    "id": 155,
    "t": 1308.7,
    "link": "https://youtu.be/6si_sctYAS0?t=1308",
-   "gist": "…c4 is a very common choice at lower levels; he has analysed it for that reason.",
+   "gist": "…c4 comes up at club level, which is why he analysed it.",
    "kind": "practical",
    "board": {
     "kind": "game",
@@ -6906,7 +6927,7 @@
     "line": [],
     "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "opponent",
    "screenConfirmed": {
     "t": 1308.7,
     "gapSeconds": 0.0,
@@ -6914,10 +6935,14 @@
     "source": "frame check 'match' for gold idea 111 at 1308.7s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "post-game review. the idea board (after the named move) is the board read off the screen at 1308.7s (frame check 'match' for gold idea 111 at 1308.7s). checked by code: c4 is legal on the board and is the game move (ply 10)",
-   "status": "set-aside",
-   "why": "remark (popularity at lower levels, a statistic)",
+   "checks": [
+    "bPc5"
+   ],
+   "evidence": "post-game review. the idea board (after the named move) is the board read off the screen at 1308.7s (frame check 'match' for gold idea 111 at 1308.7s). checked by code: c4 is legal on the board and is the game move (ply 10); Black pawn on c5. Lichess database, players rated 1200-1600 on this board: …Qb6 39.9%, …cxd4 27.5%, …Bd7 16.5%, …Nge7 6.4%, …c4 4.2% (5,205 of 124,102 games). Masters database: …c4 5 of about 229 games (2.2%)",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
+   "checkerFlag": "…c4 is not very common at club level: 4.2% of 1200-1600 games, the fifth choice, though about twice its share among masters (2.2%)",
    "goldBoardWas": {
     "fen": null,
     "screenCheck": null,
