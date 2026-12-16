@@ -8064,7 +8064,7 @@ export const BOARD_COMPUTERS = {
       if (st) {
         const favoursStudent = st.favours === null ? null : st.favours === student;
         const studentCp = st.cp * (student === 'w' ? 1 : -1);
-        const text = renderStandingWords({ band: st.band, favoursStudent, materialEdge: st.materialEdge, endgame: st.endgame, mate: st.mate }, fenAfter);
+        const text = renderStandingWords({ band: st.band, favoursStudent, materialEdge: st.materialEdge, endgame: st.endgame, mate: st.mate, lead: st.lead }, fenAfter);
         // The standing is a fact about the board the move made, not a job of
         // the move: its own claim (one claim with `standingRead`), never the
         // move's `move:<from><to>:idea:eval` claim the grade carries.

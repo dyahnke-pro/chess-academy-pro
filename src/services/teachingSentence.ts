@@ -2907,7 +2907,7 @@ export function renderKingDefender(d: { kingSq: string; guarded: string; piece: 
 
 /** The standing in one short sentence, from the student's seat. `owner`
  *  'you' = the student is the favoured side. */
-export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean | null; materialEdge: number; endgame: boolean; mate: boolean }, key: string): string {
+export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean | null; materialEdge: number; endgame: boolean; mate: boolean; lead?: string | null }, key: string): string {
   const k = stemKeyOf(key);
   if (d.favoursStudent === null || d.band === 'level') {
     return d.endgame ? rotateStem(['It is a level endgame.', 'The endgame is level.'], k) : rotateStem(['It is level.', 'The game is balanced.'], k);
@@ -2916,7 +2916,7 @@ export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean
   if (d.mate) return d.favoursStudent ? 'You have a forced mate.' : 'They have a forced mate.';
   const words = d.band === 'decisive' ? 'winning' : d.band === 'clearly' ? 'clearly better' : 'slightly better';
   const count = d.materialEdge >= 1 && d.band !== 'slightly'
-    ? ` — ${d.favoursStudent ? 'you are' : 'they are'} ${d.materialEdge === 1 ? 'a pawn' : d.materialEdge === 2 ? 'two pawns' : d.materialEdge === 3 ? 'a piece' : `${countWord(d.materialEdge)} points`} up`
+    ? ` — ${d.favoursStudent ? 'you are' : 'they are'} ${d.lead ?? (d.materialEdge === 1 ? 'a pawn' : d.materialEdge === 2 ? 'two pawns' : `${countWord(d.materialEdge)} pawns' worth`)} up`
     : '';
   const ending = d.endgame ? ' in this endgame' : '';
   return `${who} ${words}${ending}${count}.`;
@@ -7459,7 +7459,7 @@ export function renderVerdictWord(v: import('./evalWords').VerdictWord, student:
   const dot = (san: string, s: 'w' | 'b'): string => (s === 'b' ? `…${san}` : san);
   switch (v.kind) {
     case 'decided': {
-      const up = v.edge === 1 ? 'a pawn' : v.edge >= 3 ? `${countWord(Math.round(v.edge))} pawns' worth` : `${countWord(Math.round(v.edge))} pawns`;
+      const up = v.lead ?? (v.edge === 1 ? 'a pawn' : v.edge >= 3 ? `${countWord(Math.round(v.edge))} pawns' worth` : `${countWord(Math.round(v.edge))} pawns`);
       const rest = v.easy ? ` It is an easy conversion now: several moves keep it, so ${who(v.favours)} can pick the simple ones.` : ' The rest is technique.';
       return v.endgame
         ? `${are(v.favours)} ${up} up in an ending: the game is basically decided, though not over yet.${rest}`

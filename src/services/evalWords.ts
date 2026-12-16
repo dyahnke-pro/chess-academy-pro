@@ -21,6 +21,7 @@ import { Chess, type Square } from 'chess.js';
 import { evalBand, type EvalBand } from './evalBand';
 import { expectedScore, seatCp } from './winChance';
 import { materialBalance } from './pieceValues';
+import { leadUpWords } from './exchangeLedger';
 import { hasMateThreat, mustDefendPieces } from './threatOut';
 import { tradeGifts, type TradeGift } from './tradeQuality';
 import { respectedMasterMove } from './masterPlayLookup';
@@ -79,6 +80,30 @@ export interface Standing {
   endgame: boolean;
   /** A forced mate is on the board for `favours`. */
   mate: boolean;
+  /** The lead `materialEdge` counts, by piece ("the exchange and three
+   *  pawns"), null when the count is not the reason. */
+  lead: string | null;
+}
+
+/** THE COUNT WHERE A TRADE IN PROGRESS SETTLES: a board whose engine line
+ *  opens with a run of captures that brings the count nearer level (the
+ *  take-back of a piece just taken, "…Bxc3, bxc3") is counted after that
+ *  run, at its quiet end — never mid-trade (mirror 1671V8LrEwk: "five points
+ *  up" read with the bishop on c3 not yet taken back). A run that widens the
+ *  gap is a grab still to come, and the board stands as it is. */
+export function settledCountFen(fen: string, top: EvalLine | undefined): string {
+  if (!top) return fen;
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return fen; }
+  const now = materialBalance(fen);
+  let end = fen;
+  for (const u of top.moves.slice(0, 8)) {
+    let m;
+    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { break; }
+    if (!m.captured) break;
+    end = c.fen();
+  }
+  return end !== fen && Math.abs(materialBalance(end)) < Math.abs(now) ? end : fen;
 }
 
 export function standingOf(fen: string, lines: readonly EvalLine[]): Standing | null {
@@ -89,13 +114,14 @@ export function standingOf(fen: string, lines: readonly EvalLine[]): Standing | 
   const cp = seatCp(top, 'w');
   const band = evalBand(cp);
   const favours: Side | null = band === 'level' ? null : cp > 0 ? 'w' : 'b';
-  const bal = materialBalance(fen);
+  const counted = settledCountFen(fen, top);
+  const bal = materialBalance(counted);
   const edge = favours ? (favours === 'w' ? bal : -bal) : 0;
   const queens = board.board().flat().filter((c) => c?.type === 'q').length;
   // The count is the reason only when it carries most of the engine's number
   // (a pawn up at +7 is winning for another reason).
   const explains = edge > 0 && edge >= Math.abs(cp) / 100 - 1.5;
-  return { cp, band, favours, materialEdge: explains ? edge : 0, endgame: queens === 0, mate: top.mate != null };
+  return { cp, band, favours, materialEdge: explains ? edge : 0, endgame: queens === 0, mate: top.mate != null, lead: explains && favours ? leadUpWords(counted, favours) : null };
 }
 
 // ───────────────────────── the standing in his words ─────────────────────────
@@ -797,7 +823,7 @@ export function evalWords(fenBefore: string, san: string, fenAfter: string, befo
 // reads the grade uses; worded by the renderer (`renderVerdictWord`).
 
 export type VerdictWord =
-  | { kind: 'decided'; favours: Side; edge: number; endgame: boolean; easy: boolean }
+  | { kind: 'decided'; favours: Side; edge: number; endgame: boolean; easy: boolean; lead: string | null }
   | { kind: 'dire'; loser: Side; bestSan: string; cp: number }
   | { kind: 'recaptures'; played: string; other: string; square: string; bothWin: boolean }
   | { kind: 'empty-threat'; san: string; target: string; answer: string };
@@ -826,7 +852,7 @@ export function verdictWords(fenBefore: string, san: string, before: readonly Ev
       // the mover is the side ahead, else on the board after.
       const pool = mover === st.favours ? before : sideToMove(fenAfter) === st.favours ? after : [];
       const keep = pool.filter((l) => seatCp(l, st.favours as Side) >= Math.max(ENDING_DECIDED_CP, a - 150)).length;
-      out.push({ kind: 'decided', favours: st.favours, edge: st.materialEdge, endgame: st.endgame, easy: keep >= 3 });
+      out.push({ kind: 'decided', favours: st.favours, edge: st.materialEdge, endgame: st.endgame, easy: keep >= 3, lead: st.lead });
     }
   }
   // DIRE: the side to move after the move is clearly lost in every top line.
