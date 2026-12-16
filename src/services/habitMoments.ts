@@ -172,6 +172,11 @@ export type HabitMoment =
    *  break the standing structure gives the student, with the pawn it hits
    *  and, when the structure's usual break is held, that square. */
   | { kind: 'development-done'; seat: 'student'; first: boolean; brk: { square: string; hits: string; held: string | null; wing: 'kingside' | 'queenside' | 'centre'; dot: '…' | '' } | null }
+  /** THE OPENING'S STOPS, RECAPPED where development is done (Danya v4:
+   *  "develop, then h3 and a4 to take their ideas away"): the student's moves
+   *  this game, the move played included, that took a pin, kick or fork of
+   *  theirs away — two or more. */
+  | { kind: 'opening-recap'; seat: 'student'; stops: ReadonlyArray<{ san: string; stops: string; now: boolean }> }
   /** A pawn break after which the engine's line is a run of trades: at
    *  least four captures in its first six moves, material level at the end
    *  and the score level. `line` is the run, dotted; `off` what each side
@@ -1199,7 +1204,16 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const st = namedStructureStanding(i.fenBefore, i.san);
     const o = st?.instead?.[i.student] ?? null;
     const brk = o ? { square: o.square, hits: o.hits, held: st?.held?.[i.student]?.square ?? null, wing: (o.square[0] >= 'f' ? 'kingside' : o.square[0] <= 'c' ? 'queenside' : 'centre') as 'kingside' | 'queenside' | 'centre', dot: (i.student === 'b' ? '…' : '') as '…' | '' } : null;
+    const stops: Array<{ san: string; stops: string; now: boolean }> = [];
+    const PROPHYLAXIS = new Set(['pin', 'kick', 'fork']);
+    const stopOf = (fen: string, san: string): string | null => moveStops(fen, san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would))?.san ?? null;
+    try {
+      const g = new Chess();
+      for (const h of i.history) { const fb = g.fen(); const m = g.move(h); if (m.color !== i.student || m.captured) continue; const st = stopOf(fb, m.san); if (st) stops.push({ san: m.san, stops: st, now: false }); }
+    } catch { stops.length = 0; }
+    if (!mv.captured) { const st = stopOf(i.fenBefore, i.san); if (st) stops.push({ san: mv.san, stops: st, now: true }); }
     if (first || (rawFiring() && brk)) out.push({ kind: 'development-done', seat: 'student', first, brk });
+    if (first && stops.length >= 2) out.push({ kind: 'opening-recap', seat: 'student', stops });
   }
   if (!mine && i.after[0]) {
     const t = attackerTrade(i.fenBefore, i.san, i.after[0].moves, i.student);
@@ -2363,6 +2377,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'question-automatic': case 'autopilot': case 'convert-pawns': return [];
     case 'practical-stop': return m.squares;
     case 'prophylaxis-thread': return m.squares;
+    case 'opening-recap': return [];
     default: return null;
   }
 }

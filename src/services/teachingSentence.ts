@@ -4791,6 +4791,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'clock': return renderClockRead(m.read);
     case 'grab-lets-attack':
       return `Their ${m.played} takes a pawn, but the engine prefers ${m.best}${m.gapCp >= 500 ? ', by a wide margin' : ` by ${habitCpWords(m.gapCp)}`}: your reply ${m.reply} ${m.mate ? 'is mate' : 'comes with check, so your attack moves first'}. A pawn is not worth a move when the king is under fire.`;
+    case 'opening-recap': {
+      const past = m.stops.filter((x) => !x.now).map((x) => `${x.san} took ${x.stops} away`);
+      const now = m.stops.find((x) => x.now);
+      return `With development done, look back at the opening: ${andList(past)}${now ? `, and ${san} takes ${now.stops} away now` : ''}. Quiet moves that take their ideas away are a plan too.`;
+    }
     case 'development-done': {
       const head = 'Your development is done: every minor piece is out and your king is castled.';
       if (!m.brk) return `${head} From here each move should serve a plan, not development.`;

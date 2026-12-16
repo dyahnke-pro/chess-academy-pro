@@ -18,3 +18,11 @@ describe('prophylaxis thread', () => {
     expect(m).toBeUndefined();
   });
 });
+
+describe('the opening recap where development is done', () => {
+  it('a4 (first developed board): h3 took …Bg4 away, and a4 takes …b5 away now', () => {
+    const m = habitMoments({ fenBefore: FEN, san: 'a4', history: HISTORY, student: 'w', before: [], after: [] }).find((x) => x.kind === 'opening-recap');
+    expect(m).toBeTruthy();
+    expect(renderHabitMoment(m!, 'a4', 'k')).toBe('With development done, look back at the opening: h3 took …Bg4 away, and a4 takes …b5 away now. Quiet moves that take their ideas away are a plan too.');
+  });
+});
