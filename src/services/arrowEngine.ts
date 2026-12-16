@@ -292,8 +292,8 @@ export function ruledOutSans(text: string): Set<string> {
   const tok = new RegExp(SAN, 'g');
   const bareTok = (x: string): string => x.replace(/^…/, '').replace(/[+#]+$/, '');
   while ((l = line.exec(text)) !== null) {
-    const toks = l[2].match(tok) ?? [];
-    if (!l[1] || !toks.length || bareTok(toks[0]) !== bareTok(l[1])) continue;
+    const toks = (l[2] ?? '').match(tok) ?? [];
+    if (!l[1] || !toks.length || bareTok(toks[0] ?? '') !== bareTok(l[1])) continue;
     for (const t of toks) out.add(t);
   }
   // ONE spelling: the mention reader hands moves over without their check or

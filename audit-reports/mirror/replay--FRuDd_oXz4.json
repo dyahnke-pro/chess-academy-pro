@@ -1,7 +1,7 @@
 {
  "173": {
   "state": "gone",
-  "verdict": "whole",
+  "verdict": "no-why",
   "was": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls.",
   "now": "After …Nxe4 Qg4, the queen is on g4, where it hits their pawn on g7 and their knight on e4.",
   "where": "line/probe",
@@ -9,7 +9,7 @@
  },
  "12": {
   "state": "gone",
-  "verdict": "corrected",
+  "verdict": "no-why",
   "was": "Qg4 forks their knight on e4 and their pawn on g7, and the pawn on g7 falls.",
   "now": "After …Nxe4 Qg4, the queen is on g4, where it hits their pawn on g7 and their knight on e4.",
   "where": "line/probe",
@@ -33,7 +33,7 @@
  },
  "204": {
   "state": "changed",
-  "verdict": "no-why",
+  "verdict": "set-aside",
   "was": "The plan on this board, starting with Nd2 …b6: Improve your pieces, one by one: Nc4 gets more active and centralises on c4.",
   "now": "Your plan on this board, starting with …Ng6 Nd2: Nc4 gets more active and centralises on c4, then Ba3 develops.",
   "where": "ply 15",
@@ -41,19 +41,27 @@
  },
  "206": {
   "state": "gone",
-  "verdict": "no-why",
+  "verdict": "set-aside",
   "was": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 …, but c5 is held for now … (after today's fix)",
   "now": "This is the King's Indian pawn chain. Your plan is to open the queenside with c5 against the base on d6. Theirs is to attack on the kingside with …f5 and a pawn storm.",
   "where": "ply 13",
   "score": 0.42
  },
+ "39": {
+  "state": "changed",
+  "verdict": "no-why",
+  "was": "Kh2 comes first because it makes Ng1 possible: before it, Ng1 could not be played.",
+  "now": "h3 comes first because it makes Kh2 possible: before it, Kh2 could not be played.",
+  "where": "ply 17",
+  "score": 0.86
+ },
  "79": {
-  "state": "gone",
-  "verdict": "whole",
+  "state": "changed",
+  "verdict": "no-why",
   "was": "h4 clears h3 for your knight on g1, which goes there next. On h3 the pawn had no pawn to guard it, so the knight had to watch it. On h4 your pawn on g3 guards it, and nothing is left on h3 for them to take: the knight is free to leave g1.",
-  "now": "Your knight on g1 has a road to g5 through h3: no pawn can hit it there, and from g5 it presses on their pawn on h7, which no pawn guards. For now the queen on h4 covers g5, so it is not there yet.",
-  "where": "ply 41",
-  "score": 0.32
+  "now": "h4 clears h3 for your knight on g1, which is headed there. On h3 the pawn had no pawn to guard it, so the knight had to watch it. On h4 your pawn on g3 guards it, and nothing is left on h3 for them to take: the knight is free to leave g1.",
+  "where": "ply 29",
+  "score": 0.91
  },
  "244": {
   "state": "changed",
@@ -73,7 +81,7 @@
  },
  "279": {
   "state": "gone",
-  "verdict": "whole",
+  "verdict": "no-why",
   "was": "After f5 exf5 Rxf5 Bxf5 Bxf5, they give up a rook for a bishop. Re8 keeps it.",
   "now": "Rae1? Then they answer Bxf3+ and you play Kxf3 — you give up a queen for a bishop.",
   "where": "line/probe",
@@ -89,7 +97,7 @@
  },
  "287": {
   "state": "changed",
-  "verdict": "whole",
+  "verdict": "no-why",
   "was": "If Ke2 …Bg4 Qxg4 …Rxg4, they win your queen on g4 and come out 6 pawns' worth up.",
   "now": "If Nh3 …Bg4 Qxg4 …Qxg4+ Kh2 …Qxh5, they win your queen on g4 and come out 7 pawns' worth up.",
   "where": "ply 42",
@@ -97,7 +105,7 @@
  },
  "291": {
   "state": "changed",
-  "verdict": "whole",
+  "verdict": "no-why",
   "was": "If e5 …Bg4 Qxf4 …Re8 Ke1 …dxe5 Qg3 …Qxh5, they win back your pawn on h5. The engine still rates e5 fine: you get enough for it.",
   "now": "If e5 …Bg4 Qxf4 …Re8 Ke1 …dxe5 Qg3 …Qxh5, they win back your pawn on h5.",
   "where": "line/probe",
@@ -119,17 +127,9 @@
   "where": "line/probe",
   "score": 0.37
  },
- "113": {
-  "state": "changed",
-  "verdict": "whole",
-  "was": "You're clearly better, and the direct way works now: exf5.",
-  "now": "You're clearly better, and the direct way works now: Nxf4.",
-  "where": "ply 71",
-  "score": 0.83
- },
  "332": {
   "state": "changed",
-  "verdict": "no-why",
+  "verdict": "set-aside",
   "was": "Qd3 and Qe4 both run into …g4, which hits your knight on h3, pinned to your rook on h1: it cannot move without losing the rook.",
   "now": "…g4 hits your knight on h3, pinned to your rook on h1: it cannot move without losing the rook.",
   "where": "ply 56",
@@ -137,7 +137,7 @@
  },
  "133": {
   "state": "changed",
-  "verdict": "whole",
+  "verdict": "no-why",
   "was": "They went for Rxh5, heading on to g5 a move later, where it gives check to your king.",
   "now": "They went for Qh1+, taking your pawn on h5 a move later, where it gives check to your king.",
   "where": "line/probe",
@@ -145,7 +145,7 @@
  },
  "335": {
   "state": "changed",
-  "verdict": "whole",
+  "verdict": "no-why",
   "was": "They went for Rxh5, heading on to g5 a move later, where it gives check to your king.",
   "now": "They went for Qh1+, taking your pawn on h5 a move later, where it gives check to your king.",
   "where": "line/probe",
@@ -164,7 +164,7 @@
   "verdict": "no-why",
   "was": "Your queenside pawns on a2, c2 and c4 are crippled …",
   "now": "Your queenside pawns on a2, c2 and c4 are crippled: the c-pawns are doubled, so three pawns do the work of two against their three, and pushing alone they cannot make a passed pawn there.",
-  "where": "ply 22",
+  "where": "ply 34",
   "score": 0.32
  },
  "158": {
