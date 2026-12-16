@@ -4454,7 +4454,7 @@ const pawnsWord = (n: number): string => `${countWord(n)} pawn${n === 1 ? '' : '
 /** A side behind in development with its king in the middle: the move that
  *  puts a heavy piece on that king's file, or the king walk that gives up
  *  castling. `mine`: the lagging side is the student's. */
-export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-time' | 'queen-out' | 'opens'; king: string; home: readonly string[]; homeTypes: readonly string[]; heavy: { square: string; piece: string; file: string; open: 'open' | 'half-open' } | null; edgePawns: number; queen?: string; breakSan?: string }, key: string): string {
+export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-time' | 'queen-out' | 'opens'; king: string; home: readonly string[]; homeTypes: readonly string[]; heavy: { square: string; piece: string; file: string; open: 'open' | 'half-open' } | null; edgePawns: number; queen?: string; breakSan?: string; isolated?: { lag: readonly string[]; ahead: readonly string[] } }, key: string): string {
   const lag = sqOwner(d.mine); const Lag = sqOwnerCap(d.mine); const ahead = sqOwner(!d.mine);
   const at = pieceAt(d.home, d.homeTypes);
   const edge = `the engine has ${d.mine ? 'them' : 'you'} over ${pawnsWord(d.edgePawns)} ahead`;
@@ -4467,7 +4467,11 @@ export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-t
   if (d.kind === 'opens' && d.breakSan) {
     // The break by the side behind: the open centre helps the developed side.
     const san = `${d.mine ? '' : '…'}${d.breakSan}`;
-    return `${san} opens the centre while ${lag} king is still on ${d.king} and ${lag} ${at} have not moved. An open centre helps the side that is ahead in development with its king castled — ${ahead === 'your' ? 'you' : 'them'} — and ${edge}.`;
+    // Its second count, fewer pawn weaknesses, joins the same sentence when the board shows it.
+    const iso = d.isolated && d.isolated.lag.length > 0
+      ? ` and with fewer pawn weaknesses — ${ahead === 'your' ? 'you' : 'them'}: ${lag} pawn${d.isolated.lag.length === 1 ? ` on ${d.isolated.lag[0]} is` : `s on ${andList([...d.isolated.lag])} are`} isolated, ${d.isolated.ahead.length === 0 ? `${ahead === 'your' ? 'yours' : 'theirs'} are not` : `${ahead === 'your' ? 'yours' : 'theirs'} only on ${andList([...d.isolated.ahead])}`} —`
+      : ` — ${ahead === 'your' ? 'you' : 'them'} —`;
+    return `${san} opens the centre while ${lag} king is still on ${d.king} and ${lag} ${at} have not moved. An open centre helps the side that is ahead in development with its king castled${iso} and ${edge}.`;
   }
   if (d.kind === 'queen-out' && d.queen) {
     const minors = d.home.filter((_, i) => d.homeTypes[i] !== 'r');

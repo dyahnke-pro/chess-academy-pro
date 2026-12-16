@@ -1184,6 +1184,11 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         // The tension to keep is read on the board the STUDENT moves on next
         // (after their move): on the opponent's turn the release read says it
         // when they take, so the prediction would only say it twice.
+        // THE OPEN FILE FOR LATER (6si_sctYAS0#121): on the board the student
+        // moves on next, an open file their back-rank rook reaches once its own
+        // home minor steps off. The standing read keeps every other observation
+        // for an asked question; this one is a plan for the moves to come.
+        if (!mine) board.push(...readBoardAll('positionRead', { fen: after, student }).filter((f) => f.claims.some((c) => /^student-file-[a-h]-later$/.test(c))).map((f) => ({ f, idea: 'file' as IdeaKind, weight: 52 })));
         if (!mine && i.reads?.after.length) {
           const lines = i.reads.after.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null }));
           board.push(...readBoardAll('tensionKept', { fen: after, lines, student }).map((f) => ({ f, idea: 'trade' as IdeaKind, weight: 54 })));

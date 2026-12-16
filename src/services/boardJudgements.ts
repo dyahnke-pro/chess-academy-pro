@@ -111,6 +111,18 @@ export interface DevelopmentLagRead {
   queen?: Square;
   /** 'opens': the lagging side's own central pawn break (SAN). */
   breakSan?: string;
+  /** 'opens': the isolated pawns of each side after the move, when the lagging
+   *  side has more — the open centre's second count (6si_sctYAS0#53, his "more
+   *  developed and fewer pawn weaknesses"). */
+  isolated?: { lag: Square[]; ahead: Square[] };
+}
+
+/** Pawns of `side` with no pawn of their own on a file beside them. */
+function isolatedPawns(board: Chess, side: Color): Square[] {
+  const files = new Set<number>();
+  const own: Square[] = [];
+  for (const row of board.board()) for (const c of row) if (c && c.type === 'p' && c.color === side) { files.add(fileOf(c.square)); own.push(c.square); }
+  return own.filter((s) => !files.has(fileOf(s) - 1) && !files.has(fileOf(s) + 1));
 }
 
 /** 'queen-out' speaks only where the engine already favours the developed
@@ -169,7 +181,8 @@ export function developmentLag(fenBefore: string, san: string, after: AnalysisLi
     const castled = !!theirKing && relRank(theirKing, other(mover)) === 1 && 'abcgh'.includes(theirKing[0]);
     if (hitsCentre && castled) {
       const r = make(mover, 'opens', null);
-      if (r) return { ...r, breakSan: p.m.san };
+      const lagIso = isolatedPawns(p.after, mover); const aheadIso = isolatedPawns(p.after, other(mover));
+      if (r) return { ...r, breakSan: p.m.san, ...(lagIso.length > aheadIso.length ? { isolated: { lag: lagIso, ahead: aheadIso } } : {}) };
     }
   }
   // THE QUEEN OUT, THE PIECES AT HOME (his "a centralised queen plus an
