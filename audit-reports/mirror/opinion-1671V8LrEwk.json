@@ -1,0 +1,590 @@
+{
+ "0": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "1": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "2": {
+  "class": "mixed",
+  "half_dropped": "risky for a beginner who does not know the theory",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "Ng5 hitting f7 twice is said"
+ },
+ "4": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "5": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "6": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "7": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "8": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "9": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "10": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "11": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "12": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "13": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "14": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "15": {
+  "class": "mixed",
+  "half_dropped": "looks risky",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "the grab is sound is said"
+ },
+ "16": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "17": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "18": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "19": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "20": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "21": {
+  "class": "mixed",
+  "half_dropped": "saves needless calculation",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "castling now, the pawn can wait, is said with the engine read"
+ },
+ "22": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "23": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "24": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "25": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "26": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "27": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "28": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "29": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "30": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "31": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "33": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "34": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "35": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "36": {
+  "class": "mixed",
+  "half_dropped": "not every piece needs a grand role",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "e6 guards d5 and f7 is said"
+ },
+ "37": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "38": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "39": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "40": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "41": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "42": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "43": {
+  "class": "mixed",
+  "half_dropped": "asks for calculation",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "Rxb7 takes the pawn back, so …Qxc3 wins nothing, is said"
+ },
+ "44": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "45": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "46": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "47": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "48": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "49": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "50": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "51": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "52": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "53": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "54": {
+  "class": "mixed",
+  "half_dropped": "annoying",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "c6 kicks the queen is said"
+ },
+ "55": {
+  "class": "mixed",
+  "half_dropped": "no need to calculate …Qxc3 lines (keep-it-simple advice)",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "the judge missed only the keep-it-simple tie; two pawns up and the sound …c6 are said"
+ },
+ "56": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "57": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "58": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "59": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "60": {
+  "class": "mixed",
+  "half_dropped": "in a slower game he would take the e-file first",
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": "the checkable half (…h6 is also fine) is still not read"
+ },
+ "61": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "62": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "63": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "64": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "65": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "66": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "67": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "68": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "69": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "70": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "71": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "72": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "73": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "74": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "76": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "82": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "83": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "84": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "89": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "90": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "93": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "96": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "98": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "99": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "100": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ }
+}

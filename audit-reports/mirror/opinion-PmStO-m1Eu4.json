@@ -1,0 +1,2361 @@
+{
+ "0": {
+  "class": "mixed",
+  "half_dropped": "entry-level for beginners; he plays the line he knows best",
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": "naming …Nc6/…g6 as the Accelerated Dragon is still not said"
+ },
+ "1": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "opinion",
+  "reason": "his motive: to show grandmaster-level preparation"
+ },
+ "2": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "3": {
+  "class": "mixed",
+  "half_dropped": "which he knows less well",
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": "naming …Nc6 Bb5 as the Rossolimo is still not said"
+ },
+ "4": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "5": {
+  "class": "mixed",
+  "half_dropped": "the one with the most reward",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "…Nc6 is the least sound block (below …Bd7) is said"
+ },
+ "6": {
+  "class": "mixed",
+  "half_dropped": "dry, drawish play",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "…Bd7 is a top move and the game stays level is said"
+ },
+ "7": {
+  "class": "mixed",
+  "half_dropped": "balances sharp play (balance of risk)",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "…Nd7 as good as …Bd7 is said"
+ },
+ "8": {
+  "class": "mixed",
+  "half_dropped": "the choice of players who want to win",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "…Nd7 is a respected master line, not dubious, is said"
+ },
+ "9": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "unimpressed by a4, \"very positional\": a style judgement (the engine has a4 near best)"
+ },
+ "10": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "11": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "12": {
+  "class": "mixed",
+  "half_dropped": "the structure suits Black",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "d4 gives the open-Sicilian structure (majorities named) is said"
+ },
+ "13": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "14": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "Black wants d4: a structure preference, not a read"
+ },
+ "15": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "16": {
+  "class": "mixed",
+  "half_dropped": "Black is waiting for d4",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "White can keep the centre closed (d4, Bc4, O-O, a5 all fine) is said"
+ },
+ "17": {
+  "class": "mixed",
+  "half_dropped": "quieter",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "d3 is playable is said"
+ },
+ "18": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "19": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "20": {
+  "class": "mixed",
+  "half_dropped": "ambitious; he tried it and did not like it",
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": "most players push d4 here (club statistics) is still not said"
+ },
+ "21": {
+  "class": "mixed",
+  "half_dropped": "the structure Black wants",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "d4 a top move with a small White plus, the Scheveningen structure, is said"
+ },
+ "22": {
+  "class": "mixed",
+  "half_dropped": "kept in reserve for when it matters most",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "…a6 now is worse than …cxd4 (it can wait) is said"
+ },
+ "23": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "24": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "maxim: the threat can be worth more than the move"
+ },
+ "25": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "26": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "27": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "28": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "29": {
+  "class": "mixed",
+  "half_dropped": "only when really wanted",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "…a6 is not forced (…Qc7 as good) is said"
+ },
+ "30": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "31": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "32": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "33": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "34": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "35": {
+  "class": "mixed",
+  "half_dropped": "the King's Indian analogy",
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": "the checkable half (solid despite less space) still lacks the space count"
+ },
+ "36": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "37": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "38": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "39": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "40": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "41": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "42": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "43": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "44": {
+  "class": "mixed",
+  "half_dropped": "simple",
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": "the checkable half (…Qc7 develops) is still not said as development"
+ },
+ "45": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "46": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "47": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "48": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "49": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "50": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "51": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "52": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "53": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "54": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "55": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "56": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "maxim: small details matter most when they add up"
+ },
+ "57": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "maxim: quiet positions are won by seeing more details"
+ },
+ "58": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "59": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "61": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "62": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "the c-pawn \"changes the character\": no checkable content beyond #61"
+ },
+ "63": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "64": {
+  "class": "mixed",
+  "half_dropped": "White struggles to find a plan",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "level, and White's pieces keep retreating, is said"
+ },
+ "65": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "66": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "67": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "his personal experience (he has seen Nd2 many times)"
+ },
+ "68": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "69": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "70": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "71": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "72": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "73": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "74": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "75": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "opinion",
+  "reason": "his instinct prefers …Bb7 for livelier chances: taste"
+ },
+ "76": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "77": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "maxim: more space does not protect from being overrun"
+ },
+ "78": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "character: Black's initiative appears out of nowhere"
+ },
+ "79": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "80": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "82": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "opinion",
+  "reason": "a messy fight he does not like: taste"
+ },
+ "83": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "84": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "85": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "86": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "87": {
+  "class": "mixed",
+  "half_dropped": "hard to spot",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "the strong idea against Nxd6 is said"
+ },
+ "88": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "89": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "90": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "91": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "92": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "93": {
+  "class": "mixed",
+  "half_dropped": "looks like a concession",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "…e5 leaves a hole on d5 is said"
+ },
+ "94": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "95": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "96": {
+  "class": "mixed",
+  "half_dropped": "decides many games, not the whole picture",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "the d5 hole is real is said"
+ },
+ "97": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "98": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "99": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "100": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "conceding d5 makes the game sharper: sharpness, no read"
+ },
+ "101": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "102": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "103": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "104": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "105": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "106": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "107": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "108": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "109": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "110": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "111": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "112": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "maxim: in a Sicilian there is usually some trick"
+ },
+ "113": {
+  "class": "mixed",
+  "half_dropped": "keeps the game complicated",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "giving up d6 with …Nd7, still about the best, is said"
+ },
+ "116": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "117": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "118": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "119": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "120": {
+  "class": "mixed",
+  "half_dropped": "neat",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "the a6 bishop and d6 knight both hang is said"
+ },
+ "121": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "122": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "123": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "character: dry QGD versus the Sicilian always holding a trick"
+ },
+ "124": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "125": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "126": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "127": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "128": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "129": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "130": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "opinion",
+  "reason": "playing with fire: risk"
+ },
+ "131": {
+  "class": "mixed",
+  "half_dropped": "too scary with a safe option",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "the queen can be trapped after Rdc1 is said"
+ },
+ "132": {
+  "class": "mixed",
+  "half_dropped": "poor risk for the reward",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "…Qxc2 is a clear step down is said"
+ },
+ "133": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "135": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "136": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "138": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "139": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "140": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "141": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "142": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "143": {
+  "class": "mixed",
+  "half_dropped": "in practice White is unlikely to find it",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "…Bxb4 could lose is said"
+ },
+ "144": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "145": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "needs-correction",
+  "new_verdict": "needs-correction",
+  "reason": ""
+ },
+ "146": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "147": {
+  "class": "mixed",
+  "half_dropped": "the simplest",
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": "the Qxe5 tactics after …g6 are still not tied to it"
+ },
+ "148": {
+  "class": "mixed",
+  "half_dropped": "quieter",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "Qg3 with one threat on g7 is said"
+ },
+ "149": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "150": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "152": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "153": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "154": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "155": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "156": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "157": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "158": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "159": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "160": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "161": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "162": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "163": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "164": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "165": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "166": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "167": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "168": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "169": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "170": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "171": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "172": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "173": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "playing to win: ambition"
+ },
+ "174": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "175": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "176": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "177": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "178": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "179": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "180": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "181": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "182": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "he likes central routes since you never know: taste"
+ },
+ "183": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "184": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "185": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "186": {
+  "class": "mixed",
+  "half_dropped": "sharp and messy",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "the king escapes via f6 and it may not be needed is said"
+ },
+ "187": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "188": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "189": {
+  "class": "mixed",
+  "half_dropped": "a trade he does not want (no reason given)",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "…Bc6 allows Na7 and the trade, Black stays better, is said"
+ },
+ "190": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "191": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "192": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "193": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "194": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "195": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "196": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "197": {
+  "class": "mixed",
+  "half_dropped": "a good try for activity",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "Nd6 threatens the b7 bishop is said"
+ },
+ "198": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "199": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "200": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "201": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "202": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "203": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "204": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "205": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "206": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "207": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "208": {
+  "class": "mixed",
+  "half_dropped": "easy",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "Black is winning is said"
+ },
+ "209": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "211": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "maxim: you never know what job a piece will have"
+ },
+ "212": {
+  "class": "mixed",
+  "half_dropped": "easy to overlook when fixed on mate",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "the …Ne2+ …Nxc3 fork is said"
+ },
+ "218": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "226": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "the c-pawn \"changes the whole position\": no checkable content beyond #227"
+ },
+ "227": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "228": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "229": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "230": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "232": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "opinion",
+  "reason": "his own choice as White (castles instead of a4): a preference"
+ },
+ "233": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "241": {
+  "class": "mixed",
+  "half_dropped": "stay flexible",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "a4 expands on the queenside is said"
+ },
+ "242": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "247": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "252": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "253": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "255": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "256": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "257": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "260": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "262": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "263": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "264": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "265": {
+  "class": "mixed",
+  "half_dropped": "wild",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "the engine idea Bxd7 then Bf4 is said"
+ },
+ "266": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "267": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "268": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "270": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "271": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "272": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "273": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "274": {
+  "class": "mixed",
+  "half_dropped": "unpleasant in practice",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "still about equal after …Bb7 is said"
+ },
+ "275": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "276": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "277": {
+  "class": "mixed",
+  "half_dropped": "made in a panic",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "…e5 was a big mistake is said"
+ },
+ "278": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "279": {
+  "class": "mixed",
+  "half_dropped": "natural",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "…Nc5 was better is said"
+ },
+ "280": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "281": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "283": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "284": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "286": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "288": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "289": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "290": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "291": {
+  "class": "mixed",
+  "half_dropped": "a lower-rated player might reject it",
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": "that f4 does not refute …Ne5 is still not said"
+ },
+ "292": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "293": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "opinion",
+  "reason": "a retreat is not a bad sign even if it feels like one: psychology"
+ },
+ "294": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "295": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "296": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "297": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "298": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "299": {
+  "class": "mixed",
+  "half_dropped": "no grandmaster would play it, even in blitz",
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": "f4 is still not graded"
+ },
+ "300": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "301": {
+  "class": "mixed",
+  "half_dropped": "sharp",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "…Rad8 was best is said"
+ },
+ "302": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "303": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "304": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "305": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "306": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "307": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "308": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "309": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "310": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "311": {
+  "class": "mixed",
+  "half_dropped": "looks tempting",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "Na7 comes at once is said"
+ },
+ "312": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "313": {
+  "class": "mixed",
+  "half_dropped": "he had not seen Na7",
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": "that White played the stretch perfectly is still not said"
+ },
+ "314": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "315": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "316": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "317": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "318": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "319": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "320": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "321": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "322": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "323": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "324": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "325": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "326": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "327": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "328": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "329": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "330": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "331": {
+  "class": "mixed",
+  "half_dropped": "extraordinary",
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": "the bishop's route b5-a6-c8-f5 is still not said"
+ },
+ "333": {
+  "class": "mixed",
+  "half_dropped": "inhuman",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "…Qg6 lets White equalise is said"
+ },
+ "334": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "335": {
+  "class": "mixed",
+  "half_dropped": "no one finds that in a rapid game",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "…Qf6 kept a bigger edge is said"
+ },
+ "336": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "337": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "338": {
+  "class": "mixed",
+  "half_dropped": "it looks like it only guards e4",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "Re1 is the decisive mistake and it guards e4 are said"
+ },
+ "339": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "340": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "341": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "342": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "343": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "344": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "345": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "346": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "347": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "348": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "opinion",
+  "reason": "psychology: mistakes come on autopilot after a phase change"
+ },
+ "349": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "350": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "351": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "352": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "353": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "354": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "362": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "363": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "364": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "365": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "maxim: never trading minor pieces is not a rule"
+ },
+ "366": {
+  "class": "mixed",
+  "half_dropped": "the general maxim (trade when you gain something concrete)",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "trading off the guard of c3 to win it is said on the board"
+ },
+ "367": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "368": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "369": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "370": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "the defence gets harder and harder: difficulty, no read"
+ },
+ "371": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "372": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "corrected",
+  "new_verdict": "corrected",
+  "reason": ""
+ },
+ "373": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "374": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "375": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "meta remark (something concrete to apply), no claim"
+ },
+ "376": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "377": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "378": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": ""
+ },
+ "379": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": ""
+ },
+ "380": {
+  "class": "mixed",
+  "half_dropped": "do not lock onto (the pet-plan habit)",
+  "old_verdict": "no-why",
+  "new_verdict": "no-why",
+  "reason": "kept as method; …e5 is worse than …Nc5 is said, the habit is not"
+ },
+ "381": {
+  "class": "board",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "missing",
+  "reason": ""
+ },
+ "382": {
+  "class": "mixed",
+  "half_dropped": "very holdable",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "…Nc5 keeps the position level is said"
+ },
+ "383": {
+  "class": "mixed",
+  "half_dropped": "remarkable",
+  "old_verdict": "whole",
+  "new_verdict": "whole",
+  "reason": "the Nbd6/Qg5 combination is said"
+ },
+ "384": {
+  "class": "mixed",
+  "half_dropped": "avoids risk and keeps it simple (his reason)",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "Nc4 is a playable alternative to Bxa6 is said"
+ },
+ "386": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "in blitz he would choose it, easier to play: practicality"
+ },
+ "387": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "missing",
+  "new_verdict": "opinion",
+  "reason": "White's play is simple and low-risk: practicality"
+ },
+ "388": {
+  "class": "mixed",
+  "half_dropped": "very risky",
+  "old_verdict": "no-why",
+  "new_verdict": "whole",
+  "reason": "Bxa6 was correct is said"
+ },
+ "389": {
+  "class": "opinion",
+  "half_dropped": null,
+  "old_verdict": "whole",
+  "new_verdict": "opinion",
+  "reason": "what he thinks his opponent missed: the opponent's mind"
+ }
+}
