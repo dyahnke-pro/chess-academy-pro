@@ -19,17 +19,18 @@ K=json.load(open(f'audit-reports/mirror/mirror--{V}.json'))['ideas']
 M=json.load(open(f'audit-reports/mirror/map--{V}.json')); R=M.get('records') or M.get('ideas')
 sec={str(r['id']):r.get('section','play') for r in R}
 W=[json.loads(l) for f in sys.argv[1:] for l in open(f)]
-key={}  # sentence -> idea id
+key=collections.defaultdict(list)  # sentence -> every idea id it carries (one sentence can carry two of his ideas)
 for k,v in K.items():
   if v['verdict'] in ('whole','corrected','no-why') and (v.get('coach') or {}).get('text'):
-    for s in sents(v['coach']['text']): key.setdefault(s,k)
+    for s in sents(v['coach']['text']):
+      if k not in key[s]: key[s].append(k)
 spoken={'review':set(),'learn':set()}; extras={'review':0,'learn':0}; total={'review':0,'learn':0}
 for r in W:
   for surf,field in (('review','said'),('learn','saidLive')):
     for x in r.get(field,[]):
       for s in sents(x['text']):
         total[surf]+=1
-        if s in key: spoken[surf].add(key[s])
+        if s in key: spoken[surf].update(key[s])
         else: extras[surf]+=1
 out=collections.defaultdict(lambda: collections.Counter())
 for k,v in K.items():

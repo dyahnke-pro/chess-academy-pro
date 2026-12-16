@@ -20,7 +20,7 @@ for k,v in K.items():
 W=[json.loads(l) for f in sys.argv[1:] for l in open(f)]
 said=extra=his=0; extras=[]; reworded=[]; seen=set()
 for r in W:
-  for x in r['said']:
+  for x in r.get(os.environ.get('FIELD','said')) or []:
     said+=1
     t=norm(x['text'])
     # every keyed sentence inside a said keyed text is said with it (#52 carries #151 whole)

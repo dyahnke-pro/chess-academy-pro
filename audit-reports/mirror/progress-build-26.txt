@@ -1,0 +1,2 @@
+22:03 start: v3 baseline Review 52/72 (2 extra), Learn 60/72 (2 extra); v1 b24 walk Review 139 his/0 extra. Applied local composer patch (mirror key bypasses dedupe holds); walking v3
+22:03 measure: section-score credited one id per sentence (setdefault) -> every id a keyed sentence carries; key-measure FIELD=saidLive for Learn. v2 review section Review 20->26, Learn 19->25 (same walk) | FIXED | section-score.py
