@@ -4805,6 +4805,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `You stepped off the main road with ${m.yours} (${m.yourPct === 0 ? 'no master game here plays it' : `only ${m.yourPct}% of master games`}), but ${san} is the sharpest answer, the engine's first choice. Dodging the main line does not always dodge the theory.`;
     case 'rim-for-centre':
       return `${san} leaves your ${habitUnitWords(m.rim)} for them to take, but it backs your ${andList(m.guards.map(habitUnitWords))}. A pawn on the rim is a fair price for holding the centre.`;
+    case 'looks-impossible':
+      return `${san} seems to drop your ${habitUnitWords(m.piece)} to ${m.take}, yet ${m.take} runs into ${m.refute}. Look twice at a move that seems impossible: the plain capture is often the trap.`;
     case 'think-budget':
       if (m.band === 'won-many') return `You are well ahead, and ${andList(m.moves)} all keep it: pick the safest, simplest one rather than calculating the sharpest.`;
       if (m.band === 'captures') return `${openSentence(countWord(m.captures ?? 0))} captures are on the board for the two sides: go through each one for its tactics before you choose. ${m.moves[0]} is one that works.`;

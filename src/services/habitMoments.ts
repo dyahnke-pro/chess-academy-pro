@@ -92,6 +92,10 @@ export type HabitMoment =
   | { kind: 'toothless'; mine: false; best: string; costCp: number }
   | { kind: 'sideline-met'; mine: false; yours: string; yourPct: number; engineBest: boolean; bookPct: number | null }
   | { kind: 'rim-for-centre'; seat: 'student'; rim: Unit; guards: Unit[] }
+  /** The student's sound move seems to drop a piece: the obvious capture of it
+   *  is refuted in the engine's read after the move (`refute`: the student's
+   *  answer to it). */
+  | { kind: 'looks-impossible'; piece: Unit; take: string; refute: string; gapCp: number }
   | { kind: 'think-budget'; mine: boolean; band: 'only' | 'complex' | 'won-many' | 'captures'; moves: string[]; gapCp: number; played: boolean; captures?: number }
   | { kind: 'clock'; read: ClockRead }
   | { kind: 'won-not-simple'; mine: boolean; only: string; next: string; bestCp: number; nextCp: number }
@@ -721,6 +725,13 @@ export function shieldTrap(fen: string, side: Color): { shield: Unit; by: Unit; 
 
 /** A capture this close to the best (cp) is one that works. */
 const CAPTURE_WORKS_CP = 50;
+/** The last move of `history` (SAN) went to `sq`: a capture there is a take-back. */
+const lastMoveLandedOn = (history: readonly string[], sq: string): boolean => {
+  const last = history[history.length - 1] ?? '';
+  return (last.match(/[a-h][1-8]/g) ?? []).pop() === sq;
+};
+/** A capture this much below the replier's best (cp) is refuted. */
+const IMPOSSIBLE_GAP_CP = 150;
 
 export function habitMoments(i: HabitInput): HabitMoment[] {
   const out: HabitMoment[] = [];
@@ -1161,11 +1172,34 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     else if (best >= WON_CP && best < 5000 && keeps.length >= 4 && played) out.push({ kind: 'think-budget', mine, band: 'won-many', moves: keeps.map((x) => x.san as string), gapCp: 0, played: true });
     else if (!choice && best - (moverLines[1].cp as number) >= ONLY_GAP_CP && moverLines[0].san && Math.abs(best) < 600) {
       out.push({ kind: 'think-budget', mine, band: 'only', moves: [moverLines[0].san, moverLines[1].san ?? ''].filter(Boolean), gapCp: best - (moverLines[1].cp as number), played: playedLine === i.before[0] });
-    } else if (captures !== null && mv.captured && playedCost != null && playedCost <= CAPTURE_WORKS_CP) {
+    } else if (captures !== null && mv.captured && playedCost != null && playedCost <= CAPTURE_WORKS_CP && !lastMoveLandedOn(i.history, mv.to)) {
       // SEVERAL CAPTURES, GO THROUGH EACH (his "with several captures on the
       // board, check each one for tactics"): a loaded board, and the student's
       // capture is one that works (within half a pawn of the best).
       out.push({ kind: 'think-budget', mine, band: 'captures', moves: [mv.san], gapCp: playedCost, played: true, captures });
+    }
+  }
+
+  // THE MOVE THAT SEEMS IMPOSSIBLE (his "always look at the move that looks
+  // impossible"): the student's move holds (within half a pawn of the best),
+  // yet a piece of theirs now looks lost to a plain capture — and the
+  // engine's read after the move prices that capture well below the reply's
+  // best, the student's answer to it named.
+  if (mine && playedCost != null && playedCost <= CAPTURE_WORKS_CP && i.after.length >= 2) {
+    const them = other(mover);
+    const theirBest = cpFor(i.after[0], them);
+    for (const l of i.after.slice(1)) {
+      const take = playUci(fenAfter, l.moves[0]);
+      const cp = cpFor(l, them);
+      if (!take || !take.m.captured || take.m.captured === 'p' || cp == null || theirBest == null) continue;
+      if (theirBest - cp < IMPOSSIBLE_GAP_CP) continue;
+      if (legalSeeGainFor(fenAfter, take.m.to as Square, them) < 3) continue;
+      const answer = playUci(take.c.fen(), l.moves[1]);
+      // A plain take-back on the same square is a trade, not the hidden idea.
+      if (!answer || answer.m.to === take.m.to) continue;
+      const refute = answer.m.san;
+      out.push({ kind: 'looks-impossible', piece: { square: take.m.to, piece: take.m.captured }, take: take.m.san, refute, gapCp: theirBest - cp });
+      break;
     }
   }
 
