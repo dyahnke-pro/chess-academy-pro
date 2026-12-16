@@ -3647,7 +3647,14 @@ function* reviewSegmentSteps(
           return rule.leads.some((j) => { const i = keptIds.indexOf(`door:${j}`); return i >= 0 && i < at; }) ? { ...f, text: rule.follow } : f;
         });
         if (followed.some((f, i) => f !== facts[i])) pkg = buildVoicePackage(followed, undefined, reviewSpokenKeys);
-        for (const f of pkg.kept) for (const sq of f.squares ?? []) if (!litSaid.some((x) => x.square === sq)) litSaid.push({ square: sq, said: f.text });
+        // A part the package trimmed (a sentence said already) keeps only the squares of the words
+        // left (mirror marks check 2026-12-16, ply 18: "Next comes development: Be3." lit g5, f6 and
+        // d8, the squares of a pin sentence the package had dropped from the same part).
+        for (const f of pkg.kept) {
+          const whole = facts.find((x) => x.factId === f.factId);
+          const squares = whole && whole.text !== f.text ? cutMarksWithWords(whole.text, f.text, { squares: f.squares ?? [] }, fenPair.fenAfter, null).squares : (f.squares ?? []);
+          for (const sq of squares) if (!litSaid.some((x) => x.square === sq)) litSaid.push({ square: sq, said: f.text });
+        }
         for (const f of pkg.kept) if ('causalChain' in f && f.causalChain === true) causalSaid = f.text;
         for (const k of spokenSentenceKeys(pkg)) reviewSpokenKeys.add(k);
         reviewPkgTally.parts += facts.length;
