@@ -402,7 +402,9 @@ export function validateBoardClaims(
     // "the knight IS on d7" / "sits on" / "still on" count too — the
     // 2026-07-31 Stoltz bake claimed "knight is on d7" (it was on b6) and
     // the bare on/at pattern missed the linking verb.
-    const fwd = /\b(white|black)?(?:'s)?\s*(pawn|knight|bishop|rook|queen|king)s?\s+(?:(?:is|are|sits|stands|now|still)\s+)*(?:on|at)\s+([a-h][1-8])((?:\s*(?:,|and)\s*[a-h][1-8])*)\b/gi;
+    // …but a square that opens its own "X from Y" clause is not one more square of the list ("takes d6
+    // from their bishop on f8 and f6 from their knight on g8" claims no bishop on f6 — 6si_sctYAS0#90).
+    const fwd = /\b(white|black)?(?:'s)?\s*(pawn|knight|bishop|rook|queen|king)s?\s+(?:(?:is|are|sits|stands|now|still)\s+)*(?:on|at)\s+([a-h][1-8])((?:\s*(?:,|and)\s*[a-h][1-8]\b(?!\s+from\b))*)\b/gi;
     // hyphen OR space form — "the e4-pawn" and "the e4 pawn" both claim
     // occupancy (the 2026-07-30 Bird bake said "d4 pawn" on a d3 board and
     // the hyphen-only pattern missed it).

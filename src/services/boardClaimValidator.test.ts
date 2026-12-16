@@ -161,3 +161,16 @@ describe('the object of a past capture is not a present claim (Black walk 2026-1
     expect(stripDisprovenSentences('The pawn on a5 is weak.', '6k1/5ppp/1p6/R7/8/8/5PPP/6K1 b - - 0 22').dropped).toHaveLength(1);
   });
 });
+
+describe('a square opening its own "X from Y" clause is not one more square of a list (6si_sctYAS0#90)', () => {
+  // the board after Bd3 in the Advance French: e5 pawn, bishop f8, knight g8, f6 and d6 empty
+  const FEN = 'rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5';
+  it('"takes d6 from their bishop on f8 and f6 from their knight on g8" claims no bishop on f6', async () => {
+    const { stripDisprovenSentences } = await import('./boardClaimValidator');
+    expect(stripDisprovenSentences('Your pawn on e5 takes d6 from their bishop on f8 and f6 from their knight on g8: it clamps their development.', FEN).dropped).toEqual([]);
+  });
+  it('a real list still claims every square: no bishops on f8 and f6 here', async () => {
+    const { stripDisprovenSentences } = await import('./boardClaimValidator');
+    expect(stripDisprovenSentences('Their bishops on f8 and f6 cover the dark squares.', FEN).dropped.length).toBe(1);
+  });
+});
