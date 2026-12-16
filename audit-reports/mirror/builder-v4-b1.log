@@ -1,0 +1,1 @@
+18:54 #F1 cause: twoThreats said 'one move cannot meet both' without checking their best reply (b3/Bd3 meets Qxc4 and Nxd4; sf d18 b3 +0.72, then …Nxd4 +3.54 for you) | FIXED | purposeIdeas.twoThreats | (claim dropped: a threat must still stand after their best reply; also drops the false Nxd7 two-threats at ply 61, …Rd8 meets both)
