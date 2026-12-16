@@ -13,3 +13,9 @@ it('level material keeps the isolated-pawn advice (control)', () => {
   const f = structurePlanFact('r5k1/4p3/1p3bpp/3R1P2/1r1B4/1PP2P1P/1K6/4R3 b - - 0 27', 'b');
   expect(f?.text ?? '').toMatch(/isolated pawn on e7/);
 });
+
+it('mid-exchange: gxf5 with …cxb3 to come is still a piece up for Black (game 1 ply 51)', () => {
+  // After gxf5 the raw count is level, but Black's c4 pawn takes the b3 knight next move.
+  const f = structurePlanFact('r5k1/4p3/1p3bpp/3R1P2/1rp5/1NP2P1P/PK6/4R3 b - - 0 26', 'b');
+  expect(f?.text ?? '').not.toMatch(/keep pieces on|drift into the endgame/);
+});

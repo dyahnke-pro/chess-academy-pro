@@ -329,6 +329,16 @@ function pawnGuard(c: Chess, fen: string, side: Color, lines: readonly EngineLin
   return null;
 }
 
+/** The pawn guard a side's hard-pressed central pawn wants (`pawnGuard`): the
+ *  push that gives it one, and the minor that must step off the square first.
+ *  Null when no such pawn. Shared with the opening recap (habitMoments). */
+export function pawnGuardPlan(fen: string, side: Color, lines: readonly EngineLine[]): { pawn: string; move: string; blocker: { piece: string; square: string } | null } | null {
+  const c = load(fen);
+  if (!c) return null;
+  const p = pawnGuard(c, fen, side, lines);
+  return p && p.kind === 'pawn-guard' ? { pawn: p.pawn, move: p.move, blocker: p.blocker } : null;
+}
+
 // ── pawn-target ────────────────────────────────────────────────────────────
 function targetsIn(c: Chess, side: Color): Square[] {
   const them = other(side);

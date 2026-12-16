@@ -15,4 +15,17 @@ describe('leverPasser', () => {
   it('stays silent where the board does not have it', () => {
     expect(leverPasser('2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1', N, 'w')).toBeNull();
   });
+  // Video 26ZXZEiudhA game 1 ply 77 (after Kd2): the best line queens on h1 and the queen later takes on f3.
+  // The promotion is no lever, so nothing is said; stockfish depth 12 read from the bench.
+  it('never calls a promotion a lever', () => {
+    const P = [{ moves: ['h2h1q', 'd2e3', 'c1c3', 'e3d4', 'h1f3', 'b2f2', 'f3d3', 'd4e5', 'c3c1', 'f2e2', 'd3e2', 'e5d4', 'e2d2', 'd4e4'], cp: -3712, mate: null }];
+    expect(leverPasser('6k1/4p3/8/5Pp1/1P6/5P2/1R1K3p/2r5 b - - 2 39', P, 'b')).toBeNull();
+  });
+  // Control, video 26ZXZEiudhA game 1 ply 61 (after Rxb6): …g4 then …gxf3 makes a passed f-pawn — said.
+  it('still reads a pawn lever that makes a passer', () => {
+    const G = [{ moves: ['g5g4', 'b2c2', 'g4f3', 'b6f6', 'e7f6'], cp: -557, mate: null }];
+    const r = leverPasser('2r3k1/4p3/1R3b1p/5Pp1/8/1PP1RP1r/1K6/8 b - - 0 31', G, 'b');
+    expect(r?.lever).toBe('g4');
+    expect(r?.passer[0]).toBe('f');
+  });
 });

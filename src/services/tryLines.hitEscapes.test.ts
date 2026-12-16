@@ -22,4 +22,7 @@ describe('the hit piece gets out', () => {
   it('a try that hits nothing new says nothing of the kind (control)', () => {
     expect(tries.some((x) => x.uci === 'a8a7' && x.claim.kind === 'hit-escapes')).toBe(false);
   });
+  it('the line that gets it out is no "trapped" (mirror v4 game 0 ply 34)', () => {
+    expect(tries.some((x) => x.uci === 'd7c8' && x.claim.kind === 'trapped')).toBe(false);
+  });
 });

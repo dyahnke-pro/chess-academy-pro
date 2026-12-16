@@ -31,7 +31,7 @@
 // PURE: chess.js and the shared board readers.
 import { clockReads, type ClockRead, type GameClock } from './timeTroubleDetector';
 import { moveJob, THEIRS } from './bookMoveWhy';
-import { NO_FOLLOW, settledNetForLine, computeExchangeLedger, materialGainWords } from './exchangeLedger';
+import { NO_FOLLOW, settledNetForLine, computeExchangeLedger, materialGainWords, heardProofCut } from './exchangeLedger';
 import { moveStops } from './moveStops';
 import { pieceSafeSquares } from './queenNet';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
@@ -39,7 +39,8 @@ import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { leadUpWords } from './exchangeLedger';
 /** A point count as pawns, only where the board has no pieces to name. */
 const pawnsWords = (n: number): string => (n === 1 ? 'a pawn' : `${n} pawns' worth`);
-import { legalSeeGainFor } from './positionReadingService';
+import { legalSeeGainFor, bestCaptureGainFor, asIfToMove } from './positionReadingService';
+import { pawnGuardPlan } from './planIdeas';
 import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
 import { mastersMovesSync, respectedMasterMove } from './masterPlayLookup';
@@ -204,7 +205,12 @@ export type HabitMoment =
    *  "develop, then h3 and a4 to take their ideas away"): the student's moves
    *  this game, the move played included, that took a pin, kick or fork of
    *  theirs away — two or more. */
-  | { kind: 'opening-recap'; seat: 'student'; stops: ReadonlyArray<{ san: string; stops: string; now: boolean }> }
+  | { kind: 'opening-recap'; seat: 'student'; stops: ReadonlyArray<{ san: string; stops: string; now: boolean }>;
+      /** The plan the recap hands on (Danya v4 game 0: "and secure d4 with
+       *  c3"): the student's central pawn, hit hard with no pawn guard, and
+       *  the push that gives it one (`pawnGuardPlan`, on the board after the
+       *  move); the minor that must step off first. Null when none. */
+      guard: { pawn: string; move: string; blocker: { piece: string; square: string } | null } | null }
   /** A pawn break after which the engine's line is a run of trades: at
    *  least four captures in its first six moves, material level at the end
    *  and the score level. `line` is the run, dotted; `off` what each side
@@ -1334,7 +1340,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     } catch { stops.length = 0; }
     if (!mv.captured) { const st = stopOf(i.fenBefore, i.san); if (st) stops.push({ san: mv.san, stops: st, now: true }); }
     if (first || (rawFiring() && brk)) out.push({ kind: 'development-done', seat: 'student', first, brk });
-    if (first && stops.length >= 2) out.push({ kind: 'opening-recap', seat: 'student', stops });
+    if (first && stops.length >= 2) out.push({ kind: 'opening-recap', seat: 'student', stops, guard: pawnGuardPlan(fenAfter, i.student, []) });
   }
   if (!mine && i.after[0]) {
     const t = attackerTrade(i.fenBefore, i.san, i.after[0].moves, i.student);
@@ -1665,7 +1671,20 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // an earlier student move of this game did the same.
   if (mine && !mv.captured && i.history.length > 0 && (cost === null || cost <= PROPHYLAXIS_COST_CP)) {
     const PROPHYLAXIS = new Set(['pin', 'kick', 'fork']);
-    const now = moveStops(i.fenBefore, i.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would));
+    // PROPHYLAXIS IS A QUIET MOVE (mirror v4 game 0: g3 hit the queen on f4,
+    // so …h5 only had to wait — g3 trapped the queen, it took nothing away).
+    // A move that makes a capture threat of its own puts their idea off a
+    // move; it is not the thread of taking their ideas away.
+    const quietStop = (fb: string, san: string): boolean => {
+      try {
+        const c = new Chess(fb); const me = c.turn(); c.move(san);
+        const was = asIfToMove(fb, me); const now = asIfToMove(c.fen(), me);
+        const before = was ? bestCaptureGainFor(was, me) : 0;
+        const after = now ? bestCaptureGainFor(now, me) : 0;
+        return !(after >= 1 && after > before);
+      } catch { return false; }
+    };
+    const now = quietStop(i.fenBefore, i.san) ? moveStops(i.fenBefore, i.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would)) : undefined;
     if (now) {
       let earlier: { san: string; stops: string } | null = null;
       try {
@@ -1674,7 +1693,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
           const fb = g.fen();
           const m = g.move(h);
           if (m.color !== i.student || m.captured) continue;
-          const st = moveStops(fb, m.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would));
+          const st = quietStop(fb, m.san) ? moveStops(fb, m.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would)) : undefined;
           if (st) earlier = { san: m.san, stops: st.san };
         }
       } catch { earlier = null; }
@@ -1951,9 +1970,22 @@ function roundFour(x: R4): HabitMoment[] {
         {
           const sans: string[] = [];
           try { const c = new Chess(i.fenBefore); for (const u of i.before[0].moves) sans.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { /* the playable prefix */ }
+          // What the line nets is counted only as far as a listener can
+          // follow it (`heardProofCut`, the one heard-proof rule): a quiet
+          // line's far tail is the engine's guess (mirror v4 game 0 ply 48:
+          // the 14-ply line's …Nxe6 Bxe6+ said "a queen and a rook for two
+          // knights", which a deeper read does not play).
+          // The claim is the SMALLER of the two counts, the heard cut and the
+          // whole line's settled end: a tail that hands material back (the
+          // f4 pawn retaken on ply 8) lowers it, a tail the engine only
+          // guesses never raises it.
+          const cut = heardProofCut(i.fenBefore, sans, mover);
+          const heard = cut && !cut.mate && cut.ledger?.settled ? cut.ledger : null;
           const net = settledNetForLine(i.fenBefore, sans, mover);
-          const ledger = net !== null && net >= 2 ? computeExchangeLedger(i.fenBefore, sans, mover) : null;
-          nets = ledger ? materialGainWords(ledger) : null;
+          const whole = net !== null ? computeExchangeLedger(i.fenBefore, sans, mover) : null;
+          const wholeLedger = whole && whole.netPawns === net ? whole : null;
+          const ledger = heard && wholeLedger ? (wholeLedger.netPawns < heard.netPawns ? wholeLedger : heard) : heard;
+          nets = ledger && ledger.netPawns >= 2 ? materialGainWords(ledger) : null;
         }
         out.push({ kind: 'threat-ignored', mine, unit: t, by, best: counterSan, played: isBest, moved: mv.from === t.square, counter: newThreat(i.fenBefore, counterSan), exposedKing, nets });
       }
