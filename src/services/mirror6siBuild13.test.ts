@@ -36,21 +36,21 @@ describe('#10 the structural recapture reads as English', () => {
   });
 });
 
-import { openingNameForBoard, historyReachesBoard } from './openingAnnouncement';
+import { openingNameForBoard, historyLengthReachesBoard } from './openingAnnouncement';
 import { detectOpeningByOrder } from './openingDetectionService';
 import { Chess } from 'chess.js';
 
 describe('#11 a board inside a line is not named by its last move alone', () => {
   it('the move-9 board after …b3 is not "the Nimzo-Larsen Attack"', () => {
     const fenAfter = 'r1bqkbnr/p4ppp/2n1p3/3pP3/P1pP4/1pP2N2/1P2BPPP/RNBQK2R w KQkq - 0 9';
-    expect(historyReachesBoard(fenAfter, 1)).toBe(false);
+    expect(historyLengthReachesBoard(fenAfter, 1)).toBe(false);
     const { det } = openingNameForBoard(detectOpeningByOrder(['b3']), fenAfter, 1);
     expect(det?.name ?? '').not.toMatch(/Nimzo-Larsen/);
   });
   it('control: a real game order still names its opening', () => {
     const sans = ['e4', 'e6', 'd4', 'd5', 'e5'];
     const c = new Chess(); for (const s of sans) c.move(s);
-    expect(historyReachesBoard(c.fen(), sans.length)).toBe(true);
+    expect(historyLengthReachesBoard(c.fen(), sans.length)).toBe(true);
     const { det } = openingNameForBoard(detectOpeningByOrder(sans), c.fen(), sans.length);
     expect(det?.name ?? '').toMatch(/French/);
   });

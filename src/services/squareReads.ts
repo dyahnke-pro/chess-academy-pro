@@ -741,7 +741,10 @@ export function outpostWatch(fen: string, side: Color): OutpostWatchRead | null 
 
 /** EVERY READ OF ONE MOVE, and of the board it leaves — the registry's one call. */
 // ───────────── the board: an advanced pawn's clamp on their development ─────────────
-export interface PawnClampRead { side: Color; pawn: Square; taken: Array<{ square: Square; piece: PieceSymbol; from: Square }> }
+export interface PawnClampRead { side: Color; pawn: Square; taken: Array<{ square: Square; piece: PieceSymbol; from: Square }>;
+  /** The clamp pawn is under attack: the units of theirs hitting it and of
+   *  `side` guarding it (null when nothing hits it). */
+  hit: { by: Array<{ square: Square; piece: PieceSymbol }>; guards: Array<{ square: Square; piece: PieceSymbol }> } | null }
 
 /** THE PAWN THAT CLAMPS (his "e5 takes f6 from the knight and d6 from the
  *  bishop", "the e5 pawn clamps Black"): a pawn of `side` on its fifth rank
@@ -768,7 +771,11 @@ export function pawnClamp(fen: string, side: Color): PawnClampRead | null {
       const d = dev.find((m) => m.to === t);
       if (d) taken.push({ square: t, piece: d.piece, from: d.from });
     }
-    if (taken.length >= 2) return { side, pawn: c.square, taken };
+    if (taken.length >= 2) {
+      const units = (sqs: Square[]): Array<{ square: Square; piece: PieceSymbol }> => sqs.map((q) => ({ square: q, piece: b.get(q)!.type }));
+      const by = b.attackers(c.square, them);
+      return { side, pawn: c.square, taken, hit: by.length ? { by: units(by), guards: units(b.attackers(c.square, side)) } : null };
+    }
   }
   return null;
 }

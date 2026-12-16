@@ -973,7 +973,12 @@ export function buildReviewMoveTeachingFact(
   const eyedEnemy = eyes.enemies.find((e) => e.type !== 'k');
   // "Aims at", with whose piece it is: "eyes the pawn on e7" was the
   // machine's word and left the owner out (the voice rules ban "eyes").
-  if (eyedEnemy) return out('threat', `${moverIsStudent ? 'Your' : 'Their'} ${PIECE_NOUN[mv.piece]} aims at ${moverIsStudent ? 'their' : 'your'} ${PIECE_NOUN[eyedEnemy.type]} on ${eyedEnemy.sq}.`, [mv.to, eyedEnemy.sq]);
+  if (eyedEnemy) {
+    const chain = mv.piece === 'b' ? bishopPastChain(chess, mv) : null;
+    const own = moverIsStudent ? 'your' : 'their';
+    const why = chain ? ` ${moverIsStudent ? 'Your' : 'Their'} centre pawns on ${andList(chain.pawns)} stand on ${chain.dark ? 'light' : 'dark'} squares, so they never block this ${chain.dark ? 'dark' : 'light'}-squared bishop: ${mv.to} is its square in this structure, behind ${own} pawn on ${chain.behind}.` : '';
+    return out('threat', `${moverIsStudent ? 'Your' : 'Their'} ${PIECE_NOUN[mv.piece]} aims at ${moverIsStudent ? 'their' : 'your'} ${PIECE_NOUN[eyedEnemy.type]} on ${eyedEnemy.sq}.${why}`, [mv.to, eyedEnemy.sq, ...(chain?.pawns ?? [])]);
+  }
   // "Develops" is true only of a knight or bishop leaving its home rank; said
   // of d3, Re1, Qb8 or a retreat (Nf1) it was a false claim (census group 6,
   // 2026-10-07). Anything else has nothing true left to say — silence.
@@ -1133,3 +1138,24 @@ export function buildReviewConversionTeaching(
   return null;
 }
 
+/** THE BISHOP'S SQUARE IN A PAWN CHAIN (6si_sctYAS0#13, Bd3 in the French
+ *  Advance): the mover's centre pawns (files c–f) are two or more, all on the
+ *  colour the bishop does not stand on, and the bishop stands right behind
+ *  one of them (on the same file, one rank back): the chain never blocks it,
+ *  and from there its diagonal runs into their half. */
+function bishopPastChain(b: Chess, mv: Move): { pawns: string[]; dark: boolean; behind: string } | null {
+  const sqDark = (sq: string): boolean => (sq.charCodeAt(0) - 97 + Number(sq[1])) % 2 === 1;
+  const dark = sqDark(mv.to);
+  const pawns: string[] = [];
+  for (const row of b.board()) for (const c of row) {
+    if (!c || c.type !== 'p' || c.color !== mv.color || !'cdef'.includes(c.square[0])) continue;
+    if (Number(c.square[1]) < 3 || Number(c.square[1]) > 6) continue;
+    if (sqDark(c.square) === dark) return null;
+    pawns.push(c.square);
+  }
+  if (pawns.length < 2) return null;
+  const ahead = mv.color === 'w' ? 1 : -1;
+  const behind = `${mv.to[0]}${Number(mv.to[1]) + ahead}`;
+  if (!pawns.includes(behind)) return null;
+  return { pawns: pawns.sort(), dark, behind };
+}

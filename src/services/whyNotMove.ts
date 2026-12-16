@@ -60,7 +60,11 @@ export type WhyNotReason =
    *  ever kick it from, and the try left that square with fewer guards. */
   | { kind: 'outpost'; reply: string; piece: string; square: string }
   /** The try lines up on a unit that is guarded: nothing is won. */
-  | { kind: 'guarded'; target: string; targetSq: string; guard: string; guardSq: string }
+  | { kind: 'guarded'; target: string; targetSq: string; guard: string; guardSq: string;
+    /** The try pins the unit to their king, and this move of theirs (SAN)
+     *  steps a piece between: the pin is blocked as well as guarded
+     *  (…Bd7 against Bb5). Null when it is no pin or nothing can block. */
+    pinBlock: string | null }
   /** A try that hits a piece, met by that piece stepping away and still
    *  hitting a unit of the try's side. */
   | { kind: 'met'; reply: string; piece: string; from: string; to: string; hits: { piece: string; square: string } | null; pin: boolean }
@@ -458,9 +462,32 @@ function guardedReason(fen: string, m: Move): WhyNotReason | null {
     if (!g) continue;
     const gp = again.get(g);
     if (!gp || gp.type === 'k') continue;
-    return { kind: 'guarded', target: name(again.get(t)!.type), targetSq: t, guard: name(gp.type), guardSq: g };
+    return { kind: 'guarded', target: name(again.get(t)!.type), targetSq: t, guard: name(gp.type), guardSq: g, pinBlock: pinBlockOf(after, m, t as Square, kingAt as Square | null) };
   }
   return null;
+}
+
+/** The try's piece on `m.to` pins the unit on `t` to their king on `king`
+ *  (a slider, the unit alone between them): their cheapest piece (never the
+ *  king, never the pinned unit) that can step onto a square between the
+ *  unit and the king, as SAN. */
+function pinBlockOf(after: Chess, m: Move, t: Square, king: Square | null): string | null {
+  if (!king || !['b', 'r', 'q'].includes(m.piece)) return null;
+  const f = (s: string): number => s.charCodeAt(0) - 97; const r = (s: string): number => Number(s[1]) - 1;
+  const df = Math.sign(f(king) - f(m.to)); const dr = Math.sign(r(king) - r(m.to));
+  const fd = Math.abs(f(king) - f(m.to)); const rd = Math.abs(r(king) - r(m.to));
+  if (!(fd === rd || fd === 0 || rd === 0)) return null;
+  if ((fd === rd) !== (m.piece !== 'r') && m.piece !== 'q') return null;
+  const path: Square[] = [];
+  for (let x = f(m.to) + df, y = r(m.to) + dr; x !== f(king) || y !== r(king); x += df, y += dr) path.push(`${String.fromCharCode(97 + x)}${y + 1}` as Square);
+  const occ = path.filter((s) => after.get(s));
+  if (occ.length !== 1 || occ[0] !== t) return null;
+  const between = path.slice(path.indexOf(t) + 1);
+  if (!between.length || after.turn() === m.color) return null;
+  const blocks = after.moves({ verbose: true }).filter((x) => x.piece !== 'k' && x.from !== t && between.includes(x.to) && !x.captured);
+  if (!blocks.length) return null;
+  blocks.sort((a, b) => value(a.piece) - value(b.piece) || (a.piece === 'p' ? 1 : 0) - (b.piece === 'p' ? 1 : 0));
+  return `${after.turn() === 'b' ? '…' : ''}${blocks[0].san}`;
 }
 
 /** NOT A TRAP (his "Re4 would not trap the queen: it still has d6"): the

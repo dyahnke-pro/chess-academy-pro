@@ -47,7 +47,7 @@ function sansToUci(fen: string, sans: readonly string[]): string[] {
   return out;
 }
 import { detectTactics } from './tacticsDetector';
-import { openingNameForBoard } from './openingAnnouncement';
+import { historyReachesBoard, openingNameForBoard } from './openingAnnouncement';
 import { detectOpeningByOrder } from './openingDetectionService';
 import { isWaypointOpening } from './openingIdentity';
 import { thinkStepOf } from './thinkingComputers';
@@ -628,7 +628,10 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // the move that made it.
     if (i.story && i.namesOpening) {
       const after = [...i.history, i.san];
-      const { det, transposed } = openingNameForBoard(detectOpeningByOrder(after), fenAfter, after.length);
+      // The move order names the opening only when it IS this board's game:
+      // a board inside a line with no game history handed over replays to
+      // another board ("b3" alone read as the Nimzo-Larsen, 6si_sctYAS0#163).
+      const { det, transposed } = openingNameForBoard(historyReachesBoard(after, fenAfter) ? detectOpeningByOrder(after) : null, fenAfter, after.length);
       if (det) {
         const spokenName = lastSaidOpening(i.history);
         for (const f of readBoardAll('openingNamed', { det, history: after, spokenName, student: studentColor, transposed, fen: fenAfter, roads: true })) {

@@ -64,7 +64,12 @@ export type PlanIdea =
   | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string; storm: { king: string; moves: readonly string[]; hope?: boolean } | null }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
   | { kind: 'rooks-centre'; side: Color; open: { file: string; move: string; presses?: { piece: string; square: string; pinned: boolean; behind?: string } } | null; behind: { pawn: string; move: string } | null }
-  | { kind: 'develop-next'; side: Color; moves: string[]; then?: string; whyFirst?: { king: string | null; pawn: string | null }; blocked?: string; groups?: string[][] }
+  | { kind: 'develop-next'; side: Color; moves: string[]; then?: string; whyFirst?: { king: string | null; pawn: string | null }; blocked?: string; groups?: string[][];
+    /** The side's locked chain pawns (each faces a pawn of theirs), all held:
+     *  no pawn of theirs hits them and each is guarded at least as often as
+     *  it is hit — the chain needs no move now, so the moves go to
+     *  development. */
+    held?: string[] }
   | { kind: 'swing'; side: Color; move: string; piece: string; king: string; gain: number; first: boolean; best: boolean }
   | { kind: 'castle-signal'; side: Color; move: string; king: string }
   | { kind: 'pawn-freed'; side: Color; move: string; pawn: string; pushes: string[]; hits: string }
@@ -819,6 +824,25 @@ function legalAfterOwn(fen: string, side: Color, own: readonly string[], san: st
   try { c.move(san); return true; } catch { return false; }
 }
 
+/** The side's pawns that face a pawn of theirs head on (the locked chain),
+ *  two or more, each guarded at least as often as it is hit and hit by no
+ *  pawn: null when any is short. */
+function chainHeld(c: Chess, side: Color): string[] | null {
+  const them: Color = side === 'w' ? 'b' : 'w';
+  const step = side === 'w' ? 1 : -1;
+  const out: string[] = [];
+  for (const row of c.board()) for (const p of row) {
+    if (!p || p.type !== 'p' || p.color !== side) continue;
+    const front = c.get(`${p.square[0]}${Number(p.square[1]) + step}` as Square);
+    if (!front || front.type !== 'p' || front.color !== them) continue;
+    const hit = c.attackers(p.square, them);
+    if (hit.some((q) => c.get(q)?.type === 'p')) return null;
+    if (hit.length > c.attackers(p.square, side).length) return null;
+    out.push(p.square);
+  }
+  return out.length >= 2 ? out.sort() : null;
+}
+
 function developNext(fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
   const c = load(fen);
   if (!c) return null;
@@ -849,7 +873,8 @@ function developNext(fen: string, side: Color, lines: readonly EngineLine[]): Pl
     }
     if (out.length) {
       const blocked = fianchettoBlocker(boards[start], moves[start]);
-      return { kind: 'develop-next', side, moves: out, ...(blocked ? { blocked } : {}) };
+      const held = start === 0 ? chainHeld(c, side) : null;
+      return { kind: 'develop-next', side, moves: out, ...(blocked ? { blocked } : {}), ...(held ? { held } : {}) };
     }
   }
   return rawFiring() ? developHome(fen, side, lines) : null;

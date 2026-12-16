@@ -351,11 +351,17 @@ export function studentJustLeftBook(history: readonly string[], studentColor: 'w
  *  name, flagged as a transposition (`openingPositions`). */
 /** Does a move list of this length reach `fen` from the start? The board's own
  *  counters (full move, side to move) give its ply from the opening position. */
-export function historyReachesBoard(fen: string, historyLength: number): boolean {
+export function historyLengthReachesBoard(fen: string, historyLength: number): boolean {
   const parts = fen.split(' ');
   const full = Number(parts[5]);
   if (!Number.isFinite(full) || full < 1) return true;
   return (full - 1) * 2 + (parts[1] === 'b' ? 1 : 0) === historyLength;
+}
+
+/** The moves replayed from the starting position reach `fen` (piece
+ *  placement): only then does their order name the board's opening. */
+export function historyReachesBoard(history: readonly string[], fen: string): boolean {
+  try { const g = new Chess(); for (const x of history) g.move(x); return g.fen().split(' ')[0] === fen.split(' ')[0]; } catch { return false; }
 }
 
 export function openingNameForBoard(
@@ -369,7 +375,7 @@ export function openingNameForBoard(
   // Nimzo-Larsen Attack" off a lone b3. The fen's own move counter says how
   // many plies reach it; a list of another length names nothing by order, and
   // only the position itself may still be a book board.
-  if (!historyReachesBoard(fen, historyLength)) {
+  if (!historyLengthReachesBoard(fen, historyLength)) {
     const pos = transposedOpening(fen, historyLength, null);
     return { det: pos ? { name: pos } : null, transposed: false };
   }
