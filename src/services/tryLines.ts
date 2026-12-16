@@ -111,6 +111,9 @@ export type TryClaim =
   | { kind: 'leaves-taken'; unit: TryUnit; reply: string; best: string }
   /** A capture whose line gives nothing back: no fork, nothing won back. */
   | { kind: 'safe-grab'; unit: TryUnit;
+      /** A pawn taken with both queens on, and the engine has the mover only
+       *  a little better after it (under `SMALL_EDGE_CP`). */
+      smallEdge: boolean;
       /** WHY NOTHING TAKES BACK (mirror -FRuDd_oXz4 #12, his "…Nxe4 with pressure
        *  on the knight on c3"): a unit of theirs stands guard over the square
        *  but is pinned to its king, so the capture is not a legal move. */
@@ -1501,7 +1504,9 @@ function breakReplyRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return { claim: { kind: 'break-reply', reply: dotted(r.san, r.color), target: t }, at: 1 };
 }
 
-function safeGrabRead(w: LineWalk, mover: Color): TryClaim | null {
+/** Under this, a pawn up is "a little better": the engine's own band. */
+const SMALL_EDGE_CP = 120;
+function safeGrabRead(w: LineWalk, mover: Color, moverCp: number): TryClaim | null {
   const m = w.moves[0];
   if (!m.captured || m.captured === 'p' && false) return null;
   const q = quietIndex(w);
@@ -1513,7 +1518,12 @@ function safeGrabRead(w: LineWalk, mover: Color): TryClaim | null {
   const after = w.boards[1];
   const legalBack = new Set(after.moves({ verbose: true }).filter((x) => x.to === m.to).map((x) => x.from as string));
   const pin = pinsOn(after, mover).find((p) => p.behind.piece === 'k' && after.attackers(m.to as Square, other(mover)).includes(p.pinned.square) && !legalBack.has(p.pinned.square));
-  return { kind: 'safe-grab', unit: { piece: m.captured as PieceSymbol, square: (m.flags.includes('e') ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) }, ...(pin ? { pinnedGuard: { guard: pin.pinned, pinner: pin.pinner } } : {}) };
+  // A PAWN IN THE MIDDLEGAME IS NOT MUCH (Danya v4 Nxa6: the pawn is safe to
+  // take, and the engine still has the mover only a little better): both
+  // queens on, and the read under 1.2 pawns for the mover.
+  const queens = units(w.boards[0], 'w').some((u) => u.piece === 'q') && units(w.boards[0], 'b').some((u) => u.piece === 'q');
+  const smallEdge = m.captured === 'p' && queens && moverCp > 0 && moverCp < SMALL_EDGE_CP;
+  return { kind: 'safe-grab', smallEdge, unit: { piece: m.captured as PieceSymbol, square: (m.flags.includes('e') ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) }, ...(pin ? { pinnedGuard: { guard: pin.pinned, pinner: pin.pinner } } : {}) };
 }
 
 function levelEndingRead(w: LineWalk, read: WeighRead): { claim: TryClaim; at: number } | null {
@@ -2596,7 +2606,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (wins && wins.claim.kind === 'wins' && wins.claim.gainer !== mover && !wins.claim.back) {
       lossTries.push({ name: dotted(m.san, m.color), uci, lost: wins.claim.unit, line: read.moves.slice(0, wins.at + 1) });
     }
-    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m)].filter((x): x is TryClaim => !!x);
+    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover, seatCp(read, mover)), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (cost < 60) { const gb = gambitRead(args.fen, m, w, seatCp(read, mover), best, legal); if (gb) push(m, gb, null, 0, read); }

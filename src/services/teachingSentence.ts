@@ -4259,7 +4259,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'safe-grab': {
       const pg = c.pinnedGuard;
       const why = pg ? ` ${openSentence(tryUnit(pg.guard, student))} guards ${c.unit.square} but is pinned to ${pg.guard.color === student ? 'your' : 'their'} king by ${tryUnit(pg.pinner, student)}, so it cannot take.` : '';
-      return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.${why}`;
+      const small = c.smallEdge ? ` In the middlegame one pawn counts for little: after it the engine has ${t.mover === student ? 'you' : 'them'} only a little better.` : '';
+      return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.${why}${small}`;
     }
     case 'level-ending': return `${lead}, the queens are off and the engine has the ending about level.`;
     case 'pinned-pressure': {
