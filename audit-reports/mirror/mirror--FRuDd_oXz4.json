@@ -556,14 +556,14 @@
   },
   "39": {
    "ply": 24,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 24,
-    "computer": "moveOrder",
-    "text": "Kh2 comes first because it makes Ng1 possible: before it, Ng1 could not be played. Ng1 in turn unblocks your pawn on f2, so f4 can come against their pawn on e5.",
+    "computer": "orderPrepared",
+    "text": "Kh2 gets g3 ready to meet …Nh5: g3 would keep their knight out of f4, because from h2 your king now guards your pawn on h3. With the king still on g1, …Bxh3 would win that pawn.",
     "where": "ply 23"
    },
-   "note": "strict pass: only 'it makes Ng1 possible' is said; that it also answers …Nh5 and starts the g3/f4 plan is not in one place [build 8, reported firing by builder; coordinator re-check owed]",
+   "note": "strict pass: only 'it makes Ng1 possible' is said; that it also answers …Nh5 and starts the g3/f4 plan is not in one place [build 8, reported firing by builder; coordinator re-check owed] [build 9a; coordinator re-check owed in the key-on recording]",
    "was_verdict": "no-why"
   },
   "50": {
@@ -1156,13 +1156,15 @@
   },
   "244": {
    "ply": 31,
-   "verdict": "no-why",
+   "verdict": "corrected",
    "coach": {
     "ply": 31,
-    "computer": "tryLines",
-    "text": "Your plan on this board, starting with h5 …Nh8: f3 backs your pawn on e4 and takes g4 from their bishop, then after …f5, exf5 takes their pawn on f5."
+    "computer": "moveOrder",
+    "text": "f3 has to come first: it guards g4, so g4 can follow safely. g4 straight away would lose the pawn to …Qh4+ and …Bxg4.",
+    "where": "line/probe"
    },
-   "note": "f3 said; 'then g4, a pawn net' not"
+   "note": "f3 said; 'then g4, a pawn net' not [build 9a; coordinator re-check owed in the key-on recording]",
+   "was_verdict": "no-why"
   },
   "245": {
    "ply": 31,
@@ -1292,14 +1294,15 @@
   },
   "257": {
    "ply": 32,
-   "verdict": "no-why",
+   "verdict": "corrected",
    "coach": {
-    "ply": 34,
-    "computer": "perpetualCheck",
-    "text": "After …Bg4 Be2 …f5 Bxg4 …fxg4 f3 …Qh4+ Kg2, their queen goes back and forth checking from g3 and h4, and the engine scores the line as a draw: a perpetual check.",
-    "was": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
+    "ply": 32,
+    "computer": "perpetualInLines",
+    "text": "After Bxc5, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check. The king cannot run: Kf3 is met by …Qg4#. Blocking fails too: Qg4 puts a piece on g4, which is attacked twice and Nh3 puts a piece on h3, which is attacked twice.",
+    "where": "line/probe"
    },
-   "note": "perpetual said, but not 'if you take on c5 only then'"
+   "note": "perpetual said, but not 'if you take on c5 only then' [build 9a; coordinator re-check owed in the key-on recording]",
+   "was_verdict": "no-why"
   },
   "259": {
    "ply": 32,
