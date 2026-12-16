@@ -4,3 +4,5 @@
 18:22 theory-order.md committed (playlist: 5 of 37)
 18:32 358seoKegqA refreshed: 260 mapped / 98 set aside / 0 unmapped, 45 screen-confirmed, 1 what-if, selfcheck 0, guard 0
 18:34 first-pass drafts for PmStO-m1Eu4 and J4WzTSR3hmo (code only, not hand-read)
+12:53 CT PmStO hand pass: 391 records built (0 fails), engine d18 pass started
+12:59 CT PmStO-m1Eu4 hand map done: 325 mapped / 66 set aside / 0 unmapped, 36 screen-confirmed, 2 what-ifs, selfcheck 0, guard 0

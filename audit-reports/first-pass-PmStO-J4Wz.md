@@ -1,4 +1,4 @@
-# PmStO-m1Eu4 and J4WzTSR3hmo: first pass only (2026-12-16, UTC). Not finished maps
+# J4WzTSR3hmo: first pass only (PmStO-m1Eu4 is now fully mapped, see its summary) (2026-12-16, UTC). Not finished maps
 
 These are NOT maps by the current method. They were made by code (`map-src-PmStO-m1Eu4/autobuild.py`) in the time left after the 358seoKegqA refresh. Each gold idea's board is found in the game record, its named moves are replayed and screen evidence is checked by the 30-second rule. Nobody has yet read his words idea by idea. Gists are left empty, because the gold wording shares 6-word runs with his captions (106 hits). No engine notes, no what-ifs and no set-aside review yet. They are not copied to the mirror folder.
 
