@@ -3303,9 +3303,9 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'practical-move': {
       const w = (ds: StepDoes[]): string[] => ds.map((d) => stepDoesWords(d, your, their)).filter((x): x is string => !!x);
       const what = [...(w(p.does).length ? [`${p.move} ${andList(w(p.does))}`] : [p.move]), ...(p.then && w(p.then.does).length ? [`then ${p.then.move} ${andList(w(p.then.does))}`] : [])].join(', ');
-      if (p.costCp < 15) return `${openSentence(what)}: as good as the engine's ${p.best}.`;
+      if (p.costCp < 15) return `${openSentence(what)}: as good as the engine's ${p.best}${p.loosens ? `, and worth the small loosening in front of ${your} king on ${p.loosens}` : ''}.`;
       const price = p.costCp < 30 ? 'a little better' : 'about half a pawn better';
-      return `${openSentence(what)}: a fair plan. The engine prefers ${p.best}, ${price}.`;
+      return `${openSentence(what)}: a fair plan${p.loosens ? `, worth the small loosening in front of ${your} king on ${p.loosens}` : ''}. The engine prefers ${p.best}, ${price}.`;
     }
     case 'keep-pressure':
       return mine
