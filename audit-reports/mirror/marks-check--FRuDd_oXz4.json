@@ -1,0 +1,5030 @@
+{
+ "sentences": 2366,
+ "plies": 84,
+ "byKind": {
+  "unresolved-move": 229,
+  "highlight-unnamed": 386,
+  "move-no-arrow": 105,
+  "arrow-unnamed": 2,
+  "line-move-static": 26,
+  "line-arrow-unnamed": 88
+ },
+ "fails": [
+  {
+   "ply": 1,
+   "sentence": "The development plan: Nf3 first, then Bb5 and O-O.",
+   "kind": "unresolved-move",
+   "detail": "O-O"
+  },
+  {
+   "ply": 1,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 1,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e7"
+  },
+  {
+   "ply": 1,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 1,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b1"
+  },
+  {
+   "ply": 1,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c1"
+  },
+  {
+   "ply": 1,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h1"
+  },
+  {
+   "ply": 2,
+   "sentence": "They played e5 — it is one of the main moves here, beside …c5, and …e6 and …c6 are also played.",
+   "kind": "move-no-arrow",
+   "detail": "e6 (e7e6, before)"
+  },
+  {
+   "ply": 2,
+   "sentence": "Your plan in the best line: Nf3 develops, d4 strikes at their e-pawn and takes c5 from their bishop, then after …exd4, Nxd4 takes their pawn on d4.",
+   "kind": "unresolved-move",
+   "detail": "Nxd4"
+  },
+  {
+   "ply": 3,
+   "sentence": "…e5 opened the diagonal of their bishop on f8: it now sees as far as a3.",
+   "kind": "unresolved-move",
+   "detail": "…e5"
+  },
+  {
+   "ply": 3,
+   "sentence": "…e5 opened the diagonal of their bishop on f8: it now sees as far as a3.",
+   "kind": "move-no-arrow",
+   "detail": "a3 (a2a3, after)"
+  },
+  {
+   "ply": 4,
+   "sentence": "Your plan in the best line: Bb5 develops, O-O puts your king in safety, then after …Nxe4, Re1 hits their knight on e4, puts a rook on the half-open e-file and faces their king down the file, ready for when it opens.",
+   "kind": "unresolved-move",
+   "detail": "O-O"
+  },
+  {
+   "ply": 4,
+   "sentence": "Your plan in the best line: Bb5 develops, O-O puts your king in safety, then after …Nxe4, Re1 hits their knight on e4, puts a rook on the half-open e-file and faces their king down the file, ready for when it opens.",
+   "kind": "unresolved-move",
+   "detail": "…Nxe4"
+  },
+  {
+   "ply": 4,
+   "sentence": "Your plan in the best line: Bb5 develops, O-O puts your king in safety, then after …Nxe4, Re1 hits their knight on e4, puts a rook on the half-open e-file and faces their king down the file, ready for when it opens.",
+   "kind": "unresolved-move",
+   "detail": "Re1"
+  },
+  {
+   "ply": 4,
+   "sentence": "Their plan in the best line: …Nf6 develops, …Nxe4 takes your e-pawn, then after Bb5, …Nd6 hits your bishop on b5 and drops back.",
+   "kind": "unresolved-move",
+   "detail": "…Nxe4"
+  },
+  {
+   "ply": 4,
+   "sentence": "Their plan in the best line: …Nf6 develops, …Nxe4 takes your e-pawn, then after Bb5, …Nd6 hits your bishop on b5 and drops back.",
+   "kind": "unresolved-move",
+   "detail": "…Nd6"
+  },
+  {
+   "ply": 4,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b1"
+  },
+  {
+   "ply": 5,
+   "sentence": "",
+   "kind": "arrow-unnamed",
+   "detail": "d2d4"
+  },
+  {
+   "ply": 5,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d7"
+  },
+  {
+   "ply": 7,
+   "sentence": "A good plan for them: …Bb4 develops, …Qe7 faces your king down the file, ready for when it opens and adds pressure on your knight on e5, then …Bxc3+ takes your knight on c3.",
+   "kind": "unresolved-move",
+   "detail": "…Bxc3+"
+  },
+  {
+   "ply": 7,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 7,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d1"
+  },
+  {
+   "ply": 8,
+   "sentence": "…c6 hits your d-pawn.",
+   "kind": "unresolved-move",
+   "detail": "…c6"
+  },
+  {
+   "ply": 8,
+   "sentence": "Were it still on b1, …Bb4+ would come with check, and blocking with Qd2 would drop the queen to …Bxd2+.",
+   "kind": "unresolved-move",
+   "detail": "…Bxd2+"
+  },
+  {
+   "ply": 8,
+   "sentence": "Their plan on this board, starting with Nxe5 …Qe7 Qd3 …Bxc3+ Qxc3 …Nxe4 Qe3: …Nd6 drops back, …f6 hits your knight on e5, then after Nxc6, …dxc6 takes your knight on c6.",
+   "kind": "unresolved-move",
+   "detail": "…f6"
+  },
+  {
+   "ply": 8,
+   "sentence": "A good plan for you: d5 hits their knight on c6, Nxe5 takes their e-pawn, then Qd4 hits their bishop on b4 and centralises on d4.",
+   "kind": "unresolved-move",
+   "detail": "Qd4"
+  },
+  {
+   "ply": 8,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 8,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d8"
+  },
+  {
+   "ply": 9,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d1"
+  },
+  {
+   "ply": 9,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c3"
+  },
+  {
+   "ply": 9,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c1"
+  },
+  {
+   "ply": 9,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f1"
+  },
+  {
+   "ply": 10,
+   "sentence": "After Qd3 …O-O Bg5 …Bxc3+ Qxc3 …Nxe4 Qxe5, their knight on e7 is nearly trapped: only g6 is open.",
+   "kind": "line-move-static",
+   "detail": "g6 (g7g6) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 10,
+   "sentence": "…e5 earlier made room for this: their knight drops back to e7, the square the pawn left.",
+   "kind": "unresolved-move",
+   "detail": "…e5"
+  },
+  {
+   "ply": 10,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d1"
+  },
+  {
+   "ply": 10,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f1"
+  },
+  {
+   "ply": 10,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e1"
+  },
+  {
+   "ply": 11,
+   "sentence": "…Ng6 is playable, a little below …d6, and you stay a little better.",
+   "kind": "move-no-arrow",
+   "detail": "d6 (d5d6, line)"
+  },
+  {
+   "ply": 11,
+   "sentence": "Re1 takes the open e-file.",
+   "kind": "move-no-arrow",
+   "detail": "Re1 (e5e1, line)"
+  },
+  {
+   "ply": 11,
+   "sentence": "…O-O takes the king off the line, so Bb5 would no longer pin their pawn on d7.",
+   "kind": "line-move-static",
+   "detail": "Bb5 (d3b5) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 11,
+   "sentence": "…O-O is playable, a little below …d6, and the game stays about level.",
+   "kind": "move-no-arrow",
+   "detail": "d6 (d5d6, line)"
+  },
+  {
+   "ply": 11,
+   "sentence": "…c6 is about as good as …d6, and the game stays about level.",
+   "kind": "move-no-arrow",
+   "detail": "d6 (d5d6, line)"
+  },
+  {
+   "ply": 11,
+   "sentence": "Nxe5 at once would have met …Nxe4, and the pawn on e4 would simply have dropped.",
+   "kind": "line-move-static",
+   "detail": "Nxe4 (f6e4) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 11,
+   "sentence": "…d6 guards their e-pawn, which nothing guarded before; then O-O and Ne2 come.",
+   "kind": "unresolved-move",
+   "detail": "Ne2"
+  },
+  {
+   "ply": 11,
+   "sentence": "Your threats here are bxc3 and Nxe5: each wins material against a move that does not meet it.",
+   "kind": "unresolved-move",
+   "detail": "bxc3"
+  },
+  {
+   "ply": 11,
+   "sentence": "A good plan for them: …O-O puts their king in safety, …Nexd5 takes your d-pawn, then after Nxe5, …Re8 hits your knight on e5, puts a rook on the open e-file, faces your king down the file, ready for when it opens and piles on your pinned knight on e5.",
+   "kind": "unresolved-move",
+   "detail": "…Re8"
+  },
+  {
+   "ply": 11,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 11,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c7"
+  },
+  {
+   "ply": 11,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e7"
+  },
+  {
+   "ply": 11,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f6"
+  },
+  {
+   "ply": 11,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g1"
+  },
+  {
+   "ply": 11,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g2"
+  },
+  {
+   "ply": 12,
+   "sentence": "After Rb1 …O-O O-O …Bxc3 bxc3 …b6: their development plan: Bd7, Bg4 or Bb7.",
+   "kind": "unresolved-move",
+   "detail": "Bb7"
+  },
+  {
+   "ply": 12,
+   "sentence": "After Bg5 …Ng6: their plan in the best line: …Bd7 develops and offers the trade of bishops on b5, then after Bxd7+, …Qxd7 takes your bishop on d7.",
+   "kind": "unresolved-move",
+   "detail": "Bxd7+"
+  },
+  {
+   "ply": 12,
+   "sentence": "After Bg5 …Ng6: their plan in the best line: …Bd7 develops and offers the trade of bishops on b5, then after Bxd7+, …Qxd7 takes your bishop on d7.",
+   "kind": "unresolved-move",
+   "detail": "…Qxd7"
+  },
+  {
+   "ply": 12,
+   "sentence": "Then …f5 hits your pawn on e4.",
+   "kind": "unresolved-move",
+   "detail": "…f5"
+  },
+  {
+   "ply": 12,
+   "sentence": "After Bd2 …O-O: their plan in the best line: …Ng6 heads for f4, …Bxc3 takes your knight on c3, then …Nf4 brings more force toward your king, gets more active and centralises on f4.",
+   "kind": "unresolved-move",
+   "detail": "…Nf4"
+  },
+  {
+   "ply": 12,
+   "sentence": "After Bd2 …O-O: In the best line, …Nf4 swings their knight to the kingside, toward your king.",
+   "kind": "unresolved-move",
+   "detail": "…Nf4"
+  },
+  {
+   "ply": 12,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 12,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 12,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e1"
+  },
+  {
+   "ply": 12,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g1"
+  },
+  {
+   "ply": 13,
+   "sentence": "…d6 opened the diagonal of their bishop on c8: it now sees as far as h3.",
+   "kind": "unresolved-move",
+   "detail": "…d6"
+  },
+  {
+   "ply": 13,
+   "sentence": "…d6 opened the diagonal of their bishop on c8: it now sees as far as h3.",
+   "kind": "move-no-arrow",
+   "detail": "h3 (h2h3, line)"
+  },
+  {
+   "ply": 13,
+   "sentence": "After …O-O Na4 …c6 dxc6 …bxc6 a3: their development plan: Bd7, Be6, Bg4 or Bb7.",
+   "kind": "unresolved-move",
+   "detail": "Bb7"
+  },
+  {
+   "ply": 13,
+   "sentence": "Your plan on this board, starting with …Bxc3 bxc3: Nh4 brings more force toward their king, after …Ng6, Nxg6 takes their knight on g6 and hits their rook on f8, then f4 strikes at their pawn on e5.",
+   "kind": "move-no-arrow",
+   "detail": "f4 (f2f4, line)"
+  },
+  {
+   "ply": 13,
+   "sentence": "Their plan on this board, starting with …Bxc3 bxc3: …O-O puts their king in safety, …Ng6 offers the trade of knights on h4, then after Nxg6, …fxg6 takes your knight on g6.",
+   "kind": "unresolved-move",
+   "detail": "Nxg6"
+  },
+  {
+   "ply": 13,
+   "sentence": "Their plan on this board, starting with …Bxc3 bxc3: …O-O puts their king in safety, …Ng6 offers the trade of knights on h4, then after Nxg6, …fxg6 takes your knight on g6.",
+   "kind": "unresolved-move",
+   "detail": "…fxg6"
+  },
+  {
+   "ply": 13,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h7"
+  },
+  {
+   "ply": 13,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c7"
+  },
+  {
+   "ply": 13,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e8"
+  },
+  {
+   "ply": 13,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 14,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "b4c3"
+  },
+  {
+   "ply": 14,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 14,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d3"
+  },
+  {
+   "ply": 15,
+   "sentence": "Only your bishop on c1 is still at home, with a wide variety of squares to choose from: b2, a3, d2, e3 and g5.",
+   "kind": "move-no-arrow",
+   "detail": "a3 (a2a3, after)"
+  },
+  {
+   "ply": 15,
+   "sentence": "After Nh4 …Ba5 f4 …exf4 Bxf4 …O-O: your minor pieces are out and your king is safe, so the rooks go to the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Ba5"
+  },
+  {
+   "ply": 15,
+   "sentence": "After Nh4 …Ba5 f4 …exf4 Bxf4 …O-O: your minor pieces are out and your king is safe, so the rooks go to the centre.",
+   "kind": "unresolved-move",
+   "detail": "…exf4"
+  },
+  {
+   "ply": 15,
+   "sentence": "After Nh4 …Ba5 f4 …exf4 Bxf4 …O-O: your minor pieces are out and your king is safe, so the rooks go to the centre.",
+   "kind": "unresolved-move",
+   "detail": "Bxf4"
+  },
+  {
+   "ply": 15,
+   "sentence": "After …Nd7 Nh4: your plan in the best line: Qh5 aims at their pawn on f7 in front of their king and brings more force toward their king, Qg4 aims at their pawn on g7 in front of their king and drops back, then f4 strikes at their pawn on e5 and stops their pawn coming to g5.",
+   "kind": "unresolved-move",
+   "detail": "Qg4"
+  },
+  {
+   "ply": 15,
+   "sentence": "After …Nd7 Nh4: your plan in the best line: Qh5 aims at their pawn on f7 in front of their king and brings more force toward their king, Qg4 aims at their pawn on g7 in front of their king and drops back, then f4 strikes at their pawn on e5 and stops their pawn coming to g5.",
+   "kind": "move-no-arrow",
+   "detail": "f4 (f2f4, line)"
+  },
+  {
+   "ply": 15,
+   "sentence": "Your plan in the best line: Nd2 heads for c4, Nc4 gets more active and centralises on c4, then Ba3 develops.",
+   "kind": "unresolved-move",
+   "detail": "Nc4"
+  },
+  {
+   "ply": 15,
+   "sentence": "A good plan for you: Nh4 brings more force toward their king, after …Ng6, Nxg6 takes their knight on g6 and hits their rook on f8, then f4 strikes at their e-pawn.",
+   "kind": "move-no-arrow",
+   "detail": "f4 (f2f4, line)"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h7"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e8"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 16,
+   "sentence": "Nd2 first — a4 straight away would run into …a5, and the engine rates it a little worse.",
+   "kind": "line-move-static",
+   "detail": "a5 (a7a5) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 16,
+   "sentence": "…c6 is no break yet: dxc6 just takes the pawn, and nothing of theirs can take back.",
+   "kind": "move-no-arrow",
+   "detail": "c6 (c7c6, after)"
+  },
+  {
+   "ply": 16,
+   "sentence": "…c6 is no break yet: dxc6 just takes the pawn, and nothing of theirs can take back.",
+   "kind": "move-no-arrow",
+   "detail": "dxc6 (d5c6, line)"
+  },
+  {
+   "ply": 16,
+   "sentence": "A good plan for you: c4 backs your pawn on d5, then a4 stops their pawn coming to b5, their break against your c-pawn.",
+   "kind": "line-move-static",
+   "detail": "a4 (a2a4) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 16,
+   "sentence": "A good plan for you: h3 takes g4 from their bishop and is backed by your pawn on g2 against their bishop on c8.",
+   "kind": "move-no-arrow",
+   "detail": "h3 (h2h3, after)"
+  },
+  {
+   "ply": 16,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 16,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 16,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e8"
+  },
+  {
+   "ply": 17,
+   "sentence": "…Nf4 first brings their knight in, so gxh3 would be met by …Nxh3+.",
+   "kind": "unresolved-move",
+   "detail": "gxh3"
+  },
+  {
+   "ply": 17,
+   "sentence": "…Nf4 first brings their knight in, so gxh3 would be met by …Nxh3+.",
+   "kind": "unresolved-move",
+   "detail": "…Nxh3+"
+  },
+  {
+   "ply": 17,
+   "sentence": "Bg4 would pin your knight.",
+   "kind": "move-no-arrow",
+   "detail": "Bg4 (c8g4, after)"
+  },
+  {
+   "ply": 17,
+   "sentence": "After …Qe7 Kh2: your plan in the best line: Ng1 heads for e2, Ne2 develops, then Be3 develops.",
+   "kind": "unresolved-move",
+   "detail": "Ne2"
+  },
+  {
+   "ply": 17,
+   "sentence": "Your plan on this board, starting with …b6 Kh2: Be3 develops, g3 takes h4 from their knight, then after …Nc5, Bxc5 takes their knight on c5.",
+   "kind": "unresolved-move",
+   "detail": "…Nc5"
+  },
+  {
+   "ply": 17,
+   "sentence": "Your plan on this board, starting with …b6 Kh2: Be3 develops, g3 takes h4 from their knight, then after …Nc5, Bxc5 takes their knight on c5.",
+   "kind": "unresolved-move",
+   "detail": "Bxc5"
+  },
+  {
+   "ply": 17,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b2"
+  },
+  {
+   "ply": 17,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a3"
+  },
+  {
+   "ply": 17,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d1"
+  },
+  {
+   "ply": 17,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d8"
+  },
+  {
+   "ply": 17,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e8"
+  },
+  {
+   "ply": 17,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 18,
+   "sentence": "Their …O-O comes first for a reason — …Nd7 straight away would have run into your Bg5, which hits their queen on d8.",
+   "kind": "line-move-static",
+   "detail": "Bg5 (c1g5) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 18,
+   "sentence": "After c4 …b6: their plan in the best line: …Nd7 heads for c5, …Nc5 gets more active and centralises on c5, then …f5 strikes at your pawn on e4.",
+   "kind": "unresolved-move",
+   "detail": "…Nc5"
+  },
+  {
+   "ply": 18,
+   "sentence": "After Rb1 …b6: their plan in the best line: …Nd7 heads for c5, …Nc5 gets more active and centralises on c5, then …Nf4 brings more force toward your king, gets more active and centralises on f4.",
+   "kind": "unresolved-move",
+   "detail": "…Nc5"
+  },
+  {
+   "ply": 18,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e8"
+  },
+  {
+   "ply": 18,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 18,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f6"
+  },
+  {
+   "ply": 18,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c1"
+  },
+  {
+   "ply": 18,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c3"
+  },
+  {
+   "ply": 18,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g1"
+  },
+  {
+   "ply": 18,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 19,
+   "sentence": "After …Qe8 Kh2: your plan in the best line: Be3 develops, Ng1 heads for e2, then Ne2 develops.",
+   "kind": "unresolved-move",
+   "detail": "Ng1"
+  },
+  {
+   "ply": 19,
+   "sentence": "After …Qe8 Kh2: your plan in the best line: Be3 develops, Ng1 heads for e2, then Ne2 develops.",
+   "kind": "unresolved-move",
+   "detail": "Ne2"
+  },
+  {
+   "ply": 19,
+   "sentence": "…Qe8 takes the queen off the line, so Bg5 would no longer pin their knight on f6.",
+   "kind": "line-move-static",
+   "detail": "Bg5 (c1g5) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 19,
+   "sentence": "After …Nd7 Be3: their plan in the best line: …b6 opens b7 for their bishop on c8 and stops your pawn coming to c5, your break against their pawn on d6, …Nc5 gets more active and centralises on c5, then …f5 strikes at your pawn on e4.",
+   "kind": "unresolved-move",
+   "detail": "…Nc5"
+  },
+  {
+   "ply": 19,
+   "sentence": "A good plan for them: …Nd7 heads for c5, …b6 opens b7 for their bishop on c8 and stops your pawn coming to c5, your break against their d-pawn, then …Nc5 gets more active and centralises on c5.",
+   "kind": "unresolved-move",
+   "detail": "…Nc5"
+  },
+  {
+   "ply": 19,
+   "sentence": "The bishop can still go to b2, a3, d2 or e3.",
+   "kind": "move-no-arrow",
+   "detail": "a3 (a2a3, after)"
+  },
+  {
+   "ply": 19,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 19,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b5"
+  },
+  {
+   "ply": 19,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d8"
+  },
+  {
+   "ply": 19,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 19,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c1"
+  },
+  {
+   "ply": 19,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c3"
+  },
+  {
+   "ply": 20,
+   "sentence": "After Bd2 …Nd7: their plan in the best line: …Nc5 gets more active and centralises on c5, …Nf4 brings more force toward your king, gets more active and centralises on f4, then …f5 strikes at your pawn on e4.",
+   "kind": "unresolved-move",
+   "detail": "…f5"
+  },
+  {
+   "ply": 20,
+   "sentence": "After Be3 …Nd7: their plan in the best line: …Nc5 gets more active and centralises on c5, …f5 strikes at your e-pawn, then after exf5, …Bxf5 takes your f-pawn.",
+   "kind": "unresolved-move",
+   "detail": "…f5"
+  },
+  {
+   "ply": 20,
+   "sentence": "After Be3 …Nd7: their plan in the best line: …Nc5 gets more active and centralises on c5, …f5 strikes at your e-pawn, then after exf5, …Bxf5 takes your f-pawn.",
+   "kind": "unresolved-move",
+   "detail": "exf5"
+  },
+  {
+   "ply": 20,
+   "sentence": "After Be3 …Nd7: their plan in the best line: …Nc5 gets more active and centralises on c5, …f5 strikes at your e-pawn, then after exf5, …Bxf5 takes your f-pawn.",
+   "kind": "unresolved-move",
+   "detail": "…Bxf5"
+  },
+  {
+   "ply": 20,
+   "sentence": "Theirs is to attack on the kingside with …f5 and a pawn storm.",
+   "kind": "unresolved-move",
+   "detail": "…f5"
+  },
+  {
+   "ply": 20,
+   "sentence": "With their b-pawn off b7, a6 and c6 are holes; a fianchetto covers them: …Bb7 bring their bishop from c8 to b7.",
+   "kind": "move-no-arrow",
+   "detail": "a6 (a7a6, line)"
+  },
+  {
+   "ply": 20,
+   "sentence": "With their b-pawn off b7, a6 and c6 are holes; a fianchetto covers them: …Bb7 bring their bishop from c8 to b7.",
+   "kind": "line-move-static",
+   "detail": "Bb7 (c8b7) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 20,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "d8e7"
+  },
+  {
+   "ply": 20,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "d1d2"
+  },
+  {
+   "ply": 20,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c1"
+  },
+  {
+   "ply": 20,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b5"
+  },
+  {
+   "ply": 20,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 20,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 20,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 21,
+   "sentence": "After …Qe8 Kh2: their plan in the best line: …Nd7 heads for c5, …Nc5 gets more active and centralises on c5, then …Qe7 brings more force toward your king.",
+   "kind": "unresolved-move",
+   "detail": "…Nc5"
+  },
+  {
+   "ply": 21,
+   "sentence": "Their plan in the best line: …Nd7 heads for c5, …Nc5 gets more active and centralises on c5, then …f5 strikes at your pawn on e4.",
+   "kind": "unresolved-move",
+   "detail": "…Nc5"
+  },
+  {
+   "ply": 21,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c1"
+  },
+  {
+   "ply": 21,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d8"
+  },
+  {
+   "ply": 21,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 21,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 21,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f6"
+  },
+  {
+   "ply": 22,
+   "sentence": "If Rb1, it hits their pawn on b6 but threatens nothing serious, so they have time for …h6.",
+   "kind": "line-move-static",
+   "detail": "h6 (h7h6) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 22,
+   "sentence": "After Re1 …Nd7: your plan in the best line: g3 takes h4 from their knight, after …Nc5, Bxc5 takes their knight on c5, then h4 is backed by your pawn on g3 against their queen on e7.",
+   "kind": "move-no-arrow",
+   "detail": "h4 (h3h4, line)"
+  },
+  {
+   "ply": 22,
+   "sentence": "Their plan on this board, starting with Kh2 …Nd7: …Nc5 gets more active and centralises on c5, …f5 strikes at your pawn on e4, then after Bxc5, …bxc5 takes your bishop on c5.",
+   "kind": "unresolved-move",
+   "detail": "…f5"
+  },
+  {
+   "ply": 22,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "d1d2"
+  },
+  {
+   "ply": 22,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "a1e1"
+  },
+  {
+   "ply": 22,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f7f5"
+  },
+  {
+   "ply": 22,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d8"
+  },
+  {
+   "ply": 22,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g1"
+  },
+  {
+   "ply": 22,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f1"
+  },
+  {
+   "ply": 22,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 22,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 22,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f6"
+  },
+  {
+   "ply": 23,
+   "sentence": "After …Rb8 Rb1: your plan in the best line: Ng1 heads for e2, Ne2 develops, then after …f5, exf5 takes their pawn on f5 and hits their knight on g6.",
+   "kind": "unresolved-move",
+   "detail": "Ne2"
+  },
+  {
+   "ply": 23,
+   "sentence": "After …Rb8 Rb1: your plan in the best line: Ng1 heads for e2, Ne2 develops, then after …f5, exf5 takes their pawn on f5 and hits their knight on g6.",
+   "kind": "unresolved-move",
+   "detail": "…f5"
+  },
+  {
+   "ply": 23,
+   "sentence": "After …Rb8 Rb1: your plan in the best line: Ng1 heads for e2, Ne2 develops, then after …f5, exf5 takes their pawn on f5 and hits their knight on g6.",
+   "kind": "unresolved-move",
+   "detail": "exf5"
+  },
+  {
+   "ply": 23,
+   "sentence": "…h6 is about as good as …Nd7, and the game stays about level.",
+   "kind": "move-no-arrow",
+   "detail": "h6 (h7h6, after)"
+  },
+  {
+   "ply": 23,
+   "sentence": "If they play …f5 to hit your bishop, it drops back to d3, aimed at their king on g8.",
+   "kind": "unresolved-move",
+   "detail": "…f5"
+  },
+  {
+   "ply": 23,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a8"
+  },
+  {
+   "ply": 23,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g3"
+  },
+  {
+   "ply": 23,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g4"
+  },
+  {
+   "ply": 23,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h4"
+  },
+  {
+   "ply": 23,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f1"
+  },
+  {
+   "ply": 23,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h7"
+  },
+  {
+   "ply": 23,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 24,
+   "sentence": "After …Nh5 g3: their plan in the best line: …Nf6 gets more active, …Nd7 heads for c5, then after f4, …exf4 takes your pawn on f4 and hits your bishop on e3.",
+   "kind": "unresolved-move",
+   "detail": "…exf4"
+  },
+  {
+   "ply": 24,
+   "sentence": "a4 is about as good as g3, and the game stays about level.",
+   "kind": "move-no-arrow",
+   "detail": "a4 (a2a4, after)"
+  },
+  {
+   "ply": 24,
+   "sentence": "Their plan on this board, starting with g3 …Nf6: …Nd7 heads for c5, after f4, …exf4 takes your f-pawn and hits your bishop on e3, then …Nc5 gets more active and centralises on c5.",
+   "kind": "unresolved-move",
+   "detail": "…exf4"
+  },
+  {
+   "ply": 24,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 24,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 24,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f5"
+  },
+  {
+   "ply": 24,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 24,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f1"
+  },
+  {
+   "ply": 24,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g2"
+  },
+  {
+   "ply": 24,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b5"
+  },
+  {
+   "ply": 24,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 25,
+   "sentence": "a4 at once would have met …a5, and the engine rates it about a pawn worse.",
+   "kind": "line-move-static",
+   "detail": "a5 (a7a5) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 25,
+   "sentence": "You played g3 — it takes h4 and f4 from their knight on g6, which has only h8 left, and f4 from their knight on h5, which has only f6 left.",
+   "kind": "move-no-arrow",
+   "detail": "f6 (f7f6, after)"
+  },
+  {
+   "ply": 25,
+   "sentence": "Look at the squares their knight on h5 can still use: only f6 and f4.",
+   "kind": "move-no-arrow",
+   "detail": "f6 (f7f6, after)"
+  },
+  {
+   "ply": 25,
+   "sentence": "Their plan on this board, starting with …Nf6 Qe2: …h6 takes g5 from your bishop and is backed by their pawn on g7 against your bishop on e3, …Nh7 heads for f6, then after Qh5, …Nf6 hits your queen on h5, brings more force toward your king and gets more active.",
+   "kind": "unresolved-move",
+   "detail": "…Nh7"
+  },
+  {
+   "ply": 25,
+   "sentence": "Their plan on this board, starting with …Nf6 Qe2: …h6 takes g5 from your bishop and is backed by their pawn on g7 against your bishop on e3, …Nh7 heads for f6, then after Qh5, …Nf6 hits your queen on h5, brings more force toward your king and gets more active.",
+   "kind": "unresolved-move",
+   "detail": "Qh5"
+  },
+  {
+   "ply": 25,
+   "sentence": "In the best line, Qh5 swings your queen to the kingside, toward their king.",
+   "kind": "unresolved-move",
+   "detail": "Qh5"
+  },
+  {
+   "ply": 25,
+   "sentence": "If they take, a file opens on the kingside for your rooks whichever way you take back: the f-file after Bxf4, the g-file after gxf4 or the f-file after Rxf4.",
+   "kind": "unresolved-move",
+   "detail": "Bxf4"
+  },
+  {
+   "ply": 25,
+   "sentence": "If they take, a file opens on the kingside for your rooks whichever way you take back: the f-file after Bxf4, the g-file after gxf4 or the f-file after Rxf4.",
+   "kind": "unresolved-move",
+   "detail": "gxf4"
+  },
+  {
+   "ply": 25,
+   "sentence": "If they take, a file opens on the kingside for your rooks whichever way you take back: the f-file after Bxf4, the g-file after gxf4 or the f-file after Rxf4.",
+   "kind": "unresolved-move",
+   "detail": "Rxf4"
+  },
+  {
+   "ply": 25,
+   "sentence": "If fxe5, they take back with the d-pawn.",
+   "kind": "unresolved-move",
+   "detail": "fxe5"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c7"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b5"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c8"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 26,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 26,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c8"
+  },
+  {
+   "ply": 26,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 26,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b5"
+  },
+  {
+   "ply": 26,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 26,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 26,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 27,
+   "sentence": "After Ng1 …Nd7: their plan in the best line: …Nc5 gets more active and centralises on c5, …f6 backs their pawn on e5 and takes g5 from your bishop, then …Bd7 develops.",
+   "kind": "unresolved-move",
+   "detail": "…f6"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "d1h5"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f7f6"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "a1e1"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g6"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e3"
+  },
+  {
+   "ply": 28,
+   "sentence": "After f4 …exf4 gxf4 …Nc5 Bxc5 …bxc5 Qf3: their plan in the best line: …Qh4 aims at your pawn on h3 in front of your king, brings more force toward your king and adds pressure on your h-pawn, …f6 stops your pawn coming to e5, your break against their pawn on d6, then …Qh6 drops back.",
+   "kind": "unresolved-move",
+   "detail": "…Qh6"
+  },
+  {
+   "ply": 28,
+   "sentence": "The line opens with …exf4 gxf4 and then …f5: if you take with exf5, …Qxe3 takes the bishop, but fxg6 takes their knight on g6 in return, so it comes to a trade of pieces and not a lost bishop.",
+   "kind": "move-no-arrow",
+   "detail": "Qxe3 (e7e3, line)"
+  },
+  {
+   "ply": 28,
+   "sentence": "The line opens with …exf4 gxf4 and then …f5: if you take with exf5, …Qxe3 takes the bishop, but fxg6 takes their knight on g6 in return, so it comes to a trade of pieces and not a lost bishop.",
+   "kind": "move-no-arrow",
+   "detail": "fxg6 (f5g6, line)"
+  },
+  {
+   "ply": 28,
+   "sentence": "Their threats here are …exf4 and …Nc5: each wins material against a move that does not meet it.",
+   "kind": "unresolved-move",
+   "detail": "…exf4"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d1"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c8"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a8"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h2"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 29,
+   "sentence": "…f6 prepares …g5, which hits your h-pawn.",
+   "kind": "unresolved-move",
+   "detail": "…g5"
+  },
+  {
+   "ply": 29,
+   "sentence": "…b5 comes first: after …g5, your h-pawn steps on to h5 and …g5 hits nothing.",
+   "kind": "unresolved-move",
+   "detail": "…g5"
+  },
+  {
+   "ply": 29,
+   "sentence": "…b5 comes first: after …g5, your h-pawn steps on to h5 and …g5 hits nothing.",
+   "kind": "unresolved-move",
+   "detail": "…g5"
+  },
+  {
+   "ply": 29,
+   "sentence": "…h6 prepares …g5, which hits your h-pawn.",
+   "kind": "unresolved-move",
+   "detail": "…g5"
+  },
+  {
+   "ply": 29,
+   "sentence": "…Qxh4+ is a check at the king, yet gxh4 simply removes the queen.",
+   "kind": "move-no-arrow",
+   "detail": "gxh4 (g3h4, line)"
+  },
+  {
+   "ply": 29,
+   "sentence": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan.",
+   "kind": "move-no-arrow",
+   "detail": "h5 (h7h5, after)"
+  },
+  {
+   "ply": 29,
+   "sentence": "After …f6 f3: their plan in the best line: …Nc5 gets more active and centralises on c5, …f5 strikes at your pawn on e4, then after exf5, …Bxf5 takes your f-pawn.",
+   "kind": "unresolved-move",
+   "detail": "…Bxf5"
+  },
+  {
+   "ply": 29,
+   "sentence": "After …Nh8 Qd2: their plan in the best line: …Nc5 gets more active and centralises on c5, …h6 takes g5 from your bishop and is backed by their pawn on g7 against your bishop on e3, then after Bxc5, …bxc5 takes your bishop on c5.",
+   "kind": "unresolved-move",
+   "detail": "Bxc5"
+  },
+  {
+   "ply": 29,
+   "sentence": "After …Nh8 Qd2: their plan in the best line: …Nc5 gets more active and centralises on c5, …h6 takes g5 from your bishop and is backed by their pawn on g7 against your bishop on e3, then after Bxc5, …bxc5 takes your bishop on c5.",
+   "kind": "unresolved-move",
+   "detail": "…bxc5"
+  },
+  {
+   "ply": 29,
+   "sentence": "After …Nh8 Qd2: their development plan: Bb7 or Ba6 and Ng6.",
+   "kind": "unresolved-move",
+   "detail": "Ng6"
+  },
+  {
+   "ply": 29,
+   "sentence": "After …h6 f3: your plan in the best line: h5 hits their knight on g6, then after …Nxd3, cxd3 takes their knight on d3.",
+   "kind": "unresolved-move",
+   "detail": "…Nxd3"
+  },
+  {
+   "ply": 29,
+   "sentence": "After …h6 f3: your plan in the best line: h5 hits their knight on g6, then after …Nxd3, cxd3 takes their knight on d3.",
+   "kind": "unresolved-move",
+   "detail": "cxd3"
+  },
+  {
+   "ply": 29,
+   "sentence": "After …h6 f3: their plan in the best line: …Nc5 gets more active and centralises on c5, …Nxd3 takes your bishop on d3, then after cxd3, …Nf4 brings more force toward your king, gets more active and centralises on f4.",
+   "kind": "unresolved-move",
+   "detail": "…Nxd3"
+  },
+  {
+   "ply": 29,
+   "sentence": "After …h6 f3: their plan in the best line: …Nc5 gets more active and centralises on c5, …Nxd3 takes your bishop on d3, then after cxd3, …Nf4 brings more force toward your king, gets more active and centralises on f4.",
+   "kind": "unresolved-move",
+   "detail": "cxd3"
+  },
+  {
+   "ply": 29,
+   "sentence": "A good plan for you: f3 backs your e-pawn, then after …Nxd3, cxd3 takes their knight on d3.",
+   "kind": "unresolved-move",
+   "detail": "…Nxd3"
+  },
+  {
+   "ply": 29,
+   "sentence": "A good plan for you: f3 backs your e-pawn, then after …Nxd3, cxd3 takes their knight on d3.",
+   "kind": "unresolved-move",
+   "detail": "cxd3"
+  },
+  {
+   "ply": 29,
+   "sentence": "A good plan for them: …Nf4 brings more force toward your king, gets more active and centralises on f4, …Nxd3 takes your bishop, then …f5 strikes at your e-pawn.",
+   "kind": "unresolved-move",
+   "detail": "…Nxd3"
+  },
+  {
+   "ply": 29,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 29,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h7"
+  },
+  {
+   "ply": 29,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 29,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d1"
+  },
+  {
+   "ply": 29,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 29,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b6"
+  },
+  {
+   "ply": 29,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 30,
+   "sentence": "Bxc5 is about as good as h5, and the game stays about level.",
+   "kind": "move-no-arrow",
+   "detail": "h5 (h7h5, line)"
+  },
+  {
+   "ply": 30,
+   "sentence": "Nh3 is playable, a little below h5, and they stay a little better.",
+   "kind": "move-no-arrow",
+   "detail": "h5 (h7h5, line)"
+  },
+  {
+   "ply": 30,
+   "sentence": "…h6 is playable, a little below …Nc5, and the game stays about level.",
+   "kind": "move-no-arrow",
+   "detail": "h6 (h7h6, after)"
+  },
+  {
+   "ply": 30,
+   "sentence": "f3 is about as good as h5, and the game stays about level.",
+   "kind": "move-no-arrow",
+   "detail": "h5 (h7h5, line)"
+  },
+  {
+   "ply": 30,
+   "sentence": "Their …Nc5 comes first for a reason — …Nh8 straight away would have run into your Qd2, and the engine rates it a little worse.",
+   "kind": "line-move-static",
+   "detail": "Qd2 (d1d2) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 30,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g1"
+  },
+  {
+   "ply": 30,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h7"
+  },
+  {
+   "ply": 30,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 30,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 30,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h4"
+  },
+  {
+   "ply": 31,
+   "sentence": "…g6 hits your pawn on h5.",
+   "kind": "move-no-arrow",
+   "detail": "g6 (g7g6, line)"
+  },
+  {
+   "ply": 31,
+   "sentence": "That makes it a target to surround and win: …Qe8, …Qf6 or …Rf6 adds another attacker.",
+   "kind": "unresolved-move",
+   "detail": "…Rf6"
+  },
+  {
+   "ply": 31,
+   "sentence": "Your threats here are cxd3, Bxc5 and hxg6: each wins material against a move that does not meet it.",
+   "kind": "unresolved-move",
+   "detail": "cxd3"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g3"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e3"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b6"
+  },
+  {
+   "ply": 32,
+   "sentence": "If Re1 …Nfxd3, taking back with Qxd3 drops your queen on d3 to …Nxd3.",
+   "kind": "move-no-arrow",
+   "detail": "Qxd3 (d1d3, line)"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g7"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f1"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d4"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g1"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b5"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 33,
+   "sentence": "After …bxc5 gxf4 …Qh4+ Kg2 …exf4 Re1: their plan in the best line: …Re8 puts a rook on the half-open e-file, …g5 backs their pawn on f4, then after hxg6, …hxg6 takes your pawn on g6.",
+   "kind": "move-no-arrow",
+   "detail": "g5 (g7g5, after)"
+  },
+  {
+   "ply": 33,
+   "sentence": "After …bxc5 gxf4 …Qh4+ Kg2 …exf4 Re1: their plan in the best line: …Re8 puts a rook on the half-open e-file, …g5 backs their pawn on f4, then after hxg6, …hxg6 takes your pawn on g6.",
+   "kind": "move-no-arrow",
+   "detail": "hxg6 (h5g6, line)"
+  },
+  {
+   "ply": 33,
+   "sentence": "After …bxc5 gxf4 …Qh4+ Kg2 …exf4 Re1: their plan in the best line: …Re8 puts a rook on the half-open e-file, …g5 backs their pawn on f4, then after hxg6, …hxg6 takes your pawn on g6.",
+   "kind": "move-no-arrow",
+   "detail": "hxg6 (h7g6, line)"
+  },
+  {
+   "ply": 33,
+   "sentence": "After …Qg5 Be3 …Bg4 Nh3 …Qxh5 Qxg4, their knight on f4 is nearly trapped: only g6 is open.",
+   "kind": "move-no-arrow",
+   "detail": "g6 (g7g6, line)"
+  },
+  {
+   "ply": 33,
+   "sentence": "After …f5 Bb4: their plan in the best line: …Qg5 aims at your pawn on g3 in front of your king and brings more force toward your king, …fxe4 takes your pawn on e4 and hits your bishop on d3, then …a5 takes b4 from your bishop.",
+   "kind": "unresolved-move",
+   "detail": "…fxe4"
+  },
+  {
+   "ply": 33,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b6"
+  },
+  {
+   "ply": 33,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 33,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 33,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e5"
+  },
+  {
+   "ply": 34,
+   "sentence": "The answer is …Nxe2, and the engine rates Be2 about two pawns worse.",
+   "kind": "unresolved-move",
+   "detail": "…Nxe2"
+  },
+  {
+   "ply": 34,
+   "sentence": "After Rb1 …Nxd3 cxd3 …f5 exf5 …Bxf5 f3 …g6 hxg6 …Rf6: …c6 is no break here: dxc6 just takes the pawn, and nothing of theirs can take back.",
+   "kind": "move-no-arrow",
+   "detail": "c6 (c7c6, line)"
+  },
+  {
+   "ply": 34,
+   "sentence": "After Rb1 …Nxd3 cxd3 …f5 exf5 …Bxf5 f3 …g6 hxg6 …Rf6: …c6 is no break here: dxc6 just takes the pawn, and nothing of theirs can take back.",
+   "kind": "move-no-arrow",
+   "detail": "dxc6 (d5c6, line)"
+  },
+  {
+   "ply": 34,
+   "sentence": "Then cxd6.",
+   "kind": "unresolved-move",
+   "detail": "cxd6"
+  },
+  {
+   "ply": 34,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 34,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g4"
+  },
+  {
+   "ply": 34,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 34,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 34,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g3"
+  },
+  {
+   "ply": 35,
+   "sentence": "After …exf4 Nf3: their plan in the best line: …g5 backs their pawn on f4 and takes h4 from your knight, after hxg6, …hxg6 takes your pawn on g6, then …Bg4 develops.",
+   "kind": "move-no-arrow",
+   "detail": "g5 (g7g5, line)"
+  },
+  {
+   "ply": 35,
+   "sentence": "After …exf4 Nf3: their plan in the best line: …g5 backs their pawn on f4 and takes h4 from your knight, after hxg6, …hxg6 takes your pawn on g6, then …Bg4 develops.",
+   "kind": "move-no-arrow",
+   "detail": "hxg6 (h5g6, line)"
+  },
+  {
+   "ply": 35,
+   "sentence": "After …exf4 Nf3: their plan in the best line: …g5 backs their pawn on f4 and takes h4 from your knight, after hxg6, …hxg6 takes your pawn on g6, then …Bg4 develops.",
+   "kind": "move-no-arrow",
+   "detail": "hxg6 (h7g6, line)"
+  },
+  {
+   "ply": 35,
+   "sentence": "After …exf4 Nf3: their plan in the best line: …g5 backs their pawn on f4 and takes h4 from your knight, after hxg6, …hxg6 takes your pawn on g6, then …Bg4 develops.",
+   "kind": "move-no-arrow",
+   "detail": "Bg4 (c8g4, line)"
+  },
+  {
+   "ply": 35,
+   "sentence": "After …exf4 Nf3 …g5 hxg6 …hxg6 Rh1: the h-file is already open toward their king on g8, with your rook on h1: no pawn storm is needed to get at it.",
+   "kind": "move-no-arrow",
+   "detail": "g5 (g7g5, line)"
+  },
+  {
+   "ply": 35,
+   "sentence": "After …exf4 Nf3 …g5 hxg6 …hxg6 Rh1: the h-file is already open toward their king on g8, with your rook on h1: no pawn storm is needed to get at it.",
+   "kind": "move-no-arrow",
+   "detail": "hxg6 (h5g6, line)"
+  },
+  {
+   "ply": 35,
+   "sentence": "After …exf4 Nf3 …g5 hxg6 …hxg6 Rh1: the h-file is already open toward their king on g8, with your rook on h1: no pawn storm is needed to get at it.",
+   "kind": "move-no-arrow",
+   "detail": "hxg6 (h7g6, line)"
+  },
+  {
+   "ply": 35,
+   "sentence": "After …exf4 Nf3 …g5 hxg6 …hxg6 Rh1: the h-file is already open toward their king on g8, with your rook on h1: no pawn storm is needed to get at it.",
+   "kind": "move-no-arrow",
+   "detail": "Rh1 (f1h1, line)"
+  },
+  {
+   "ply": 35,
+   "sentence": "…Kh8 takes the king off the line, so Qg4 would no longer pin their pawn on g7.",
+   "kind": "line-move-static",
+   "detail": "Qg4 (d1g4) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 35,
+   "sentence": "After Qf3 …f5: In the best line, …Rg5 swings their rook to the kingside, toward your king.",
+   "kind": "unresolved-move",
+   "detail": "…Rg5"
+  },
+  {
+   "ply": 35,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g3f4"
+  },
+  {
+   "ply": 35,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e5"
+  },
+  {
+   "ply": 35,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e7"
+  },
+  {
+   "ply": 35,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 35,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 35,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d1"
+  },
+  {
+   "ply": 35,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 35,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 35,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h2"
+  },
+  {
+   "ply": 35,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 35,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e8"
+  },
+  {
+   "ply": 36,
+   "sentence": "Their …Qh4+ comes first for a reason — …exf4 straight away would have run into your Nf3, and the engine rates it about a pawn worse.",
+   "kind": "unresolved-move",
+   "detail": "Nf3"
+  },
+  {
+   "ply": 36,
+   "sentence": "Their threats here are …Qxh3+ and …exf4: each wins material against a move that does not meet it.",
+   "kind": "unresolved-move",
+   "detail": "…Qxh3+"
+  },
+  {
+   "ply": 36,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f4f5"
+  },
+  {
+   "ply": 36,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e4"
+  },
+  {
+   "ply": 36,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 36,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 36,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e5"
+  },
+  {
+   "ply": 36,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 36,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 36,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 36,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 37,
+   "sentence": "After …g6 f3 …exf4 Qe1 …Qxh5 Rf2: In the best line, Rg2 swings your rook to the kingside, toward their king.",
+   "kind": "unresolved-move",
+   "detail": "Rg2"
+  },
+  {
+   "ply": 37,
+   "sentence": "The answer is …Qxh3+, and the engine rates Nh3 far worse.",
+   "kind": "unresolved-move",
+   "detail": "…Qxh3+"
+  },
+  {
+   "ply": 37,
+   "sentence": "After …Kh8 f5: In the best line, Rh1 swings your rook to the kingside, toward their king.",
+   "kind": "unresolved-move",
+   "detail": "Rh1"
+  },
+  {
+   "ply": 37,
+   "sentence": "…Qh1+ is a check at the king, yet Kxh1 simply removes the queen.",
+   "kind": "move-no-arrow",
+   "detail": "Kxh1 (g2h1, line)"
+  },
+  {
+   "ply": 37,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g4"
+  },
+  {
+   "ply": 37,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g1"
+  },
+  {
+   "ply": 37,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h2"
+  },
+  {
+   "ply": 37,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 37,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 37,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 37,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 37,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 37,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h6"
+  },
+  {
+   "ply": 38,
+   "sentence": "The answer is exf5, and the engine rates …f5 about two pawns worse.",
+   "kind": "unresolved-move",
+   "detail": "exf5"
+  },
+  {
+   "ply": 38,
+   "sentence": "The answer is exf5, and the engine rates …f5 about two pawns worse.",
+   "kind": "line-move-static",
+   "detail": "f5 (f7f5) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 38,
+   "sentence": "After f3 …Bh3+: In the best line, …Qg3+ swings their queen to the kingside, toward your king.",
+   "kind": "line-move-static",
+   "detail": "Qg3+ (h4g3) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 38,
+   "sentence": "Blocking fails too: Qg4 puts a piece on g4, which is attacked twice and Qg3 puts a piece on g3, which is attacked twice.",
+   "kind": "line-move-static",
+   "detail": "Qg3+ (h4g3) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 38,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g2h2"
+  },
+  {
+   "ply": 38,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 39,
+   "sentence": "After …g5 Be2: your plan in the best line: e5 strikes at their pawn on d6, Qh3 offers the trade of queens on h4, then after …Qxh3+, Kxh3 takes their queen on h3.",
+   "kind": "unresolved-move",
+   "detail": "Kxh3"
+  },
+  {
+   "ply": 39,
+   "sentence": "",
+   "kind": "arrow-unnamed",
+   "detail": "f2f3"
+  },
+  {
+   "ply": 39,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 39,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 39,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g7"
+  },
+  {
+   "ply": 39,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d3"
+  },
+  {
+   "ply": 40,
+   "sentence": "…Bd7 and …Rf5 come first and add an attacker; win it back later.",
+   "kind": "unresolved-move",
+   "detail": "…Rf5"
+  },
+  {
+   "ply": 40,
+   "sentence": "That makes it a target to surround and win: Nc3 brings a knight onto it.",
+   "kind": "move-no-arrow",
+   "detail": "Nc3 (e2c3, line)"
+  },
+  {
+   "ply": 40,
+   "sentence": "After e5 …dxe5: their …dxe5 changes the plan: their pawn on c5 has no pawn left that can guard it, so it is a new target.",
+   "kind": "unresolved-move",
+   "detail": "…dxe5"
+  },
+  {
+   "ply": 40,
+   "sentence": "After e5 …dxe5 Qh3 …Qg5+ Kh1: their plan in the best line: …e4 hits your bishop on d3, takes f3 from your knight and is backed by their f-pawn against your bishop, …f3 takes e2 from your bishop and is backed by their e-pawn against your queen on h3, then after Nxf3, …exf3 takes your knight on f3.",
+   "kind": "move-no-arrow",
+   "detail": "f3 (f2f3, line)"
+  },
+  {
+   "ply": 40,
+   "sentence": "After e5 …dxe5 Qh3 …Qg5+ Kh1: their plan in the best line: …e4 hits your bishop on d3, takes f3 from your knight and is backed by their f-pawn against your bishop, …f3 takes e2 from your bishop and is backed by their e-pawn against your queen on h3, then after Nxf3, …exf3 takes your knight on f3.",
+   "kind": "unresolved-move",
+   "detail": "Nxf3"
+  },
+  {
+   "ply": 40,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c7"
+  },
+  {
+   "ply": 40,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g7"
+  },
+  {
+   "ply": 40,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 41,
+   "sentence": "After …Qg5+ Kh2: your plan in the best line: Nh3 develops and hits their queen on g5, Rg1 aims at their pawn on g7 in front of their king, puts a rook on the half-open g-file and brings more force toward their king, then after …Bxf5, Bxf5 takes their bishop on f5.",
+   "kind": "unresolved-move",
+   "detail": "Rg1"
+  },
+  {
+   "ply": 41,
+   "sentence": "After …Qg5+ Kh2 …Bxf5 Nh3: their plan in the best line: …Qh4 faces your king on h2 down the file, ready for when it opens and piles on your pinned knight on h3, …Rae8 puts a rook on the open e-file, then after Bxf5, …Rxf5 takes your bishop on f5.",
+   "kind": "unresolved-move",
+   "detail": "…Rae8"
+  },
+  {
+   "ply": 41,
+   "sentence": "The next best, e5, gives up about two pawns.",
+   "kind": "move-no-arrow",
+   "detail": "e5 (e4e5, before)"
+  },
+  {
+   "ply": 41,
+   "sentence": "…Qxf2+ is a check at the king, yet Rxf2 simply removes the queen.",
+   "kind": "move-no-arrow",
+   "detail": "Rxf2 (f1f2, line)"
+  },
+  {
+   "ply": 41,
+   "sentence": "…Qg3+ is a check at the king, yet fxg3 simply removes the queen.",
+   "kind": "move-no-arrow",
+   "detail": "fxg3 (f2g3, line)"
+  },
+  {
+   "ply": 41,
+   "sentence": "Their threats here are …dxe5 and …Bxf5: each wins material against a move that does not meet it.",
+   "kind": "unresolved-move",
+   "detail": "…dxe5"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "a8e8"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e8e5"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h4f6"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e1e5"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h7"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c3"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g2"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f6"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a8"
+  },
+  {
+   "ply": 42,
+   "sentence": "…g6 is a clear step down from …Bxf5, and you stay winning.",
+   "kind": "move-no-arrow",
+   "detail": "g6 (g7g6, after)"
+  },
+  {
+   "ply": 42,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c8"
+  },
+  {
+   "ply": 42,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f1"
+  },
+  {
+   "ply": 42,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 42,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g7"
+  },
+  {
+   "ply": 42,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 42,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c3"
+  },
+  {
+   "ply": 42,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 42,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 43,
+   "sentence": "…Re8 and …Ree5 come first and add an attacker; win it back later.",
+   "kind": "unresolved-move",
+   "detail": "…Re8"
+  },
+  {
+   "ply": 43,
+   "sentence": "…Re8 and …Ree5 come first and add an attacker; win it back later.",
+   "kind": "unresolved-move",
+   "detail": "…Ree5"
+  },
+  {
+   "ply": 43,
+   "sentence": "Rce1 and Rg1 put your rooks on the open e-file and half-open g-file instead.",
+   "kind": "unresolved-move",
+   "detail": "Rce1"
+  },
+  {
+   "ply": 43,
+   "sentence": "Rce1 and Rg1 put your rooks on the open e-file and half-open g-file instead.",
+   "kind": "unresolved-move",
+   "detail": "Rg1"
+  },
+  {
+   "ply": 43,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 43,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a8"
+  },
+  {
+   "ply": 43,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 43,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 43,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 43,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c3"
+  },
+  {
+   "ply": 43,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g2"
+  },
+  {
+   "ply": 43,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a6"
+  },
+  {
+   "ply": 44,
+   "sentence": "If Rfb1 …Rxh5, taking back with Qxh5 drops your queen on h5 to …Qxh5.",
+   "kind": "move-no-arrow",
+   "detail": "Qxh5 (f3h5, line)"
+  },
+  {
+   "ply": 44,
+   "sentence": "If Rfb1 …Rxh5, taking back with Qxh5 drops your queen on h5 to …Qxh5.",
+   "kind": "line-move-static",
+   "detail": "Qxh5 (h4h5) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 44,
+   "sentence": "…Qh3+ is a check at the king, yet Bxh3 simply removes the queen.",
+   "kind": "unresolved-move",
+   "detail": "Bxh3"
+  },
+  {
+   "ply": 44,
+   "sentence": "Their threats here are …Rxh5 and …f3+: each wins material against a move that does not meet it.",
+   "kind": "unresolved-move",
+   "detail": "…f3+"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e8e5"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f1g1"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h4f6"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e1e5"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f6e5"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h7h6"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c3"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a6"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 44,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g7"
+  },
+  {
+   "ply": 45,
+   "sentence": "After …Raf8 Rae1: their plan in the best line: …h6 takes g5 from your knight, …Rxh5 takes your pawn on h5, then …Rff5 heads for g5.",
+   "kind": "unresolved-move",
+   "detail": "…Rff5"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f3f4"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g3"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f4"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g4"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a8"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a6"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g7"
+  },
+  {
+   "ply": 46,
+   "sentence": "A good plan for them: …Rf8 brings more force toward your king and faces your queen on f3 down the file, ready for when it opens, …Rff5 heads for e5, then after Re8+, …Kf7 hits your rook on e8.",
+   "kind": "unresolved-move",
+   "detail": "…Rff5"
+  },
+  {
+   "ply": 46,
+   "sentence": "Your plan on this board, starting with Kh2 …Re8: Rg1 aims at their pawn on g7 in front of their king, puts a rook on the half-open g-file and brings more force toward their king, Rg4 hits their queen on h4, then Rag1 puts a rook on the half-open g-file, faces their king on g8 down the file, ready for when it opens and adds pressure on their g-pawn.",
+   "kind": "unresolved-move",
+   "detail": "Rg4"
+  },
+  {
+   "ply": 46,
+   "sentence": "Your plan on this board, starting with Kh2 …Re8: Rg1 aims at their pawn on g7 in front of their king, puts a rook on the half-open g-file and brings more force toward their king, Rg4 hits their queen on h4, then Rag1 puts a rook on the half-open g-file, faces their king on g8 down the file, ready for when it opens and adds pressure on their g-pawn.",
+   "kind": "unresolved-move",
+   "detail": "Rag1"
+  },
+  {
+   "ply": 46,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a8"
+  },
+  {
+   "ply": 47,
+   "sentence": "Rh1 first — Rae1 straight away would have run into …g5, and the engine rates it about 2 pawns worse.",
+   "kind": "line-move-static",
+   "detail": "g5 (g7g5) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 47,
+   "sentence": "If …Rb8 Nxf4, taking back with …Qxf4 drops their queen on f4 to Qxf4.",
+   "kind": "move-no-arrow",
+   "detail": "Qxf4 (h4f4, line)"
+  },
+  {
+   "ply": 47,
+   "sentence": "If …Rb8 Nxf4, taking back with …Qxf4 drops their queen on f4 to Qxf4.",
+   "kind": "line-move-static",
+   "detail": "Qxf4 (f3f4) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 47,
+   "sentence": "Their plan on this board, starting with …Rf8 Rae1 …Rff5 Re8+ …Kf7: …Re5 puts a rook on the open e-file, adds pressure on your rook on e8 and offers the trade of rooks on e8, then after R1xe5, …dxe5 takes your rook on e5.",
+   "kind": "unresolved-move",
+   "detail": "R1xe5"
+  },
+  {
+   "ply": 47,
+   "sentence": "…Rf8 and …Rff5 come first and add an attacker; win it back later.",
+   "kind": "unresolved-move",
+   "detail": "…Rff5"
+  },
+  {
+   "ply": 47,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 47,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g7"
+  },
+  {
+   "ply": 47,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a8"
+  },
+  {
+   "ply": 47,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h5"
+  },
+  {
+   "ply": 47,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g2"
+  },
+  {
+   "ply": 48,
+   "sentence": "After Kf1 …Re5: your plan in the best line: Re1 puts a rook on the open e-file and offers the trade of rooks on e5, Rxe5 takes their rook on e5, then Qe2 offers the trade of queens on e5.",
+   "kind": "unresolved-move",
+   "detail": "Rxe5"
+  },
+  {
+   "ply": 48,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 48,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h4"
+  },
+  {
+   "ply": 48,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 48,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 48,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h5"
+  },
+  {
+   "ply": 49,
+   "sentence": "After …g6 Rhg1: their plan in the best line: …Rff5 heads for e5, …Re5 puts a rook on the open e-file and offers the trade of rooks on e1, then after Rxe5, …dxe5 takes your rook on e5.",
+   "kind": "unresolved-move",
+   "detail": "…dxe5"
+  },
+  {
+   "ply": 49,
+   "sentence": "…a5 is about as good as …Rff5, and you stay clearly better.",
+   "kind": "move-no-arrow",
+   "detail": "a5 (a7a5, after)"
+  },
+  {
+   "ply": 49,
+   "sentence": "Their plan on this board, starting with …Rff5 Re8+: …Kf7 hits your rook on e8, …Re5 puts a rook on the open e-file, adds pressure on your rook on e8 and offers the trade of rooks on e8, then after R1xe5, …dxe5 takes your rook on e5.",
+   "kind": "move-no-arrow",
+   "detail": "Re5 (e8e5, line)"
+  },
+  {
+   "ply": 49,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "a1e1"
+  },
+  {
+   "ply": 49,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 49,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 50,
+   "sentence": "After …h6 Kf1: their plan in the best line: …Rb8 puts a rook on the open b-file, …Rf8 brings more force toward your king and faces your queen on f3 down the file, ready for when it opens, then …Rhf5 faces your queen down the file, ready for when it opens.",
+   "kind": "unresolved-move",
+   "detail": "…Rf8"
+  },
+  {
+   "ply": 50,
+   "sentence": "If Re6, it hits their pawn on d6 and their h-pawn but threatens nothing serious, so they have time for …Rff5.",
+   "kind": "line-move-static",
+   "detail": "Rff5 (f8f5) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 50,
+   "sentence": "…h6 pushes the passed pawn and takes g5 from your knight, then …h5 pushes the passed pawn: a fair plan.",
+   "kind": "unresolved-move",
+   "detail": "…h5"
+  },
+  {
+   "ply": 50,
+   "sentence": "After Kh2 …Rhf5: your plan in the best line: Rhg1 aims at their g-pawn in front of their king, puts a rook on the half-open g-file and brings more force toward their king, Re7 brings more force toward their king, then Rg4 hits their queen on h4.",
+   "kind": "unresolved-move",
+   "detail": "Rg4"
+  },
+  {
+   "ply": 50,
+   "sentence": "After Rhg1 …Rhf5: their plan in the best line: …g5 backs their pawn on f4, …h5 pushes the passed pawn, then …Qg4+ offers the trade of queens on f3.",
+   "kind": "unresolved-move",
+   "detail": "…h5"
+  },
+  {
+   "ply": 50,
+   "sentence": "…Qg4+ is a check at the king, yet Qxg4 simply removes the queen.",
+   "kind": "move-no-arrow",
+   "detail": "Qxg4+ (h4g4, line)"
+  },
+  {
+   "ply": 50,
+   "sentence": "A good plan for them: …Rff5 heads for e5, …Re5 puts a rook on the open e-file, brings more force toward your king and offers the trade of rooks on e6, then after Rxe5, …dxe5 takes your rook on e5.",
+   "kind": "move-no-arrow",
+   "detail": "Rxe5 (f5e5, line)"
+  },
+  {
+   "ply": 50,
+   "sentence": "A good plan for them: …Rff5 heads for e5, …Re5 puts a rook on the open e-file, brings more force toward your king and offers the trade of rooks on e6, then after Rxe5, …dxe5 takes your rook on e5.",
+   "kind": "unresolved-move",
+   "detail": "…dxe5"
+  },
+  {
+   "ply": 50,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h5e5"
+  },
+  {
+   "ply": 50,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h7"
+  },
+  {
+   "ply": 50,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e1"
+  },
+  {
+   "ply": 50,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 51,
+   "sentence": "After …Rf6 Re8+: their plan in the best line: …Rf8 offers the trade of rooks on e8, …Rf5 faces your king down the file, ready for when it opens, then after Qe2, …Rxe8 takes your rook on e8, hits your queen on e2 and puts a rook on the open e-file.",
+   "kind": "unresolved-move",
+   "detail": "…Rf5"
+  },
+  {
+   "ply": 51,
+   "sentence": "Kf1, Re6, Rhg1 and Kh2 all score about the same, but six captures are on the board for the two sides: a complicated position, worth a long think before you commit.",
+   "kind": "move-no-arrow",
+   "detail": "Kh2 (g2h2, before)"
+  },
+  {
+   "ply": 51,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e4e6"
+  },
+  {
+   "ply": 51,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f5f7"
+  },
+  {
+   "ply": 51,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f2f3"
+  },
+  {
+   "ply": 51,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h4e7"
+  },
+  {
+   "ply": 51,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e7f6"
+  },
+  {
+   "ply": 51,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e6f6"
+  },
+  {
+   "ply": 51,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e3"
+  },
+  {
+   "ply": 51,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h5"
+  },
+  {
+   "ply": 51,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e1"
+  },
+  {
+   "ply": 51,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g7"
+  },
+  {
+   "ply": 52,
+   "sentence": "If Nxg5, the h-file opens onto your rook on h1, and …Qxh1+ wins it.",
+   "kind": "move-no-arrow",
+   "detail": "Qxh1+ (h4h1, line)"
+  },
+  {
+   "ply": 52,
+   "sentence": "Their plan on this board, starting with Re6 …a6: after Rg6+, …Kf7 hits your rook on g6, …Qg4 brings more force toward your king, then …Rxh3 takes your knight on h3 and hits your rook on h1.",
+   "kind": "line-move-static",
+   "detail": "Qg4 (f3g4) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 52,
+   "sentence": "Their plan on this board, starting with Re6 …a6: after Rg6+, …Kf7 hits your rook on g6, …Qg4 brings more force toward your king, then …Rxh3 takes your knight on h3 and hits your rook on h1.",
+   "kind": "unresolved-move",
+   "detail": "…Rxh3"
+  },
+  {
+   "ply": 52,
+   "sentence": "If Nxf4, the h-file opens onto your rook, and …Qxh1+ wins it.",
+   "kind": "move-no-arrow",
+   "detail": "Qxh1+ (h4h1, line)"
+  },
+  {
+   "ply": 52,
+   "sentence": "Use the mate threat to win something: the line's Qe4 threatens Qe6 mate, and stopping it costs them a pawn.",
+   "kind": "unresolved-move",
+   "detail": "Qe6"
+  },
+  {
+   "ply": 52,
+   "sentence": "In the best line, Rg6+ swings your rook to the kingside, toward their king.",
+   "kind": "unresolved-move",
+   "detail": "Rg6+"
+  },
+  {
+   "ply": 52,
+   "sentence": "Improve your pieces, one by one: Re6 brings more force toward their king, Rg6+ puts a rook on the half-open g-file, brings more force toward their king and adds pressure on their g-pawn, then after …Kf7, Qe4 brings more force toward their king.",
+   "kind": "unresolved-move",
+   "detail": "Rg6+"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g7"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e8"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h7"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h4"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a5"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 53,
+   "sentence": "After …Rf7 Re8+ …Rf8: their plan in the best line: …g4 hits your queen, …Rhf5 faces your king down the file, ready for when it opens, then after Nxf4, …Qxh1+ takes your rook on h1.",
+   "kind": "unresolved-move",
+   "detail": "…Rhf5"
+  },
+  {
+   "ply": 53,
+   "sentence": "After …Rb8 Ke2: your plan in the best line: Rg6+ puts a rook on the half-open g-file, brings more force toward their king and adds pressure on their g-pawn, then after …g4, Rxg4 takes their g-pawn and hits their queen on h4.",
+   "kind": "unresolved-move",
+   "detail": "Rxg4"
+  },
+  {
+   "ply": 53,
+   "sentence": "…Qxh3+ is a check at the king, yet Rxh3 simply removes the queen.",
+   "kind": "move-no-arrow",
+   "detail": "Rxh3 (h1h3, line)"
+  },
+  {
+   "ply": 53,
+   "sentence": "A good plan for you: Rg6+ puts a rook on the half-open g-file, brings more force toward their king and adds pressure on their g-pawn, after …g4, Rxg4 takes their g-pawn and hits their queen on h4, then Rhg1 puts a rook on the open g-file.",
+   "kind": "unresolved-move",
+   "detail": "Rxg4"
+  },
+  {
+   "ply": 53,
+   "sentence": "A good plan for them: …Rf7 heads for f8, …Rf8 offers the trade of rooks on e8, then …g4 hits your queen on f3.",
+   "kind": "unresolved-move",
+   "detail": "…Rf8"
+  },
+  {
+   "ply": 53,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h4g4"
+  },
+  {
+   "ply": 53,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f2f3"
+  },
+  {
+   "ply": 53,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h5h3"
+  },
+  {
+   "ply": 53,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e1"
+  },
+  {
+   "ply": 53,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 54,
+   "sentence": "After Qe4 …Qg4: their plan in the best line: …Qf5 faces your king on f1 down the file, ready for when it opens, offers the trade of queens on e4, drops back and centralises on f5, after Qxf5, …Rxf5 takes your queen on f5, then …Kg7 brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Rxf5"
+  },
+  {
+   "ply": 54,
+   "sentence": "Rxh6 at once runs into …Rxh6, which wins material.",
+   "kind": "move-no-arrow",
+   "detail": "Rxh6 (h5h6, line)"
+  },
+  {
+   "ply": 54,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 54,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h1"
+  },
+  {
+   "ply": 55,
+   "sentence": "Qe4 first — Rg6+ straight away would have run into …Rg7, which hits your rook on g6.",
+   "kind": "line-move-static",
+   "detail": "Rg7 (f7g7) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 55,
+   "sentence": "…Kf8 takes the king off the line, so Qg2 would no longer pin their pawn on g5.",
+   "kind": "line-move-static",
+   "detail": "Qg2 (e4g2) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 55,
+   "sentence": "Their plan on this board, starting with …Qg4 f3 …Qf5 Qxf5 …Rxf5 Kg2: …Kg7 brings their king toward the centre, …Rh4 brings more force toward your king, then …h5 pushes the passed pawn and takes g4 from your knight.",
+   "kind": "unresolved-move",
+   "detail": "…Rh4"
+  },
+  {
+   "ply": 55,
+   "sentence": "Their plan on this board, starting with …Qg4 f3 …Qf5 Qxf5 …Rxf5 Kg2: …Kg7 brings their king toward the centre, …Rh4 brings more force toward your king, then …h5 pushes the passed pawn and takes g4 from your knight.",
+   "kind": "unresolved-move",
+   "detail": "…h5"
+  },
+  {
+   "ply": 55,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 55,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h7"
+  },
+  {
+   "ply": 56,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e4e8"
+  },
+  {
+   "ply": 56,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h1"
+  },
+  {
+   "ply": 56,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 57,
+   "sentence": "After f3 …gxh3: Improve your pieces, one by one: Rg1+ puts a rook on the open g-file and brings more force toward their king, then after …Rg5, Rg6+ puts a rook on the open g-file, brings more force toward their king, adds pressure on their rook on g5 and offers the trade of rooks on g5.",
+   "kind": "unresolved-move",
+   "detail": "…gxh3"
+  },
+  {
+   "ply": 57,
+   "sentence": "…Kh8 doesn't work: you play Qe8+ and Qxf8+ a move later, and, a move later, you play Qg8#.",
+   "kind": "unresolved-move",
+   "detail": "Qxf8+"
+  },
+  {
+   "ply": 57,
+   "sentence": "…Kh8 doesn't work: you play Qe8+ and Qxf8+ a move later, and, a move later, you play Qg8#.",
+   "kind": "unresolved-move",
+   "detail": "Qg8#"
+  },
+  {
+   "ply": 57,
+   "sentence": "After …Kh8 Qe8+ …Rf8 Qxf8+ …Kh7: …c6 is no break here: dxc6 just takes the pawn, and nothing of theirs can take back.",
+   "kind": "move-no-arrow",
+   "detail": "c6 (c7c6, line)"
+  },
+  {
+   "ply": 57,
+   "sentence": "After …Kh8 Qe8+ …Rf8 Qxf8+ …Kh7: …c6 is no break here: dxc6 just takes the pawn, and nothing of theirs can take back.",
+   "kind": "move-no-arrow",
+   "detail": "dxc6 (d5c6, line)"
+  },
+  {
+   "ply": 57,
+   "sentence": "After f3 …gxh3: Rg1+ swings your rook to the kingside, toward their king.",
+   "kind": "unresolved-move",
+   "detail": "…gxh3"
+  },
+  {
+   "ply": 57,
+   "sentence": "After Rg6+, they play Rg7 and, five moves later, you play Qxh5 — you win a queen for a knight.",
+   "kind": "unresolved-move",
+   "detail": "Qxh5"
+  },
+  {
+   "ply": 57,
+   "sentence": "…Rf8 only blocks for one move.",
+   "kind": "unresolved-move",
+   "detail": "…Rf8"
+  },
+  {
+   "ply": 57,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g4h3"
+  },
+  {
+   "ply": 57,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g4h3"
+  },
+  {
+   "ply": 57,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h5g5"
+  },
+  {
+   "ply": 57,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e6g6"
+  },
+  {
+   "ply": 57,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g4h3"
+  },
+  {
+   "ply": 57,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 57,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 57,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 57,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c7"
+  },
+  {
+   "ply": 57,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 57,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 58,
+   "sentence": "…c4 pushes for a passed pawn.",
+   "kind": "move-no-arrow",
+   "detail": "c4 (c5c4, line)"
+  },
+  {
+   "ply": 58,
+   "sentence": "…g2+ pushes for a passed pawn.",
+   "kind": "unresolved-move",
+   "detail": "…g2+"
+  },
+  {
+   "ply": 58,
+   "sentence": "Qe7+ is a check at the king, yet …Rxe7 simply removes the queen.",
+   "kind": "move-no-arrow",
+   "detail": "Rxe7 (f7e7, line)"
+  },
+  {
+   "ply": 58,
+   "sentence": "…Kh7 looked natural for them, but it doesn't work: you play Rg5+ and Qxf8+ two moves later, and, a move later, you play Rg7#.",
+   "kind": "unresolved-move",
+   "detail": "Qxf8+"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g6g5"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h7h8"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e4e8"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f7f8"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e8f8"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h8h7"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g5g7"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f1"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c7"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c5"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 59,
+   "sentence": "After …Ke7, the rook mates on e6.",
+   "kind": "unresolved-move",
+   "detail": "…Ke7"
+  },
+  {
+   "ply": 59,
+   "sentence": "Next, Qxf7+ takes the rook on f7, a guard of their f-pawn: after …Kxf7, f4 is hit once and not guarded at all, so Nxf4 wins it next.",
+   "kind": "line-move-static",
+   "detail": "Nxf4 (h3f4) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 59,
+   "sentence": "After …Rg7 Qc8+: their plan in the best line: …Kf7 hits your rook on g6, …Qe7 adds pressure on your rook on e6 and drops back, then after Rxe7+, …Kxe7 takes your rook on e7.",
+   "kind": "unresolved-move",
+   "detail": "Rxe7+"
+  },
+  {
+   "ply": 59,
+   "sentence": "After …Rg7 Qc8+: their plan in the best line: …Kf7 hits your rook on g6, …Qe7 adds pressure on your rook on e6 and drops back, then after Rxe7+, …Kxe7 takes your rook on e7.",
+   "kind": "unresolved-move",
+   "detail": "…Kxe7"
+  },
+  {
+   "ply": 59,
+   "sentence": "After …Rg7 Qc8+ …Kf7: their plan in the best line: …Qe7 adds pressure on your rook on e6 and drops back, then after Rxe7+, …Kxe7 takes your rook on e7.",
+   "kind": "unresolved-move",
+   "detail": "Rxe7+"
+  },
+  {
+   "ply": 59,
+   "sentence": "After …Rg7 Qc8+ …Kf7: their plan in the best line: …Qe7 adds pressure on your rook on e6 and drops back, then after Rxe7+, …Kxe7 takes your rook on e7.",
+   "kind": "unresolved-move",
+   "detail": "…Kxe7"
+  },
+  {
+   "ply": 59,
+   "sentence": "If …Re5 Rxh6, taking back with …Qxh6 drops their queen on h6 to Qxh6+.",
+   "kind": "move-no-arrow",
+   "detail": "Qxh6 (h4h6, line)"
+  },
+  {
+   "ply": 59,
+   "sentence": "If …Re5 Rxh6, taking back with …Qxh6 drops their queen on h6 to Qxh6+.",
+   "kind": "move-no-arrow",
+   "detail": "Qxh6+ (e6h6, line)"
+  },
+  {
+   "ply": 59,
+   "sentence": "That makes it a target to surround and win: Rg6 or Rg1 adds another attacker.",
+   "kind": "unresolved-move",
+   "detail": "Rg6"
+  },
+  {
+   "ply": 59,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "c8e6"
+  },
+  {
+   "ply": 59,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f7f8"
+  },
+  {
+   "ply": 59,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f1"
+  },
+  {
+   "ply": 59,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e2"
+  },
+  {
+   "ply": 59,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e3"
+  },
+  {
+   "ply": 59,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 59,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g3"
+  },
+  {
+   "ply": 59,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 60,
+   "sentence": "After Rxg4 …Rxe6 Rxh4 …Re4 Rxh6 …Rf5: their plan in the best line: …Rh5 puts a rook on the open h-file and piles on your pinned knight on h3, …Rxc4 takes your pawn on c4, then after Rg6, …Kf7 hits your rook on g6 and brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "Rg6"
+  },
+  {
+   "ply": 60,
+   "sentence": "After Rxg4 …Rxe6 Rxh4 …Re4 Rxh6 …Rf5: their plan in the best line: …Rh5 puts a rook on the open h-file and piles on your pinned knight on h3, …Rxc4 takes your pawn on c4, then after Rg6, …Kf7 hits your rook on g6 and brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Kf7"
+  },
+  {
+   "ply": 60,
+   "sentence": "Next to Rxh6, Qxg4 leaves your rook on g4 instead of h4: after Rxh6 …Rxe6 Rxh4 the rook on h4 hits their g-pawn, which nothing guards, while after Qxg4 …Qxg4 Rxg4 it hits nothing loose.",
+   "kind": "unresolved-move",
+   "detail": "Rxh4"
+  },
+  {
+   "ply": 60,
+   "sentence": "After Qxg4 …Qxg4 Rxg4 …Re4: your plan in the best line: Ng1 heads for e2, Rgh4 puts a rook on the half-open h-file, then Ne2 develops.",
+   "kind": "unresolved-move",
+   "detail": "Rgh4"
+  },
+  {
+   "ply": 60,
+   "sentence": "Rg8+ is a check at the king, yet …Kxg8 simply removes the rook.",
+   "kind": "move-no-arrow",
+   "detail": "Kxg8 (f8g8, line)"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h6h4"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e6e5"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f7h7"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g4f4"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f6"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 60,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h7"
+  },
+  {
+   "ply": 61,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h4"
+  },
+  {
+   "ply": 61,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 61,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g6"
+  },
+  {
+   "ply": 61,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 61,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 61,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a6"
+  },
+  {
+   "ply": 61,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 61,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 62,
+   "sentence": "After Qb7 …Rfe7: your plan in the best line: Re6 puts a rook on the open e-file and offers the trade of rooks on e7, Qb2 drops back, then after …Rxe6, dxe6 takes their rook on e6.",
+   "kind": "unresolved-move",
+   "detail": "Qb2"
+  },
+  {
+   "ply": 62,
+   "sentence": "That makes it a target to surround and win: Qa3, Qb3, Qb7 or Qc3 adds another attacker.",
+   "kind": "move-no-arrow",
+   "detail": "Qa3 (b2a3, line)"
+  },
+  {
+   "ply": 62,
+   "sentence": "That makes it a target to surround and win: Qa3, Qb3, Qb7 or Qc3 adds another attacker.",
+   "kind": "unresolved-move",
+   "detail": "Qb3"
+  },
+  {
+   "ply": 62,
+   "sentence": "That makes it a target to surround and win: Qa3, Qb3, Qb7 or Qc3 adds another attacker.",
+   "kind": "unresolved-move",
+   "detail": "Qc3"
+  },
+  {
+   "ply": 62,
+   "sentence": "That makes it a target to surround and win: Qe4 adds another attacker.",
+   "kind": "move-no-arrow",
+   "detail": "Qe4 (e8e4, line)"
+  },
+  {
+   "ply": 62,
+   "sentence": "The answer is …Kxg8, and the engine rates Rg8+ far worse.",
+   "kind": "unresolved-move",
+   "detail": "…Kxg8"
+  },
+  {
+   "ply": 62,
+   "sentence": "After Rxg4 …Qxh3+ Rxh3 …Rxc8 Rxh6 …Ke7: In the ending the king is a fighting piece: Ke2 and Kd3 bring your king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "Kd3"
+  },
+  {
+   "ply": 62,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 62,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 62,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c6"
+  },
+  {
+   "ply": 62,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f6"
+  },
+  {
+   "ply": 62,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 62,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h5"
+  },
+  {
+   "ply": 63,
+   "sentence": "Qxg4 stops their …g3 break before it comes.",
+   "kind": "unresolved-move",
+   "detail": "…g3"
+  },
+  {
+   "ply": 63,
+   "sentence": "After …Re1+ Kxe1 …Qxg4 Rxg4 …f3 Nf4, the knight is on f4, where it eyes g6, h5 and e6, holes no pawn can cover.",
+   "kind": "move-no-arrow",
+   "detail": "h5 (h6h5, line)"
+  },
+  {
+   "ply": 63,
+   "sentence": "That makes it a target to surround and win: Ng1 brings a knight onto it, and Rg3 or Rf4 adds another attacker.",
+   "kind": "unresolved-move",
+   "detail": "Rg3"
+  },
+  {
+   "ply": 63,
+   "sentence": "That makes it a target to surround and win: Ng1 brings a knight onto it, and Rg3 or Rf4 adds another attacker.",
+   "kind": "unresolved-move",
+   "detail": "Rf4"
+  },
+  {
+   "ply": 63,
+   "sentence": "After …Re1+ Kxe1 …Qxg4 Rxg4 …f3: In the ending the king is a fighting piece: Kd2 and Ke3 bring your king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "Ke3"
+  },
+  {
+   "ply": 63,
+   "sentence": "After …Re1+ Kxe1 …Qxg4 Rxg4 …f3: your plan in the best line: Nf4 brings more force toward their king, gets more active and centralises on f4, Kd2 brings your king toward the centre, then Ke3 brings your king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "Kd2"
+  },
+  {
+   "ply": 63,
+   "sentence": "After …Re1+ Kxe1 …Qxg4 Rxg4 …f3: your plan in the best line: Nf4 brings more force toward their king, gets more active and centralises on f4, Kd2 brings your king toward the centre, then Ke3 brings your king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "Ke3"
+  },
+  {
+   "ply": 63,
+   "sentence": "After …Qf6 Rxf6: your plan in the best line: Rg1 puts a rook on the open g-file, Nxf4 takes their f-pawn, then after …Rxf6, Qh4 hits their rook on f6.",
+   "kind": "unresolved-move",
+   "detail": "…Rxf6"
+  },
+  {
+   "ply": 63,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h4h3"
+  },
+  {
+   "ply": 63,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h1h3"
+  },
+  {
+   "ply": 63,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e8c8"
+  },
+  {
+   "ply": 63,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h3h6"
+  },
+  {
+   "ply": 63,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 63,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e8"
+  },
+  {
+   "ply": 63,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 64,
+   "sentence": "…Qf6 hits your rook on g6.",
+   "kind": "move-no-arrow",
+   "detail": "Qf6 (h4f6, before)"
+  },
+  {
+   "ply": 64,
+   "sentence": "The answer is Qxh4, and …Rg7 loses by force.",
+   "kind": "unresolved-move",
+   "detail": "Qxh4"
+  },
+  {
+   "ply": 64,
+   "sentence": "The king cannot run: Ke1 is met by …Rb1#.",
+   "kind": "unresolved-move",
+   "detail": "Ke1"
+  },
+  {
+   "ply": 64,
+   "sentence": "The king cannot run: Ke1 is met by …Rb1#.",
+   "kind": "move-no-arrow",
+   "detail": "Rb1 (b8b1, line)"
+  },
+  {
+   "ply": 64,
+   "sentence": "The next best, …Qf6, gives up more than a piece.",
+   "kind": "move-no-arrow",
+   "detail": "Qf6 (h4f6, before)"
+  },
+  {
+   "ply": 64,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h4g4"
+  },
+  {
+   "ply": 64,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h1"
+  },
+  {
+   "ply": 64,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 64,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 64,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e3"
+  },
+  {
+   "ply": 64,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 64,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 65,
+   "sentence": "It also stops …Qe2+, which would give check from e2 and win your pawn on c4.",
+   "kind": "unresolved-move",
+   "detail": "…Qe2+"
+  },
+  {
+   "ply": 65,
+   "sentence": "It also stops …Qd1+, which would give check from d1 and win your pawn on c2.",
+   "kind": "unresolved-move",
+   "detail": "…Qd1+"
+  },
+  {
+   "ply": 65,
+   "sentence": "After …Rfe7 Nxf4: your plan in the best line: Kg2 brings your king toward the centre, after …Rxh1, Kxh1 takes their rook on h1, then Kg2 brings your king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Rxh1"
+  },
+  {
+   "ply": 65,
+   "sentence": "After …Rfe7 Nxf4: your plan in the best line: Kg2 brings your king toward the centre, after …Rxh1, Kxh1 takes their rook on h1, then Kg2 brings your king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "Kxh1"
+  },
+  {
+   "ply": 65,
+   "sentence": "That makes it a target to surround and win: Rg3 or Rh3 adds another attacker.",
+   "kind": "unresolved-move",
+   "detail": "Rh3"
+  },
+  {
+   "ply": 65,
+   "sentence": "…f3 is a clear step down from …Re4, and you stay winning.",
+   "kind": "move-no-arrow",
+   "detail": "Re4 (g4e4, line)"
+  },
+  {
+   "ply": 65,
+   "sentence": "That makes it a target to surround and win: Ne2 or Nh3 brings a knight onto it.",
+   "kind": "unresolved-move",
+   "detail": "Ne2"
+  },
+  {
+   "ply": 65,
+   "sentence": "That makes it a target to surround and win: Ne2 or Nh3 brings a knight onto it.",
+   "kind": "unresolved-move",
+   "detail": "Nh3"
+  },
+  {
+   "ply": 65,
+   "sentence": "Your plan in the best line: Ng1 heads for e2, Rgh4 puts a rook on the half-open h-file, then Ne2 develops.",
+   "kind": "unresolved-move",
+   "detail": "Ne2"
+  },
+  {
+   "ply": 65,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 65,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f1"
+  },
+  {
+   "ply": 66,
+   "sentence": "The pawn on a7 looks loose, but your knight needs four moves to hit it (g1, e2, c3 and b5).",
+   "kind": "move-no-arrow",
+   "detail": "c3 (c2c3, after)"
+  },
+  {
+   "ply": 66,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 66,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 67,
+   "sentence": "After …Rd4 Rg6: With the queens off, the plan is activity: …Ke7 brings their king toward the centre and …Re4 puts a rook on the open e-file.",
+   "kind": "unresolved-move",
+   "detail": "…Re4"
+  },
+  {
+   "ply": 67,
+   "sentence": "After Rh2 …Rxc4 f3: With the queens off, the plan is activity: …Ke7 brings their king toward the centre and …Rb4 and …Re7 put their rooks on the open b-file and open e-file.",
+   "kind": "unresolved-move",
+   "detail": "…Rb4"
+  },
+  {
+   "ply": 67,
+   "sentence": "After Rh2 …Rxc4 f3: With the queens off, the plan is activity: …Ke7 brings their king toward the centre and …Rb4 and …Re7 put their rooks on the open b-file and open e-file.",
+   "kind": "unresolved-move",
+   "detail": "…Re7"
+  },
+  {
+   "ply": 67,
+   "sentence": "After Rhg1 …Rxc4 Rg8+ …Ke7 R1g6, the rook is on g6, where it hits their pawn on h6.",
+   "kind": "unresolved-move",
+   "detail": "R1g6"
+  },
+  {
+   "ply": 67,
+   "sentence": "After Rhg1 …Rxc4: In the best line, R1g6 swings your rook to the kingside, toward their king.",
+   "kind": "unresolved-move",
+   "detail": "R1g6"
+  },
+  {
+   "ply": 67,
+   "sentence": "That makes it a target to surround and win: R8g4 or R1g4 adds another attacker.",
+   "kind": "move-no-arrow",
+   "detail": "Rg4 (g8g4, line)"
+  },
+  {
+   "ply": 67,
+   "sentence": "That makes it a target to surround and win: R8g4 or R1g4 adds another attacker.",
+   "kind": "unresolved-move",
+   "detail": "R1g4"
+  },
+  {
+   "ply": 67,
+   "sentence": "After Rhg1 …Rxc4 Rg8+ …Ke7: your plan in the best line: R1g6 brings more force toward their king, R8g7+ heads for g4, then after …Rf7, Re6+ puts a rook on the open e-file and brings more force toward their king.",
+   "kind": "unresolved-move",
+   "detail": "R1g6"
+  },
+  {
+   "ply": 67,
+   "sentence": "After Rhg1 …Rxc4 Rg8+ …Ke7: your plan in the best line: R1g6 brings more force toward their king, R8g7+ heads for g4, then after …Rf7, Re6+ puts a rook on the open e-file and brings more force toward their king.",
+   "kind": "move-no-arrow",
+   "detail": "Rg7 (g8g7, line)"
+  },
+  {
+   "ply": 67,
+   "sentence": "After Rhg1 …Rxc4 Rg8+ …Ke7: your plan in the best line: R1g6 brings more force toward their king, R8g7+ heads for g4, then after …Rf7, Re6+ puts a rook on the open e-file and brings more force toward their king.",
+   "kind": "move-no-arrow",
+   "detail": "Rxf7+ (g7f7, line)"
+  },
+  {
+   "ply": 67,
+   "sentence": "After Rhg1 …Rxc4 Rg8+ …Ke7: R1g6 swings your rook to the kingside, toward their king.",
+   "kind": "unresolved-move",
+   "detail": "R1g6"
+  },
+  {
+   "ply": 67,
+   "sentence": "After Rhg1 …Rxc4 Rg8+ …Ke7: With the queens off, the plan is activity: …Kf6 brings their king toward the centre and …Re4 puts a rook on the open e-file.",
+   "kind": "unresolved-move",
+   "detail": "…Re4"
+  },
+  {
+   "ply": 67,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 67,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 67,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 67,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 67,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 67,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 68,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f4f3"
+  },
+  {
+   "ply": 68,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g2g3"
+  },
+  {
+   "ply": 68,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h1"
+  },
+  {
+   "ply": 68,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g2"
+  },
+  {
+   "ply": 68,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 68,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 68,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c3"
+  },
+  {
+   "ply": 69,
+   "sentence": "After Re1 …a5: In the ending the king is a fighting piece: Kg2 brings your king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "Kg2"
+  },
+  {
+   "ply": 69,
+   "sentence": "If …Rxc2 Nxf4, taking back with …Rxf4 drops their rook on f4 to Rxf4+.",
+   "kind": "move-no-arrow",
+   "detail": "Rxf4 (f7f4, line)"
+  },
+  {
+   "ply": 69,
+   "sentence": "If …Rxc2 Nxf4, taking back with …Rxf4 drops their rook on f4 to Rxf4+.",
+   "kind": "line-move-static",
+   "detail": "Rxf4+ (g4f4) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 69,
+   "sentence": "That is why Rxg4 came first, to be able to recapture on f4.",
+   "kind": "unresolved-move",
+   "detail": "Rxg4"
+  },
+  {
+   "ply": 69,
+   "sentence": "In the ending the king is a fighting piece: Kg2 brings your king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "Kg2"
+  },
+  {
+   "ply": 69,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 69,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 69,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 69,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 69,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e7"
+  },
+  {
+   "ply": 69,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 70,
+   "sentence": "In the ending the king is a fighting piece: …Kf7 brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Kf7"
+  },
+  {
+   "ply": 70,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g2f1"
+  },
+  {
+   "ply": 70,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "a5a4"
+  },
+  {
+   "ply": 70,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "a2a3"
+  },
+  {
+   "ply": 70,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e1"
+  },
+  {
+   "ply": 70,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 70,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g4"
+  },
+  {
+   "ply": 70,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 70,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 70,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 70,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 71,
+   "sentence": "But your Rxc7 stops it.",
+   "kind": "unresolved-move",
+   "detail": "Rxc7"
+  },
+  {
+   "ply": 71,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c4"
+  },
+  {
+   "ply": 71,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g6"
+  },
+  {
+   "ply": 72,
+   "sentence": "After Re3 …Rf5: their plan in the best line: …Kf7 brings their king toward the centre, then after Rf3, …Rxf3 takes your rook on f3.",
+   "kind": "unresolved-move",
+   "detail": "…Rxf3"
+  },
+  {
+   "ply": 72,
+   "sentence": "After Kg3 …Rf5 Ne6+ …Kf7 f3 …Ra3 Nd8+, the knight is on d8, where it eyes e6, c6 and b7, holes no pawn can cover.",
+   "kind": "move-no-arrow",
+   "detail": "c6 (c7c6, after)"
+  },
+  {
+   "ply": 72,
+   "sentence": "Their …Rxa2 comes first for a reason — …Rf5 straight away would have run into your Rh1, and the engine rates it a little worse.",
+   "kind": "line-move-static",
+   "detail": "Rh1 (e1h1) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 72,
+   "sentence": "You can play Ne6+ and come back with Nf4+ once to gain time on the clock, but you are winning: do not settle for a draw.",
+   "kind": "unresolved-move",
+   "detail": "Nf4+"
+  },
+  {
+   "ply": 72,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g2"
+  },
+  {
+   "ply": 72,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h6"
+  },
+  {
+   "ply": 73,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f4e6"
+  },
+  {
+   "ply": 73,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g6"
+  },
+  {
+   "ply": 73,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g2"
+  },
+  {
+   "ply": 73,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g3"
+  },
+  {
+   "ply": 74,
+   "sentence": "After Rf4 …Rxf4: In the best line, Nf6+ swings your knight to the kingside, toward their king.",
+   "kind": "unresolved-move",
+   "detail": "Nf6+"
+  },
+  {
+   "ply": 74,
+   "sentence": "That makes it a target to surround and win: …Rad2, …Rf5 or …Rfd2 adds another attacker.",
+   "kind": "unresolved-move",
+   "detail": "…Rfd2"
+  },
+  {
+   "ply": 74,
+   "sentence": "The plan on this board, starting with Ng5+ …Kf8 Nxf7 …Kxf7 Rf4+ …Kg7: With the queens off, the plan is activity: Kf3 brings your king toward the centre and Rfe4 puts a rook on the open e-file.",
+   "kind": "unresolved-move",
+   "detail": "Rfe4"
+  },
+  {
+   "ply": 74,
+   "sentence": "Their Ke7 puts the king on the square another piece needed: in the engine's line the king goes …Ke8 and …Re7 later blocks a check on e7.",
+   "kind": "unresolved-move",
+   "detail": "…Re7"
+  },
+  {
+   "ply": 74,
+   "sentence": "The line: you play Ng5+ and Nxf7 a move later, and they answer Kxf7 — you win the exchange.",
+   "kind": "unresolved-move",
+   "detail": "Nxf7"
+  },
+  {
+   "ply": 74,
+   "sentence": "The line: you play Ng5+ and Nxf7 a move later, and they answer Kxf7 — you win the exchange.",
+   "kind": "unresolved-move",
+   "detail": "Kxf7"
+  },
+  {
+   "ply": 74,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g2"
+  },
+  {
+   "ply": 75,
+   "sentence": "After …Kd8 Nxf7+: In the ending the king is a fighting piece: …Kb7 brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Kb7"
+  },
+  {
+   "ply": 75,
+   "sentence": "After …Kd8 Nxf7+ …Kc8: With the queens off, the plan is activity: …Kb7 brings their king toward the centre and …Rb2 puts a rook on the open b-file.",
+   "kind": "unresolved-move",
+   "detail": "…Rb2"
+  },
+  {
+   "ply": 75,
+   "sentence": "After …Kd7 Nxf7: In the ending the king is a fighting piece: …Kc6 brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Kc6"
+  },
+  {
+   "ply": 75,
+   "sentence": "Your threats here are Nxf7, Rxe2+ and Nxf7+: each wins material against a move that does not meet it.",
+   "kind": "unresolved-move",
+   "detail": "Rxe2+"
+  },
+  {
+   "ply": 75,
+   "sentence": "That wins the exchange: you play Ng5+ and Nxf7 a move later, and they answer Kxf7.",
+   "kind": "move-no-arrow",
+   "detail": "Kxf7 (e7f7, line)"
+  },
+  {
+   "ply": 75,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "e6g5"
+  },
+  {
+   "ply": 75,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c5"
+  },
+  {
+   "ply": 75,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e4"
+  },
+  {
+   "ply": 75,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 75,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 76,
+   "sentence": "After Nf3 …Rf5: Improve your pieces, one by one: Rh1 puts a rook on the half-open h-file, Nh4 hits their rook on f5 and brings more force toward their king, then Ng6+ brings more force toward their king.",
+   "kind": "unresolved-move",
+   "detail": "Nh4"
+  },
+  {
+   "ply": 76,
+   "sentence": "After Nf3 …Rf5: Improve your pieces, one by one: Rh1 puts a rook on the half-open h-file, Nh4 hits their rook on f5 and brings more force toward their king, then Ng6+ brings more force toward their king.",
+   "kind": "unresolved-move",
+   "detail": "Ng6+"
+  },
+  {
+   "ply": 76,
+   "sentence": "After Ne4 …h5: their plan in the best line: …Rg7 puts a rook on the open g-file, faces your king on g2 down the file, ready for when it opens and offers the trade of rooks on g5, then after Rg5, …Rxg5+ takes your rook on g5.",
+   "kind": "unresolved-move",
+   "detail": "…Rxg5+"
+  },
+  {
+   "ply": 76,
+   "sentence": "The answer is …Ke8, and the engine rates Ne6+ far worse.",
+   "kind": "unresolved-move",
+   "detail": "…Ke8"
+  },
+  {
+   "ply": 76,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f4f7"
+  },
+  {
+   "ply": 76,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h7h8"
+  },
+  {
+   "ply": 76,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f7f8"
+  },
+  {
+   "ply": 76,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h8h7"
+  },
+  {
+   "ply": 77,
+   "sentence": "The plan on this board, starting with …Kxf7 Rf4+: In the best line, Rf7+ swings your rook to the kingside, toward their king.",
+   "kind": "move-no-arrow",
+   "detail": "Rxf7 (f4f7, line)"
+  },
+  {
+   "ply": 77,
+   "sentence": "After …Ra1 Rxa1: their plan in the best line: …h5 hits your rook on g4 and pushes the passed pawn, …c6 strikes at your pawn on d5, then …Kg7 brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Kg7"
+  },
+  {
+   "ply": 77,
+   "sentence": "After …Ra1 Rxa1 …h5: their plan in the best line: …c6 strikes at your d-pawn, then …Kg7 brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Kg7"
+  },
+  {
+   "ply": 77,
+   "sentence": "…Rxf2+ is a check at the king, yet Kxf2 simply removes the rook.",
+   "kind": "move-no-arrow",
+   "detail": "Kxf2 (g2f2, line)"
+  },
+  {
+   "ply": 77,
+   "sentence": "Your threats here are Rxe2 and Rxa1: each wins material against a move that does not meet it.",
+   "kind": "unresolved-move",
+   "detail": "Rxe2"
+  },
+  {
+   "ply": 77,
+   "sentence": "Your threats here are Rxe2 and Rxa1: each wins material against a move that does not meet it.",
+   "kind": "unresolved-move",
+   "detail": "Rxa1"
+  },
+  {
+   "ply": 77,
+   "sentence": "More than one move keeps an edge here, so look for the one that wins the most: Nxf7 gains clearly more than Ne6+.",
+   "kind": "move-no-arrow",
+   "detail": "Ne6+ (g5e6, before)"
+  },
+  {
+   "ply": 77,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g5f7"
+  },
+  {
+   "ply": 77,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 78,
+   "sentence": "You can play Rf4+ and come back with Rg4+ once to gain time on the clock, but you are winning: do not settle for a draw.",
+   "kind": "unresolved-move",
+   "detail": "Rg4+"
+  },
+  {
+   "ply": 78,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g2"
+  },
+  {
+   "ply": 78,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c5"
+  },
+  {
+   "ply": 78,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h6"
+  },
+  {
+   "ply": 79,
+   "sentence": "After …Kg7 Kh3: With the queens off, the plan is activity: Kg4 brings your king toward the centre and Rfe4 puts a rook on the open e-file.",
+   "kind": "move-no-arrow",
+   "detail": "Rfe4 (f4e4, after)"
+  },
+  {
+   "ply": 79,
+   "sentence": "That makes it a target to surround and win: …Rd2 adds another attacker.",
+   "kind": "move-no-arrow",
+   "detail": "Rd2 (a2d2, line)"
+  },
+  {
+   "ply": 79,
+   "sentence": "The plan on this board, starting with …Kg8 Kh3: Improve your pieces, one by one: Rg1 puts a rook on the open g-file and brings more force toward their king, then Rf8+ brings more force toward their king.",
+   "kind": "move-no-arrow",
+   "detail": "Rf8+ (f4f8, line)"
+  },
+  {
+   "ply": 79,
+   "sentence": "In the best line, Rf8+ swings your rook to the kingside, toward their king.",
+   "kind": "unresolved-move",
+   "detail": "Rf8+"
+  },
+  {
+   "ply": 79,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 79,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e1"
+  },
+  {
+   "ply": 79,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a7"
+  },
+  {
+   "ply": 80,
+   "sentence": "After Re3 …Kh7: your plan in the best line: Rg3 puts a rook on the open g-file and brings more force toward their king, Rf7+ brings more force toward their king, then after …Kh8, Rxc7 takes their pawn on c7 and puts a rook on the half-open c-file.",
+   "kind": "unresolved-move",
+   "detail": "…Kh8"
+  },
+  {
+   "ply": 80,
+   "sentence": "After Re3 …Kh7: your plan in the best line: Rg3 puts a rook on the open g-file and brings more force toward their king, Rf7+ brings more force toward their king, then after …Kh8, Rxc7 takes their pawn on c7 and puts a rook on the half-open c-file.",
+   "kind": "unresolved-move",
+   "detail": "Rxc7"
+  },
+  {
+   "ply": 80,
+   "sentence": "After Re6+ …Kg5: In the ending the king is a fighting piece: …Kf5 brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Kf5"
+  },
+  {
+   "ply": 80,
+   "sentence": "After Re6+ …Kg5: their plan in the best line: …h5 pushes the passed pawn, …h4 pushes the passed pawn, then …Kf5 brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…h4"
+  },
+  {
+   "ply": 80,
+   "sentence": "After Re6+ …Kg5: their plan in the best line: …h5 pushes the passed pawn, …h4 pushes the passed pawn, then …Kf5 brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Kf5"
+  },
+  {
+   "ply": 80,
+   "sentence": "Rf6+ is a check at the king, yet …Kxf6 simply removes the rook.",
+   "kind": "move-no-arrow",
+   "detail": "Kxf6 (g6f6, line)"
+  },
+  {
+   "ply": 80,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e1"
+  },
+  {
+   "ply": 80,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g2"
+  },
+  {
+   "ply": 81,
+   "sentence": "Rg1 was stronger: it would take the open g-file, where the rook belongs, and it would also line up an x-ray at their king.",
+   "kind": "move-no-arrow",
+   "detail": "Rg1 (e1g1, before)"
+  },
+  {
+   "ply": 81,
+   "sentence": "Re6 and Rg7+ put your rooks on the open e-file and open g-file instead.",
+   "kind": "unresolved-move",
+   "detail": "Rg7+"
+  },
+  {
+   "ply": 81,
+   "sentence": "…Kh7 doesn't work: you play Rf7+ and Kxf2 two moves later, and, three moves later, you play Rd8#.",
+   "kind": "unresolved-move",
+   "detail": "Kxf2"
+  },
+  {
+   "ply": 81,
+   "sentence": "…Kh7 doesn't work: you play Rf7+ and Kxf2 two moves later, and, three moves later, you play Rd8#.",
+   "kind": "unresolved-move",
+   "detail": "Rd8#"
+  },
+  {
+   "ply": 81,
+   "sentence": "In the best line, Rg7+ swings your rook to the kingside, toward their king.",
+   "kind": "unresolved-move",
+   "detail": "Rg7+"
+  },
+  {
+   "ply": 81,
+   "sentence": "Their plan in the best line: …Kg5 hits your rook on f4, …h5 pushes the passed pawn, then …h4 pushes the passed pawn.",
+   "kind": "unresolved-move",
+   "detail": "…h5"
+  },
+  {
+   "ply": 81,
+   "sentence": "Their plan in the best line: …Kg5 hits your rook on f4, …h5 pushes the passed pawn, then …h4 pushes the passed pawn.",
+   "kind": "unresolved-move",
+   "detail": "…h4"
+  },
+  {
+   "ply": 81,
+   "sentence": "Your Re6+ looks natural, but Rg1 was stronger by about three pawns.",
+   "kind": "move-no-arrow",
+   "detail": "Rg1 (e1g1, before)"
+  },
+  {
+   "ply": 81,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f4f8"
+  },
+  {
+   "ply": 81,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h8h7"
+  },
+  {
+   "ply": 81,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f8f7"
+  },
+  {
+   "ply": 81,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h7h8"
+  },
+  {
+   "ply": 81,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f7f8"
+  },
+  {
+   "ply": 81,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e1"
+  },
+  {
+   "ply": 82,
+   "sentence": "After Rf3 …h5: In the best line, Rh8+ swings your rook to the kingside, toward their king.",
+   "kind": "unresolved-move",
+   "detail": "Rh8+"
+  },
+  {
+   "ply": 82,
+   "sentence": "After Rf3 …h5: In the ending the king is a fighting piece: …Kg6 brings their king toward the centre.",
+   "kind": "unresolved-move",
+   "detail": "…Kg6"
+  },
+  {
+   "ply": 82,
+   "sentence": "After Rf3 …h5: your plan in the best line: Re8 heads for h8, Rh8+ puts a rook on the half-open h-file and brings more force toward their king, then after …Kg6, Rg8+ puts a rook on the open g-file.",
+   "kind": "unresolved-move",
+   "detail": "Rh8+"
+  },
+  {
+   "ply": 82,
+   "sentence": "After Rf8 …Ra4: With the queens off, the plan is activity: Kf3 brings your king toward the centre and Rfe8 puts a rook on the open e-file.",
+   "kind": "unresolved-move",
+   "detail": "Rfe8"
+  },
+  {
+   "ply": 82,
+   "sentence": "Re5+ is a check at the king, yet …dxe5 simply removes the rook.",
+   "kind": "move-no-arrow",
+   "detail": "dxe5 (d6e5, line)"
+  },
+  {
+   "ply": 82,
+   "sentence": "…Kh5 was the obvious try for them, but it doesn't hold up: you play Kg3 and Rxf3 three moves later, and, a move later, you play R3f5#.",
+   "kind": "unresolved-move",
+   "detail": "Rxf3"
+  },
+  {
+   "ply": 82,
+   "sentence": "…Kh5 was the obvious try for them, but it doesn't hold up: you play Kg3 and Rxf3 three moves later, and, a move later, you play R3f5#.",
+   "kind": "unresolved-move",
+   "detail": "R3f5#"
+  },
+  {
+   "ply": 82,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g6h5"
+  },
+  {
+   "ply": 82,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h5g5"
+  },
+  {
+   "ply": 82,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "a2a3"
+  },
+  {
+   "ply": 82,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f2f3"
+  },
+  {
+   "ply": 82,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "a3f3"
+  },
+  {
+   "ply": 82,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "a7a5"
+  },
+  {
+   "ply": 82,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "f3f5"
+  },
+  {
+   "ply": 82,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e6"
+  },
+  {
+   "ply": 82,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 83,
+   "sentence": "That makes it a target to surround and win: …Rd1 adds another attacker.",
+   "kind": "move-no-arrow",
+   "detail": "Rd1 (a1d1, line)"
+  },
+  {
+   "ply": 83,
+   "sentence": "After …Ra1 Re3: their plan in the best line: …Ra4 heads for g4, …Rg4 puts a rook on the open g-file, faces your king on g2 down the file, ready for when it opens and offers the trade of rooks on g3, then after Rg8+, …Kf5 brings their king toward the centre.",
+   "kind": "move-no-arrow",
+   "detail": "Rg4+ (f4g4, before)"
+  },
+  {
+   "ply": 83,
+   "sentence": "That makes it a target to surround and win: …Rd3 adds another attacker.",
+   "kind": "move-no-arrow",
+   "detail": "Rd3 (a3d3, line)"
+  },
+  {
+   "ply": 83,
+   "sentence": "After …h5 Rf7: With the queens off, the plan is activity: Kf3 brings your king toward the centre and Rg7+ puts a rook on the open g-file.",
+   "kind": "unresolved-move",
+   "detail": "Rg7+"
+  },
+  {
+   "ply": 83,
+   "sentence": "That makes it a target to surround and win: Rh7 adds another attacker.",
+   "kind": "move-no-arrow",
+   "detail": "Rh7 (f7h7, line)"
+  },
+  {
+   "ply": 83,
+   "sentence": "The plan on this board, starting with …Ra4 Rf7: With the queens off, the plan is activity: Kf3 brings your king toward the centre and Rfe7 puts a rook on the open e-file.",
+   "kind": "unresolved-move",
+   "detail": "Rfe7"
+  },
+  {
+   "ply": 83,
+   "sentence": "A good plan for you: Re3 heads for g3, Rg3+ puts a rook on the open g-file and brings more force toward their king, then after …Kh4, Rh8 puts a rook on the half-open h-file, brings more force toward their king and faces their king on h4 down the file, ready for when it opens.",
+   "kind": "unresolved-move",
+   "detail": "Rg3+"
+  },
+  {
+   "ply": 83,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  },
+  {
+   "ply": 83,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 84,
+   "sentence": "…Re2 is a real mistake: the engine prefers …Ra4.",
+   "kind": "move-no-arrow",
+   "detail": "Ra4 (a2a4, before)"
+  },
+  {
+   "ply": 84,
+   "sentence": "…Ra1 is a clear step down from …Ra4, and you stay winning.",
+   "kind": "move-no-arrow",
+   "detail": "Ra1 (a2a1, before)"
+  },
+  {
+   "ply": 84,
+   "sentence": "…Ra1 is a clear step down from …Ra4, and you stay winning.",
+   "kind": "move-no-arrow",
+   "detail": "Ra4 (a2a4, before)"
+  },
+  {
+   "ply": 84,
+   "sentence": "The engine prefers …Ra4.",
+   "kind": "move-no-arrow",
+   "detail": "Ra4 (a2a4, before)"
+  },
+  {
+   "ply": 84,
+   "sentence": "After Kg3 …Re5 f4+ …Kh5 fxe5 …Kg5: their plan in the best line: …h5 pushes the passed pawn, …h4+ pushes the passed pawn, then after Kh3, …c4 pushes the passed pawn.",
+   "kind": "unresolved-move",
+   "detail": "…h4+"
+  },
+  {
+   "ply": 84,
+   "sentence": "The answer is …Re5, and Rf3 loses by force.",
+   "kind": "move-no-arrow",
+   "detail": "Re5+ (e6e5, after)"
+  },
+  {
+   "ply": 84,
+   "sentence": "…Re2 makes it worse: …Ra4 would have held out longer.",
+   "kind": "move-no-arrow",
+   "detail": "Ra4 (a2a4, before)"
+  },
+  {
+   "ply": 84,
+   "sentence": "The king cannot run: …Kh4 is met by Re4#.",
+   "kind": "line-move-static",
+   "detail": "Re4+ (e6e4) drawn on the board on screen, played on a later board"
+  },
+  {
+   "ply": 84,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g5g4"
+  },
+  {
+   "ply": 84,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "d5c6"
+  },
+  {
+   "ply": 84,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "d6d5"
+  },
+  {
+   "ply": 84,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "c6c7"
+  },
+  {
+   "ply": 84,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "h5h4"
+  },
+  {
+   "ply": 84,
+   "sentence": "",
+   "kind": "line-arrow-unnamed",
+   "detail": "g4h5"
+  },
+  {
+   "ply": 84,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a2"
+  }
+ ]
+}

@@ -564,6 +564,133 @@ export function namedMoveArrows(text: string, fen: string, student: 'w' | 'b', p
   return out;
 }
 
+/** A line the words play out: its plies in order, each on the board before
+ *  it, and the sentence that says it (its anchor on the mark schedule). */
+export interface NamedLine { said: string; plies: ArrowClaim[] }
+
+/** THE MOVES A TEXT NAMES, EACH ON THE BOARD IT IS PLAYED ON — the grouped
+ *  reader a board needs to draw lines ply by ply (`namedLineMarks`); the flat
+ *  `namedMoveArrows` above stays for the callers that draw one board (G6; the
+ *  Review marks check 2026-12-16 on the locked game: 1,789 moves said inside a
+ *  line were drawn as plain arrows on the board on screen, 150 of them from an
+ *  empty square or the other side's piece, and 603 named moves drew nothing —
+ *  "then after …exd4, Nxd4 takes" read …exd4 on the board on screen, where it
+ *  is not legal). Inside a sentence each move is read on the board the move
+ *  before it reached when the words carry the line on — moves in a row, or
+ *  joined by "then" / "after" / a colon (a plan that leaves the other side's
+ *  replies out continues with the same side to move) — never across an "or",
+ *  which names an alternative. A sentence opening on "Then" goes on from the
+ *  last one. What comes back:
+ *   • `onScreen` — a move on the board shown (either side to move), or the
+ *     better move missed on the board before it: one arrow each;
+ *   • `lines` — a run of two or more moves, each ply on its own board, to be
+ *     drawn ply by ply as the sentence says it, never as arrows on one board.
+ *  The move just played is lit by the board and gets no arrow; a move the
+ *  words rule out is said and never arrowed. `prevFen` is required: the board
+ *  before the move shown, or null when there is none. */
+export function namedMarks(text: string, fen: string, student: 'w' | 'b', prevFen: string | null): { onScreen: ArrowClaim[]; lines: NamedLine[] } {
+  const onScreen: ArrowClaim[] = [];
+  const lines: NamedLine[] = [];
+  const seen = new Set<string>();
+  // A move the text rules out is never one arrow on the board ("Rc8? Then
+  // Bc2 …" rules out the Rc8 named as a candidate a sentence before). A LINE
+  // is held back only by its own sentence: "…Kh8 doesn't work" does not hide
+  // the line two sentences on that plays …Kh8 to show why.
+  const ruledOutText = ruledOutSans(text);
+  let ruledOut = new Set<string>();
+  const tryMove = (f: string, san: string): { from: string; to: string; color: 'w' | 'b'; after: string } | null => {
+    try {
+      const c = new Chess(f);
+      const mv = c.move(san.replace(/^…/, ''));
+      return mv ? { from: mv.from, to: mv.to, color: mv.color, after: c.fen() } : null;
+    } catch { return null; }
+  };
+  const placementOf = (f: string): string => f.split(' ')[0];
+  const playedHere = (san: string): string | null => {
+    if (!prevFen) return null;
+    const m = tryMove(prevFen, san);
+    return m && placementOf(m.after) === placementOf(fen) ? m.after : null;
+  };
+  const screenBoards = [fen, flipSideToMove(fen)].filter((x): x is string => !!x);
+  type Ply = { san: string; from: string; to: string; color: 'w' | 'b'; fen: string; after: string; played: boolean };
+  const single = (p: Ply): void => {
+    if (p.played) return;
+    const k = `${p.from}${p.to}`;
+    if (seen.has(k)) return;
+    if (placementOf(p.fen) === placementOf(fen)) {
+      seen.add(k);
+      onScreen.push({ from: p.from, to: p.to, role: p.color === student ? 'play' : 'theirs', fen: p.fen, vouchedBy: 'engine', source: 'learn.namedMove' });
+      return;
+    }
+    if (!prevFen || p.fen !== prevFen) return;
+    // A move from the board before: the student's better move ('missed'), or
+    // the other side's alternative to the move they played ("Masters also
+    // play …Be4 here") — drawn in their colour, and only while its piece still
+    // stands on its square (an arrow from an empty square shows nothing).
+    let still = false;
+    try { const p0 = new Chess(prevFen).get(p.from as Square); const p1 = new Chess(fen).get(p.from as Square); still = !!p0 && !!p1 && p0.type === p1.type && p0.color === p1.color; } catch { still = false; }
+    if (!still) return;
+    seen.add(k);
+    onScreen.push({ from: p.from, to: p.to, role: p.color === student ? 'missed' : 'theirs', fen: prevFen, vouchedBy: 'engine', source: 'learn.namedMissed' });
+  };
+  const close = (group: Ply[], said: string): void => {
+    const plies = group.filter((p) => !p.played);
+    // (the refutation the text calls failing — "Rc8? Then Bc2, c5 …" — is
+    // ruled out move by move across its sentences: held too)
+    if (plies.length >= 2 && plies.every((p) => !ruledOut.has(p.san)) && !plies.every((p) => ruledOutText.has(p.san))) {
+      lines.push({ said, plies: plies.map((p) => ({ from: p.from, to: p.to, role: 'line' as const, fen: p.fen, source: 'learn.namedLine' })) });
+      return;
+    }
+    // A run with a ruled-out move, or a single move: each live move alone, on
+    // the board shown (the board it was read on only when that is the board shown).
+    for (const p of plies) {
+      if (ruledOut.has(p.san) || ruledOutText.has(p.san)) continue;
+      if (placementOf(p.fen) === placementOf(fen) || p.fen === prevFen) { single(p); continue; }
+      const here = [...screenBoards, ...(prevFen ? [prevFen] : [])].map((f) => { const m = tryMove(f, p.san); return m ? { ...p, ...m, fen: f } : null; }).find((x) => x !== null);
+      if (here) single(here);
+    }
+  };
+  let chain: string | null = null;
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    const spans = extractMentionedSanSpans(sentence);
+    ruledOut = ruledOutSans(sentence);
+    let group: Ply[] = [];
+    if (!/^then\b/i.test(sentence.trim())) chain = null;
+    for (let i = 0; i < spans.length; i++) {
+      const san = spans[i].san;
+      const gap = i > 0 ? spans[i].text.slice(spans[i - 1].end, spans[i].index) : '';
+      const adjacent = i > 0 && /^[+#\s,…]*(?:and\s+(?:after\s+)?|then\s+(?:after\s+)?|after\s+)?…?$/.test(gap);
+      const carried = (i > 0 && !/\bor\b/.test(gap) && /\b(?:then|after)\b|:/.test(gap)) || (i === 0 && chain !== null);
+      let ply: Ply | null = null;
+      if (chain && (adjacent || carried)) {
+        const boards = carried ? [chain, flipSideToMove(chain)] : [chain];
+        for (const b of boards) {
+          if (!b) continue;
+          const m = tryMove(b, san);
+          if (m) { ply = { san, ...m, fen: b, played: false }; break; }
+        }
+      }
+      if (ply) { group.push(ply); chain = ply.after; continue; }
+      // A new start: the board shown, then the board before it. A word that
+      // is no move on any of them ("takes c5") leaves the line as it was.
+      for (const b of screenBoards) {
+        const m = tryMove(b, san);
+        if (m) { ply = { san, ...m, fen: b, played: false }; break; }
+      }
+      if (!ply && prevFen) {
+        const m = tryMove(prevFen, san);
+        if (m) ply = { san, ...m, fen: prevFen, played: playedHere(san) !== null };
+      }
+      if (!ply) continue;
+      close(group, sentence);
+      group = [ply];
+      chain = ply.played ? fen : ply.after;
+    }
+    close(group, sentence);
+  }
+  return { onScreen, lines };
+}
+
 /** A held row for a lane the page composes itself (moveOrder, moveIntent, a
  *  plan arriving) — the same writer, the same honesty about `prompted`. */
 export function recordHeld(tag: MisconceptionTagId, posedImportance: number, ctx: { fen: string; playedSan: string; prompted: boolean; gameId: string | null; studentSeat: StudentSeat }): void {
