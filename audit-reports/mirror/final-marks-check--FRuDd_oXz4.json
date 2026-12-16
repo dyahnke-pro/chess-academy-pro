@@ -1,0 +1,370 @@
+{
+ "sentences": 165,
+ "plies": 52,
+ "byKind": {
+  "highlight-unnamed": 53,
+  "unresolved-move": 7
+ },
+ "fails": [
+  {
+   "ply": 7,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 8,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 11,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e7"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e8"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d3"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c1"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c2"
+  },
+  {
+   "ply": 17,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 17,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d1"
+  },
+  {
+   "ply": 20,
+   "sentence": "Theirs is to attack on the kingside with …f5 and a pawn storm.",
+   "kind": "unresolved-move",
+   "detail": "…f5"
+  },
+  {
+   "ply": 20,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 20,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e4"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c7"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e4"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h2"
+  },
+  {
+   "ply": 29,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b6"
+  },
+  {
+   "ply": 29,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 29,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e3"
+  },
+  {
+   "ply": 30,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h4"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c5"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g3"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g4"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e7"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e3"
+  },
+  {
+   "ply": 37,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h4"
+  },
+  {
+   "ply": 38,
+   "sentence": "…exf4 takes without hitting anything: your bishop had already left e3 with Bxc5, so the pawn that would have attacked it there gains no time.",
+   "kind": "unresolved-move",
+   "detail": "Bxc5"
+  },
+  {
+   "ply": 39,
+   "sentence": "Bxc5 first paid off: …exf4 hit nothing, so you had a free move, and Qf3 spends it bringing your queen out from d1.",
+   "kind": "unresolved-move",
+   "detail": "Bxc5"
+  },
+  {
+   "ply": 39,
+   "sentence": "Bxc5 first paid off: …exf4 hit nothing, so you had a free move, and Qf3 spends it bringing your queen out from d1.",
+   "kind": "unresolved-move",
+   "detail": "…exf4"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g1"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e2"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e4"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c8"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h4"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d3"
+  },
+  {
+   "ply": 41,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 45,
+   "sentence": "Nh3 has nothing to fear from …Bg4: their light-squared bishop is off the board, so no bishop is left to come to g4 and hit your knight on h3 and your queen on f3 at once.",
+   "kind": "unresolved-move",
+   "detail": "…Bg4"
+  },
+  {
+   "ply": 45,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f1"
+  },
+  {
+   "ply": 46,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e1"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g7"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h7"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f6"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g6"
+  },
+  {
+   "ply": 53,
+   "sentence": "It also defends your queen and knight indirectly: neither is moved or given a new guard, but after …g4, Rg6+ is check, and whatever they answer, Rxg4 takes the pawn that made the threat.",
+   "kind": "unresolved-move",
+   "detail": "Rxg4"
+  },
+  {
+   "ply": 53,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 53,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 59,
+   "sentence": "After …Ke7, the rook on g6 mates on e6.",
+   "kind": "unresolved-move",
+   "detail": "…Ke7"
+  },
+  {
+   "ply": 61,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e6"
+  },
+  {
+   "ply": 69,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 73,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  }
+ ]
+}
