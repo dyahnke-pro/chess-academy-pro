@@ -1564,6 +1564,8 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
         const reply = w.moves.slice(1, i + 1).map((m) => dotted(m.san, m.color)).join(' ');
         return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(mateIn1.san, other(mover)), lost: { piece: 'k', square: c.findPiece({ type: 'k', color: x.color })[0] ?? x.to, color: x.color }, mate: true, mateUci: [...w.moves.slice(0, i + 1).map(uciOf), uciOf(x), uciOf(mateIn1)], guard: null }, at: i };
       }
+      // The guard is named only when it is not the king: a king taking back next to itself is the
+      // guard every player sees, and naming it adds nothing (the #272 control, a king on g2 taking on h3).
       let best: { san: string; gain: number; unit: TryUnit; discovered: boolean; guard?: TryUnit } | null = null;
       for (const y of c.moves({ verbose: true })) {
         if (!y.captured || y.captured === 'p' || y.captured === 'k') continue;
@@ -1572,7 +1574,7 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
         // a piece dropped (mirror -FRuDd_oXz4 #251's board: "exf5 …Bxf5, taking back with Bxf5 drops your bishop
         // on f5 to …Rxf5" — bishop for bishop).
         if (gain - V[x.captured as PieceSymbol] < 2) continue;
-        if (gain >= 2 && (!best || gain > best.gain)) best = { san: y.san, gain, unit: { piece: y.captured as PieceSymbol, square: y.to, color: mover }, discovered: false, ...(y.to === x.to ? { guard: { piece: y.piece, square: y.from, color: other(mover) } } : {}) };
+        if (gain >= 2 && (!best || gain > best.gain)) best = { san: y.san, gain, unit: { piece: y.captured as PieceSymbol, square: y.to, color: mover }, discovered: false, ...(y.to === x.to && y.piece !== 'k' ? { guard: { piece: y.piece, square: y.from, color: other(mover) } } : {}) };
       }
       if (!best) best = discoveryPunish(c, x.to, other(mover));
       let then: { recapture: string; punish: string } | undefined;
