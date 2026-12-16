@@ -7587,6 +7587,15 @@ export function renderSiegeBalance(v: { mine: boolean; ahead: readonly string[];
     : `Their attacking chances are greater than yours: ${count(n)} of their pieces bear on your king or are a move from it (${andList(v.ahead.slice())}), ${vs}.`;
 }
 
+/** THE KING STAYS THE TARGET IN AN ENDING (Danya v4 Ng5: queens off, and
+ *  still the knight goes at the king, with so many pieces there). The move
+ *  `moveSan` brings `piece` into the attack; `n` against `m` at the kings. */
+export function renderSiegeJoin(v: { mine: boolean; moveSan: string; piece: string; n: number; m: number }): string {
+  const own = v.mine ? 'your' : 'their';
+  const other = v.mine ? 'their' : 'your';
+  return `${v.moveSan} brings ${own} ${v.piece} to ${other} king too. The queens are off, but ${countWord(v.n)} of ${own} pieces are at ${other} king or a move from it, against ${v.m === 0 ? 'none' : countWord(v.m)} at ${v.mine ? 'yours' : 'theirs'}: the king is still the target, even in an ending.`;
+}
+
 /** THE FORK SQUARE TAKEN AWAY (`latentFork.forkDefused`). `mine`: the student
  *  made the move. `targets`: "the queen on e7 and the rook on f8". */
 export function renderForkDefused(v: { mine: boolean; moveSan: string; square: string; knight: string; targets: string }): string {
