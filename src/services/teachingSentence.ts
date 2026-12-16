@@ -3566,7 +3566,9 @@ export function renderWhyNot(d: WhyNotData): string {
       first = `${d.name} lets ${r.reply} in, and no pawn of ${d.mine ? 'yours' : 'theirs'} can ever kick the ${r.piece} from ${r.square}`;
       break;
     case 'guarded':
-      first = d.played
+      first = r.pinBlock
+        ? `${d.name} pins ${opp} ${r.target} on ${r.targetSq} to ${opp} king, but that is no threat: the ${r.guard} on ${r.guardSq} guards it, and ${r.pinBlock} can step in to block the pin`
+        : d.played
         ? `${d.name} hits ${opp} ${r.target} on ${r.targetSq}, but it is guarded: the ${r.guard} on ${r.guardSq} covers it`
         : `${d.name} lines up on ${opp} ${r.target} on ${r.targetSq}, but that is no threat: the ${r.guard} on ${r.guardSq} guards it`;
       break;
@@ -4216,6 +4218,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const [x, y] = c.forked;
       return `${t.name} gives up the ${TRY_PIECE[c.gives.piece]} for ${tryUnit(c.for, student)}, and nothing else saves material: ${tryUnit(c.forker, student)} hits ${tryUnit(x, student)} and ${tryUnit(y, student)} at once, and no move saves both. The engine rates every other move at least ${worse} worse for ${mine ? 'you' : 'them'}, ${c.next} the next best.`;
     }
+    case 'fork-answered': return c.blockGuards
+      ? `${t.name} does not hang ${tryUnit(c.piece, student)}: ${c.check} hits it with check, but ${c.reply} blocks the check and guards the ${TRY_PIECE[c.piece.piece]}.`
+      : `${t.name} does not hang ${tryUnit(c.piece, student)}: ${c.check} hits it with check, but ${c.reply} answers the check and keeps the ${TRY_PIECE[c.piece.piece]} safe.`;
     case 'pin-loose': {
       const whose = t.mover === student ? 'your' : 'their';
       const p = TRY_PIECE[c.pinned.piece]; const q = TRY_PIECE[c.behind.piece];
@@ -4297,7 +4302,12 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const said = c.uncovered
         ? `${t.name} clears the line, so ${tryUnit(c.guard, student)} now guards ${tryUnit(c.guarded, student)}.`
         : `${t.name} guards ${tryUnit(c.guarded, student)}, which nothing guarded before.`;
-      return c.then?.length ? `${said.slice(0, -1)}; then ${andList(c.then)} ${c.then.length > 1 ? 'come' : 'comes'}.` : said;
+      const first = c.then?.length ? `${said.slice(0, -1)}; then ${andList(c.then)} ${c.then.length > 1 ? 'come' : 'comes'}.` : said;
+      if (!c.closes) return first;
+      // What the guard is for: the take-back trick it shuts.
+      const mine = t.mover === 'w' ? '' : '…'; const theirs = t.mover === 'w' ? '…' : '';
+      const k = c.closes;
+      return `${first} That is what lets ${mine}${k.defence} back ${tryUnit(k.target, student)} against ${theirs}${k.lever}: after ${theirs}${k.capture} ${mine}${k.takeBack}, ${theirs}${k.drop} is taken back.`;
     }
     case 'no-threat': return `If ${t.name}, it hits ${andList(c.hits.map((h) => tryUnit(h, student)))} but threatens nothing serious, so ${t.mover === student ? 'they have' : 'you have'} time for ${c.reply}.${c.held ? ` ${tryUnit(c.held.unit, student).replace(/^./, (x) => x.toUpperCase())} is guarded ${c.held.guards === 1 ? 'once' : c.held.guards === 2 ? 'twice' : `${c.held.guards} times`} and hit ${c.held.hitsOn === 1 ? 'once' : c.held.hitsOn === 2 ? 'twice' : `${c.held.hitsOn} times`}, so it can be left where it is.` : ''}`;
     case 'loose-holds': return `If ${t.name}, ${tryUnit(c.pawn, student)} has no pawn left to guard it, but nothing wins it at once: ${c.reply} comes instead.`;

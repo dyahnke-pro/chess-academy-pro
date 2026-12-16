@@ -1,0 +1,74 @@
+// Builder 14 (video 6si_sctYAS0): the try computer says what a new guard is FOR.
+import { describe, it, expect } from 'vitest';
+import { tryLines } from './tryLines';
+import { renderTryLine } from './teachingSentence';
+import { DEFAULT_STUDENT_RATING } from './ratingBands';
+
+type Read = { evaluation: number; mate: null; moves: string[]; earlier: null };
+const r = (evaluation: number, moves: string): Read => ({ evaluation, mate: null, moves: moves.split(' '), earlier: null });
+const said = (fen: string, reads: Read[], uci: string): string[] => tryLines({ fen, reads, rating: DEFAULT_STUDENT_RATING, played: null })
+  .filter((t) => t.uci === uci).map((t) => renderTryLine(t, 'w', 'k') ?? '').filter(Boolean);
+
+describe('new-guard names the take-back trick it shuts', () => {
+  // After …b5 b3: a4 against b5 wins the a8 rook through …a6 axb5 …axb5 Rxa8.
+  const FEN = 'r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7';
+  const READS = [r(38, 'a7a6 c2c3 c8d7 h2h4'), r(38, 'c8d7 e1g1 g8e7 c2c3 a7a6'), r(42, 'g8e7 c2c3 c8d7 e1g1'), r(71, 'c8b7 e1g1 g8e7 c2c3 a7a6')];
+  it('…Bd7: the queen guards a8, so …a6 can back b5 against a4', () => {
+    const s = said(FEN, READS, 'c8d7').join(' ');
+    expect(s).toContain('…Bd7 clears the line, so their queen on d8 now guards their rook on a8. That is what lets …a6 back their pawn on b5 against a4: after axb5 …axb5, Rxa8 is taken back.');
+  });
+  it('…Bb7: the bishop guards a8 itself', () => {
+    const s = said(FEN, READS, 'c8b7').join(' ');
+    expect(s).toContain('…Bb7 guards their rook on a8, which nothing guarded before. That is what lets …a6 back their pawn on b5 against a4');
+  });
+  it('control: with no a-pawn of yours there is no trick to shut', () => {
+    const fen = 'r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 7';
+    const s = said(fen, READS, 'c8d7').join(' ');
+    expect(s).toContain('their queen on d8 now guards their rook on a8');
+    expect(s).not.toContain('That is what lets');
+  });
+});
+
+// Engine reads of the video's boards (the bench's all-move reads), as the app
+// takes them.
+import { readFileSync } from 'node:fs';
+import { linesOf } from '../test/replayGame';
+import { readBoardAll } from './boardComputers';
+type Fan = { uci: string[]; cp: number | null; mate: number | null }[];
+const FANS = JSON.parse(readFileSync('src/test/fixtures/b14-try-reads.json', 'utf8')) as Record<string, Fan>;
+const readsOf = (fen: string, key = fen) => {
+  const white = fen.split(' ')[1] === 'w';
+  return linesOf(FANS[key].filter((x) => x.uci.length).map((x) => ({ uci: x.uci[0], cp: x.cp, mate: x.mate, pv: x.uci })))
+    .sort((a, b) => (white ? 1 : -1) * ((b.evaluation ?? 0) - (a.evaluation ?? 0)))
+    .map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null }));
+};
+const PLY8 = 'r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5';
+// The top three reads and the try's own (the probe's cut).
+const cut = (fen: string, uci: string) => { const all = readsOf(fen); return [...all.slice(0, 3), ...all.slice(3).filter((l) => l.moves[0] === uci)]; };
+
+describe('Bb5 against the Nimzowitsch knight on c6', () => {
+  it('does not hang the bishop: …Qa5+ is met by Nc3, which blocks and guards it', () => {
+    const r = cut(PLY8, 'f1b5');
+    const s = tryLines({ fen: PLY8, reads: r, rating: DEFAULT_STUDENT_RATING, played: null }).filter((t) => t.uci === 'f1b5').map((t) => renderTryLine(t, 'w', 'k'));
+    expect(s).toContain('Bb5 does not hang your bishop on b5: …Qa5+ hits it with check, but Nc3 blocks the check and guards the bishop.');
+  });
+  it('control: Bd3 leaves no piece a check can hit', () => {
+    const r = cut(PLY8, 'f1d3');
+    const s = tryLines({ fen: PLY8, reads: r, rating: DEFAULT_STUDENT_RATING, played: null }).filter((t) => t.uci === 'f1d3').map((t) => renderTryLine(t, 'w', 'k'));
+    expect(s.join(' ')).not.toContain('does not hang');
+  });
+  it('the pin is no threat: b7 guards c6 and …Bd7 blocks it', () => {
+    const t = readBoardAll('whyNotMove', { fen: PLY8, student: 'w', rating: 1500, reads: readsOf(PLY8, `root:${PLY8}`), played: null, priorMove: null }).map((f) => f.text);
+    expect(t.join(' ')).toContain('Bb5 pins their knight on c6 to their king, but that is no threat: the pawn on b7 guards it, and …Bd7 can step in to block the pin');
+  });
+});
+
+describe('control: a guarded line-up that is no pin to the king', () => {
+  it('Bg5 on the knight on f6 (queen behind, not the king) names no block', async () => {
+    const { whyNotMove } = await import('./whyNotMove');
+    const R = JSON.parse(readFileSync('src/test/fixtures/whynot-gold-reads.json', 'utf8')) as Record<string, never>;
+    const FEN = 'r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11';
+    const w = whyNotMove({ fen: FEN, student: 'w', rating: 1500, reads: R[FEN], played: 'Bg5', priorMove: null }).find((x) => x.played);
+    expect(w?.reason).toMatchObject({ kind: 'guarded', targetSq: 'f6', pinBlock: null });
+  });
+});

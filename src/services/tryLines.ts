@@ -30,6 +30,7 @@ import { planIdeas, planIdeaSquares, type PlanIdea } from './planIdeas';
 import { openingAtPosition } from './openingPositions';
 import { recaptureDamage } from './tradeQuality';
 import { noPawnCanChallenge } from './outpost';
+import { dropsShifted, forkAnswered } from './lineTactics';
 
 export interface TryUnit { piece: PieceSymbol; square: Square; color: Color }
 
@@ -142,7 +143,12 @@ export type TryClaim =
     /** The other side's next quiet moves in the try's line (a pawn guarded
      *  against their hit is said with what they do instead: his "Nd8 to hold
      *  e6; then c3 and Nbd2"). */
-    then?: string[] }
+    then?: string[];
+    /** The pawn lever of theirs that won `guarded` through the take-back
+     *  trick before the try and no longer does (`dropsShifted` closed): what
+     *  the guard is FOR (…Bd7 so that …a6 can back b5 against a4: after
+     *  axb5 …axb5, Rxa8 is taken back). `target`: the unit the lever hits. */
+    closes: { lever: string; defence: string; capture: string; takeBack: string; drop: string; target: TryUnit } | null }
   /** The try reaches a named opening (a Lichess DB position) the board on
    *  screen is not. */
   | { kind: 'opening'; name: string }
@@ -280,6 +286,13 @@ export type TryClaim =
    *  on the same line right behind it, `behind` guarded by nothing; `pinned` is hit `attackers` times and guarded
    *  `defenders` times (fewer); the engine's line for the try takes one of the two (`taken`) and ends with that
    *  material in hand. `back`: the mover stood that much behind on the board, so it is won back. */
+  /** The try leaves a loose piece a check of theirs also hits, but one reply
+   *  answers the check and keeps the piece (`forkAnswered`): Bb5 and …Qa5+
+   *  is met by Nc3, which blocks and guards the bishop. */
+  | { kind: 'fork-answered'; check: string; piece: TryUnit; reply: string;
+    /** The reply steps between the checker and the king and itself guards
+     *  the piece. */
+    blockGuards: boolean }
   | { kind: 'pin-loose'; pinned: TryUnit; behind: TryUnit; attackers: number; defenders: number; taken: TryUnit; back: boolean }
   /** THE PAWN LEAVES ITS HIT (mirror -FRuDd_oXz4 #181): a pawn push (a real mistake by the engine) steps the pawn
    *  off the square from which it hit `target`, a piece of theirs; the engine's best line (`bestName` first)
@@ -1651,6 +1664,8 @@ function newGuardRead(fen: string, m: Move, w: LineWalk | null = null): TryClaim
   const out: TryClaim[] = [];
   if (!b || !after || !play(after, uciOf(m))) return out;
   const them = other(m.color);
+  // The take-back trick a new guard shuts (computed once per try).
+  const closed = dropsShifted(fen, m.san)?.closed ?? [];
   for (const u of units(after, m.color)) {
     if (u.piece === 'k' || u.square === m.to) continue;
     if (u.piece === 'p' && after.attackers(u.square, them).length === 0) continue;
@@ -1660,9 +1675,35 @@ function newGuardRead(fen: string, m: Move, w: LineWalk | null = null): TryClaim
     const g = guards.includes(m.to) ? m.to : guards[0];
     const gp = after.get(g)!;
     const then = u.piece === 'p' && w ? theirQuietMoves(w, them, 2) : [];
-    out.push({ kind: 'new-guard', guard: { piece: gp.type, square: g, color: gp.color }, guarded: u, uncovered: g !== m.to, ...(then.length ? { then } : {}) });
+    const shut = closed.find((d) => d.lost.square === u.square);
+    const tsq = shut ? /([a-h][1-8])(?=[+#=]|[QRBN]?$)/.exec(shut.capture.replace(/[+#]$/, ''))?.[1] as Square | undefined : undefined;
+    const tu = tsq ? after.get(tsq) : null;
+    const closes = shut && tsq && tu && tu.color === m.color ? { lever: shut.lever, defence: shut.defence, capture: shut.capture, takeBack: shut.takeBack, drop: shut.drop, target: { piece: tu.type, square: tsq, color: tu.color } } : null;
+    out.push({ kind: 'new-guard', guard: { piece: gp.type, square: g, color: gp.color }, guarded: u, uncovered: g !== m.to, ...(then.length ? { then } : {}), closes });
   }
   return out;
+}
+
+/** The try leaves a piece a check would also hit, and the check is answered
+ *  with the piece kept (`forkAnswered`, the same reader the move played
+ *  gets): the try does not hang it. */
+function forkAnsweredRead(fen: string, m: Move): TryClaim | null {
+  const f = forkAnswered(fen, m.san);
+  if (!f) return null;
+  const b = new Chess(fen); b.move(m.san);
+  const ck = b.move(f.check);
+  const kingSq = b.board().flat().find((x) => x && x.type === 'k' && x.color === m.color)?.square as Square | undefined;
+  const r = b.move(f.reply);
+  // A block: the checker stands where it gave the check and no longer checks,
+  // the reply's piece on a square of the line between them.
+  const onLine = (a: string, z: string, x: string): boolean => {
+    const af = a.charCodeAt(0), ar = Number(a[1]), zf = z.charCodeAt(0), zr = Number(z[1]), xf = x.charCodeAt(0), xr = Number(x[1]);
+    const df = Math.sign(zf - af), dr = Math.sign(zr - ar);
+    for (let ff = af + df, rr = ar + dr; ff !== zf || rr !== zr; ff += df, rr += dr) if (ff === xf && rr === xr) return true;
+    return false;
+  };
+  const blockGuards = !!kingSq && r.piece !== 'k' && r.from !== f.piece.square && onLine(ck.to, kingSq, r.to) && b.attackers(f.piece.square as Square, m.color).includes(r.to as Square);
+  return { kind: 'fork-answered', check: dotted(f.check, other(m.color)), piece: { piece: f.piece.piece, square: f.piece.square, color: f.piece.color }, reply: dotted(f.reply, m.color), blockGuards };
 }
 
 /** The first `n` moves of `side` in the line, as long as each is quiet (no
@@ -1976,6 +2017,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'drops-hit': return [c.target.square, c.from];
     case 'forced-give': return [c.forker.square, c.forked[0].square, c.forked[1].square];
     case 'pin-loose': return [c.pinned.square, c.behind.square];
+    case 'fork-answered': return [c.piece.square];
     case 'back-piece': return [c.back.square, c.front.square];
     case 'take-opens-line': return [c.slider.square, c.target.square];
     case 'compare': return c.mode === 'max-back' && c.lost ? [c.lost.square] : [];
@@ -2310,7 +2352,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (wins && wins.claim.kind === 'wins' && wins.claim.gainer !== mover && !wins.claim.back) {
       lossTries.push({ name: dotted(m.san, m.color), uci, lost: wins.claim.unit, line: read.moves.slice(0, wins.at + 1) });
     }
-    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w)].filter((x): x is TryClaim => !!x);
+    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (!isBest && cost >= 100 && m.piece === 'p' && !m.captured) {
