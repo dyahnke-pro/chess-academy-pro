@@ -4146,11 +4146,20 @@ function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student
       if (c.back && c.stillBehind !== undefined) return `If ${line}, ${who} win back ${what}, but that does not level the material: when the line settles ${who} are still ${c.stillBehind === -1 ? 'a pawn' : `${-c.stillBehind} pawns' worth`} down.${verdict}`;
       if (c.back) return `If ${line}, ${who} win back ${what}.${verdict}`;
       const up = c.net === 1 ? 'a pawn' : `${c.net} pawns' worth`;
-      if (!c.named) return `If ${line}, ${who} come out ${up} up.${verdict}`;
+      // Two minors against a rook: the count is not the whole story (his "six
+      // against five"); the phase says which way it usually goes.
+      const imb = c.imbalance;
+      const minorsWho = imb ? tryWho(imb.minorsTo, student) : '';
+      const rookWho = imb ? tryWho(imb.minorsTo === 'w' ? 'b' : 'w', student) : '';
+      const imbalanceWords = !imb ? ''
+        : imb.phase === 'middlegame'
+          ? ` That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so ${minorsWho} stand better than a point says.`
+          : ` That is two minor pieces for a rook, and with little else left a rook often holds its own or better, picking off pawns: ${rookWho} have more play than the count says.`;
+      if (!c.named) return `If ${line}, ${who} come out ${up} up.${imbalanceWords}${verdict}`;
       // What was paid for it, in pieces ("for two knights"), when the line took any.
       const paid = c.paid.length > 0 ? ` for ${piecesWords(c.paid)}` : '';
-      if (c.net < worth) return `If ${line}, ${who} win ${what}${paid} and come out ${up} up.${verdict}`;
-      return `${rotateStem([`If ${line}, ${who} win ${what}.`, `${line} wins ${what} for ${c.gainer === student ? 'you' : 'them'}.`], stem)}${verdict}`;
+      if (c.net < worth) return `If ${line}, ${who} win ${what}${paid} and come out ${up} up.${imbalanceWords}${verdict}`;
+      return `${rotateStem([`If ${line}, ${who} win ${what}.`, `${line} wins ${what} for ${c.gainer === student ? 'you' : 'them'}.`], stem)}${imbalanceWords}${verdict}`;
     }
 
 export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): string {

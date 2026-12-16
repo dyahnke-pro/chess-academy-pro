@@ -43,6 +43,10 @@ export type TryClaim =
   | { kind: 'wins'; gainer: Color; unit: TryUnit; back: boolean; net: number; named: boolean;
     /** The gainer's pieces (minor and up) the other side takes in the line, through the gainer's last capture. */
     paid: readonly PieceSymbol[];
+    /** Two minor pieces against a rook in the line's trades (`twoMinorsForRook`):
+     *  which side holds the minors, and the board's phase when it settles —
+     *  the count says a point, the phase says who usually stands better. */
+    imbalance: { minorsTo: Color; phase: 'middlegame' | 'ending' } | null;
     /** The engine's score of the try, the mover's seat (cp; a mate is ±MATE_CP): "gets enough for it" is said only when the mover is not left clearly worse. */
     moverCp?: number;
     /** A win BACK that still leaves the gainer behind on the board: its material balance at the line's quiet end (pawns' worth, negative = behind), set when it is two or more behind although the gainer stood no further behind on the board than the unit is worth and a pawn — the win back looks as if it levels the game and does not (mirror -FRuDd_oXz4 #54). */
@@ -664,7 +668,8 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     // pieces and up.
     // …through the gainer's last capture, the line the sentence says.
     const paid = w.moves.slice(0, at + 1).filter((x) => x.color !== gainer && x.captured && x.captured !== 'p').map((x) => x.captured as PieceSymbol);
-    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, paid, ...(back && abs <= -2 && startFor >= -V[unit.piece] - 1.5 ? { stillBehind: abs } : {}) }, at };
+    const imbalance = twoMinorsForRook(w.moves.slice(0, at + 1), w.boards[at + 1]);
+    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, paid, imbalance, ...(back && abs <= -2 && startFor >= -V[unit.piece] - 1.5 ? { stillBehind: abs } : {}) }, at };
   }
   return null;
 }
@@ -3165,4 +3170,23 @@ function harmlessHole(fen: string, m: Move): TryClaim | null {
     }
   }
   return null;
+}
+
+/** TWO MINORS FOR A ROOK (Danya v4 26ZX: "six against five" by the count): the
+ *  line's captures of pieces are two minor pieces one way and one rook the
+ *  other. The phase where it settles: queens on or more than six pieces
+ *  besides the kings and pawns is the middlegame; four or fewer, the ending;
+ *  between, nothing is said. */
+export function twoMinorsForRook(moves: readonly Move[], board: Chess | undefined): { minorsTo: Color; phase: 'middlegame' | 'ending' } | null {
+  if (!board) return null;
+  const took: Record<Color, PieceSymbol[]> = { w: [], b: [] };
+  for (const m of moves) if (m.captured && m.captured !== 'p') took[m.color].push(m.captured as PieceSymbol);
+  const minors = (xs: PieceSymbol[]): boolean => xs.length === 2 && xs.every((x) => x === 'n' || x === 'b');
+  const rook = (xs: PieceSymbol[]): boolean => xs.length === 1 && xs[0] === 'r';
+  const minorsTo: Color | null = minors(took.w) && rook(took.b) ? 'w' : minors(took.b) && rook(took.w) ? 'b' : null;
+  if (!minorsTo) return null;
+  const pieces = board.board().flat().filter((x) => x && x.type !== 'p' && x.type !== 'k');
+  const queens = pieces.some((x) => x!.type === 'q');
+  const phase = queens || pieces.length > 6 ? 'middlegame' : pieces.length <= 4 ? 'ending' : null;
+  return phase ? { minorsTo, phase } : null;
 }
