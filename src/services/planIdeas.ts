@@ -2034,9 +2034,18 @@ function clearQueening(c: Chess, fen: string, side: Color, lines: readonly Engin
     const pc = q ? c.get(q) : undefined;
     if (!q || !pc || pc.color !== side || pc.type === 'p') continue;
     for (const l of sortedLines(lines, c.turn()).slice(0, 5)) {
-      const ms = playLine(fen, l.moves, 6).moves;
-      const off = ms.find((m, i) => i % 2 === start && i <= start + 2 && m.from === q);
-      if (off) return { kind: 'clear-queening', side, piece: pc.type, square: q, pawn: p, move: off.san, promote: `${q[0]}${q[1]}=Q` };
+      const ms = playLine(fen, l.moves).moves;
+      const i = ms.findIndex((m, j) => j % 2 === start && j <= start + 2 && m.from === q);
+      if (i < 0) continue;
+      // The pawn stays: a line that takes it (before or after the piece steps
+      // off) clears nothing for it.
+      const queens = ms.findIndex((m) => m.color === side && m.from === p && !!m.promotion);
+      const end = queens < 0 ? ms.length : queens;
+      if (ms.slice(0, end).some((m) => m.color !== side && m.to === p && !!m.captured)) continue;
+      // A check the move gives only after the other side's reply is not this
+      // board's: the move is named bare.
+      const move = i === 0 ? ms[i].san : ms[i].san.replace(/[+#]$/, '');
+      return { kind: 'clear-queening', side, piece: pc.type, square: q, pawn: p, move, promote: `${q[0]}${q[1]}=Q` };
     }
   }
   return null;
