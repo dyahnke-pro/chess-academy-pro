@@ -56,6 +56,7 @@ export type MoveFundamentalId =
   /** ONE MOVE, TWO GUARDS (his "Qe7 guards both f7 and c5"): the move
    *  newly guards two units of the mover's that the opponent was winning. */
   | 'guards-two'
+  | 'guard-handover'
   /** WHICH PIECE TAKES BACK (his "recapture with the knight: the bishop is
    *  pinned"): another piece of the mover's eyes the square but is pinned. */
   | 'recapture-pinned'
@@ -134,6 +135,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   prophylaxis: null,
   'square-race': null,
   'guards-two': null,
+  'guard-handover': null,
   'recapture-pinned': null,
   'x-ray': null,
   'mate-if-moves': null,
@@ -235,6 +237,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   prophylaxis: 'missed-opponents-threat',
   'square-race': null,
   'guards-two': null,
+  'guard-handover': null,
   'recapture-pinned': null,
   'x-ray': null,
   'mate-if-moves': null,
@@ -1135,6 +1138,44 @@ export function computeMoveFundamentals(
     } catch { /* no read */ }
   }
 
+  // ── A PAWN TAKES OVER A GUARD (mirror 1671V8LrEwk #56: …c6 guards d5, the
+  //    job the bishop on e6 was tied to): a pawn move newly guards a unit of
+  //    the mover's that the other side hits, a unit whose only guard before
+  //    was one piece that could not leave it (taking the piece's guard away
+  //    loses the unit by the exchange count); now the pawn holds it alone, so
+  //    the piece is free.
+  if (mv.piece === 'p' && !mv.captured && !after.isCheckmate()) {
+    try {
+      const flip = (fen: string): string | null => { const p2 = fen.split(' '); if (p2.length < 4) return null; p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
+      const pre = new Chess(fenBefore);
+      const without = (b: Chess, sq: string): string | null => { const c2 = new Chess(b.fen()); c2.remove(sq as Square); return flip(c2.fen()); };
+      for (const row of after.board()) for (const c of row) {
+        if (!c || c.color !== mover || c.type === 'k' || c.square === mv.to) continue;
+        if (!after.attackers(c.square, mover).includes(mv.to as Square)) continue;
+        if (after.attackers(c.square, enemy).length === 0) continue;
+        const was = pre.attackers(c.square, mover);
+        if (was.length !== 1) continue;
+        const g = pre.get(was[0]);
+        if (!g || g.type === 'p' || g.type === 'k') continue;
+        const fb = without(pre, was[0]); const fa = without(after, was[0]);
+        if (!fb || !fa) continue;
+        if (legalSeeGainFor(fb, c.square, enemy) <= 0) continue; // the piece was not needed there
+        if (legalSeeGainFor(fa, c.square, enemy) > 0) continue; // the pawn alone does not hold it
+        const nm = (t: string): string => PIECE_NAME[t] ?? 'piece';
+        out.push({
+          id: 'guard-handover',
+          weight: 54,
+          led: `takes over the guard of your ${nm(c.type)} on ${c.square} from your ${nm(g.type)} on ${was[0]}, so the ${nm(g.type)} is no longer tied to it`,
+          selfContained: `lets the pawn on ${mv.to} guard your ${nm(c.type)} on ${c.square}, so your ${nm(g.type)} on ${was[0]} is no longer tied to it`,
+          imperative: `let a pawn take over the guard of your ${nm(c.type)} on ${c.square}, freeing your ${nm(g.type)} on ${was[0]}`,
+          pointer: `find the pawn move that guards your ${nm(c.type)} on ${c.square} instead of your ${nm(g.type)} on ${was[0]}`,
+          squares: [mv.to, c.square, was[0]],
+        });
+        break;
+      }
+    } catch { /* no read */ }
+  }
+
   // ── WHICH PIECE TAKES (his "recapture d4 with the knight: the bishop is
   //    pinned"): the move takes on a square another piece of the mover's also
   //    eyes, but that piece is pinned to its king and cannot take there.
@@ -1962,6 +2003,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   prophylaxis: 'stop what they want before you chase what you want, because a square their piece never reaches is a plan it never starts',
   'square-race': 'take the square while it is free, because one move later their piece covers it and the chance is gone',
   'guards-two': 'when two of your pieces are in danger, look for the one move that guards both',
+  'guard-handover': 'a piece tied to a guard job does only half its work, and a pawn can take that job over',
   'recapture-pinned': 'before taking back, check which of your pieces is pinned — a pinned piece cannot take',
   'x-ray': 'a line through pieces is still a line: when they move, it opens',
   'mate-if-moves': 'a piece that blocks a mate is tied to its square: it cannot move',
@@ -2045,6 +2087,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   prophylaxis: true,
   'square-race': true,
   'guards-two': true,
+  'guard-handover': false,
   'recapture-pinned': true,
   'x-ray': true,
   'mate-if-moves': true,
@@ -2136,6 +2179,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   prophylaxis: false,
   'square-race': false,
   'guards-two': false,
+  'guard-handover': true,
   'recapture-pinned': false,
   'x-ray': false,
   'mate-if-moves': false,
@@ -2164,6 +2208,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   prophylaxis: false,
   'square-race': false,
   'guards-two': false,
+  'guard-handover': false,
   'recapture-pinned': false,
   'x-ray': false,
   'mate-if-moves': false,
