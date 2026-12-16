@@ -91,3 +91,23 @@ export function guardRemovalConcept(fen: string, student: 'w' | 'b'): BoardConce
 }
 
 
+
+/** THE GUARD THAT HOLDS A KING OFF (6si_sctYAS0 #79, his "the g5 knight
+ *  guarding the e6 rook is very important"): a piece of `holder` hit by the
+ *  enemy king and by nothing else, with exactly one guard that is not the
+ *  king. That guard must stay: if it moves, the king takes the piece. */
+export function kingHeldOff(fen: string, holder: 'w' | 'b'): { unit: { square: string; piece: string }; guard: { square: string; piece: string }; king: string } | null {
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return null; }
+  const foe: 'w' | 'b' = holder === 'w' ? 'b' : 'w';
+  for (const row of b.board()) for (const p of row) {
+    if (!p || p.color !== holder || p.type === 'k' || p.type === 'p') continue;
+    const by = b.attackers(p.square, foe);
+    if (by.length !== 1 || b.get(by[0])?.type !== 'k') continue;
+    const guards = b.attackers(p.square, holder).filter((g) => b.get(g)?.type !== 'k');
+    if (guards.length !== 1) continue;
+    const g = b.get(guards[0])!;
+    return { unit: { square: p.square, piece: pieceName(p.type) }, guard: { square: guards[0], piece: pieceName(g.type) }, king: by[0] };
+  }
+  return null;
+}

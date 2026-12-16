@@ -5747,6 +5747,14 @@ export function renderEntryGuard(v: { mine: boolean; guard: string; guardSq: str
     ], stemKeyOf(`entry-guard|${v.guardSq}|${v.to}|theirs`));
 }
 
+/** THE GUARD THAT HOLDS A KING OFF (`kingHeldOff`). `mine`: the piece held is
+ *  the student's. */
+export function renderKingHeldOff(v: { mine: boolean; unit: string; unitSq: string; guard: string; guardSq: string; king: string }): string {
+  return v.mine
+    ? `Your ${v.guard} on ${v.guardSq} is the only guard of your ${v.unit} on ${v.unitSq}, which their king on ${v.king} hits: the ${v.guard} has to stay, or the king takes the ${v.unit}.`
+    : `Their ${v.guard} on ${v.guardSq} is the only guard of their ${v.unit} on ${v.unitSq}, which your king on ${v.king} hits: drive the ${v.guard} away and your king takes the ${v.unit}.`;
+}
+
 /** THE QUEEN TRADE AND THE EXPOSED KING (`keepQueens`). `mine`: the exposed
  *  king is the student's. `trade`: the trading move, marked, or null when it
  *  may not be named. */
