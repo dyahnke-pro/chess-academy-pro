@@ -2283,7 +2283,8 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
       const foe: Color = p.side === 'w' ? 'b' : 'w';
       let pawn: string | null = null;
       for (const row of c.board()) for (const cell of row) {
-        if (pawn || !cell || cell.color !== p.side || cell.type !== 'p') continue;
+        // A centre pawn (d- or e-file): the one the side's pieces lean on.
+        if (pawn || !cell || cell.color !== p.side || cell.type !== 'p' || !'de'.includes(cell.square[0])) continue;
         if (c.attackers(cell.square, foe).length === 0) continue;
         if (c.attackers(cell.square, p.side).some((g) => c.get(g)?.type === 'p')) continue;
         pawn = cell.square;

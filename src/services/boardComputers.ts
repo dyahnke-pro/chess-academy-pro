@@ -262,7 +262,7 @@ import { captureOrder, type OrderRead } from './captureOrder';
 import { knightSquareTaken } from './knightSquareTaken';
 import { seatCp } from './winChance';
 import { principleLine, principleContrastLine } from './moveFundamentals';
-import { statusBandChange, winningNotOver } from './statusBand';
+import { statusBand, statusBandChange, winningNotOver } from './statusBand';
 import { refutedFromFan, candidatesFromAmateur, refutedAltProof, type FanLine } from './refutedAlternativeCore';
 import { pawnHit, lineTakesPiece } from './trappedPiece';
 import { moverLineProof } from './exchangeLedger';
@@ -8076,6 +8076,15 @@ export const BOARD_COMPUTERS = {
         const claim = `standing:${signedBand(studentCp)}`;
         out.push(placedAs(fact({ key: `standing~eval~42~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
+        // Winning now, and not before this move, with pieces still at home:
+        // why it is not over yet (6si_sctYAS0 #68).
+        const beforeCp = before[0] ? seatCp(before[0], student) : null;
+        const notOver = beforeCp !== null && statusBand(studentCp) === 'winning' && statusBand(beforeCp) !== 'winning' ? winningNotOver(fenAfter, student) : null;
+        if (notOver) {
+          const k = `not-over:${student}`;
+          out.push(placedAs(fact({ key: k, claims: [k], text: notOver, proof: NO_PROOF.description, squares: [], stakes: null,
+            seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
+        }
       }
       // HIS VERDICT WORDS (danya b3r6): decided / an easy conversion, dire
       // whatever they play, both recaptures win (marginal difference), a
