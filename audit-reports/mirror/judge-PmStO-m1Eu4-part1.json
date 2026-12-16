@@ -1,0 +1,603 @@
+{
+ "0": {
+  "ply": 3,
+  "verdict": "missing",
+  "note": "Nothing names the Accelerated Dragon or says it is the entry-level Sicilian; tryLines only names …Nc6 as 'Old Sicilian'. Needs the opening namer to name the …g6/…Nc6 family as a level-appropriate alternative.",
+  "section": "play"
+ },
+ "1": {
+  "ply": 4,
+  "verdict": "whole",
+  "coach": {
+   "ply": 4,
+   "computer": "habitMoments",
+   "text": "d6 is the main road: 46% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+   "where": "ply 4"
+  },
+  "note": "habitMoments calls …d6 the main road taken by 46% of master games, the solid line to learn: the same fact as choosing the serious, well-prepared main line. His personal motive is not a reason in this idea (hasWhy false).",
+  "section": "play"
+ },
+ "2": {
+  "ply": 4,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 5,
+   "computer": "habitMoments",
+   "text": "d4 is the usual move here (81% of master games); Bb5+ is played in 12%, acceptable but less common.",
+   "where": "ply 5"
+  },
+  "note": "Second pass: we say Bb5+ is the side road beside the main move d4, but not that it steers away from an open Sicilian. Partial; the namer should say the game will not reach the open Sicilian.",
+  "section": "play"
+ },
+ "3": {
+  "ply": 3,
+  "verdict": "missing",
+  "note": "tryLines computes 'If …Nc6, Bb5 hits your knight on c6' but nothing names the resulting Rossolimo. The opening namer would need to name the try-then-reply line (…Nc6 Bb5).",
+  "section": "play"
+ },
+ "4": {
+  "ply": 5,
+  "verdict": "whole",
+  "coach": {
+   "ply": 5,
+   "computer": "openingAnnouncementForGame",
+   "text": "It's the Moscow Variation of the Sicilian Defense.",
+   "where": "ply 5"
+  },
+  "note": "openingAnnouncementForGame names Bb5+ as the Moscow Variation; the Canal alias is extra.",
+  "section": "play"
+ },
+ "5": {
+  "ply": 5,
+  "verdict": "no-why",
+  "coach": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "…Nc6 is playable, a little below …Bd7, and they stay a little better.",
+   "where": "probe"
+  },
+  "note": "The probe verdict carries the 'least sound block' half (below …Bd7, they stay a little better). The 'most reward / sharpest' half is not computed; would need a sharpness/imbalance reading of each block.",
+  "section": "play"
+ },
+ "6": {
+  "ply": 5,
+  "verdict": "no-why",
+  "coach": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "…Bd7 is one of the engine's top moves here, with …Nd7 just as good, and the game stays about level.",
+   "where": "probe"
+  },
+  "note": "Probe verdict: …Bd7 is a top move and the game stays level (safe). The 'dry, drawish' character (bishop trade simplifies) is not stated; would need a simplification/trade-count reading.",
+  "section": "play"
+ },
+ "7": {
+  "ply": 6,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 6,
+   "computer": "tryLines",
+   "text": "…Nd7 is about as good as …Bd7, and the game stays about level.",
+   "where": "ply 6"
+  },
+  "note": "Soundness half is computed (…Nd7 as good as …Bd7). The 'keeps sharp play / balance of risk' half is missing.",
+  "section": "play"
+ },
+ "8": {
+  "ply": 6,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 6,
+   "computer": "habitMoments",
+   "text": "Nd7 is a fully respected master line: 43% of master games here choose it, the other road beside the main move Bd7 (46%).",
+   "where": "ply 6"
+  },
+  "note": "Says …Nd7 is fully respected (not dubious, 43% of master games). The 'choice of players who want to win' (keeps pieces, avoids the bishop trade) is missing.",
+  "section": "play"
+ },
+ "9": {
+  "ply": 7,
+  "verdict": "missing",
+  "note": "We only say a4 grabs space and is about as good as O-O; nothing carries his unimpressed, 'very positional' judgement of a4. Engine has a4 close to best, so it is an opinion of style, not a computed fact.",
+  "section": "play"
+ },
+ "10": {
+  "ply": 8,
+  "verdict": "whole",
+  "coach": {
+   "ply": 8,
+   "computer": "computeMoveFundamentals",
+   "text": "You play Nf6 — it develops into the game, fighting for the center on d5, backing the d-pawn's push there, and e4, attacking the pawn there.",
+   "where": "ply 8"
+  },
+  "note": "…Nf6 develops and attacks e4; with tryLines listing Nc3/d3/Bd3/Qe2 as the guards, the point that White must choose how to guard e4 is carried by the attack-on-e4 clause.",
+  "section": "play"
+ },
+ "11": {
+  "ply": 9,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 9,
+   "computer": "moveJob",
+   "text": "They play Nc3 — it adds one guard to their pawn on e4, which your knight on f6 attacks.",
+   "where": "ply 9"
+  },
+  "note": "Nc3 guarding e4 is computed; his reason (it rules out the c3-and-d4 set-up typical of the Moscow) is not. Needs a 'what this move gives up' reading: the c-pawn can no longer go to c3.",
+  "section": "play"
+ },
+ "12": {
+  "ply": 9,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 10,
+   "computer": "tryLines",
+   "text": "The plan on this board, starting with d4 …cxd4 Qxd4 …a6 Bxd7+ …Qxd7 Bg5: a balanced structure: they have the queenside majority (three against two), you have the central one (five against four).",
+   "where": "ply 10"
+  },
+  "note": "After d4 the structure is described (they have the queenside majority, you the central one) but not that this open-Sicilian structure suits Black. The judgement that the central majority favours Black is missing.",
+  "section": "play"
+ },
+ "13": {
+  "ply": 9,
+  "verdict": "no-why",
+  "coach": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "…e5 is playable, a little below …a6, and they stay a little better.",
+   "where": "probe"
+  },
+  "note": "Probe has …e5 as playable but worse. His reasons (it would stop d4 but weakens d5; not needed) are absent: the probe names d6 losing its guard, not the d5 hole, and no 'stops d4' clause.",
+  "section": "play"
+ },
+ "14": {
+  "ply": 9,
+  "verdict": "missing",
+  "note": "No sentence says Black wants d4; ours frames d4 as their strongest try ('keep an eye on the opponent's d4'). Needs a structure-preference computer: which side the d4 exchange's structure suits.",
+  "section": "play"
+ },
+ "15": {
+  "ply": 10,
+  "verdict": "missing",
+  "note": "On this board e6 is said to take d5 and prepare …d5; 'Scheveningen' is named only from ply 14 (after cxd4). Namer could call the e6+d6 set-up Scheveningen-style already here.",
+  "section": "play"
+ },
+ "16": {
+  "ply": 10,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 10,
+   "computer": "choiceWeight",
+   "text": "Which move is played does not really matter now: d4, Bc4, O-O and a5 all come to the same.",
+   "where": "ply 10"
+  },
+  "note": "Says White can choose among d4, Bc4, O-O, a5 (keeping the centre closed is an option). That Black is waiting for d4 is missing.",
+  "section": "play"
+ },
+ "17": {
+  "ply": 12,
+  "verdict": "no-why",
+  "coach": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "d3 is playable, a little below d4, and the game stays about level.",
+   "where": "probe"
+  },
+  "note": "Probe evaluates d3 (playable, below d4) and that it guards e4. The 'quieter set-up' character is not stated.",
+  "section": "play"
+ },
+ "18": {
+  "ply": 12,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 12,
+   "computer": "computeMoveFundamentals",
+   "text": "You play Be7 — it develops into the game.",
+   "where": "ply 12"
+  },
+  "note": "Development computed; 'a d3 set-up would not worry Black' missing.",
+  "section": "play"
+ },
+ "19": {
+  "ply": 12,
+  "verdict": "missing",
+  "note": "Probe for d3 has no …d5 answer; no line d3 …d5. Needs the try computer to give the central reply to d3.",
+  "section": "play"
+ },
+ "20": {
+  "ply": 13,
+  "verdict": "missing",
+  "note": "Nothing says d4 is the popular ambitious push here (out of book since Nc3); his own experience is personal. Could only be said from club statistics, which are not read past the book.",
+  "section": "play"
+ },
+ "21": {
+  "ply": 13,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 14,
+   "computer": "namedStructureFormed",
+   "text": "That makes it the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+   "where": "ply 14"
+  },
+  "note": "After d4 cxd4 we name the Scheveningen centre and Black's plans (c-file, …d5/…b5), and the engine read keeps d4 a top move. That Black is happy with this structure despite White's small plus is not said.",
+  "section": "play"
+ },
+ "22": {
+  "ply": 13,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 13,
+   "computer": "tryLines",
+   "text": "…a6 is a clear step down from …cxd4, and they stay a little better.",
+   "where": "ply 13"
+  },
+  "note": "We say …a6 now is worse than …cxd4 (so it waits). His reason, that …a6 can come any time and is kept in reserve as a threat, is missing.",
+  "section": "play"
+ },
+ "23": {
+  "ply": 13,
+  "verdict": "whole",
+  "coach": {
+   "ply": 14,
+   "computer": "tryLines",
+   "text": "Bxd7+ cannot take your knight on d7 for free, because it is defended 4 times.",
+   "where": "ply 14"
+  },
+  "note": "Bishop on b5 is no real nuisance because the d7 knight is guarded four times: fact and reason, on the board right after cxd4.",
+  "section": "play"
+ },
+ "24": {
+  "ply": 13,
+  "verdict": "missing",
+  "note": "No sentence states that the threat is stronger than its execution / keeping tension. 'Stay flexible' (situationLesson) is about choosing a pawn break, not this.",
+  "section": "play"
+ },
+ "25": {
+  "ply": 14,
+  "verdict": "whole",
+  "coach": {
+   "ply": 14,
+   "computer": "whyNotMove",
+   "text": "After Nxd4, …a6 hits their bishop on b5, and you gain a tempo.",
+   "where": "ply 14"
+  },
+  "note": "The bishop on b5 is a target that loses time to …a6: a badly placed piece. hasWhy false, fact carried.",
+  "section": "play"
+ },
+ "26": {
+  "ply": 15,
+  "verdict": "missing",
+  "note": "No principle that White wants b5 for a knight in the Sicilian. Would need an outpost/square-ownership principle on b5.",
+  "section": "play"
+ },
+ "27": {
+  "ply": 15,
+  "verdict": "whole",
+  "coach": {
+   "ply": null,
+   "computer": "planIdeas",
+   "text": "A good plan for them: Nb5 hits your queen on c7, then Be3 develops.",
+   "where": "line board r1b1k2r/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w kq - 1 9 Be2"
+  },
+  "note": "On the board in his line (…Qc7 Be2), planIdeas gives the knight to b5 hitting the queen on c7, and moveOrder says Be2 makes Nb5 possible: the knight, not the bishop, wants b5. One ply after the idea's own board.",
+  "section": "play"
+ },
+ "28": {
+  "ply": 15,
+  "verdict": "whole",
+  "coach": {
+   "ply": null,
+   "computer": "planIdeas",
+   "text": "A good plan for you: …a6 takes b5 from their knight, …O-O puts your king in safety, then …Rd8 faces their queen on d4 down the file, ready for when it opens.",
+   "where": "line board r1b1k2r/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w kq - 1 9 Be2"
+  },
+  "note": "Exactly his idea on the board after Qc7 Be2: …a6 takes b5 from their knight.",
+  "section": "play"
+ },
+ "29": {
+  "ply": 15,
+  "verdict": "no-why",
+  "coach": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "…a6 is one of the engine's top moves here, with …Qc7 just as good, and the game stays about level.",
+   "where": "probe"
+  },
+  "note": "Probe: …a6 is a top move but …Qc7 is just as good, i.e. …a6 is not forced. 'Only when really wanted' framing missing.",
+  "section": "play"
+ },
+ "30": {
+  "ply": 16,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 17,
+   "computer": "namedStructureFormed",
+   "text": "This is the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+   "where": "ply 17"
+  },
+  "note": "Names the Scheveningen centre; the detail that White's queen sits on d4 instead of the usual knight is missing.",
+  "section": "play"
+ },
+ "31": {
+  "ply": 16,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 17,
+   "computer": "standingColour",
+   "text": "Neither side is under any immediate duress: both positions are solid.",
+   "where": "ply 17"
+  },
+  "note": "Conclusion (no real advantage) computed; the space comparison that makes it look better for White is not said.",
+  "section": "play"
+ },
+ "32": {
+  "ply": 16,
+  "verdict": "missing",
+  "note": "Comparison with the Najdorf (…a6 at once denies b5) is not computed; we have no other-opening contrast computer.",
+  "section": "play"
+ },
+ "33": {
+  "ply": 16,
+  "verdict": "missing",
+  "note": "Nothing says a bishop on b5 is unusual for a Sicilian at this point (only the opening-move frequency at ply 5).",
+  "section": "play"
+ },
+ "34": {
+  "ply": 16,
+  "verdict": "whole",
+  "coach": {
+   "ply": 16,
+   "computer": "habitMoments",
+   "text": "Their bishop on b5 hits your knight on d7, but it stays guarded well enough even with one guard fewer after your move: they cannot win it. Your knight on f6 is safe too: their queen on d4 hits it, but your pawn on g7, knight on d7 and bishop on e7 guard it. Your pawn on a7 is safe too: their queen on d4 hits it, but your rook on a8 guards it. Your pawn on d6 is safe too: their queen on d4 hits it, but your bishop on e7 guards it. Ask whether a capture is really a threat before you react.",
+   "where": "ply 16"
+  },
+  "note": "habitMoments: d6 is attacked but held, and every hit unit is guarded: the d6 looks weak but the set-up is sturdy. pictureLedger also names d6 as their target.",
+  "section": "play"
+ },
+ "35": {
+  "ply": 16,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 16,
+   "computer": "standingColour",
+   "text": "Neither side is under any immediate duress: both positions are solid.",
+   "where": "ply 16"
+  },
+  "note": "Solidity computed; the King's Indian comparison and the 'cramped look' are missing.",
+  "section": "play"
+ },
+ "36": {
+  "ply": 16,
+  "verdict": "whole",
+  "coach": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "If Bf4, …e5 hits their units on d4 and f4 at once.",
+   "where": "probe"
+  },
+  "note": "The fork of queen and bishop by …e5 is computed, and the probe verdict calls Bf4 a real mistake rated far worse (engine -4.11, a piece).",
+  "section": "play"
+ },
+ "37": {
+  "ply": 16,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 16,
+   "computer": "habitMoments",
+   "text": "Their bishop on b5 hits your knight on d7, but it stays guarded well enough even with one guard fewer after your move: they cannot win it. Your knight on f6 is safe too: their queen on d4 hits it, but your pawn on g7, knight on d7 and bishop on e7 guard it. Your pawn on a7 is safe too: their queen on d4 hits it, but your rook on a8 guards it. Your pawn on d6 is safe too: their queen on d4 hits it, but your bishop on e7 guards it. Ask whether a capture is really a threat before you react.",
+   "where": "ply 16"
+  },
+  "note": "Every Black unit is listed as guarded (pieces protect each other). That this compensates the lack of space is not said; coordinationGap even calls Black's pieces scattered.",
+  "section": "play"
+ },
+ "38": {
+  "ply": 16,
+  "verdict": "whole",
+  "coach": {
+   "ply": 17,
+   "computer": "pictureCounterplay",
+   "text": "Their bishop can come to f4 and hit your pawn on d6. But your …Ne5 stops it.",
+   "where": "ply 17"
+  },
+  "note": "White's attempt on d6 is answered: d6 is harder to get at than it looks.",
+  "section": "play"
+ },
+ "39": {
+  "ply": 16,
+  "verdict": "no-why",
+  "coach": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "Bxd7 is playable, a little below a5, and the game stays about level.",
+   "where": "probe"
+  },
+  "note": "Probe shows Bxd7 is harmless (level). That d6 stays easy to hold is not stated; the line actually shows e5 trading d6 off into a level ending.",
+  "section": "play"
+ },
+ "40": {
+  "ply": 16,
+  "verdict": "missing",
+  "note": "Nothing advises against forcing …d5; namedStructure lists …d5 as a break.",
+  "section": "play"
+ },
+ "41": {
+  "ply": 16,
+  "verdict": "whole",
+  "coach": {
+   "ply": 17,
+   "computer": "namedStructureFormed",
+   "text": "This is the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+   "where": "ply 17"
+  },
+  "note": "…d5 named as a central break in Black's plan.",
+  "section": "play"
+ },
+ "42": {
+  "ply": 17,
+  "verdict": "whole",
+  "coach": {
+   "ply": 16,
+   "computer": "planIdeas",
+   "text": "Their plan in the best line: Rd1 puts a rook on the half-open d-file and adds pressure on your pawn on d6, Bf1 drops back, then Qc4 offers the trade of queens on c7 and centralises on c4.",
+   "where": "ply 16"
+  },
+  "note": "Rd1 is the engine's best line and adds pressure on d6: both halves.",
+  "section": "play"
+ },
+ "43": {
+  "ply": 18,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 18,
+   "computer": "tryLines",
+   "text": "…a6 is one of the engine's top moves here, with …Qc7 just as good, and the game stays about level.",
+   "where": "ply 18"
+  },
+  "note": "Says …a6 and …Qc7 are equal (so holding …a6 costs nothing). The reason, to complete the set-up with …Qc7 first, is missing.",
+  "section": "play"
+ },
+ "44": {
+  "ply": 18,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 18,
+   "computer": "computeMoveFundamentals",
+   "text": "You go Qc7, which takes the half-open c-file.",
+   "where": "ply 18"
+  },
+  "note": "Qc7's jobs are computed (c-file, guard on d6) but not called a simple developing move.",
+  "section": "play"
+ },
+ "45": {
+  "ply": 18,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 18,
+   "computer": "buildReviewMoveTeachingFact",
+   "text": "You go Qc7, which presses down the half-open c-file at their knight on c3.",
+   "where": "ply 18"
+  },
+  "note": "Queen on the c-file is computed, aimed at c3; that it looks through to c2 is not (c2 is named only as a rook target in boardPlanFacts).",
+  "section": "play"
+ },
+ "46": {
+  "ply": 18,
+  "verdict": "whole",
+  "coach": {
+   "ply": 18,
+   "computer": "moveJob",
+   "text": "You play Qc7 — it adds a second guard to your pawn on d6, which their queen attacks.",
+   "where": "ply 18"
+  },
+  "note": "Exactly: …Qc7 adds a guard to d6.",
+  "section": "play"
+ },
+ "47": {
+  "ply": 18,
+  "verdict": "corrected",
+  "coach": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "…Qc5 is a clear step down from …b6, and they stay a little better.",
+   "where": "probe"
+  },
+  "note": "Engine d18: …Qc5 +0.53 vs …b6 -0.23 — the jump to c5 is a clear step down; our probe says so truly (and that it hits b5 and e3).",
+  "section": "play"
+ },
+ "48": {
+  "ply": 18,
+  "verdict": "whole",
+  "coach": {
+   "ply": 19,
+   "computer": "namedStructureFormed",
+   "text": "This is the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+   "where": "ply 19"
+  },
+  "note": "Scheveningen centre = the open-Sicilian structure the game has become.",
+  "section": "play"
+ },
+ "49": {
+  "ply": 18,
+  "verdict": "no-why",
+  "coach": {
+   "ply": null,
+   "computer": "tryLines(probe)",
+   "text": "Nb5 is a real mistake: the engine prefers Bf4. The answer is …Bxb5, and the engine rates Nb5 about two pawns worse.",
+   "where": "probe"
+  },
+  "note": "Nb5 being bad is computed (answered by …Bxb5, ~2 pawns). His reason, the knight leaving c3 drops c2 to the queen, is not said.",
+  "section": "play"
+ },
+ "50": {
+  "ply": 18,
+  "verdict": "whole",
+  "coach": {
+   "ply": 19,
+   "computer": "boardPlanFacts",
+   "text": "Here's the plan: bring your light-squared bishop into the game, since development comes first. Then put a rook on the c file to hit their pawn on c2.",
+   "where": "ply 19"
+  },
+  "note": "c2 named as the target of Black's plan; pictureLedger elsewhere calls it their weak spot.",
+  "section": "play"
+ },
+ "51": {
+  "ply": 20,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 20,
+   "computer": "ownThreat",
+   "text": "Your move now threatens axb5, winning their bishop.",
+   "where": "ply 20"
+  },
+  "note": "The threat to the bishop is computed (and kingSiege lists its retreats). The alternative, giving up the bishop pair with Bxd7, is not said.",
+  "section": "play"
+ },
+ "52": {
+  "ply": 20,
+  "verdict": "whole",
+  "coach": {
+   "ply": 20,
+   "computer": "planIdeas",
+   "text": "A good plan for you: …b6 opens b7 for your bishop on c8, …Bb7 develops, then …Rac8 puts a rook on the half-open c-file and adds pressure on their knight on c3.",
+   "where": "ply 20"
+  },
+  "note": "After …a6 the plan …b6 and …Bb7 is computed. The 'hedgehog' label is not used.",
+  "section": "play"
+ },
+ "53": {
+  "ply": 19,
+  "verdict": "missing",
+  "note": "Nothing says White's knight is tied to c3 (to cover c2/e4 or block the c-file). Needs a tied-defender reading for the c3 knight.",
+  "section": "play"
+ },
+ "54": {
+  "ply": 19,
+  "verdict": "missing",
+  "note": "Probe for …b6 at once has no a5 reply; only on a different board (line after Qc7 Be2) does a5 hit b6. The try computer should answer …b6 with a5.",
+  "section": "play"
+ },
+ "55": {
+  "ply": 20,
+  "verdict": "no-why",
+  "coach": {
+   "ply": 22,
+   "computer": "kingSiege",
+   "text": "…b6 takes a5 away from them: now a pawn pushed to a5 is simply taken.",
+   "where": "ply 22"
+  },
+  "note": "Two plies later, after …a6 and …b6, kingSiege says a5 is now simply taken: the push lost its bite. The …b5 chain half is missing.",
+  "section": "play"
+ },
+ "56": {
+  "ply": 19,
+  "verdict": "missing",
+  "note": "General principle about small details adding up: no computer states it.",
+  "section": "play"
+ },
+ "_false": [
+  {
+   "text": "After Qc4, their bishop on b5 is trapped: it has no safe square, and …a6 wins it.",
+   "where": "line board r1b1k2r/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w kq - 1 9 Be2",
+   "why": "After Qc4 …a6 the bishop is not lost: Bxd7+ (check, king on e8) trades it for the knight. A capture of a guarded piece was not counted as an escape."
+  }
+ ]
+}
