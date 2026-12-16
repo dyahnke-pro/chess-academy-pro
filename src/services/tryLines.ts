@@ -103,6 +103,10 @@ export type TryClaim =
    *  queen on f4 escapes with …Qxf3): the engine's best captures `unit`, and
    *  the try's reply moves that very piece. */
   | { kind: 'lets-escape'; unit: TryUnit; reply: string; best: string }
+  /** THE PIECE THE BEST MOVE SAVES IS TAKEN (Danya v4 Rxd1 against Nge5: the
+   *  knight on g4 stays, and …fxg4 takes it): the engine's best moves `unit`
+   *  off its square, the try leaves it there, and the reply takes it. */
+  | { kind: 'leaves-taken'; unit: TryUnit; reply: string; best: string }
   /** A capture whose line gives nothing back: no fork, nothing won back. */
   | { kind: 'safe-grab'; unit: TryUnit;
       /** WHY NOTHING TAKES BACK (mirror -FRuDd_oXz4 #12, his "…Nxe4 with pressure
@@ -806,6 +810,15 @@ function trackTo(w: LineWalk, from: Square, upTo: number): Square | null {
     else if (x.to === at) return null;
   }
   return at;
+}
+/** The engine's best moves a piece of the mover's (a minor or more) off a
+ *  square the other side attacks, the try does not move it, and the try's
+ *  reply takes it there. */
+function leavesTakenRead(w: LineWalk, bw: LineWalk): { claim: TryClaim; at: number } | null {
+  const b0 = bw.moves[0]; const t0 = w.moves[0]; const r = w.moves[1];
+  if (!b0 || !t0 || !r || b0.captured || (LEDGER_VALUE[b0.piece] ?? 0) < 3) return null;
+  if (t0.from === b0.from || r.to !== b0.from || r.captured !== b0.piece) return null;
+  return { claim: { kind: 'leaves-taken', unit: { piece: b0.piece, square: b0.from, color: b0.color }, reply: dotted(r.san, r.color), best: dotted(b0.san, b0.color) }, at: 1 };
 }
 /** The engine's best takes a piece of theirs (a minor or more), the try does
  *  not, and the try's reply moves that very piece off its square. */
@@ -2165,6 +2178,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'frees-queen': return [c.queen, c.to];
     case 'break-reply': return [c.target.square];
     case 'lets-escape': return [c.unit.square];
+    case 'leaves-taken': return [c.unit.square];
     case 'safe-grab': return [c.unit.square];
     case 'outpost-if-falls': return [c.pawn.square, c.square];
     case 'harmless-hole': return [c.hole, c.by.square];
@@ -2546,6 +2560,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     }
     if (!isBest && cost >= 60 && bestWalk) { const lw = landsWorseRead(w, bestWalk, mover); if (lw) lineFacts.push(lw); }
     if (!isBest && cost >= 60 && bestWalk) { const le = letsEscapeRead(w, bestWalk); if (le) lineFacts.push(le); }
+    if (!isBest && cost >= 60 && bestWalk) { const lt = leavesTakenRead(w, bestWalk); if (lt) lineFacts.push(lt); }
     for (const f of lineFacts) {
       if (f.claim.kind !== 'wins' || f.at + 1 >= w.boards.length) continue;
       const off = queenOutOfPlay(w.boards[f.at + 1], other(f.claim.gainer));
