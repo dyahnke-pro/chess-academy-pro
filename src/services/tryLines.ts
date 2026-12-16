@@ -2255,6 +2255,10 @@ function nearlyTrappedRead(w: LineWalk): { claim: TryClaim; at: number } | null 
     const b = w.boards[i];
     for (const col of ['w', 'b'] as Color[]) for (const u of units(b, col)) {
       if (u.piece === 'p' || u.piece === 'k' || u.piece === 'r') continue;
+      // A side in check moves only to answer the check: its pieces' moves are
+      // the check's answers, not their squares (6si #130: after Qc6+ the f6
+      // knight's one legal move is the block on d7, and it is not trapped).
+      if (b.turn() === col && b.inCheck()) continue;
       const mv = w.moves[i - 1];
       // newly hit: the move just played (by the other side) attacks it
       if (mv.color === col || !b.attackers(u.square, other(col)).includes(mv.to as Square)) continue;
