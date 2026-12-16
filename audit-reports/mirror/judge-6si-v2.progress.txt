@@ -1,0 +1,7 @@
+16:01 start judge v2
+16:01 re-judging 25 reworded + old no-why/missing; done 10,11,12,13
+16:04 25 reworded rows re-judged; now re-checking old no-why/missing/corrected
+16:07 most rows done; left: 110,139,98,117,118,156,163,153,21,121 + assemble
+16:08 all 169 assigned; fixing two rows, then second pass over carried wholes
+16:08 written judge-6si-v2.json; all coach texts verified word for word in v2/b17 recordings
+16:09 done: whole 126, corrected 10, no-why 17, missing 1, set-aside 15; said 136/154 = 88.3%
