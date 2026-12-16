@@ -294,7 +294,7 @@ function plyInput(ply: number, fen: string, san: string, first: boolean, video: 
   const top = before[0];
   const evalBefore = top ? evalOf(top) : null;
   const evalAfter = after[0] ? evalOf(after[0]) : null;
-  const weigh = candidates(fen, san) ?? (!inBook && before.length >= 2 ? linesOf(before).map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) : undefined);
+  const weigh = candidates(fen, san) ?? (before.length >= 2 ? linesOf(before).map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) : undefined);
   // The grade the record carries (`gameAnalysisService` through the one classifier).
   const q = evalBefore !== null && evalAfter !== null
     ? classifyMove({ wasBest: top?.pv?.[0] === uci, cpLoss: Math.max(0, mover === 'w' ? evalBefore - evalAfter : evalAfter - evalBefore), missedMate: null, allowedMate: null, evalBefore, evalAfter, isWhiteMove: mover === 'w' })

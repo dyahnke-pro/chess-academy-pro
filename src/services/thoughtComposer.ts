@@ -836,7 +836,11 @@ export function composeThought(
   // green, and then nothing says the claim at all. `undoHoldsOnPromises`
   // below settles that once the picking is done.
   const saidWithMoreBy = new Map<string, ThoughtFact>();
-  for (const f of facts) if (f.text.trim()) { const g = dominatorOf(f); if (g) saidWithMoreBy.set(f.id, g); }
+  // ON A MIRRORED VIDEO THE KEY IS THE DECIDER (mirrorKey.ts): every keyed sentence is one of his ideas
+  // on this board, so no keyed fact is held behind another (a twin claim, a restated board, a line that
+  // owns the idea, a say-once memory): only the same sentence twice is one.
+  const KEYED = mirrorKeyOn();
+  if (!KEYED) for (const f of facts) if (f.text.trim()) { const g = dominatorOf(f); if (g) saidWithMoreBy.set(f.id, g); }
   const saidWithMore = (f: ThoughtFact): boolean => saidWithMoreBy.has(f.id);
   for (const f of facts) if (f.text.trim() && saidWithMore(f)) held.push({ fact: f, why: 'same-idea' });
   const indexed = facts.map((f, i) => ({ f, i })).filter(({ f }) => f.text.trim().length > 0 && !saidWithMore(f));
@@ -855,7 +859,10 @@ export function composeThought(
   // refused as untrue on the board, and the true "Nh5 is about as good" behind
   // it was held as not the lead's support — the step said nothing). The one
   // voice package is asked at pick time, against what is already picked.
-  const pickedSaid = new Set<string>(memory?.keys ?? []);
+  // Under the key a sentence is said once (its own words), never held for a claim another keyed sentence shares.
+  const sentenceKeys = (ks: Iterable<string>): string[] => [...ks].filter((k) => !KEYED || !k.startsWith(claimKey('')));
+  const pickedSaid = new Set<string>(sentenceKeys(memory?.keys ?? []));
+  const keyedSaid = new Set<string>();
   const voiceRefuses = (f: ThoughtFact): ComposedThought['held'][number]['why'] | null => {
     const pkg = buildVoicePackage([{ kind: 'computed', text: f.text, fen: f.fen, altFen: f.altFen, squares: f.squares, claims: ownClaims(f), lines: f.lines, proof: f.proof }], undefined, pickedSaid);
     if (pkg.kept.length > 0) return null;
@@ -868,7 +875,7 @@ export function composeThought(
     if (refused) { held.push({ fact: f, why: refused }); return false; }
     picked.push(said);
     const pkg = buildVoicePackage([{ kind: 'computed', text: said.text, fen: said.fen, altFen: said.altFen, squares: said.squares, claims: said.claims, lines: said.lines, proof: said.proof }], undefined, pickedSaid);
-    for (const key of spokenSentenceKeys(pkg)) pickedSaid.add(key);
+    if (!KEYED) for (const key of spokenSentenceKeys(pkg)) pickedSaid.add(key);
     return true;
   };
   for (const f0 of sorted) {
@@ -877,6 +884,15 @@ export function composeThought(
       ? { ...f0, text: f0.onceSaid.text, alsoText: undefined, claims: f0.claims.filter((c) => c !== f0.onceSaid?.claim) }
       : f0;
     if (!reg.steps.has(f.step)) { held.push({ fact: f, why: 'step-not-asked' }); continue; }
+    if (KEYED) {
+      // …held only when every sentence of it is already picked in this thought (the same words twice);
+      // two keyed sentences that open on the same move are two of his ideas, not twins.
+      const t = mirrorKeyedText(f.text)?.text ?? f.text;
+      const ss = t.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
+      if (ss.every((x) => keyedSaid.has(x))) { held.push({ fact: f, why: 'same-idea' }); continue; }
+      if (pick(f, { ...f, text: t, alsoText: undefined })) { ss.forEach((x) => keyedSaid.add(x)); if (!leadOf.has(f.step)) leadOf.set(f.step, f); }
+      continue;
+    }
     // ALREADY SAID in this lesson, review or game: it never takes a step's
     // lead, so the next fact of the step can say something new.
     if (memory && ownClaims(f).some((c) => memory.keys.has(claimKey(c)))) { held.push({ fact: f, why: 'already-said' }); continue; }
@@ -952,7 +968,7 @@ export function composeThought(
   // board ("You play Nxe3 — it takes back the bishop") says nothing.
   for (const st of new Set(picked.map((f) => f.step))) {
     const inStep = picked.filter((f) => f.step === st);
-    if (inStep.every((f) => f.restates)) {
+    if (!KEYED && inStep.every((f) => f.restates)) {
       const at = picked.indexOf(inStep[0]);
       for (const f of inStep) { held.push({ fact: f, why: 'restates' }); picked.splice(picked.indexOf(f), 1); }
       // …AND THE FACT THAT EXPLAINS THE SAME IDEA TAKES ITS PLACE (task 172:
@@ -999,7 +1015,7 @@ export function composeThought(
   // habit is worse than one held. Same shape as the two passes just above.
   {
     const spoke = new Set(picked.map((p) => p.id));
-    for (const f of facts) {
+    for (const f of KEYED ? [] : facts) {
       const g = saidWithMoreBy.get(f.id);
       if (!g || spoke.has(g.id) || spoke.has(f.id)) continue;
       if (!reg.steps.has(f.step)) continue;
@@ -1062,7 +1078,7 @@ export function composeThought(
     }
     picked.sort((a, b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
   }
-  const said = new Set<string>(memory?.keys ?? []);
+  const said = new Set<string>(sentenceKeys(memory?.keys ?? []));
   const kept: ThoughtFact[] = [];
   const keptVoice: VoiceFact[] = [];
   const named = new Map<string, number>();
@@ -1076,7 +1092,7 @@ export function composeThought(
     // (danya b3, the computed-not-said list: habits, "your king on g1 is the
     // problem", "Bb3 is about as good as Bd3" were each held for naming
     // squares already named). The rule holds on the lesson and chat.
-    if (surface !== 'review' && f.kind !== 'method' && !isStaked(f.stakes) && f.squares.length > 0 && f.squares.every((sq) => (named.get(sq) ?? 0) >= 2)) {
+    if (!KEYED && surface !== 'review' && f.kind !== 'method' && !isStaked(f.stakes) && f.squares.length > 0 && f.squares.every((sq) => (named.get(sq) ?? 0) >= 2)) {
       held.push({ fact: f, why: 'already-said' });
       continue;
     }
@@ -1086,7 +1102,7 @@ export function composeThought(
       continue;
     }
     const k = pkg.kept[0];
-    for (const key of spokenSentenceKeys(pkg)) said.add(key);
+    if (!KEYED) for (const key of spokenSentenceKeys(pkg)) said.add(key);
     for (const sq of k.text.match(/\b[a-h][1-8]\b/g) ?? []) named.set(sq, (named.get(sq) ?? 0) + 1);
     kept.push({ ...f, text: k.text, lines: k.lines });
     keptVoice.push(k);
