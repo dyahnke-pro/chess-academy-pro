@@ -2803,6 +2803,20 @@ export function renderLineCompare(w: { played: string; best: string; moves: read
   return `After ${w.moves.slice(0, 7).join(' ')}, ${w.who} ${verb} ${what}. ${w.best} keeps it.${why}`;
 }
 
+/** WHY A FROZEN PAWN CANNOT HELP ITSELF (`frozenTarget`): a man in front of
+ *  it, or a step forward that only drops it to the pawn on `by`. */
+export function renderFrozenStuck(stuck: { how: 'blocked' } | { how: 'covered'; by: string }, pieceOwn: string, key: number): string {
+  return stuck.how === 'blocked'
+    ? rotateStem([
+      'It cannot move, and no pawn can come to its aid.',
+      'It is frozen in place, and no pawn can step up to guard it.',
+    ], key)
+    : rotateStem([
+      `It cannot step forward without ${pieceOwn} pawn on ${stuck.by} taking it, and no pawn can come to its aid.`,
+      `A step forward only drops it to ${pieceOwn} pawn on ${stuck.by}, and no pawn can step up to guard it.`,
+    ], key);
+}
+
 /** THE TRADE THE BETTER MOVE AVOIDS (`choiceTurn.tradeCompare`): the move, the
  *  pieces that come off along its line, what that does to the attack, and the
  *  move that keeps them. `mine`: the mover is the student. */

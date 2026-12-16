@@ -26,6 +26,7 @@ import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { openSentence } from '../utils/openSentence';
 import { piecesSaid } from './pieceRef';
 import { evalBand, evalBandWords } from './evalBand';
+import { renderFrozenStuck } from './teachingSentence';
 
 /** The engine's read of the board: its best line (UCI) and its score from the
  *  student's seat. With it, a pawn of the student's that falls IN that line
@@ -124,7 +125,7 @@ function reachers(fen: string, target: Square, color: Color): Reacher[] {
  *  neighbouring file to come to its aid? How it is stuck: `blocked` (a man stands in front), `covered` (the step
  *  forward lands where an enemy pawn takes it, and nothing of its own takes
  *  back — `by` that pawn), or null when it is not frozen. */
-type Frozen = { how: 'blocked' } | { how: 'covered'; by: Square };
+export type Frozen = { how: 'blocked' } | { how: 'covered'; by: Square };
 function frozen(c: Chess, sq: Square, color: Color): Frozen | null {
   const f = sq.charCodeAt(0) - 97;
   const r = Number(sq[1]);
@@ -204,15 +205,7 @@ export function frozenTarget(fen: string, student: Color, read?: FrozenTargetRea
         `${openSentence(pawnOwn)} pawn on ${pawn} cannot be held.`,
       ], key);
       const count = `${openSentence(countWord(attackers.length))} of ${pieceOwn} pieces can reach it, ${named}, and ${guard}.`;
-      const freeze = stuck.how === 'blocked'
-        ? rotateStem([
-          'It cannot move, and no pawn can come to its aid.',
-          'It is frozen in place, and no pawn can step up to guard it.',
-        ], key + 1)
-        : rotateStem([
-          `It cannot step forward without ${pieceOwn} pawn on ${stuck.by} taking it, and no pawn can come to its aid.`,
-          `A step forward only drops it to ${pieceOwn} pawn on ${stuck.by}, and no pawn can step up to guard it.`,
-        ], key + 1);
+      const freeze = renderFrozenStuck(stuck, pieceOwn, key + 1);
       // The student's own pawn, and the engine's best line lets it go while
       // the score stays clearly theirs: the loss is affordable, said with the
       // capture and the standing after it (the line's own score).
