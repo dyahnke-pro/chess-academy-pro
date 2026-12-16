@@ -2,3 +2,4 @@
 01:06 live part: 89 records written (gold 0-81 + sweep ideas said live + 1 added), build clean; engine batch running
 01:07 all 167 records built (162 gold + 5 added), build 0 failures; engine batch 1 done (48 boards)
 01:08 first full map written: 167 records (148 mapped, 19 set aside, 0 unmapped), self-check 0 failures, six-word guard 0 hits; starting second pass
+01:12 second pass done: 169 records (148 mapped, 21 set aside, 0 unmapped), 126 mapped boards screen-confirmed, self-check 0 failures, guard 0 hits; summary + mapcheck written

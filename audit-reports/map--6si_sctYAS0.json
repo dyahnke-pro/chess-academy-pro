@@ -4,11 +4,11 @@
  "seat": "white",
  "game": "FrankfurtAirport (White, 1256) - nubpiyu (1134), 15+10, chess.com 64218791327: 1-0, mate on ply 39",
  "ideas": 162,
- "records_total": 167,
- "generatedAt": "2026-12-16 01:08 UTC",
+ "records_total": 169,
+ "generatedAt": "2026-12-16 01:11 UTC",
  "counts": {
   "mapped": 148,
-  "set-aside": 19,
+  "set-aside": 21,
   "unmapped": 0,
   "mappedByBoard": {
    "game": 95,
@@ -16,9 +16,9 @@
    "general": 10
   },
   "setAsideBy": {
-   "judgement": 7,
+   "judgement": 8,
    "off-board: clock": 1,
-   "remark": 9,
+   "remark": 10,
    "not-chess": 1,
    "off-board: people": 1
   },
@@ -29,7 +29,9 @@
    163,
    164,
    165,
-   166
+   166,
+   167,
+   168
   ]
  },
  "how": {
@@ -880,7 +882,7 @@
    "id": 19,
    "t": 272.5,
    "link": "https://youtu.be/6si_sctYAS0?t=272",
-   "gist": "With the pawn on c4 instead of c5, d4 is no longer attacked and the chain is safe.",
+   "gist": "With the pawn on c4 instead of c5, no pawn hits d4 any more and the chain is safe.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -1191,12 +1193,7 @@
    "board": {
     "kind": "game",
     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-    "move": "Qb6",
-    "moveIsGameMove": true,
-    "then": [
-     "a4"
-    ],
-    "ply": 14,
+    "ply": 13,
     "fenPly": 13,
     "from": {
      "ply": 13,
@@ -1215,9 +1212,11 @@
    "evidenceKind": "screen+words",
    "checks": [
     "bPb5",
-    "X:w:b5:1"
+    "wPa2",
+    "-a3",
+    "-a4"
    ],
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 318.8s (frame check 'match' for gold idea 25 at 318.8s). checked by code: Qb6 is legal on the board and is the game move (ply 14); the continuation a4 is what was played in the game; Black pawn on b5; White attacks b5 1 time(s) on the board after the line. He names a4 as the plan while …Qb6 is played; the then-move is the game move",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 318.8s (frame check 'match' for gold idea 25 at 318.8s). checked by code: Black pawn on b5; White pawn on a2; a3 is empty; a4 is empty. Said on the board after b3; a4 comes two plies later in the game (board 14)",
    "continues": 25,
    "status": "mapped",
    "confidence": "proven",
@@ -3081,6 +3080,11 @@
    "status": "set-aside",
    "why": "off-board: clock (the opponent's pace)",
    "confidence": "proven",
+   "humanLine": {
+    "kind": "opponent-tendency",
+    "moment": "middlegame",
+    "gist": "They are moving fast with an open king."
+   },
    "goldBoardWas": {
     "fen": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
     "screenCheck": "match",
@@ -3092,7 +3096,7 @@
    "id": 70,
    "t": 762.1,
    "link": "https://youtu.be/6si_sctYAS0?t=762",
-   "gist": "…Ke7 walks straight into a pin on the e-file: a terrible move.",
+   "gist": "…Ke7 walks straight into a pin: a terrible move.",
    "kind": "tactic-found",
    "board": {
     "kind": "game",
@@ -3119,9 +3123,11 @@
    "checks": [
     "wRe1",
     "bPe6",
-    "pbKe7"
+    "pbKe7",
+    "bNc6",
+    "bQb6"
    ],
-   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 762.1s (frame check 'match' for gold idea 70 at 762.1s). checked by code: Ke7 is legal on the board and is the game move (ply 30); White rook on e1; Black pawn on e6; after the move: Black king on e7",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 762.1s (frame check 'match' for gold idea 70 at 762.1s). checked by code: Ke7 is legal on the board and is the game move (ply 30); White rook on e1; Black pawn on e6; after the move: Black king on e7; Black knight on c6; Black queen on b6. On e7 the king stands on the e-file behind e6, facing the e1 rook, so Rxe6 comes with check and pins the c6 knight to the queen (#72); the caption does not say which pin he means at this moment",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -5234,7 +5240,7 @@
    "id": 117,
    "t": 1391.0,
    "link": "https://youtu.be/6si_sctYAS0?t=1391",
-   "gist": "White is better there, and he would not even rush a4: White can push the h-pawn to h5 or h6 to provoke dark-square holes and to keep the knight off g6.",
+   "gist": "White is better there, and he would not even rush a4: White can push the h-pawn to h5 or h6 to provoke dark-square holes, to keep the knight off g6, and so that g4 can later drive a knight away from f5.",
    "kind": "plan",
    "board": {
     "kind": "line",
@@ -5277,7 +5283,7 @@
    "id": 118,
    "t": 1431.4,
    "link": "https://youtu.be/6si_sctYAS0?t=1431",
-   "gist": "Without the pawn on h5, g4 against the f5 knight is met by …Nh4: after the trade White's kingside is full of holes and the g4 pawn sticks out.",
+   "gist": "Without the pawn on h5, g4 against the f5 knight is met by …Nh4: after the trade White's kingside is full of holes, and the g4 pawn sticks out where …h5 can hit it later.",
    "kind": "tactic-found",
    "board": {
     "kind": "line",
@@ -5519,15 +5525,11 @@
     "source": "frame read for gold idea 123 at 1636.6s"
    },
    "evidenceKind": "screen+words",
-   "inferredMoves": [
-    "Nge7",
-    "Rd8"
-   ],
    "checks": [
     "pbNd5",
     "X:w:d6:1"
    ],
-   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1636.6s (frame read for gold idea 123 at 1636.6s). checked by code: Nd5 is legal on the board; the continuation Ne4 is legal move by move; after the move: Black knight on d5; White attacks d6 2 time(s) on the board after the line",
+   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1636.6s (frame read for gold idea 123 at 1636.6s). checked by code: Nd5 is legal on the board; the continuation Ne4 is legal move by move; after the move: Black knight on d5; White attacks d6 2 time(s) on the board after the line. Every move of the line, …Nge7 and …Rd8 included, is in the frame read behind #149",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -5577,16 +5579,12 @@
     "source": "frame read for gold idea 138 at 1684.7s"
    },
    "evidenceKind": "screen+words",
-   "inferredMoves": [
-    "Be7",
-    "Nf6"
-   ],
    "checks": [
     "bBe7",
     "wBc1",
     "-a3"
    ],
-   "evidence": "post-game review. the idea board (after the named move) is the board read off the screen at 1684.7s (frame read for gold idea 138 at 1684.7s). checked by code: Ba3 is legal on the board; Black bishop on e7; White bishop on c1; a3 is empty",
+   "evidence": "post-game review. the idea board (after the named move) is the board read off the screen at 1684.7s (frame read for gold idea 138 at 1684.7s). checked by code: Ba3 is legal on the board; Black bishop on e7; White bishop on c1; a3 is empty. The line is the frame read at 1672.7 s (gold screenLine), replayed in the order read",
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
@@ -6150,9 +6148,6 @@
     "source": "frame read for gold idea 137 at 1626.6s"
    },
    "evidenceKind": "screen+words",
-   "inferredMoves": [
-    "Nge7"
-   ],
    "checks": [
     "X:w:c4:1"
    ],
@@ -6806,7 +6801,7 @@
     "wPc3",
     "wPd4"
    ],
-   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1837.0s (frame read for gold idea 152 at 1837.0s). checked by code: Nbd2 is legal on the board; Black pawn on e6; Black pawn on c4; White pawn on c3; White pawn on d4",
+   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1837.0s (frame read for gold idea 152 at 1837.0s). checked by code: Nbd2 is legal on the board; Black pawn on e6; Black pawn on c4; White pawn on c3; White pawn on d4. Material is level on this board; the extra pawn he speaks of is c4 once Nbd2 and a knight collect it",
    "continues": 131,
    "status": "mapped",
    "confidence": "proven",
@@ -7038,6 +7033,11 @@
    "status": "set-aside",
    "why": "remark (personal history)",
    "confidence": "proven",
+   "humanLine": {
+    "kind": "personal-history",
+    "moment": "review",
+    "gist": "I nearly always meet the French with e5."
+   },
    "goldBoardWas": {
     "fen": null,
     "screenCheck": null,
@@ -7325,8 +7325,8 @@
   },
   {
    "id": 166,
-   "t": 1912.0,
-   "link": "https://youtu.be/6si_sctYAS0?t=1912",
+   "t": 1915.0,
+   "link": "https://youtu.be/6si_sctYAS0?t=1915",
    "gist": "He has only lost speedrun games to cheaters.",
    "kind": "added",
    "tEstimated": true,
@@ -7340,6 +7340,60 @@
    "evidence": "post-game review",
    "status": "set-aside",
    "why": "off-board: people",
+   "confidence": "proven"
+  },
+  {
+   "id": 167,
+   "t": 1000.0,
+   "link": "https://youtu.be/6si_sctYAS0?t=1000",
+   "gist": "Most of Nimzowitsch's opponents did not even take on d4.",
+   "kind": "added",
+   "tEstimated": true,
+   "added": "by the mapper (idea in the transcript the gold list lacks)",
+   "board": {
+    "kind": "game",
+    "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+    "move": "cxd4",
+    "moveIsGameMove": false,
+    "ply": 7,
+    "fenPly": 7,
+    "from": {
+     "ply": 7,
+     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4"
+    },
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "n/a",
+   "screenConfirmed": {
+    "t": 1001.9,
+    "gapSeconds": 1.9,
+    "boardPart": "after",
+    "source": "frame check 'match' for gold idea 159 at 1001.9s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "post-game review. the idea board (after the named move) is the board read off the screen at 1001.9s (frame check 'match' for gold idea 159 at 1001.9s). checked by code: cxd4 is legal on the board",
+   "status": "set-aside",
+   "why": "remark (chess history, a statistic about old games)",
+   "confidence": "proven"
+  },
+  {
+   "id": 168,
+   "t": 1862.0,
+   "link": "https://youtu.be/6si_sctYAS0?t=1862",
+   "gist": "A simple game with nothing special, but a good illustration of typical play with a closed centre.",
+   "kind": "added",
+   "tEstimated": true,
+   "added": "by the mapper (idea in the transcript the gold list lacks)",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "student",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review",
+   "status": "set-aside",
+   "why": "judgement (summary verdict, no board reason)",
    "confidence": "proven"
   }
  ]
