@@ -3350,6 +3350,10 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const behind = s.behind ? unitWords(s.behind, student) : 'the piece behind it';
       if (s.uncovered) return `uncovers a pin: ${unitWords(s.striker, student)} now pins ${pinned} to ${behind}`;
       if (s.check && s.behind && s.behind.piece !== 'k') return `gives check, but the pin is the point: it pins ${pinned} to ${behind}`;
+      if (s.cutTakeBack) {
+        const own = s.seat === 'w' ? '' : '…'; const oth = s.seat === 'w' ? '…' : '';
+        return `pins ${pinned} to ${behind}, so after ${oth}${s.cutTakeBack.capture} ${own}${s.cutTakeBack.recapture} the ${STRIKE_PIECE[s.targets[0].piece]} cannot take back on ${s.cutTakeBack.square}`;
+      }
       return `pins ${pinned} to ${behind}`;
     }
     case 'pinned-hit': {

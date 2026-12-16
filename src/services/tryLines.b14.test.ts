@@ -72,3 +72,23 @@ describe('control: a guarded line-up that is no pin to the king', () => {
     expect(w?.reason).toMatchObject({ kind: 'guarded', targetSq: 'f6', pinBlock: null });
   });
 });
+
+describe('a pin to the king names the take-back it cuts', async () => {
+  const { strikesInLine } = await import('./lineTactics');
+  const { renderLineTactic } = await import('./teachingSentence');
+  // After …f6 in the Nimzowitsch line: Bb5 pins the c6 knight, so …fxe5 Nxe5
+  // leaves the knight unable to take back (d18: …fxe5 Nxe5 is +1.7 for you).
+  const F6 = 'r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7';
+  it('Bb5: after …fxe5 Nxe5 the knight cannot take back on e5', () => {
+    const s = strikesInLine(F6, ['d3b5', 'd8c7', 'd1d4']).find((x) => x.motif === 'pin');
+    expect(s?.cutTakeBack).toEqual({ capture: 'fxe5', recapture: 'Nxe5', square: 'e5' });
+    const text = renderLineTactic({ role: 'line', strike: s!, fen: F6, tryFirst: null, played: null, candidateWhy: null }, 'w');
+    expect(text).toContain('pins their knight on c6 to their king on e8, so after …fxe5 Nxe5 the knight cannot take back on e5');
+  });
+  it('control: before …f6 there is no exchange on e5 to cut', () => {
+    const fen = 'r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7';
+    const s = strikesInLine(fen, ['d3b5', 'c8d7']).find((x) => x.motif === 'pin');
+    expect(s).toBeTruthy();
+    expect(s?.cutTakeBack).toBeUndefined();
+  });
+});

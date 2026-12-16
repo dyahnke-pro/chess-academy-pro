@@ -75,6 +75,11 @@ export interface Strike {
   /** A move into a pin: the pinner's side's next move in the line, which
    *  adds an attacker on the pinned piece (2Mys #61: …Bg5+ Rd2, then …Rd8). */
   pileOn?: string;
+  /** A pin to the king: the exchange it takes the sting out of. Their capture
+   *  on a unit the pinned piece hits, the striker's side takes back, and the
+   *  pinned piece cannot take back in turn (Bb5 against …f6: after …fxe5
+   *  Nxe5 the knight on c6 cannot recapture). */
+  cutTakeBack?: { capture: string; recapture: string; square: Square };
 }
 
 const MAX_PLIES = 10;
@@ -218,6 +223,35 @@ export function pinsBy(b: Chess, from: Square): PinRead[] {
     }
   }
   return out;
+}
+
+/** THE TAKE-BACK A PIN TO THE KING REMOVES: on `after` (the pinned side to
+ *  move), a unit of the pinner's side that the pinned piece hits, which the
+ *  pinned side can capture with another unit; the pinner's side takes back
+ *  on that square, and then the pinned side has no legal recapture there
+ *  while the pinned piece still eyes it. Pure chess.js. */
+function pinCutsTakeBack(after: Chess, pin: PinRead): { capture: string; recapture: string; square: Square } | null {
+  const them = pin.pinned.color; const seat = pin.pinner.color;
+  if (after.turn() !== them) return null;
+  for (const sq of attackedBy(after, pin.pinned.square)) {
+    const u = after.get(sq);
+    if (!u || u.color !== seat || u.type === 'k') continue;
+    // An even trade the pinned side would want (a pawn for a pawn), never a
+    // piece thrown on a guarded unit.
+    const caps = after.moves({ verbose: true }).filter((x) => x.to === sq && x.from !== pin.pinned.square && x.piece !== 'k' && STRIKE_VALUE[x.piece] <= STRIKE_VALUE[u.type])
+      .sort((a, b) => STRIKE_VALUE[a.piece] - STRIKE_VALUE[b.piece]);
+    const c = caps[0];
+    if (!c) continue;
+    const b1 = new Chess(after.fen()); b1.move(c);
+    const backs = b1.moves({ verbose: true }).filter((x) => x.to === sq && x.piece !== 'k').sort((a, b) => STRIKE_VALUE[a.piece] - STRIKE_VALUE[b.piece]);
+    const r = backs[0];
+    if (!r) continue;
+    const b2 = new Chess(b1.fen()); b2.move(r);
+    if (b2.moves({ verbose: true }).some((x) => x.to === sq)) continue;
+    if (!b2.attackers(sq, them).includes(pin.pinned.square)) continue;
+    return { capture: c.san, recapture: r.san, square: sq };
+  }
+  return null;
 }
 
 /** Every pin on the board held by `by`. */
@@ -522,8 +556,9 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
       const was = new Set(pinsHeldBy(before, seat).map((p) => `${p.pinned.square}${p.behind.square}`));
       const pin = pinsBy(after, m.to).find((p) => !was.has(`${p.pinned.square}${p.behind.square}`));
       if (pin) {
+        const cut = pin.behind.piece === 'k' ? pinCutsTakeBack(after, pin) : null;
         out.push({ ...base, motif: 'pin', sans: sansOf(w, i), path: pathOf(w, i), striker: pin.pinner, targets: [pin.pinned], behind: pin.behind, uncovered: null,
-          wins: gain >= 2 ? bestTaken(w, i + 1, seat, null) : null });
+          wins: gain >= 2 ? bestTaken(w, i + 1, seat, null) : null, ...(cut ? { cutTakeBack: cut } : {}) });
         continue;
       }
     }
