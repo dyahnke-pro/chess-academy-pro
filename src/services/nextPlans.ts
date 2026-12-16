@@ -1246,7 +1246,16 @@ export function structurePlanFact(fen: string, studentColor: Color): StructurePl
   // the endgame's, never "trade toward it" or "don't drift into it".
   let ending = false;
   try { ending = new Chess(fen).board().flat().filter((p) => p && p.type !== 'p' && p.type !== 'k').length <= 2; } catch { ending = false; }
-  const myIso = s.pawns.isolatedPawns[studentColor].filter(centralFile)[0];
+  // A PIECE UP OR DOWN, THE TRADES ARE THE MATERIAL'S CALL (Danya v4 26ZX
+  // 27.axb3: a piece up with an isolated e-pawn, "keep pieces on" was the
+  // opposite of the plan): the isolated pawn's advice about trades is said
+  // only when the student does not lead by a piece.
+  let pieceLead = 0;
+  try {
+    const V: Record<string, number> = { n: 3, b: 3, r: 5, q: 9 };
+    for (const p of new Chess(fen).board().flat()) if (p && V[p.type]) pieceLead += (p.color === studentColor ? 1 : -1) * V[p.type];
+  } catch { pieceLead = 0; }
+  const myIso = pieceLead >= 3 ? undefined : s.pawns.isolatedPawns[studentColor].filter(centralFile)[0];
   if (myIso) {
     return { id: 'iqp-mine', squares: [myIso], text: ending
       ? `Your isolated pawn on ${myIso} is a target in this ending — keep your pieces active around it.`
