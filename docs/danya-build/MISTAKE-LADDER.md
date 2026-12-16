@@ -46,6 +46,16 @@ What the coach says (wording is a draft; the facts are computed):
 5. "…g6, which blocks the b1–h7 diagonal, so Qxh7 is no longer possible and you stay more than five pawns up."
 6. "Before every move, ask what their last move threatens."
 
+## Both sides (David 2026-12-16 1:37 PM CT)
+
+"I want the coach to be able to teach from both sides. If the user misses a threat that they have created and if they miss a threat that the opponent has created. It's the same style of teaching but from the other side."
+
+The same ladder, two directions:
+- **They missed their own chance** — a threat or tactic their own pieces set up and they walked past it. Rung 0 becomes "what your last move set up, and why"; rung 1 "what your move let slip"; rung 2 "there's a move that cashes in on it"; rung 3 the cue ("look at what your rook and bishop are both aiming at").
+- **They missed the opponent's threat** — the worked example above. Rung 0 "what their move threatens, and why"; rung 1 "what your move allowed".
+
+One composer, one style, the seat flips the words ("your" / "their"). Every rung keeps its why. Parked with the rest of the ladder until the voice is locked.
+
 ## What needs building
 
 1. **The ladder:** rungs 0–6 on the Learn mistake moment, Play's answer to a tap, and the puzzle family, one composer for all of them.
