@@ -343,6 +343,44 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
       out.push({ kind: 'square', san: dot(`N${sq}`), would: `takes ${sq} away from ${theirs} knight on ${home}`, clause: `takes ${sq} away from ${theirs} knight on ${home}`, squares: [sq, home] });
     }
   }
+  // A DEVELOPING SQUARE TAKEN FROM THEIR MINOR AT HOME (video 4: …Qd6 keeps
+  // the bishop on c1 off f4, where …Rxf4 Nxf4 …Qxf4 now wins material): a
+  // knight or bishop of theirs still on its starting square could step safely
+  // to a square in its third rank or beyond before the move; after it, that
+  // square loses material, and the moved unit is one of the attackers.
+  {
+    const fb = sideToMoveAs(fenBefore, them);
+    const fa = sideToMoveAs(fenAfter, them);
+    let quiet = true;
+    try { quiet = !new Chess(fenBefore).move(san).captured; } catch { quiet = false; }
+    // A pawn's cover is the knight-square block's job above; this is a piece's.
+    const pieceMoved = boardBefore.get(moved.from as Square)?.type !== 'p';
+    if (quiet && pieceMoved && fb && fa && !boardIsCheck(fenAfter)) {
+      const homes: Record<string, string[]> = them === 'w' ? { n: ['b1', 'g1'], b: ['c1', 'f1'] } : { n: ['b8', 'g8'], b: ['c8', 'f8'] };
+      for (const x of new Chess(fb).moves({ verbose: true })) {
+        if ((x.piece !== 'n' && x.piece !== 'b') || !homes[x.piece].includes(x.from) || x.captured || x.san.includes('+')) continue;
+        const rel = them === 'w' ? Number(x.to[1]) : 9 - Number(x.to[1]);
+        if (rel < 3 || out.some((o) => o.san === dot(x.san))) continue;
+        let safeBefore = false; let lost = false; let hitters: Square[] = [];
+        try {
+          const nb = new Chess(fb); nb.move({ from: x.from, to: x.to });
+          safeBefore = legalSeeGainFor(nb.fen(), x.to as Square, me) <= 0;
+          const na = new Chess(fa); na.move({ from: x.from, to: x.to });
+          const asMe = sideToMoveAs(na.fen(), me);
+          if (asMe) {
+            hitters = new Chess(asMe).attackers(x.to as Square, me);
+            lost = legalSeeGainFor(na.fen(), x.to as Square, me) > 0 && hitters.includes(moved.to as Square);
+          }
+        } catch { lost = false; }
+        if (!safeBefore || !lost) continue;
+        const theirs = mine ? 'their' : 'your';
+        const ownWho = mine ? 'your' : 'their';
+        const by = hitters.map((h) => `${ownWho} ${NAME[boardNow.get(h)?.type ?? ''] ?? 'piece'} on ${h}`);
+        const nm = NAME[x.piece] ?? 'piece';
+        out.push({ kind: 'square', san: dot(x.san), would: `would put ${theirs} ${nm} on ${x.to}, where it now loses material`, clause: `takes ${x.to} from ${theirs} ${nm} on ${x.from}: ${dot(x.san)} would now lose material to ${by.length === 1 ? by[0] : `${by.slice(0, -1).join(', ')} and ${by[by.length - 1]}`}`, squares: [x.to, x.from, ...hitters] });
+      }
+    }
+  }
   // A THREAT ANSWERED INDIRECTLY (mirror -FRuDd_oXz4 #330, "Re6 uses indirect
   // defence"): a move of theirs that lands safely and hits a piece of the
   // mover's worth more than the piece that moves. The piece hit is neither
