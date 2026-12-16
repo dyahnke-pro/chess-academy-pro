@@ -4972,6 +4972,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         `${m.auto} is the move that comes first to mind, yet ${san} gains ${habitCpWords(m.gapCp)} more. Question each move instead of playing it automatically.`,
       ], stemKeyOf(key));
     }
+    case 'practical-stop':
+      return rotateStem([
+        `${m.mine ? 'Your' : 'Their'} ${san} is a plain move, but an unpleasant one to face: it stops ${m.stops}, which ${m.would}. The engine prefers ${m.best}, by ${habitCpWords(m.costCp)}.`,
+        `${m.mine ? 'Your' : 'Their'} ${san} looks modest, yet it takes ${m.stops} away, which ${m.would}. Moves like this are annoying to meet, though the engine rates ${m.best} ${habitCpWords(m.costCp)} better.`,
+      ], stemKeyOf(key));
     case 'autopilot':
       return rotateStem([
         `${m.mine ? 'Your' : 'Their'} ${san} looks natural, but ${m.best} was stronger by ${habitCpWords(m.costCp)}. Look for the strongest move every time, not the first one that comes to mind — unless the clock is short.`,

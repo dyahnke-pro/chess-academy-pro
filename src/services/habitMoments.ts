@@ -32,6 +32,7 @@
 import { clockReads, type ClockRead, type GameClock } from './timeTroubleDetector';
 import { moveJob, THEIRS } from './bookMoveWhy';
 import { NO_FOLLOW } from './exchangeLedger';
+import { moveStops } from './moveStops';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { leadUpWords } from './exchangeLedger';
@@ -119,6 +120,9 @@ export type HabitMoment =
   | { kind: 'pawn-storm-calm'; seat: 'student'; pawn: string; king: string; cp: number }
   | { kind: 'question-automatic'; mine: boolean; auto: string; gapCp: number }
   | { kind: 'autopilot'; mine: boolean; best: string; costCp: number }
+  /** A plain move that stops their move, a little below the engine's best
+   *  (Danya v4 h3 against …Bg4: unpleasant to face; d5 is the engine's). */
+  | { kind: 'practical-stop'; mine: boolean; best: string; costCp: number; stops: string; would: string; squares: string[] }
   | { kind: 'left-loose'; mine: boolean; unit: Unit; by: Unit; costCp: number | null }
   | { kind: 'escape-squares'; seat: 'student'; piece: PieceSymbol; from: string; to: string; bad: string[]; safe: number }
   | { kind: 'queen-hunted'; queenMine: boolean; queen: string; by: Unit; safe: string[] }
@@ -410,6 +414,8 @@ const SLIP_STAKES = 0.08;
 const DECIDED_CP = 1000;
 const AUTOPILOT_STAKES = 0.03;
 const WINNING_CP = 300;
+/** Under a pawn below the best: a practical move, not a mistake. */
+const PRACTICAL_STOP_CP = 100;
 const SOUND_CP = 30;
 
 /** No pawn on c–f can take a pawn on c–f, and a head-to-head pair stands there. */
@@ -1767,7 +1773,15 @@ function roundFour(x: R4): HabitMoment[] {
   // better move unless you are short of time"): the move played is not the
   // engine's first choice and costs real value.
   if (!isBest && playedCost != null && playedCost >= 40 && playedCost <= 700 && playedStakes != null && playedStakes >= AUTOPILOT_STAKES && moverLines[0]?.san && moverBefore != null && Math.abs(moverBefore) < 5000 && !(playedCost < 100 && respectedMasterMove(i.fenBefore, mv.san))) {
-    out.push({ kind: 'autopilot', mine, best: moverLines[0].san, costCp: playedCost });
+    // A PLAIN MOVE THAT TAKES THEIR MOVE AWAY is not autopilot (Danya v4 h3,
+    // half a pawn below d5, against …Bg4): under a pawn below the best, a
+    // quiet move that stops a pin, fork or hit of theirs is said as what it
+    // is — unpleasant to face — with the engine's better move beside it.
+    const stop = playedCost < PRACTICAL_STOP_CP && !mv.captured && !after.inCheck()
+      ? moveStops(i.fenBefore, i.san, mine).find((x) => x.kind === 'pin' || x.kind === 'fork' || x.kind === 'kick') ?? null
+      : null;
+    if (stop && !/answers/.test(stop.would)) out.push({ kind: 'practical-stop', mine, best: moverLines[0].san, costCp: playedCost, stops: stop.san, would: stop.would, squares: stop.squares });
+    else out.push({ kind: 'autopilot', mine, best: moverLines[0].san, costCp: playedCost });
   }
 
   // THE BREAK LIQUIDATES (his "most likely there is some liquidation on f5"):
@@ -2300,6 +2314,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'castle-pick': return [m.king];
     case 'win-objective': return [m.to, ...m.targets.map((u) => u.square)];
     case 'question-automatic': case 'autopilot': case 'convert-pawns': return [];
+    case 'practical-stop': return m.squares;
     default: return null;
   }
 }
