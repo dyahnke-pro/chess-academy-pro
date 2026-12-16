@@ -127,7 +127,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderTradeCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderTradeCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderDropCutOff, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
 import { boxedPiece } from './boxedPiece';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
@@ -235,7 +235,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKingHeldOff, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures, guardOnPaper } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
@@ -262,7 +262,7 @@ import { captureOrder, type OrderRead } from './captureOrder';
 import { knightSquareTaken } from './knightSquareTaken';
 import { seatCp } from './winChance';
 import { principleLine, principleContrastLine } from './moveFundamentals';
-import { statusBandChange } from './statusBand';
+import { statusBand, statusBandChange, winningNotOver } from './statusBand';
 import { refutedFromFan, candidatesFromAmateur, refutedAltProof, type FanLine } from './refutedAlternativeCore';
 import { pawnHit, lineTakesPiece } from './trappedPiece';
 import { moverLineProof } from './exchangeLedger';
@@ -276,7 +276,7 @@ import { liveMethodBeat, type LiveMethodSignals } from './methodBeat';
 import { boardPlanFacts, leverSentence, leversNameAMove } from './boardPlanFacts';
 import { exchangeIdeas, type ExchangeIdeasInput } from './exchangeIdeas';
 import { conceptForBoard } from './conceptEngine';
-import { pinPressureConcept, guardRemovalConcept, type BoardConcept } from './boardTeachConcepts';
+import { pinPressureConcept, guardRemovalConcept, kingHeldOff, type BoardConcept } from './boardTeachConcepts';
 import { deliberationFacts, deliberationMarks, fullWeighingSays, deliberationWeighing, HELD_WEIGHING_SAYS, type Deliberation } from './deliberation';
 import { detectLatentDangers, latentDangerClause, detectTradesCreatingPin, tradeDangerClause } from './latentDanger';
 import { detectLatentFork, latentForkClause, standingKnightFork, forkTargetWords, forkDefused } from './latentFork';
@@ -3310,8 +3310,11 @@ export const BOARD_COMPUTERS = {
       // ("technique from here"), so it is not a bare label.
       // `student` is taken so the reason stays one field away when that gap
       // is closed; nothing else needs it.
-      void student;
-      return fact({ key: text, claims: [], text, proof: NO_PROOF.description, squares: [], stakes: null,
+      // The one reason it does carry: the crossing into winning with pieces
+      // still at home is not over (6si_sctYAS0 #68) — read off this board.
+      const notOver = /winning this now/.test(text) ? winningNotOver(fen, student) : null;
+      const said = notOver ? `${text} ${notOver}` : text;
+      return fact({ key: said, claims: [], text: said, proof: NO_PROOF.description, squares: [], stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
     }),
     computer: 'statusBandChange',
@@ -4046,6 +4049,18 @@ export const BOARD_COMPUTERS = {
             squares: [g.target.square, g.guard.square, g.slider.square, g.blocker], stakes: null,
             seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
         }
+      }
+      // The one guard that holds a king off a piece (6si_sctYAS0 #79): both seats.
+      for (const holder of [student, student === 'w' ? 'b' : 'w'] as Color[]) {
+        const k = kingHeldOff(fen, holder);
+        if (!k || seen.has(k.unit.square)) continue;
+        seen.add(k.unit.square);
+        const mine = holder === student;
+        const text = renderKingHeldOff({ mine, unit: k.unit.piece, unitSq: k.unit.square, guard: k.guard.piece, guardSq: k.guard.square, king: k.king });
+        const key = `king-held-off:${k.unit.square}:${k.guard.square}`;
+        out.push(fact({ key, claims: [key, `one-guard:${k.unit.square}`], text, proof: squaresProof(text, [k.unit.square, k.guard.square, k.king]) ?? NO_PROOF.description,
+          squares: [k.unit.square, k.guard.square, k.king], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
       // The guard of an entry square (his "if the knight moves away, Rg4
       // becomes possible"): both seats, the side to move first.
@@ -8044,6 +8059,15 @@ export const BOARD_COMPUTERS = {
         const claim = `standing:${signedBand(studentCp)}`;
         out.push(placedAs(fact({ key: `standing~eval~42~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
+        // Winning now, and not before this move, with pieces still at home:
+        // why it is not over yet (6si_sctYAS0 #68).
+        const beforeCp = before[0] ? seatCp(before[0], student) : null;
+        const notOver = beforeCp !== null && statusBand(studentCp) === 'winning' && statusBand(beforeCp) !== 'winning' ? winningNotOver(fenAfter, student) : null;
+        if (notOver) {
+          const k = `not-over:${student}`;
+          out.push(placedAs(fact({ key: k, claims: [k], text: notOver, proof: NO_PROOF.description, squares: [], stakes: null,
+            seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
+        }
       }
       // HIS VERDICT WORDS (danya b3r6): decided / an easy conversion, dire
       // whatever they play, both recaptures win (marginal difference), a
@@ -8242,7 +8266,7 @@ export const BOARD_COMPUTERS = {
       };
       if (j.lag) {
         const mine = j.lag.side === student;
-        boardFact('king', 'king-safety', 58, renderDevelopmentLag({ mine, kind: j.lag.kind, king: j.lag.king, home: j.lag.home, homeTypes: j.lag.home.map(typeAt), heavy: j.lag.heavy, edgePawns: j.lag.edgePawns, queen: j.lag.queen }, key),
+        boardFact('king', 'king-safety', 58, renderDevelopmentLag({ mine, kind: j.lag.kind, king: j.lag.king, home: j.lag.home, homeTypes: j.lag.home.map(typeAt), heavy: j.lag.heavy, edgePawns: j.lag.edgePawns, queen: j.lag.queen, breakSan: j.lag.breakSan }, key),
           [j.lag.king, ...j.lag.home, ...(j.lag.heavy ? [j.lag.heavy.square] : []), ...(j.lag.queen ? [j.lag.queen] : [])], `development-lag:${j.lag.side}:${j.lag.kind}`, mine);
       }
       if (j.wingHome) {
@@ -10252,6 +10276,13 @@ export const BOARD_COMPUTERS = {
           const text = renderTakeBackDrop(d, ctx.student);
           out.push(fact({ key, claims: [key], text, proof: squaresProof(text, [d.lost.square]) ?? NO_PROOF.description, squares: [d.lost.square], stakes: null,
             seat: d.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
+          // Why the piece has no guard: its own minor still at home (#157).
+          const why = renderDropCutOff(d, ctx.student);
+          if (why && d.cutOff) {
+            const k2 = `drop-cut-off:${d.lost.square}:${d.cutOff.square}`;
+            out.push(fact({ key: k2, claims: [k2], text: why, proof: squaresProof(why, [d.lost.square, d.cutOff.square]) ?? NO_PROOF.description, squares: [d.lost.square, d.cutOff.square], stakes: null,
+              seat: d.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
+          }
         }
       }
       return out.length > 0 ? out : null;
@@ -10786,7 +10817,7 @@ export const BOARD_COMPUTERS = {
       const p = p0 && p0.best.entry.object !== t?.best.entry.object ? p0 : null;
       const planText = p ? planTargetText(p, ctx.student) : null;
       if (!t && !planText) return null;
-      const text = [t ? targetText(t, ctx.student) : null, planText].filter((x): x is string => !!x).join(' ');
+      const text = [t ? targetText(t, ctx.student, ctx.fen) : null, planText].filter((x): x is string => !!x).join(' ');
       const planSquares = p && planText ? [p.best.entry.square, ...(p.best.decisive?.route ?? [])] : [];
       const squares = [...new Set([...(t ? [t.best.entry.square] : []), ...planSquares])];
       const first = ctx.lines[0]?.moves[0];
@@ -10800,7 +10831,7 @@ export const BOARD_COMPUTERS = {
       // The target is the conclusion (the square now, or the plan's): a new one
       // is said as the change, with its cause off the board.
       const square = t ? t.best.entry.square : (p as NonNullable<typeof p>).best.entry.square;
-      const changedText = [t ? targetText(t, ctx.student, true) : null, planText].filter((x): x is string => !!x).join(' ');
+      const changedText = [t ? targetText(t, ctx.student, ctx.fen, true) : null, planText].filter((x): x is string => !!x).join(' ');
       const conclusion: PictureConclusionId = { key: threadKey('student', PLAN_GOAL.pictureTarget), variant: t ? square : `plan:${square}`, fen: ctx.fen, square, changedText, needsCause: true };
       return fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen, conclusion, ...(skill ? { skill } : {}) });

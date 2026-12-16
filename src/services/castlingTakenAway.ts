@@ -94,10 +94,16 @@ export function castlingTakenAway(fenBefore: string, san: string, student: Color
         // A cover the denied side wins back at once is one move deep.
         if (legalSeeGainFor(fenAfter, from, denied) > 0) return null;
         const ownGoal = mover === denied;
+        // The same piece may cover the other wing too (a queen on c4 sees c8
+        // and g8): then castling is off both ways, and that is the fact.
+        const otherWing: Wing = wing === 'k' ? 'q' : 'k';
+        const also = rights(fenAfter, denied).includes(otherWing)
+          ? TRANSIT[denied][otherWing].find((o) => !after.get(o as Square) && attackers(after, o, enemy).includes(from)) ?? null
+          : null;
         return {
           key: `castling-taken:${denied}${wing}`,
-          text: sentence({ mv, from, moved: moved.includes(from), sq, wing, piece: PIECE_NAMES[piece.type], denied, student, ownGoal, fen: fenAfter }),
-          squares: [from, sq],
+          text: sentence({ mv, from, moved: moved.includes(from), sq, wing, piece: PIECE_NAMES[piece.type], denied, student, ownGoal, fen: fenAfter, also }),
+          squares: also ? [from, sq, also] : [from, sq],
           denied, wing, ownGoal,
         };
       }
@@ -106,7 +112,7 @@ export function castlingTakenAway(fenBefore: string, san: string, student: Color
   return null;
 }
 
-function sentence(a: { mv: Move; from: string; moved: boolean; sq: string; wing: Wing; piece: string; denied: Color; student: Color; ownGoal: boolean; fen: string }): string {
+function sentence(a: { mv: Move; from: string; moved: boolean; sq: string; wing: Wing; piece: string; denied: Color; student: Color; ownGoal: boolean; fen: string; also: string | null }): string {
   const deniedYou = a.denied === a.student;
   const who = deniedYou ? 'you' : 'they';
   const kingOf = deniedYou ? 'your' : 'their';
@@ -117,6 +123,13 @@ function sentence(a: { mv: Move; from: string; moved: boolean; sq: string; wing:
   // The square only when another piece of its kind could be meant ("their
   // queen", "your rook on d8"): the house rule, one shared namer.
   const coverer = seatPieceWords(a.fen, a.from, coverOwner, `${coverOwner} ${a.piece} on ${a.from}`);
+  if (a.also) {
+    // One piece covers a square of each wing: no castling either way.
+    const both = a.wing === 'k' ? `${a.also} and ${a.sq}` : `${a.sq} and ${a.also}`;
+    return a.moved
+      ? `${cap(coverer)} now sees ${both}, so ${who} can't castle on either side while it stays there.`
+      : `${a.mv.color === a.student ? 'Your move' : 'Their move'} opens the line from ${coverer}: it sees ${both}, so ${who} can't castle on either side while it stays there.`;
+  }
   if (a.moved) {
     // The piece that moved covers the square.
     return rotateStem([

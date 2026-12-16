@@ -191,10 +191,20 @@ export function royalDefenderTarget(fen: string, studentColorWB: Color): string 
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return null; }
   const enemy: Color = studentColorWB === 'w' ? 'b' : 'w';
+  // A pawn held only by the king is the same lesson while both queens are on
+  // (the king as e6's lone guard, his "the king is a poor defender here"); in
+  // an ending the king guarding its pawns is its job, not a weakness.
+  const queensOn = cells(chess).filter((c) => c.type === 'q').length >= 2;
   for (const c of cells(chess)) {
-    if (c.color !== enemy || c.type === 'k' || c.type === 'p') continue;
+    if (c.color !== enemy || c.type === 'k' || (c.type === 'p' && !queensOn)) continue;
     const sq = c.square as Square;
-    if (chess.attackers(sq, studentColorWB).length === 0) continue; // must be under attack
+    const hitters = chess.attackers(sq, studentColorWB);
+    if (hitters.length === 0) continue; // must be under attack
+    // A pawn hit only by a pawn is a lever, not a piece bearing down on it.
+    if (c.type === 'p' && hitters.every((h) => chess.get(h)?.type === 'p')) continue;
+    // A pawn on its home rank by its king is the king's normal cover; the
+    // lesson is a pawn that has left it and leans on the king alone.
+    if (c.type === 'p' && (sq[1] === (enemy === 'w' ? '2' : '7') || chess.attackers(sq, enemy).some((d) => chess.get(d)?.type !== 'k'))) continue;
     const defenders = chess.attackers(sq, enemy);
     if (defenders.length === 0) continue; // that's just hanging — a different lesson
     const allRoyal = defenders.every((d) => { const t = chess.get(d)?.type; return t === 'k' || t === 'q'; });
@@ -204,7 +214,7 @@ export function royalDefenderTarget(fen: string, studentColorWB: Color): string 
       // (scrutiny 2026-07-21). One royal → name it; both → name both.
       const types = new Set(defenders.map((d) => chess.get(d)?.type));
       const guard = types.size === 2 ? 'king and queen' : types.has('q') ? 'queen' : 'king';
-      return `their ${PIECE_NOUN[c.type]} on ${sq} is guarded only by the ${guard} — and the king and queen are the worst defenders, because the moment you hit the guard the piece drops`;
+      return `their ${PIECE_NOUN[c.type]} on ${sq} is guarded only by the ${guard} — and the king and queen are the worst defenders, because the moment you hit the guard the ${c.type === 'p' ? 'pawn' : 'piece'} drops`;
     }
   }
   return null;

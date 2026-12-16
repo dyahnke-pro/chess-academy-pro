@@ -328,13 +328,44 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
     const why = bad ? ` ${dot}${bad.m.san} would leave ${owner} pawn on ${bad.loose[0]} with no pawn guarding it.` : '';
     return ` ${rotateStem([`If ${me === 'b' ? '…' : ''}${x.san}, ${back} with the ${pawnWord}.${why}`, `Should ${takes === 'they take' ? 'you' : 'they'} take on ${struck}, ${owner === 'your' ? 'you' : 'they'} take back with the ${pawnWord}.${why}`], stemKeyOf(`${fenBefore}|answer`))}`;
   })();
+  // THE SECOND LEVER ALREADY IN PLACE (6si_sctYAS0 #27, b3 then a4 against
+  // …b5/…c4): when the break strikes the chain's base and another pawn of the
+  // mover already hits the pawn that base holds, both ends of the chain are
+  // under attack at once — the pawn method of taking a chain apart.
+  const second = ((): string => {
+    if (!base) return '';
+    // A break that TAKES the base (axb5): the base was held by pieces only,
+    // and the lever on the head is still there after they take back (his
+    // "pieces are poor at keeping a pawn chain together").
+    if (mv.captured === 'p' && mv.to === struck) {
+      const guards = before.attackers(struck as Square, them).map((g) => ({ g, p: before.get(g) }));
+      if (guards.length === 0 || guards.some((x) => x.p?.type === 'p' || x.p?.type === 'k')) return '';
+      for (const held of pawnHits(struck, them)) {
+        const h = before.get(held);
+        if (!h || h.type !== 'p' || h.color !== them) continue;
+        const lever = before.attackers(held, me).find((a) => a !== mv.from && before.get(a)?.type === 'p');
+        if (!lever) continue;
+        return ` ${openSentence(theirs)} pawn on ${struck} had only pieces to guard it, ${andList(guards.map((x) => `the ${NAME[x.p!.type]} on ${x.g}`))}, and pieces hold a pawn chain badly: whichever takes back, ${whose} pawn on ${lever} still takes ${theirs} pawn on ${held}, the head of the chain.`;
+      }
+      return '';
+    }
+    for (const held of pawnHits(struck, them)) {
+      const h = before.get(held);
+      if (!h || h.type !== 'p' || h.color !== them) continue;
+      const lever = before.attackers(held, me).find((a) => a !== mv.from && before.get(a)?.type === 'p');
+      if (!lever) continue;
+      const dot = me === 'b' ? '…' : '';
+      return ` ${openSentence(whose)} pawn on ${lever} already hits ${theirs} pawn on ${held}, which the pawn on ${struck} holds: with ${dot}${mv.san} both pawns of the chain are hit, and two pawn levers like these take a chain apart.`;
+    }
+    return '';
+  })();
   const wing = struck < 'e' ? 'queenside' : 'kingside';
   const either = eachWay.length ? ` If ${whose === 'your' ? 'they take' : 'you take'}, a file opens on the ${wing} for ${whose} rooks whichever way ${whose === 'your' ? 'you take' : 'they take'} back: ${orList(eachWay)}. The pieces join the attack, not just the pawns.` : '';
   const text = `${line.length === 2
     ? `${strike}${what ? ` If ${whose === 'your' ? 'they take' : 'you take'}, it ${what}.` : either}`
     : mv.captured === 'p'
       ? `${lead} is a pawn break${took}${what ? `, and it ${what}` : ''}.`
-      : `${strike}${what ? ` It also ${what}.` : ''}`}${cover}${answer}`;
+      : `${strike}${what ? ` It also ${what}.` : ''}`}${second}${cover}${answer}`;
   return {
     text: openSentence(text),
     squares: [...new Set([mv.from, mv.to, struck, ...opens.flatMap((o) => o.squares)])],

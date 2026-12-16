@@ -938,12 +938,16 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
 }
 
 /** The target, with the count that chose it. */
-export function renderTarget(t: { mine: boolean; now: boolean; thing: string; attackers: number; defenders: number; levers: boolean; stem: number }): string {
+export function renderTarget(t: { mine: boolean; now: boolean; thing: string; shield: { king: string } | null; attackers: number; defenders: number; levers: boolean; stem: number }): string {
   const units = t.levers ? 'pieces and pawns' : 'pieces';
   const why = `${countOf(t.attackers)} ${t.mine ? `of your ${units}` : `of their ${units}`} can get at it, and ${t.defenders === 0 ? `nothing ${t.mine ? 'of theirs' : 'of yours'} can guard it` : `only ${countOf(t.defenders)} ${t.mine ? 'of theirs' : 'of yours'} can guard it`}`;
   const lead = t.now ? (t.mine ? 'The target is now' : 'Their target is now')
     : t.mine ? rotateStem(['The target is', 'Aim at'], t.stem) : rotateStem(['Their target is', 'They will aim at'], t.stem);
-  return `${lead} ${t.thing}: ${why}.`;
+  // The pawn that is the last cover in front of a king: why it is the target.
+  const shield = t.shield
+    ? ` It is the only pawn in front of ${t.mine ? 'their' : 'your'} king on ${t.shield.king}, so it stands between ${t.mine ? 'your' : 'their'} pieces and the king.`
+    : '';
+  return `${lead} ${t.thing}: ${why}.${shield}`;
 }
 
 /** The plan's target: the piece that wins the race and its way there, then
@@ -3186,7 +3190,12 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return out.join(' ');
     }
     case 'develop-next':
-      if (p.then) return `${mine ? 'Finish development' : 'They finish development'} before going after ${their} pawn on ${p.then}: ${p.moves.length === 1 ? p.moves[0] : `${p.moves[0]}, then ${andList(p.moves.slice(1))}`}${p.moves.length === 1 ? castleWords(p.moves[0]) : ''} first.`;
+      if (p.then) {
+        const w = p.whyFirst;
+        const reasons = [w?.king ? `${your} king is still on ${w.king}` : null, w?.pawn ? `${your} pawn on ${w.pawn} has no pawn to guard it` : null].filter((x): x is string => !!x);
+        const why = reasons.length ? ` While ${andList(reasons)}, ${mine ? 'you cannot' : 'they cannot'} go after ${p.then} at full strength.` : '';
+        return `${mine ? 'Finish development' : 'They finish development'} before going after ${their} pawn on ${p.then}: ${p.moves.length === 1 ? p.moves[0] : `${p.moves[0]}, then ${andList(p.moves.slice(1))}`}${p.moves.length === 1 ? castleWords(p.moves[0]) : ''} first.${why}`;
+      }
       return p.moves.length === 1
         ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.`)
         : p.groups
@@ -3475,6 +3484,14 @@ export function renderTakeBackDrop(d: DropRead, student: 'w' | 'b'): string {
   const other = d.mover === 'w' ? '…' : '';
   const own = d.mover === 'w' ? '' : '…';
   return closeSentence(`If ${other}${d.defence}, ${own}${d.capture}, and taking back with ${other}${d.takeBack} leaves ${unitWords(d.lost, student)} to ${own}${d.drop}`);
+}
+
+/** Why the dropped piece has no guard (`DropRead.cutOff`): its own minor
+ *  still at home beside it on the back rank. Null when there is no such cause. */
+export function renderDropCutOff(d: DropRead, student: 'w' | 'b'): string | null {
+  if (!d.cutOff) return null;
+  const owner = d.lost.color === student ? 'your' : 'their';
+  return `Nothing guards ${unitWords(d.lost, student)}: ${owner} ${STRIKE_PIECE[d.cutOff.piece]} on ${d.cutOff.square} is still at home, cutting it off along the back rank.`;
 }
 
 /** THE CAPTURE A LINE FORBIDS (`pinnedCaptures`, read by `lineTactics`): a
@@ -4239,6 +4256,19 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const f = TRY_PIECE[c.front.piece];
       return `${t.name} leaves ${mine ? 'them' : 'you'} a discovered check, ${tryUnit(c.front, student)} stepping off the line of ${tryUnit(c.back, student)}, but it does no harm: no square the ${f} can go to with check hits ${mine ? 'your' : 'their'} queen on ${c.queen} or takes a piece. The engine's line lets ${c.check} happen and still has ${mine ? 'you' : 'them'} ahead.`;
     }
+    case 'knight-jobs': {
+      const mine = t.mover === student;
+      const owner = mine ? 'your' : 'their';
+      const to = t.uci.slice(2, 4);
+      return `${t.name} gives each knight a job: the one on ${to} holds ${tryUnit(c.guards, student)}, and ${owner} knight on ${c.other} can go to ${c.to}, where it hits ${tryUnit(c.pawn, student)}. That pawn cannot advance and no pawn guards it, so there is no hurry to take it.`;
+    }
+    case 'check-connects':
+      return `${t.name} is a hasty check: ${c.reply} steps out of it and connects ${t.mover === student ? 'their' : 'your'} rooks on ${c.rooks[0]} and ${c.rooks[1]}, which the king stood between${t.bestName ? `. The engine prefers ${t.bestName}` : ''}.`;
+    case 'discovery-dodged': {
+      const ord = (n: string): string => ({ '1': '1st', '2': '2nd', '3': '3rd' } as Record<string, string>)[n] ?? `${n}th`;
+      const line = c.front.square[0] === c.king[0] ? `${c.king[0]}-file` : c.front.square[1] === c.king[1] ? `${ord(c.king[1])} rank` : 'diagonal';
+      return `${t.name} sets up a discovered check: ${tryUnit(c.front, student)} is the only piece between ${tryUnit(c.back, student)} and ${t.mover === student ? 'their' : 'your'} king on ${c.king}. But ${c.reply} steps the king off the ${line} to ${c.to} before the ${TRY_PIECE[c.front.piece]} can move, so the check never comes${t.bestName ? `, and the engine prefers ${t.bestName}` : ''}.`;
+    }
     case 'tied-guard': {
       const mine = t.mover === student;
       const g = TRY_PIECE[t.piece]; const a2 = TRY_PIECE[c.attacker.piece];
@@ -4387,7 +4417,7 @@ const pawnsWord = (n: number): string => `${countWord(n)} pawn${n === 1 ? '' : '
 /** A side behind in development with its king in the middle: the move that
  *  puts a heavy piece on that king's file, or the king walk that gives up
  *  castling. `mine`: the lagging side is the student's. */
-export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-time' | 'queen-out'; king: string; home: readonly string[]; homeTypes: readonly string[]; heavy: { square: string; piece: string; file: string; open: 'open' | 'half-open' } | null; edgePawns: number; queen?: string }, key: string): string {
+export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-time' | 'queen-out' | 'opens'; king: string; home: readonly string[]; homeTypes: readonly string[]; heavy: { square: string; piece: string; file: string; open: 'open' | 'half-open' } | null; edgePawns: number; queen?: string; breakSan?: string }, key: string): string {
   const lag = sqOwner(d.mine); const Lag = sqOwnerCap(d.mine); const ahead = sqOwner(!d.mine);
   const at = pieceAt(d.home, d.homeTypes);
   const edge = `the engine has ${d.mine ? 'them' : 'you'} over ${pawnsWord(d.edgePawns)} ahead`;
@@ -4396,6 +4426,11 @@ export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-t
       `${Lag} king is still on ${d.king} and ${lag} ${at} have not moved, while ${ahead} ${SQ_PIECE[d.heavy.piece]} on ${d.heavy.square} is already on the ${d.heavy.open} ${d.heavy.file}-file. Falling behind in development is costing ${d.mine ? 'you' : 'them'}: ${edge}.`,
       `${Lag} slow development is costing ${d.mine ? 'you' : 'them'}. ${ahead === 'your' ? 'Your' : 'Their'} ${SQ_PIECE[d.heavy.piece]} on ${d.heavy.square} already stands on the ${d.heavy.open} ${d.heavy.file}-file, at ${lag} king on ${d.king}, with ${lag} ${at} still at home, and ${edge}.`,
     ], stemKeyOf(key));
+  }
+  if (d.kind === 'opens' && d.breakSan) {
+    // The break by the side behind: the open centre helps the developed side.
+    const san = `${d.mine ? '' : '…'}${d.breakSan}`;
+    return `${san} opens the centre while ${lag} king is still on ${d.king} and ${lag} ${at} have not moved. An open centre helps the side that is ahead in development with its king castled — ${ahead === 'your' ? 'you' : 'them'} — and ${edge}.`;
   }
   if (d.kind === 'queen-out' && d.queen) {
     const minors = d.home.filter((_, i) => d.homeTypes[i] !== 'r');
@@ -4790,7 +4825,14 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'attacked-not-threat': {
       const h = m.hits[0];
       const by = andList(h.by.map(habitUnitWords));
-      const more = m.hits.length > 1 ? ` The same goes for your ${andList(m.hits.slice(1).map((x) => habitUnitWords(x.unit)))}.` : '';
+      // Each further unit carries its own reason: what hits it and what
+      // guards it, so "it is no threat" is said with the guard that makes it so.
+      const more = m.hits.slice(1).map((x) => {
+        const xb = andList(x.by.map(habitUnitWords));
+        return x.guards.length > 0
+          ? ` Your ${habitUnitWords(x.unit)} is safe too: their ${xb} ${x.by.length === 1 ? 'hits' : 'hit'} it, but your ${andList(x.guards.map(habitUnitWords))} ${x.guards.length === 1 ? 'guards' : 'guard'} it.`
+          : ` The same goes for your ${habitUnitWords(x.unit)}.`;
+      }).join('');
       const gave = m.gaveUp ? ' even with one guard fewer after your move' : '';
       return rotateStem([
         `Their ${by} ${h.by.length === 1 ? 'hits' : 'hit'} your ${habitUnitWords(h.unit)}, but it stays guarded well enough${gave}: they cannot win it.${more} Ask whether a capture is really a threat before you react.`,
@@ -5726,6 +5768,14 @@ export function renderEntryGuard(v: { mine: boolean; guard: string; guardSq: str
       `Your ${v.guard} on ${v.guardSq} is all that keeps their ${v.piece} off ${v.to}: if it moves, ${v.san} hits your ${v.target} on ${v.targetSq}.`,
       `Keep your ${v.guard} on ${v.guardSq} where it is: it alone guards ${v.to}, and once it leaves, ${v.san} comes in against your ${v.target} on ${v.targetSq}.`,
     ], stemKeyOf(`entry-guard|${v.guardSq}|${v.to}|theirs`));
+}
+
+/** THE GUARD THAT HOLDS A KING OFF (`kingHeldOff`). `mine`: the piece held is
+ *  the student's. */
+export function renderKingHeldOff(v: { mine: boolean; unit: string; unitSq: string; guard: string; guardSq: string; king: string }): string {
+  return v.mine
+    ? `Your ${v.guard} on ${v.guardSq} is the only guard of your ${v.unit} on ${v.unitSq}, which their king on ${v.king} hits: the ${v.guard} has to stay, or the king takes the ${v.unit}.`
+    : `Their ${v.guard} on ${v.guardSq} is the only guard of their ${v.unit} on ${v.unitSq}, which your king on ${v.king} hits: drive the ${v.guard} away and your king takes the ${v.unit}.`;
 }
 
 /** THE QUEEN TRADE AND THE EXPOSED KING (`keepQueens`). `mine`: the exposed

@@ -98,7 +98,7 @@ const canCastle = (board: Chess, side: Color): boolean => {
 
 // ─────────────────────────────── developmentLag ───────────────────────────────
 export interface DevelopmentLagRead {
-  kind: 'costing' | 'no-time' | 'queen-out';
+  kind: 'costing' | 'no-time' | 'queen-out' | 'opens';
   /** The side that is behind. */
   side: Color;
   king: Square;
@@ -109,6 +109,8 @@ export interface DevelopmentLagRead {
   edgePawns: number;
   /** 'queen-out': the lagging side's queen, out early while its pieces wait. */
   queen?: Square;
+  /** 'opens': the lagging side's own central pawn break (SAN). */
+  breakSan?: string;
 }
 
 /** 'queen-out' speaks only where the engine already favours the developed
@@ -153,6 +155,22 @@ export function developmentLag(fenBefore: string, san: string, after: AnalysisLi
   // The lagging side's own king walk that gives up castling.
   if (p.m.piece === 'k' && !p.m.flags.includes('k') && !p.m.flags.includes('q') && canCastle(p.before, mover) && !canCastle(p.after, mover)) {
     return make(mover, 'no-time', null);
+  }
+  // THE CENTRE OPENED BY THE SIDE BEHIND (6si_sctYAS0 #51/#53, his "…f6
+  // opens the centre while Black is behind in development"): the lagging
+  // side's own pawn move strikes a centre pawn (takes one or hits one), its
+  // king still in the middle with pieces at home, the other king castled —
+  // said only where the engine has the other side clearly ahead after it.
+  if (p.m.piece === 'p') {
+    const CENTRE = ['d4', 'd5', 'e4', 'e5'];
+    const hitsCentre = (p.m.captured && CENTRE.includes(p.m.to))
+      || CENTRE.some((c) => { const x = p.after.get(c as Square); return !!x && x.type === 'p' && x.color !== mover && p.after.attackers(c as Square, mover).includes(p.m.to as Square); });
+    const theirKing = kingOf(p.after, other(mover));
+    const castled = !!theirKing && relRank(theirKing, other(mover)) === 1 && 'abcgh'.includes(theirKing[0]);
+    if (hitsCentre && castled) {
+      const r = make(mover, 'opens', null);
+      if (r) return { ...r, breakSan: p.m.san };
+    }
   }
   // THE QUEEN OUT, THE PIECES AT HOME (his "a centralised queen plus an
   // undeveloped side means tactics are coming", "you cannot survive as Black

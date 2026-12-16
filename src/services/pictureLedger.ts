@@ -1087,13 +1087,39 @@ function worstWeakness(fen: string, weak: readonly LedgerEntry[]): LedgerEntry {
  *  next candidate was never the target (a pawn said against a hole read as
  *  the old target, "The target is now the pawn on a4, not the hole on c5");
  *  a target that changes names the old one in its cause (`tellPictureFacts`). */
-export function targetText(t: Target, student: Color, now: boolean = false): string {
+export function targetText(t: Target, student: Color, fen: string, now: boolean = false): string {
   const thing = (c: TargetCandidate): string => (c.entry.piece === null ? `the hole on ${c.entry.square}` : `the ${NAME[c.entry.piece]} on ${c.entry.square}`);
   return renderTarget({
     mine: t.attacker === student, now, thing: thing(t.best),
+    shield: t.best.entry.piece === 'p' ? kingShieldPawn(fen, t.best.entry.square) : null,
     attackers: t.best.attackers, defenders: t.best.defenders, levers: t.best.levers > 0,
     stem: stemKeyOf(`${t.best.entry.object}|${t.attacker}`),
   });
+}
+
+/** The king a pawn shields: its own king on the same file behind it, with
+ *  only empty squares between and no other pawn of its side on that file —
+ *  the last pawn between the attacker's pieces and the king. */
+export function kingShieldPawn(fen: string, square: string): { king: string } | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const p = c.get(square as Square);
+  if (!p || p.type !== 'p') return null;
+  const f = square[0];
+  const r0 = rankOf(square);
+  const back = p.color === 'w' ? -1 : 1;
+  for (let r = r0 + back; r >= 1 && r <= 8; r += back) {
+    const at = c.get(`${f}${r}` as Square);
+    if (!at) continue;
+    if (at.type !== 'k' || at.color !== p.color) return null;
+    // No other pawn of its side on the file: this one is the whole shield.
+    for (let k = 1; k <= 8; k++) {
+      const q = c.get(`${f}${k}` as Square);
+      if (k !== r0 && q && q.type === 'p' && q.color === p.color) return null;
+    }
+    return { king: `${f}${r}` };
+  }
+  return null;
 }
 
 /** The plan's target in words: the piece that wins the race and its way
