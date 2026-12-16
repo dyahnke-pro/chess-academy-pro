@@ -22,6 +22,7 @@
  * voice and supplies a sample node so the LLM mimics the pattern.
  * Style drift is the main risk; that's why we anchor on a sample.
  */
+import { followFirstBoard } from './swappedOrder';
 import { Chess, type Move } from 'chess.js';
 import { openingKeyFromSans } from './openingKey';
 import { perspectiveRule } from './perspectiveRule';
@@ -1960,10 +1961,7 @@ async function generateOpeningFromDbNarration(
   for (let i = 0; i < positions.length; i += 1) {
     const follow = positions[i + 2]?.san;
     const fen = i === 0 ? new Chess().fen() : positions[i - 1].fen;
-    let swapped: { uci: string; fen: string } | null = null;
-    if (follow) {
-      try { const c = new Chess(fen); const m = c.move(stripSanAnnotations(follow)); swapped = { uci: `${m.from}${m.to}${m.promotion ?? ''}`, fen: c.fen() }; } catch { swapped = null; }
-    }
+    const swapped = follow ? followFirstBoard(fen, stripSanAnnotations(follow)) : null;
     if (!swapped) { followFirstByPly.push(null); continue; }
     try {
       const analysis = await stockfishEngine.analyzeWithBudget(swapped.fen, 12, 1200);

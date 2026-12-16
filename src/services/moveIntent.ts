@@ -104,6 +104,19 @@ export interface StoredMoveRead {
   /** The candidates' reads (`StoredWeighReads`): one line per move a player
    *  weighs here, the candidate first, White's view. */
   weighed?: { depth?: number; reads: ReadonlyArray<{ moves: readonly string[]; evaluation: number; mate: number | null; earlier?: readonly string[] }>; inner?: ReadonlyArray<{ path: readonly string[]; reads: ReadonlyArray<{ moves: readonly string[]; evaluation: number; mate: number | null }> }> };
+  /** The follow-ups played first on this board (`StoredOrderReads`): the
+   *  record's read of each swapped order its weighed reads did not hold. */
+  orderReads?: { reads: ReadonlyArray<{ moves: readonly string[]; evaluation: number; mate: number | null }>; gameNext: string | null };
+}
+
+/** A recorded board's read of the move `y` played first (UCI), the line after
+ *  it (the other side's answer first): from the weighed candidates' reads, else
+ *  the record's own read of the swapped order (`orderReads`). */
+function swappedRead(fan: readonly AnalysisLine[], rec: StoredMoveRead | null, y: string): AnalysisLine | null {
+  const l = fan.find((b) => b.moves[0] === y && b.moves.length >= 2);
+  if (l) return { ...l, rank: 1, moves: l.moves.slice(1) };
+  const o = rec?.orderReads?.reads.find((r) => r.moves[0] === y && r.moves.length >= 2);
+  return o ? { rank: 1, evaluation: o.evaluation, mate: o.mate, moves: o.moves.slice(1) } : null;
 }
 
 /** THE STORED FAN BEFORE A RECORDED MOVE (WO-STORY-MATRIX-01 P1-9): the best
@@ -178,10 +191,10 @@ export function storedIntentReads(fenBefore: string, san: string, rec: StoredMov
   // that candidate's line IS the engine's read of the swapped order (same
   // search, no new engine call). A follow-up that is not legal before the
   // move goes with the line itself: the move is what makes it possible.
-  const fanFirst = (y: string): AnalysisLine | null => {
-    const l = before.find((b) => b.moves[0] === y && b.moves.length >= 2);
-    return l ? { ...l, rank: 1, moves: l.moves.slice(1) } : null;
-  };
+  // …and where the fan did not weigh it, the record read the swapped order
+  // itself (`orderReads`, the one helper the lesson's read shares,
+  // `swappedOrder.orderFollowUps`).
+  const fanFirst = (y: string): AnalysisLine | null => swappedRead(before, rec, y);
   const legalBefore = (y: string): boolean => { try { return !!new Chess(fenBefore).move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] }); } catch { return false; } };
   const y0 = played[0]?.moves[1];
   const ff0 = y0 && y0 !== playedUci ? fanFirst(y0) : null;
@@ -195,8 +208,17 @@ export function storedIntentReads(fenBefore: string, san: string, rec: StoredMov
   // The same on the board ahead: the best reply's own follow-up (after[0].moves[2])
   // played first there is a candidate of the next move's fan.
   const y2 = after[0]?.moves[2];
-  const nf = y2 && y2 !== after[0]?.moves[0] ? nextFan.find((b) => b.moves[0] === y2 && b.moves.length >= 2) : undefined;
-  return { before, after, passBefore: [], passAfter: [], ...(nf && y2 ? { nextFollowFirst: { uci: y2, line: { ...nf, rank: 1, moves: nf.moves.slice(1) } } } : {}), ...(ff0 && y0 ? { followFirst: { uci: y0, line: ff0 } } : {}), ...(more.length ? { followFirstMore: more } : {}), ...(rec.weighed?.inner?.length ? { inner: rec.weighed.inner.map((x) => ({ path: x.path, reads: x.reads.map((r) => ({ moves: r.moves, evaluation: r.evaluation, mate: r.mate })) })) } : {}) };
+  const nf = y2 && y2 !== after[0]?.moves[0] ? swappedRead(nextFan, next?.rec ?? null, y2) : null;
+  // The mover's own next move in the game, played first (the lesson's
+  // `followFirst` is its line's next move; Review's game is its line): an
+  // alternative to the engine's follow-up.
+  const g = rec.orderReads?.gameNext ?? null;
+  const gLine = g && g !== y0 && g !== playedUci ? fanFirst(g) : null;
+  const game = g && gLine ? { uci: g, line: gLine } : null;
+  // With no engine follow-up read, the game's own is the follow-up.
+  const first = ff0 && y0 ? { uci: y0, line: ff0 } : game;
+  const alts = game && first !== game ? [game] : [];
+  return { before, after, passBefore: [], passAfter: [], ...(alts.length ? { followFirstAlts: alts } : {}), ...(nf && y2 ? { nextFollowFirst: { uci: y2, line: nf } } : {}), ...(first ? { followFirst: first } : {}), ...(more.length ? { followFirstMore: more } : {}), ...(rec.weighed?.inner?.length ? { inner: rec.weighed.inner.map((x) => ({ path: x.path, reads: x.reads.map((r) => ({ moves: r.moves, evaluation: r.evaluation, mate: r.mate })) })) } : {}) };
 }
 
 /** How each half reads the engine. Chosen by measurement against his games

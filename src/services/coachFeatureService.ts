@@ -94,7 +94,7 @@ import { loadWeaknessSignals } from './weaknessSignalLoader';
 import { renderPvEvidence, renderFundamentalsRecap, isMethodSentence } from './principleVoice';
 import { fundamentalReply, sameReplyAsGrade } from './mistakeTurnLine';
 import { resolveCoachNarration } from '../utils/coachNarration';
-import type { BadHabit, UserProfile, CoachNarration, OpeningKey, BoardArrow, HeardVerdict, StockfishAnalysis, TacticType, StoredLines, StoredWeighReads } from '../types';
+import type { BadHabit, UserProfile, CoachNarration, OpeningKey, BoardArrow, HeardVerdict, StockfishAnalysis, TacticType, StoredLines, StoredWeighReads, StoredOrderReads } from '../types';
 import { admitArrow, admitArrows, type ArrowClaim } from './arrowDoor';
 import { lineArrows } from './lineCalc';
 import { openingNameForBoard } from './openingAnnouncement';
@@ -933,6 +933,8 @@ export interface ReviewMoveInput {
   bestMoveEval?: number;
   /** One read per candidate a player weighs (MoveAnnotation.weighed). */
   weighed?: StoredWeighReads;
+  /** The follow-ups played first on this board (MoveAnnotation.orderReads). */
+  orderReads?: StoredOrderReads;
 }
 
 // `parseSegmentsJson` + `buildPerMoveBlock` deleted in ship-3 — both

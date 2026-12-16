@@ -1366,8 +1366,13 @@ export interface BoardContexts {
    *  piece, a rim square, the knight's next hop), what a pawn move leaves (a
    *  pawn with no pawn guard, an overextended pawn, a chain's base relieved),
    *  a captured bishop's colour, and on the board after: a stranded queen,
-   *  the luft move, a king left in the middle. `line`: the moves after it. */
-  squareReads: { words: MoveWords; line: readonly string[] | null; student: Color };
+   *  the luft move, a king left in the middle. `engineLine`: the ENGINE's best
+   *  line after the move (SAN, the reply first) — "the square is cleared for
+   *  the knight headed there" is a claim about the best plan, never about
+   *  whatever the game went on to play (mirror build 11: Review read the
+   *  game's moves, where the knight reached h3 sixteen plies later). Null when
+   *  the surface has no engine read after the move. */
+  squareReads: { words: MoveWords; engineLine: readonly string[] | null; student: Color };
   /** BOARD JUDGEMENTS (`boardJudgements`): development and time, passivity, a
    *  healthy structure, a safe king, a threat the engine proves decisive,
    *  pressure on a wing — each said on the move that makes it news.
@@ -8141,7 +8146,7 @@ export const BOARD_COMPUTERS = {
   squareReads: {
     // PIECE SQUARES, PAWN WEAKNESSES AND THE KING (Danya gold 2026-12-06):
     // chess.js reads of the move and the board it leaves, worded by the renderer.
-    read: ({ words: w, line, student }, fact) => safe(() => {
+    read: ({ words: w, engineLine, student }, fact) => safe(() => {
       const out: CoachFact[] = [];
       const fenAfter = boardAfter(w.fenBefore, w.san);
       if (!fenAfter) return out;
@@ -8155,7 +8160,7 @@ export const BOARD_COMPUTERS = {
         const f = moveIdeaFact(fact, w, { kind, idea, weight, text, squares: [...squares], extraClaims: [`square:${tag}`] });
         if (f) out.push(f);
       };
-      const sr = squareReads(w.fenBefore, w.san, line);
+      const sr = squareReads(w.fenBefore, w.san, engineLine);
       const g = sr.guards;
       if (g) {
         const hitSq = g.guards.find((s) => g.hitBy[s]);
