@@ -140,6 +140,7 @@ function adaptReplayedGame(
       ...(typeof annot?.costCp === 'number' ? { costCp: annot.costCp } : {}),
       ...(annot?.heardVerdict ? { heardVerdict: annot.heardVerdict } : {}),
       ...(annot?.weighed ? { weighed: annot.weighed } : {}),
+      ...(annot?.orderReads ? { orderReads: annot.orderReads } : {}),
     });
     prevEval = evaluation;
   }

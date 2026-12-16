@@ -275,6 +275,18 @@ function situationIdea(claims: readonly string[]): IdeaKind {
   return 'plan';
 }
 
+/** The engine's line (UCI) after a move, as SAN from the board after it, up
+ *  to the first move that does not play; null with no line. */
+function engineSanLine(fenAfter: string, uci: readonly string[] | null): string[] | null {
+  if (!uci || uci.length === 0) return null;
+  const c = new Chess(fenAfter);
+  const out: string[] = [];
+  for (const u of uci) {
+    try { out.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; }
+  }
+  return out.length ? out : null;
+}
+
 export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   let fenAfter: string;
   let from: string;
@@ -1448,7 +1460,10 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // safe king, a decisive threat, pressure on a wing — each on the move that
   // makes it news, off the engine's reads around the move where there are any.
   push(readBoardAll('boardJudgements', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', history: i.history, after: i.reads?.after ?? [], passAfter: i.reads?.passAfter ?? [] }), 'teachingMove');
-  push(readBoardAll('squareReads', { words, line: i.line, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'teachingMove');
+  // The square a move clears is "for" the piece the ENGINE's line brings there
+  // (`engineLine`), on every surface alike: Review's `line` is the game's own
+  // continuation, which may bring the piece there much later or never.
+  push(readBoardAll('squareReads', { words, engineLine: engineSanLine(fenAfter, i.reads?.after[0]?.moves ?? null), student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'teachingMove');
   // THE REPLY TREE (his "if Black plays Qe7, you play d4, cementing the
   // knight"), through the one registry: the replies likely at this level and
   // the engine's best, each with the answer its own line proves, off the

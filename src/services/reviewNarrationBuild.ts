@@ -63,6 +63,7 @@ export function reviewMoveInputsFrom(
     ...(typeof m.bestMoveEval === 'number' ? { bestMoveEval: m.bestMoveEval } : {}),
     // The candidates' reads ride at the same trust bar as the lines.
     ...(m.weighed && m.weighed.depth >= TRUSTED_LINE_DEPTH ? { weighed: m.weighed } : {}),
+    ...(m.orderReads && m.orderReads.depth >= TRUSTED_LINE_DEPTH ? { orderReads: m.orderReads } : {}),
   }));
 }
 

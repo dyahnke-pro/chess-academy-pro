@@ -23,7 +23,8 @@ import { readCriticalMoment, type CriticalMomentRead } from './criticalMoment';
 import { recordCapabilityEvidence } from './capabilityEvidence';
 import { getHomeOpenings } from './homeOpeningService';
 import { orderGamesForAnalysis } from './homeOpening';
-import type { GameRecord, HeardVerdict, MoveAnnotation, MoveClassification, StockfishAnalysis, StoredWeighReads, UserProfile } from '../types';
+import type { GameRecord, HeardVerdict, MoveAnnotation, MoveClassification, StockfishAnalysis, StoredOrderReads, StoredWeighReads, UserProfile } from '../types';
+import { orderFollowUps, type OrderFollowUp } from './swappedOrder';
 import { weighCandidateUcis, innerBoards } from './weighedMoves';
 import { foldScore } from './humanReply';
 
@@ -1943,6 +1944,43 @@ export async function weighedReads(
   return out;
 }
 
+/** THE SWAPPED ORDERS, READ (`moveOrder`, mirror build 11, 2026-12-16): on a
+ *  move's board, each follow-up the record does not already hold a read of
+ *  (`swappedOrder.orderFollowUps` — the mover's next move in the engine's line
+ *  after the move, the mover's next move in the game, the best line's
+ *  follow-up) played FIRST, read in ONE search restricted to those moves. So
+ *  Review says "X before Y, and why the other order fails" off the record, as
+ *  the lesson does off its own read. One extra search per non-book move with
+ *  any follow-up left unread; remembered per board for the session. */
+const _orderCache = new Map<string, StoredOrderReads | null>();
+export async function orderReadsFor(
+  fen: string,
+  follows: readonly OrderFollowUp[],
+  /** The depth of the board's weighed reads, where a follow-up was read there
+   *  (its read is that one); null when the board was not weighed. */
+  weighedDepth: number | null,
+  worker: () => Promise<DedicatedWorker | null>,
+  budgetMs: number,
+): Promise<StoredOrderReads | null> {
+  const ucis = follows.filter((f) => f.read).map((f) => f.uci);
+  const gameNext = follows.find((f) => f.role === 'game')?.uci ?? null;
+  if (ucis.length === 0) return gameNext && weighedDepth ? { depth: weighedDepth, reads: [], gameNext } : null;
+  const key = `${evalCacheKey(fen)}|${ucis.join(',')}|${gameNext ?? ''}`;
+  if (_orderCache.has(key)) return _orderCache.get(key) ?? null;
+  let out: StoredOrderReads | null = null;
+  try {
+    const w = await worker();
+    if (w) {
+      const fan = await w.analyzeFan(fen, ucis.length, REVIEW_DEEP_DEPTH, budgetMs, [...ucis]);
+      const reads = fan.filter((l) => l.moves.length >= 2 && l.bound === null && ucis.includes(l.moves[0])).map((l) => ({ moves: [...l.moves], evaluation: l.evaluation, mate: l.mate }));
+      const depth = Math.min(...fan.map((l) => l.depth ?? 0));
+      if (reads.length > 0 && depth > 0) out = { depth, reads, gameNext };
+    }
+  } catch { out = null; }
+  _orderCache.set(key, out);
+  return out;
+}
+
 /** THE INNER BOARDS OF THE TOP TRIES (2026-12-08): the shot inside a try is
  *  often one or two plies into its line ("after gxf3, if …Bd6, f4 and e5
  *  forks"), on a board the weighing read never searched. Bounded: the
@@ -2404,6 +2442,11 @@ async function analyzeGamePositions(
       const weighed = opts.readsOnly && opts.weigh && !moveIsBook && evalBefore !== null
         ? await weighedReads(fens[moveIdx], moves[moveIdx], ensureDeepWorker, deepBudgetMs)
         : null;
+      // THE SWAPPED ORDERS (`orderReadsFor`): the follow-ups the weighing did
+      // not read, each played first on this board.
+      const orderReads = opts.readsOnly && opts.weigh && !moveIsBook && evalBefore !== null
+        ? await orderReadsFor(fens[moveIdx], orderFollowUps(fens[moveIdx], moves[moveIdx], pvAt[moveIdx + 1] ?? null, moves[moveIdx + 2] ?? null, pvAt[moveIdx] ?? null, new Set((weighed?.reads ?? []).map((r) => r.moves[0]).filter((u): u is string => !!u))), weighed?.depth ?? null, ensureDeepWorker, deepBudgetMs)
+        : null;
       let heardVerdict: HeardVerdict | undefined;
       // GREAT (G3) — the only good move, PROVEN by the runner-up: the student
       // played the read's best move, the game was still contested, and every
@@ -2479,6 +2522,7 @@ async function analyzeGamePositions(
         comment: null,
         ...(costCp !== null ? { costCp } : {}),
         ...(weighed ? { weighed } : {}),
+        ...(orderReads ? { orderReads } : {}),
         // The DEPTH rides with the lines: the review narrates before its deep
         // dive lands, and a depth-12 line is not one a claim may rest on (clean-
         // pass walk 2026-10-04: "axb4 — it would win two pawns" off axb4 Ne7

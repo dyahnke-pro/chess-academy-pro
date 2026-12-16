@@ -760,6 +760,24 @@ export interface StoredWeighReads {
   inner?: Array<{ path: string[]; reads: Array<{ moves: string[]; evaluation: number; mate: number | null }> }>;
 }
 
+/** THE ORDER READS (`moveOrder`, mirror build 11, 2026-12-16): the follow-ups
+ *  a side has on this board — the mover's next move in the engine's line after
+ *  the played move, the mover's own next move in the game, and the best line's
+ *  follow-up (the board ahead of the move before) — each PLAYED FIRST here and
+ *  read by the engine, so Review says "X before Y, and why the other order
+ *  fails" off the record as the lesson does off its own read
+ *  (`swappedOrder.orderFollowUps`). A follow-up the board's weighed reads
+ *  already hold is not read twice. Absent on records read before. */
+export interface StoredOrderReads {
+  depth: number;
+  /** One per follow-up: the line (UCI, the follow-up first), White's view. */
+  reads: Array<{ moves: string[]; evaluation: number; mate: number | null }>;
+  /** The mover's own next move in the game (UCI), when it is legal here and
+   *  not the move played: Review reads its swapped order as an alternative to
+   *  the engine's follow-up (`followFirstAlts`). Null when there is none. */
+  gameNext: string | null;
+}
+
 export interface MoveAnnotation {
   /** This position's best line is a QUIET set-up — a move that takes nothing
    *  and gives no check, whose line wins material or mates (`setUpChance.
@@ -798,6 +816,8 @@ export interface MoveAnnotation {
   /** The candidates' reads (`StoredWeighReads`); absent on records analysed
    *  before 2026-11-05 or where the review's worker could not read them. */
   weighed?: StoredWeighReads;
+  /** The follow-ups played first on this board (`StoredOrderReads`). */
+  orderReads?: StoredOrderReads;
 }
 
 /** A live verdict as the student heard it. */
@@ -1668,6 +1688,8 @@ export interface CoachGameMove {
   heardVerdict?: HeardVerdict;
   /** See MoveAnnotation.weighed. */
   weighed?: StoredWeighReads;
+  /** See MoveAnnotation.orderReads. */
+  orderReads?: StoredOrderReads;
   expanded: boolean;
   bestMove: string | null;
   bestMoveEval: number | null;
