@@ -327,6 +327,10 @@ export function leadWords(c: Chess, leader: Color, points: number): string {
     say(diff.q, 'a queen', 'queens'); say(diff.r, 'a rook', 'rooks'); say(diff.minor, 'a piece', 'pieces'); say(diff.p, 'a pawn', 'pawns');
     if (words.length && words.length <= 3) return words.length === 1 ? words[0] : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
   }
+  // A rook for a minor is the exchange (mirror 1671V8LrEwk: "5 points of material" for the exchange and three pawns).
+  if (diff.r === 1 && diff.minor === -1 && diff.q >= 0 && diff.p >= 0) {
+    return diff.p === 0 ? 'the exchange' : `the exchange and ${diff.p === 1 ? 'a pawn' : `${diff.p === 2 ? 'two' : diff.p === 3 ? 'three' : String(diff.p)} pawns`}`;
+  }
   return `${points} points of material`;
 }
 

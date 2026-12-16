@@ -1,0 +1,6 @@
+17:34 start judge v3: 132 rows carried word for word, 22 to re-judge (4 texts gone: 159,89,20,112; 18 open)
+17:35 probes read: 98 castle-waits, 130 check-connects (b19), 118 …Nh4 now found; checking walk plies 12-27 and line boards
+17:36 re-judged 159,84,89,97,98,130(+Qc6+ d18 check),138,152,163(d18 after …b3 -0.23); now 20,21,53,64,110,121,153,157
+17:37 d18: ply24 +4.15 (so 'over four pawns' true); 20 regressed (link split); checking 98 castle-waits
+17:38 98 d18 confirmed (…Bd7 a4 …O-O Bxh7+ +3.5); scanning false sentences; c3-board equal claim check
+17:39 written judge-6si-v3.json: whole 132, corrected 11, no-why 11, missing 0, set-aside 15; said 143/154 = 92.9%; all coach texts re-found word for word

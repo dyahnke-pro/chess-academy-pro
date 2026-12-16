@@ -193,6 +193,48 @@ export function netPieceWords(took: readonly string[], gave: readonly string[]):
   return `${nameSide(g)} for ${nameSide(l)}`;
 }
 
+/** THE LEAD A SIDE HOLDS ON A BOARD, by piece, said to follow "up" ("you are
+ *  still ___ up"): like for like and bishop for knight cancel first, then the
+ *  extra pieces are named ("three pawns", "a bishop and a pawn"), a rook for a
+ *  minor is "the exchange" ("the exchange and three pawns"). A mix that is not
+ *  plainly extra (a piece for two pawns) is said in pawns' worth. Never a
+ *  point total turned into a piece name: three points may be three pawns
+ *  (mirror 1671V8LrEwk, "still a piece up" when three pawns up). */
+export function leadUpWords(fen: string, side: 'w' | 'b'): string | null {
+  const g: PieceLetter[] = []; const l: PieceLetter[] = [];
+  const board = fen.split(' ')[0];
+  const mine: Record<string, number> = { q: 0, r: 0, b: 0, n: 0, p: 0 };
+  const theirs: Record<string, number> = { q: 0, r: 0, b: 0, n: 0, p: 0 };
+  for (const ch of board) {
+    const t = ch.toLowerCase();
+    if (!(t in mine)) continue;
+    const white = ch !== t;
+    ((white === (side === 'w')) ? mine : theirs)[t] += 1;
+  }
+  for (const t of ['q', 'r', 'b', 'n', 'p'] as PieceLetter[]) {
+    const d = mine[t] - theirs[t];
+    for (let i = 0; i < Math.abs(d); i += 1) (d > 0 ? g : l).push(t);
+  }
+  const minor = (x: PieceLetter): boolean => x === 'n' || x === 'b';
+  // a bishop for a knight is no material
+  for (let i = g.length - 1; i >= 0; i -= 1) {
+    if (!minor(g[i])) continue;
+    const j = l.findIndex(minor);
+    if (j >= 0) { g.splice(i, 1); l.splice(j, 1); }
+  }
+  if (g.length === 0) return null;
+  if (l.length === 0) return nameSide(g);
+  const ri = g.indexOf('r');
+  if (l.length === 1 && minor(l[0]) && ri >= 0) {
+    const rest = g.filter((_, i) => i !== ri);
+    return rest.length === 0 ? 'the exchange' : `the exchange and ${nameSide(rest)}`;
+  }
+  const V: Record<PieceLetter, number> = { q: 9, r: 5, b: 3, n: 3, p: 1 } as Record<PieceLetter, number>;
+  const pts = g.reduce((a, x) => a + V[x], 0) - l.reduce((a, x) => a + V[x], 0);
+  if (pts <= 0) return null;
+  return pts === 1 ? "a pawn's worth" : `${pts} pawns' worth`;
+}
+
 /** What a side gains, by piece: its net captures and the pieces it made by
  *  promotion ("a rook, and a new queen" / "a new queen"). Null when there is
  *  nothing to name. */

@@ -1,0 +1,8 @@
+[wins] If …Bf5 Qxf5 …Qxf5, you win their queen on f5 and come out 6 pawns' worth up.
+[route] After …Bf5 Qxf5 …Qxf5 Rbd1 …Nc4, the knight is on c4, where it hits their pawn on a3 and eyes d2 and b2, holes no pawn can cover.
+[plan] Their plan on this board, starting with …Bf5 Qxf5: Be2, Bd3, Bb5 or Ba6.
+[plan] The plan on this board, starting with …Bf5 Qxf5: your knight has a central square to go to: …Nc4, where no pawn of theirs hits it. Put the pieces on central squares first.
+[hits] …Bf5 hits their queen on d3.
+[blocks-line] …Bf5 steps into the diagonal of their queen on d3, so it no longer hits your pawn on h7.
+[verdict] …Bf5 is the engine's own choice here, and you stay winning.
+[best-alone] Nothing else comes close to …Bf5: …Rad8, the next best, is about a pawn worse for you.

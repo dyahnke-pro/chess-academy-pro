@@ -1,11 +1,11 @@
 {
  "video": "6si_sctYAS0",
- "note": "second run (12-16): judged on *.v2 recordings + b17 records",
+ "note": "third run (12-16), judged on *.v3 recordings + builder records",
  "ideas": {
   "0": {
    "ply": 2,
    "verdict": "whole",
-   "note": "names the opening on the move …e6 [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "names the opening on the move …e6 [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 2,
     "computer": "openingAnnouncementForGame",
@@ -16,7 +16,7 @@
   "2": {
    "ply": 4,
    "verdict": "whole",
-   "note": "names Nd2 as the Tarrasch on the board he means; his own habit is a remark [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "names Nd2 as the Tarrasch on the board he means; his own habit is a remark [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 4,
     "computer": "tryLines",
@@ -27,7 +27,7 @@
   "3": {
    "ply": 5,
    "verdict": "whole",
-   "note": "the Nimzowitsch line is the Advance (e5) with Nf3 — the name ties it to the Advance move order [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "the Nimzowitsch line is the Advance (e5) with Nf3 — the name ties it to the Advance move order [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 6,
     "computer": "tryLines",
@@ -38,7 +38,7 @@
   "4": {
    "ply": 5,
    "verdict": "whole",
-   "note": "names e5 as the Advance [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "names e5 as the Advance [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 5,
     "computer": "openingAnnouncementForGame",
@@ -49,7 +49,7 @@
   "5": {
    "ply": 6,
    "verdict": "whole",
-   "note": "…c5 hits the chain at its base (d4) [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "…c5 hits the chain at its base (d4) [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 6,
     "computer": "namedStructureFormed",
@@ -60,7 +60,7 @@
   "6": {
    "ply": 6,
    "verdict": "whole",
-   "note": "c3 is the usual answer and leads into heavy theory [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "c3 is the usual answer and leads into heavy theory [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 6,
     "computer": "openingTheoryFacts",
@@ -71,7 +71,7 @@
   "86": {
    "ply": 6,
    "verdict": "whole",
-   "note": "c3 is the move that keeps a pawn to take back on d4; Nf3 instead gives up the base of the chain [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "c3 is the move that keeps a pawn to take back on d4; Nf3 instead gives up the base of the chain [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 6,
     "computer": "planIdeas",
@@ -82,7 +82,7 @@
   "7": {
    "ply": 7,
    "verdict": "whole",
-   "note": "Nf3 skips c3 and develops instead [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "Nf3 skips c3 and develops instead [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 6,
     "computer": "planIdeas",
@@ -93,7 +93,7 @@
   "8": {
    "ply": 7,
    "verdict": "whole",
-   "note": "Nf3 lets …cxd4 break up the chain at its base [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "Nf3 lets …cxd4 break up the chain at its base [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 7,
     "computer": "planIdeas",
@@ -104,7 +104,7 @@
   "82": {
    "ply": 7,
    "verdict": "whole",
-   "note": "Nf3 leaves the main theory (c3) [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "Nf3 leaves the main theory (c3) [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 7,
     "computer": "openingTheoryFacts",
@@ -115,7 +115,7 @@
   "83": {
    "ply": 7,
    "verdict": "whole",
-   "note": "the line is named for Nimzowitsch on the move Nf3; why it carries his name is history and cannot be checked on a board [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "the line is named for Nimzowitsch on the move Nf3; why it carries his name is history and cannot be checked on a board [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 7,
     "computer": "openingAnnouncementForGame",
@@ -126,29 +126,29 @@
   "159": {
    "ply": 7,
    "verdict": "corrected",
-   "note": "depth 18 after …cxd4: Nxd4 is the engine's top move (-0.02), Bd3 -0.14; his 'not Nxd4' is not borne out, and we say Nxd4 keeps the game level [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v2: kept; the sentence is literally true (Nxd4 and Qxd4 both level, 0.2 apart) but hides that Nxd4 is the engine's top move (d18 checked this run); the gambit sentence on the same board wrongly calls Qxd4 best]",
+   "note": "v3: the v2 sentence is gone; the probe on Nxd4 now says 'Nxd4 is about as good as Bd3, and the game stays about level' — true (d18: Nxd4 -0.02 top, Bd3 -0.14), so his 'not Nxd4' is answered with the true version. [v3: re-judged]",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
-    "text": "Nxd4 is about as good as Qxd4, and the game stays about level.",
+    "text": "Nxd4 is about as good as Bd3, and the game stays about level.",
     "where": "probe"
    }
   },
   "84": {
    "ply": 7,
-   "verdict": "no-why",
-   "note": "Nxd4 is level (depth 18 -0.02, the top move), so the recapture is not a mistake; what we do not say is his point that taking back at once gives up what the line is for (a pawn for fast development) and lets …Nc6 come with gain of time. Owner: the try probe on Nxd4 should compare it with the gambit plan (Bd3) rather than only score it [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v2: still no-why. NB the new gambit sentence on this board ('Bd3 develops instead of taking back … Qxd4 … the engine rates it the best move') is FALSE at d18 (Nxd4 -0.02 best, Bd3 -0.14, Qxd4 -0.22, checked this run): the stored line-board read ranks Qxd4 first; it should name Nxd4 and say what taking back gives up]",
+   "verdict": "whole",
+   "note": "v3: the gambit sentence on the Bd3 probe now carries his point: Bd3 develops instead of taking back, the line is a pawn for quicker development, and it stays level — taking back gives that idea up. The probe version no longer claims Qxd4 is the engine's best (the LINE-BOARD version of this sentence still does, and that clause is false at d18). Nxd4 itself is level (probe: 'about as good as Bd3'), so his idea is about the line's purpose, not a mistake. [v3: re-judged]",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
-    "text": "Nxd4 is about as good as Qxd4, and the game stays about level.",
+    "text": "Bd3 develops instead of taking back on d4: the line leaves you a pawn down for quicker development, and the engine still has the game about level.",
     "where": "probe"
    }
   },
   "85": {
    "ply": 7,
    "verdict": "whole",
-   "note": "after Nxd4 …Nc6 (depth 18 -0.12) Black is fine: the natural, best move with a balanced game [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "after Nxd4 …Nc6 (depth 18 -0.12) Black is fine: the natural, best move with a balanced game [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "evalWords",
@@ -159,7 +159,7 @@
   "87": {
    "ply": 7,
    "verdict": "whole",
-   "note": "the line gives up d4 for time: develop fast [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "the line gives up d4 for time: develop fast [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "situationLesson",
@@ -170,7 +170,7 @@
   "88": {
    "ply": 7,
    "verdict": "whole",
-   "note": "Qxd4 walks into …Nc6 with a gain of time on the queen. Depth 18: Qxd4 -0.22 vs Nxd4 -0.02, so 'no better' holds. NOTE: the probe's verdict row 'Qxd4 is the engine's own choice here' is false at depth 18 (Nxd4 is first) — a shallow read [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "Qxd4 walks into …Nc6 with a gain of time on the queen. Depth 18: Qxd4 -0.22 vs Nxd4 -0.02, so 'no better' holds. NOTE: the probe's verdict row 'Qxd4 is the engine's own choice here' is false at depth 18 (Nxd4 is first) — a shallow read [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
@@ -181,18 +181,18 @@
   "89": {
    "ply": 7,
    "verdict": "whole",
-   "note": "Bd3 is the move of the line: develop and castle, win d4 back later. Depth 18 has Nxd4 -0.02 and Bd3 -0.14, both level, so Bd3 is a right move [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v2: NB the probe on Bd3 also says 'Qxd4 … the engine rates it the best move' — false at d18 (Nxd4 first)]",
+   "note": "v3: the v2 'material down … win it back later' sentence is gone; the gambit sentence on the Bd3 probe gives Bd3 with its reason (develop, a pawn for quicker development, still level). The verdict on the same probe adds 'Bd3 is one of the engine's top moves here, with Nxd4 just as good' (d18 Nxd4 -0.02, Bd3 -0.14). Use the probe, not the line-board copy, which still ends on the false 'Qxd4 … best move'. [v3: re-judged]",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
-    "text": "After Bd3 …Nc6: you are material down, but their pawn on d4 can wait: it is guarded once and hit once, so Nxd4 now loses material. O-O, Re1 and c3 come first and add an attacker; win it back later.",
+    "text": "Bd3 develops instead of taking back on d4: the line leaves you a pawn down for quicker development, and the engine still has the game about level.",
     "where": "probe"
    }
   },
   "90": {
    "ply": null,
    "verdict": "whole",
-   "note": "e5 clamps Black's development; the queenside/kingside split is his picture of the same fact [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "e5 clamps Black's development; the queenside/kingside split is his picture of the same fact [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "squareReads",
@@ -203,7 +203,7 @@
   "91": {
    "ply": null,
    "verdict": "whole",
-   "note": "exactly f6 from the knight and d6 from the bishop [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "exactly f6 from the knight and d6 from the bishop [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "squareReads",
@@ -214,7 +214,7 @@
   "92": {
    "ply": null,
    "verdict": "whole",
-   "note": "…Nc6 is met by castling, with the reason [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "…Nc6 is met by castling, with the reason [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
@@ -225,7 +225,7 @@
   "93": {
    "ply": null,
    "verdict": "whole",
-   "note": "after castling Black is behind in development [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "after castling Black is behind in development [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "planIdeas",
@@ -236,7 +236,7 @@
   "94": {
    "ply": null,
    "verdict": "whole",
-   "note": "after …Bc5 the pawn is won back later, not at once, with the count [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "after …Bc5 the pawn is won back later, not at once, with the count [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "planIdeas",
@@ -247,7 +247,7 @@
   "95": {
    "ply": null,
    "verdict": "whole",
-   "note": "the knight route d2-b3, aimed at d4 [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "the knight route d2-b3, aimed at d4 [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
@@ -258,7 +258,7 @@
   "96": {
    "ply": null,
    "verdict": "whole",
-   "note": "on b3 the knight hits d4 and gets out of the c1 bishop's way [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "on b3 the knight hits d4 and gets out of the c1 bishop's way [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 8,
     "computer": "tryLines",
@@ -268,23 +268,23 @@
   },
   "97": {
    "ply": null,
-   "verdict": "no-why",
-   "coach": {
-    "ply": null,
-    "computer": "planIdeas",
-    "text": "If they castle short, your bishop on d3 is already aimed at h7. With your knight on f3 one jump from g5 and the queen behind it, that is the Greek gift setup.",
-    "where": "line board rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5 Bd3"
-   },
-   "note": "he is right (d18: …O-O Bxh7+ Kxh7 Ng5+ Kg6 Qg4 about +3.5); the Greek-gift setup is computed on his board, but the verdict that castling loses is priced wrong: the probe's '…O-O is a real mistake … about two pawns worse' rests on a depth-12 fan and undersells a ~3.8-pawn drop (builder 16: blocked on depth). Needs a deeper try read for …O-O"
-  },
-  "98": {
-   "ply": null,
-   "verdict": "no-why",
-   "note": "the fact (…Bd7 is a sound move, -0.28 at depth 18) is said; the reason — it keeps the king in the centre and so out of the Greek gift — is not. Owner: the try computer should say a non-castling move dodges the Bxh7+ shot it would allow [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "verdict": "whole",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
-    "text": "…Bd7 is about as good as …h6, and the game stays about level.",
+    "text": "…O-O is a real mistake: the engine prefers …f6. The answer is Bxh7+, and the engine rates …O-O far worse.",
+    "where": "probe"
+   },
+   "note": "v3: the 'about two pawns worse' price is gone; the verdict now says …O-O is a real mistake, the answer is Bxh7+, and it is far worse — true (d18 on his board: …f6 +0.37 is best; v2 measured …O-O Bxh7+ Kxh7 Ng5+ Kg6 Qg4 about +3.5). Ng5+ and Qg4 are in the probe's plan lines. NB the same probe's 'If …O-O Bxh7+ …Kxh7, they win your bishop on h7 and come out 2 pawns' worth up' is misleading (the material count after taking the bishop, in a losing line). [v3: re-judged]"
+  },
+  "98": {
+   "ply": null,
+   "verdict": "whole",
+   "note": "v3 new castle-waits sentence: …Bd7 keeps the king in the centre because castling would still run into Bxh7+. Checked d18: …Bd7 a4 …O-O Bxh7+ is +3.5 for White, while …Bd7 a4 …a6 is level (-0.16). His fact and reason in one sentence. [v3: re-judged]",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "…Bd7 keeps their king in the centre for now: castling would still run into Bxh7+.",
     "where": "probe"
    }
   },
@@ -297,12 +297,12 @@
     "text": "…Ng6 steps into the diagonal of your bishop on d3, so it no longer hits their pawn on h7.",
     "where": "probe"
    },
-   "note": "the knight on g6 blocks the bishop's way to h7 (new blocks-line try claim); …Ng6 rated playable, level"
+   "note": "the knight on g6 blocks the bishop's way to h7 (new blocks-line try claim); …Ng6 rated playable, level [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "100": {
    "ply": null,
    "verdict": "whole",
-   "note": "after Bxg6 …hxg6 the d4 pawn is won back [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "after Bxg6 …hxg6 the d4 pawn is won back [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "planIdeas",
@@ -313,7 +313,7 @@
   "101": {
    "ply": null,
    "verdict": "whole",
-   "note": "h3 takes away the h2 target (what …Qh4 would hit) so the knight can go to d4; the edge is in '…O-O is about as good as …Bd7, and you stay a little better' on the same board [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "h3 takes away the h2 target (what …Qh4 would hit) so the knight can go to d4; the edge is in '…O-O is about as good as …Bd7, and you stay a little better' on the same board [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "squareReads",
@@ -324,7 +324,7 @@
   "102": {
    "ply": null,
    "verdict": "whole",
-   "note": "White takes back on d4 and Black keeps the bad French bishop; the c3 detail is not said [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "White takes back on d4 and Black keeps the bad French bishop; the c3 detail is not said [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "tryLines",
@@ -335,7 +335,7 @@
   "103": {
    "ply": null,
    "verdict": "whole",
-   "note": "the core idea: develop fast [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "the core idea: develop fast [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "situationLesson",
@@ -352,12 +352,12 @@
     "text": "Your pawn on e5 takes d6 from their bishop on f8 and f6 from their knight on g8: it clamps their development. That makes it the pawn you have to hold: their knight on c6 hits it, and your pawn on d4 and your knight on f3 guard it.",
     "where": "ply 8"
    },
-   "note": "e5 is the clamp on their development, so it is the pawn to hold (general idea; fires on the game boards from ply 8)"
+   "note": "e5 is the clamp on their development, so it is the pawn to hold (general idea; fires on the game boards from ply 8) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "105": {
    "ply": null,
    "verdict": "whole",
-   "note": "…f6 is the break that goes after e5 [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "…f6 is the break that goes after e5 [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "pawnBreak",
@@ -368,7 +368,7 @@
   "106": {
    "ply": null,
    "verdict": "whole",
-   "note": "Bb5 is the strong answer to …f6 [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "Bb5 is the strong answer to …f6 [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "planIdeas",
@@ -385,7 +385,7 @@
     "text": "Bb5 pins their knight on c6 to their king on e8, so after …fxe5 Nxe5 the knight cannot take back on e5.",
     "where": "line board r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6 f6"
    },
-   "note": "why …f6 changes Bb5: with the c6 knight pinned, …fxe5 Nxe5 cannot be answered by …Nxe5; the earlier 'Bb5 is no threat' (ply 8) gives the before"
+   "note": "why …f6 changes Bb5: with the c6 knight pinned, …fxe5 Nxe5 cannot be answered by …Nxe5; the earlier 'Bb5 is no threat' (ply 8) gives the before [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "109": {
    "ply": null,
@@ -396,12 +396,12 @@
     "text": "Bb5 pins their knight on c6 to their king on e8, so after …fxe5 Nxe5 the knight cannot take back on e5.",
     "where": "line board r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6 f6"
    },
-   "note": "the pin's job is now said: with c6 pinned, …fxe5 Nxe5 cannot be met by …Nxe5, so …fxe5 loses its sting (d18 Bb5 …fxe5 Nxe5 +1.67)"
+   "note": "the pin's job is now said: with c6 pinned, …fxe5 Nxe5 cannot be met by …Nxe5, so …fxe5 loses its sting (d18 Bb5 …fxe5 Nxe5 +1.67) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "108": {
    "ply": null,
    "verdict": "whole",
-   "note": "both threats named [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "both threats named [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "purposeIdeas",
@@ -412,7 +412,7 @@
   "9": {
    "ply": 8,
    "verdict": "whole",
-   "note": "Bd3 ignores the pressure on d4 and develops, paying the pawn for time [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "Bd3 ignores the pressure on d4 and develops, paying the pawn for time [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 8,
     "computer": "planIdeas",
@@ -429,7 +429,7 @@
     "text": "Bb5 pins their knight on c6 to their king, but that is no threat: the pawn on b7 guards it, and …Bd7 can step in to block the pin. The engine prefers c3.",
     "where": "ply 8"
    },
-   "note": "Bb5 threatens nothing — b7 guards c6 and …Bd7 blocks — and the engine prefers c3 (d18 Bb5 -0.36 vs c3 +0.34); reworded from v1, same idea"
+   "note": "Bb5 threatens nothing — b7 guards c6 and …Bd7 blocks — and the engine prefers c3 (d18 Bb5 -0.36 vs c3 +0.34); reworded from v1, same idea [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "11": {
    "ply": 8,
@@ -440,7 +440,7 @@
     "text": "Bb5 does not hang your bishop on b5: …Qa5+ hits it with check, but Nc3 blocks the check and guards the bishop.",
     "where": "ply 8"
    },
-   "note": "fork-answered try read: …Qa5+ hits b5 with check, Nc3 blocks and guards it (d18 …Qa5+ Nc3 -0.16)"
+   "note": "fork-answered try read: …Qa5+ hits b5 with check, Nc3 blocks and guards it (d18 …Qa5+ Nc3 -0.16) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "12": {
    "ply": 8,
@@ -451,7 +451,7 @@
     "text": "Bb5 pins their knight on c6 to their king, but that is no threat: the pawn on b7 guards it, and …Bd7 can step in to block the pin. The engine prefers c3.",
     "where": "ply 8"
    },
-   "note": "now carries his reason: …Bd7 steps in to block the pin (builder 14 pinBlock)"
+   "note": "now carries his reason: …Bd7 steps in to block the pin (builder 14 pinBlock) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "13": {
    "ply": 9,
@@ -462,12 +462,12 @@
     "text": "You go Bd3, which aims at their pawn on h7. Your centre pawns on d4 and e5 stand on dark squares, so they never block this light-squared bishop: d3 is its square in this structure, behind your pawn on d4.",
     "where": "ply 9"
    },
-   "note": "now says why d3: the chain d4/e5 on dark squares never blocks the light bishop, and d3 sits behind d4 (builder 14 bishopPastChain)"
+   "note": "now says why d3: the chain d4/e5 on dark squares never blocks the light bishop, and d3 sits behind d4 (builder 14 bishopPastChain) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "14": {
    "ply": 9,
    "verdict": "whole",
-   "note": "the Greek gift is ready if they castle short [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "the Greek gift is ready if they castle short [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 9,
     "computer": "planIdeas",
@@ -478,7 +478,7 @@
   "15": {
    "ply": 10,
    "verdict": "whole",
-   "note": "…c4 kicks the bishop and gains time [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "…c4 kicks the bishop and gains time [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 10,
     "computer": "computeMoveFundamentals",
@@ -489,7 +489,7 @@
   "16": {
    "ply": 11,
    "verdict": "whole",
-   "note": "the bishop steps out of the pawn's reach [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "the bishop steps out of the pawn's reach [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 11,
     "computer": "computeMoveFundamentals",
@@ -500,7 +500,7 @@
   "17": {
    "ply": 11,
    "verdict": "whole",
-   "note": "what drawing out …c4 bought: the pressure on d4 is gone and c4 is fixed [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "what drawing out …c4 bought: the pressure on d4 is gone and c4 is fixed [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 11,
     "computer": "planIdeas",
@@ -511,7 +511,7 @@
   "18": {
    "ply": 11,
    "verdict": "whole",
-   "note": "closed centre, so a move spent twice on one piece costs little [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "closed centre, so a move spent twice on one piece costs little [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 11,
     "computer": "situationLesson",
@@ -522,7 +522,7 @@
   "111": {
    "ply": 11,
    "verdict": "corrected",
-   "note": "depth 18 after …c4 Be2: White +0.39/+0.50 — a small edge, about the half pawn …c4 cost, not a sizeable one. We say what …c4 cost [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "depth 18 after …c4 Be2: White +0.39/+0.50 — a small edge, about the half pawn …c4 cost, not a sizeable one. We say what …c4 cost [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 10,
     "computer": "habitMoments",
@@ -533,7 +533,7 @@
   "19": {
    "ply": 12,
    "verdict": "whole",
-   "note": "with the pawn on c4 nothing hits d4: the chain is safe [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "with the pawn on c4 nothing hits d4: the chain is safe [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 11,
     "computer": "planIdeas",
@@ -543,19 +543,19 @@
   },
   "20": {
    "ply": 12,
-   "verdict": "whole",
+   "verdict": "no-why",
    "coach": {
     "ply": 12,
     "computer": "planIdeas",
-    "text": "Your pawn chain on d4 and e5 needs nothing now: no pawn of theirs hits it, and each pawn is guarded at least as often as it is hit. So next comes development: O-O, the king to safety and a rook toward the centre.",
+    "text": "Next comes development: O-O, the king to safety and a rook toward the centre.",
     "where": "ply 12"
    },
-   "note": "now gives his link: nothing hits the chain and each pawn is guarded enough, so development comes next (builder 14 chainHeld)"
+   "note": "REGRESSION v2 whole -> v3 no-why: the v2 sentence that joined the chain read to the development plan ('… so next comes development') is gone. v3 splits it: 'Your pawn chain on d4 and e5 needs nothing now: …' and this separate 'Next comes development …' sentence, with the named-structure sentence in between in the turn. The fact is said; his link (nothing hits the chain, SO White can develop) is not in one sentence. Owner: planIdeas chainHeld should again lead into the development sentence. [v3: re-judged]"
   },
   "22": {
    "ply": 12,
    "verdict": "whole",
-   "note": "the queenside pawns run ahead with nothing behind them: overextended [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "the queenside pawns run ahead with nothing behind them: overextended [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 12,
     "computer": "squareReads",
@@ -566,7 +566,7 @@
   "23": {
    "ply": 12,
    "verdict": "whole",
-   "note": "break the chain with White's own pawns [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "break the chain with White's own pawns [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 12,
     "computer": "planIdeas",
@@ -577,18 +577,18 @@
   "112": {
    "ply": 12,
    "verdict": "corrected",
-   "note": "depth 18 has …b5 at the top (+0.39, …a6 +0.50): not an inaccuracy. We say it is no mistake [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "v3 reworded: 'b5 is no mistake — it adds a second guard to their pawn on c4, and it is a hair from Nge7 …'. Depth 18 has …b5 at the top (+0.39), so his 'inaccuracy' is wrong and we say the true version, now with its reason. [v3: re-judged]",
    "coach": {
     "ply": 12,
     "computer": "habitMoments",
-    "text": "b5 is no mistake — it is a hair from Nge7, the engine's choice. A level game does not mean someone went wrong: the position is simply balanced.",
+    "text": "b5 is no mistake — it adds a second guard to their pawn on c4, and it is a hair from Nge7, the engine's choice. A level game does not mean someone went wrong: the position is simply balanced.",
     "where": "ply 12"
    }
   },
   "119": {
    "ply": null,
    "verdict": "whole",
-   "note": "b3 is met by …c3 and the b1 knight is buried; the probe verdict on the same try adds that b3 costs about a pawn and a half. That …b4 makes a4 pointless is not said [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "b3 is met by …c3 and the b1 knight is buried; the probe verdict on the same try adds that b3 costs about a pawn and a half. That …b4 makes a4 pointless is not said [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
@@ -599,7 +599,7 @@
   "163": {
    "ply": null,
    "verdict": "no-why",
-   "note": "…b3 locking the queenside is said; his conclusion (less bad than the …c3 version, but White's queenside play has come to nothing) is not. NOTE: the same board computes 'This game is the Nimzo-Larsen Attack.' — a false opening name on a line board (openingAnnouncementForGame reads the b3 pawn as White's) [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "v3: unchanged sentence; the false 'Nimzo-Larsen Attack' name is gone from this line board. His conclusion (less bad than the …c3 version, and White's queenside play has come to nothing) is still not said. Not false: d18 after …b3 is -0.23 (level), so White got nothing there. Owner: a standing/plan sentence on this line board saying the queenside is closed and the game level. [v3: re-judged]",
    "coach": {
     "ply": null,
     "computer": "computeMoveFundamentals",
@@ -610,7 +610,7 @@
   "133": {
    "ply": 12,
    "verdict": "whole",
-   "note": "applied to this chain: it is weak because nothing guards it, not because of its size [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "applied to this chain: it is weak because nothing guards it, not because of its size [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 12,
     "computer": "squareReads",
@@ -621,7 +621,7 @@
   "153": {
    "ply": 12,
    "verdict": "no-why",
-   "note": "the break is said with the file it opens, not that it leaves Black a set of weak pawns to attack. Owner: pawnBreak should read the structure after the exchanges (isolated / backward pawns left) [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "v3: unchanged. The break is said with the file it opens; the weaknesses it leaves are said only on the next board (ply 14, 'after …dxc4 takes back, their pawn on c4 has no pawn left that can guard it, so it becomes a target') and at ply 22 (a7, c4 isolated). His claim is not false: in the game the exchanges did leave Black isolated a7 and c4. Owner: pawnBreak should name the pawn left without a pawn guard after the exchange. [v3: re-judged]",
    "coach": {
     "ply": 13,
     "computer": "pawnBreak",
@@ -632,7 +632,7 @@
   "24": {
    "ply": 13,
    "verdict": "whole",
-   "note": "b3 and a4 hit c4 and b5 [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "b3 and a4 hit c4 and b5 [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 12,
     "computer": "planIdeas",
@@ -643,7 +643,7 @@
   "25": {
    "ply": 13,
    "verdict": "whole",
-   "note": "b3 presses c4 [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "b3 presses c4 [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 13,
     "computer": "purposeIdeas",
@@ -654,7 +654,7 @@
   "26": {
    "ply": 13,
    "verdict": "whole",
-   "note": "the follow-up a4 against b5 [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "the follow-up a4 against b5 [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 13,
     "computer": "planIdeas",
@@ -671,7 +671,7 @@
     "text": "…Bb7 guards their rook on a8, which nothing guarded before. That is what lets …a6 back their pawn on b5 against a4: after axb5 …axb5, Rxa8 is taken back.",
     "where": "probe"
    },
-   "note": "the mechanism is now said (…Bb7 would make …a6 hold b5 against a4), but no sentence draws his conclusion that a4 must therefore come before …Bb7. Owner: moveOrder on a4 — 'a4 before …Bb7/…Bd7 guards a8'"
+   "note": "v3: unchanged. Mechanism said (…Bb7 would make …a6 hold b5 against a4); no sentence draws 'so a4 must come before …Bb7/…Bd7'. Owner: moveOrder on a4. [v3: re-judged]"
   },
   "32": {
    "ply": 13,
@@ -682,7 +682,7 @@
     "text": "…Bb7 guards their rook on a8, which nothing guarded before. That is what lets …a6 back their pawn on b5 against a4: after axb5 …axb5, Rxa8 is taken back.",
     "where": "probe"
    },
-   "note": "the new-guard try names the purpose: …Bb7 covers a8 so …a6 can back b5 (after axb5 …axb5 Rxa8 is taken back)"
+   "note": "the new-guard try names the purpose: …Bb7 covers a8 so …a6 can back b5 (after axb5 …axb5 Rxa8 is taken back) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "115": {
    "ply": 13,
@@ -693,12 +693,12 @@
     "text": "…Bd7 clears the line, so their queen on d8 now guards their rook on a8. That is what lets …a6 back their pawn on b5 against a4: after axb5 …axb5, Rxa8 is taken back.",
     "where": "probe"
    },
-   "note": "his reason is now inside the …Bd7 sentence: a8 guarded, so after a4 …a6 the chain holds; habitMoments separately says …Bd7 is the only move keeping the score"
+   "note": "his reason is now inside the …Bd7 sentence: a8 guarded, so after a4 …a6 the chain holds; habitMoments separately says …Bd7 is the only move keeping the score [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "156": {
    "ply": 13,
    "verdict": "no-why",
-   "note": "the probes rate …Bd7 level and …Bb7 'a little below …a6', so the engine order is there, but no sentence compares the two bishops or says …Bd7 is more central. Owner: compare row between his two tries [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "v3: unchanged. Engine order there (…Bd7 level, …Bb7 'a little below …a6'); no sentence compares the bishops or says …Bd7 is more central. Owner: a compare row between his two tries. [v3: re-judged]",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
@@ -709,7 +709,7 @@
   "117": {
    "ply": null,
    "verdict": "no-why",
-   "note": "one of his three reasons for h4-h5 (keep the knight off g6) is said; the dark-square holes and preparing g4 against a knight on f5 are not, and 'White is better' is level per the probe ('h4 is about as good as O-O') [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "v3: unchanged on his board: only 'h5 takes g6 from their knight'. New on the later h5 line board (#162): 'g4 hits their knight on f5 and drives it back to h6 (…Nh6): your knight on f3 and your rook on h1 cover h4, so the knight cannot use it' — his g4 reason, but on another board and not tied to h4–h5. Dark-square holes after h5–h6 still not said. [v3: re-judged]",
    "coach": {
     "ply": null,
     "computer": "tryLines(probe)",
@@ -726,7 +726,7 @@
     "text": "A good plan: …Nge7 and then …Nf5, the route for their knight.",
     "where": "ply 13"
    },
-   "note": "…Ne7-f5 named as their knight route (general idea; fires on plies 11–13)"
+   "note": "…Ne7-f5 named as their knight route (general idea; fires on plies 11–13) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "148": {
    "ply": null,
@@ -737,12 +737,18 @@
     "text": "g4 hits their knight on f5 and drives it back to h6 (…Nh6): your knight on f3 and your rook on h1 cover h4, so the knight cannot use it.",
     "where": "line board r2qkb1r/p2bnppp/2n1p3/1p1pP2P/2pP4/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 9 Nf5"
    },
-   "note": "g4 against a knight on f5 is a computed resource; on the h5 board it also says why it works (h4 covered)"
+   "note": "g4 against a knight on f5 is a computed resource; on the h5 board it also says why it works (h4 covered) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "118": {
    "ply": null,
-   "verdict": "missing",
-   "note": "depth 18 on the map board (…Bd7 c3 …Nge7 O-O …Nf5 g4): …Nh4 is the engine's first reply (+0.26), so he is right that …Nh4 is the answer; our try probe instead says g4 is met by …Nfe7. Nothing mentions …Nh4, the trade on h4 or the holes it leaves. Owner: the g4 try probe should follow the engine's top reply [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "verdict": "no-why",
+   "note": "UPGRADE missing -> no-why: the g4 probe now follows the engine's reply …Nh4 (d18 first reply per v2) and says the knight eyes g2, a hole no pawn can cover; also 'g4 hits their knight on f5, but …Nh4 steps it to h4'. Not said: after the trade on h4 the kingside is full of holes and the g4 pawn becomes a target for …h5. NB the same probe's 'If g4 …Nh4 Nxh4 …Qxh4, they win back your knight on h4' reads oddly for an even trade. [v3: re-judged]",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines(probe)",
+    "text": "After g4 …Nh4, the knight is on h4, where it hits your knight on f3 and eyes g2, a hole no pawn can cover.",
+    "where": "probe"
+   }
   },
   "162": {
    "ply": null,
@@ -753,7 +759,7 @@
     "text": "g4 hits their knight on f5 and drives it back to h6 (…Nh6): your knight on f3 and your rook on h1 cover h4, so the knight cannot use it.",
     "where": "line board r2qkb1r/p2bnppp/2n1p3/1p1pP2P/2pP4/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 9 Nf5"
    },
-   "note": "his idea in full on the corrected board (h-pawn on h5): g4 drives the f5 knight back because Nf3 and Rh1 cover h4 (builder 14; d18 …Nh6 -0.16)"
+   "note": "his idea in full on the corrected board (h-pawn on h5): g4 drives the f5 knight back because Nf3 and Rh1 cover h4 (builder 14; d18 …Nh6 -0.16) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "116": {
    "ply": null,
@@ -764,12 +770,12 @@
     "text": "…Bd7 clears the line, so their queen on d8 now guards their rook on a8. That is what lets …a6 back their pawn on b5 against a4: after axb5 …axb5, Rxa8 is taken back.",
     "where": "probe"
    },
-   "note": "his point in full: after …Bd7 the queen sees a8, so after a4 …a6 axb5 …axb5 the rook is guarded (probe on axb5 on his board also: 'If axb5 …axb5 Rxa8 …Qxa8, they win back your rook on a8.')"
+   "note": "his point in full: after …Bd7 the queen sees a8, so after a4 …a6 axb5 …axb5 the rook is guarded (probe on axb5 on his board also: 'If axb5 …axb5 Rxa8 …Qxa8, they win back your rook on a8.') [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "120": {
    "ply": 13,
    "verdict": "whole",
-   "note": "b3 first so …b4 cannot come [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "b3 first so …b4 cannot come [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 13,
     "computer": "moveOrder",
@@ -780,7 +786,7 @@
   "132": {
    "ply": 13,
    "verdict": "whole",
-   "note": "b3 then a4 against the chain [v2: unchanged; coach text found word for word in the v2 recording at the same place]",
+   "note": "b3 then a4 against the chain [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
    "coach": {
     "ply": 12,
     "computer": "planIdeas",
@@ -797,7 +803,7 @@
     "text": "…Bd7 clears the line, so their queen on d8 now guards their rook on a8. That is what lets …a6 back their pawn on b5 against a4: after axb5 …axb5, Rxa8 is taken back.",
     "where": "probe"
    },
-   "note": "guard of a8 now joined to its purpose: …a6 can back b5 against a4"
+   "note": "guard of a8 now joined to its purpose: …a6 can back b5 against a4 [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "1": {
    "ply": 4,
@@ -809,11 +815,11 @@
    "verdict": "no-why",
    "coach": {
     "ply": 12,
-    "computer": "moveJob",
-    "text": "Their b5 adds a second guard to their pawn on c4, which your light-squared bishop attacks.",
+    "computer": "habitMoments",
+    "text": "b5 is no mistake — it adds a second guard to their pawn on c4, and it is a hair from Nge7, the engine's choice. A level game does not mean someone went wrong: the position is simply balanced.",
     "where": "ply 12"
    },
-   "note": "his reasons are each computed (this second guard on c4; 'grabs space on the queenside' in computeMoveFundamentals) and the verdict separately ('…b5 is about as good as …Nge7'), but no sentence joins 'a decent move' to its reasons. Owner: the move-verdict sentence should carry the move's own job"
+   "note": "v3: the verdict now joins 'no mistake' to one of his two reasons (second guard on c4). His other reason, queenside space, is still only in a separate fundamentals sentence ('They go b5, which grabs space on the queenside …'). Partial = no-why. Owner: the habitMoments verdict should carry the move's space job too. [v3: re-judged]"
   },
   "69": {
    "ply": 29,
@@ -827,14 +833,14 @@
   },
   "110": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "verdict",
-    "text": "…f6 is one of the engine's top moves here, with …Bd7 just as good, and the game stays about level.",
+    "computer": "tryLines(probe)",
+    "text": "The plan on this board, starting with …f6: their …f6 is a sound move, but it changes the plan: their pawn on e6 has no pawn left that can guard it, so it is a new target, next to d4. It is also the pawn in front of their king on e8.",
     "where": "probe"
    },
-   "note": "'with exact play Black gets away with it' is computed (…f6 level, among the top moves); why it is risky is a separate sentence on the same probe ('their …f6 changes the plan: their pawn on e6 has no pawn left that can guard it, so it is a new target … the pawn in front of their king'), not joined. Owner: the try verdict should carry the cost it accepts when a sound move leaves a new weakness"
+   "note": "v3 joined: '…f6 is a sound move, but it changes the plan: their pawn on e6 has no pawn left that can guard it, so it is a new target … the pawn in front of their king' — Black gets away with it (sound) and what it costs, in one sentence. Verdict on the same probe: one of the engine's top moves. [v3: re-judged]"
   },
   "139": {
    "ply": null,
@@ -845,7 +851,7 @@
     "text": "…Bd7 is one of the engine's top moves here, with …Rh5 just as good, and the game stays about level.",
     "where": "line board r1bqk2r/pp3pp1/1bn1p1p1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 w kq - 0 11 h3"
    },
-   "note": "several Black moves keep it level on his board (…Bd7, …Rh5; …f6/…O-O 'about as good', a little better for White); 'real substance' is his remark, not a board fact"
+   "note": "several Black moves keep it level on his board (…Bd7, …Rh5; …f6/…O-O 'about as good', a little better for White); 'real substance' is his remark, not a board fact [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "140": {
    "ply": 4,
@@ -861,7 +867,7 @@
     "text": "e5 is a fully respected master line: 11% of master games here choose it, the other road beside the main move Nc3 (51%).",
     "where": "ply 5"
    },
-   "note": "the Advance is a respected master line (11%); the level engine read is said beside it ('Nc3, Nd2, e5 and exd5 are all sound here … within half a pawn'). v1 left this row without a coach text"
+   "note": "the Advance is a respected master line (11%); the level engine read is said beside it ('Nc3, Nd2, e5 and exd5 are all sound here … within half a pawn'). v1 left this row without a coach text [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "142": {
    "ply": 33,
@@ -877,7 +883,7 @@
     "text": "There is a forced mate in 3 here. See the whole line in your head, every check and every reply, before you play the first move.",
     "where": "ply 35"
    },
-   "note": "the habit (see the whole mating line before the first move) with the mate in 3; the line itself is computed on ply 34: 'dxc6+ …Kc7 Bf4+ …Bd6 Qxd6# is mate in 3.'"
+   "note": "the habit (see the whole mating line before the first move) with the mate in 3; the line itself is computed on ply 34: 'dxc6+ …Kc7 Bf4+ …Bd6 Qxd6# is mate in 3.' [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "144": {
    "ply": null,
@@ -908,7 +914,7 @@
     "text": "c4 comes up in practice: club players (1600–2000) choose it in about 1 game in 23 here, while masters play it in only 2% of theirs. You will meet it, so it pays to know the answer.",
     "where": "ply 10"
    },
-   "note": "club players do meet …c4 (about 1 game in 23 at 1600–2000, masters 2%), so it is worth knowing — builder 17 club-share fact"
+   "note": "club players do meet …c4 (about 1 game in 23 at 1600–2000, masters 2%), so it is worth knowing — builder 17 club-share fact [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "158": {
    "ply": 5,
@@ -949,7 +955,7 @@
     "text": "A pawn break: a4 attacks their pawn on b5, the base of the pawn chain. If they take, a file opens on the queenside for your rooks whichever way you take back: the b-file after bxa4 or the a-file after Rxa4. The pieces join the attack, not just the pawns. Your pawn on b3 already hits their pawn on c4, which the pawn on b5 holds: with a4 both pawns of the chain are hit, and two pawn levers like these take a chain apart.",
     "where": "ply 15"
    },
-   "note": "b3 + a4 as two levers that take the chain apart — now said in the a4 pawn-break sentence"
+   "note": "b3 + a4 as two levers that take the chain apart — now said in the a4 pawn-break sentence [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "28": {
    "ply": 15,
@@ -960,7 +966,7 @@
     "text": "O-O is playable, a little below a4, and you stay a little better.",
     "where": "ply 15"
    },
-   "note": "castling possible, a4 first. NB the same board also computes depthClauses 'The choice hardly mattered here: a4, c3 and O-O are about equally good.' which is FALSE at d18 (a4 +1.41, c3 +0.81, O-O +0.77) and must stay silent / be fixed. [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "castling possible, a4 first. NB the same board also computes depthClauses 'The choice hardly mattered here: a4, c3 and O-O are about equally good.' which is FALSE at d18 (a4 +1.41, c3 +0.81, O-O +0.77) and must stay silent / be fixed. [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "29": {
    "ply": 15,
@@ -971,7 +977,7 @@
     "text": "Their queenside is under fire: your pawn on a4, pawn on b3 and bishop on e2 hit their pawns on b5 and c4.",
     "where": "ply 15"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "30": {
    "ply": 15,
@@ -982,7 +988,7 @@
     "text": "If …a6 axb5, taking back with …axb5 drops their rook on a8 to Rxa8.",
     "where": "probe"
    },
-   "note": "…a6 cannot hold b5: after axb5 …axb5 the a8 rook falls to Rxa8 (now on the …a6 probe; no longer on the ply 15 game walk)"
+   "note": "…a6 cannot hold b5: after axb5 …axb5 the a8 rook falls to Rxa8 (now on the …a6 probe; no longer on the ply 15 game walk) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "33": {
    "ply": 15,
@@ -993,7 +999,7 @@
     "text": "If …a6, axb5, and taking back with …axb5 leaves their rook on a8 to Rxa8.",
     "where": "ply 15"
    },
-   "note": "a4 works because the a8 rook is loose: …a6 cannot hold b5. The 'very strong' half rides on 'O-O is playable, a little below a4'. [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "a4 works because the a8 rook is loose: …a6 cannot hold b5. The 'very strong' half rides on 'O-O is playable, a little below a4'. [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "34": {
    "ply": 16,
@@ -1004,7 +1010,7 @@
     "text": "They play Ba6 — it adds a second guard to their pawn on b5, which your a-pawn attacks.",
     "where": "ply 16"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "35": {
    "ply": 16,
@@ -1015,7 +1021,7 @@
     "text": "axb5 is a pawn break at the base of their pawn chain, and it half-opens the a-file for your rook already on it. Their pawn on b5 had only pieces to guard it, the bishop on a6 and the queen on b6, and pieces hold a pawn chain badly: whichever takes back, your pawn on b3 still takes their pawn on c4, the head of the chain.",
     "where": "ply 17"
    },
-   "note": "his reason is now in the axb5 pawn-break sentence: b5 was held only by pieces (…Ba6, …Qb6), pieces hold a chain badly, and b3xc4 still comes whichever takes back"
+   "note": "his reason is now in the axb5 pawn-break sentence: b5 was held only by pieces (…Ba6, …Qb6), pieces hold a chain badly, and b3xc4 still comes whichever takes back [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "36": {
    "ply": 17,
@@ -1026,7 +1032,7 @@
     "text": "axb5 is a pawn break at the base of their pawn chain, and it half-opens the a-file for your rook already on it. Their pawn on b5 had only pieces to guard it, the bishop on a6 and the queen on b6, and pieces hold a pawn chain badly: whichever takes back, your pawn on b3 still takes their pawn on c4, the head of the chain.",
     "where": "ply 17"
    },
-   "note": "start at the base: axb5 named as the break at the chain's base (sentence extended since v1)"
+   "note": "start at the base: axb5 named as the break at the chain's base (sentence extended since v1) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "37": {
    "ply": 17,
@@ -1037,7 +1043,7 @@
     "text": "axb5 first: it removes their pawn on b5, the piece that would meet bxc4 with …bxc4.",
     "where": "ply 17"
    },
-   "note": "b5 is what holds c4 (the chain) together [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "b5 is what holds c4 (the chain) together [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "38": {
    "ply": 19,
@@ -1048,7 +1054,7 @@
     "text": "The plan on this board, starting with bxc4 …dxc4: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it.",
     "where": "ply 19"
    },
-   "note": "bxc4 leaves a lone c4 pawn no pawn can guard: a target to surround"
+   "note": "bxc4 leaves a lone c4 pawn no pawn can guard: a target to surround [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "39": {
    "ply": 19,
@@ -1059,7 +1065,7 @@
     "text": "O-O is a real mistake: the engine prefers bxc4.",
     "where": "ply 19"
    },
-   "note": "he says castling is possible; per the engine O-O is a real mistake (next best Na3 already gives up ~1.5). [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "he says castling is possible; per the engine O-O is a real mistake (next best Na3 already gives up ~1.5). [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "40": {
    "ply": 19,
@@ -1070,7 +1076,7 @@
     "text": "The plan on this board, starting with bxc4 …dxc4: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it.",
     "where": "ply 19"
    },
-   "note": "after the trades c4 has no pawn guard: a big weakness/target"
+   "note": "after the trades c4 has no pawn guard: a big weakness/target [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "41": {
    "ply": 22,
@@ -1081,7 +1087,7 @@
     "text": "Five of your weak spots are in their reach. The worst is the pawn on d4, already hit by their queen on b6 and knight on c6. Six of their weak spots are in your reach. The worst is the isolated pawn on c4.",
     "where": "ply 22"
    },
-   "note": "the isolated c4 pawn named as their worst weakness [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "the isolated c4 pawn named as their worst weakness [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "42": {
    "ply": 22,
@@ -1092,7 +1098,7 @@
     "text": "Finish development before going after their pawn on c4: O-O, then Nbd2 first. While your king is still on e1 and your pawn on d4 has no pawn to guard it, you cannot go after c4 at full strength.",
     "where": "ply 22"
    },
-   "note": "order now carries his reason: king still on e1 and d4 not yet firmed up, so c4 cannot be gone after at full strength"
+   "note": "order now carries his reason: king still on e1 and d4 not yet firmed up, so c4 cannot be gone after at full strength [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "43": {
    "ply": 22,
@@ -1103,7 +1109,7 @@
     "text": "Your pawn on d4 has no pawn guarding it, and their pieces hit it twice. A pawn is the steadiest guard: c3 gives it one.",
     "where": "ply 23"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "44": {
    "ply": 22,
@@ -1114,7 +1120,7 @@
     "text": "After O-O …Nge7 Nbd2, the knight is on d2, where it hits their pawn on c4.",
     "where": "ply 23"
    },
-   "note": "the b1 knight goes to d2 to hit c4. 'Not c3' (the square is for the pawn) is only implied (line board c3: 'c3 takes c3 from your own knight on b1, which is left with only a3 and d2'). [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "the b1 knight goes to d2 to hit c4. 'Not c3' (the square is for the pawn) is only implied (line board c3: 'c3 takes c3 from your own knight on b1, which is left with only a3 and d2'). [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "45": {
    "ply": 22,
@@ -1125,7 +1131,7 @@
     "text": "The plan from here is to win their weak pawn on c4. Here's how: bring your knight on f3 to d2, where it hits it. Then it cannot be hit down the file, so bring your pieces at it from the side. Count it: nothing of theirs guards it — the first attacker you bring wins it.",
     "where": "ply 22"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "46": {
    "ply": 23,
@@ -1136,7 +1142,7 @@
     "text": "Castle first: as long as your king stands in the middle, …Bb4+ and …Qb4+ are checks they can give you, and castling short takes them away.",
     "where": "ply 22"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "47": {
    "ply": 23,
@@ -1147,7 +1153,7 @@
     "text": "Their queen on b6 hits your knight on b1, but it stays guarded well enough: they cannot win it. Your pawn on e5 is safe too: their knight on c6 hits it, but your pawn on d4 and knight on f3 guard it. Your pawn on d4 is safe too: their knight on c6 and queen on b6 hit it, but your knight on f3 and queen on d1 guard it. Ask whether a capture is really a threat before you react.",
     "where": "ply 23"
    },
-   "note": "nothing of theirs can win d4 (hit twice, guarded twice) or e5, so O-O first is safe (engine O-O +2.18 best)"
+   "note": "nothing of theirs can win d4 (hit twice, guarded twice) or e5, so O-O first is safe (engine O-O +2.18 best) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "48": {
    "ply": 23,
@@ -1158,7 +1164,7 @@
     "text": "The plan on this board, starting with c3 …Nge7: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker.",
     "where": "ply 23"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "49": {
    "ply": 23,
@@ -1169,7 +1175,7 @@
     "text": "You play c3 — it adds a third guard to your pawn on d4, which their rook on d8 attacks.",
     "where": "line board 3rkbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w k - 2 13 c3"
    },
-   "note": "after …Rd8, c3 holds d4 in time. The 'most players choose …Rd8' part is a remark. [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "after …Rd8, c3 holds d4 in time. The 'most players choose …Rd8' part is a remark. [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "50": {
    "ply": null,
@@ -1180,7 +1186,7 @@
     "text": "Before reacting, ask whether it is really a threat: their queen on b6 eyes your knight on b1, yet taking it wins them nothing. Your pawn on e5 is safe too: their knight on c6 hits it, but your pawn on d4 and knight on f3 guard it.",
     "where": "line board 3rkbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w k - 2 13 c3"
    },
-   "note": "now names the guard: e5 is hit by the c6 knight but guarded by d4 and the f3 knight, so …Nxe5 does not work"
+   "note": "now names the guard: e5 is hit by the c6 knight but guarded by d4 and the f3 knight, so …Nxe5 does not work [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "51": {
    "ply": 24,
@@ -1191,7 +1197,7 @@
     "text": "…f6 opens the centre while their king is still on e8 and their rook on a8, bishop on f8, knight on g8 and rook on h8 have not moved. An open centre helps the side that is ahead in development with its king castled — you — and the engine has you over three pawns ahead.",
     "where": "ply 24"
    },
-   "note": "…f6 opens the centre while they are undeveloped and uncastled, which favours White (b17 re-record; d18 +3.8 after …f6 — the main v2 walk words it 'over four pawns', which d18 does not support, the b17 'over three pawns' does)"
+   "note": "…f6 opens the centre while they are undeveloped and uncastled, which favours White (b17 re-record; d18 +3.8 after …f6 — the main v2 walk words it 'over four pawns', which d18 does not support, the b17 'over three pawns' does) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "52": {
    "ply": 24,
@@ -1202,18 +1208,18 @@
     "text": "Their …f6 changes the plan: their pawn on e6 has no pawn left that can guard it, so it is a new target, next to c4. It is also the pawn in front of their king on e8.",
     "where": "ply 24"
    },
-   "note": "…f6 does change the plan (a new target on e6). That the c3/Nbd2 plan must be dropped is not borne out: the engine still has Nbd2 best and 'Nbd2, exf6, c3 and Na3 all keep you clearly ahead' (choiceWeight). [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "…f6 does change the plan (a new target on e6). That the c3/Nbd2 plan must be dropped is not borne out: the engine still has Nbd2 best and 'Nbd2, exf6, c3 and Na3 all keep you clearly ahead' (choiceWeight). [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "53": {
    "ply": 24,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 24,
     "computer": "boardJudgements",
-    "text": "…f6 opens the centre while their king is still on e8 and their rook on a8, bishop on f8, knight on g8 and rook on h8 have not moved. An open centre helps the side that is ahead in development with its king castled — you — and the engine has you over three pawns ahead.",
+    "text": "…f6 opens the centre while their king is still on e8 and their rook on a8, bishop on f8, knight on g8 and rook on h8 have not moved. An open centre helps the side that is ahead in development with its king castled and with fewer pawn weaknesses — you: their pawns on a7 and c4 are isolated, yours are not — and the engine has you over four pawns ahead.",
     "where": "ply 24"
    },
-   "note": "his principle is now said for development and the castled king (an open centre helps the side ahead in development — White); the second count, fewer pawn weaknesses, is not joined to it (isolated a7/c4 are said elsewhere)"
+   "note": "v3 joined both counts: ahead in development with king castled AND fewer pawn weaknesses (their a7, c4 isolated). Checked the number: d18 on the ply-24 board is +4.15, so 'over four pawns ahead' is true. [v3: re-judged]"
   },
   "54": {
    "ply": 25,
@@ -1224,7 +1230,7 @@
     "text": "exf6 opens the centre with their king still on e8, and you have more pieces out to use the open lines. Castling early matters for exactly this moment: a king left in the middle gets caught when the centre opens.",
     "where": "ply 25"
    },
-   "note": "why White takes up the …f6 invitation [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "why White takes up the …f6 invitation [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "55": {
    "ply": 26,
@@ -1235,7 +1241,7 @@
     "text": "You play Re1 — it takes the half-open e-file, pressing their pawn on e6.",
     "where": "ply 27"
    },
-   "note": "the opened e-file with e6 as its weak pawn; also exf6 'half-opens the e-file for the rooks, toward their king' (ply 25) [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "the opened e-file with e6 as its weak pawn; also exf6 'half-opens the e-file for the rooks, toward their king' (ply 25) [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "56": {
    "ply": 26,
@@ -1246,7 +1252,7 @@
     "text": "The b-file is open, their a7-pawn is passed and their pawns on a7, e6 and c4 are isolated.",
     "where": "ply 26"
    },
-   "note": "e6 and c4 both isolated weaknesses (held:unsupported in the walk) [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "e6 and c4 both isolated weaknesses (held:unsupported in the walk) [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "57": {
    "ply": 26,
@@ -1257,7 +1263,7 @@
     "text": "Qe2 forks their pawn on e6 and their pawn on c4, and the pawn on c4 falls.",
     "where": "ply 26"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "58": {
    "ply": 27,
@@ -1268,7 +1274,7 @@
     "text": "You play Re1 — it hits their pawn on e6, and nothing guards it.",
     "where": "ply 27"
    },
-   "note": "Re1 as the alternative aimed at e6 (ply 26 also 'Re1 is about as good as Qe2') [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "Re1 as the alternative aimed at e6 (ply 26 also 'Re1 is about as good as Qe2') [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "59": {
    "ply": 27,
@@ -1279,7 +1285,7 @@
     "text": "Re1 threatens Rxe6+, and winning the pawn on e6 is not just material: the engine's line after it leaves you over four pawns up.",
     "where": "ply 27"
    },
-   "note": "he guesses mate soon after e6 falls; the engine shows a decisive material gain (over four pawns), not a forced mate [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "he guesses mate soon after e6 falls; the engine shows a decisive material gain (over four pawns), not a forced mate [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "60": {
    "ply": null,
@@ -1290,7 +1296,7 @@
     "text": "Re1 is the engine's own choice here, and you stay winning.",
     "where": "probe"
    },
-   "note": "he doubts White can cash in; d18 Re1 +4.0 after …Be7: winning. b17 deep try read now ranks Re1 first (the v1 'Re1 is playable, a little below Ba3' is gone). The older 'Ba3 decides the game as surely as Re1' still fires on the line board — loose at d18 (Ba3 +2.7 vs Re1 +4.0)."
+   "note": "he doubts White can cash in; d18 Re1 +4.0 after …Be7: winning. b17 deep try read now ranks Re1 first (the v1 'Re1 is playable, a little below Ba3' is gone). The older 'Ba3 decides the game as surely as Re1' still fires on the line board — loose at d18 (Ba3 +2.7 vs Re1 +4.0). [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "61": {
    "ply": 27,
@@ -1301,7 +1307,7 @@
     "text": "Re1 keeps your queen on d1, where it guards your pawn on d4 against their queen and knight.",
     "where": "ply 27"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "62": {
    "ply": 27,
@@ -1312,7 +1318,7 @@
     "text": "The plan: pile up on their pawn on e6. Why that target? No pawn can ever protect it, so it needs pieces to guard it — and those pieces are tied to it.",
     "where": "ply 28"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "63": {
    "ply": 27,
@@ -1323,18 +1329,18 @@
     "text": "Their slow development is costing them. Your rook on e1 already stands on the half-open e-file, at their king on e8, with their rook on a8, bishop on f8 and rook on h8 still at home, and the engine has you over two pawns ahead.",
     "where": "ply 27"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "64": {
    "ply": 27,
    "verdict": "no-why",
    "coach": {
     "ply": 27,
-    "computer": "squareReads",
-    "text": "Their king is still in the middle and cannot castle until the bishop on f8 gets out of the way. Their rook on a8, bishop on f8 and rook on h8 have not moved yet.",
+    "computer": "tryLines",
+    "text": "…Be7 Rxe6 wins their pawn on e6 for you. …Be7 is still about the best they have: the engine rates no other move clearly better.",
     "where": "ply 27"
    },
-   "note": "the f8 bishop blocking castling is said; his what-if (with it out, Black castles, White still wins e6 but Black leads in development) is not computed. Borderline set-aside (a what-if about a different position). [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "v3: the nearest computed what-if: with the f8 bishop out (…Be7) Black can castle and White still wins e6 ('…Be7 Rxe6 wins their pawn on e6 for you …'; 'After …Be7 Rxe6: their plan is development: …O-O'). His second half — Black would then have a real lead in development — is not said. Borderline set-aside (what-if on another position). [v3: re-judged]"
   },
   "65": {
    "ply": 27,
@@ -1345,7 +1351,7 @@
     "text": "Their king has given up castling on f7, with their rook on a8, bishop on f8 and rook on h8 still at home. With the engine giving you over four pawns, they have no time to finish developing.",
     "where": "ply 28"
    },
-   "note": "said one move later (after …Kf7), same point [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "said one move later (after …Kf7), same point [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "66": {
    "ply": 28,
@@ -1356,7 +1362,7 @@
     "text": "Their pawn on e6 is guarded only by the king — and the king and queen are the worst defenders, because the moment you hit the guard the pawn drops.",
     "where": "ply 28"
    },
-   "note": "…Kf7 holds e6 with the king alone, and the king is the worst defender: hit the guard and the pawn drops (as Ng5+ does)"
+   "note": "…Kf7 holds e6 with the king alone, and the king is the worst defender: hit the guard and the pawn drops (as Ng5+ does) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "67": {
    "ply": 29,
@@ -1367,7 +1373,7 @@
     "text": "You go Ng5+, which gives check and joins your rook on e1 against their pawn on e6.",
     "where": "ply 29"
    },
-   "note": "check plus a second attacker on e6 = the fork that wins it. NB ply 28 computes whyNotMove 'Ng5+ only chases the king: …Kg8 steps it to g8. The engine prefers c3.' which is FALSE: Ng5+ wins e6 and is within 0.15 of the best (map d18). [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "check plus a second attacker on e6 = the fork that wins it. NB ply 28 computes whyNotMove 'Ng5+ only chases the king: …Kg8 steps it to g8. The engine prefers c3.' which is FALSE: Ng5+ wins e6 and is within 0.15 of the best (map d18). [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "68": {
    "ply": 29,
@@ -1378,7 +1384,7 @@
     "text": "You're winning this now — technique from here. It is not over yet: your knight on b1, bishop on c1, queen on d1 and rook on a1 have not left their starting squares, so the win still takes technique.",
     "where": "ply 28"
    },
-   "note": "his idea joined: not over yet, the queenside pieces are at home, so the win still takes technique. Fires as the standing crosses into winning (Review standing at ply 24 and the live band at 28, one ply before his move 29) — a real board change per builder 15/17, not forced to his ply"
+   "note": "his idea joined: not over yet, the queenside pieces are at home, so the win still takes technique. Fires as the standing crosses into winning (Review standing at ply 24 and the live band at 28, one ply before his move 29) — a real board change per builder 15/17, not forced to his ply [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "70": {
    "ply": 30,
@@ -1389,7 +1395,7 @@
     "text": "…Ke7 walks into Rxe6+, which gives check, but the pin is the point: it pins their knight on c6 to their queen on b6.",
     "where": "ply 30"
    },
-   "note": "NB ply 30 also computes situationLesson 'Your queen on f3 could pin their knight on c6…' which is FALSE (the queen is on d1). [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "NB ply 30 also computes situationLesson 'Your queen on f3 could pin their knight on c6…' which is FALSE (the queen is on d1). [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "71": {
    "ply": 30,
@@ -1400,7 +1406,7 @@
     "text": "Nxe6 sets up a discovered check: your knight on e6 is the only piece between your rook on e1 and their king on e7. But …Kf7 steps the king off the e-file to f7 before the knight can move, so the check never comes, and the engine prefers Rxe6+.",
     "where": "probe"
    },
-   "note": "Nxe6's discovered check never comes: …Kf7 steps off the e-file first; engine prefers Rxe6+ (d18 +5.2 vs +6.6)"
+   "note": "Nxe6's discovered check never comes: …Kf7 steps off the e-file first; engine prefers Rxe6+ (d18 +5.2 vs +6.6) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "72": {
    "ply": 31,
@@ -1411,7 +1417,7 @@
     "text": "Rxe6+ gives check, but the pin is the point: it pins their knight on c6 to their queen on b6.",
     "where": "ply 31"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "73": {
    "ply": 33,
@@ -1422,7 +1428,7 @@
     "text": "Your pawn on d5 goes after their knight on c6, the last defender around their king on d7: with it gone, no piece stands next to the king.",
     "where": "ply 33"
    },
-   "note": "with 'd5 hits their knight on c6, pinned to their queen on b6: it cannot move without losing the queen.' (lineTactics) [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "with 'd5 hits their knight on c6, pinned to their queen on b6: it cannot move without losing the queen.' (lineTactics) [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "74": {
    "ply": 33,
@@ -1433,7 +1439,7 @@
     "text": "d5 threatens dxc6+, and winning the knight on c6 is not just material: the engine's line after it leaves you over twelve pawns up.",
     "where": "ply 33"
    },
-   "note": "d5 decides (d18 +6.9). That it wins without the c1 bishop is not borne out: the mate that follows is dxc6+ …Kc7 Bf4+ …Bd6 Qxd6#, with the c1 bishop giving the key check. NB ply 33/35 also compute 'finish development first / finish developing before anything else' with a forced win on the board, which reads wrong here. [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "d5 decides (d18 +6.9). That it wins without the c1 bishop is not borne out: the mate that follows is dxc6+ …Kc7 Bf4+ …Bd6 Qxd6#, with the c1 bishop giving the key check. NB ply 33/35 also compute 'finish development first / finish developing before anything else' with a forced win on the board, which reads wrong here. [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "75": {
    "ply": 34,
@@ -1444,7 +1450,7 @@
     "text": "Their knight on c6 is pinned to their queen on b6 by the rook on e6: it cannot move without losing the queen, and the pawn on d5 hits it.",
     "where": "ply 34"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "76": {
    "ply": 34,
@@ -1455,7 +1461,7 @@
     "text": "dxc6+ mates in 3: dxc6+ …Kc7 Bf4+ …Bd6 Qxd6#. …Bd6 only blocks for one move.",
     "where": "ply 35"
    },
-   "note": "d18 agrees [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "d18 agrees [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "77": {
    "ply": null,
@@ -1466,7 +1472,7 @@
     "text": "Qd7+ is a check at the king, yet …Nxd7 simply removes the queen. The engine prefers Bf4+.",
     "where": "line board 2r2b1r/p2k2pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 18 Kc7"
    },
-   "note": "the f6 knight covers d7 [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "the f6 knight covers d7 [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "78": {
    "ply": 36,
@@ -1477,7 +1483,7 @@
     "text": "Bf4+ …Bd6 Qxd6# is mate in 2. …Bd6 only blocks for one move.",
     "where": "ply 36"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "79": {
    "ply": 35,
@@ -1488,7 +1494,7 @@
     "text": "Your knight on g5 is the only guard of your rook on e6, which their king on d7 hits: the knight has to stay, or the king takes the rook.",
     "where": "ply 35"
    },
-   "note": "names the g5 knight as the e6 rook's only guard against the king on d7"
+   "note": "names the g5 knight as the e6 rook's only guard against the king on d7 [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "80": {
    "ply": 36,
@@ -1499,7 +1505,7 @@
     "text": "After Bf4+, they play Bd6 and you answer Qxd6# — and it's mate.",
     "where": "ply 37"
    },
-   "note": "the bishop comes out with the decisive check ('You go Bf4+, which develops into the game, aiming at d6.') [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "the bishop comes out with the decisive check ('You go Bf4+, which develops into the game, aiming at d6.') [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "113": {
    "ply": 14,
@@ -1510,7 +1516,7 @@
     "text": "Qb6 is the autopilot move: Nge7 was about a pawn better. Unless time is short, always look for the strongest move.",
     "where": "ply 14"
    },
-   "note": "…Qb6 named as the costly move, about a pawn (d18 +0.4 -> +1.4); the better move is now given as …Nge7 (reworded from v1's …Bd7)"
+   "note": "…Qb6 named as the costly move, about a pawn (d18 +0.4 -> +1.4); the better move is now given as …Nge7 (reworded from v1's …Bd7) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "114": {
    "ply": 15,
@@ -1521,18 +1527,18 @@
     "text": "Their queenside is under fire: your pawn on a4, pawn on b3 and bishop on e2 hit their pawns on b5 and c4.",
     "where": "ply 15"
    },
-   "note": "he overstates (close to lost); d18 +1.41 / d20 +1.30 is clearly better, not lost. Our true sentence carries his real half: the b5/c4 pawns are under fire; evalWords on the same ply says 'You are slightly better.'"
+   "note": "he overstates (close to lost); d18 +1.41 / d20 +1.30 is clearly better, not lost. Our true sentence carries his real half: the b5/c4 pawns are under fire; evalWords on the same ply says 'You are slightly better.' [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "121": {
    "ply": 22,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 22,
-    "computer": "describeStructure",
-    "text": "The b-file is open, their a7-pawn is passed and their pawns on a7 and c4 are isolated.",
+    "computer": "readPosition",
+    "text": "The b-file is open and no rook is on it yet: once your knight leaves b1, Rb1 puts your rook on a1 there, ready to use the file later.",
     "where": "ply 22"
    },
-   "note": "open b-file and weak c4 are stated, but not what White does with them later (a rook to b1 on the open file). Missing: an open-file use fact (rook to the open b-file) on this board. [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "v3 new readPosition on the ply-22 board: the open b-file is for later, Rb1 once the knight leaves b1 — his use of the open queenside. The c4 weakness is the separate describeStructure sentence on the same board ('their pawns on a7 and c4 are isolated'); two observations, each said with its point. [v3: re-judged]"
   },
   "122": {
    "ply": 23,
@@ -1543,7 +1549,7 @@
     "text": "Their pawn on c4 will fall. Four of your pieces can reach it, your rook on a1, knight on b1, queen and knight on f3, and only two of theirs can guard it. It is frozen in place, and no pawn can step up to guard it. Bring them all to bear on it.",
     "where": "line board 3rkbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w k - 2 13 c3"
    },
-   "note": "after …Rd8 c3: c4 cannot be defended [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "after …Rd8 c3: c4 cannot be defended [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "123": {
    "ply": null,
@@ -1554,7 +1560,7 @@
     "text": "After …Nd5 Ne4, the knight is on e4, where it eyes d6 and c5, holes no pawn can cover. Moving it also frees your queen on e2.",
     "where": "line board 3rkb1r/p3nppp/2n1p3/1q2P3/2pP4/2P2N2/4QPPP/RNB2RK1 w k - 3 15 Nbd2"
    },
-   "note": "against …Nd5, Ne4 is the typical square, eyeing d6 (engine d18 agrees Ne4 is top). That …Nd5 hits c3 is said in other lines ('the knight is on d5, where it hits your pawn on c3'). [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "against …Nd5, Ne4 is the typical square, eyeing d6 (engine d18 agrees Ne4 is top). That …Nd5 hits c3 is said in other lines ('the knight is on d5, where it hits your pawn on c3'). [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "124": {
    "ply": null,
@@ -1565,7 +1571,7 @@
     "text": "You play Ba3 — it challenges their bishop on e7, offering to trade bishops: it guards d6, where your knight on e4 would hit their king on e8 and queen on b5.",
     "where": "line board 3rk2r/p3bppp/4p3/nq1nP3/2pPN3/2P5/3NQPPP/R1B2RK1 w k - 5 18 Ba3"
    },
-   "note": "the trade's point is now joined: the e7 bishop guards d6, the square the e4 knight wants"
+   "note": "the trade's point is now joined: the e7 bishop guards d6, the square the e4 knight wants [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "125": {
    "ply": 25,
@@ -1576,7 +1582,7 @@
     "text": "Aim at the pawn on e6: five of your pieces and pawns can get at it, and only three of theirs can guard it. It is the only pawn in front of their king on e8, so it stands between your pieces and the king. Your rook has a way to their pawn on a7: from a3. In three moves five of your pieces reach it, and they can only bring four to guard it.",
     "where": "ply 25"
    },
-   "note": "target switch to e6 now carries his reason: the only pawn in front of their king, between White's pieces and the king"
+   "note": "target switch to e6 now carries his reason: the only pawn in front of their king, between White's pieces and the king [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "126": {
    "ply": 25,
@@ -1587,7 +1593,7 @@
     "text": "exf6 is not the engine's first choice, but it is the simplest: the capture keeps the game won.",
     "where": "ply 25"
    },
-   "note": "engine d18 agrees exf6 not top three (Nbd2 +3.86) [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "engine d18 agrees exf6 not top three (Nbd2 +3.86) [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "127": {
    "ply": 28,
@@ -1598,7 +1604,7 @@
     "text": "After …Ke7, Rxe6+ pins their knight on c6 against their queen. The engine prefers …Kg8.",
     "where": "ply 29"
    },
-   "note": "…Ke7 loses at once, …Kg8 holds longer (d18 agrees: …Kg8 +4.0, …Ke7 +6.6); the …Kf7 cost: ply 28 '…Kf7 is a real mistake. It gives up about a pawn and a half.' [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "…Ke7 loses at once, …Kg8 holds longer (d18 agrees: …Kg8 +4.0, …Ke7 +6.6); the …Kf7 cost: ply 28 '…Kf7 is a real mistake. It gives up about a pawn and a half.' [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "128": {
    "ply": null,
@@ -1609,7 +1615,7 @@
     "text": "The plan on this board, starting with Nxe6 …Nb4: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Na3 or Nd2 brings a knight onto it, and Qe2 adds another attacker.",
     "where": "line board r4bkr/p5pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16 Nxe6"
    },
-   "note": "after …Kg8 Nxe6, back to the c4 target with Qe2 [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "after …Kg8 Nxe6, back to the c4 target with Qe2 [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "129": {
    "ply": 26,
@@ -1620,18 +1626,18 @@
     "text": "Qe2 is the engine's own choice here, and you stay winning.",
     "where": "probe"
    },
-   "note": "probe id 129: Qe2 instead of Re1 is fine (d18 Qe2 +2.94, Nbd2 +3.00). The …Nxd4 complications are #60. [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "probe id 129: Qe2 instead of Re1 is fine (d18 Qe2 +2.94, Nbd2 +3.00). The …Nxd4 complications are #60. [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "130": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "planIdeas",
-    "text": "Your plan in the best line: Re1 puts a rook on the open e-file, faces their king on e8 down the file, ready for when it opens and piles on their pinned bishop on e7, then Qxc4 takes their pawn on c4.",
-    "where": "line board r3kb1r/p5pp/4Qn2/8/2pq4/8/2P2PPP/RNB2RK1 b kq - 0 16 Be7"
+    "computer": "tryLines(probe)",
+    "text": "Qc6+ is a hasty check: …Kf7 steps out of it and connects their rooks on a8 and h8, which the king stood between. The engine prefers Re1.",
+    "where": "probe"
    },
-   "note": "the Re1 half is now computed with his reason (piles on the pinned e7 bishop, then c4 falls; probe on Re1: 'If Re1 …Qd7 Qxc4, you win their pawn on c4.' and 'Re1 is the engine's own choice here'; d18 Re1 +4.0). Not in any v2 recording: why Qc6+ is hasty (…Kf7 connects the rooks) — builder 15's 'check-connects' try claim fires only when Qc6+ is probed, and no recording probes it. The false 'checks first — Qc6+' is gone from this board."
+   "note": "v3 (builder 19 recorded the Qc6+ probe): 'Qc6+ is a hasty check: …Kf7 steps out of it and connects their rooks …; the engine prefers Re1.' Checked d18: Re1 +4.03, Qc6+ …Kf7 +0.63 — a real mistake, and the rooks do connect. Re1's own reason (piles on e7, then Qxc4) is in the plan and probe sentences ('If Re1 …Qd7 Qxc4, you win their pawn on c4'). [v3: re-judged]"
   },
   "131": {
    "ply": 27,
@@ -1642,7 +1648,7 @@
     "text": "…Nd8 guards their pawn on e6, which nothing guarded before; then Nbd2 comes.",
     "where": "ply 27"
    },
-   "note": "…Nd8 holds e6 and White goes back to the knight plan (b17 re-record of ply 27; the main v2 walk words it 'then c3 and Qe2 come'); engine d18 agrees …Nd8 is the best defence"
+   "note": "…Nd8 holds e6 and White goes back to the knight plan (b17 re-record of ply 27; the main v2 walk words it 'then c3 and Qe2 come'); engine d18 agrees …Nd8 is the best defence [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "136": {
    "ply": null,
@@ -1653,7 +1659,7 @@
     "text": "Your queen now sees c8 and g8, so they can't castle on either side while it stays there.",
     "where": "line board r3k2r/p2qb1pp/4Qn2/8/2p5/8/2P2PPP/RNB1R1K1 w kq - 3 18 Qxc4"
    },
-   "note": "now names the c4–g8 diagonal too: g8 covered, so no short castling either (true on the board: d5, e6, f7 empty)"
+   "note": "now names the c4–g8 diagonal too: g8 covered, so no short castling either (true on the board: d5, e6, f7 empty) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "137": {
    "ply": null,
@@ -1664,7 +1670,7 @@
     "text": "Qe2 is a viable alternative to Ne4: a little less, and you stay clearly better.",
     "where": "line board 3rkb1r/p3nppp/2n1p3/1q2P3/2pP4/2P2N2/3N1PPP/R1BQ1RK1 w k - 1 15 Qe2"
    },
-   "note": "Qe2 as the simple answer to …Qb5: keeps clearly better, a little below Ne4 (d18 Qe2 about +2.3, Ne4/Ng5 +2.6); its job is said too ('You play Qe2 — it joins your knight on d2 against their pawn on c4.'). NB on the …Qb5 board temptingOnBoard still says 'Qe2 achieves nothing, and gives back part of your edge' — overstated against the same read"
+   "note": "Qe2 as the simple answer to …Qb5: keeps clearly better, a little below Ne4 (d18 Qe2 about +2.3, Ne4/Ng5 +2.6); its job is said too ('You play Qe2 — it joins your knight on d2 against their pawn on c4.'). NB on the …Qb5 board temptingOnBoard still says 'Qe2 achieves nothing, and gives back part of your edge' — overstated against the same read [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "138": {
    "ply": null,
@@ -1675,7 +1681,7 @@
     "text": "Your plan on this board, starting with …Bxa3 Rxa3: Rb1 hits their queen on b5 and puts a rook on the open b-file, Nxc4 takes their pawn on c4, then Ncd6+ hits their queen on b5.",
     "where": "line board 3rk2r/p3bppp/4p3/nq1nP3/2pPN3/2P5/3NQPPP/R1B2RK1 w k - 5 18 Ba3"
    },
-   "note": "two of his reasons after the trade are now computed (Rb1 drives the queen, the knight lands on d6) and the standing is 'winning' (d18 +3.75); not said: that Nd6 cannot be stopped and that the a5 knight is loosely held once the bishops are off. Owner: a loose-piece read on the board after …Bxa3 Rxa3 (record that line board)"
+   "note": "v3: all three of his reasons are now computed on the board after …Bxa3 (b17 record of Rxa3): Rb1 drives the queen (this plan sentence), 'Your knight on e4 can jump to d6, an outpost … Nothing of theirs covers d6 yet', and 'Their knight on a5 is attacked and guarded only by the queen on b5 …'; standing 'You're winning' (d18 +3.75). Still separate sentences — no balance sentence joins them to the evaluation. Owner: a standing sentence that names its reasons. [v3: re-judged]"
   },
   "149": {
    "ply": null,
@@ -1686,7 +1692,7 @@
     "text": "Ne4 gives each knight a job: the one on e4 holds your pawn on c3, and your knight on f3 can go to d2, where it hits their pawn on c4. That pawn cannot advance and no pawn guards it, so there is no hurry to take it.",
     "where": "probe"
    },
-   "note": "his decision in one sentence: one knight holds c3 (and eyes d6), the other goes to d2 for c4, so no hurry to take it (builder 15 knight-jobs)"
+   "note": "his decision in one sentence: one knight holds c3 (and eyes d6), the other goes to d2 for c4, so no hurry to take it (builder 15 knight-jobs) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "150": {
    "ply": null,
@@ -1697,7 +1703,7 @@
     "text": "Your knight on b1, bishop on c1 and rook on a1 are still on their starting squares, doing nothing: bring the idle pieces into the game. They have a lead in development. With the whole queenside still undeveloped, the open e-file is hard for you to hold. None of them helps your king on g1, so the kingside has to hold without them.",
     "where": "line board r3kb1r/p5pp/4Qn2/8/2pq4/8/2P2PPP/RNB2RK1 b kq - 0 16 Be7"
    },
-   "note": "the queen attacks alone, the rest is idle: why the attack is hard to cash [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "the queen attacks alone, the rest is idle: why the attack is hard to cash [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "151": {
    "ply": 24,
@@ -1708,7 +1714,7 @@
     "text": "Their …f6 changes the plan: their pawn on e6 has no pawn left that can guard it, so it is a new target, next to c4.",
     "where": "ply 24"
    },
-   "note": "the switch of plan at the change of structure, on the board where it happens [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "the switch of plan at the change of structure, on the board where it happens [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "152": {
    "ply": null,
@@ -1719,7 +1725,7 @@
     "text": "…Be7 is about as good as …Qb3, and you stay clearly better.",
     "where": "line board r2nkb1r/p5pp/1q2pn2/8/2pP4/2P2N2/5PPP/RNBQR1K1 b kq - 0 15 Be7"
    },
-   "note": "the standing is said (d18 about +3) and '…Be7 clears the way, so they can castle next'; his reasons for +3 (c4 falls for a pawn, e6 terrible, White's queenside chain) are not joined in a balance sentence. A phase/balance sentence (like phaseVerdictLine) on this line board would carry it. [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v2: builder 15's structure reason ('their pawns on a7, c4 and e6 are isolated…') does not appear on this line board in the v2 recording; the standing there still names the initiative and the central king only]"
+   "note": "v3 (incl. b19 re-record of the …Be7 line board): castling said ('…Be7 clears the way'), c4 falls ('Nbd2 …O-O Nxc4 wins their pawn on c4'), e6 the worst weakness (pictureLedger / pictureTarget), standing 'clearly better'. White's queenside chain not said, and no sentence joins them as the reason for +3. Builder 15's isolated-pawn reason still does not reach this board's standing. [v3: re-judged]"
   },
   "154": {
    "ply": 30,
@@ -1730,18 +1736,18 @@
     "text": "Rxe6+ first — d5 straight away would run into …Nd8, and the engine rates it about a pawn worse.",
     "where": "ply 30"
    },
-   "note": "on his board (after the blunder …Ke7) the right order of the punishment is computed: Rxe6+ before d5. The v1 'one clean way to cash in' habit line no longer fires on a game ply (it now fires on line boards, e.g. after Qxc4)"
+   "note": "on his board (after the blunder …Ke7) the right order of the punishment is computed: Rxe6+ before d5. The v1 'one clean way to cash in' habit line no longer fires on a game ply (it now fires on line boards, e.g. after Qxc4) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "157": {
    "ply": 14,
-   "verdict": "no-why",
+   "verdict": "corrected",
    "coach": {
     "ply": 14,
     "computer": "recapture-loses",
     "text": "If …a6 axb5, taking back with …axb5 drops their rook on a8 to Rxa8.",
     "where": "probe"
    },
-   "note": "consequence said (…a6 no longer works since axb5 …axb5 drops a8), not his cause: …Qb6 left d8, so with the c8 bishop home a8 has no guard. Owner: a guard-removal fact on …Qb6 ('…Qb6 takes the queen off the a8 rook')"
+   "note": "v3: his cause is wrong on the board: the queen on d8 never guarded a8 — the c8 bishop already blocked d8–a8 before …Qb6, so …Qb6 took no guard away and '…a6 no longer works' was never true. The true version is computed: 'If …a6 axb5, taking back with …axb5 drops their rook on a8 to Rxa8.' Counted as corrected. [v3: re-judged]"
   },
   "161": {
    "ply": null,
@@ -1752,7 +1758,7 @@
     "text": "…Nb4 lets your rook on e1 into e5, where it would sit on an outpost no pawn can kick it from. The engine still rates it best, a little ahead of …h5.",
     "where": "line board r4bkr/p5pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16 Nxe6"
    },
-   "note": "he gives …h5 as the engine's top move; at d18 it is …Nb4 (+4.00), with …h5 just behind. Hopeless for Black is right: 'Nxe6 is the engine's own choice here, and you stay winning.' [v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "he gives …h5 as the engine's top move; at d18 it is …Nb4 (+4.00), with …h5 just behind. Hopeless for Black is right: 'Nxe6 is the engine's own choice here, and you stay winning.' [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   },
   "165": {
    "ply": null,
@@ -1763,7 +1769,7 @@
     "text": "Your rook on e1 pins their bishop to their king. A pinned piece cannot run — put more pressure on it. Ba3 adds a second attacker on the bishop, and it can't step away.",
     "where": "line board r3k2r/p2qb1pp/4Qn2/8/2p5/8/2P2PPP/RNB1R1K1 w kq - 3 18 Qxc4"
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
   }
  }
 }
