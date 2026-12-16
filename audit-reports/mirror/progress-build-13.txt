@@ -1,0 +1,3 @@
+12:30 start
+12:32 #10 cause: isolani-avoid renderer put 'their' before 'the pawn' and dropped Black's ellipsis | FIXED | situationLesson isolani-avoid render | Two ways to take back on c4: …Bxc4 keeps their pawns together, while …dxc4 leaves the pawn on c4 isolated.
+12:32 #7 cause: pin-breakable lesson one move away named the pinner on its future square as if there, without the move | FIXED | situationLesson pinLesson (threatSan) + renderer | After Qf3, your queen on f3 could pin their knight on c6 to the rook on a8, ...
