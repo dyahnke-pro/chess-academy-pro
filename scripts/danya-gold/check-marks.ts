@@ -18,7 +18,7 @@ const rows = readFileSync(inp, 'utf8').split('\n').filter(Boolean).map((l) => JS
 
 const TOKEN = /…?(?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8](?:=[QRBN])?|[a-h][1-8](?:=[QRBN])?)[+#]?/g;
 // a bare square after one of these is a square, never a pawn move
-const SQUARE_WORDS = new Set(['on', 'to', 'from', 'at', 'of', 'square', 'squares', 'and', 'or', 'toward', 'towards', 'via', 'the', 'takes', 'take', 'eyes', 'hits', 'covers', 'cover', 'guards', 'guard', 'clears', 'reaches', 'leaves', 'left', 'for', 'over', 'behind', 'beside', 'holes', 'hole', 'onto', 'into', 'against', 'past', 'prepares', 'way', 'aims', 'aimed', 'controls', 'heads', 'targets', 'supports', 'backs']);
+const SQUARE_WORDS = new Set(['on', 'to', 'from', 'at', 'of', 'square', 'squares', 'and', 'or', 'toward', 'towards', 'via', 'the', 'takes', 'take', 'eyes', 'hits', 'covers', 'cover', 'guards', 'guard', 'clears', 'reaches', 'leaves', 'left', 'for', 'over', 'behind', 'beside', 'holes', 'hole', 'onto', 'into', 'against', 'past', 'prepares', 'way', 'aims', 'aimed', 'controls', 'heads', 'targets', 'supports', 'backs', 'only', 'off']);
 type Move = { san: string; from: string; to: string; color: 'w' | 'b'; fen: string; where: 'after' | 'before' | 'line' };
 const tryMove = (fen: string, san: string): { m: Move; after: string } | null => {
   try { const c = new Chess(fen); const mv = c.move(san.replace(/^…/, '')); return mv ? { m: { san: mv.san, from: mv.from, to: mv.to, color: mv.color, fen, where: 'line' }, after: c.fen() } : null; } catch { return null; }
@@ -52,6 +52,16 @@ for (const r of rows) {
       const bare = /^[a-h][1-8]$/.test(t[0]);
       if (bare && SQUARE_WORDS.has(prev)) { namedSquares.add(t[0]); continue; }
       if (bare && /-$/.test(s.slice(0, t.index)) ) { namedSquares.add(t[0]); continue; }
+      // a square in a list of squares ("b2, a3, d2 or e3", "(g1, e2, c3 and b5)"), or the subject
+      // of a sentence ("c5 is held", "a6 and c6 are holes") is a square, never a pawn move
+      if (bare) {
+        const words = s.slice(Math.max(0, t.index - 24), t.index).trim().split(/\s+/);
+        const w1 = words[words.length - 1] ?? ''; const w2 = words[words.length - 2] ?? '';
+        const rest = s.slice(t.index + t[0].length, t.index + t[0].length + 40);
+        const judged = /^\s+(?:is|was)\s+(?:stronger|better|cleaner|best|the\s+(?:better|best|only|right|stronger|main|usual)\s+move)/.test(rest);
+        if (/^\(?[a-h][1-8],$/.test(w1) || (/^(?:and|or)$/.test(w1) && /^\(?[a-h][1-8],?$/.test(w2)) || /\($/.test(s.slice(0, t.index))
+          || (!judged && /^\s+(?:is|are|was|were|stays|remains)\b/.test(rest)) || /^,?\s+(?:and|or)\s+[a-h][1-8]\s+(?:are|were)\b/.test(rest)) { namedSquares.add(t[0]); continue; }
+      }
       tokens.push({ san: t[0], idx: t.index });
     }
     let first = true;
@@ -69,6 +79,9 @@ for (const r of rows) {
         fails.push({ ply: r.ply, sentence: s, kind: 'unresolved-move', detail: tk.san });
         continue;
       }
+      // the move just played, named again ("…and Qf3 spends it"), is lit by the board itself
+      const playedAgain = tryMove(r.fenBefore, tk.san);
+      if (playedAgain && placement(playedAgain.after) === placement(r.fenAfter)) { chain = r.fenAfter; continue; }
       const where = placement(got.m.fen) === placement(r.fenAfter) ? 'after' : got.m.fen === r.fenBefore ? 'before' : 'line';
       const m: Move = { ...got.m, where };
       chain = got.after;
@@ -100,7 +113,42 @@ for (const r of rows) {
     if (!m) { fails.push({ ply: r.ply, sentence: '', kind: 'arrow-unnamed', detail: a }); continue; }
     if (!onAfter || onAfter.color !== m.color) fails.push({ ply: r.ply, sentence: '', kind: 'arrow-empty-or-wrong-side', detail: `${a} for ${m.san} (${m.where}); on screen: ${onAfter ? onAfter.color + onAfter.type : 'empty'}` });
   }
-  for (const line of r.lines) for (const a of line) if (!namedKeys.has(a)) fails.push({ ply: r.ply, sentence: '', kind: 'line-arrow-unnamed', detail: a });
+  // A line ply whose move the words name by its SAN on the line's own board is named, even when
+  // the sentence skips the moves between ("Rg5+ and Qxf8+ two moves later"), which the chain above
+  // cannot follow: each drawn line is replayed from the first board it is legal on.
+  const unmarkSan = (x: string): string => x.replace(/^…/, '').replace(/[+#?!]/g, '');
+  const tokensSaid = new Set((r.narration.match(TOKEN) ?? []).map(unmarkSan));
+  for (const line of r.lines) {
+    for (const start of [r.fenBefore, r.fenAfter, flip(r.fenAfter), flip(r.fenBefore)]) {
+      if (!start) continue;
+      try {
+        const c = new Chess(start); const sans: string[] = [];
+        // a threat line plays the same side twice ("Qe4 threatens Qh7"): the side to move turns over
+        for (const a of line) {
+          let mv; try { mv = c.move({ from: a.slice(0, 2), to: a.slice(2, 4), promotion: 'q' }); } catch { const f = flip(c.fen()); if (!f) throw new Error('no'); c.load(f); mv = c.move({ from: a.slice(0, 2), to: a.slice(2, 4), promotion: 'q' }); }
+          sans.push(mv.san);
+        }
+        line.forEach((a, i) => {
+          if (namedKeys.has(a) || !tokensSaid.has(unmarkSan(sans[i]))) return;
+          namedKeys.set(a, { san: sans[i], from: a.slice(0, 2), to: a.slice(2, 4), color: 'w', fen: start, where: 'line' });
+          // the chain read it on another board ("…and they answer Kxf7" after a skipped reply): the line has it
+          const k = fails.findIndex((f) => f.ply === r.ply && (f.kind === 'unresolved-move' || f.kind === 'move-no-arrow') && unmarkSan(f.detail.split(' ')[0]) === unmarkSan(sans[i]));
+          if (k >= 0) fails.splice(k, 1);
+        });
+        break;
+      } catch { /* not this start */ }
+    }
+  }
+  // A line said by its key moves ("Rg5+ and, two moves later, Qxf8+") is drawn in full (G6):
+  // the plies between its first and last named move are said by that shape.
+  const keyMoves = /\bmoves? later\b/.test(r.narration);
+  for (const line of r.lines) {
+    const namedAt = line.map((a, i) => (namedKeys.has(a) ? i : -1)).filter((i) => i >= 0);
+    // the move just played, named, anchors a line that starts on the board after it
+    const fromPlayed = (() => { try { return new Chess(r.fenAfter).move({ from: line[0].slice(0, 2), to: line[0].slice(2, 4), promotion: 'q' }) !== null && (r.narration.match(TOKEN) ?? []).some((x) => unmarkSan(x) === unmarkSan(r.san)); } catch { return false; } })();
+    const lo = fromPlayed ? -1 : namedAt[0] ?? Infinity; const hi = namedAt[namedAt.length - 1] ?? -1;
+    line.forEach((a, i) => { if (!namedKeys.has(a) && !(keyMoves && i > lo && i < hi)) fails.push({ ply: r.ply, sentence: '', kind: 'line-arrow-unnamed', detail: a }); });
+  }
   // (d) every lit square is named in the words
   const wordsSquares = new Set(r.narration.match(/[a-h][1-8]/g) ?? []);
   for (const q of r.highlights) if (!wordsSquares.has(q)) fails.push({ ply: r.ply, sentence: '', kind: 'highlight-unnamed', detail: q });

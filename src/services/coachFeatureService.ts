@@ -497,27 +497,30 @@ export function segmentMarks(
   // say-once ledger) leaves its arrows behind otherwise, painted at the turn's
   // end over words about something else (marks sweep 2026-11-17: the queen
   // net's turn drew a line nobody said).
-  const lineIsSaid = ((): boolean => {
-    const said = new Set(extractMentionedSans(seg.narration ?? '').map((x) => x.replace(/^…/, '').replace(/[+#?!]/g, '')));
-    // …by its moves, or by where they go ("it heads on to e6 a move later").
-    // …by its moves: a square named alone is not the line said (ply 9 drew …Nxe4 dxc6 for words
-    // that only named e4 and c6 as squares — Review marks check 2026-12-16).
-    return (seg.spokenLineArrows ?? []).some((a) => {
-      try {
-        const m = new Chess(a.fenBefore).move({ from: a.uci.slice(0, 2), to: a.uci.slice(2, 4), promotion: a.uci[4] as 'q' | undefined });
-        return !!m && said.has(m.san.replace(/[+#]/g, ''));
-      } catch { return false; }
-    });
-  })();
-  const plies = lineIsSaid ? seg.spokenLineArrows ?? [] : [];
-  const drawnPlies = plies.length >= 2
-    ? plies.flatMap((a) => {
-      if (!a.uci || a.uci.length < 4) return [];
-      const drawn = admitArrow({ from: a.uci.slice(0, 2), to: a.uci.slice(2, 4), role: 'line', fen: a.fenBefore, source: 'review.line' }, { fen: a.fenBefore, studentColor });
-      return drawn ? [{ ply: a, drawn }] : [];
-    })
-    : [];
-  const lines = [...(drawnPlies.length >= 2 ? [drawnPlies.map((p) => p.drawn)] : []), ...namedLM.lines.map((l) => l.arrows)];
+  // THE SPOKEN LINE IS DRAWN AS FAR AS ITS WORDS NAME IT (G8.5 rule 3, marks
+  // check with the mirror key 2026-12-16: 73 line arrows the words never
+  // named). Its own sentence must be in the narration — a fact the voice held
+  // drew its whole line over words about something else — and only the plies
+  // that sentence names are drawn, in order, each on the board it is played
+  // on; the move just played is the board's own and names nothing.
+  const linePlies = spokenLineNamedPlies(seg);
+  const drawnLine = linePlies.flatMap((a) => {
+    const drawn = admitArrow({ from: a.uci.slice(0, 2), to: a.uci.slice(2, 4), role: 'line', fen: a.fenBefore, source: 'review.line' }, { fen: a.fenBefore, studentColor });
+    return drawn ? [{ ply: a, drawn }] : [];
+  });
+  // One named ply is still drawn on its own board (the better move the words
+  // name, "Rg1 was stronger", whose rook has left e1 on the board shown) —
+  // unless the board shown already carries it as an arrow.
+  const drawnPlies = drawnLine.length >= 2 || (drawnLine.length === 1
+    && drawnLine[0].ply.fenBefore.split(' ')[0] !== seg.fenAfter.split(' ')[0]
+    && !arrows.some((a) => a.startSquare === drawnLine[0].drawn.startSquare && a.endSquare === drawnLine[0].drawn.endSquare))
+    ? drawnLine : [];
+  // A line the words name that the spoken line already draws, ply for ply, is the same line once.
+  const spokenKeys = new Set(drawnPlies.map((p) => `${p.ply.fenBefore.split(' ')[0]}|${p.ply.uci.slice(0, 4)}`));
+  const namedLines = drawnPlies.length >= 1
+    ? namedLM.lines.filter((l) => !l.moves.every((m) => spokenKeys.has(`${m.fen.split(' ')[0]}|${m.from}${m.to}`)))
+    : namedLM.lines;
+  const lines = [...(drawnPlies.length >= 1 ? [drawnPlies.map((p) => p.drawn)] : []), ...namedLines.map((l) => l.arrows)];
   const viewer: 'w' | 'b' = studentColor === 'white' ? 'w' : 'b';
   // A key square carries the sentence of the fact it belongs to — its anchor
   // when the words describe it without naming it ("only four squares").
@@ -532,9 +535,69 @@ export function segmentMarks(
       const plan = seg.planArrows?.some((p) => p.startSquare === a.startSquare && p.endSquare === a.endSquare);
       return { from: a.startSquare, to: a.endSquare, ...(plan && seg.planArrowsSaid ? { said: seg.planArrowsSaid } : {}) };
     }),
-    lines: [...(drawnPlies.length >= 2 ? [{ moves: drawnPlies.map((p) => ({ from: p.ply.uci.slice(0, 2), to: p.ply.uci.slice(2, 4), fen: p.ply.fenBefore })), ...(seg.spokenLineSaid ? { said: seg.spokenLineSaid } : {}) }] : []), ...namedLM.lines.map((l) => ({ moves: l.moves, said: l.said }))],
+    lines: [...(drawnPlies.length >= 1 ? [{ moves: drawnPlies.map((p) => ({ from: p.ply.uci.slice(0, 2), to: p.ply.uci.slice(2, 4), fen: p.ply.fenBefore })), ...(seg.spokenLineSaid ? { said: seg.spokenLineSaid } : {}) }] : []), ...namedLines.map((l) => ({ moves: l.moves, said: l.said }))],
   });
   return { highlights, arrows, lines, items };
+}
+
+/** The plies of a segment's spoken line its words name: the line's own
+ *  sentence (`spokenLineSaid`, else the whole narration when the line carries
+ *  none) must still be in the narration, and a ply is kept only when that
+ *  sentence names its move — never the move just played (the board shows it).
+ *  Empty when the words say none of it. */
+export function spokenLineNamedPlies(
+  seg: Pick<ReviewMoveSegment, 'narration' | 'fenBefore' | 'fenAfter' | 'spokenLineArrows' | 'spokenLineSaid'>,
+): Array<{ uci: string; fenBefore: string; fenAfter: string }> {
+  const narration = seg.narration ?? '';
+  const plies = seg.spokenLineArrows ?? [];
+  if (!narration || plies.length === 0) return [];
+  const words = seg.spokenLineSaid ?? narration;
+  if (!narration.includes(words)) return [];
+  const unmark = (x: string): string => x.replace(/^…/, '').replace(/[+#?!]/g, '');
+  // Each named move once, with its side when the words mark Black's moves "…":
+  // "you play Kg3 and Rxf3" names White's Rxf3, never their …Rxf3 a move before,
+  // and a move named once is drawn once, never again where the line repeats it.
+  const marksBlack = words.includes('…');
+  let cursor = 0;
+  const said = extractMentionedSans(words).map((san) => {
+    const at = words.indexOf(san, cursor);
+    const black = at > 0 && words[at - 1] === '…';
+    if (at >= 0) cursor = at + san.length;
+    return { san: unmark(san), side: marksBlack ? (black ? 'b' : 'w') : null as 'w' | 'b' | null, used: false };
+  });
+  const position = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
+  const playedUci = ((): string | null => {
+    // The move from the board before to the board after.
+    try {
+      if (!seg.fenBefore) return null;
+      const m = new Chess(seg.fenBefore).moves({ verbose: true }).find((x) => x.after.split(' ')[0] === seg.fenAfter.split(' ')[0]);
+      return m ? `${m.from}${m.to}${m.promotion ?? ''}` : null;
+    } catch { return null; }
+  })();
+  const kept = plies.map((a) => {
+    if (!a.uci || a.uci.length < 4) return false;
+    try {
+      const m = new Chess(a.fenBefore).move({ from: a.uci.slice(0, 2), to: a.uci.slice(2, 4), promotion: a.uci[4] as 'q' | undefined });
+      if (!m) return false;
+      // The move this ply played, from the board before it, is the board's own
+      // (said, it anchors a line said by its key moves: "you play Ng5+ and Nxf7 a move later").
+      if (seg.fenBefore && a.uci === playedUci && position(a.fenBefore) === position(seg.fenBefore)) return 'played';
+      const named = said.find((x) => !x.used && x.san === unmark(m.san) && (x.side === null || x.side === m.color));
+      if (!named) return false;
+      named.used = true;
+      return true;
+    } catch { return false; }
+  });
+  const playedAt = kept.indexOf('played');
+  const first = kept.indexOf(true);
+  const last = kept.lastIndexOf(true);
+  if (first < 0) return [];
+  const playedNamed = playedAt >= 0 && playedAt < first && said.some((x) => !x.used && x.san === unmark(new Chess(plies[playedAt].fenBefore).move({ from: plies[playedAt].uci.slice(0, 2), to: plies[playedAt].uci.slice(2, 4), promotion: plies[playedAt].uci[4] as 'q' | undefined }).san));
+  // A line said by its key moves ("Rg5+ and, two moves later, Qxf8+") is the
+  // whole line between them, drawn in full (G6: a line played out is arrowed
+  // move by move); otherwise only the moves the words name.
+  if (/\bmoves? later\b/.test(words)) return plies.slice(playedNamed ? playedAt + 1 : first, last + 1);
+  return plies.filter((_, i) => kept[i] === true);
 }
 
 /** The line a kept fact says, as the walk plays it (`spokenLineArrows`): every
