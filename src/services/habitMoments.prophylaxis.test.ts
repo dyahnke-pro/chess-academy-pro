@@ -1,28 +1,28 @@
-// The prophylaxis thread of a game (Danya v4 26ZXZEiudhA game 0: h3 against
-// …Bg4, then a4 against …b5).
-import { describe, it, expect } from 'vitest';
+// A pawn move that takes away their answer to the plan (Danya v4 26ZXZEiudhA
+// game 1, 20…c5: after …Ra4 the knight answers Nd4; c5 covers d4). Reads:
+// Stockfish 18 depth 12, MultiPV 5 (the bench's), and …c5 on its own at
+// depth 16, saved here.
+import { it, expect } from 'vitest';
 import { habitMoments } from './habitMoments';
 import { renderHabitMoment } from './teachingSentence';
 
-const HISTORY = ['e4', 'd5', 'exd5', 'Qxd5', 'Nc3', 'Qd6', 'd4', 'Nf6', 'Nf3', 'Nc6', 'h3', 'a6', 'Bc4', 'e6', 'O-O', 'Be7', 'Bg5', 'O-O'];
-const FEN = 'r1b2rk1/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 w - - 4 10';
+const FEN = 'r5k1/2p1p3/1p3bpp/p2R1b2/5r2/1NP2P1P/PP4P1/2K4R b - - 0 20';
+const before = [
+  { evaluation: -543, mate: null, moves: ['f5e6', 'd5d1', 'e6b3', 'a2b3', 'a5a4', 'c1b1'] },
+  { evaluation: -542, mate: null, moves: ['f6g5', 'b3d2', 'f5e6', 'd5e5', 'f4f6', 'h1e1', 'e6f7', 'e5e4', 'g5d2', 'c1d2'] },
+  { evaluation: -542, mate: null, moves: ['c7c6', 'd5d1', 'f6g5', 'b3d2', 'a8d8', 'g2g3', 'f4f3', 'g3g4', 'f3f2', 'g4f5'] },
+  { evaluation: -525, mate: null, moves: ['f4a4', 'b3d4', 'f6d4', 'c3d4', 'a4a2', 'd5f5', 'a2a1', 'c1c2', 'a1h1', 'f5e5', 'g8f7'] },
+  { evaluation: -507, mate: null, moves: ['f4c4', 'h1e1', 'a5a4', 'b3d4', 'a4a3', 'g2g4', 'c7c6', 'd4f5', 'c6d5'] },
+  { evaluation: -485, mate: null, moves: ['c7c5', 'h1e1', 'f6h4', 'e1e3', 'a8f8', 'b3d2', 'f5c8', 'd2e4', 'f4f7', 'e3d3', 'g8g7'] },
+];
+const run = (san: string) => habitMoments({ fenBefore: FEN, san, history: [], student: 'b', before, after: [], every: null, clock: null } as never);
 
-describe('prophylaxis thread', () => {
-  it('a4 stops …b5, as h3 stopped …Bg4 earlier', () => {
-    const m = habitMoments({ fenBefore: FEN, san: 'a4', history: HISTORY, student: 'w', before: [], after: [] }).find((x) => x.kind === 'prophylaxis-thread');
-    expect(m).toBeTruthy();
-    expect(renderHabitMoment(m!, 'a4', 'k')).toMatch(/…b5.*h3.*…Bg4|h3.*…Bg4.*…b5/);
-  });
-  it('no earlier stop in the game: nothing (control)', () => {
-    const m = habitMoments({ fenBefore: FEN, san: 'a4', history: [], student: 'w', before: [], after: [] }).find((x) => x.kind === 'prophylaxis-thread');
-    expect(m).toBeUndefined();
-  });
+it('…c5 takes d4 from the knight on b3, their answer to …Ra4', () => {
+  const m = run('c5').find((x) => x.kind === 'prophylaxis');
+  expect(m).toMatchObject({ square: 'd4', piece: { square: 'b3', piece: 'n' }, reply: 'Nd4' });
+  expect(renderHabitMoment(m!, '…c5', 'k')).toMatch(/…c5 takes d4 away from their knight on b3/);
 });
 
-describe('the opening recap where development is done', () => {
-  it('a4 (first developed board): h3 took …Bg4 away, and a4 takes …b5 away now', () => {
-    const m = habitMoments({ fenBefore: FEN, san: 'a4', history: HISTORY, student: 'w', before: [], after: [] }).find((x) => x.kind === 'opening-recap');
-    expect(m).toBeTruthy();
-    expect(renderHabitMoment(m!, 'a4', 'k')).toBe('With development done, look back at the opening: h3 took …Bg4 away, and a4 takes …b5 away now. Quiet moves that take their ideas away are a plan too.');
-  });
+it('…c6 covers no square their answer uses (control)', () => {
+  expect(run('c6').some((x) => x.kind === 'prophylaxis')).toBe(false);
 });

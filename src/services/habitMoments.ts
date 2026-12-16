@@ -95,6 +95,9 @@ export type HabitMoment =
   /** The student's sound move seems to drop a piece: the obvious capture of it
    *  is refuted in the engine's read after the move (`refute`: the student's
    *  answer to it). */
+  /** A pawn move that takes away the square their piece answers the plan
+   *  move with (`plan` then `reply` in the engine's read before the move). */
+  | { kind: 'prophylaxis'; square: string; piece: Unit; plan: string; reply: string }
   | { kind: 'looks-impossible'; piece: Unit; take: string; refute: string; gapCp: number }
   | { kind: 'think-budget'; mine: boolean; band: 'only' | 'complex' | 'won-many' | 'captures'; moves: string[]; gapCp: number; played: boolean; captures?: number }
   | { kind: 'clock'; read: ClockRead }
@@ -725,6 +728,8 @@ export function shieldTrap(fen: string, side: Color): { shield: Unit; by: Unit; 
 
 /** A capture this close to the best (cp) is one that works. */
 const CAPTURE_WORKS_CP = 50;
+/** A quiet move this close to the best (cp) keeps the plan: a pawn at most. */
+const PLAN_KEEP_COST_CP = 100;
 /** The last move of `history` (SAN) went to `sq`: a capture there is a take-back. */
 const lastMoveLandedOn = (history: readonly string[], sq: string): boolean => {
   const last = history[history.length - 1] ?? '';
@@ -1199,6 +1204,31 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       if (!answer || answer.m.to === take.m.to) continue;
       const refute = answer.m.san;
       out.push({ kind: 'looks-impossible', piece: { square: take.m.to, piece: take.m.captured }, take: take.m.san, refute, gapCp: theirBest - cp });
+      break;
+    }
+  }
+
+  // PROPHYLAXIS (his "prophylactic moves keep the plan running"): the
+  // student's pawn move takes away the square their piece uses to answer the
+  // plan move — in the engine's read before the move, the plan move and then
+  // their piece landing on a square this pawn now covers.
+  if (mine && mv.piece === 'p' && !mv.captured && playedCost != null && playedCost <= PLAN_KEEP_COST_CP) {
+    const dir = mover === 'w' ? 1 : -1;
+    const them = other(mover);
+    const covers = [-1, 1].map((df) => `${String.fromCharCode(mv.to.charCodeAt(0) + df)}${Number(mv.to[1]) + dir}`).filter((x) => /^[a-h][1-8]$/.test(x));
+    for (const l of i.before) {
+      if (l.moves[0] === playedUci || l.moves.length < 2) continue;
+      const plan = playUci(i.fenBefore, l.moves[0]);
+      if (!plan) continue;
+      const reply = playUci(plan.c.fen(), l.moves[1]);
+      if (!reply || reply.m.captured || reply.m.piece === 'p' || reply.m.piece === 'k' || !covers.includes(reply.m.to)) continue;
+      // An ANSWER: from that square their piece hits a piece of the student's
+      // (a minor or more) — the counterplay the pawn move takes away.
+      const hitsPiece = reply.c.board().flat().some((u) => !!u && u.color === mover && u.type !== 'p' && u.type !== 'k' && reply.c.attackers(u.square, them).includes(reply.m.to as Square));
+      if (!hitsPiece) continue;
+      // The square was free for it before: no pawn of the student's covered it.
+      if (attackersOf(before, reply.m.to, mover).some((u) => u.piece === 'p')) continue;
+      out.push({ kind: 'prophylaxis', square: reply.m.to, piece: { square: reply.m.from, piece: reply.m.piece }, plan: plan.m.san, reply: reply.m.san });
       break;
     }
   }
