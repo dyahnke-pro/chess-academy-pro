@@ -5,7 +5,7 @@
  "game": "FrankfurtAirport (White, 1256) - nubpiyu (1134), 15+10, chess.com 64218791327: 1-0, mate on ply 39",
  "ideas": 162,
  "records_total": 169,
- "generatedAt": "2026-12-16 12:51 UTC",
+ "generatedAt": "2026-12-16 13:09 UTC",
  "counts": {
   "mapped": 154,
   "set-aside": 15,
@@ -7192,20 +7192,21 @@
    "added": "by the mapper (idea in the transcript the gold list lacks)",
    "board": {
     "kind": "line",
-    "fen": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn1P/2pP2P1/1P3N2/P1P1BP2/RNBQK2R b KQkq - 0 10",
+    "fen": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn1P/2pP4/1P3N2/P1P1BPP1/RNBQK2R w KQkq - 1 10",
+    "move": "g4",
+    "moveIsGameMove": false,
     "from": {
      "ply": 13,
      "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
     },
     "line": [
      "Bd7",
-     "g4",
-     "Nge7",
      "h4",
-     "Nf5",
-     "h5"
+     "Nge7",
+     "h5",
+     "Nf5"
     ],
-    "sideToMove": "black"
+    "sideToMove": "white"
    },
    "whose": "student",
    "evidenceKind": "words+replay",
@@ -7213,14 +7214,15 @@
     "X:w:h4:1",
     "X:w:f5:1",
     "wRh1",
-    "bNf5"
+    "bNf5",
+    "pwPg4"
    ],
-   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is fixed by the moves he names and replayed from the game. checked by code: White attacks h4 2 time(s) on the board after the line; White attacks f5 1 time(s) on the board after the line; White rook on h1; Black knight on f5. He compares the two versions out loud; this board was on screen (frame read 1499.5 s)",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is fixed by the moves he names and replayed from the game. checked by code: g4 is legal on the board; White attacks h4 2 time(s) on the board after the line; White attacks f5 1 time(s) on the board after the line; White rook on h1; Black knight on f5; after the move: White pawn on g4. He compares the two versions out loud. Move order corrected 2026-12-16: …Bd7 h4 …Nge7 h5 …Nf5 and then g4 (the earlier order put g4 before …Nf5, so the knight would have walked onto an attacked square and hung, gxf5 +3.66). Both orders reach the same final board, which was on screen (frame read 1499.5 s)",
    "continues": 118,
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "engine": "d18 on this board: …Nh6 +0.18 is the engine's choice, …Nfe7 +0.64: agrees the knight goes back"
+   "engine": "d18 after g4: …Nh6 +0.16 is the engine's choice, …Nfe7 +0.64: agrees the knight goes back; before g4, g4 is among White's top three (+0.21)"
   },
   {
    "id": 163,

@@ -4,3 +4,4 @@
 01:08 first full map written: 167 records (148 mapped, 19 set aside, 0 unmapped), self-check 0 failures, six-word guard 0 hits; starting second pass
 01:12 second pass done: 169 records (148 mapped, 21 set aside, 0 unmapped), 126 mapped boards screen-confirmed, self-check 0 failures, guard 0 hits; summary + mapcheck written
 12:51 UTC coordinator review: #21 #110 #139 #141 #143 #155 mapped; 154 mapped / 15 set aside / 0 unmapped; selfcheck 0, guard 0
+13:10 UTC #162 move order corrected (…Bd7 h4 …Nge7 h5 …Nf5 | g4); selfcheck 0, guard 0
