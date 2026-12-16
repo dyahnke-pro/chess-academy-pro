@@ -44,8 +44,6 @@ export type TryClaim =
     moverCp?: number;
     /** A win BACK that still leaves the gainer behind on the board: its material balance at the line's quiet end (pawns' worth, negative = behind), set when it is two or more behind although the gainer stood no further behind on the board than the unit is worth and a pawn — the win back looks as if it levels the game and does not (mirror -FRuDd_oXz4 #54). */
     stillBehind?: number;
-    /** A win back that is only the take-back of an even trade on one square (`winsRead`). */
-    trade?: boolean;
     /** The loser's queen is out of play right after the win (`queenOutOfPlay`): it hits nothing of the
      *  gainer's and no square it can safely reach does either (mirror -FRuDd_oXz4 #232). */
     offside?: TryUnit }
@@ -634,12 +632,7 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     const unitSq = (pick.x.flags.includes('e') ? `${pick.x.to[0]}${pick.x.from[1]}` : pick.x.to) as Square;
     const unit: TryUnit = { piece: pick.x.captured as PieceSymbol, square: unitSq, color: other(gainer) };
     const abs = material(w.boards[q + 1], gainer) - material(w.boards[q + 1], other(gainer));
-    // A PLAIN TRADE (6si probe g4: "…Nh4 Nxh4 …Qxh4, they win back your knight
-    // on h4"): the board started level for the gainer, the line's last capture
-    // before it took a piece on the very square, and the gainer takes back
-    // there — nothing was won, the pieces came off.
-    const trade = back && startFor >= -0.5 && endFor >= -0.5 && endFor <= 0.5 && at >= 1 && !!w.moves[at - 1].captured && w.moves[at - 1].to === w.moves[at].to;
-    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, ...(trade ? { trade: true } : {}), ...(back && abs <= -2 && startFor >= -V[unit.piece] - 1.5 ? { stillBehind: abs } : {}) }, at };
+    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, ...(back && abs <= -2 && startFor >= -V[unit.piece] - 1.5 ? { stillBehind: abs } : {}) }, at };
   }
   return null;
 }
@@ -1823,9 +1816,10 @@ function gambitRead(fen: string, m: Move, w: LineWalk, moverCp: number, best: We
   // "THE BEST MOVE" ONLY WHEN THE READ CAN CARRY IT (mirror 6si line boards,
   // …cxd4: Qxd4 −0.09 beside Nxd4 −0.13 at depth 12, and Nxd4 on top at
   // depth 18): a lead inside the equal bar is no ranking, so the recapture is
-  // said as good as the move next to it, never as the best.
+  // said as good as the move next to it, never as the best. (The try itself
+  // is not that move: it is weighed in its own sentence.)
   const bestCp = seatCp(best, m.color);
-  const next = recapture ? reads.filter((r) => r !== best && r.moves[0] && bestCp - seatCp(r, m.color) < TRY_EQUAL_CP)
+  const next = recapture ? reads.filter((r) => r !== best && r.moves[0] && r.moves[0] !== `${m.from}${m.to}${m.promotion ?? ''}` && bestCp - seatCp(r, m.color) < TRY_EQUAL_CP)
     .sort((a, z) => seatCp(z, m.color) - seatCp(a, m.color))[0] : undefined;
   const nm = next ? legal.get(next.moves[0]) : undefined;
   return { kind: 'gambit', pawn: { piece: 'p', square: sq, color: them }, recapture, rival: nm ? dotted(nm.san, m.color) : null };
