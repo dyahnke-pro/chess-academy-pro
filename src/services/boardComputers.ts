@@ -177,7 +177,7 @@ import { trickSidestepped } from './forkTrick';
 import { habitsOf, opponentHabits, winsByAnotherPlan } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
 import { planIdeas, planIdeaSquares, chainLeversOf, DECISION_KINDS } from './planIdeas';
-import { lineTactics, newHitPins, takeBackDrops, newXrays, guardedCapture, dropsShifted, forkAnswered, shotsStopped } from './lineTactics';
+import { lineTactics, newHitPins, takeBackDrops, guardsInTime, newXrays, guardedCapture, dropsShifted, forkAnswered, shotsStopped } from './lineTactics';
 import { purposeIdeas, purposeSquares, type PurposeIdea } from './purposeIdeas';
 import { readTiming, timingClause } from './moveTiming';
 import { detectBluff, bluffClause } from './bluffDetector';
@@ -383,6 +383,7 @@ import { choiceWeightOf, evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTr
 import { engineJudgements, type EngineJudgement } from './engineJudgements';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
+import { renderLeverBeforeGuard } from './teachingSentence';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
 /** A habit about the move's own standing in the book is a claim about that
@@ -10282,6 +10283,14 @@ export const BOARD_COMPUTERS = {
           const text = renderTakeBackDrop(d, ctx.student);
           out.push(fact({ key, claims: [key], text, proof: squaresProof(text, [d.lost.square]) ?? NO_PROOF.description, squares: [d.lost.square], stakes: null,
             seat: d.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
+          // The lever cannot wait: their guard would close the trick (#31).
+          const lev = (() => { try { return new Chess(ctx.prior.fenBefore).move(ctx.prior.san).san; } catch { return null; } })();
+          const before = lev ? renderLeverBeforeGuard(d, guardsInTime(ctx.prior.fenBefore, ctx.prior.san, d), lev.replace(/[+#]$/, ''), ctx.student) : null;
+          if (before) {
+            const k3 = `lever-before-guard:${d.defence}:${d.lost.square}`;
+            out.push(fact({ key: k3, claims: [k3], text: before, proof: squaresProof(before, [d.lost.square]) ?? NO_PROOF.description, squares: [d.lost.square], stakes: null,
+              seat: d.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
+          }
           // Why the piece has no guard: its own minor still at home (#157).
           const why = renderDropCutOff(d, ctx.student);
           if (why && d.cutOff) {

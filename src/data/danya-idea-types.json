@@ -462,6 +462,7 @@
   "leaves s p on m without a guard",
   "leaves the p only m or m and m mates",
   "m and m both run into m",
+  "m comes in time n move later m would guard s p on m and then m would hold",
   "m does not hang s p on m",
   "m forks s p on m",
   "m forks s p on m and s p on m",

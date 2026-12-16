@@ -3495,6 +3495,14 @@ export function renderTakeBackDrop(d: DropRead, student: 'w' | 'b'): string {
   return closeSentence(`If ${other}${d.defence}, ${own}${d.capture}, and taking back with ${other}${d.takeBack} leaves ${unitWords(d.lost, student)} to ${own}${d.drop}`);
 }
 
+/** The lever comes before the guard (`guardsInTime`): their moves that would
+ *  guard the dropped piece and close the trick, so the lever cannot wait. */
+export function renderLeverBeforeGuard(d: DropRead, guards: readonly string[], lever: string, student: 'w' | 'b'): string | null {
+  if (guards.length === 0) return null;
+  const own = d.mover === 'w' ? '' : '…';
+  return `${own}${lever} comes in time: one move later, ${orList([...guards])} would guard ${unitWords(d.lost, student)}, and then ${d.mover === 'w' ? '…' : ''}${d.defence} would hold.`;
+}
+
 /** Why the dropped piece has no guard (`DropRead.cutOff`): its own minor
  *  still at home beside it on the back rank. Null when there is no such cause. */
 export function renderDropCutOff(d: DropRead, student: 'w' | 'b'): string | null {
