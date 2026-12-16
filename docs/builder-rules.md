@@ -17,3 +17,9 @@ HARD RULES
 - After EACH row: append one line to your progress log: `HH:MM #id cause: <one line> | FIXED|CORRECTED|ALREADY|BLOCKED | <computer> | <the new sentence>` (use `date -u +%H:%M`), then `git add` the touched source/test files (never `git add -A`, never the whole audit-reports folder; add the log with `git add -f <logfile>`), commit, and `git push origin HEAD`.
 - Order: cheapest rows first. Do not spend more than ~20 minutes on one row; log BLOCKED with what you found and go on.
 - STOP TIME: as given in your task (check `date -u`). At the stop time finish the row in hand, commit, push, and reply with a short list: each row id and its status.
+
+## New computer when a change would break something (David 2026-12-16 5:20 PM CT)
+If changing an existing computer to make a new row speak would break what it already says
+(a regression on any finished video, a false sentence, or a lost idea), do NOT bend it:
+build a new computer for the new case and leave the old one as it was. Same kind of fact
+and nothing breaks → improve the old one. Never glue a second idea into an old sentence.
