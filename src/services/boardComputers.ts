@@ -262,7 +262,7 @@ import { captureOrder, type OrderRead } from './captureOrder';
 import { knightSquareTaken } from './knightSquareTaken';
 import { seatCp } from './winChance';
 import { principleLine, principleContrastLine } from './moveFundamentals';
-import { statusBandChange } from './statusBand';
+import { statusBandChange, winningNotOver } from './statusBand';
 import { refutedFromFan, candidatesFromAmateur, refutedAltProof, type FanLine } from './refutedAlternativeCore';
 import { pawnHit, lineTakesPiece } from './trappedPiece';
 import { moverLineProof } from './exchangeLedger';
@@ -3310,8 +3310,11 @@ export const BOARD_COMPUTERS = {
       // ("technique from here"), so it is not a bare label.
       // `student` is taken so the reason stays one field away when that gap
       // is closed; nothing else needs it.
-      void student;
-      return fact({ key: text, claims: [], text, proof: NO_PROOF.description, squares: [], stakes: null,
+      // The one reason it does carry: the crossing into winning with pieces
+      // still at home is not over (6si_sctYAS0 #68) — read off this board.
+      const notOver = /winning this now/.test(text) ? winningNotOver(fen, student) : null;
+      const said = notOver ? `${text} ${notOver}` : text;
+      return fact({ key: said, claims: [], text: said, proof: NO_PROOF.description, squares: [], stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
     }),
     computer: 'statusBandChange',

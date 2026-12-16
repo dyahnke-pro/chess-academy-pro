@@ -1,7 +1,9 @@
 // statusBand — the general's opening read: the game's standing crossed a band
 // since the last read (better, level, worse, winning, lost). Said through the
 // one registry (`boardComputers` → `statusBand`); the live read asks it there.
+import { Chess, type Color, type Square } from 'chess.js';
 import { evalBand } from './evalBand';
+import { andList } from '../utils/andList';
 
 /** STATUS bands from the student's POV (cp). The general's opening read. */
 export type StatusBand = 'lost' | 'worse' | 'level' | 'better' | 'winning';
@@ -42,4 +44,24 @@ export function statusBandChange(studentCp: number, prevStudentCp: number): stri
   // Down from winning but still better: the edge is not gone.
   if (cur === 'better') return `You're still better, but the win isn't clear any more.`;
   return `The edge is gone — it's level again.`;
+}
+
+/** WINNING, BUT NOT OVER (6si_sctYAS0 #68, his "it is not over: the queenside
+ *  pieces have not even started"): on the crossing into winning, the
+ *  student's pieces still on their starting squares (two or more) are why the
+ *  win still takes technique. Null when fewer than two are home. */
+export function winningNotOver(fen: string, student: Color): string | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const r = student === 'w' ? '1' : '8';
+  const rights = fen.split(' ')[2] ?? '-';
+  const home: Array<[string, string, string]> = [[`b${r}`, 'n', 'knight'], [`g${r}`, 'n', 'knight'], [`c${r}`, 'b', 'bishop'], [`f${r}`, 'b', 'bishop'], [`d${r}`, 'q', 'queen']];
+  const out: string[] = [];
+  for (const [sq, t, name] of home) { const p = c.get(sq as Square); if (p && p.type === t && p.color === student) out.push(`${name} on ${sq}`); }
+  for (const [sq, right] of [[`a${r}`, student === 'w' ? 'Q' : 'q'], [`h${r}`, student === 'w' ? 'K' : 'k']]) {
+    const p = c.get(sq as Square);
+    if (p && p.type === 'r' && p.color === student && !rights.includes(right)) out.push(`rook on ${sq}`);
+  }
+  if (out.length < 2) return null;
+  return `It is not over yet: your ${andList(out)} have not left their starting squares, so the win still takes technique.`;
 }
