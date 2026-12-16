@@ -102,13 +102,15 @@
   },
   "8": {
    "ply": 8,
-   "verdict": "no-why",
+   "verdict": "corrected",
    "coach": {
     "ply": 8,
-    "computer": "habitMoments",
-    "text": "exd4 is the usual move here (91% of master games); Bb4 is played in 9%, acceptable but less common."
+    "computer": "tryLines",
+    "text": "…Bb4 is playable, a little below …exd4, and the game stays about level.",
+    "where": "ply 8"
    },
-   "note": "sideline said; 'White slightly better' not said: engine calls it level"
+   "note": "sideline said; 'White slightly better' not said: engine calls it level [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "9": {
    "ply": 8,
@@ -199,13 +201,15 @@
   },
   "199": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "…Bxc3 is the engine's own choice here, and you stay a little better."
+    "computer": "tryLines",
+    "text": "If …Qxe4, they win your pawn on e4. Even so, the engine prefers …Qf4+.",
+    "where": "line/probe"
    },
-   "note": "the line's end (a pawn up, bishop pair, better structure) is not summed up"
+   "note": "the line's end (a pawn up, bishop pair, better structure) is not summed up [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "200": {
    "ply": 9,
@@ -554,11 +558,13 @@
    "ply": 24,
    "verdict": "no-why",
    "coach": {
-    "ply": 23,
+    "ply": 24,
     "computer": "moveOrder",
-    "text": "Kh2 comes first because it makes Ng1 possible: before it, Ng1 could not be played."
+    "text": "Kh2 comes first because it makes Ng1 possible: before it, Ng1 could not be played. Ng1 in turn unblocks your pawn on f2, so f4 can come against their pawn on e5.",
+    "where": "ply 23"
    },
-   "note": "strict pass: only 'it makes Ng1 possible' is said; that it also answers …Nh5 and starts the g3/f4 plan is not in one place"
+   "note": "strict pass: only 'it makes Ng1 possible' is said; that it also answers …Nh5 and starts the g3/f4 plan is not in one place [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "50": {
    "ply": 23,
@@ -1047,13 +1053,15 @@
   },
   "81": {
    "ply": 29,
-   "verdict": "no-why",
+   "verdict": "corrected",
    "coach": {
     "ply": 29,
-    "computer": "tryLines",
-    "text": "After …Nxh4 gxh4: Nh3 brings your knight on g1 back into play."
+    "computer": "whyNotMove",
+    "text": "…Qh3+ looks dangerous, but Nxh3 just takes the queen. The engine prefers …f5.",
+    "where": "line/probe"
    },
-   "note": "the knight's guard of h3 is used, not explained"
+   "note": "the knight's guard of h3 is used, not explained [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "82": {
    "ply": 29,
@@ -1324,14 +1332,15 @@
   },
   "255": {
    "ply": 33,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": 34,
-    "computer": "perpetualCheck",
-    "text": "After …Bg4 Be2 …f5 Bxg4 …fxg4 f3 …Qh4+ Kg2, their queen goes back and forth checking from g3 and h4, and the engine scores the line as a draw: a perpetual check.",
-    "was": "After gxf4 …Qh4+ Kg2 …exf4 Qf3, their queen goes back and forth checking from g5 and h4, and the engine scores the line as a draw: a perpetual check."
+    "ply": 33,
+    "computer": "tryLines",
+    "text": "Bxc5 is about as good as gxf4, and the game stays about level.",
+    "where": "ply 33"
    },
-   "note": "the link is missing: taking on c5 first removes the bishop from e3, so the perpetual is gone"
+   "note": "the link is missing: taking on c5 first removes the bishop from e3, so the perpetual is gone [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "93": {
    "ply": 33,
@@ -1499,14 +1508,15 @@
   },
   "264": {
    "ply": 39,
-   "verdict": "missing",
-   "note": "taking on c5 first won a tempo, used to bring the queen out [partial: builder 8b on it]",
+   "verdict": "whole",
+   "note": "taking on c5 first won a tempo, used to bring the queen out [partial: builder 8b on it] [build 8, reported firing by builder; coordinator re-check owed]",
    "coach": {
     "ply": 39,
-    "computer": "intoTheirCamp",
-    "text": "Your queen leaves d1, the last piece between your rooks. Now the rooks on a1 and f1 guard each other.",
+    "computer": "itineraryAt",
+    "text": "Bxc5 first paid off: …exf4 hit nothing, so you had a free move, and Qf3 spends it bringing your queen out from d1.",
     "where": "ply 39"
-   }
+   },
+   "was_verdict": "missing"
   },
   "266": {
    "ply": 39,
@@ -1602,14 +1612,15 @@
   },
   "281": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": null,
-    "computer": "planIdeas",
-    "text": "A good plan for them: …Re5 heads for g5, …Rg5 brings more force toward your king, then after e5, …Rxe5 takes your pawn on e5 and puts a rook on the open e-file.",
-    "board": "line board after Re8"
+    "ply": 39,
+    "computer": "tryLines",
+    "text": "Rfc1 steps the rook off f1 so that your king can run there: after …Re5, Kf1 takes it, away from their bishop on c8 and their queen on h4. The rook steps aside first, then the king goes.",
+    "where": "line/probe"
    },
-   "note": "the rook lift to g5 is said; that it ends in mate, so your king has to run, is not [v3 line boards]"
+   "note": "the rook lift to g5 is said; that it ends in mate, so your king has to run, is not [v3 line boards] [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "283": {
    "ply": 39,
@@ -1847,13 +1858,15 @@
   },
   "311": {
    "ply": 39,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
-    "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "…Rxg1+ is the engine's own choice here, and you stay clearly better."
+    "ply": 39,
+    "computer": "tryLines",
+    "text": "If …Rxg1+ Ke2 …Rxc1 Rxc1, taking back with …Qxc1 drops their queen on c1 to Qxc1. Your queen on f4 guards c1.",
+    "where": "line/probe"
    },
-   "note": "strict pass: the verdict is said; the king to e2 with the queen guarding the rook is not"
+   "note": "strict pass: the verdict is said; the king to e2 with the queen guarding the rook is not [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "312": {
    "ply": 39,
@@ -2026,8 +2039,15 @@
   },
   "322": {
    "ply": 45,
-   "verdict": "missing",
-   "note": "with the bishops off and the knight on h3 there is no …Bg4 any more"
+   "verdict": "whole",
+   "note": "with the bishops off and the knight on h3 there is no …Bg4 any more [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": 45,
+    "computer": "itineraryAt",
+    "text": "Nh3 has nothing to fear from …Bg4: their light-squared bishop is off the board, so no bishop is left to come to g4 and hit your knight on h3 and your queen on f3 at once.",
+    "where": "ply 45"
+   }
   },
   "323": {
    "ply": 46,
@@ -2547,13 +2567,15 @@
   },
   "351": {
    "ply": 71,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 71,
-    "computer": "kingSiege",
-    "text": "The attacks are not equal: three of your pieces are at their king or one move away (the rook on e1, the rook on g4 and the knight on f4), against two of theirs at yours."
+    "computer": "habitMoments",
+    "text": "Their …Rxa2 takes a pawn, but the engine prefers …Rf5 by about a pawn: your reply Ne6+ comes with check, so your attack moves first. A pawn is not worth a move when the king is under fire.",
+    "where": "line/probe"
    },
-   "note": "'they can take pawns but lose more to the attack' not said"
+   "note": "'they can take pawns but lose more to the attack' not said [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "162": {
    "ply": 72,
@@ -2733,13 +2755,15 @@
   },
   "188": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "…Nxe4 is the engine's own choice here, and the game stays about level."
+    "computer": "tryLines",
+    "text": "…Nxe4 is the capture to make, not …Nxe5: after …Nxe5 dxe5, which hits their knight on f6, the engine rates …Nxe5 about a pawn worse.",
+    "where": "line/probe (try reads)"
    },
-   "note": "'they cannot take back on e5' (why) not said from this board"
+   "note": "'they cannot take back on e5' (why) not said from this board [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "189": {
    "ply": null,
@@ -2752,13 +2776,15 @@
   },
   "190": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "corrected",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "a3 hits their bishop on b4."
+    "computer": "tryLines",
+    "text": "If …Ba5 Nxc6 …dxc6, Qe5+ hits their units on c7 and a5 at once.",
+    "where": "line/probe"
    },
-   "note": "strict pass: only a3's hit is said, not the rest of his line (take on c6, queen check, queens off)"
+   "note": "strict pass: only a3's hit is said, not the rest of his line (take on c6, queen check, queens off) [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "191": {
    "ply": null,
@@ -3002,13 +3028,27 @@
   },
   "228": {
    "ply": null,
-   "verdict": "missing",
-   "note": "habit: always look at the tempting capture"
+   "verdict": "whole",
+   "note": "habit: always look at the tempting capture [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": null,
+    "computer": "habitMoments",
+    "text": "Spot the undefended pieces first: their knight on h5 has no guard, and your queen on d1 lines up on it behind your knight on f3 — an x-ray that strikes when the knight steps off. A capture that uncovers an x-ray is always worth calculating: Nxe5 takes a pawn and opens the line. Work it out to the end, and do not stop at the first count of material.",
+    "where": "ply 25"
+   }
   },
   "229": {
    "ply": null,
-   "verdict": "missing",
-   "note": "habit: do not stop the line at 'I am a pawn up'"
+   "verdict": "whole",
+   "note": "habit: do not stop the line at 'I am a pawn up' [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": null,
+    "computer": "habitMoments",
+    "text": "Spot the undefended pieces first: their knight on h5 has no guard, and your queen on d1 lines up on it behind your knight on f3 — an x-ray that strikes when the knight steps off. A capture that uncovers an x-ray is always worth calculating: Nxe5 takes a pawn and opens the line. Work it out to the end, and do not stop at the first count of material.",
+    "where": "ply 25"
+   }
   },
   "230": {
    "ply": null,
@@ -3140,13 +3180,15 @@
   },
   "124": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "corrected",
    "coach": {
-    "ply": 48,
+    "ply": null,
     "computer": "tryLines",
-    "text": "Rhg1 puts the rook on the half-open g-file."
+    "text": "Rhg1 frees h1 for your king, but the engine's line never uses it: after …Re5, Kh2 takes the king to h2 instead.",
+    "where": "line/probe"
    },
-   "note": "'so the king gets a way out' not said"
+   "note": "'so the king gets a way out' not said [build 8, reported firing by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "125": {
    "ply": null,
