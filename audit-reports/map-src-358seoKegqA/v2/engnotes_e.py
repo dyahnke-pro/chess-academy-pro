@@ -56,3 +56,4 @@ E[211]="d18 on board 83: …a5 -0.07 is Black's best move: agrees it is a very g
 E[243]="d18 on board 121: …Rb3 0.00 is the only move (…Kd8 +5.24): agrees it is the drawing move"
 E[278]="d18 on this review board: …Be7 +0.46, …Nb4 +0.51, …Nc6 +0.52"
 F[278]="d18 gives White about +0.5 here, not +0.2 (his engine's figure)"
+E[9]="d18 on board 4: Nf3 +0.75, d4 +0.71, Bb5+ +0.51; after Bb5+ …Bd7 Be2 …Nxd5 +0.42: agrees his line gives White less"

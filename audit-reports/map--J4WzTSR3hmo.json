@@ -5,28 +5,29 @@
  "game": "FrankfurtAirport (White, his account) - rockyMcmarley (Black), 15+10, chess.com 61454432179, 1-0 by mate 36.Qg4# (71 plies); clocks.json index 0, bench data/danya-build-benchmark-r5; live t about 26-1391 s, review t about 1391-1950 s",
  "ideas": 172,
  "records_total": 172,
- "generatedAt": "2026-12-16 19:08 UTC",
+ "generatedAt": "2026-12-16 19:15 UTC",
  "counts": {
-  "mapped": 157,
-  "set-aside": 15,
+  "mapped": 158,
+  "set-aside": 14,
   "unmapped": 0,
   "mappedByBoard": {
-   "general": 87,
+   "general": 88,
    "game": 67,
    "line": 3
   },
   "setAsideBy": {
    "not-chess": 8,
    "remark": 4,
-   "judgement": 2,
-   "off-board: people": 1
+   "off-board": 1,
+   "opinion": 1
   },
-  "hasWhyFalse": 50,
+  "hasWhyFalse": 51,
   "screenConfirmedMapped": 31,
   "whatif": [],
   "checkerFlags": 4
  },
  "how": {
+  "setAside": "six categories: opinion (a verdict that cannot be checked on a board), remark (personal, popularity, history, study advice, questions), not-chess (stream notes), off-board (people, clock, opponent tendency; detail in whyDetail), other game, garbled (move names not fixed by his words); a board verdict that can be checked is mapped (ruling 2026-12-16)",
   "ids": "0-171 are the gold ideas (data/danya-gold-r5/J4WzTSR3hmo.json) in its order",
   "fen": "board.fen is the position BEFORE board.move when a move is given, otherwise the position the idea describes; board.then are the moves he goes on to name after board.move; board.from + board.line replay to board.fen",
   "game": "one game: board.game and board.from.game are 0 (clocks.json index 0); the student plays White",
@@ -4136,24 +4137,36 @@
    "id": 107,
    "t": 1262.8,
    "link": "https://youtu.be/J4WzTSR3hmo?t=1262",
-   "gist": "The game is over; his opponent keeps giving away pieces.",
+   "gist": "The game is effectively over; Black keeps giving material away.",
    "kind": "practical",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "general",
+    "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R2R1K1 b - - 2 24",
+    "ply": 47,
+    "fenPly": 47,
+    "from": {
+     "ply": 47,
+     "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R2R1K1 b - - 2 24",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "both",
    "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A board verdict, checked by the engine (re-check 2026-12-16). Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 47: Kf5 +14.84: White is completely winning, agrees",
    "goldBoardWas": {
     "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R2R1K1 b - - 2 24",
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true
   },
   {
    "id": 108,
@@ -6299,14 +6312,15 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: people",
+   "why": "off-board",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "whyDetail": "people"
   },
   {
    "id": 169,
@@ -6322,7 +6336,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "judgement",
+   "why": "opinion",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",

@@ -20,7 +20,7 @@ r(103,'44||Bxa7|',"Bxa7 is a free pawn, so there is no reason to decline it.",'s
 r(104,'G:45|||',"With a big material lead, push a pawn to queen rather than hunting the king with rooks.",'s')
 r(105,'46||Rfe1+|',"Rfe1+ starts an easy skewer along the e-file against king and e7 bishop.",'s',facts='bKe6 bBe7')
 r(106,'G:46|||',"The b8 knight covers d7, so the king cannot use that square.",'s',facts='wNb8 X:w:d7:1')
-r(107,None,"The game is over; his opponent keeps giving away pieces.",'n',st='sa:judgement')
+r(107,'G:47|||',"The game is effectively over; Black keeps giving material away.",'b',why=False,note='A board verdict, checked by the engine (re-check 2026-12-16)')
 r(108,'G:50|||',"A piece defended only by its king is a pattern to notice early and often.",'b',facts='bBe7 bKf6')
 r(109,None,"He asks viewers which two moves pick up the bishop (answered in #111-#112).",'n',st='sa:remark')
 r(110,'G:50|||',"A king as sole defender is unstable: a check forces it to move.",'b')

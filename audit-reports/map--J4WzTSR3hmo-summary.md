@@ -12,11 +12,11 @@ Human lines: `human-lines-map--J4WzTSR3hmo.jsonl` (3). His words were read from 
 
 ## Counts
 
-- **Mapped: 157.** By board kind: game 67, general 87 (some of them on review lines), line 3.
-- **Set aside: 15.** By reason: {'not-chess': 8, 'remark': 4, 'judgement': 2, 'off-board: people': 1}.
+- **Mapped: 158.** By board kind: game 67, general 88 (some on review lines), line 3.
+- **Set aside: 14.** In the six categories: not-chess 8, remark 4, off-board 1 (people), opinion 1. #107 (the game is over) is now mapped as a board verdict (d18 +14.84).
 - **Unmapped: 0. 100% mapped: 172 of 172.**
 - **Screen-confirmed: 31.** Evidence: {'words+game-order': 90, 'screen+words': 31, 'words+replay': 36}.
-- **hasWhy:false: 50.** Whose: {'both': 47, 'opponent': 23, 'student': 87}.
+- **hasWhy:false: 51.** Whose: {'both': 47, 'opponent': 23, 'student': 87}.
 - **What-ifs: 0.** No idea fixes a hypothetical board.
 - **Engine:** every mapped record has a depth-18 note; `checkerFlag` on 4.
 
@@ -44,21 +44,20 @@ Where the engine agrees, the `engine` field says so. Examples:
 - Nc6 with the discovered attack is the best move;
 - Nd7+ and Bd4+ are equal.
 
-## Set-asides (one line each)
+## Set-asides (six categories: opinion, remark, not-chess, off-board, other game, garbled)
 
 - #0 (not-chess): The theme of this speedrun: he plays the openings he recommends to most club players.
 - #1 (not-chess): He expects to make opening mistakes and will go over the theory afterwards.
 - #2 (not-chess): Every game will stress sound opening development.
 - #5 (remark): Beginners play such moves a lot, so you need to know how to punish them.
 - #102 (not-chess): Openings do matter at low ratings; he will teach opening ideas and how to punish bad ones.
-- #107 (judgement): The game is over; his opponent keeps giving away pieces.
 - #109 (remark): He asks viewers which two moves pick up the bishop (answered in #111-#112).
 - #128 (not-chess): He is laying groundwork now that he can refer to later against stronger players.
 - #144 (remark): He asks the viewers where the c6 knight should go.
 - #166 (not-chess): It was game one of his fourth speedrun, which centres on openings.
 - #167 (remark): His repertoire: e4 as White, the King's Indian against d4, the Accelerated Dragon against e4.
-- #168 (off-board: people): His opponent played well for the rating.
-- #169 (judgement): A simple first game.
+- #168 (off-board / people): His opponent played well for the rating.
+- #169 (opinion): A simple first game.
 - #170 (not-chess): He will give recommendations against all the openings the student meets.
 - #171 (not-chess): Concrete theory will come later, around 800-900.
 

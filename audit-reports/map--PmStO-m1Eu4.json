@@ -5,33 +5,35 @@
  "game": "timo224 (White) - FrankfurtAirport (Black, his account), 15+10, chess.com 82021884419, 0-1, White resigned after 39...Ne2+ (78 plies); clocks.json index 0, bench data/danya-build-benchmark-r8; live t about 19-2190 s, review t about 2198-3630 s",
  "ideas": 391,
  "records_total": 391,
- "generatedAt": "2026-12-16 19:03 UTC",
+ "generatedAt": "2026-12-16 19:15 UTC",
  "counts": {
-  "mapped": 327,
-  "set-aside": 64,
+  "mapped": 337,
+  "set-aside": 54,
   "unmapped": 0,
   "mappedByBoard": {
-   "general": 98,
-   "game": 181,
+   "general": 107,
+   "game": 182,
    "line": 46,
    "whatif": 2
   },
   "setAsideBy": {
-   "remark": 32,
-   "judgement": 12,
-   "off-board: clock": 4,
-   "not-chess": 2,
-   "off-board: other game": 14
+   "remark": 28,
+   "opinion": 4,
+   "off-board": 4,
+   "garbled": 3,
+   "not-chess": 1,
+   "other game": 14
   },
-  "hasWhyFalse": 169,
-  "screenConfirmedMapped": 36,
+  "hasWhyFalse": 179,
+  "screenConfirmedMapped": 37,
   "whatif": [
    227,
    228
   ],
-  "checkerFlags": 10
+  "checkerFlags": 13
  },
  "how": {
+  "setAside": "six categories: opinion (a verdict that cannot be checked on a board), remark (personal, popularity, history, study advice, questions), not-chess (stream notes), off-board (people, clock, opponent tendency; detail in whyDetail), other game, garbled (move names not fixed by his words); a board verdict that can be checked is mapped (ruling 2026-12-16)",
   "ids": "0-390 are the gold ideas (data/danya-gold-r8/PmStO-m1Eu4.json) in its order",
   "fen": "board.fen is the position BEFORE board.move when a move is given, otherwise the position the idea describes; board.then are the moves he goes on to name after board.move; board.from + board.line replay to board.fen",
   "game": "one game: board.game and board.from.game are 0 (clocks.json index 0); the student plays Black",
@@ -345,25 +347,44 @@
    "id": 7,
    "t": 106.1,
    "link": "https://youtu.be/PmStO-m1Eu4?t=106",
-   "gist": "He announces the reply that balances sharpness with soundness (#8).",
+   "gist": "One reply balances sharp play with soundness: …Nd7 (#8).",
    "kind": "evaluation",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "game",
+    "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+    "move": "Nd7",
+    "moveIsGameMove": true,
+    "ply": 6,
+    "fenPly": 5,
+    "from": {
+     "ply": 5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
    },
-   "whose": "n/a",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 115.5,
+    "gapSeconds": 9.4,
+    "boardPart": "after",
+    "source": "source timeline entry at 115.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 115.5s (source timeline entry at 115.5s). checked by code: Nd7 is legal on the board and is the game move (ply 6). Reason to be computed from the board",
    "continues": 8,
-   "status": "set-aside",
-   "why": "remark",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 5: …Bd7 +0.19, …Nd7 +0.30, …Nc6 +0.41: …Nd7 is close to the best move, not dubious",
    "goldBoardWas": {
     "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true
   },
   {
    "id": 8,
@@ -3111,21 +3132,34 @@
    "gist": "Black is not just holding on here, and White is in real danger.",
    "kind": "evaluation",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "general",
+    "fen": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+    "ply": 23,
+    "fenPly": 23,
+    "from": {
+     "ply": 23,
+     "fen": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "both",
    "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A board verdict, checked by the engine (ruling 2026-12-16). Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 23: …Ne5 +0.05, …Bb7 +0.21, …Rd8 +0.39: about level",
+   "checkerFlag": "White is not in danger here: d18 has the position level (+0.05)",
    "goldBoardWas": {
     "fen": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b - - 1 12",
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true
   },
   {
    "id": 77,
@@ -3286,7 +3320,7 @@
    "evidenceKind": "words+game-order",
    "evidence": "live game",
    "status": "set-aside",
-   "why": "judgement",
+   "why": "opinion",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r4rk1/1bqnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w - - 2 13",
@@ -4261,15 +4295,27 @@
    "gist": "With accurate play White should be better.",
    "kind": "evaluation",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "general",
+    "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b - - 1 15",
+    "ply": 29,
+    "fenPly": 29,
+    "from": {
+     "ply": 29,
+     "fen": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b - - 1 15",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "both",
    "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A board verdict, checked by the engine (ruling 2026-12-16). Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 29: …Ba8 +1.45, …g6 +1.46: White is better, agrees",
    "goldBoardWas": {
     "fen": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w - - 0 12",
     "screenCheck": null,
@@ -4362,21 +4408,34 @@
    "gist": "His position is still solid, though tactics are coming.",
    "kind": "evaluation",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "general",
+    "fen": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 2 16",
+    "ply": 30,
+    "fenPly": 30,
+    "from": {
+     "ply": 30,
+     "fen": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 2 16",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "n/a",
+   "whose": "both",
    "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A board verdict, checked by the engine (ruling 2026-12-16). Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 30: Bxf6 +1.93, f3 +1.58, a5 +1.24",
+   "checkerFlag": "Not solid: after Bxf6 d18 gives White +1.93",
    "goldBoardWas": {
     "fen": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w - - 2 16",
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true
   },
   {
    "id": 111,
@@ -4502,14 +4561,15 @@
    "evidenceKind": "words+game-order",
    "evidence": "live game",
    "status": "set-aside",
-   "why": "off-board: clock",
+   "why": "off-board",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "3r1rk1/1bqn1ppp/pp1p1b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 18",
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "whyDetail": "clock"
   },
   {
    "id": 115,
@@ -4525,14 +4585,15 @@
    "evidenceKind": "words+game-order",
    "evidence": "live game",
    "status": "set-aside",
-   "why": "off-board: clock",
+   "why": "off-board",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "whyDetail": "clock"
   },
   {
    "id": 116,
@@ -4580,15 +4641,27 @@
    "gist": "Black has lost a pawn for little compensation.",
    "kind": "evaluation",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "general",
+    "fen": "3r1rk1/1bqn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 0 18",
+    "ply": 35,
+    "fenPly": 35,
+    "from": {
+     "ply": 35,
+     "fen": "3r1rk1/1bqn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 0 18",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "both",
    "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A board verdict, checked by the engine (ruling 2026-12-16). Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 35: …Ba8 +1.90, …Bc6 +2.17: White is clearly better, agrees",
    "goldBoardWas": {
     "fen": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w - - 1 19",
     "screenCheck": null,
@@ -4753,21 +4826,34 @@
    "gist": "Unless White is very exact, this can turn quickly.",
    "kind": "evaluation",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "general",
+    "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+    "ply": 38,
+    "fenPly": 38,
+    "from": {
+     "ply": 38,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "n/a",
+   "whose": "both",
    "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A board verdict, checked by the engine (ruling 2026-12-16). Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 38: Ncb5 +2.42, Bf1 +1.45, Ndb5 +0.92",
+   "checkerFlag": "Not a knife-edge: Ncb5 (+2.42) and Bf1 (+1.45) both keep a clear White edge",
    "goldBoardWas": {
     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true
   },
   {
    "id": 123,
@@ -5044,15 +5130,27 @@
    "gist": "Black is already playing with fire.",
    "kind": "evaluation",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "general",
+    "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 2 20",
+    "ply": 39,
+    "fenPly": 39,
+    "from": {
+     "ply": 39,
+     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 2 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "both",
    "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A board verdict, checked by the engine (ruling 2026-12-16). Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 39: …Qc6 +2.45, …Qxc2 +2.96, …Qe7 +3.47: Black is in serious trouble, agrees",
    "goldBoardWas": {
     "fen": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w - - 1 20",
     "screenCheck": null,
@@ -5191,14 +5289,15 @@
    "evidenceKind": "words+game-order",
    "evidence": "live game",
    "status": "set-aside",
-   "why": "off-board: clock",
+   "why": "off-board",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "bn1r1rk1/5ppp/BpqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 3 21",
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "whyDetail": "clock"
   },
   {
    "id": 135,
@@ -5293,7 +5392,7 @@
    "evidenceKind": "words+game-order",
    "evidence": "live game",
    "status": "set-aside",
-   "why": "off-board: clock",
+   "why": "off-board",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 5 22",
@@ -5305,7 +5404,8 @@
     "kind": "practical-advice",
     "moment": "opponent short of time",
     "gist": "Give a time-pressed opponent hard problems to calculate."
-   }
+   },
+   "whyDetail": "clock"
   },
   {
    "id": 138,
@@ -5813,7 +5913,7 @@
    "evidenceKind": "words+game-order",
    "evidence": "live game",
    "status": "set-aside",
-   "why": "judgement",
+   "why": "opinion",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w - - 2 24",
@@ -7479,21 +7579,33 @@
    "gist": "Black is now making real progress.",
    "kind": "evaluation",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "general",
+    "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
+    "ply": 69,
+    "fenPly": 69,
+    "from": {
+     "ply": 69,
+     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "both",
    "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A board verdict, checked by the engine (ruling 2026-12-16). Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 69: …Ra8 -2.95, …g5 -2.70: Black is winning, agrees",
    "goldBoardWas": {
     "fen": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b - - 6 35",
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true
   },
   {
    "id": 197,
@@ -7916,18 +8028,30 @@
    "id": 208,
    "t": 2133.6,
    "link": "https://youtu.be/PmStO-m1Eu4?t=2133",
-   "gist": "He has seen an easier win, and a pretty mating idea he will not play.",
+   "gist": "Black has an easy win here.",
    "kind": "other",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "general",
+    "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b - - 14 39",
+    "ply": 77,
+    "fenPly": 77,
+    "from": {
+     "ply": 77,
+     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b - - 14 39",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "student",
    "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. Only the win verdict is mapped (ruling 2026-12-16); the mating idea he will not show is not named. Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 77: …Bxa4 -5.53, …Ne2+ -5.22: Black is winning easily, agrees",
    "goldBoardWas": {
     "fen": "r7/4kpp1/1pbNn1p1/2b1p3/P3P1P1/2PR1PKP/8/1R6 b - - 12 38",
     "screenCheck": null,
@@ -7989,7 +8113,7 @@
    "evidenceKind": "words+game-order",
    "evidence": "live game",
    "status": "set-aside",
-   "why": "not-chess",
+   "why": "remark",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b - - 14 39",
@@ -8133,7 +8257,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "remark",
+   "why": "garbled",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
@@ -8765,7 +8889,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r1bqkbnr/pp1npppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq - 0 4",
@@ -8998,7 +9122,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r1bqkb1r/1p1npppp/p2p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq - 0 6",
@@ -9057,7 +9181,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 b kq - 1 6",
@@ -9080,7 +9204,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r1bqkb1r/1p1n1ppp/p2ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 w kq - 0 7",
@@ -9103,7 +9227,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
@@ -9126,7 +9250,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
@@ -9306,18 +9430,30 @@
    "id": 257,
    "t": 2512.8,
    "link": "https://youtu.be/PmStO-m1Eu4?t=2512",
-   "gist": "The real mistake came later.",
+   "gist": "After …Qc7 Black was still fine; the real mistake came later.",
    "kind": "other",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "general",
+    "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+    "ply": 18,
+    "fenPly": 18,
+    "from": {
+     "ply": 18,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "n/a",
+   "whose": "both",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review",
-   "status": "set-aside",
-   "why": "remark",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is fixed by the moves he names and replayed from the game. A board verdict, checked by the engine (ruling 2026-12-16). Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 18: a5 +0.35, Be2 +0.18: only a small White edge after …Qc7, agrees the mistake came later",
    "goldBoardWas": {
     "fen": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b kq - 0 8",
     "screenCheck": null,
@@ -9421,7 +9557,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b - - 0 10",
@@ -10373,7 +10509,7 @@
    "evidence": "post-game review",
    "continues": 289,
    "status": "set-aside",
-   "why": "remark",
+   "why": "garbled",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "r4rk1/2q1bppp/pp1ppn2/8/P1BQN3/4B2P/1PP2PP1/R2R2K1 b - - 0 16",
@@ -12165,7 +12301,7 @@
    "evidence": "post-game review",
    "continues": 331,
    "status": "set-aside",
-   "why": "remark",
+   "why": "garbled",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "bn1r1rk1/5p1p/1pqb3Q/4pB2/P3P3/7P/2P2PP1/R2R2K1 b - - 0 26",
@@ -13006,7 +13142,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
@@ -13029,7 +13165,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
@@ -13052,7 +13188,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
@@ -13075,7 +13211,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
@@ -13098,7 +13234,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
@@ -13121,7 +13257,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
@@ -13144,7 +13280,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "off-board: other game",
+   "why": "other game",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w - - 1 32",
@@ -14020,7 +14156,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "judgement",
+   "why": "opinion",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "b2r1rk1/2qn1ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 b - - 0 19",
@@ -14189,7 +14325,7 @@
    "evidenceKind": "words+replay",
    "evidence": "post-game review",
    "status": "set-aside",
-   "why": "judgement",
+   "why": "opinion",
    "confidence": "proven",
    "goldBoardWas": {
     "fen": "b2r1rk1/2qn1ppp/pp3b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b - - 2 19",

@@ -47,3 +47,4 @@ r(333,'G:98|||','b',False,'','A verdict on the board, checked by the engine',Non
 r(211,'83||a5|','o',False,'','The move just played, which he praises without naming it',None)
 r(243,'121||Rb3|','o',False,'','The move just played, which he praises without naming it',None)
 r(278,'G:9|Bf5 Nf3 e6 O-O||','b',False,'','His engine reading on the review line; checked at depth 18',None)
+r(9,'4||Bb5+|','s',False,'','A board verdict on his choice of line, checked by the engine (re-check 2026-12-16)',None)

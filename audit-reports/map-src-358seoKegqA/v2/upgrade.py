@@ -93,7 +93,8 @@ def build_new(id,rec,old):
     for k in ('humanLine','goldBoardWas'):
         if k in old: out[k]=old[k]
     return out,errs
-CAT=[('off-board: people','off-board: people'),('off-board: clock','off-board: clock'),('off-board: opponent','off-board: opponent tendency'),('not-chess','not-chess'),('remark','remark'),('judgement','judgement')]
+# the six set-aside categories: opinion, remark, not-chess, off-board (people, clock, opponent), other game, garbled
+CAT=[('off-board: people','off-board'),('off-board: clock','off-board'),('off-board: opponent','off-board'),('not-chess','not-chess'),('remark (another game','other game'),('remark','remark'),('judgement','opinion')]
 def main():
     v1=json.load(open(os.path.join(H,'map-v1.json')))
     ENG={}
@@ -140,7 +141,7 @@ def main():
         if o['status']=='set-aside':
             w=o['why']; cat=next((c for p,c in CAT if w.startswith(p)),w)
             o['why']=cat
-            if w!=cat: o['whyDetail']=w
+            if w!=cat: o['whyDetail']=w.replace('judgement','opinion')
         # engine
         b=o['board']
         if o['status']=='mapped' and b.get('fen'):

@@ -5,7 +5,7 @@ r(3,'3||Nc6|Bb5',"Had Black chosen …Nc6, Bb5 would lead to the Rossolimo, whic
 r(4,'4||Bb5+|',"Bb5+ is the Moscow variation, also known as the Canal variation.",'o',why=False)
 r(5,'5||Nc6|',"Blocking with …Nc6 is the most dubious answer to the check, yet the one with the most reward.",'s',why=False)
 r(6,'5||Bd7|',"Blocking with …Bd7 is the safest answer but tends to produce dry, drawish play.",'s',why=False)
-r(7,None,"He announces the reply that balances sharpness with soundness (#8).",'n',st='sa:remark',cont=8)
+r(7,'5||Nd7|',"One reply balances sharp play with soundness: …Nd7 (#8).",'s',why=False,cont=8)
 r(8,'5||Nd7|',"…Nd7 is the choice of players who want to win as Black, without being objectively dubious.",'s',why=False)
 r(9,'6||a4|',"He is not impressed by the fashionable a4, which he calls very positional.",'o',why=False)
 r(10,'7||Nf6|',"…Nf6 develops and makes White choose how to guard e4.",'s',facts='wPe4 N:Nxe4')

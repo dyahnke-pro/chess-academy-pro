@@ -29,7 +29,7 @@ r(192,'67||Bb7|',"…Bb7 improves the bishop and clears a path towards the a4 pa
 r(193,'G:69|||',"Keep every White weakness in sight and attack them all.",'b')
 r(194,'69||Ra8|Nc7',"…Ra8 is strong; Nc7 in reply achieves nothing.",'s')
 r(195,'69||Ra8|Nc7 Rxa4',"The idea is to take on a4, which he thinks wins.",'s',why=False)
-r(196,None,"Black is now making real progress.",'n',st='sa:judgement')
+r(196,'G:69|||',"Black is now making real progress.",'b',why=False,note='A board verdict, checked by the engine (ruling 2026-12-16)')
 r(197,'70||Nd6|',"Nd6 is a one-move threat against the b7 bishop, a good try for activity.",'o',facts='X:w:b7:1')
 r(198,'71||Bc6|',"The professional answer is not to take the knight but to play …Bc6.",'s',cont=199)
 r(199,'71||Bc6|',"From c6 the bishop covers d7.",'s',facts='X:b:d7:1')

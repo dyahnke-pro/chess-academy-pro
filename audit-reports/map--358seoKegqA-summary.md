@@ -6,11 +6,11 @@ Map: `audit-reports/map--358seoKegqA.json`, 358 records (ids 0–356 are the gol
 
 ## Counts
 
-- **Mapped (board proven): 280.** By board kind: game 188, line 45, general 46, what-if 1.
-- **Set aside: 78.** off-board: people 24, remark 23, judgement 11, not-chess 7, off-board: clock 7, off-board: opponent tendency 6 (the old detailed reason is kept in `whyDetail`).
+- **Mapped (board proven): 281.** By board kind: game 189, line 45, general 46, what-if 1.
+- **Set aside: 77.** In the six categories: off-board 37 (people 24, clock 7, opponent tendency 6), remark 22, opinion 10, not-chess 7, other game 1 (#183), garbled 0 (the old detailed reason is kept in `whyDetail`).
 - **Unmapped: 0. 100% mapped: 358 of 358.**
-- **Screen-confirmed: 45 of 260** mapped boards (#2, #5, #6, #7, #8, #13, #14, #15, #16, #17, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #38, #40, #41, #42, #43, #44, #46, #47, #54, #56, #57, #59, #60, #61, #62, #64, #65, #66, #67, #166). Words+game-order 152, words+replay 63.
-- **hasWhy:false: 66.** Whose (mapped): student 167, opponent 87, both 6. 87 records are marked `continues`.
+- **Screen-confirmed: 46 of 281** mapped boards (#2, #5, #6, #7, #8, #13, #14, #15, #16, #17, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #38, #40, #41, #42, #43, #44, #46, #47, #54, #56, #57, #59, #60, #61, #62, #64, #65, #66, #67, #166). Words+game-order 152, words+replay 63.
+- **hasWhy:false: 67.** Whose (mapped): student 167, opponent 87, both 6. 87 records are marked `continues`.
 - **Engine:** every mapped record carries an `engine` note at depth 18 (auto from eng18.jsonl, hand-written for the re-mapped ones); `checkerFlag` on 18.
 
 ## What changed from the 2026-12-15 map
@@ -63,6 +63,10 @@ A verdict that names no move is mapped as a general idea on the board he says it
 - **Mapped, engine agrees (13):** #135, #139, #161, #177, #207, #212, #221, #230, #241, #245, #257; and the two that praise the move just played: #211 (…a5) and #243 (…Rb3, the only drawing move).
 - **Mapped with a checkerFlag (7):** #95 and #132 (Black is better, not White), #176 (close to level, not lost), #239 (two moves hold, not one), #256 (no win was near), #333 (it is White who must be precise), #278 (about +0.5, not his engine's +0.2).
 - **Kept set aside as opinion (6):** #63 (moves play themselves), #160 (White can still try), #178 (if Black overreaches), #279 (easy to play), #296 (development normal and instructive), and #4 (popularity, per the rules).
+
+## Re-check of the set-asides (2026-12-16, same rule as PmStO)
+
+Only #9 sits on a checkable board verdict and is now mapped (his line gives White less than the principled moves: d18 +0.51 for Bb5+ against +0.75 for Nf3; agrees). The rest of the old 'judgement' bucket is pure opinion and stays set aside under 'opinion': #10, #11, #20, #63, #109, #160, #178, #258, #279, #296. The category name 'judgement' is gone.
 
 ## Self-check
 

@@ -6,13 +6,13 @@ Map: `audit-reports/map--PmStO-m1Eu4.json`, 391 records, ids 0–390 = the gold 
 
 ## Counts
 
-- **Mapped: 327.** By board kind: game 181, general 98, line 46, what-if 2.
-- **Set aside: 64.** remark 32, off-board: other game 14, judgement 12, off-board: clock 4, not-chess 2.
+- **Mapped: 337.** By board kind: game 182, general 107, line 46, what-if 2.
+- **Set aside: 54.** In the six categories: remark 28, other game 14, opinion 4, off-board 4 (clock), garbled 3, not-chess 1.
 - **Unmapped: 0. 100% mapped: 391 of 391.**
-- **Screen-confirmed: 36** (only 20 frame reads exist, all before about 554 s). Evidence: {'screen+words': 36, 'words+game-order': 160, 'words+replay': 129}.
-- **hasWhy:false: 169** (many are bare verdicts or move names in the review). Whose (mapped): {'student': 177, 'both': 45, 'opponent': 103}.
+- **Screen-confirmed: 37** (only 20 frame reads exist, all before about 554 s). Evidence: {'screen+words': 36, 'words+game-order': 160, 'words+replay': 129}.
+- **hasWhy:false: 179** (many are bare verdicts or move names in the review). Whose (mapped): {'student': 177, 'both': 45, 'opponent': 103}.
 - **What-ifs: 2.** #227 and #228 sit on the real board after …b6 with White's c-pawn moved from c2 to c4 (checked legal): with the pawn on c4 the set-up is a Maroczy bind, and the Nd5 sacrifice he describes belongs to that structure.
-- **Engine:** depth-18 note on all 327 mapped records; **checkerFlag on 10**.
+- **Engine:** depth-18 note on all 337 mapped records; **checkerFlag on 13**.
 
 ## How the boards were found
 
@@ -38,11 +38,14 @@ Map: `audit-reports/map--PmStO-m1Eu4.json`, 391 records, ids 0–390 = the gold 
 
 ## Where the engine disagrees with him (`checkerFlag`)
 
+- #76: White is not in danger here: d18 has the position level (+0.05)
 - #104: d18 prefers …Bc6 (+1.38) to …Nc5 (+1.92): there was an alternative
+- #110: Not solid: after Bxf6 d18 gives White +1.93
 - #119: …e5 at once is not better by d18: +0.58 against +0.41 for …Rad8 and +0.37 for …Rfd8
+- #122: Not a knife-edge: Ncb5 (+2.42) and Bf1 (+1.45) both keep a clear White edge
 - #144: Na7 is not a draw by d18: +2.63, about the same as the game's Bc8 (+2.68)
-- #267: d18 gives White only a small edge after …e5 (+0.58 against +0.20 for …Bc6), not a clear plus
 - #252: d18 rates …a6 here as Black's best move (+0.15); any danger lies in the later play, not in the move
+- #267: d18 gives White only a small edge after …e5 (+0.58 against +0.20 for …Bc6), not a clear plus
 - #275: d18 rates …Rad8 as the best move here (+0.45); it is not a serious mistake (in the game, #301, he praised it)
 - #305: Nd5 at once loses material for White by d18 (-5.28); White's best is Qe3 (+1.35), as played
 - #330: After Rxd6 …Qc7 d18 still gives White +2.04: Black is not simply okay
@@ -57,30 +60,21 @@ Where the engine agrees, the `engine` field says so. Examples:
 - …Qf6 beat …Qg6;
 - b6, …Bc5 and …Qc6 were the top choices.
 
-Ruling 2026-12-16 applied: #252 (…a6 at once, flagged: d18 rates it best) and #256 (a tiny White edge after …Qc7, d18 agrees +0.36) are now mapped as board verdicts.
+Ruling 2026-12-16 applied: #252 and #256 mapped as board verdicts. Independent check of the set-asides (agreed with 54 of 64): its 10 disagreements are now mapped as board verdicts on the board given — #7 (…Nd7, close to best), #76 (flag: level, White not in danger), #107, #110 (flag: Bxf6 +1.93, not solid), #117, #122 (flag: two moves keep a clear edge), #130, #196, #208 (the win verdict only), #257 (after …Qc7). Recategorised: #287, #332, #215 → garbled; #210 → remark; #81, #151 → opinion. The category name 'judgement' is gone.
 
-## Set-asides (one line each; David may rule on any)
+## Set-asides (six categories: opinion, remark, not-chess, off-board, other game, garbled)
 
-- #7 (remark): He announces the reply that balances sharpness with soundness (#8).
 - #60 (remark): In other openings the hedgehog usually comes from Nf3 and c4.
-- #76 (judgement): Black is not just holding on here, and White is in real danger.
-- #81 (judgement): In games of this kind White's position often caves in fast.
-- #107 (judgement): With accurate play White should be better.
-- #110 (judgement): His position is still solid, though tactics are coming.
-- #114 (off-board: clock): He keeps the game complicated while watching his opponent's clock.
-- #115 (off-board: clock): His opponent is using about a minute a move and will soon be short of time.
-- #117 (judgement): Black has lost a pawn for little compensation.
-- #122 (judgement): Unless White is very exact, this can turn quickly.
-- #130 (judgement): Black is already playing with fire.
-- #134 (off-board: clock): He would hate to win on time, and the complications show how strong players lose their way in long lines.
-- #137 (off-board: clock): Making the opponent calculate under clock pressure can decide the game.
-- #151 (judgement): Positions like this are beyond human calculation; the aim is just to outplay the other player.
-- #196 (judgement): Black is now making real progress.
-- #208 (judgement): He has seen an easier win, and a pretty mating idea he will not play.
-- #210 (not-chess): Hunting that mate is not the point of the speedrun.
+- #81 (opinion): In games of this kind White's position often caves in fast.
+- #114 (off-board / clock): He keeps the game complicated while watching his opponent's clock.
+- #115 (off-board / clock): His opponent is using about a minute a move and will soon be short of time.
+- #134 (off-board / clock): He would hate to win on time, and the complications show how strong players lose their way in long lines.
+- #137 (off-board / clock): Making the opponent calculate under clock pressure can decide the game.
+- #151 (opinion): Positions like this are beyond human calculation; the aim is just to outplay the other player.
+- #210 (remark): Hunting that mate is not the point of the speedrun.
 - #213 (remark): The Scheveningen takes its name from a Dutch town.
 - #214 (remark): The Scheveningen is rare now; the Najdorf, and less so the Rauzer and Dragon, replaced it.
-- #215 (remark): A garbled remark about …e6 in this structure; no board claim survives.
+- #215 (garbled): A garbled remark about …e6 in this structure; no board claim survives.
 - #216 (remark): The Keres attack with g4 largely retired the Scheveningen (another opening line).
 - #217 (remark): Keeping the e-pawn on e7 has a benefit there (Najdorf move orders, not this game).
 - #219 (remark): In other openings the hedgehog is usually reached through Nf3 and c4.
@@ -94,37 +88,36 @@ Ruling 2026-12-16 applied: #252 (…a6 at once, flagged: d18 rates it best) and 
 - #234 (remark): In the review: a4 has become hugely popular.
 - #235 (not-chess): He switches to a stronger engine for the review.
 - #236 (remark): An online search shows many 2023 games with a4.
-- #237 (off-board: other game): Carlsen has played the a4 idea.
+- #237 (other game): Carlsen has played the a4 idea.
 - #238 (remark): The first known a4 game was an obscure one from Norway.
 - #239 (remark): A Hungarian grandmaster played it in the early 1970s.
 - #240 (remark): Old ideas like this get picked up again until everyone plays them.
 - #243 (remark): …a6 is the more popular move in the database.
 - #244 (remark): …a6 and …g6 are the most played replies; Carlsen has met …g6 as well.
 - #245 (remark): …e6 is only third in popularity but scores very well.
-- #246 (off-board: other game): The game followed Nihal Sarin–Gukesh from a 2023 Titled Tuesday.
-- #248 (off-board: other game): Against Nihal he played …a6 at once and Nihal's bishop dropped back.
-- #249 (off-board: other game): In that game he should have played …Ne5.
-- #250 (off-board: other game): There …Nc5 was wrong, because b4 sent the knight back.
-- #251 (off-board: other game): There, once Bb2 covered the c4 knight, d6 could not be held.
+- #246 (other game): The game followed Nihal Sarin–Gukesh from a 2023 Titled Tuesday.
+- #248 (other game): Against Nihal he played …a6 at once and Nihal's bishop dropped back.
+- #249 (other game): In that game he should have played …Ne5.
+- #250 (other game): There …Nc5 was wrong, because b4 sent the knight back.
+- #251 (other game): There, once Bb2 covered the c4 knight, d6 could not be held.
 - #254 (remark): d4 has dozens of database games, and castling is the main reply.
-- #257 (remark): The real mistake came later.
 - #258 (remark): …Qc7 has nine games in the database.
 - #259 (remark): This is still mainline theory.
-- #261 (off-board: other game): In that earlier game Black answered …Ne5 and lost.
+- #261 (other game): In that earlier game Black answered …Ne5 and lost.
 - #269 (remark): The engine sharpens understanding fast with wild tactics.
 - #282 (remark): There he would think about offering a draw.
 - #285 (remark): He asks the viewers for the follow-up.
-- #287 (remark): A garbled move name (a bishop to b4 is not possible there); the idea he means is #289.
-- #332 (remark): A garbled defence in the mating line ('rook to d6' is not possible there); the board half is #327-#331.
-- #355 (off-board: other game): He fast-forwards a game between two grandmasters (Vaganian–Polgar).
-- #356 (off-board: other game): In that game Black has given up a rook and looks for the win.
-- #357 (off-board: other game): There a decoy has to be set up first.
-- #358 (off-board: other game): There the move is …Na1, not …Nxa3.
-- #359 (off-board: other game): There …Na1 threatens …Nb3 mate.
-- #360 (off-board: other game): There …Qc7+ or …Qc6 wins: White loses the queen or is mated.
-- #361 (off-board: other game): The bishop-and-knight mating pattern from that game is worth knowing.
-- #385 (judgement): There were other ways for White to convert at various points.
-- #390 (judgement): If Black had to win, the plan would be to play the ending and outplay the opponent.
+- #287 (garbled): A garbled move name (a bishop to b4 is not possible there); the idea he means is #289.
+- #332 (garbled): A garbled defence in the mating line ('rook to d6' is not possible there); the board half is #327-#331.
+- #355 (other game): He fast-forwards a game between two grandmasters (Vaganian–Polgar).
+- #356 (other game): In that game Black has given up a rook and looks for the win.
+- #357 (other game): There a decoy has to be set up first.
+- #358 (other game): There the move is …Na1, not …Nxa3.
+- #359 (other game): There …Na1 threatens …Nb3 mate.
+- #360 (other game): There …Qc7+ or …Qc6 wins: White loses the queen or is mated.
+- #361 (other game): The bishop-and-knight mating pattern from that game is worth knowing.
+- #385 (opinion): There were other ways for White to convert at various points.
+- #390 (opinion): If Black had to win, the plan would be to play the ending and outplay the opponent.
 
 ## Self-check
 

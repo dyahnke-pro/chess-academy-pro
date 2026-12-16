@@ -5,6 +5,12 @@ HL={55:('practical-advice','a piece up','Once ahead in material, trade pieces to
     99:('practical-advice','looking for tactics','Run a simple checklist of forcing ideas every move.')}
 for r in recs:
     if r['id'] in HL: k,mo,g=HL[r['id']]; r['humanLine']={'kind':k,'moment':mo,'gist':g}
+NORM={'off-board: clock':('off-board','clock'),'off-board: people':('off-board','people'),'off-board: other game':('other game',None),'judgement':('opinion',None)}
+for r in recs:
+    if r['status']=='set-aside' and r['why'] in NORM:
+        cat,det=NORM[r['why']]
+        if det: r['whyDetail']=det
+        r['why']=cat
 c=collections.Counter(r['status'] for r in recs)
 sa=collections.Counter(r['why'] for r in recs if r['status']=='set-aside')
 bk=collections.Counter(r['board']['kind'] for r in recs if r['status']=='mapped')
@@ -17,6 +23,7 @@ out={'video':'J4WzTSR3hmo','title':'French, Nimzowitsch (…Nc6) | Top Gun speed
  'hasWhyFalse':sum(1 for r in recs if r['status']=='mapped' and not r['hasWhy']),'screenConfirmedMapped':conf,
  'whatif':[r['id'] for r in recs if r['board'].get('kind')=='whatif'],'checkerFlags':sum(1 for r in recs if r.get('checkerFlag'))},
 'how':{
+ 'setAside':'six categories: opinion (a verdict that cannot be checked on a board), remark (personal, popularity, history, study advice, questions), not-chess (stream notes), off-board (people, clock, opponent tendency; detail in whyDetail), other game, garbled (move names not fixed by his words); a board verdict that can be checked is mapped (ruling 2026-12-16)',
  'ids':'0-171 are the gold ideas (data/danya-gold-r5/J4WzTSR3hmo.json) in its order',
  'fen':'board.fen is the position BEFORE board.move when a move is given, otherwise the position the idea describes; board.then are the moves he goes on to name after board.move; board.from + board.line replay to board.fen',
  'game':'one game: board.game and board.from.game are 0 (clocks.json index 0); the student plays White',

@@ -1,4 +1,4 @@
 {"id": "PmStO-m1Eu4#132", "t": 1470.0, "kind": "practical-advice", "moment": "weighing a pawn grab", "gist": "A pawn is not worth putting the whole game at risk.", "mapped": "mapped"}
-{"id": "PmStO-m1Eu4#137", "t": 1562.7, "kind": "practical-advice", "moment": "opponent short of time", "gist": "Give a time-pressed opponent hard problems to calculate.", "setAside": "off-board: clock"}
+{"id": "PmStO-m1Eu4#137", "t": 1562.7, "kind": "practical-advice", "moment": "opponent short of time", "gist": "Give a time-pressed opponent hard problems to calculate.", "setAside": "off-board"}
 {"id": "PmStO-m1Eu4#209", "t": 2157.1, "kind": "practical-advice", "moment": "after spotting a mate idea", "gist": "Seeing a pretty mate should not blind you to simpler wins.", "mapped": "mapped"}
 {"id": "PmStO-m1Eu4#348", "t": 3329.4, "kind": "practical-advice", "moment": "phase change", "gist": "The first move of a new phase is where autopilot mistakes happen.", "mapped": "mapped"}
