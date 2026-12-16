@@ -3,7 +3,8 @@ import json,sys,re,glob,chess
 
 MAP=sys.argv[1] if len(sys.argv)>1 else '/home/claude/wt-map5/audit-reports/map--26ZXZEiudhA.json'
 m=json.load(open(MAP)); recs=m['records']
-G=json.load(open('/home/claude/wt-map5/data/danya-build-benchmark-r1/clocks.json'))['26ZXZEiudhA'][0]['moves']
+GS=[g['moves'] for g in json.load(open('/home/claude/wt-r1/data/danya-build-benchmark-r1/clocks.json'))['26ZXZEiudhA']]  # game 0 = benchmark game, game 1 = the second game (6017411483)
+G=GS[0]
 gold=json.load(open('/home/claude/wt-map5/data/danya-gold-transcript/26ZXZEiudhA.json'))['ideas']
 PT={'P':1,'N':2,'B':3,'R':4,'Q':5,'K':6}
 fails=[]
@@ -34,7 +35,8 @@ for r in recs:
     if not b.get('fen'):
         if r['status']=='mapped' and b.get('kind')!='general': F(i,'mapped without fen')
         continue
-    fr=b['from']
+    fr=b['from']; G=GS[fr.get('game',0)]
+    if b.get('game',0)!=fr.get('game',0): F(i,'board.game differs from from.game')
     if G[fr['ply']]['fen']!=fr['fen']: F(i,'from.fen is not the game position at from.ply'); continue
     x=chess.Board(fr['fen'])
     if b['kind']=='whatif':

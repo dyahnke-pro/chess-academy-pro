@@ -1,11 +1,13 @@
 import json,chess,chess.engine
 VID='26ZXZEiudhA'
-G=json.load(open('/home/claude/wt-map5/data/danya-build-benchmark-r1/clocks.json'))[VID][0]['moves']
-SANS=[m['san'] for m in G[1:]]
-def at(ply,line=()):
+_C=json.load(open('/home/claude/wt-r1/data/danya-build-benchmark-r1/clocks.json'))[VID]
+GS=[g['moves'] for g in _C]
+SS=[[m['san'] for m in g[1:]] for g in GS]
+G=GS[0]; SANS=SS[0]
+def at(ply,line=(),gi=0):
     b=chess.Board()
-    for s in SANS[:ply]: b.push_san(s)
-    assert b.fen()==G[ply]['fen'],(ply,b.fen(),G[ply]['fen'])
+    for s in SS[gi][:ply]: b.push_san(s)
+    assert b.fen()==GS[gi][ply]['fen'],(gi,ply,b.fen())
     for s in line: b.push_san(s)
     return b
 _e=None

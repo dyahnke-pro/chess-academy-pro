@@ -1,6 +1,6 @@
 import json,re,glob,sys,chess
 sys.path.insert(0,'/home/claude/mapwork5')
-from lib import G,SANS,at
+from lib import G,SANS,at,GS,SS
 VID='26ZXZEiudhA'
 LIVE_END=535.0
 gold=json.load(open('/home/claude/wt-map5/data/danya-gold-transcript/26ZXZEiudhA.json'))['ideas']
@@ -62,7 +62,9 @@ def build(rec):
     id=rec['id']; t=tof(id); g=gold[id] if id<len(gold) else {}
     out={'id':id,'t':t,'link':f"https://youtu.be/{VID}?t={int(t)}",'gist':rec['gist'],'kind':g.get('kind','added')}
     if id in NEW: out['tEstimated']=True; out['added']='by the mapper (idea in the transcript the gold list lacks)'
-    errs=[]; proved=[]; B=rec['B']; general=False; st=rec['st']
+    errs=[]; proved=[]; B=rec['B']; general=False; st=rec['st']; gi=0
+    if B and B.startswith('2/'): gi=1; B=B[2:]
+    G=GS[gi]; SANS=SS[gi]
     pre=post=None; seen=[]
     if B is None:
         board={'kind':'none','fen':None}
@@ -72,7 +74,7 @@ def build(rec):
         if B.startswith('W:'):
             B=B[2:]; parts=(B.split('|')+['','','',''])[:4]
             ply=int(parts[0]); whatif=parts[1].split(); line=[]; move=parts[2].strip(); then=parts[3].split()
-            pre=at(ply)
+            pre=at(ply,(),gi)
             for ch in whatif:
                 a,b_=ch.split('-'); p=pre.remove_piece_at(chess.parse_square(a))
                 if p is None or pre.piece_at(chess.parse_square(b_)) is not None: errs.append('whatif change impossible: '+ch)
@@ -82,8 +84,8 @@ def build(rec):
         else:
           parts=(B.split('|')+['','','',''])[:4]
           ply=int(parts[0]); line=parts[1].split(); move=parts[2].strip(); then=parts[3].split()
-          try: pre=at(ply,line)
-          except Exception as e: errs.append(f'line illegal: {e!r}'); pre=at(ply)
+          try: pre=at(ply,line,gi)
+          except Exception as e: errs.append(f'line illegal: {e!r}'); pre=at(ply,(),gi)
         post=pre.copy(); isgame=False
         if move:
             try:
@@ -116,7 +118,8 @@ def build(rec):
         if not line and not whatif:
             board['ply']=ply+1 if (move and isgame) else ply
             board['fenPly']=ply
-        board['from']={'ply':ply,'fen':G[ply]['fen']}
+        board['from']={'ply':ply,'fen':G[ply]['fen'],'game':gi}
+        board['game']=gi
         board['line']=line
         if general: board['saidOn']='line' if line else 'game'
         board['sideToMove']='white' if pre.turn else 'black'
@@ -132,16 +135,17 @@ def build(rec):
                 d=abs(ts-t)
                 if best is None or d<best[0]: best=(d,ts,src,'before' if k==seen[0] else 'after')
     last=[s for s in SCR if s[0]<=t+0.01]
-    if t<=LIVE_END: ev.append('live game')
-    else: ev.append('post-game review')
+    live=(t<=LIVE_END) or (979<=t<=1553.0)
+    if live: ev.append('live game' if gi==0 else 'live, second game (chess.com 6017411483)')
+    else: ev.append('post-game review' if gi==0 else 'post-game review of the second game')
     if best:
         out['screenConfirmed']={'t':best[1],'gapSeconds':round(best[0],1),'boardPart':best[3],'source':best[2]}
         ev.append(f"the idea board ({best[3]} the named move) is the board read off the screen at {best[1]}s ({best[2]})")
         out['evidenceKind']='screen+words'
     else:
-        out['evidenceKind']='words+game-order' if t<=LIVE_END else 'words+replay'
+        out['evidenceKind']='words+game-order' if live else 'words+replay'
         if pre is not None:
-            ev.append('no frame read of this exact board within 30 s; the board is fixed by the moves he names'+(', in game order' if t<=LIVE_END else ' and replayed from the game'))
+            ev.append('no frame read of this exact board within 30 s; the board is fixed by the moves he names'+(', in game order' if live else ' and replayed from the game'))
     if proved: ev.append('checked by code: '+'; '.join(proved))
     if rec['note']: ev.append(rec['note'])
     if rec['inf']: out['inferredMoves']=rec['inf']

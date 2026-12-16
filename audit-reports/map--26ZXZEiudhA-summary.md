@@ -1,32 +1,37 @@
 # Map of 26ZXZEiudhA: summary (2026-12-16, UTC)
 
-Video title: *Grandmaster Naroditsky | Chess Speedrun | rated 2210*. He plays White (the student). Benchmark game, 61 plies: SenseiDanya (2216) – CrackrazorATM (2233), 5+0, chess.com 6017287136. Scandinavian with …Qd6; White plays h3, a4, Ne2 and b3, reroutes the knights to e5, and after …f6 and …Qf4 wins the e6 pawn with Rxe6 and traps the queen with g3; Black resigns after 31.Nxd7 (gold: game ends t≈535 s). Review of this game t≈540–965 s, including his 2015 game against Jakovenko. Then a second game (chess.com 6017411483, a Modern Defence, he plays Black, t≈979–1553 s, reviewed to ≈1886 s).
+Video title: *Grandmaster Naroditsky | Chess Speedrun | rated 2210*. Two games, both mapped (David, 2026-12-16: include the second game).
 
-Map: `audit-reports/map--26ZXZEiudhA.json`, 194 records. Ids 0–191 are the gold ideas (`data/danya-gold-transcript/26ZXZEiudhA.json`) in its order. Ids 192–193 are ideas in the transcript the gold lacks (`added`, `tEstimated`). Sources and checks in `audit-reports/map-src-26ZXZEiudhA/`: `recs_a.py` (live game) and `recs_b.py` (review and second game) hold every record, `build.py` replays and proves them, `engnotes.py` + `eng1.jsonl` hold the engine reads (Stockfish d18, multipv 3, all 61 game boards + 20 try lines), `selfcheck.py` replays the finished map from the game record alone and re-verifies every screen claim, `qg.py` is the six-word guard. Human lines: `audit-reports/human-lines-map--26ZXZEiudhA.jsonl` (4).
+- **Game 0 (benchmark game), he plays White:** SenseiDanya (2216) – CrackrazorATM (2233), 5+0, chess.com 6017287136, 61 plies. Scandinavian with …Qd6; h3, a4, Ne2 and b3, knights rerouted to e5; after …f6 and …Qf4, Rxe6 and g3 trap the queen; Black resigns after 31.Nxd7. Live t≈8–535 s, review t≈540–965 s (including his 2015 game against Jakovenko).
+- **Game 1 (second game), he plays Black — student seat b:** MiguelMejiaE (2197) – SenseiDanya (2224), 5+0, chess.com 6017411483, 88 plies, a Modern Defence (…Nxe4, Bxf7+ …Rxf7, Bf4?? …Rxf4, a won endgame, ladder mate 44…Rh3#). Live t≈979–1553 s, review t≈1578–1886 s. **Source:** api.chess.com monthly archive (senseidanya, 2020/12), the game's PGN with clocks; every move legal (python-chess); all 88 bank boards of that game agree with it. Stored as index 1 under 26ZXZEiudhA in `data/danya-build-benchmark-r1/clocks.json` (wt-r1, commit 8bf430d4, with `studentSeat: 'b'` on the game entry); bench engine reads (extra-reads.py `reads`, depth 12, MultiPV 5) for its 88 non-mate boards in `reads-extra.jsonl`. **The seats file holds one seat per video: game 1's student seat is b.**
+
+Map: `audit-reports/map--26ZXZEiudhA.json`, 194 records. Ids 0–191 are the gold ideas in its order; 192–193 are added (`added`, `tEstimated`). Every board carries `board.game` (0 or 1) and `board.from.game`. Sources in `audit-reports/map-src-26ZXZEiudhA/`: `recs_a.py` (game 0 live), `recs_b.py` (game 0 review, Jakovenko, what-ifs), `recs_c.py` (game 1, specs start with `2/`), `build.py`, `engnotes.py` + `eng1.jsonl` (Stockfish d18, multipv 3: all 61 boards of game 0, 23 boards and 14 lines of game 1, 20 lines of game 0), `selfcheck.py`, `qg.py`. Human lines: `human-lines-map--26ZXZEiudhA.jsonl` (4).
 
 ## Counts
 
-- **Mapped (board proven): 98.** By board kind: game boards 82, general ideas tied to the board he says them on 16. No line or what-if boards: every try (Re4, Nxa6, Nfe5, …c5, Bb3 …Na5) is played from a game board as `move`/`then`, as in the earlier maps.
-- **Set aside: 96.** Off-board: other game 85 (the second game of the video 78; the Jakovenko 2015 game 7), what-if about a different position 4, remark 5, judgement 1, off-board: clock 1.
-- **Unmapped: 0.** By the map's rules the video is **100% mapped: 194 of 194** (192 of 192 gold ideas).
-- **hasWhy:false: 18** (#2, #11, #12, #13, #15, #20, #25, #29, #30, #35, #37, #39, #45, #49, #68, #88, #182, #193). Each note carries the reason to be computed from the board where one exists.
-- Whose idea (mapped): student 73, opponent 25. 29 records are marked `continues`.
+- **Mapped (board proven): 175.** Game 0: 98; game 1: 77. By board kind: game 130, line 6, general 39.
+- **Set aside: 19.** Other game (Jakovenko 2015) 7, what-if about a position his words do not fix 4, remark 6, judgement 1, clock 1.
+- **Unmapped: 0.** **100% mapped: 194 of 194** (192 of 192 gold ideas).
+- **hasWhy:false: 23** (#2, #11, #12, #13, #15, #20, #25, #29, #30, #35, #37, #39, #45, #49, #68, #88, #125, #128, #147, #182, #188, #191, #193).
+- Whose (mapped): {'opponent': 38, 'student': 137}. 68 records are marked `continues`.
 
 ## How sure the boards are: screen-confirmed
 
-- **80 of 98 mapped boards are screen-confirmed**: the idea board, before or after the named move, is a board read off the video frames within 30 s (the bank timeline's frame reads, gold `set from screen` / `match` reads, gold analysis-line screen reads). `selfcheck.py` re-verifies all 85 screen claims, 0 failures.
-- **Not counted as frame reads:** the bank's boards marked `recovered` (rebuilt from the game record with interpolated times, which run ~40–120 s ahead of his words for plies 42–61). The bank's frame reads at 373, 388 and 426 s are taken as they are: 373 s shows the rook on e4 (a board that never occurred); 388 s and 426 s show the game placements of plies 44 and 46 with the wrong side to move. So #53, #54, #58, #71 are words+game-order.
-- **The 18 without a frame read:** #46, #53, #54, #58, #71, #74, #76 (live, fixed by game order), #70, #79, #80, #87, #88, #89, #96, #99, #100, #166, #183 (review, replayed from the moves he names).
+- **133 of 175 mapped boards are screen-confirmed** (game 0: 80; game 1: 53). `selfcheck.py` re-verifies every screen claim, 0 failures.
+- Not counted as frame reads: every bank board marked `recovered` (rebuilt from a game record with interpolated times); that is all 88 bank boards of game 1, so game 1's screen evidence is the gold's frame reads only. The bank's game-0 frame reads at 373, 388 and 426 s are taken as they are (rook on e4; plies 44 and 46 with the wrong side to move).
+- Without a frame read (fixed by the moves he names): game 0 [46, 53, 54, 58, 70, 71, 74, 76, 79, 80, 87, 88, 89, 96, 99, 100, 166, 183]; game 1 [114, 117, 118, 126, 131, 139, 140, 141, 144, 145, 148, 149, 150, 151, 154, 155, 156, 157, 158, 159, 172, 178, 179, 191].
 
 ## Readings to check first
 
-- **#53 / #71:** the gold put #53 on Re4 because a frame read showed the rook on e4. The chess.com record has 22.Rxe6 straight from e1, and his words at that moment are that White takes the pawn: #53 sits on Rxe6. #71 (he expected …Bf7) sits on the board after Rxe6, where …Bf7 hits the rook; the gold had it as a defence to Re4. #101 (Re4 does not trap the queen, it has d6) is a viewers' try and sits on Re4 from board 42; the engine agrees (…Qd6, −0.28).
-- **#57:** he says Black must give the queen for two pieces on the g3 board (45), before Black finds …Nc3; kept there. #59 (…Nc3 saves it at a cost) and #58 (ignore …Nc3, take the queen) follow.
-- **#60:** the two loose knights are d1 and e7 (not d5); both are attacked by the a1 and e6 rooks.
-- **#58:** the gold's …Qxg4 detail is dropped (g4 is guarded by h3); the record keeps 'ignore …Nc3, take with gxf4'.
-- **#192 (added):** he calls the game prophylactic (h3, a4); **#193 (added):** in the review he says the c5 knight had no other good square than d3.
+- **#53 / #71 (game 0):** the gold had Re4 from a frame read; the record plays 22.Rxe6 from e1 and he says White takes the pawn, so #53 sits on Rxe6 and #71 (…Bf7 expected) after it. #101 (Re4 does not trap the queen) is a try on board 42.
+- **#60:** the loose knights are d1 and e7. **#58:** the gold's …Qxg4 detail is dropped.
+- **#124 / #154 (game 1):** the gold and the caption say …Nxc5; on the board the capture is 16…Nxe5 (board 31), after which Qxf4 runs into …Nd3+ uncovering the d6 queen on f4. Moved there.
+- **#151, #152, #181, #149, #150, #153, #155, #156 (game 1 review):** he explains …Qd6 on the board where White plays Nd3 instead of Bf4 (the screen line Nd3 …Qd6); these sit on that line board (from board 20). In the game Bf4 came at once (#185).
+- **#146:** without …h6, the knight trip is shown on the screen line …d5 Neg5 …Rf8 Qe2 (from board 15).
+- **#145 / #191:** the Pirc-order Bd3 set-up is not a board of this game; mapped as a line from board 10 with Bd3 instead of Bc4. On that board the …Nxe4 trick fails (engine), see flags.
+- **#178 / #143:** the promotion 39…h1=Q is not a check; the record has …Rc1+ drawing the king to d2 first, then promotion and …Qd1+ (gists say so).
 
-## Where the engine disagrees with him (`checkerFlag`, 12)
+## Where the engine disagrees with him (`checkerFlag`, 18)
 
 - #5: d18 sees no trouble holding the pawn after d5 (+0.84, close to the best move); the game's h3 is less (+0.42)
 - #30: Not equal choices for d18: Bd2 +0.84, Bxe7 +0.28
@@ -39,15 +44,17 @@ Map: `audit-reports/map--26ZXZEiudhA.json`, 194 records. Ids 0–191 are the gol
 - #86: d18's best move here is Nxa6 (+0.85): after …Bc8, Bxd5 exd5 Nxc7 is +3.26 and after …Rdc8, +1.80. The knight is not stuck
 - #89: …f6 cost about 0.8 (+0.42 to +1.23); the move that lost was …Qf4 (+3.54 against +1.29 for …Qh5)
 - #103: …c5 and …c6 give the queen squares but White stays winning (+4.12/+4.69, d18); the gold's note of a Black resource …fxg4 does not hold
+- #108: d18 rates Bxf7+ as White's best move here (+0.09, Nxe4 -0.14): it is not a mistake, just no advantage
+- #132: b3 is White's best try by d18 (-4.45 against -4.83 for the game's g4): it does not make the position collapse, Black just stays winning
+- #145: On this board the trick fails: after Bd3 …Nxe4 Nxe4 …d5 the knight retreats and White keeps the piece (+4.11, d18); his line comes from a Pirc position the game never reached
+- #146: In the line he shows (…d5 Neg5 …Rf8 Qe2) d18 gives Black the better game (-0.88): the knight's trip is not a real danger there
+- #150: On this board the h6 pawn guards g5: Ng5 would lose the knight to …hxg5
 - #161: d18's best move here is Nxa6 (+0.85): after …Bc8, Bxd5 exd5 Nxc7 is +3.26 and after …Rdc8, +1.80. The knight is not stuck
+- #169: d18 rates Bxf7+ as White's best move here (+0.09, Nxe4 -0.14): it is not a mistake, just no advantage
 
-Where the engine agrees, the `engine` field says so: #11 (O-O best), #12, #13/#15 (Bg5 over Be3), #24/#25/#27 (b3 best +0.81), #32/#33 (Re1 best), #36 (Ne4 best), #37/#38 (Nc5 need not be rushed, …Bc8 best answer), #53 (Rxe6 +3.31), #55 (g3 +5.24), #58 (gxf4), #60/#61 (Nge5 +5.14, Rxd1 +4.22), #65 (Bc4), #66 (Rd7), #101 (Re4 …Qd6), #104 (c4), #183 (Nxa6 …Bc8 Bxd5 +3.26).
+Where the engine agrees, the `engine` field says so (game 1 examples: …Nxe4 best #144, …b6 #117, …Bf5 #186, …Nxe5 #124, …Bxe5 #126, Bf6/Bd6 equal #188, …g5 within 0.1 #190, …c4 not the most precise #189).
 
 ## Set-asides, one line each (for David to rule)
-
-Rule used, as in the earlier maps: an idea with a real board half in this game is mapped; set aside are popularity/history remarks, verdicts with no board reason, clock advice, what-ifs about a position his words do not fix, and ideas about another game.
-
-**About this game or general (18):**
 
 - #1 (remark): …Qd6 is a sound, recently popular branch of the Scandinavian.
 - #8 (judgement): White did not want the bishop on b5 anyway.
@@ -63,93 +70,13 @@ Rule used, as in the earlier maps: an idea with a real board half in this game i
 - #95 (off-board: other game): Even his 2700-rated opponent missed the overloading shot there.
 - #97 (what-if about a different position): Had …f6 come at another moment, e6 could not be won at once; White would centralise instead.
 - #98 (what-if about a different position): In that case a queen trade after …Nc3 would not be bad for White.
+- #116 (remark): Against unusual openings players err more; at this level the Modern is worth trying.
 - #163 (off-board: other game): There, …f6 weakened e6 although a bishop seemed to guard it.
 - #164 (off-board: other game): There, two pawns up against scattered black pieces, White was winning.
 - #165 (what-if about a different position): In that earlier-…f6 case, no direct pawn win: just centralise the queen.
 - #184 (what-if about a different position): In that earlier-…f6 case, Re4 would allow a knight fork on c3.
 
-**The video's second game, chess.com 6017411483, Modern Defence (78).** Set aside because it is not the benchmark game, so no board of this game can carry them. Many have a board on screen (the bank and the gold hold frame reads of that game); if David rules to map them, they need that game's record as a second board source. Several are general principles said during that game (#118, #128, #130, #131, #139, #153, #155–#158, #167, #168, #173, #175, #177).
-
-- #105 (t 979.8): Modern: give White the centre, then snipe at it with pieces and pawns
-- #106 (t 1006.3): Hypermodern play still requires completing development
-- #107 (t 1017.4): With White's Bc4 and Nc3, ...Nxe4 then ...d5 regains the piece and equalises
-- #108 (t 1038.1): Bxf7+ is popular but gives Black the f-file and the bishop pair
-- #109 (t 1047.0): Bxf7+ does weaken Black's kingside a little
-- #110 (t 1054.6): White's knight eyes g5 and the weak e6 square
-- #111 (t 1072.2): ...h6 weakens the kingside, but stopping Ng5 comes first
-- #112 (t 1082.2): ...d5 grabs the centre and drives the knight from e4 for good
-- #113 (t 1088.6): ...d5 weakens e5, but the knights cover it and ...e5 can follow
-- #114 (t 1098.1): Don't kick the c5 knight with ...b6; it would help him
-- #115 (t 1106.2): Develop ...Nc6 and bring the queen to guard e5 more
-- #116 (t 1123.7): Against unorthodox openings players blunder more; try the Modern at this level
-- #117 (t 1132.8): After ...Qd6, ...b6 evicts the knight since d3 is covered
-- #118 (t 1141.4): Even a piece up, finish developing before anything else
-- #119 (t 1160.2): Keep an eye on the stranded rook; it has e4 and is defended
-- #120 (t 1167.1): White's b3 knight is a sitting duck for the a-pawn
-- #121 (t 1183.4): If White plays a4 himself, he weakens his queenside for us
-- #122 (t 1167.1): Push ...a4-a3, drive the knight to a1, and lift the rook via a5-b5
-- #123 (t 1213.7): With several captures available, check the tactics carefully
-- #124 (t 1220.5): Taking with the knight works: ...Nd3+ wins the queen if Qxf4
-- #125 (t 1228.6): Always consider the move that looks impossible; spend 10-15 seconds on it
-- #126 (t 1238.8): A piece up, a queen trade suits Black; otherwise win another pawn
-- #127 (t 1256.6): Put the bishop on f6 to keep the long diagonal
-- #128 (t 1264.6): Even with queens off, keep attacking
-- #129 (t 1283.3): ...c5 first stops the knight reaching d4 before ...a4
-- #130 (t 1307.9): Prophylactic moves are the oil that runs the machine
-- #131 (t 1317.0): Take away the opponent's retreat squares in advance when you can afford it
-- #132 (t 1330.0): If White plays b3 he concedes c3 and his position collapses
-- #133 (t 1338.0): Gather the data first: the bishop hangs and has few squares
-- #134 (t 1349.0): A rook check pins his knight, so our rook is not hanging
-- #135 (t 1377.5): ...c4 is a good trade: attack kept and the c-file opens to c3
-- #136 (t 1394.2): ...Rc8 forces his rook passive; then just collect pawns
-- #137 (t 1402.2): Endgame: turn on the vacuum cleaner, pick up the weak pawns
-- #138 (t 1430.5): Targets: the f5 pawn just created and the h-pawn
-- #139 (t 1440.5): In such endgames the ultimate goal is a passed pawn
-- #140 (t 1447.6): Ignore his threats; the h-pawn runs too fast to be stopped
-- #141 (t 1478.6): Don't be cavalier: still check whether he threatens your rook
-- #142 (t 1520.5): Use a tactic to lure his king to c3, a checkable square
-- #143 (t 1552.1): Then promote with check and finish with a ladder mate
-- #144 (t 1578.4): Seeing Bc4 and Nf6, connect the dots: ...Nxe4 breaks his centre
-- #145 (t 1599.4): Vs Bd3, take on e4, then ...Nd7-c5 hits the pawn; Black fine
-- #146 (t 1646.9): Without ...h6, Ng5-e6 forces Black to give up the light bishop
-- #147 (t 1639.8): A GM might just develop; ...h6 was to show prophylaxis
-- #148 (t 1663.9): ...d5 after c3 sends the knight to a worse square
-- #149 (t 1690.5): Not ...g5: too many kingside weaknesses
-- #150 (t 1710.1): Ng5 with tempo on the rook would gain White time over e6
-- #151 (t 1132.8): ...Qd6 controls e5 and stops Bf4, which would give two pieces for a rook
-- #152 (t 1739.5): ...Qd6 also prepares ...e5, dissolving the weakness
-- #153 (t 1749.2): At this level tempo and concreteness decide: right concept, wrong execution
-- #154 (t 1758.6): ...Nxc5 was key: Qxf4 runs into ...Nd3+ discovering on the queen
-- #155 (t 1777.5): Point counts (6 vs 5) miss that two pieces beat a rook in the middlegame
-- #156 (t 1786.3): With nothing else left, a rook often beats two minors: it vacuums pawns
-- #157 (t 1822.1): Before a move, ask where his piece goes next and take that square first
-- #158 (t 1851.8): To judge a trade, weigh whether your piece beats his
-- #159 (t 1868.1): Keeping the dark bishop on the long diagonal won the game
-- #160 (t 1885.5): ...Rxc3 works because the bishop controls c3
-- #167 (t 989.0): Hypermodern: let White take the centre, then attack it from a distance
-- #168 (t 1017.4): Whenever you see Bc4 plus Nc3, think of the ...Nxe4, ...d5 trick
-- #169 (t 1038.1): The Bxf7+ in-between move is common but not good for White
-- #170 (t 1063.2): Stopping the knight reaching g5 matters more than a slight kingside weakening
-- #171 (t 1098.1): White Nc5 is good since it can swing back to d3
-- #172 (t 1098.1): ...b6 now would only help White; just develop with ...Nc6
-- #173 (t 1149.9): Even a piece up, play precisely and complete development
-- #174 (t 1191.1): Rook can lift via a5 to b5
-- #175 (t 1206.6): Several ways to capture: put on the tactical hard hat and check each
-- #176 (t 1283.3): ...a4 at once lets the knight settle on d4
-- #177 (t 1276.4): Prophylaxis keeps the whole plan running smoothly
-- #178 (t 1552.1): King on a checkable square lets us promote with check
-- #179 (t 1618.0): Black liquidates White's centre and is fine; that is why ...Nxe4 is good
-- #180 (t 1628.6): ...h6 was played to deny the knight g5
-- #181 (t 1730.7): Bf4 would allow a capture netting two pieces for a rook
-- #185 (t 1115.8): White's Bf4 simply hands the f7 rook a free bishop
-- #186 (t 1149.9): ...Bf5 is a perfectly sound developing move here
-- #187 (t 1198.5): Chasing the bishop with g4 or g3 just drops White's f3 knight
-- #188 (t 1256.6): Bishop to f6 or d6: both fine, the choice hardly matters
-- #189 (t 1386.4): ...c4 may not be the most precise, but Black stays completely winning
-- #190 (t 1413.1): After White's Re3, ...g5 fixes the f5 pawn as a lone target
-- #191 (t 1608.2): The Pirc move order often transposes into this Bd3 setup
-
 ## Self-check
 
-- `selfcheck.py` replays every record from the game record alone: `from.fen` is the game position, line/move/then are legal (check and mate marks verified), every `checks` token holds, every `screenConfirmed` claim is backed by a frame read of that exact board within 30 s (recovered boards excluded). **Result: 194 records, 0 failures.**
-- Six-word guard against his captions: **0 hits** (one gist reworded to get there).
+- `selfcheck.py` replays every record from the game records alone (game 0 or game 1 by `board.from.game`): `from.fen` is the game position, line/move/then are legal (check and mate marks verified), every `checks` token holds, every `screenConfirmed` claim is backed by a frame read within 30 s. **Result: 194 records, 0 failures.**
+- Six-word guard against his captions: **0 hits** in the map and this summary.

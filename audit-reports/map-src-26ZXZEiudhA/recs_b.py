@@ -37,9 +37,3 @@ r(166,'G:44||g3',"A queen surrounded by heavy traffic may be short of air.",'s',
 r(102,'48||Nge5',"After …Nc3 White turned the edge into a whole extra knight.",'s',facts='bNd1')
 r(103,'43||c5',"Instead of …f5, …c5 or …c6 gives the queen escape squares.",'o',facts='U:c6')
 r(104,'43||c5|c4',"Then c4 drives one knight away; Black is still miserable.",'s',cont=103,facts='X:w:d5:1')
-# the second game of the video (6017411483, Modern Defence, he plays Black): not the benchmark game
-SG='off-board: other game (the video\'s second game, chess.com 6017411483, Modern Defence; not the benchmark game, so no board of this game)'
-import json as _j
-_g=_j.load(open('/home/claude/wt-map5/data/danya-gold-transcript/26ZXZEiudhA.json'))['ideas']
-for _i in list(range(105,161))+list(range(167,182))+list(range(185,192)):
-    r(_i,None,_g[_i]['idea'],'s','sa:'+SG)

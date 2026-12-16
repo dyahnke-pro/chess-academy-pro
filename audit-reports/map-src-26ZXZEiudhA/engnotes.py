@@ -81,3 +81,56 @@ E[192]=E[16]
 E[28]=E[24]
 E[40]=E[41]; E[43]=E[45]; E[44]="d18 on board 33: …Bc8 +0.73 (best), …b6 +1.07: …b6 was a small concession"
 E[39]=E[37]; E[76]=E[65]; E[81]=E[3]; E[88]=E[41]
+# second game (6017411483): he plays Black, so negative = the student better
+E[144]="d18 on g2 board 11: …Nxe4 +0.10, Black's best move: agrees"
+E[107]=E[144]; E[168]=E[144]; E[179]=E[144]; E[105]=E[144]; E[167]=E[144]
+E[108]="d18 on g2 board 12: Bxf7+ +0.09 is White's best move; Nxe4 -0.14"
+E[169]=E[108]; E[109]=E[108]
+F[169]="d18 rates Bxf7+ as White's best move here (+0.09, Nxe4 -0.14): it is not a mistake, just no advantage"
+F[108]=F[169]
+E[110]="d18 on g2 board 15: …d5 +0.09, …h6 +0.16: both fine"
+E[170]=E[110]; E[111]=E[110]; E[180]=E[110]; E[147]=E[110]
+E[146]="d18 after …d5 Neg5 …Rf8 Qe2: -0.88 for White (…Qd6), Black is fine"
+F[146]="In the line he shows (…d5 Neg5 …Rf8 Qe2) d18 gives Black the better game (-0.88): the knight's trip is not a real danger there"
+E[148]="d18 on g2 board 17: …b6 0.00, …Nd7 +0.03; …d5 (game) not in the top 3, all about equal"
+E[112]=E[148]; E[113]=E[148]
+E[114]="d18 on g2 board 19: …Nc6 +0.51 best; after …b6, Nd3 +0.74: agrees …b6 helps White a little"
+E[172]=E[114]; E[115]=E[114]; E[171]=E[114]
+E[185]="d18 on g2 board 20: Nd3 +0.53 best; Bf4 drops a piece (after …Rxf4 Black is about -5.7 by move 13)"
+E[151]="d18 after Nd3 …Qd6: +0.62 for White (O-O); after Nd3 …g5, +0.56; after Bf4 …Rxf4 Nxf4 …Qxf4, -2.85"
+E[152]=E[151]; E[181]=E[151]; E[149]=E[151]; E[153]=E[151]; E[155]=E[151]; E[156]=E[151]
+E[150]="d18 after Nd3 (Black to move): +0.42; the h6 pawn covers g5, so Ng5 is answered by …hxg5"
+F[150]="On this board the h6 pawn guards g5: Ng5 would lose the knight to …hxg5"
+E[117]="d18 on g2 board 25: …b6 -5.65, the best move: agrees"
+E[118]=E[117]
+E[186]="d18 on g2 board 27: …Bf5 -5.37, the best move: agrees"
+E[173]=E[186]
+E[119]="d18 on g2 board 28: Qe2 -5.52 best for White; Black clearly winning"
+E[120]="d18 on g2 board 29: …Rxf3 -5.83, …a5 -5.73: agrees …a5 is good"
+E[122]=E[120]; E[174]=E[120]; E[121]="d18 on g2 board 30: Ne5 -5.51, Qe2 -5.54; Black winning whatever White does"
+E[187]="d18 after g4: …Rxf3 -6.67: agrees"
+E[124]="d18 on g2 board 31: …Nxe5 -5.52, the best move; after Qxf4 …Nd3+, -7.98"
+E[154]=E[124]; E[123]=E[124]; E[175]=E[124]; E[125]=E[124]
+E[126]="d18 on g2 board 33: …Bxe5 -5.57, the best move (Qxd5+ …Qxd5 follows)"
+E[127]="d18 on g2 board 37: …a4 -5.65, …Bf6 -5.54, …Bd6 -5.47: agrees, both bishop moves fine"
+E[188]=E[127]; E[158]=E[127]; E[159]=E[127]; E[128]=E[127]
+E[129]="d18 on g2 board 39: …Ra4 -5.58, …Be6 -5.52 (…c5 not in the top 3); after …a4, Nd4 -5.26"
+E[176]=E[129]; E[130]=E[129]; E[177]=E[129]; E[131]=E[129]; E[157]=E[129]
+E[132]="d18 on g2 board 44: b3 -4.45 is White's best; g4 (game) -4.83"
+F[132]="b3 is White's best try by d18 (-4.45 against -4.83 for the game's g4): it does not make the position collapse, Black just stays winning"
+E[133]="d18 on g2 board 47: …Bh4 -5.01, …Bc8 -4.97; after …Rb4+ Nb3, -5.48"
+E[134]=E[133]
+E[135]="d18 on g2 board 49: …Bc8 -5.50, …Rc4 -5.41, …c4 -5.30: agrees …c4 is fine, not the most precise"
+E[189]=E[135]
+E[136]="d18 on g2 board 53: …Rh4 -5.53, …Rf4 -5.02; …Rc8 -4.43"
+E[137]=E[136]
+E[190]="d18 on g2 board 55: …Rh4 -5.03, …g5 -4.94: agrees"
+E[138]=E[190]
+E[139]="d18 on g2 board 61: …g4 -5.73, …h5 -5.70: agrees"
+E[140]=E[139]
+E[141]="d18 on g2 board 67: …h3 -6.19, the best move"
+E[142]="d18 on g2 board 71: …Bxc3 -6.48, …Rxc3+ -6.17: both winning"
+E[160]=E[142]; E[178]=E[142]; E[143]=E[142]
+E[191]="d18 after Bd3 (g2 board 10 + Bd3): +0.48 (…c5 or …Nc6)"
+E[145]="d18 after Bd3 …Nxe4 Nxe4 …d5: +4.11 for White"
+F[145]="On this board the trick fails: after Bd3 …Nxe4 Nxe4 …d5 the knight retreats and White keeps the piece (+4.11, d18); his line comes from a Pirc position the game never reached"
