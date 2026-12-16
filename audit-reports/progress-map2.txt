@@ -1,0 +1,1 @@
+00:36 map 358seoKegqA: all 357 records built (234 mapped, 123 set aside, 0 unmapped); selfcheck 0 failures; six-word guard 0 hits
