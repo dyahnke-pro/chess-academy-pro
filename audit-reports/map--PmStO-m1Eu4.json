@@ -5,31 +5,31 @@
  "game": "timo224 (White) - FrankfurtAirport (Black, his account), 15+10, chess.com 82021884419, 0-1, White resigned after 39...Ne2+ (78 plies); clocks.json index 0, bench data/danya-build-benchmark-r8; live t about 19-2190 s, review t about 2198-3630 s",
  "ideas": 391,
  "records_total": 391,
- "generatedAt": "2026-12-16 18:58 UTC",
+ "generatedAt": "2026-12-16 19:03 UTC",
  "counts": {
-  "mapped": 325,
-  "set-aside": 66,
+  "mapped": 327,
+  "set-aside": 64,
   "unmapped": 0,
   "mappedByBoard": {
-   "general": 97,
-   "game": 180,
+   "general": 98,
+   "game": 181,
    "line": 46,
    "whatif": 2
   },
   "setAsideBy": {
    "remark": 32,
-   "judgement": 14,
+   "judgement": 12,
    "off-board: clock": 4,
    "not-chess": 2,
    "off-board: other game": 14
   },
-  "hasWhyFalse": 167,
+  "hasWhyFalse": 169,
   "screenConfirmedMapped": 36,
   "whatif": [
    227,
    228
   ],
-  "checkerFlags": 9
+  "checkerFlags": 10
  },
  "how": {
   "ids": "0-390 are the gold ideas (data/danya-gold-r8/PmStO-m1Eu4.json) in its order",
@@ -9139,18 +9139,32 @@
    "id": 252,
    "t": 2480.1,
    "link": "https://youtu.be/PmStO-m1Eu4?t=2480",
-   "gist": "This line is dangerous for Black if played imprecisely.",
+   "gist": "Playing …a6 at once here, as in his Nihal game, is dangerous for Black if played imprecisely.",
    "kind": "evaluation",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "game",
+    "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 b kq - 1 6",
+    "move": "a6",
+    "moveIsGameMove": false,
+    "ply": 11,
+    "fenPly": 11,
+    "from": {
+     "ply": 11,
+     "fen": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 b kq - 1 6",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "student",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review",
-   "status": "set-aside",
-   "why": "judgement",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is fixed by the moves he names and replayed from the game. checked by code: a6 is legal on the board. A verdict on the board, checked by the engine (ruling 2026-12-16). Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 11: …a6 +0.15, …Be7 +0.29, …Qc7 +0.32",
+   "checkerFlag": "d18 rates …a6 here as Black's best move (+0.15); any danger lies in the later play, not in the move",
    "goldBoardWas": {
     "fen": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w - - 15 40",
     "screenCheck": null,
@@ -9257,18 +9271,30 @@
    "id": 256,
    "t": 2512.8,
    "link": "https://youtu.be/PmStO-m1Eu4?t=2512",
-   "gist": "The engine gives White only a tiny edge here.",
+   "gist": "After …Qc7 the engine gives White only a tiny edge.",
    "kind": "evaluation",
    "board": {
-    "kind": "none",
-    "fen": null
+    "kind": "general",
+    "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+    "ply": 18,
+    "fenPly": 18,
+    "from": {
+     "ply": 18,
+     "fen": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w - - 3 10",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "n/a",
+   "whose": "both",
    "evidenceKind": "words+replay",
-   "evidence": "post-game review",
-   "status": "set-aside",
-   "why": "judgement",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is fixed by the moves he names and replayed from the game. A verdict on the board, checked by the engine (ruling 2026-12-16). Reason to be computed from the board",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "engine": "d18 on board 18: Be3 +0.36, a5 +0.28, Be2 +0.23: a small White edge, agrees",
    "goldBoardWas": {
     "fen": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b kq - 0 8",
     "screenCheck": null,

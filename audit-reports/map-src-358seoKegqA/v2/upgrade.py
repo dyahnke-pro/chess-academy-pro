@@ -84,7 +84,7 @@ def build_new(id,rec,old):
     if general: board['saidOn']='game'
     board['sideToMove']='white' if pre.turn else 'black'
     out={k:old[k] for k in ('id','t','link','gist','kind')}
-    out['board']=board; out['whose']={'s':'student','o':'opponent'}[rec['whose']]
+    out['board']=board; out['whose']={'s':'student','o':'opponent','b':'both'}[rec['whose']]
     out['_pre']=pre; out['_post']=post; out['_proved']=proved; out['_note']=rec['note']
     out['checks']=rec['fx'] if rec['fx'] else None
     if rec['cont'] is not None: out['continues']=rec['cont']
@@ -172,7 +172,7 @@ def main():
     how['kinds']='game = a game position (a try from it is move/then); line = a position off the game, reached by board.line from a game position; general = a general idea tied to the board he says it on; whatif = a hypothetical board he asks about: the real game board from.fen with the change in whatifChange, not reachable by moves, checked legal by code'
     how['game']='one game: board.game and board.from.game are 0 (clocks.json index 0, he plays White)'
     how['engine']='engine notes and checkerFlag use local Stockfish 18-depth, multipv 3, on the record board (eng18.jsonl); scores are from White\'s side'
-    how['setAsideRule']='re-checked 2026-12-16: an idea that sits on a board he names (a move, a piece, a square) is mapped, even as a verdict; set aside are verdicts with no board named, people, clock, stream notes and personal remarks. setAsideBefore keeps the old reason on the 25 re-mapped records'
+    how['setAsideRule']='re-checked 2026-12-16: an idea that sits on a board he names (a move, a piece, a square) is mapped, even as a verdict; ruling 2026-12-16: a board verdict naming no move is mapped as a general idea on its board when it is checkable (depth-18 engine agrees, or a checkerFlag gives the true version); pure opinion stays set aside, as do people, clock, stream notes and personal remarks. setAsideBefore keeps the old reason on every re-mapped record'
     how['selfCheck']='audit-reports/map-src-358seoKegqA/v2/selfcheck.py replays every record from the game record alone, verifies every screenConfirmed claim and every what-if change, and runs the six-word guard'
     out={'video':VID,'title':v1['title'],'seat':'white','game':'SenseiDanya (White) vs the opponent, one game, 136 plies, drawn; clocks.json index 0','ideas':v1['ideas'],'records_total':len(recs),
          'generatedAt':os.environ.get('GEN_AT','2026-12-16 UTC'),'counts':counts,'how':how,'records':recs}

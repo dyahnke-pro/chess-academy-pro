@@ -6,3 +6,4 @@
 18:34 first-pass drafts for PmStO-m1Eu4 and J4WzTSR3hmo (code only, not hand-read)
 12:53 CT PmStO hand pass: 391 records built (0 fails), engine d18 pass started
 12:59 CT PmStO-m1Eu4 hand map done: 325 mapped / 66 set aside / 0 unmapped, 36 screen-confirmed, 2 what-ifs, selfcheck 0, guard 0
+13:03 CT verdict ruling applied: 358seoKegqA 280/78/0 (18 flags), PmStO-m1Eu4 327/64/0 (10 flags); selfcheck 0, guard 0

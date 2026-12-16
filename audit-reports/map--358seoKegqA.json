@@ -5,26 +5,26 @@
  "game": "SenseiDanya (White) vs the opponent, one game, 136 plies, drawn; clocks.json index 0",
  "ideas": 358,
  "records_total": 358,
- "generatedAt": "2026-12-16 18:45 UTC",
+ "generatedAt": "2026-12-16 19:01 UTC",
  "counts": {
-  "mapped": 260,
-  "set-aside": 98,
+  "mapped": 280,
+  "set-aside": 78,
   "unmapped": 0,
   "mappedByBoard": {
-   "game": 186,
+   "game": 188,
    "line": 45,
-   "general": 28,
+   "general": 46,
    "whatif": 1
   },
   "setAsideBy": {
    "remark": 23,
-   "judgement": 31,
+   "judgement": 11,
    "not-chess": 7,
    "off-board: clock": 7,
    "off-board: opponent tendency": 6,
    "off-board: people": 24
   },
-  "hasWhyFalse": 46,
+  "hasWhyFalse": 66,
   "screenConfirmedMapped": 45,
   "whatif": 1,
   "reMappedFromSetAside": [
@@ -34,22 +34,42 @@
    75,
    79,
    81,
+   95,
    99,
    113,
    116,
    125,
+   132,
+   135,
+   139,
    145,
+   161,
    170,
+   176,
+   177,
    180,
    192,
+   207,
+   211,
+   212,
    213,
    214,
+   221,
    224,
    227,
+   230,
+   239,
+   241,
+   243,
+   245,
    249,
    250,
+   256,
+   257,
+   278,
    302,
    325,
+   333,
    345,
    347,
    348
@@ -67,7 +87,7 @@
   "selfCheck": "audit-reports/map-src-358seoKegqA/v2/selfcheck.py replays every record from the game record alone, verifies every screenConfirmed claim and every what-if change, and runs the six-word guard",
   "kinds": "game = a game position (a try from it is move/then); line = a position off the game, reached by board.line from a game position; general = a general idea tied to the board he says it on; whatif = a hypothetical board he asks about: the real game board from.fen with the change in whatifChange, not reachable by moves, checked legal by code",
   "game": "one game: board.game and board.from.game are 0 (clocks.json index 0, he plays White)",
-  "setAsideRule": "re-checked 2026-12-16: an idea that sits on a board he names (a move, a piece, a square) is mapped, even as a verdict; set aside are verdicts with no board named, people, clock, stream notes and personal remarks. setAsideBefore keeps the old reason on the 25 re-mapped records"
+  "setAsideRule": "re-checked 2026-12-16: an idea that sits on a board he names (a move, a piece, a square) is mapped, even as a verdict; ruling 2026-12-16: a board verdict naming no move is mapped as a general idea on its board when it is checkable (depth-18 engine agrees, or a checkerFlag gives the true version); pure opinion stays set aside, as do people, clock, stream notes and personal remarks. setAsideBefore keeps the old reason on every re-mapped record"
  },
  "records": [
   {
@@ -4173,7 +4193,7 @@
    "gist": "White is no more than very slightly better.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16",
     "ply": 30,
     "fenPly": 30,
@@ -4182,24 +4202,26 @@
      "fen": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "white",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (verdict, no board reason)",
    "goldBoardWas": {
     "fen": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16",
     "boardKind": "game",
     "boardCheck": "ok",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (verdict, no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 30: Qc1 -0.83, Qd3 -0.84, Qd2 -0.88: Black is better",
+   "checkerFlag": "Not slightly better for White: d18 has Black better here (-0.83)"
   },
   {
    "id": 96,
@@ -5684,7 +5706,7 @@
    "gist": "White is fine, probably equal; he does not know where he went wrong.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
     "ply": 41,
     "fenPly": 41,
@@ -5693,24 +5715,26 @@
      "fen": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "black",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (verdict, no board reason)",
    "goldBoardWas": {
     "fen": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
     "boardKind": "game",
     "boardCheck": "ok",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (verdict, no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 41: …Ne5 -1.26, …d3 -1.22, …Bc6 -1.12: Black is clearly better",
+   "checkerFlag": "White is not fine here: d18 gives Black a clear edge (-1.26)"
   },
   {
    "id": 133,
@@ -5787,7 +5811,7 @@
    "gist": "He is in serious danger of losing.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 w - - 2 22",
     "ply": 42,
     "fenPly": 42,
@@ -5796,16 +5820,16 @@
      "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 w - - 2 22",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "white",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (verdict, no board reason)",
    "humanLine": {
     "kind": "feeling",
     "moment": "middlegame",
@@ -5817,8 +5841,9 @@
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (verdict, no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 42: Qd1 -1.17, Qd2 -1.20, Rf1 -1.22: Black clearly better; agrees White is in danger"
   },
   {
    "id": 136,
@@ -5937,7 +5962,7 @@
    "gist": "He is being outplayed.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
     "ply": 43,
     "fenPly": 43,
@@ -5946,24 +5971,25 @@
      "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "black",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no board reason)",
    "goldBoardWas": {
     "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
     "boardKind": "game",
     "boardCheck": "ok",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 43: …Ne5 -1.33 best: agrees Black is on top"
   },
   {
    "id": 140,
@@ -6750,7 +6776,7 @@
    "gist": "With normal play Black should have no losing chances and White no winning ones, but stranger things have happened.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "3r2k1/pp4p1/5q1p/4p3/2P5/6P1/PP2Q1KP/R7 w - - 0 29",
     "ply": 56,
     "fenPly": 56,
@@ -6759,24 +6785,25 @@
      "fen": "3r2k1/pp4p1/5q1p/4p3/2P5/6P1/PP2Q1KP/R7 w - - 0 29",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "white",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no board reason)",
    "goldBoardWas": {
     "fen": "3r2k1/pp4p1/5q1p/4p3/2P5/6P1/PP2Q1KP/R7 w - - 0 29",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 56: Re1 0.00, b3 0.00: level, agrees"
   },
   {
    "id": 162,
@@ -7329,7 +7356,7 @@
    "gist": "Borderline lost, but there are drawing chances in the ending.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "3r2k1/pp4p1/4q2p/8/2P1p1Q1/1P4PK/P6P/5R2 b - - 2 32",
     "ply": 63,
     "fenPly": 63,
@@ -7338,24 +7365,26 @@
      "fen": "3r2k1/pp4p1/4q2p/8/2P1p1Q1/1P4PK/P6P/5R2 b - - 2 32",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "black",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (verdict, no board reason)",
    "goldBoardWas": {
     "fen": "3r2k1/pp4p1/2q4p/4p3/2P5/6PK/PP2Q2P/5R2 b - - 3 30",
     "boardKind": null,
     "boardCheck": "unreadable",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (verdict, no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 63: …Qe7 -0.10, …Qc6 -0.05, …Qe8 0.00: close to level",
+   "checkerFlag": "Not borderline lost: d18 has the position close to level (-0.10)"
   },
   {
    "id": 177,
@@ -7364,7 +7393,7 @@
    "gist": "The ending may even be a plain draw.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "3r2k1/pp4p1/4q2p/8/2P1p1Q1/1P4PK/P6P/5R2 b - - 2 32",
     "ply": 63,
     "fenPly": 63,
@@ -7373,24 +7402,25 @@
      "fen": "3r2k1/pp4p1/4q2p/8/2P1p1Q1/1P4PK/P6P/5R2 b - - 2 32",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "black",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (verdict, no board reason)",
    "goldBoardWas": {
     "fen": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (verdict, no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 63: close to level (-0.10 to 0.00): agrees a draw is likely"
   },
   {
    "id": 178,
@@ -8551,7 +8581,7 @@
    "gist": "A draw is the fair result, but it can be won if the opponent gets sloppy.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "6k1/pp4p1/7p/8/2P1qRP1/1P4K1/r6P/8 w - - 0 41",
     "ply": 80,
     "fenPly": 80,
@@ -8560,24 +8590,25 @@
      "fen": "6k1/pp4p1/7p/8/2P1qRP1/1P4K1/r6P/8 w - - 0 41",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "white",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no board reason)",
    "goldBoardWas": {
     "fen": "6k1/pp4p1/4q2p/8/2P1QRP1/1P4K1/r6P/8 b - - 1 40",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 80: Rxe4 0.00 holds the draw (Rf3 and Rf2 get mated): agrees the result is a draw with the right move"
   },
   {
    "id": 208,
@@ -8710,32 +8741,34 @@
    "kind": "evaluation",
    "board": {
     "kind": "game",
-    "fen": "8/1p3kp1/7p/p1P5/4R1P1/1P4K1/r6P/8 w - - 0 43",
+    "fen": "8/pp3kp1/7p/2P5/4R1P1/1P4K1/r6P/8 b - - 0 42",
+    "move": "a5",
+    "moveIsGameMove": true,
     "ply": 84,
-    "fenPly": 84,
+    "fenPly": 83,
     "from": {
-     "ply": 84,
-     "fen": "8/1p3kp1/7p/p1P5/4R1P1/1P4K1/r6P/8 w - - 0 43",
+     "ply": 83,
+     "fen": "8/pp3kp1/7p/2P5/4R1P1/1P4K1/r6P/8 b - - 0 42",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "white",
-    "game": 0
+    "sideToMove": "black"
    },
    "whose": "opponent",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no board reason)",
    "goldBoardWas": {
     "fen": "8/1p3kp1/7p/p1P5/3R2P1/1P4K1/r6P/8 b - - 1 43",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. checked by code: a5 is legal on the board and is the game move (ply 84). The move just played, which he praises without naming it",
+   "engine": "d18 on board 83: …a5 -0.07 is Black's best move: agrees it is a very good move"
   },
   {
    "id": 212,
@@ -8744,7 +8777,7 @@
    "gist": "He is still the one fighting for a draw.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
     "ply": 86,
     "fenPly": 86,
@@ -8753,24 +8786,25 @@
      "fen": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "white",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no board reason)",
    "goldBoardWas": {
     "fen": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 86: Kf4 -0.10, Rd3 -0.14, Rd6 -0.20: White slightly worse, agrees he is the one holding"
   },
   {
    "id": 213,
@@ -9067,7 +9101,7 @@
    "gist": "A GM should beat him from here, but it is far from over.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/2r5/8 b - - 5 47",
     "ply": 93,
     "fenPly": 93,
@@ -9076,24 +9110,25 @@
      "fen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/2r5/8 b - - 5 47",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "black",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no board reason)",
    "goldBoardWas": {
     "fen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/1r6/8 w - - 6 48",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 93: …Rc3 -2.85, …Ke7 -2.44: Black is winning; agrees a strong player should convert"
   },
   {
    "id": 222,
@@ -9436,7 +9471,7 @@
    "gist": "It should be a draw; Black keeps finding good moves.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "3k4/1p4p1/2PK3p/1P6/3R2P1/p5r1/8/8 b - - 0 53",
     "ply": 105,
     "fenPly": 105,
@@ -9445,24 +9480,25 @@
      "fen": "3k4/1p4p1/2PK3p/1P6/3R2P1/p5r1/8/8 b - - 0 53",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "black",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no board reason)",
    "goldBoardWas": {
     "fen": "3k4/1p4p1/2PK3p/1P6/3R2P1/p5r1/8/8 b - - 0 53",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 105: …Kc8 -0.02, …bxc6 0.00: a draw, agrees"
   },
   {
    "id": 231,
@@ -9778,7 +9814,7 @@
    "gist": "Black can draw with very precise play; there is one hard move, perhaps the only one.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "3k4/2r3p1/K6p/1P6/R5P1/p7/8/8 b - - 8 59",
     "ply": 117,
     "fenPly": 117,
@@ -9787,24 +9823,26 @@
      "fen": "3k4/2r3p1/K6p/1P6/R5P1/p7/8/8 b - - 8 59",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "black",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "opponent",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no move named)",
    "goldBoardWas": {
     "fen": "3k4/2r3p1/K6p/1P6/R5P1/p7/8/8 b - - 8 59",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no move named)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 117: …Rc8 0.00, …Rc3 0.00, …Kc8 +0.09: Black holds",
+   "checkerFlag": "More than one move holds here: …Rc8 and …Rc3 are both 0.00 at depth 18"
   },
   {
    "id": 240,
@@ -9857,7 +9895,7 @@
    "gist": "Probably still a draw, though White is close to winning.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "2k5/6p1/KP5p/8/R5P1/p1r5/8/8 w - - 1 61",
     "ply": 120,
     "fenPly": 120,
@@ -9866,16 +9904,16 @@
      "fen": "2k5/6p1/KP5p/8/R5P1/p1r5/8/8 w - - 1 61",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "white",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no board reason)",
    "humanLine": {
     "kind": "feeling",
     "moment": "endgame",
@@ -9887,8 +9925,9 @@
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 120: Ka7 +0.03, b7+ -0.02: a draw, agrees"
   },
   {
    "id": 242,
@@ -9946,24 +9985,24 @@
      "fen": "2k5/K5p1/1P5p/8/R5P1/p1r5/8/8 b - - 2 61",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "black",
-    "game": 0
+    "sideToMove": "black"
    },
    "whose": "opponent",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game. checked by code: Rb3 is legal on the board and is the game move (ply 122)",
-   "status": "set-aside",
-   "why": "judgement",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no board reason)",
    "goldBoardWas": {
     "fen": "2k5/K5p1/1P5p/8/R5P1/pr6/8/8 w - - 3 62",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. checked by code: Rb3 is legal on the board and is the game move (ply 122). The move just played, which he praises without naming it",
+   "engine": "d18 on board 121: …Rb3 0.00 is the only move (…Kd8 +5.24): agrees it is the drawing move"
   },
   {
    "id": 244,
@@ -10006,7 +10045,7 @@
    "gist": "He sees a draw.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "2k5/K5p1/1P5p/8/R5P1/pr6/8/8 w - - 3 62",
     "ply": 122,
     "fenPly": 122,
@@ -10015,24 +10054,25 @@
      "fen": "2k5/K5p1/1P5p/8/R5P1/pr6/8/8 w - - 3 62",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "white",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no board reason)",
    "goldBoardWas": {
     "fen": "2k5/K5p1/1P5p/8/R5P1/pr6/8/8 w - - 3 62",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no board reason)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 122: Ra6, Ra5, Rc4+ all 0.00: a draw, agrees"
   },
   {
    "id": 246,
@@ -10390,7 +10430,7 @@
    "gist": "White came very close there.",
    "kind": "why-not-move",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "8/KP4p1/3k3p/8/2R3P1/1r6/p7/8 w - - 8 68",
     "ply": 134,
     "fenPly": 134,
@@ -10399,25 +10439,26 @@
      "fen": "8/KP4p1/3k3p/8/2R3P1/1r6/p7/8 w - - 8 68",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "white",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "student",
-   "evidenceKind": "words+game-order",
-   "evidence": "live game",
-   "continues": 255,
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (the gold read it as Rc1 losing for Black; it is #255)",
    "goldBoardWas": {
     "fen": "8/KP4p1/3k3p/8/2R3P1/1r6/p7/8 w - - 8 68",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (the gold read it as Rc1 losing for Black; it is #255)"
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 134: Rc1, Rd4+, Ra4 all 0.00",
+   "checkerFlag": "No win was near: every top move is 0.00 at depth 18"
   },
   {
    "id": 257,
@@ -10427,23 +10468,33 @@
    "kind": "evaluation",
    "board": {
     "kind": "general",
-    "fen": null,
-    "noBoard": true
+    "fen": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+    "ply": 136,
+    "fenPly": 136,
+    "from": {
+     "ply": 136,
+     "fen": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "n/a",
-   "evidenceKind": "words+replay",
-   "evidence": "post-game review",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (no board reason)",
    "goldBoardWas": {
     "fen": "3k4/2r3p1/K6p/1P6/R5P1/p7/8/8 b - - 8 59",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (no board reason)"
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is fixed by the moves he names and replayed from the game. A verdict on the final board, checked by the engine",
+   "engine": "d18 on the final board: Rc4+ 0.00 (a repetition); taking on a2 loses: agrees it is a draw"
   },
   {
    "id": 258,
@@ -11011,28 +11062,28 @@
    "gist": "His engine shows about +0.2, a very modest White edge.",
    "kind": "evaluation",
    "board": {
-    "kind": "line",
+    "kind": "general",
     "fen": "rn1qkb1r/ppp2ppp/4p3/3n1b2/3P4/5N2/PPP1BPPP/RNBQ1RK1 b kq - 1 7",
     "from": {
      "ply": 9,
      "fen": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
      "game": 0
     },
+    "game": 0,
     "line": [
      "Bf5",
      "Nf3",
      "e6",
      "O-O"
     ],
-    "sideToMove": "black",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "black"
    },
-   "whose": "student",
-   "evidenceKind": "words+replay",
-   "evidence": "post-game review",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement (engine reading off his screen; engine d18 here gives about +0.6)",
    "goldBoardWas": {
     "fen": "rn1qkb1r/ppp2ppp/4p3/3n1b2/3P4/5N2/PPP1BPPP/RNBQ1RK1 b kq - 1 7",
     "boardKind": "line",
@@ -11044,8 +11095,10 @@
      "O-O"
     ]
    },
-   "goldBoardKept": false,
-   "whyDetail": "judgement (engine reading off his screen; engine d18 here gives about +0.6)"
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is fixed by the moves he names and replayed from the game. His engine reading on the review line; checked at depth 18",
+   "engine": "d18 on this review board: …Be7 +0.46, …Nb4 +0.51, …Nc6 +0.52",
+   "checkerFlag": "d18 gives White about +0.5 here, not +0.2 (his engine's figure)"
   },
   {
    "id": 279,
@@ -13243,7 +13296,7 @@
    "gist": "Black has to be accurate here, though it is easy to draw.",
    "kind": "evaluation",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "4k3/1p4p1/7p/p1P1K3/3R2P1/1P4r1/8/8 w - - 10 50",
     "ply": 98,
     "fenPly": 98,
@@ -13252,23 +13305,26 @@
      "fen": "4k3/1p4p1/7p/p1P1K3/3R2P1/1P4r1/8/8 w - - 10 50",
      "game": 0
     },
+    "game": 0,
     "line": [],
-    "sideToMove": "white",
-    "game": 0
+    "saidOn": "game",
+    "sideToMove": "white"
    },
-   "whose": "opponent",
-   "evidenceKind": "words+replay",
-   "evidence": "post-game review",
-   "status": "set-aside",
-   "why": "judgement",
+   "whose": "both",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": false,
+   "setAsideBefore": "judgement",
    "goldBoardWas": {
     "fen": "1K1k4/2r3p1/7p/1P6/R5P1/p7/8/8 b - - 4 57",
     "boardKind": "game",
     "boardCheck": "fixed",
     "line": null
    },
-   "goldBoardKept": false
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is fixed by the moves he names and replayed from the game. A verdict on the board, checked by the engine",
+   "engine": "d18 on board 98: b4 -0.02; Ra4 -1.91, c6 -3.40",
+   "checkerFlag": "It is White who must be precise here: only b4 holds (-0.02); Ra4 is -1.91"
   },
   {
    "id": 334,

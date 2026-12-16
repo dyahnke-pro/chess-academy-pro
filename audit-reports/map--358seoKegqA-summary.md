@@ -6,16 +6,16 @@ Map: `audit-reports/map--358seoKegqA.json`, 358 records (ids 0–356 are the gol
 
 ## Counts
 
-- **Mapped (board proven): 260.** By board kind: game 186, line 45, general 28, what-if 1.
-- **Set aside: 98.** off-board: people 24, judgement 31, remark 23, not-chess 7, off-board: clock 7, off-board: opponent tendency 6 (the old detailed reason is kept in `whyDetail`).
+- **Mapped (board proven): 280.** By board kind: game 188, line 45, general 46, what-if 1.
+- **Set aside: 78.** off-board: people 24, remark 23, judgement 11, not-chess 7, off-board: clock 7, off-board: opponent tendency 6 (the old detailed reason is kept in `whyDetail`).
 - **Unmapped: 0. 100% mapped: 358 of 358.**
 - **Screen-confirmed: 45 of 260** mapped boards (#2, #5, #6, #7, #8, #13, #14, #15, #16, #17, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #38, #40, #41, #42, #43, #44, #46, #47, #54, #56, #57, #59, #60, #61, #62, #64, #65, #66, #67, #166). Words+game-order 152, words+replay 63.
-- **hasWhy:false: 46.** Whose (mapped): student 167, opponent 87, both 6. 87 records are marked `continues`.
-- **Engine:** every mapped record carries an `engine` note at depth 18 (auto from eng18.jsonl, hand-written for the re-mapped ones); `checkerFlag` on 11.
+- **hasWhy:false: 66.** Whose (mapped): student 167, opponent 87, both 6. 87 records are marked `continues`.
+- **Engine:** every mapped record carries an `engine` note at depth 18 (auto from eng18.jsonl, hand-written for the re-mapped ones); `checkerFlag` on 18.
 
 ## What changed from the 2026-12-15 map
 
-- **25 set-asides re-mapped** under the current rule (an idea sitting on a board he names is mapped, even as a verdict): #24, #41, #42, #75, #79, #81, #99, #113, #116, #125, #145, #170, #180, #192, #213, #214, #224, #227, #249, #250, #302, #325, #345, #347, #348. Each keeps its old reason in `setAsideBefore`. Mapped 235 → 260, set aside 123 → 98.
+- **25 set-asides re-mapped** under the current rule (an idea sitting on a board he names is mapped, even as a verdict): #24, #41, #42, #75, #79, #81, #99, #113, #116, #125, #145, #170, #180, #192, #213, #214, #224, #227, #249, #250, #302, #325, #345, #347, #348. Each keeps its old reason in `setAsideBefore`. Mapped 235 → 260 (then 280 after the verdict ruling), set aside 123 → 78.
 - **One what-if board: #249** — the real board after …a2 (ply 126) with White's king moved a7→a8, checked legal by code. Real board 0.00 (draw); with the king on a8, Ra4 is +4.88 for White: d18 agrees with him.
 - **Screen evidence is now the 30-second rule:** the only frame reads for this video are the 26 bank boards not marked recovered (30–420 s, plus one at 1123 s). The old map called 58 boards screen+words because they sat after a screen read in the chunks; 17 of those have no frame read of their exact board within 30 s (#19, #39, #45, #48–#52, #68–#74, #76, #77, mostly the stretch where he had rewound the screen to ply 13) and are now words+game-order; #166 gains a confirmation (the 1123 s read). Every claim is re-verified by selfcheck.
 - `board.game` / `board.from.game` = 0 on every board; set-aside reasons normalised to the six categories; engine notes at depth 18 on all 260 mapped records (the old map had them only where he cites the engine).
@@ -36,27 +36,33 @@ Map: `audit-reports/map--358seoKegqA.json`, 358 records (ids 0–356 are the gol
 - #346 '95' = …Ne5; #347 is the gold's reversed duplicate, set aside.
 - #126–#127: the gold had the Bd5 pin failing "for Black" and …Rxd5 as the tempting move; it is White's try and Black's refutation.
 
-## Where the engine disagrees with him (`checkerFlag`, 11)
+## Where the engine disagrees with him (`checkerFlag`, 18)
 
 - #54: engine d18: …fxe6 +0.31 is the better recapture (…Bxe6 +0.72); he later reverses his view himself (#166, #345)
+- #95: Not slightly better for White: d18 has Black better here (-0.83)
 - #125: …Nd4 is d18's second choice: it costs about half a pawn (-1.07 against -1.56 for …Bh5) and Black stays better; not a real mistake
+- #132: White is not fine here: d18 gives Black a clear edge (-1.26)
 - #170: Not crushing: d18 has the position after …Qe6+ at -0.15
+- #176: Not borderline lost: d18 has the position close to level (-0.10)
 - #192: The game is not nearly over: d18 has the board after …Qe6 at -0.15, close to level
 - #232: engine d18: after …Kc8 Kxc6 the position is −0.06, a draw, not lost for White
+- #239: More than one move holds here: …Rc8 and …Rc3 are both 0.00 at depth 18
+- #256: No win was near: every top move is 0.00 at depth 18
 - #276: Engine d18 here: …Bf5 +0.37, …e6 +0.43, …c5 +0.57; all three are close, so 'top move' is his engine's reading
+- #278: d18 gives White about +0.5 here, not +0.2 (his engine's figure)
 - #294: Engine d18 after Bg5: +0.11 for White, so 'struggling to equalize' is his engine's reading
 - #301: Engine d18 here does not have g3 in its top three (Bd3 −0.49, Ne5 −0.80, Ne4 −0.92)
 - #305: Engine d18: …Bh5 −1.51, …Nd4 −1.21; second best
 - #307: Engine d18: …d3 −1.47, …Qf7 −1.45, …Ne5 −1.26; all close, so …Ne5 is among the best rather than the single best
 - #319: Engine d18: Rf4 −0.07, Qf5 −0.10, Rf5 −0.13: a tiny difference
+- #333: It is White who must be precise here: only b4 holds (-0.02); Ra4 is -1.91
 
-## Set-asides David may want to rule on (one line each)
+## Ruling applied (2026-12-16): board verdicts
 
-- Verdicts that sit on the game board but name no move or square (kept set aside under the rule; mapping them would add 22 records with hasWhy:false): #95, #132, #135, #139, #160, #161, #176, #177, #178, #207, #212, #221, #230, #239, #241, #245, #256, #257, #279, #296, #333, #63.
-- #211 and #243: "another very good move" / "Black finds the drawing move" refer to the move just played without naming it; they could sit on the Black move just played (…a5, ply 84; …Rb3, ply 122) if David counts that as naming it.
-- #278: his engine's +0.2 on the review line board (d18 gives about +0.6) — a number on a named board; set aside as a verdict.
-- #4: …Nf6 less popular than …Qxd5 — a popularity statistic on a named board (rule: popularity stays set aside).
-- #151 and #285: announce reasons that are mapped in the next records.
+A verdict that names no move is mapped as a general idea on the board he says it on when it can be checked (depth 18 agrees, or a checkerFlag gives the true version). Pure opinion stays set aside.
+- **Mapped, engine agrees (13):** #135, #139, #161, #177, #207, #212, #221, #230, #241, #245, #257; and the two that praise the move just played: #211 (…a5) and #243 (…Rb3, the only drawing move).
+- **Mapped with a checkerFlag (7):** #95 and #132 (Black is better, not White), #176 (close to level, not lost), #239 (two moves hold, not one), #256 (no win was near), #333 (it is White who must be precise), #278 (about +0.5, not his engine's +0.2).
+- **Kept set aside as opinion (6):** #63 (moves play themselves), #160 (White can still try), #178 (if Black overreaches), #279 (easy to play), #296 (development normal and instructive), and #4 (popularity, per the rules).
 
 ## Self-check
 

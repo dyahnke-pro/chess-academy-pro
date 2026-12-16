@@ -6,13 +6,13 @@ Map: `audit-reports/map--PmStO-m1Eu4.json`, 391 records, ids 0–390 = the gold 
 
 ## Counts
 
-- **Mapped: 325.** By board kind: game 180, general 97, line 46, what-if 2.
-- **Set aside: 66.** remark 32, off-board: other game 14, judgement 14, off-board: clock 4, not-chess 2.
+- **Mapped: 327.** By board kind: game 181, general 98, line 46, what-if 2.
+- **Set aside: 64.** remark 32, off-board: other game 14, judgement 12, off-board: clock 4, not-chess 2.
 - **Unmapped: 0. 100% mapped: 391 of 391.**
 - **Screen-confirmed: 36** (only 20 frame reads exist, all before about 554 s). Evidence: {'screen+words': 36, 'words+game-order': 160, 'words+replay': 129}.
-- **hasWhy:false: 167** (many are bare verdicts or move names in the review). Whose (mapped): {'student': 177, 'both': 45, 'opponent': 103}.
+- **hasWhy:false: 169** (many are bare verdicts or move names in the review). Whose (mapped): {'student': 177, 'both': 45, 'opponent': 103}.
 - **What-ifs: 2.** #227 and #228 sit on the real board after …b6 with White's c-pawn moved from c2 to c4 (checked legal): with the pawn on c4 the set-up is a Maroczy bind, and the Nd5 sacrifice he describes belongs to that structure.
-- **Engine:** depth-18 note on all 325 mapped records; **checkerFlag on 9**.
+- **Engine:** depth-18 note on all 327 mapped records; **checkerFlag on 10**.
 
 ## How the boards were found
 
@@ -42,6 +42,7 @@ Map: `audit-reports/map--PmStO-m1Eu4.json`, 391 records, ids 0–390 = the gold 
 - #119: …e5 at once is not better by d18: +0.58 against +0.41 for …Rad8 and +0.37 for …Rfd8
 - #144: Na7 is not a draw by d18: +2.63, about the same as the game's Bc8 (+2.68)
 - #267: d18 gives White only a small edge after …e5 (+0.58 against +0.20 for …Bc6), not a clear plus
+- #252: d18 rates …a6 here as Black's best move (+0.15); any danger lies in the later play, not in the move
 - #275: d18 rates …Rad8 as the best move here (+0.45); it is not a serious mistake (in the game, #301, he praised it)
 - #305: Nd5 at once loses material for White by d18 (-5.28); White's best is Qe3 (+1.35), as played
 - #330: After Rxd6 …Qc7 d18 still gives White +2.04: Black is not simply okay
@@ -55,6 +56,8 @@ Where the engine agrees, the `engine` field says so. Examples:
 - Re1 was the decisive error (-2.89 against Nd6 -0.37);
 - …Qf6 beat …Qg6;
 - b6, …Bc5 and …Qc6 were the top choices.
+
+Ruling 2026-12-16 applied: #252 (…a6 at once, flagged: d18 rates it best) and #256 (a tiny White edge after …Qc7, d18 agrees +0.36) are now mapped as board verdicts.
 
 ## Set-asides (one line each; David may rule on any)
 
@@ -103,9 +106,7 @@ Where the engine agrees, the `engine` field says so. Examples:
 - #249 (off-board: other game): In that game he should have played …Ne5.
 - #250 (off-board: other game): There …Nc5 was wrong, because b4 sent the knight back.
 - #251 (off-board: other game): There, once Bb2 covered the c4 knight, d6 could not be held.
-- #252 (judgement): This line is dangerous for Black if played imprecisely.
 - #254 (remark): d4 has dozens of database games, and castling is the main reply.
-- #256 (judgement): The engine gives White only a tiny edge here.
 - #257 (remark): The real mistake came later.
 - #258 (remark): …Qc7 has nine games in the database.
 - #259 (remark): This is still mainline theory.
