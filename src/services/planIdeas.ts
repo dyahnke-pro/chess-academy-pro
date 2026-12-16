@@ -1106,6 +1106,10 @@ function greekGiftSetup(c: Chess, side: Color): PlanIdea | null {
     return true;
   });
   if (!bishop) return null;
+  // The bishop has to STAND there: one they take for free on their move (the
+  // line just took a piece with it, …Ng6 Bxg6, and …hxg6 is next) aims at
+  // nothing (6si #99). With the side to move, a hit bishop still has its turn.
+  if (c.turn() === them && legalSeeGainFor(c.fen(), bishop as Square, them) > 0) return null;
   const jumps = (x: string): string[] => [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].map(([a, b]) => sq(fileOf(x) + a, rankOf(x) + b)).filter((y): y is Square => !!y);
   const knight = c.findPiece({ type: 'n', color: side }).find((n) => jumps(n).includes(g5 as Square) && !c.get(g5 as Square));
   if (!knight) return null;

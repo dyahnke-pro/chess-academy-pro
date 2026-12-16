@@ -38,3 +38,14 @@ describe('tryLines: a piece is not "nearly trapped" because its king is in check
     expect(t.some((x) => /Qc6\+ is a hasty check: …Kf7 steps out of it and connects their rooks/.test(x))).toBe(true);
   });
 });
+
+describe('planIdeas: the Greek-gift setup needs a bishop that stands', async () => {
+  const { planIdeas } = await import('./planIdeas');
+  const gg = (fen: string) => planIdeas({ fen, prior: null, lines: [] }).filter((p) => p.kind === 'greek-gift-setup');
+  it('after …Ng6 Bxg6 (6si #99) the bishop on g6 is taken next: no setup', () => {
+    expect(gg('r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 10')).toEqual([]);
+  });
+  it('control: the bishop on d3, the same board before …Ng6, is the setup', () => {
+    expect(gg('r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9').length).toBe(1);
+  });
+});
