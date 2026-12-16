@@ -3608,7 +3608,7 @@ export function renderWhyNot(d: WhyNotData): string {
       break;
     case 'can-wait': {
       const hits = [`${opp} ${r.piece} on ${r.from}`, ...r.also.map((a) => `${opp} ${a.piece} on ${a.square}`)];
-      first = `${d.name} hits ${andList(hits)}, but ${r.reply} just steps back to ${r.to} and nothing is won: ${d.name} does not run away, so there is no need to rush it`;
+      first = `${d.name} hits ${andList(hits)}, but ${r.reply} just ${r.back ? 'steps back to' : 'moves on to'} ${r.to} and nothing is won: ${d.name} does not run away, so there is no need to rush it`;
       break;
     }
     case 'met': {

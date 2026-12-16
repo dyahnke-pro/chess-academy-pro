@@ -155,7 +155,9 @@ export type WhyNotReason =
   /** NEED NOT BE RUSHED (his 26ZX "Nc5 is tempting but need not be rushed"):
    *  the try hits a piece, the reply just steps it back and hits nothing, and
    *  the try costs a little against the best — it wins nothing now. */
-  | { kind: 'can-wait'; reply: string; piece: string; from: string; to: string; also: Array<{ piece: string; square: string }> };
+  | { kind: 'can-wait'; reply: string; piece: string; from: string; to: string; also: Array<{ piece: string; square: string }>;
+      /** The reply moves the piece toward its own side (a retreat); a pawn's push is forward. */
+      back: boolean };
 
 export interface WhyNot {
   san: string;
@@ -553,7 +555,9 @@ function canWaitReason(fen: string, m: Move, line: readonly string[], costCp: nu
   if (attacks(post, to).some((t) => { const p = post.get(t); return !!p && p.color === m.color && p.type !== 'k' && value(p.type) >= 3; })) return null;
   // What else it hits: a piece, or a unit nothing guards.
   const also = attacks(tryBoard, m.to).filter((t) => { const p = tryBoard.get(t); return t !== from && !!p && p.color === piece.color && p.type !== 'k' && (value(p.type) >= 3 || tryBoard.attackers(t as Square, piece.color).length === 0); }).map((t) => ({ piece: name(tryBoard.get(t)!.type), square: t }));
-  return { kind: 'can-wait', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(piece.type), from, to, also };
+  const homeward = (sq: Square): number => (piece.color === 'w' ? Number(sq[1]) : 9 - Number(sq[1]));
+  const back = homeward(to) < homeward(from);
+  return { kind: 'can-wait', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(piece.type), from, to, also, back };
 }
 
 function metReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
