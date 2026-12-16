@@ -3218,8 +3218,10 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return `${Your} ${p.move} frees ${your} pawn on ${p.pawn}: ${orList(p.pushes)} can come now, and a push hits ${their} pawn on ${p.hits}.`;
     case 'base-choice': {
       if (p.played) return `${Your} ${p.develop} develops and lets ${p.capture} take ${your} pawn on ${p.base}, the base of ${your} chain. ${p.hold} would have kept a pawn behind it.`;
-      const price = p.costCp < 25 ? 'about the same' : p.costCp < 60 ? 'about half a pawn lower' : 'close to a pawn lower';
-      return `Two ways to meet the pressure on ${your} pawn on ${p.base}: ${p.hold} keeps a pawn behind it, while ${p.develop} develops and lets ${p.capture} take the base of ${your} chain. The engine rates the developing line ${price}: that is the price of the time.`;
+      // The price names the two moves it compares (6si_sctYAS0 #9): "the developing line" said the same
+      // sentence for Nf3 and for Bd3, so the second board's choice was held as already said.
+      const price = p.costCp < 25 ? 'about the same as' : p.costCp < 60 ? 'about half a pawn lower than' : 'close to a pawn lower than';
+      return `Two ways to meet the pressure on ${your} pawn on ${p.base}: ${p.hold} keeps a pawn behind it, while ${p.develop} develops and lets ${p.capture} take the base of ${your} chain. The engine rates ${p.develop} ${price} ${p.hold}: that is the price of the time.`;
     }
     case 'material-open':
       return `${mine ? 'You are' : 'They are'} ${p.ahead >= 2 ? `${NUM[Math.floor(p.ahead)] ?? Math.floor(p.ahead)} pawns` : 'a pawn'} up, so opening lines with ${p.move} suits ${mine ? 'you' : 'them'}: the ${p.file}-file has no pawn of ${mine ? 'yours' : 'theirs'} on it now.`;

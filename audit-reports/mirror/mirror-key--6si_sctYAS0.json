@@ -24,11 +24,11 @@
   "order": 115.3
  },
  {
-  "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Nf3 develops and lets …cxd4 take the base of your chain. The engine rates the developing line about half a pawn lower: that is the price of the time.",
+  "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Nf3 develops and lets …cxd4 take the base of your chain. The engine rates Nf3 about half a pawn lower than c3: that is the price of the time.",
   "order": 1024.4
  },
  {
-  "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Nf3 develops and lets …cxd4 take the base of your chain. The engine rates the developing line about half a pawn lower: that is the price of the time.",
+  "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Nf3 develops and lets …cxd4 take the base of your chain. The engine rates Nf3 about half a pawn lower than c3: that is the price of the time.",
   "order": 135.8
  },
  {
@@ -148,7 +148,7 @@
   "order": 1280.0
  },
  {
-  "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Bd3 develops and lets …cxd4 take the base of your chain. The engine rates the developing line about half a pawn lower: that is the price of the time.",
+  "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Bd3 develops and lets …cxd4 take the base of your chain. The engine rates Bd3 about half a pawn lower than c3: that is the price of the time.",
   "order": 174.6
  },
  {
@@ -404,7 +404,7 @@
   "order": 550.5
  },
  {
-  "text": "…f6 opens the centre while their king is still on e8 and their rook on a8, bishop on f8, knight on g8 and rook on h8 have not moved. An open centre helps the side that is ahead in development with its king castled — you — and the engine has you over three pawns ahead.",
+  "text": "…f6 opens the centre while their king is still on e8 and their rook on a8, bishop on f8, knight on g8 and rook on h8 have not moved. An open centre helps the side that is ahead in development with its king castled and with fewer pawn weaknesses — you: their pawns on a7 and c4 are isolated, yours are not — and the engine has you over four pawns ahead.",
   "order": 559.8
  },
  {
@@ -436,7 +436,7 @@
   "order": 637.2
  },
  {
-  "text": "Re1 threatens Rxe6+, and winning the pawn on e6 is not just material: the engine's line after it leaves you over four pawns up.",
+  "text": "Re1 threatens Rxe6+, and winning the pawn on e6 is not just material: if they let it happen, the engine's line after Rxe6+ leaves you over four pawns up.",
   "order": 646.4
  },
  {
@@ -492,7 +492,7 @@
   "order": 799.2
  },
  {
-  "text": "d5 threatens dxc6+, and winning the knight on c6 is not just material: the engine's line after it leaves you over twelve pawns up.",
+  "text": "d5 threatens dxc6+, and winning the knight on c6 is not just material: if they let it happen, the engine's line after dxc6+ leaves you over twelve pawns up.",
   "order": 808.3
  },
  {
@@ -568,7 +568,7 @@
   "order": 1780.1
  },
  {
-  "text": "…Nd8 guards their pawn on e6, which nothing guarded before; then Nbd2 comes.",
+  "text": "…Nd8 guards their pawn on e6, which nothing guarded before; then c3 and Qe2 come.",
   "order": 1820.2
  },
  {
