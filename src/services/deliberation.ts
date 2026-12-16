@@ -380,9 +380,10 @@ function lastMoveHits(fen: string, sans: readonly string[]): string | null {
   if (sans.length === 0 || sans.length % 2 === 0) return null;
   let b: Chess;
   try { b = new Chess(fen); } catch { return null; }
-  let last;
-  try { for (const s of sans) last = b.move(s); } catch { return null; }
-  if (!last || b.inCheck()) return null;
+  let played: ReturnType<Chess['move']> | null = null;
+  try { for (const s of sans) played = b.move(s); } catch { return null; }
+  if (!played || b.inCheck()) return null;
+  const last = played;
   const them = b.turn();
   const mover = last.color;
   const hit = b.board().flat().filter((c): c is NonNullable<typeof c> => !!c && c.color === them && (c.type === 'r' || c.type === 'q'))
