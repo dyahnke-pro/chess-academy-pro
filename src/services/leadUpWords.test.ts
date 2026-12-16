@@ -37,3 +37,12 @@ describe('trade when ahead says the real lead', () => {
     expect(text).not.toMatch(/a rook up/);
   });
 });
+
+describe('the situation lesson names the exchange', () => {
+  it('1671V8LrEwk ply 45: the exchange and three pawns, not "5 points of material"', async () => {
+    const { leadWords } = await import('./situationLesson');
+    const { Chess } = await import('chess.js');
+    expect(leadWords(new Chess('r3r1k1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 w - - 1 23'), 'b', 5)).toBe('the exchange and three pawns');
+    expect(leadWords(new Chess('4k3/pp6/8/8/8/8/8/2N1K3 w - - 0 1'), 'w', 1)).toBe('1 points of material');
+  });
+});
