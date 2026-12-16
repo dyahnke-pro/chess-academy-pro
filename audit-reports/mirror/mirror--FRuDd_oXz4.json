@@ -1614,8 +1614,9 @@
    "coach": {
     "ply": 39,
     "computer": "moveOrder",
-    "text": "They get the order right: …Re8 before …Qg5+, because …Qg5+ at once would walk into your Kh2, and the engine rates it about half a pawn worse.",
-    "where": "ply 39"
+    "text": "For them, …Re8 before …Qg5+, because …Qg5+ at once would walk into your Kh2, and the engine rates it about half a pawn worse.",
+    "where": "ply 39",
+    "note": "2026-12-16 coordinator: reworded by build 11 (the order ahead is not theirs to have got right: they played …f5); Review says it at ply 39."
    },
    "note": "'keep the bishop, it is a main attacker' not said [build 6-7, confirmed firing in v5 recording 2026-12-15]",
    "was_verdict": "no-why"
