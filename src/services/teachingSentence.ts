@@ -5030,10 +5030,16 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
           : ` The same goes for your ${habitUnitWords(x.unit)}.`;
       }).join('');
       const gave = m.gaveUp ? ' even with one guard fewer after your move' : '';
-      return rotateStem([
+      // One move ahead: still check what they can hit next.
+      const ahead = m.next.length === 0 ? ''
+        : m.next.length === 1
+        ? ` Still check what they can hit next: ${orList(m.next[0].moves)} would hit your ${habitUnitWords(m.next[0].unit)}, and it simply takes ${m.next[0].moves.length === 1 ? 'it' : m.next[0].moves.length === 2 ? 'either' : 'any of them'}.`
+        : ` Still check what they can hit next: ${m.next.map((n, k) => `${orList(n.moves)} ${k === 0 ? 'would hit ' : ''}your ${habitUnitWords(n.unit)}`).join(', ')}, and each time your piece simply takes the one that hits it.`;
+      const said = rotateStem([
         `Their ${by} ${h.by.length === 1 ? 'hits' : 'hit'} your ${habitUnitWords(h.unit)}, but it stays guarded well enough${gave}: they cannot win it.${more} Ask whether a capture is really a threat before you react.`,
         `Before reacting, ask whether it is really a threat: their ${by} ${h.by.length === 1 ? 'eyes' : 'eye'} your ${habitUnitWords(h.unit)}, yet taking it wins them nothing${gave}.${more}`,
       ], stemKeyOf(key));
+      return `${said}${ahead}`;
     }
     case 'king-xray-flight': {
       const whose = m.mine ? 'your' : 'their';

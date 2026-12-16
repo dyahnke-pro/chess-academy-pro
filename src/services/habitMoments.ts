@@ -127,7 +127,11 @@ export type HabitMoment =
   | { kind: 'reply-findable'; best: string; band: 'natural' | 'hard'; p1400: number; p2000: number; rank: number }
   | { kind: 'club-practice'; mine: boolean; band: 'most-played' | 'dubious-scores' | 'scores-well' | 'met-in-practice'; pct: number; oneIn?: number; masterPct?: number; score: number; others: number; games: number; best: string | null; costCp: number | null; motif: 'greek-gift' | null }
   // ── round 4 (games 6–10 habits, 2026-12-08) ──
-  | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[]; guards: Unit[] }>; gaveUp: boolean }
+  /** `next` (v4 #141, his "still check whether they hit your rook"): the
+   *  student's unguarded rooks and queen not hit now, each with every move of
+   *  theirs that would hit it next — said only when the unit simply takes
+   *  each hitter for free. */
+  | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[]; guards: Unit[] }>; gaveUp: boolean; next: Array<{ unit: Unit; moves: string[] }> }
   | { kind: 'king-xray-flight'; mine: boolean; king: string; flight: string; slider: Unit; again: Unit | null }
   | { kind: 'undefended'; mine: boolean; target: Unit; how: 'hit' | 'xray'; move: string | null; check: boolean; homeBishop: string | null; via: Unit | null; slider: Unit | null; /** mirror build 6 (-FRuD #228/#229): the student's front piece can step off the x-ray WITH A CAPTURE (`san`, Black's with dots), so the capture uncovers the hit. No verdict on the capture: the line has to be worked out. */ uncover: { san: string; takes: PieceSymbol } | null }
   | { kind: 'threat-ignored'; mine: boolean; unit: Unit; by: Unit; best: string; played: boolean; moved: boolean; counter: Unit | null; exposedKing?: string | null;
@@ -1747,7 +1751,30 @@ function roundFour(x: R4): HabitMoment[] {
       // the knight on f3 guards e5"), so they ride with the hit.
       hits.push({ unit: { square: p.square, piece: p.type }, by, guards: attackersOf(after, p.square, mover) });
     }
-    if (hits.length > 0) out.push({ kind: 'attacked-not-threat', seat: 'student', hits: hits.sort((a, b) => MATERIAL_VALUE[b.unit.piece] - MATERIAL_VALUE[a.unit.piece]), gaveUp });
+    // ONE MOVE AHEAD: an unguarded rook or queen of the student's that nothing
+    // hits now — every move of theirs that would hit it next, and whether the
+    // unit just takes the hitter for free. All answered: said as safe for now.
+    const next: Array<{ unit: Unit; moves: string[] }> = [];
+    if (hits.length > 0) {
+      for (const row of after.board()) for (const p of row) {
+        if (!p || p.color !== mover || (p.type !== 'r' && p.type !== 'q')) continue;
+        if (after.attackers(p.square, them).length > 0 || after.attackers(p.square, mover).length > 0) continue;
+        const moves: string[] = []; let answered = true;
+        for (const m2 of after.moves({ verbose: true })) {
+          if (m2.captured || m2.piece === 'k') continue;
+          const c2 = boardOf(fenAfter); if (!c2) continue;
+          try { c2.move(m2.san); } catch { continue; }
+          if (!c2.attackers(p.square, them).includes(m2.to as Square)) continue;
+          moves.push(m2.san);
+          const c3 = boardOf(c2.fen());
+          let took = false;
+          try { took = !!c3 && !!c3.move({ from: p.square, to: m2.to }); } catch { took = false; }
+          if (!took || !c3 || c3.attackers(m2.to as Square, them).length > 0) { answered = false; break; }
+        }
+        if (answered && moves.length > 0) next.push({ unit: { square: p.square, piece: p.type }, moves });
+      }
+    }
+    if (hits.length > 0) out.push({ kind: 'attacked-not-threat', seat: 'student', hits: hits.sort((a, b) => MATERIAL_VALUE[b.unit.piece] - MATERIAL_VALUE[a.unit.piece]), gaveUp, next });
   }
 
   // THE KING'S FLIGHT SQUARE ON AN X-RAY (Danya r6, MMEL #277: "if the king
