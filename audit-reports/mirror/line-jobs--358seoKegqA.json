@@ -72,6 +72,12 @@
   "fenAfter": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P4N/2N3P1/PP2BP1P/R2Q1RK1 b - - 2 16"
  },
  {
+  "id": 99,
+  "fenBefore": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16",
+  "san": "Nh4",
+  "fenAfter": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P4N/2N3P1/PP2BP1P/R2Q1RK1 b - - 2 16"
+ },
+ {
   "id": 100,
   "fenBefore": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P4N/2N3P1/PP2BP1P/R2Q1RK1 b - - 2 16",
   "san": "Nf4",

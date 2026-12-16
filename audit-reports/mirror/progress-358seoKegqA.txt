@@ -1,0 +1,106 @@
+358seoKegqA (Scandinavian speedrun, student White, bench r4) — first run + judge, branch danya-v5, 2026-12-16 4:14 PM CT
+
+SCORE  said % = (whole+corrected)/counted
+  overall: 199 of 281 = 70.8%   (whole 189, corrected 10, no-why 53, missing 27, needs-correction 2; set aside 77)
+  play:    150 of 215 = 69.8%   (whole 141, corrected 9, no-why 46, missing 18, needs-correction 1; set aside 42)
+  review:   49 of  66 = 74.2%   (whole 48, corrected 1, no-why 7, missing 9, needs-correction 1; set aside 35)
+  spoken without a key (section-score.py on the v1 walk): Review says 66 play + 22 review ideas, Learn says 37 + 11.
+  noise (no key): Review said 8506 sentences, 8225 are no judged coach.text; Learn said 4157, 3950 are no judged coach.text.
+
+FILES  walk--358seoKegqA.v1.jsonl (136 plies, DANYA_NO_TRIES), line-jobs--358seoKegqA.json (45 jobs), walk-lines--358seoKegqA.v1.jsonl (38 boards),
+  probe--358seoKegqA.v1.jsonl (82 probes; 81 had no read at first: try reads for 60 boards added to data/danya-build-benchmark-r4/try-reads-extra.jsonl, re-probed, 0 errors),
+  judge-358seoKegqA-v1.json, mirror--358seoKegqA.json. Recording ~28 min walk (11 min startup), lines ~20 min.
+
+FALSE SENTENCES COMPUTED (Stockfish 16 depth 18)
+  ply 5 (tryLines/planIdeas): "Nf3 and Bb5+ are about equal in strength: the engine has them within a fifth of a pawn of each other." / "Bb5+ is about as good as Nf3" / "Bb5+ develops, then Bc4 drops back: as good as the engine's Nf3." — d18: Nf3 +0.72, Bb5+ +0.38.
+  ply 29 (evalWords/planIdeas): "g3 is a sound practical choice, though the engine prefers Ne5 by about half a pawn." — d18: Bd3 -0.44 best, Ne5 -0.80, g3 -0.81.
+  ply 118 (evalWords): "…Rc3 is a mild inaccuracy, about half a pawn worse than the best." — d18: …Rc8 0.00, …Rc3 +0.05.
+  line board of #339 (moveJob/situationLesson): "You go Rxb7, which wins a pawn, and nothing can take back." / "You are a pawn up, four pawns against three, so there is no need for anything fancy." — d18 after Rxb7: …Rxb3+ -5.24.
+  All four come from the depth-12 bench read; the deeper read fixes them.
+
+OPEN ROWS (id [section] what would have to be built)
+  missing (27):
+    #8 [play] nothing says Bb5+ sidesteps the Portuguese Gambit; build: a named-line avoidance read (a move order that leaves a named line unreachable)
+    #9 [play] his claim (Bb5+ gives less of an edge than d4/Nf3) is true at d18 (+0.43 vs +0.77); ours says the opposite ("about as good as Nf3", "within a fifth of a pawn") off the depth-12 bench read; build: evalWords comparison on the deeper read
+    #15 [play] no sentence that the piece on d7 shuts the d-file between their queen and your pawn on d5; build: an interposed-line read (a piece standing between an attacker and its target)
+    #24 [play] no sentence asks or answers what the trip Bb5+ then Be2 achieved; build: a two-move manoeuvre read (net effect of a check and retreat = their bishop now on d7)
+    #25 [play] nothing says the check and retreat served only to put their bishop on d7; same build as #24
+    #26 [play] no sentence that the bishop on d7 blocks their queen on the d-file; build: a self-blocking piece read (own piece in the line of own queen toward the centre)
+    #66 [play] no sentence offers b3 and Bb2; build: the development-squares read should include a fianchetto square reached by a pawn move
+    #91 [play] his corrected view: the holes g3 leaves are harmless because their light-squared bishop cannot reach g4 or h3; ours only says h3 is a hole; build: hole value read (can any enemy piece actually use the hole)
+    #119 [play] nothing says that with the queen on c1 …Nd4 no longer comes with tempo; build: tempo check of an enemy jump against the queen square before and after the queen move
+    #120 [play] nothing names e5 as a permanent square for a white piece after …Nd4 Nxd4 …cxd4; build: outpost read on the board after the trade (no enemy pawn can ever hit the square)
+    #186 [play] nothing says a passive blockader on e2 is too costly and the pawn must be stopped actively with tactics (ours advises the blockade); build: active-vs-passive defence read weighing the tied-down piece against the other problems
+    #193 [play] nothing says that after Kg2 …Rd3 Qf4 Black must watch a mate; build: mating-net read on the defender's king inside a line
+    #194 [play] the pattern Rf8+ with the queen coming to f5 is not computed; same build as #193
+    #199 [play] nothing says that after a4 …Ra2+ your king is in mating danger; build as #193
+    #224 [play] nothing says losing the g4 pawn ends the game (connected passed pawns); build: a material-loss consequence read (what the pawn's loss creates)
+    #236 [play] nothing says Kb8 clears the way for the b-pawn; build: a king-steps-aside read (king move that unblocks its own passer's path)
+    #249 [play] what-if board (king on a8 instead of a7): no computer ran on it; build: walk the what-if board (d18 agrees, Ra4 +4.88)
+    #256 [play] noWhy: nothing says White came close to winning; build: a near-miss read on the review arc
+    #291 [review] nothing says the missing f-pawn is a drawback White cannot punish; build: weakness-exploitability read (can the opponent's pieces reach the weakened king)
+    #295 [review] nothing says …Nh5 leaves Black the bad bishop; build: good/bad bishop read after the offered trade
+    #299 [review] d18 has Bd3 best (-0.39) here; ours names Ne5 as the engine's choice off the depth-12 read; build: the deeper read and the Bd3-Be4 keep-the-bishop plan
+    #321 [review] nothing says the rook steps to f4 with check before bxa5; build: the line board after b4 …Ra4 needs the intermezzo check read (in-between check to a defended square)
+    #338 [review] nothing says that with the king on e7 Rxb7 comes with check; build: check-or-not comparison of the same capture on the two king squares
+    #339 [review] nothing says that with the king on e8, …Rxb3+ wins; ours on that line board calls you a pawn up after Rxb7; same build as #338
+    #340 [review] the forced rook trade and the a-pawn running through are not computed; same build
+    #341 [review] nothing says …Ke6 lets Rd6+ and Rb6 come with tempo; build as #338
+    #349 [review] nothing says …Ke7 keeps your king out of d6; build: king-opposition / key-square denial read in the rook ending
+  needs-correction (2):
+    #239 [play] he says one hard move holds; d18 has …Rc8 and …Rc3 both 0.00; our evalWords calls the game's …Rc3 a mild inaccuracy (depth-12 read), so nothing true is said yet; build: re-check the inaccuracy call on the deeper read
+    #319 [review] he says Rf5 heads the wrong way; d18 has it a hair from the best (tiny difference); nothing of ours judges Rf5 at all; build: evalWords on the game move here
+  no-why (53):
+    #13 [play] develops with check is said; forcing a black piece onto d7 is not in the same sentence (kingSiege names the d7 blocks separately)
+    #14 [play] the check is met by a piece on d7; strict: framed as gaining little but the d7 block fact is there | second pass: the sentence frames the check as gaining little and does not say your bishop develops
+    #17 [play] probe: holding the pawn fails, it comes back; the compensation after …c6 is not said
+    #19 [play] probe: …c6 strikes the pawn; that Black gets central control as compensation is not said
+    #23 [play] d4 takes the centre; the small edge is said by tryLines ("you stay a little better") | second pass: the centre is said; the small edge in a simple position is in another sentence
+    #28 [play] Bf5 is computed as good; the reason (the bishop is badly placed on d7 and moves on) is missing
+    #44 [play] the line Nc3 …exd5 cxd5 is computed; that it is what most players choose is not said
+    #47 [play] the concrete lines back dxe6; that it gives up the centre is not said
+    #50 [play] the stuck king on d8 is said; using it to speed up development is not
+    #64 [play] the bishop's many squares are listed; that the choice is an important decision is not said
+    #65 [play] the homes for the bishop (e3, f4, g5); the b2 fianchetto is missing, see #66 | second pass: the list lacks the b3/Bb2 fianchetto he counts
+    #67 [play] the d4 outpost is said; the …e5 push that sets it up is not part of it
+    #73 [play] the discovery …Ne4 is computed; its point (a favourable trade, not a piece) is not
+    #74 [play] probe: the rook takes the bishop; that it makes the d4 outpost easier to hold is not said
+    #76 [play] Be3 is computed as an option; that it is passive is not said
+    #82 [play] the trade on e7 is computed; why not Bg3 (bishop pair, …Bf6 for d4) is not
+    #84 [play] the capture on g3 is computed; that it gives them the two bishops is not
+    #85 [play] the bishop heading for f6 is said; the fight for d4 is not
+    #86 [play] d4 as their central square is said; that the whole position turns on d4 is not
+    #87 [play] the …e5 plan is computed; that it is less of a worry now is not
+    #93 [play] g3 judged; the comparison with Re1 is not made
+    #103 [play] f2 is named the weak spot; that Re1 took the rook off its guard is not
+    #106 [play] probe: Bd3 judged; freeing e2 and facing the d8 rook are not said
+    #110 [play] probe: Nh4 judged; giving up control of d4 is not said
+    #113 [play] the best move is computed; that it leaves White short of moves is not
+    #137 [play] the lure line with Qe1 is computed; the double threat (Rxg4 and the stranded rook on f2) is not said
+    #150 [play] Qe1 is forced; that the …Rxg2+ sacrifice is unpleasant but not terrifying is not said
+    #153 [play] the bail-out is computed; the reason (your king is weak for good) is not
+    #156 [play] White is not worse is said; the reason (their attack lacks firepower) is not
+    #159 [play] Qe2 guards b2; that Rb1 would be passive is not said
+    #171 [play] Qg4 offers the trade by hitting the queen; playing for a draw is not said
+    #173 [play] the rook ending after the trade is computed (level, not a pawn down)
+    #185 [play] the passer is the danger; that nothing stands in its way to e1 is not said
+    #197 [play] their target is named; that it is the wrong pawn (e4 matters) is not said
+    #198 [play] a4 is computed as good; keeping the queenside pawns to play for a win is not said
+    #200 [play] Qxe4 leads to the queen trade; the reason (the trade is the way out) is not said here
+    #201 [play] Rxe4 is computed; that it hits the queen and eyes a check on e8 is not said
+    #206 [play] the pin is computed; that it is harmless is not said
+    #209 [play] the d-file is said; heading for the seventh rank is not
+    #222 [play] …Rb2 is bad; the reason (it lets your rook drop to d3 and frees a square) is not said
+    #223 [play] Rd4 guards g4; why a second pawn cannot go (connected passers) is not said
+    #229 [play] Ra4 is the plan; hitting the a3 pawn is not said
+    #234 [play] the pushes b6 and b7 are computed; the Ka7 plan against careless play is not
+    #237 [play] the king cannot be bothered by checks once the pawn is on b7; the rook on a4 blocking the a-file is said at p135 (situationLesson) | second pass: the rook on a4 blocking a-file checks is said only on a later board (p135)
+    #240 [play] b6 then Ka7 is computed; how close White is to winning is not said
+    #248 [play] the line Ra4 …Kc6 is computed; that Black starts playing for a win is not
+    #275 [review] many strong players choose Be2 is said; that it is not especially strong is not (d18 has it within 0.01 of the best, so his doubt is mild)
+    #289 [review] the open f-file is said; that it is a one-way street and White lacks the activity to use it is not
+    #309 [review] …Ne5 heading for f3 is computed; removing the only kingside defender is said only on the line board (#311)
+    #315 [review] …Bxe4 lets White off the hook is said; that …Rxf2 was the accurate follow-up is not
+    #326 [review] line board after …Ra3: Rb4 is computed; that White is the one pressing is not
+    #328 [review] the line …Rc3 Kd6 wins the b3 pawn; that Black is close to winning is not said
+    #336 [review] …Ke8 preferred to …Ke7; the concrete reason (Rxb7 comes with check) is not said
