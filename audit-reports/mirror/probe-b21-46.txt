@@ -1,0 +1,13 @@
+[wins] Bb5 …Ke7 Bxc6 wins your knight on c6 for them.
+[route] After Bb5 …Ke7 Bxc6 …Rad8 Qa4 …Rd6 Nd4, the knight is on d4, where it hits your bishop on e6.
+[plan] After Bb5 …Ke7: their minor pieces are out and their king is safe, so the rooks go to the centre. Rc1 backs their pawn on c3.
+[plan] After Bb5 …Ke7: your plan in the best line: …Rad8 faces their queen on d1 down the file, ready for when it opens, then …Rd6 lifts the rook.
+[plan] After Bb5 …Ke7 Bxc6 …Rad8: their knight has a central square to go to: Nd4, where no pawn of yours hits it. Put the pieces on central squares first.
+[plan] After Bb5 …Ke7 Bxc6 …Rad8: …Rd6 puts your rook behind your pawn on d5, backing the push to d4.
+[hits] Bb5 hits your knight on c6, and it pins your knight on c6 to the king.
+[verdict] Bb5 decides the game as surely as Qxd5, and they stay winning.
+[double-hit] Qa4 would hit your units on a7 and c6 at once.
+[route] After Qa4 …Ke7 Qxc6 …Rfe8 Qxc7+ …Kf8 Qg3, the queen is on g3, where it stands next to your king's file.
+[plan] After Qa4 …Ke7: their development plan: Be2, Bd3, Bb5 or Ba6.
+[hits] Qa4 hits your knight on c6, and it clears the way for their rook on b1, and it pins your knight on c6 to the king.
+[verdict] Qa4 is about as good as Qxd5, and they stay winning.
