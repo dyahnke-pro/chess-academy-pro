@@ -2389,6 +2389,12 @@ function* reviewSegmentSteps(
       // standing, a pin's context), committed only if the fact SPOKE — after
       // the door, like every ledger (B4: a fact on a silenced ply is not said).
       const facetCommits = new Map<ReviewFacet, () => void>();
+      // THE PLAIN NAME BEHIND A STORY BEAT THAT SAYS IT (David 2026-12-05:
+      // "Plz keep naming the opening"): the bare announcement waits on the
+      // beats that already name the opening, and steps aside only when one of
+      // them is SAID — after the door, never on what was merely computed (a
+      // beat the door holds left the move with no name at all).
+      const nameBehindStory = new Map<ReviewFacet, ReviewFacet[]>();
       // The conversion method's own line on this move (the "trade pieces"
       // step), which the convert plan's thread owns below — a mark on this
       // move's facets, not a memory of the game (it rode the seed until 8d).
@@ -2645,7 +2651,7 @@ function* reviewSegmentSteps(
           const label = det ? (det.name.split(/[:,]/).map((x) => x.trim()).filter(Boolean).pop() ?? det.name) : '';
           const namedByStory = !!label && reads.some((r) => r.storyBeat !== 'identity' && r.text.includes(label));
           if (det && announce && namedByStory) storyNames = det.name;
-          if (det && announce && !namedByStory) {
+          if (det && announce) {
             const idRead = reads.find((r) => r.storyBeat === 'identity' && !hintsSaid.has(`hint:${readKey(r)}`)) ?? null;
             // THE FIRST NAME IS SAID WITH WHAT IT TEACHES (lead 2026-10-20:
             // "This game is the Sicilian Defense." alone is a name with no
@@ -2670,6 +2676,7 @@ function* reviewSegmentSteps(
               facets.push(raw);
               const said = det.name;
               facetCommits.set(raw, () => { noteOpening(story, m.ply, 'named', said); });
+              if (namedByStory) nameBehindStory.set(raw, []);
             }
           }
         } catch { /* naming is a bonus, never a blocker */ }
@@ -2683,6 +2690,8 @@ function* reviewSegmentSteps(
           const raw = fact(r.computer, r.kind, r.text, { identity: id, proof: r.proof, squares: r.squares });
           facets.push(raw);
           const told = r.text; const named = storyNames;
+          const storyLabel = storyNames === null ? null : (storyNames.split(/[:,]/).map((x) => x.trim()).filter(Boolean).pop() ?? storyNames);
+          if (storyLabel !== null && r.storyBeat !== 'identity' && r.text.includes(storyLabel)) for (const [, namers] of nameBehindStory) namers.push(raw);
           facetCommits.set(raw, () => { storySaid.add(told); if (named) noteOpening(story, m.ply, 'named', named); });
         }
       }
@@ -3508,7 +3517,16 @@ function* reviewSegmentSteps(
       // NO WORD CAP (David 2026-10-15: "No hard word count caps. Set the cap as
       // an average, not a hard limit"). The door's ranking decides what speaks;
       // the audit holds the AVERAGE turn length, never a per-ply limit.
-      const uncappedParts = rankedParts;
+      const textOfKey = (f: ReviewFacet): string | null => { const at = keptKey.indexOf(f); return at >= 0 ? kept[at].text : null; };
+      const nameSaidByStory = new Set<string>();
+      for (const [named, namers] of nameBehindStory) {
+        const t = textOfKey(named);
+        if (t === null || !rankedParts.includes(t)) continue;
+        if (!namers.some((n) => { const nt = textOfKey(n); return nt !== null && rankedParts.includes(nt); })) continue;
+        nameSaidByStory.add(t);
+        heldFacet(named, 'named-by-story');
+      }
+      const uncappedParts = nameSaidByStory.size > 0 ? rankedParts.filter((part) => !nameSaidByStory.has(part)) : rankedParts;
       // The door's fact keys, before any later rewrite, for the fade lookup.
       const doorKeys = [...uncappedParts];
       // The squares each spoken line's fact carries — after the door the walk

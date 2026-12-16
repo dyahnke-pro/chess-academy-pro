@@ -846,6 +846,11 @@ function keepsGuard(fenBefore: string, after: Chess, m: Move, reads: { before: r
       const atk = after.attackers(c.square, them);
       if (atk.length === 0 || atk.length > after.attackers(c.square, m.color).length) continue;
       if (alt.board.attackers(c.square, them).length <= alt.board.attackers(c.square, m.color).length) continue;
+      // THE GUARD MUST STILL BE NEEDED: when the move played itself adds a
+      // guard, the unit is held without this one — the move took the guard
+      // over (the handover), it did not keep it home (1671V8LrEwk ply 36: …c6
+      // guards d5, so the bishop on e6 is freed, not kept).
+      if (after.attackers(c.square, m.color).length - 1 >= atk.length) continue;
       const guard = after.get(g as Square);
       if (!guard) continue;
       return { kind: 'keepsGuard', guard: { square: g as Square, piece: guard.type }, target: { square: c.square, piece: c.type }, attackers: atk.map((a) => ({ square: a, piece: after.get(a)!.type })) };

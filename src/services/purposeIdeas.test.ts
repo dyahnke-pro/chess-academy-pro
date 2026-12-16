@@ -144,3 +144,19 @@ describe('the alternative of the same worth', () => {
     expect(x && say(x, j.san, j.fenBefore)).toMatch(/^Re1 keeps your queen on d1, where it guards your pawn on d4/);
   });
 });
+
+// THE GUARD KEPT HOME is said only while the guard is still needed: a move that
+// itself adds a guard took the duty over (1671V8LrEwk ply 36, …c6 beside the
+// e6 bishop on d5 — the guard-handover read, never "keeps your bishop on e6").
+describe('the guard kept home', () => {
+  const fen = 'r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18';
+  const line = (uci: string): AnalysisLine => ({ evaluation: -500, mate: null, moves: [uci], rank: 1 } as unknown as AnalysisLine);
+  const run = (san: string, played: string): PurposeIdea[] => purposeIdeas({ fenBefore: fen, san, lines: [], before: [line(played), line('e6f5')], after: [], passAfter: [] });
+  it('…c6 guards d5 itself: the bishop is not "kept" on e6', () => {
+    expect(kinds(run('c6', 'c7c6'))).not.toContain('keepsGuard');
+  });
+  it('control: …h6 adds no guard, and …Bf5 (as good) would leave d5 hit — the bishop is kept home', () => {
+    const x = run('h6', 'h7h6').find((p) => p.kind === 'keepsGuard');
+    expect(x && say(x, 'h6', fen)).toMatch(/keeps your bishop on e6, where it guards your pawn on d5/);
+  });
+});

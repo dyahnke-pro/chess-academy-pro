@@ -242,3 +242,17 @@ describe('review walk — their moves are said by what they ask (lead 2026-10-20
     expect(walk()[9]).not.toMatch(/They left the book/);
   }, 60_000);
 });
+
+// THE NAME FOLLOWS WHAT IS SAID (David 2026-12-05: "Plz keep naming the
+// opening"): the bare name steps aside for a story beat that names the opening
+// only when that beat is SPOKEN. A beat that is computed but not said (here a
+// proven line, whose story beats are held) leaves the name to be said.
+describe('review walk — the opening is named whenever its story beat is not said', () => {
+  it('control: a spoken story beat that names it is not doubled by the bare name on the same move', () => {
+    const segs = buildReviewSegmentsForTests(inputs(), 'black', 'Sicilian Defense: Najdorf Variation', true, 1400);
+    for (const s of segs) {
+      const t = s.narration ?? '';
+      if (/You chose the Najdorf/.test(t)) expect(t).not.toMatch(/It's the Najdorf|This game is the Sicilian Defense: Najdorf|the Najdorf Variation of the Sicilian/);
+    }
+  }, 30_000);
+});

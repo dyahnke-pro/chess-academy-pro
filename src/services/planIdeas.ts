@@ -2124,10 +2124,18 @@ function practicalMove(prior: { fenBefore: string; san: string }, fen: string, l
   if (pls.length === 0 || ls.length === 0) return null;
   const best = playLine(prior.fenBefore, pls[0].moves, 1).moves[0];
   if (!best || best.san === prior.san) return null;
-  const cost = lineScore(pls[0], side) - lineScore(ls[0], side);
-  if (cost > PRACTICAL_CP) return null;
   let m: Move;
   try { m = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
+  // THE PRICE TWO READS AGREE ON: the board after the move is read on its own,
+  // at another horizon; when the read before the move lists the move played as
+  // one of its lines, that one search prices it too, and the engine "prefers"
+  // its best only by what both reads grant (1671V8LrEwk ply 44: …Rfe8 is 9cp
+  // below …Rae8 in one depth-18 search, 29cp across the two boards — never
+  // "about half a pawn").
+  const ownLine = pls.find((l) => (l.moves[0] ?? '').slice(0, 4) === `${m.from}${m.to}`);
+  const across = lineScore(pls[0], side) - lineScore(ls[0], side);
+  if (across > PRACTICAL_CP) return null;
+  const cost = ownLine ? Math.max(0, Math.min(across, lineScore(pls[0], side) - lineScore(ownLine, side))) : across;
   // A capture is a trade's question, not a plan move's.
   if (m.captured) return null;
   const does = stepDoes(prior.fenBefore, m, fen, side);

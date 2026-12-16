@@ -248,3 +248,22 @@ describe('board truth on every fixture board', () => {
     expect(n).toBeGreaterThan(50);
   }, 120_000);
 });
+
+// THE PRICE TWO READS AGREE ON (1671V8LrEwk ply 44, depth 18): …Rfe8 is 9cp
+// below …Rae8 in the search before the move and 29cp across the two boards —
+// the engine's preference is said at the price both grant.
+describe('practical-move — the price both reads grant', () => {
+  const fenBefore = 'r4rk1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 b - - 0 22';
+  const before = [{"moves": ["a8e8", "e1c1", "c3f6", "h2h4", "h7h6", "f1d3", "a5c4", "h4h5"], "cp": -571, "mate": null}, {"moves": ["f8e8", "e1c1", "c3f6", "h2h4", "e8e7", "f1d3", "g7g6", "h4h5"], "cp": -562, "mate": null}, {"moves": ["c3f6", "e1e5", "g7g6", "b1e1", "a5b7", "e5e3", "d5d4", "e3e5"], "cp": -536, "mate": null}, {"moves": ["a5c4", "f1d3", "f8e8", "d3h7", "g8h8", "e1d1", "c3f6", "h7f5"], "cp": -512, "mate": null}, {"moves": ["g7g6", "f3e5", "a8e8", "e1e3", "c3e3", "f2e3", "e8e5", "h2h4"], "cp": -459, "mate": null}];
+  const after = [{"moves": ["f3g5", "g7g6", "e1d1", "c3f6", "h2h4", "e8e7", "d1d3", "a5c4"], "cp": -535, "mate": null}, {"moves": ["e1d1", "a5c4", "f3d4", "c4d2", "b1d3", "c3d3", "f1d3", "d2e4"], "cp": -544, "mate": null}, {"moves": ["e1c1", "c3f6", "h2h4", "h7h6", "c1d1", "a5b7", "f1d3", "b7d6"], "cp": -545, "mate": null}, {"moves": ["h2h4", "e8e1", "f3e1", "a8e8", "e1f3", "g7g6", "h4h5", "a5b3"], "cp": -556, "mate": null}, {"moves": ["e1e8", "a8e8", "h2h4", "c3f6", "f1d3", "g7g6", "h4h5", "a5b7"], "cp": -558, "mate": null}];
+  const run = (priorLines: typeof before): PlanIdea[] => { const c = new Chess(fenBefore); c.move('Rfe8'); return planIdeas({ fen: c.fen(), prior: { fenBefore, san: 'Rfe8' }, lines: after, priorLines }); };
+  it('…Rfe8: as good as the engine\'s …Rae8 (9cp in one search)', () => {
+    const p = of(run(before), 'practical-move')[0];
+    expect(p).toMatchObject({ move: 'Rfe8', best: 'Rae8' });
+    expect(p.costCp).toBe(9);
+  });
+  it('control: a read before the move without …Rfe8 keeps the price across the boards', () => {
+    const p = of(run(before.filter((l) => l.moves[0] !== 'f8e8')), 'practical-move')[0];
+    expect(p?.costCp ?? 0).toBeGreaterThan(9);
+  });
+});
