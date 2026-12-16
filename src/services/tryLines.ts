@@ -124,7 +124,11 @@ export type TryClaim =
   /** The reply pins the piece the try moved (to their king or queen). */
   | { kind: 'reply-pins'; reply: string; pinned: TryUnit; behind: TryUnit }
   /** A pawn try hits a piece, and the line's reply steps it to `to`. */
-  | { kind: 'kicked'; target: TryUnit; reply: string; to: Square }
+  | { kind: 'kicked'; target: TryUnit; reply: string; to: Square;
+    /** Forward squares the hit piece could go to that a piece (never a pawn)
+     *  of the mover covers so the piece would be lost there: h4 under the
+     *  rook on h1 once the h-pawn has gone. */
+    covered: Array<{ square: Square; by: TryUnit[] }> }
   /** Whatever the side to move plays, the other side has these replies that
    *  win something: their threats. */
   | { kind: 'threats'; moves: string[] }
@@ -219,7 +223,11 @@ export type TryClaim =
   | { kind: 'compare'; mode: 'max-back'; back: number; best: string; lost: TryUnit | null }
   /** A pawn try that stands in the way of an enemy bishop or queen whose line, open up to the square,
    *  ran on to the mover's king's side (a square next to the king) (OMpu #150: "d5 would block the diagonal"). */
-  | { kind: 'blocks-line'; slider: TryUnit; toward: Square }
+  | { kind: 'blocks-line'; slider: TryUnit; toward: Square;
+    /** The unit of the mover the slider hit along that line before the try
+     *  stepped in (the pawn on h7 a bishop on d3 aims at), or null when the
+     *  line only runs on toward the king. */
+    shields: TryUnit | null }
   /** A capture try answered by a capture that leaves the side ahead exactly as far ahead (a piece or more):
    *  the grab changes nothing (OE2p #71: "White takes Black's bishop and stays a piece up"). */
   | { kind: 'keeps-lead'; side: Color; lead: number; squares: Square[] }
@@ -1306,7 +1314,19 @@ function kickedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   if (!r || t.piece !== 'p' || t.captured) return null;
   const hit = hitsFrom(w.boards[1], t.to).find((u) => u.piece !== 'p' && u.piece !== 'k' && u.square === r.from);
   if (!hit || r.captured) return null;
-  return { claim: { kind: 'kicked', target: hit, reply: dotted(r.san, r.color), to: r.to }, at: 1 };
+  const covered: Array<{ square: Square; by: TryUnit[] }> = [];
+  const b1 = w.boards[1]; const mover = t.color;
+  const ahead = (sq: string): boolean => (mover === 'w' ? +sq[1] < +hit.square[1] : +sq[1] > +hit.square[1]);
+  for (const x of b1.moves({ verbose: true })) {
+    if (x.from !== hit.square || x.to === r.to || x.captured || !ahead(x.to)) continue;
+    const byPawn = b1.attackers(x.to as Square, mover).some((q) => b1.get(q)?.type === 'p');
+    if (byPawn) continue;
+    const b2 = new Chess(b1.fen()); b2.move(x);
+    if (legalSeeGainFor(b2.fen(), x.to as Square, mover) < V[hit.piece]) continue;
+    const gs = b2.attackers(x.to as Square, mover).map((q) => ({ q, p: b2.get(q)! })).filter((z) => z.p.type !== 'k').sort((a, c) => V[a.p.type] - V[c.p.type]);
+    if (gs.length) covered.push({ square: x.to as Square, by: gs.map((g) => ({ piece: g.p.type, square: g.q, color: mover })) });
+  }
+  return { claim: { kind: 'kicked', target: hit, reply: dotted(r.san, r.color), to: r.to, covered }, at: 1 };
 }
 
 /** The try moves a piece off its queen's line toward their king's side. */
@@ -1328,6 +1348,7 @@ function freesQueenRead(fen: string, m: Move): TryClaim | null {
 
 /** A pawn try onto the open line of an enemy bishop/queen that ran on to a square next to the mover's king. */
 function blocksLineRead(fen: string, m: Move): TryClaim | null {
+  if (m.piece === 'n' || m.piece === 'b') return shieldBlockRead(fen, m);
   if (m.piece !== 'p') return null;
   const b = boardOf(fen);
   if (!b) return null;
@@ -1348,11 +1369,40 @@ function blocksLineRead(fen: string, m: Move): TryClaim | null {
     while (x >= 0 && x < 8 && y >= 1 && y <= 8) {
       const sq = `${FILES[x]}${y}` as Square;
       steps += 1;
-      if (Math.max(Math.abs(x - f(king.square)), Math.abs(y - r(king.square))) <= 1 && steps >= 2) return { kind: 'blocks-line', slider: s, toward: sq };
+      if (Math.max(Math.abs(x - f(king.square)), Math.abs(y - r(king.square))) <= 1 && steps >= 2) return { kind: 'blocks-line', slider: s, toward: sq, shields: null };
       const occ = b.get(sq);
       if (occ && occ.color === foe) break;
       x += df; y += dr;
     }
+  }
+  return null;
+}
+
+/** A knight or bishop steps onto the diagonal of their bishop or queen that
+ *  ran clear to a king's-wing pawn of the mover on its home square (the
+ *  bishop on d3 on the pawn on h7): the piece now stands in the way. */
+function shieldBlockRead(fen: string, m: Move): TryClaim | null {
+  const b = boardOf(fen);
+  if (!b || m.captured) return null;
+  const mover = m.color; const foe = other(mover);
+  const home = mover === 'w' ? 2 : 7;
+  const f = (sq: string): number => FILES.indexOf(sq[0]); const r = (sq: string): number => +sq[1];
+  for (const sl of units(b, foe)) {
+    if (sl.piece !== 'b' && sl.piece !== 'q') continue;
+    const df = Math.sign(f(m.to) - f(sl.square)); const dr = Math.sign(r(m.to) - r(sl.square));
+    if (df === 0 || Math.abs(f(m.to) - f(sl.square)) !== Math.abs(r(m.to) - r(sl.square))) continue;
+    let x = f(sl.square) + df; let y = r(sl.square) + dr; let hit: Square | null = null; let passed = false;
+    while (x >= 0 && x < 8 && y >= 1 && y <= 8) {
+      const sq = `${FILES[x]}${y}` as Square;
+      if (sq === m.to) passed = true;
+      const occ = sq === m.from ? null : b.get(sq);
+      if (occ) { hit = sq; break; }
+      x += df; y += dr;
+    }
+    if (!passed || !hit || hit === m.to) continue;
+    const u = b.get(hit);
+    if (!u || u.color !== mover || u.type !== 'p' || r(hit) !== home || !'fgh'.includes(hit[0])) continue;
+    return { kind: 'blocks-line', slider: sl, toward: hit, shields: { piece: 'p', square: hit, color: mover } };
   }
   return null;
 }
@@ -1979,7 +2029,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'outpost-if-falls': return [c.pawn.square, c.square];
     case 'harmless-hole': return [c.hole, c.by.square];
     case 'reply-pins': return [c.pinned.square, c.behind.square];
-    case 'kicked': return [c.target.square, c.to];
+    case 'kicked': return [c.target.square, c.to, ...c.covered.map((x) => x.square)];
     case 'reply-hits': return [c.target.square];
     case 'reply-regains': return [c.taken.square, ...(c.pinned ? [c.pinned.square] : [])];
     case 'bad-bishop': return [c.bishop.square, ...c.pawns];

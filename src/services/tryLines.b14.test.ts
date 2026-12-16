@@ -92,3 +92,30 @@ describe('a pin to the king names the take-back it cuts', async () => {
     expect(s?.cutTakeBack).toBeUndefined();
   });
 });
+
+describe('a pawn that kicks a piece names the forward squares covered', () => {
+  // …Bd7 h4 …Nge7 h5 …Nf5: with the pawn on h5, g4 sends the knight back
+  // (d18: g4 …Nh6 +0.20; …Nh4 Rxh4 +3.7).
+  const FEN = 'r2qkb1r/p2b1ppp/2n1p3/1p1pPn1P/2pP4/1P3N2/P1P1BPP1/RNBQK2R w KQkq - 1 10';
+  const reads = [r(21, 'c2c3 a7a6 c1f4 f7f6'), r(18, 'g2g4 f5h6 h1g1 a7a6 a2a4'), r(14, 'e1f1 a7a6 a2a4 c4b3')];
+  it('g4: the rook on h1 covers h4, so the knight goes back to h6', () => {
+    const s = said(FEN, reads, 'g2g4').join(' ');
+    expect(s).toContain('g4 hits their knight on f5 and drives it back to h6 (…Nh6): your knight on f3 and your rook on h1 cover h4, so the knight cannot use it.');
+  });
+  it('control: with the h-pawn still on h2 the rook covers nothing', () => {
+    const fen = 'r2qkb1r/p2b1ppp/2n1p3/1p1pPn2/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 10';
+    const s = said(fen, [r(21, 'c2c3 a7a6'), r(10, 'g2g4 f5h4 f3h4 d8h4'), r(5, 'e1f1 a7a6')], 'g2g4').join(' ');
+    expect(s).not.toContain('covers h4');
+  });
+});
+
+describe('a piece steps onto the diagonal aimed at the h-pawn', () => {
+  const FEN = 'r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9';
+  const reads = [r(-21, 'h7h6 c2c3 d4c3'), r(-16, 'c8d7 a2a4 a7a6'), r(0, 'f7f6 a2a4 e8g8'), r(13, 'e7g6 d3g6 h7g6')];
+  it('…Ng6 blocks the bishop on d3 from h7', () => {
+    expect(said(FEN, reads, 'e7g6').join(' ')).toContain('…Ng6 steps into the diagonal of your bishop on d3, so it no longer hits their pawn on h7.');
+  });
+  it('control: …Bd7 blocks nothing', () => {
+    expect(said(FEN, reads, 'c8d7').join(' ')).not.toContain('steps into the diagonal');
+  });
+});

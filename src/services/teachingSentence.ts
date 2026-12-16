@@ -4177,7 +4177,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
         `${t.name} gets nowhere: after ${line}, ${tryWho(c.side, student)} are still ${lead} up.`,
       ], stem);
     }
-    case 'blocks-line': return rotateStem([
+    case 'blocks-line': return c.shields
+      ? `${t.name} steps into the diagonal of ${tryUnit(c.slider, student)}, so it no longer hits ${tryUnit(c.shields, student)}.`
+      : rotateStem([
       `${t.name} would block the diagonal of ${tryUnit(c.slider, student)}, the line that runs on to ${c.toward} next to ${t.mover === student ? 'your' : 'their'} king.`,
       `${t.name} shuts the diagonal of ${tryUnit(c.slider, student)}, which runs on toward ${c.toward}, next to ${t.mover === student ? 'your' : 'their'} king.`,
     ], stem);
@@ -4200,7 +4202,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return `If ${t.name}, ${c.reply} takes ${what} straight back${why}. So ${t.name} wins nothing.`;
     }
     case 'reply-hits': return c.takesBack ? `If ${t.name}, ${c.reply} takes back and hits ${tryUnit(c.target, student)} as it does.` : `If ${t.name}, ${c.reply} hits ${tryUnit(c.target, student)}.`;
-    case 'kicked': return `${t.name} hits ${tryUnit(c.target, student)}, but ${c.reply} steps it to ${c.to}.`;
+    case 'kicked': return c.covered.length
+      ? `${t.name} hits ${tryUnit(c.target, student)} and ${(c.target.color === 'b') === (+c.to[1] > +c.target.square[1]) ? 'drives it back' : 'sends it'} to ${c.to} (${c.reply}): ${andList(c.covered.map((x) => `${andList(x.by.map((u) => tryUnit(u, student)))} ${x.by.length > 1 ? 'cover' : 'covers'} ${x.square}`))}, so the ${TRY_PIECE[c.target.piece]} cannot use ${c.covered.length > 1 ? 'those squares' : 'it'}.`
+      : `${t.name} hits ${tryUnit(c.target, student)}, but ${c.reply} steps it to ${c.to}.`;
     case 'eyes-hole': {
       const their = t.mover === student ? 'their' : 'your';
       const guard = c.guard ? ` For now ${tryUnit(c.guard, student)} watches ${c.hole}.` : '';
