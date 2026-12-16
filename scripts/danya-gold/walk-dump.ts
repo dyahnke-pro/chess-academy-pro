@@ -21,7 +21,7 @@ games.forEach((g, gi) => {
     try { all = factsOn(fen, san, seat, { video, spoken, held }); } catch (e) { err = String(e).slice(0, 200); }
     appendFileSync(out, JSON.stringify({ game: gi, ply: k + 1, fen, san, seat, err,
       // the fact's own features, for the fit's label table (scripts/danya-fit/label-table.py)
-      all: all.map((f) => ({ computer: f.computer, text: f.text, idea: f.idea, kind: f.kind, weight: f.weight, stakes: f.stakes ?? null, squares: f.squares, source: f.source, restates: f.restates ?? false })),
+      all: all.map((f) => ({ computer: f.computer, text: f.text, idea: f.idea, kind: f.kind, weight: f.weight, stakes: f.stakes ?? null, squares: f.squares, source: f.source, restates: f.restates ?? false, claims: f.claims ?? [] })),
       said: spoken.review.map((f) => ({ computer: f.computer, text: f.text })),
       held: held.review.map((h) => ({ why: h.why, computer: h.fact.computer, text: h.fact.text })) }) + '\n');
     if (ONLY || k % 5 === 0) console.log(`game ${gi} ply ${k + 1}/${g.moves.length - 1}`);
