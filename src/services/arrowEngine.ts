@@ -190,7 +190,11 @@ export function extractMentionedSanSpans(text: string): Array<{ san: string; ind
     // A square in a LIST of squares ("hitting d4 and e5", "d4, e5") is a
     // square too (Learn walk 2026-10-01: an e7→e5 arrow off "and e5").
     if (/^[a-h][1-8]$/.test(san)) {
-      if (SQUARE_ONLY_PRECEDERS.has(precedingWord.replace(/[,;:]$/, ''))) continue;
+      // …but "then a3 takes b4 from their bishop" is a plan's next pawn move: a
+      // bare square after "then" that does something is a move, a stop on a
+      // route ("via c4, then d2") is not (mirror-key marks 2026-12-16).
+      const acts = precedingWord === 'then' && /^\s+(?:takes|hits|attacks|kicks|gains|opens|wins|threatens|stops|frees|chases|undermines|challenges)\b/.test(cleaned.slice(match.index + san.length, match.index + san.length + 16));
+      if (!acts && SQUARE_ONLY_PRECEDERS.has(precedingWord.replace(/[,;:]$/, ''))) continue;
       const words = cleaned.slice(Math.max(0, match.index - 24), match.index).trim().split(/\s+/);
       const w1 = (words[words.length - 1] ?? '').toLowerCase();
       const w2 = words[words.length - 2] ?? '';

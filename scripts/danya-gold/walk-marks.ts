@@ -79,7 +79,7 @@ for (const g of games) {
       arrows: mk.arrows.map((a) => `${a.startSquare}${a.endSquare}`),
       lines: mk.lines.map((l) => l.map((a) => `${a.startSquare}${a.endSquare}`)),
       spokenLine: (s.spokenLineArrows ?? []).map((a) => ({ uci: a.uci, fenBefore: a.fenBefore })), spokenLineSaid: s.spokenLineSaid ?? null,
-      planArrows: (s.planArrows ?? []).map((a) => `${a.startSquare}${a.endSquare}`), keySquares: s.keySquares ?? [],
+      planArrows: (s.planArrows ?? []).map((a) => `${a.startSquare}${a.endSquare}`), keySquares: s.keySquares ?? [], keySquareSaid: s.keySquareSaid ?? [],
     }) + '\n', { flag: 'a' });
   }
 }

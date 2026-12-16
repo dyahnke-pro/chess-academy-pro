@@ -59,3 +59,12 @@ describe('ruledOutSans — a refutation after "doesn\'t work:" is not the refute
     expect([...ruledOutSans('h4 didn\'t work: h4, hxg5 and hxg5 — you lose a piece.')].sort()).toEqual(['h4', 'hxg5']);
   });
 });
+
+describe('extractMentionedSans — a pawn move after "then" that does something', () => {
+  it('"then a3 takes b4 from their bishop" names the pawn move', () => {
+    expect(extractMentionedSans('h3 takes g4 from their bishop, then a3 takes b4 from their bishop.')).toEqual(['h3', 'a3']);
+  });
+  it('control: a route square after "then" is a square', () => {
+    expect(extractMentionedSans('The knight goes via c4, then d2.')).toEqual([]);
+  });
+});
