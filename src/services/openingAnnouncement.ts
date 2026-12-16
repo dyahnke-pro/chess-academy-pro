@@ -349,6 +349,12 @@ export function studentJustLeftBook(history: readonly string[], studentColor: 'w
 /** The name to announce for this board: the move-order match, or — when the
  *  board is a named DB position the move order never reached — that position's
  *  name, flagged as a transposition (`openingPositions`). */
+/** The moves replayed from the starting position reach `fen` (piece
+ *  placement): only then does their order name the board's opening. */
+export function historyReachesBoard(history: readonly string[], fen: string): boolean {
+  try { const g = new Chess(); for (const x of history) g.move(x); return g.fen().split(' ')[0] === fen.split(' ')[0]; } catch { return false; }
+}
+
 export function openingNameForBoard(
   byOrder: DetectedOpening | null,
   fen: string,

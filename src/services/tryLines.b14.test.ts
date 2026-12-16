@@ -146,3 +146,15 @@ describe('the clamp pawn under fire is the one to hold', async () => {
     expect(c?.hit ?? null).toBeNull();
   });
 });
+
+describe('a line board with no game history is not named by its last move', async () => {
+  const { historyReachesBoard, openingNameForBoard } = await import('./openingAnnouncement');
+  const LINE = 'r1bqkbnr/p4ppp/2n1p3/3pP3/P1pP4/1pP2N2/1P2BPPP/RNBQK2R w KQkq - 0 9';
+  it('"b3" alone does not reach the board, so no Nimzo-Larsen', () => {
+    expect(historyReachesBoard(['b3'], LINE)).toBe(false);
+    expect(openingNameForBoard(null, LINE, 1).det?.name ?? '').not.toMatch(/Nimzo-Larsen/);
+  });
+  it('control: a real game history still names its opening', () => {
+    expect(historyReachesBoard(['e4', 'e6'], 'rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2')).toBe(true);
+  });
+});
