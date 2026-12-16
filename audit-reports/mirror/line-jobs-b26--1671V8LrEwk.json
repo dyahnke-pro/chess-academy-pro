@@ -1,0 +1,14 @@
+[
+ {
+  "id": 72,
+  "fenBefore": "r1bq1k1r/pppp2pp/8/8/1Q1Pn3/5N2/PP3PPP/RN2K2R b KQ - 0 11",
+  "san": "Qe7",
+  "fenAfter": "r1b2k1r/ppppq1pp/8/8/1Q1Pn3/5N2/PP3PPP/RN2K2R w KQ - 1 12"
+ },
+ {
+  "id": 73,
+  "fenBefore": "r1b2k1r/ppppQ1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R b KQ - 0 12",
+  "san": "Kxe7",
+  "fenAfter": "r1b4r/ppppk1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R w KQ - 0 13"
+ }
+]

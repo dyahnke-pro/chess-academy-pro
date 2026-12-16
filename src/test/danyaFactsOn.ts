@@ -390,7 +390,11 @@ function reviewWalkOn(fen: string, san: string, student: 'w' | 'b', fenAfter: st
     if (!WALKS.has(id)) WALKS.set(id, walk(game[0].fen, game.map((p) => p.san), student, video));
     return WALKS.get(id)!.get(key(fenAfter)) ?? { said: [], held: [] };
   }
-  return walk(fen, [san], student, video).get(key(fenAfter)) ?? { said: [], held: [] };
+  // A board off the game (a board inside his line): the record's next move is the engine's reply, so
+  // the move's record reads the other side's choices on the board after it (`storedIntentReads`'s
+  // next fan), as a game move's does — with one move walked, the tries there were never read.
+  const reply = ((): string | null => { const u = READS!.get(key(fenAfter))?.[0]?.pv?.[0]; if (!u) return null; try { return new Chess(fenAfter).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san; } catch { return null; } })();
+  return walk(fen, reply ? [san, reply] : [san], student, video).get(key(fenAfter)) ?? { said: [], held: [] };
 }
 
 /** What the composers actually SAY on this board: the facts the lesson (live)
