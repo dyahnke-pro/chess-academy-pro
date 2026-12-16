@@ -1,0 +1,552 @@
+[
+ {
+  "id": 84,
+  "verdict": "no-why",
+  "his_gist": "Recapturing with the knight defeats the whole purpose of the line.",
+  "board": {
+   "kind": "line",
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+   "move": "Nxd4",
+   "moveIsGameMove": false,
+   "then": [
+    "Nc6"
+   ],
+   "from": {
+    "ply": 7,
+    "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4"
+   },
+   "line": [
+    "cxd4"
+   ],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Nxd4 is about as good as Qxd4, and the game stays about level.",
+  "judge_note": "Nxd4 is level (depth 18 -0.02, the top move), so the recapture is not a mistake; what we do not say is his point that taking back at once gives up what the line is for (a pawn for fast development) and lets …Nc6 come with gain of time. Owner: the try probe on Nxd4 should compare it with the gambit plan (Bd3) rather than only score it"
+ },
+ {
+  "id": 98,
+  "verdict": "no-why",
+  "his_gist": "This is a real theoretical position; Black avoids the Greek gift by putting off castling, for example with …Bd7.",
+  "board": {
+   "kind": "line",
+   "fen": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
+   "move": "Bd7",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 7,
+    "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4"
+   },
+   "line": [
+    "cxd4",
+    "Bd3",
+    "Nc6",
+    "O-O",
+    "Bc5",
+    "Nbd2",
+    "Nge7",
+    "Nb3",
+    "Bb6",
+    "Re1"
+   ],
+   "sideToMove": "black"
+  },
+  "whose": "opponent",
+  "hasWhy": true,
+  "ours_now": "…Bd7 is about as good as …h6, and the game stays about level.",
+  "judge_note": "the fact (…Bd7 is a sound move, -0.28 at depth 18) is said; the reason — it keeps the king in the centre and so out of the Greek gift — is not. Owner: the try computer should say a non-castling move dodges the Bxh7+ shot it would allow"
+ },
+ {
+  "id": 99,
+  "verdict": "no-why",
+  "his_gist": "Or Black puts a knight on g6, which blocks the bishop's path to h7.",
+  "board": {
+   "kind": "line",
+   "fen": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
+   "move": "Ng6",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 7,
+    "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4"
+   },
+   "line": [
+    "cxd4",
+    "Bd3",
+    "Nc6",
+    "O-O",
+    "Bc5",
+    "Nbd2",
+    "Nge7",
+    "Nb3",
+    "Bb6",
+    "Re1"
+   ],
+   "sideToMove": "black"
+  },
+  "whose": "opponent",
+  "hasWhy": true,
+  "ours_now": "…Ng6 is playable, a little below …h6, and the game stays about level.",
+  "judge_note": "the move is judged but not its point: the knight on g6 stands on the d3-h7 diagonal and blocks the bishop's way to h7. Owner: a line-block reader (a piece stepping onto the attacker's line to the king's pawn shield)"
+ },
+ {
+  "id": 104,
+  "verdict": "no-why",
+  "his_gist": "Whatever happens, do not give up the e5 pawn cheaply.",
+  "board": {
+   "kind": "general",
+   "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+   "from": {
+    "ply": 7,
+    "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4"
+   },
+   "line": [
+    "cxd4",
+    "Bd3",
+    "Nc6",
+    "O-O"
+   ],
+   "saidOn": "line",
+   "sideToMove": "black"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Your weak spot they can reach is the pawn on e5, held only by the knight on f3, already hit by their knight on c6. Two of their weak spots are in your reach. The worst is the doubled pawn on d4, already hit by your knight on f3.",
+  "judge_note": "we say e5 is the pawn they go after, not that it must not be given up cheaply because it is the clamp the whole line rests on. Owner: squareReads clamp fact should add that the clamp pawn is the one to keep"
+ },
+ {
+  "id": 107,
+  "verdict": "no-why",
+  "his_gist": "Bb5 was a bad move earlier; it is good now because …f6 has changed the position.",
+  "board": {
+   "kind": "line",
+   "fen": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+   "move": "Bb5",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 7,
+    "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4"
+   },
+   "line": [
+    "cxd4",
+    "Bd3",
+    "Nc6",
+    "O-O",
+    "f6"
+   ],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Their pawn on f6 is offered. Two answers: Bb5 ignores it and is the engine's choice and taking with exf6 is about half a pawn worse.",
+  "judge_note": "we say Bb5 is best now, and on the O-O board that Bb5 'loses all its effectiveness' without check; nothing says WHY …f6 changes it (after …fxe5 the pinned c6 knight cannot take back on e5). Owner: the try computer comparing the same move on two boards"
+ },
+ {
+  "id": 109,
+  "verdict": "no-why",
+  "his_gist": "Bb5 is prophylaxis: it takes the sting out of …fxe5.",
+  "board": {
+   "kind": "line",
+   "fen": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+   "move": "Bb5",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 7,
+    "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4"
+   },
+   "line": [
+    "cxd4",
+    "Bd3",
+    "Nc6",
+    "O-O",
+    "f6"
+   ],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Bb5 pins their knight on c6 to their king on e8.",
+  "judge_note": "the pin is said, not its job: after …fxe5 Nxe5 the c6 knight is pinned and cannot take back, so …fxe5 loses its sting. Owner: lineTactics pin should name what the pinned piece can no longer do (guard e5)"
+ },
+ {
+  "id": 11,
+  "verdict": "missing",
+  "his_gist": "Bb5 does not lose a piece: …Qa5+ is answered by Nc3, which blocks and guards the bishop.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
+   "move": "Bb5",
+   "moveIsGameMove": false,
+   "then": [
+    "Qa5+",
+    "Nc3"
+   ],
+   "ply": 8,
+   "fenPly": 8,
+   "from": {
+    "ply": 8,
+    "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "whose": "both",
+  "hasWhy": true,
+  "ours_now": null,
+  "judge_note": "nothing computes …Qa5+ against Bb5 and the Nc3 block that guards the bishop (depth 18 has 5…Qa5+ 6.Nc3 at -0.16, so his claim holds). Owner: the try probe on Bb5 should test the checking replies that hit the bishop and name the block that saves it (the 'whyNotMove' block reader already does …Qa5+ Bd2 at ply 13)"
+ },
+ {
+  "id": 12,
+  "verdict": "no-why",
+  "his_gist": "The bishop on b5 is all show: Black just blocks the pin with …Bd7.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
+   "move": "Bb5",
+   "moveIsGameMove": false,
+   "then": [
+    "Bd7"
+   ],
+   "ply": 8,
+   "fenPly": 8,
+   "from": {
+    "ply": 8,
+    "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "whose": "both",
+  "hasWhy": true,
+  "ours_now": "Bb5 lines up on their knight on c6, but that is no threat: the pawn on b7 guards it. The engine prefers c3.",
+  "judge_note": "we say Bb5 is empty, but by a different reason (b7 guards c6); his reason — …Bd7 simply blocks the pin — is not computed. Owner: the pin reader on a try should name the block (…Bd7) as the answer"
+ },
+ {
+  "id": 13,
+  "verdict": "no-why",
+  "his_gist": "In this structure the bishop's best square is d3, behind the d4 pawn.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
+   "move": "Bd3",
+   "moveIsGameMove": true,
+   "ply": 9,
+   "fenPly": 8,
+   "from": {
+    "ply": 8,
+    "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "You go Bd3, which aims at their pawn on h7.",
+  "judge_note": "the bishop's aim is said, not that d3 is THE square for it in this structure (the diagonal past its own chain toward the kingside). Owner: squareChoice ('Why d3 for your bishop?') does not fire for this move"
+ },
+ {
+  "id": 20,
+  "verdict": "no-why",
+  "his_gist": "So White can turn to finishing the kingside development quickly.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+   "ply": 12,
+   "fenPly": 12,
+   "from": {
+    "ply": 12,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Next comes development: O-O, the king to safety and a rook toward the centre.",
+  "judge_note": "the development is said, not its link 'the chain is safe, so finish the kingside quickly' (the situationLesson on the same board even says development need not be rushed). Owner: planIdeas should give the reason the plan is free now (no pressure on the chain)"
+ },
+ {
+  "id": 163,
+  "verdict": "no-why",
+  "his_gist": "And if White answers with c3, Black again tries to bury the queenside with …b3; less disastrous, but White has achieved nothing on the queenside.",
+  "board": {
+   "kind": "line",
+   "fen": "r1bqkbnr/p4ppp/2n1p3/3pP3/P1pP4/1pP2N2/1P2BPPP/RNBQK2R w KQkq - 0 9",
+   "from": {
+    "ply": 12,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7"
+   },
+   "line": [
+    "a4",
+    "b4",
+    "c3",
+    "b3"
+   ],
+   "sideToMove": "white"
+  },
+  "whose": "both",
+  "hasWhy": true,
+  "ours_now": "They play b3 — it grabs space on the queenside, taking a2 and c2 away from your pieces.",
+  "judge_note": "…b3 locking the queenside is said; his conclusion (less bad than the …c3 version, but White's queenside play has come to nothing) is not. NOTE: the same board computes 'This game is the Nimzo-Larsen Attack.' — a false opening name on a line board (openingAnnouncementForGame reads the b3 pawn as White's)"
+ },
+ {
+  "id": 153,
+  "verdict": "no-why",
+  "his_gist": "Breaking through such a chain with your pawns usually leaves the opponent a jumble of weaknesses to attack.",
+  "board": {
+   "kind": "general",
+   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+   "ply": 12,
+   "fenPly": 12,
+   "from": {
+    "ply": 12,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7"
+   },
+   "line": [],
+   "saidOn": "game",
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "A pawn break: b3 attacks their pawn on c4. If they take, a file opens on the queenside for your rooks whichever way you take back: the a-file after axb3 or the c-file after cxb3. The pieces join the attack, not just the pawns.",
+  "judge_note": "the break is said with the file it opens, not that it leaves Black a set of weak pawns to attack. Owner: pawnBreak should read the structure after the exchanges (isolated / backward pawns left)"
+ },
+ {
+  "id": 31,
+  "verdict": "no-why",
+  "his_gist": "That is why a4 is urgent: had Black been given time for …Bb7, a4 would be much weaker because …a6 becomes possible.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+   "move": "Bb7",
+   "moveIsGameMove": false,
+   "then": [
+    "a4",
+    "a6"
+   ],
+   "ply": 13,
+   "fenPly": 13,
+   "from": {
+    "ply": 13,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "whose": "both",
+  "hasWhy": true,
+  "ours_now": "…b5 leaves their rook on a8 without a guard, so a4 wins it: if …a6, axb5, and taking back with …axb5 leaves it to Rxa8.",
+  "judge_note": "the mechanism (…a6 fails while a8 is unguarded) is said; the urgency — a4 must come before …Bb7 guards a8 — is not. Owner: moveOrder/try on …Bb7 should say it would make …a6 possible"
+ },
+ {
+  "id": 32,
+  "verdict": "no-why",
+  "his_gist": "…Bb7 would not be about activity: its job would be to cover the a8 rook so …a6 works.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+   "move": "Bb7",
+   "moveIsGameMove": false,
+   "ply": 13,
+   "fenPly": 13,
+   "from": {
+    "ply": 13,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "whose": "opponent",
+  "hasWhy": true,
+  "ours_now": "…Bb7 guards their rook on a8, which nothing guarded before.",
+  "judge_note": "the guard is said, not its purpose (so …a6 can back b5 against a4). Owner: the new-guard reader should name what the guard makes possible"
+ },
+ {
+  "id": 115,
+  "verdict": "no-why",
+  "his_gist": "The last chance to keep the queenside defended was …Bb7 or …Bd7: after a4 …a6 the chain holds.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+   "move": "Bd7",
+   "moveIsGameMove": false,
+   "then": [
+    "a4",
+    "a6"
+   ],
+   "ply": 13,
+   "fenPly": 13,
+   "from": {
+    "ply": 13,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "whose": "opponent",
+  "hasWhy": true,
+  "ours_now": "Put yourself in their shoes after b3: only Bd7 keeps their score, and the next best, Qb6, gives up about a pawn. Patient play like this is not lame — it leaves them almost no good moves.",
+  "judge_note": "we say …Bd7 is the only move that holds; the reason (it keeps a8 guarded so after a4 …a6 the chain holds) is in another sentence ('…Bd7 clears the line…'), not joined"
+ },
+ {
+  "id": 156,
+  "verdict": "no-why",
+  "his_gist": "The engine prefers …Bd7 to …Bb7, which makes sense as it is a little more central.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+   "move": "Bd7",
+   "moveIsGameMove": false,
+   "ply": 13,
+   "fenPly": 13,
+   "from": {
+    "ply": 13,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "whose": "opponent",
+  "hasWhy": true,
+  "ours_now": "…Bd7 is about as good as …a6, and the game stays about level.",
+  "judge_note": "the probes rate …Bd7 level and …Bb7 'a little below …a6', so the engine order is there, but no sentence compares the two bishops or says …Bd7 is more central. Owner: compare row between his two tries"
+ },
+ {
+  "id": 117,
+  "verdict": "no-why",
+  "his_gist": "White is better there, and he would not even rush a4: White can push the h-pawn to h5 or h6 to provoke dark-square holes, to keep the knight off g6, and so that g4 can later drive a knight away from f5.",
+  "board": {
+   "kind": "line",
+   "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+   "move": "h4",
+   "moveIsGameMove": false,
+   "then": [
+    "Nge7",
+    "h5"
+   ],
+   "from": {
+    "ply": 13,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
+   },
+   "line": [
+    "Bd7"
+   ],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "After h4 …a6: your plan in the best line: c3 backs your pawn on d4 and takes b4 from their bishop, h5 takes g6 from their knight, then Bf4 develops.",
+  "judge_note": "one of his three reasons for h4-h5 (keep the knight off g6) is said; the dark-square holes and preparing g4 against a knight on f5 are not, and 'White is better' is level per the probe ('h4 is about as good as O-O')"
+ },
+ {
+  "id": 118,
+  "verdict": "missing",
+  "his_gist": "Without the pawn on h5, g4 against the f5 knight is met by …Nh4: after the trade White's kingside is full of holes, and the g4 pawn sticks out where …h5 can hit it later.",
+  "board": {
+   "kind": "line",
+   "fen": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn2/2pP4/1PP2N2/P3BPPP/RNBQ1RK1 w kq - 3 10",
+   "move": "g4",
+   "moveIsGameMove": false,
+   "then": [
+    "Nh4"
+   ],
+   "from": {
+    "ply": 13,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
+   },
+   "line": [
+    "Bd7",
+    "c3",
+    "Nge7",
+    "O-O",
+    "Nf5"
+   ],
+   "sideToMove": "white"
+  },
+  "whose": "both",
+  "hasWhy": true,
+  "ours_now": null,
+  "judge_note": "depth 18 on the map board (…Bd7 c3 …Nge7 O-O …Nf5 g4): …Nh4 is the engine's first reply (+0.26), so he is right that …Nh4 is the answer; our try probe instead says g4 is met by …Nfe7. Nothing mentions …Nh4, the trade on h4 or the holes it leaves. Owner: the g4 try probe should follow the engine's top reply"
+ },
+ {
+  "id": 162,
+  "verdict": "missing",
+  "his_gist": "Once White's h-pawn stands on h5, g4 works: the h1 rook controls h4, so the f5 knight has to go back to e7 or h6.",
+  "board": {
+   "kind": "line",
+   "fen": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn1P/2pP2P1/1P3N2/P1P1BP2/RNBQK2R b KQkq - 0 10",
+   "from": {
+    "ply": 13,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
+   },
+   "line": [
+    "Bd7",
+    "g4",
+    "Nge7",
+    "h4",
+    "Nf5",
+    "h5"
+   ],
+   "sideToMove": "black"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": null,
+  "judge_note": "map board looks wrong: on the line …Bd7 g4 …Nge7 h4 …Nf5 the knight already stands en prise to the g4 pawn (depth 18: gxf5 +3.6), and our coach says 'h5 is a slip: Nh6 punishes it'. His idea (with the pawn on h5, g4 drives the knight to e7/h6 because Rh1 covers h4) has no sentence of ours on a correct board. Send back to the mapper"
+ },
+ {
+  "id": 116,
+  "verdict": "no-why",
+  "his_gist": "…Bd7 fixes the axb5 problem: after a4 …a6 the a8 rook and the queen see each other, so after axb5 …axb5 the rook is defended.",
+  "board": {
+   "kind": "line",
+   "fen": "r2qkbnr/3b1ppp/p1n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 9",
+   "move": "axb5",
+   "moveIsGameMove": false,
+   "then": [
+    "axb5"
+   ],
+   "from": {
+    "ply": 13,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
+   },
+   "line": [
+    "Bd7",
+    "a4",
+    "a6"
+   ],
+   "sideToMove": "white"
+  },
+  "whose": "opponent",
+  "hasWhy": true,
+  "ours_now": "…Bd7 clears the line, so their queen on d8 now guards their rook on a8.",
+  "judge_note": "…Bd7 lets the queen guard a8, so axb5 …axb5 no longer drops the rook; the probe on axb5 adds that the trades leave material level | coordinator: ours says …Bd7 lets the queen guard a8 but not his point (after a4 …a6 axb5 …axb5 the rook is guarded)."
+ },
+ {
+  "id": 134,
+  "verdict": "no-why",
+  "his_gist": "And on the Black side of such a position, keep the a8 rook protected so that …a6 can support b5.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+   "move": "Bd7",
+   "moveIsGameMove": false,
+   "then": [
+    "a4",
+    "a6"
+   ],
+   "ply": 13,
+   "fenPly": 13,
+   "from": {
+    "ply": 13,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "whose": "opponent",
+  "hasWhy": true,
+  "ours_now": "…Bd7 clears the line, so their queen on d8 now guards their rook on a8.",
+  "judge_note": "the guard of a8 is said; 'so that …a6 can support b5' is not joined to it"
+ }
+]

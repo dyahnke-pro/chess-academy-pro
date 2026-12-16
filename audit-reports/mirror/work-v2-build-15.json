@@ -1,0 +1,519 @@
+[
+ {
+  "id": 27,
+  "verdict": "no-why",
+  "his_gist": "b3 plus a4 is the classic pawn method to dismantle such a chain fast.",
+  "board": {
+   "kind": "game",
+   "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+   "ply": 14,
+   "fenPly": 14,
+   "from": {
+    "ply": 14,
+    "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "A pawn break: a4 attacks their pawn on b5, the base of the pawn chain. If they take, a file opens on the queenside for your rooks whichever way you take back: the b-file after bxa4 or the a-file after Rxa4. The pieces join the attack, not just the pawns.",
+  "judge_note": "a4 as the lever against the chain base with its reason is said, but his idea is the PAIR b3 + a4 as the method; no sentence names b3's role (hitting c4, the chain's head) together with a4. pawnBreak should name the second lever already in place."
+ },
+ {
+  "id": 35,
+  "verdict": "no-why",
+  "his_gist": "Pieces are poor at keeping a pawn chain together; White will break it up anyway.",
+  "board": {
+   "kind": "game",
+   "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+   "ply": 16,
+   "fenPly": 16,
+   "from": {
+    "ply": 16,
+    "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "You started something with a4 — finish it: the a-pawn takes b5 keeps the break going instead of letting them settle.",
+  "judge_note": "White breaks it anyway is said; his reason (pieces guarding a pawn chain do not hold it: the bishop/queen guards are lost to captures, axb5 hits a6) is not. Closest: 'axb5 forks their bishop on a6 and their knight on c6.'"
+ },
+ {
+  "id": 42,
+  "verdict": "no-why",
+  "his_gist": "Step three: finish development before going after c4, since White cannot work at full strength without castling and firming up the chain.",
+  "board": {
+   "kind": "game",
+   "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+   "ply": 22,
+   "fenPly": 22,
+   "from": {
+    "ply": 22,
+    "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Finish development before going after their pawn on c4: O-O, then Nbd2 and Ba3 first.",
+  "judge_note": "the order is said; his reason (the king in the centre and d4 not yet firmed up by c3, so White cannot work at full strength) is not joined to it. The castle reason exists separately (detectCentralKingDanger, #46); planIdeas should carry why development comes first here."
+ },
+ {
+  "id": 50,
+  "verdict": "no-why",
+  "his_gist": "In that line …Nxe5 is not possible, because the knight on f3 guards e5.",
+  "board": {
+   "kind": "line",
+   "fen": "3rkbnr/p4ppp/1qn1p3/4P3/2pP4/2P2N2/5PPP/RNBQ1RK1 b k - 0 13",
+   "from": {
+    "ply": 23,
+    "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12"
+   },
+   "line": [
+    "Rd8",
+    "c3"
+   ],
+   "sideToMove": "black"
+  },
+  "whose": "both",
+  "hasWhy": true,
+  "ours_now": "Before reacting, ask whether it is really a threat: their queen on b6 eyes your knight on b1, yet taking it wins them nothing. The same goes for your pawn on e5.",
+  "judge_note": "says e5 cannot be won, but not why: …Nxe5 Nxe5, the knight on f3 guards e5. The guard count exists in the computer; the guard's name is dropped for the 'same goes for' units."
+ },
+ {
+  "id": 51,
+  "verdict": "no-why",
+  "his_gist": "…f6 tries to open the centre, which backfires while Black is behind in development.",
+  "board": {
+   "kind": "game",
+   "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+   "move": "f6",
+   "moveIsGameMove": true,
+   "ply": 24,
+   "fenPly": 23,
+   "from": {
+    "ply": 23,
+    "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "whose": "opponent",
+  "hasWhy": true,
+  "ours_now": "Their f6 was a mistake, costing about two points. It let you play Nbd2, which develops into the game, fighting for the center on c4, attacking the pawn there. Nge7 was stronger: it would head on to c3, by way of d5.",
+  "judge_note": "f6 is called a mistake, but his reason (it opens the centre while they are behind in development) is not joined to it; the development lag is a separate sentence (situationLesson 'Develop the kingside first: their bishop on f8 and knight on g8 still sit on the back rank…')."
+ },
+ {
+  "id": 53,
+  "verdict": "no-why",
+  "his_gist": "An open centre favours the side that is better developed and has fewer pawn weaknesses; here that is White on both counts.",
+  "board": {
+   "kind": "game",
+   "fen": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13",
+   "ply": 24,
+   "fenPly": 24,
+   "from": {
+    "ply": 24,
+    "fen": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "You're winning. Your king is tucked away and theirs is still in the centre. Their pawn on a7 is isolated — a target you can pile on.",
+  "judge_note": "White's two plusses (safer king/development, fewer weak pawns) are said, but not his principle: an open centre favours exactly that side, so …f6 opening it helps White."
+ },
+ {
+  "id": 64,
+  "verdict": "no-why",
+  "his_gist": "Had the f8 bishop already been out, Black could castle; White would still take e6, but Black would have a real lead in development.",
+  "board": {
+   "kind": "game",
+   "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+   "ply": 27,
+   "fenPly": 27,
+   "from": {
+    "ply": 27,
+    "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "whose": "opponent",
+  "hasWhy": true,
+  "ours_now": "Their king is still in the middle and cannot castle until the bishop on f8 gets out of the way. Their rook on a8, bishop on f8 and rook on h8 have not moved yet.",
+  "judge_note": "the f8 bishop blocking castling is said; his what-if (with it out, Black castles, White still wins e6 but Black leads in development) is not computed. Borderline set-aside (a what-if about a different position)."
+ },
+ {
+  "id": 66,
+  "verdict": "no-why",
+  "his_gist": "…Kf7 defends e6, but the king is a poor defender in such positions.",
+  "board": {
+   "kind": "game",
+   "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+   "move": "Kf7",
+   "moveIsGameMove": true,
+   "ply": 28,
+   "fenPly": 27,
+   "from": {
+    "ply": 27,
+    "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "whose": "opponent",
+  "hasWhy": true,
+  "ours_now": "They play Kf7 — it adds one guard to their pawn on e6, which your rook on e1 attacks.",
+  "judge_note": "…Kf7 guards e6 is said; his reason it is weak (the king is a poor defender: it can be checked off the guard, as Ng5+ does next) is not. royalDefenderTarget ('the king and queen are the worst defenders…') fires on other boards but not here, where e6's only new guard is the king."
+ },
+ {
+  "id": 68,
+  "verdict": "no-why",
+  "his_gist": "It is not over: White still needs technique, as the queenside pieces have not even started developing.",
+  "board": {
+   "kind": "game",
+   "fen": "r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15",
+   "ply": 29,
+   "fenPly": 29,
+   "from": {
+    "ply": 29,
+    "fen": "r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Bring the idle pieces into the game: your knight on b1, bishop on c1, queen on d1 and rook on a1 have not left their starting squares. None of them helps your king on g1, so the kingside has to hold without them.",
+  "judge_note": "the undeveloped queenside is said; that the win still needs technique ('You're winning this now — technique from here.', statusBandChange ply 28) is a separate sentence on the previous board. Neither joins them."
+ },
+ {
+  "id": 71,
+  "verdict": "no-why",
+  "his_gist": "Nxe6, setting up a discovered check, is tempting but lets the king step off the e-file to f7 and then g8.",
+  "board": {
+   "kind": "game",
+   "fen": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
+   "move": "Nxe6",
+   "moveIsGameMove": false,
+   "then": [
+    "Kf7"
+   ],
+   "ply": 30,
+   "fenPly": 30,
+   "from": {
+    "ply": 30,
+    "fen": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Nxe6 wins their pawn on e6 for you. Even so, the engine prefers Rxe6+.",
+  "judge_note": "probe id 71. Missing his why: after Nxe6 the king steps off the e-file (…Kf7, then …Kg8), so the discovered check never comes (d18: +5.2 vs +6.6)."
+ },
+ {
+  "id": 79,
+  "verdict": "missing",
+  "his_gist": "The g5 knight guarding the e6 rook is very important.",
+  "board": {
+   "kind": "game",
+   "fen": "2r2b1r/p2k2pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 18",
+   "ply": 35,
+   "fenPly": 35,
+   "from": {
+    "ply": 35,
+    "fen": "2r2b1r/p2k2pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 18"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "whose": "student",
+  "hasWhy": false,
+  "ours_now": null,
+  "judge_note": "his idea (no why given): the g5 knight guarding the e6 rook is what makes it work — the king on d7 hits e6 and only Ng5 keeps …Kxe6 off. No sentence names the g5 knight as the rook's guard. A guard-count fact on the e6 rook (hit by the king, held only by Ng5: the knight must stay) is missing."
+ },
+ {
+  "id": 121,
+  "verdict": "no-why",
+  "his_gist": "After clearing the queenside, Black has a big weakness on c4 and an open queenside White can use later, for example with a rook on b1.",
+  "board": {
+   "kind": "game",
+   "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+   "ply": 22,
+   "fenPly": 22,
+   "from": {
+    "ply": 22,
+    "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "The b-file is open, their a7-pawn is passed and their pawns on a7 and c4 are isolated.",
+  "judge_note": "open b-file and weak c4 are stated, but not what White does with them later (a rook to b1 on the open file). Missing: an open-file use fact (rook to the open b-file) on this board."
+ },
+ {
+  "id": 124,
+  "verdict": "no-why",
+  "his_gist": "If Black answers with …Na5, White clears d6 with another typical French idea: Ba3, trading the dark-squared bishops.",
+  "board": {
+   "kind": "line",
+   "fen": "3rk2r/p3bppp/4p3/nq1nP3/2pPN3/2P5/3NQPPP/R1B2RK1 w k - 5 18",
+   "move": "Ba3",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 23,
+    "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12"
+   },
+   "line": [
+    "Be7",
+    "Nfd2",
+    "Rd8",
+    "Qe2",
+    "Qb5",
+    "c3",
+    "Nf6",
+    "Ne4",
+    "Nd5",
+    "Nbd2",
+    "Na5"
+   ],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "You play Ba3 — it challenges their bishop on e7, offering to trade bishops.",
+  "judge_note": "the trade offer is said; the reason (clear d6 for the e4 knight) rides in a different sentence ('You play Ba3: it threatens Nd6+ — forks the king and queen on b5.'). guardRemoval's 'the only piece guarding d6' does not fire because the d8 rook also covers d6; the trade's point should still be joined to the move."
+ },
+ {
+  "id": 125,
+  "verdict": "no-why",
+  "his_gist": "When …f6 came, White took on f6 and switched targets from c4 to e6, the pawn standing between White's pieces and Black's king.",
+  "board": {
+   "kind": "game",
+   "fen": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13",
+   "move": "exf6",
+   "moveIsGameMove": true,
+   "ply": 25,
+   "fenPly": 24,
+   "from": {
+    "ply": 24,
+    "fen": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13"
+   },
+   "line": [],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Aim at the pawn on e6: five of your pieces and pawns can get at it, and only three of theirs can guard it. Your rook has a way to their pawn on a7: from a3. In three moves five of your pieces reach it, and they can only bring four to guard it.",
+  "judge_note": "the switch of target to e6 is said here; his reason (e6 is the pawn between White's pieces and Black's king) is only said at Re1 (ply 27 'it lines up on their king on e8 through e6'). The target computer should give the king-shield reason when it picks e6."
+ },
+ {
+  "id": 130,
+  "verdict": "no-why",
+  "his_gist": "With the engine on, White is winning there, but not with the hasty Qc6+ (after …Kf7 the rooks connect and the attack is gone): the right move is Re1, hitting the e7 bishop and sending the queen back to d7, after which c4 falls.",
+  "board": {
+   "kind": "line",
+   "fen": "r3k2r/p3b1pp/4Qn2/8/2pq4/8/2P2PPP/RNB2RK1 w kq - 1 17",
+   "move": "Re1",
+   "moveIsGameMove": false,
+   "then": [
+    "Qd7",
+    "Qxc4"
+   ],
+   "from": {
+    "ply": 26,
+    "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14"
+   },
+   "line": [
+    "Qe2",
+    "Nxd4",
+    "Nxd4",
+    "Qxd4",
+    "Qxe6+",
+    "Be7"
+   ],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Ba3 runs into …Qd7, which hits your queen on e6, so they gain a tempo. The engine prefers Re1.",
+  "judge_note": "Re1 named as the engine's move (checked d18: Re1 +4.0, Ba3 +2.7, Qc6+ …Kf7 +0.6). Missing: why Re1 (piles on the pinned bishop on e7, …Qd7 forced, then Qxc4) and why Qc6+ is hasty (…Kf7 connects the rooks). Two false sentences on this board: probe 130 'Re1 is playable, a little below Ba3, and you stay winning.' (shallow read; d18 has Re1 best by 1.3) and detectCentralKingDanger 'checks first — Qc6+'."
+ },
+ {
+  "id": 136,
+  "verdict": "no-why",
+  "his_gist": "With the queen on the c4-g8 diagonal, Black also cannot castle.",
+  "board": {
+   "kind": "line",
+   "fen": "r3k2r/p2qb1pp/5n2/8/2Q5/8/2P2PPP/RNB1R1K1 b kq - 0 18",
+   "from": {
+    "ply": 26,
+    "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14"
+   },
+   "line": [
+    "Qe2",
+    "Nxd4",
+    "Nxd4",
+    "Qxd4",
+    "Qxe6+",
+    "Be7",
+    "Re1",
+    "Qd7",
+    "Qxc4"
+   ],
+   "sideToMove": "black"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Your queen now sees c8, so they can't castle long while it stays there.",
+  "judge_note": "he names the c4–g8 diagonal (no short castling); ours names only c8 (long). The queen on c4 also hits g8, so castling is off both ways; castlingTakenAway should name every castling square the move covers."
+ },
+ {
+  "id": 137,
+  "verdict": "missing",
+  "his_gist": "If …Qb5 in that plan, the simplest is Qe2.",
+  "board": {
+   "kind": "line",
+   "fen": "3rkb1r/p3nppp/1qn1p3/4P3/2pP4/2P2N2/3N1PPP/R1BQ1RK1 b k - 0 14",
+   "move": "Qb5",
+   "moveIsGameMove": false,
+   "then": [
+    "Qe2"
+   ],
+   "from": {
+    "ply": 23,
+    "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12"
+   },
+   "line": [
+    "Nge7",
+    "Nbd2",
+    "Rd8",
+    "c3"
+   ],
+   "sideToMove": "black"
+  },
+  "whose": "student",
+  "hasWhy": false,
+  "ours_now": null,
+  "judge_note": "after …Nge7 Nbd2 …Rd8 c3 …Qb5 he names Qe2 as the simplest answer. Checked d18/16: Qe2 keeps about +2.3 (Ng5/Ne4 +2.6), so he is fine. Ours names only Ng5 ('…Qb5 runs into Ng5 …', line board c3 ids 137). The try reader on his named reply should give a verdict for Qe2 (about as good, the simple move)."
+ },
+ {
+  "id": 138,
+  "verdict": "no-why",
+  "his_gist": "After the trade Nd6 cannot be stopped, the a5 knight is loosely defended and Rb1 drives the queen away: about +5.",
+  "board": {
+   "kind": "line",
+   "fen": "3rk2r/p3bppp/4p3/nq1nP3/2pPN3/B1P5/3NQPPP/R4RK1 b k - 6 18",
+   "from": {
+    "ply": 23,
+    "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12"
+   },
+   "line": [
+    "Be7",
+    "Nfd2",
+    "Rd8",
+    "Qe2",
+    "Qb5",
+    "c3",
+    "Nf6",
+    "Ne4",
+    "Nd5",
+    "Nbd2",
+    "Na5",
+    "Ba3"
+   ],
+   "sideToMove": "black"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "…Bxa3 is the engine's own choice here, and you stay winning.",
+  "judge_note": "standing is said (engine d18 +3.75, he says about +5). His reasons after the trade (Nd6 cannot be stopped, the a5 knight loosely held, Rb1 drives the queen) need the board after …Bxa3 Rxa3, which is not recorded; record that line board."
+ },
+ {
+  "id": 149,
+  "verdict": "no-why",
+  "his_gist": "No hurry to win c4: one knight (on e4) guards c3 and eyes d6, while the other drops back to d2 to collect c4.",
+  "board": {
+   "kind": "line",
+   "fen": "3rkb1r/p4ppp/2n1p3/1q1nP3/2pP4/2P2N2/3NQPPP/R1B2RK1 w k - 5 16",
+   "move": "Ne4",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 23,
+    "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12"
+   },
+   "line": [
+    "Nge7",
+    "c3",
+    "Rd8",
+    "Qe2",
+    "Qb5",
+    "Nbd2",
+    "Nd5"
+   ],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "Ne4 guards your pawn on c3, which nothing guarded before; then …Rb8 and …h6 come.",
+  "judge_note": "probe id 149. Each piece of the idea is computed separately (Ne4 guards c3; 'Ne4 heads for d6…'; 'Ned2 or Nfd2 brings a knight onto' c4), but not the decision he states: no need to rush c4, one knight holds c3 and eyes d6 while the other drops to d2 for c4. A plan sentence that assigns the two knights their jobs is missing."
+ },
+ {
+  "id": 152,
+  "verdict": "no-why",
+  "his_gist": "There Black can at least castle and play on, but with a pawn less (once c4 falls), a terrible e6 and White's fine queenside chain, it is about +3: technically winning.",
+  "board": {
+   "kind": "line",
+   "fen": "r2nk2r/p3b1pp/1q2pn2/8/2pP4/2P2N2/5PPP/RNBQR1K1 w kq - 1 16",
+   "move": "Nbd2",
+   "moveIsGameMove": false,
+   "from": {
+    "ply": 27,
+    "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14"
+   },
+   "line": [
+    "Nd8",
+    "c3",
+    "Be7"
+   ],
+   "sideToMove": "white"
+  },
+  "whose": "student",
+  "hasWhy": true,
+  "ours_now": "…Be7 is about as good as …Qb3, and you stay clearly better.",
+  "judge_note": "the standing is said (d18 about +3) and '…Be7 clears the way, so they can castle next'; his reasons for +3 (c4 falls for a pawn, e6 terrible, White's queenside chain) are not joined in a balance sentence. A phase/balance sentence (like phaseVerdictLine) on this line board would carry it."
+ },
+ {
+  "id": 157,
+  "verdict": "no-why",
+  "his_gist": "…Qb6 had the right idea, guarding the queenside chain, but forgot that with the c8 bishop still home the a8 rook is unprotected, so …a6 no longer works.",
+  "board": {
+   "kind": "game",
+   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+   "move": "Qb6",
+   "moveIsGameMove": true,
+   "ply": 14,
+   "fenPly": 13,
+   "from": {
+    "ply": 13,
+    "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
+   },
+   "line": [],
+   "sideToMove": "black"
+  },
+  "whose": "opponent",
+  "hasWhy": true,
+  "ours_now": "If …a6 axb5, taking back with …axb5 drops their rook on a8 to Rxa8.",
+  "judge_note": "the consequence (…a6 no longer works because a8 drops) is said, but not the cause he names: …Qb6 took the queen off d8, so with the c8 bishop home a8 has no guard. The reverse fact exists (…Bd7 clears the line so the queen on d8 guards a8); a 'Qb6 leaves a8 unguarded' guard-removal fact is missing."
+ }
+]
