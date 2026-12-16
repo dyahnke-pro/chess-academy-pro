@@ -794,9 +794,9 @@
    "why": "NOT COUNTED — judgement (verdict on the whole line before it is on the board; his reasons come later as concrete ideas)"
   },
   "21": {
-   "ply": 12,
-   "verdict": "set-aside",
-   "why": "NOT COUNTED — judgement (verdict with no board reason; he goes on to explain why the plan behind it overreaches, #22)"
+   "ply": null,
+   "verdict": "wait-judge",
+   "note": "moved from set-aside 2026-12-16 (coordinator review, David: check the set-asides); mapped by the mapper; judge on the second run"
   },
   "69": {
    "ply": 29,
@@ -810,13 +810,13 @@
   },
   "110": {
    "ply": null,
-   "verdict": "set-aside",
-   "why": "NOT COUNTED — judgement (no board reason)"
+   "verdict": "wait-judge",
+   "note": "moved from set-aside 2026-12-16 (coordinator review, David: check the set-asides); mapped by the mapper; judge on the second run"
   },
   "139": {
    "ply": null,
-   "verdict": "set-aside",
-   "why": "NOT COUNTED — judgement (no board reason)"
+   "verdict": "wait-judge",
+   "note": "moved from set-aside 2026-12-16 (coordinator review, David: check the set-asides); mapped by the mapper; judge on the second run"
   },
   "140": {
    "ply": 4,
@@ -824,9 +824,9 @@
    "why": "NOT COUNTED — remark (study value of the line, no claim about the board)"
   },
   "141": {
-   "ply": 6,
-   "verdict": "set-aside",
-   "why": "NOT COUNTED — remark (popularity of the opening, a statistic the board cannot show)"
+   "ply": null,
+   "verdict": "wait-judge",
+   "note": "moved from set-aside 2026-12-16 (coordinator review, David: check the set-asides); mapped by the mapper; judge on the second run"
   },
   "142": {
    "ply": 33,
@@ -834,9 +834,9 @@
    "why": "NOT COUNTED — remark (about players in general)"
   },
   "143": {
-   "ply": 34,
-   "verdict": "set-aside",
-   "why": "NOT COUNTED — remark (study advice)"
+   "ply": null,
+   "verdict": "wait-judge",
+   "note": "moved from set-aside 2026-12-16 (coordinator review, David: check the set-asides); mapped by the mapper; judge on the second run"
   },
   "144": {
    "ply": null,
@@ -859,9 +859,9 @@
    "why": "NOT COUNTED — judgement (general remark on closed positions, no board reason)"
   },
   "155": {
-   "ply": 10,
-   "verdict": "set-aside",
-   "why": "NOT COUNTED — remark (popularity at lower levels, a statistic)"
+   "ply": null,
+   "verdict": "wait-judge",
+   "note": "moved from set-aside 2026-12-16 (coordinator review, David: check the set-asides); mapped by the mapper; judge on the second run"
   },
   "158": {
    "ply": 5,
