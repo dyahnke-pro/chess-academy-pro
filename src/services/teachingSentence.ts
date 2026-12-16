@@ -4255,6 +4255,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'open-file': return `${t.name} puts the rook on the ${c.open ? 'open' : 'half-open'} ${c.file}-file.`;
     case 'break-reply': return `If ${t.name}, ${c.reply} strikes in the centre and hits ${tryUnit(c.target, student)}.`;
     case 'lets-escape': return `If ${t.name}, ${tryUnit(c.unit, student)} gets away with ${c.reply}. ${c.best} takes it first.`;
+    case 'trades-poor': {
+      const own = t.mover === student ? 'your' : 'their';
+      const where = c.squares.length === 0 ? 'with no safe square at all' : `with only ${andList([...c.squares])} to go to`;
+      return `${t.name} trades ${own} ${TRY_PIECE[c.by]} for ${tryUnit(c.taken, student)}, a piece ${where}: it rids ${t.mover === student ? 'them' : 'you'} of a piece doing little.`;
+    }
     case 'rooks-double': {
       const whose = t.mover === student ? 'their' : 'your';
       return `If ${t.name} ${c.reply}, ${whose} other rook can join on ${c.join}: two rooks on the ${c.open ? 'open' : 'half-open'} ${c.file}-file.`;

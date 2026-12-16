@@ -32,6 +32,7 @@ import { planIdeas, planIdeaSquares, type PlanIdea } from './planIdeas';
 import { openingAtPosition } from './openingPositions';
 import { recaptureDamage } from './tradeQuality';
 import { noPawnCanChallenge } from './outpost';
+import { pieceSafeSquares } from './queenNet';
 import { dropsShifted, forkAnswered, type DropShift } from './lineTactics';
 
 export interface TryUnit { piece: PieceSymbol; square: Square; color: Color }
@@ -113,6 +114,10 @@ export type TryClaim =
    *  other rook can join on d8): the reply takes back with a rook, and their
    *  other rook can step onto the same file, which holds no pawn of theirs. */
   | { kind: 'rooks-double'; reply: string; rook: Square; join: Square; file: string; open: boolean }
+  /** THE TRADE FOR THEIR POOREST PIECE (Danya v4 Nxd7: their bishop on d7
+   *  had only c8 and e8 to go to): the try takes a bishop with a minor, and
+   *  the bishop, unpinned, had two safe squares or fewer. */
+  | { kind: 'trades-poor'; taken: TryUnit; by: PieceSymbol; squares: readonly Square[] }
   /** A capture whose line gives nothing back: no fork, nothing won back. */
   | { kind: 'safe-grab'; unit: TryUnit;
       /** A pawn taken with both queens on, and the engine has the mover only
@@ -824,6 +829,21 @@ function trackTo(w: LineWalk, from: Square, upTo: number): Square | null {
     else if (x.to === at) return null;
   }
   return at;
+}
+/** The try takes a bishop with a minor, and the bishop — not pinned — had
+ *  two safe squares or fewer on the board before it (`pieceSafeSquares`). */
+function tradesPoorRead(fen: string, m: Move): TryClaim | null {
+  // A BISHOP short of squares is a bad piece; a knight or bishop held by a
+  // pin is not (it is pinned, not passive: Bxd7+ on a pinned knight).
+  if (m.captured !== 'b' || (m.piece !== 'n' && m.piece !== 'b')) return null;
+  const b = boardOf(fen);
+  if (!b || pinsOn(b, m.color).some((p) => p.pinned.square === m.to)) return null;
+  // A bishop beside its own king guards it: that is work, not idleness.
+  const king = units(b, m.color === 'w' ? 'b' : 'w').find((u) => u.piece === 'k');
+  if (king && Math.max(Math.abs(FILES.indexOf(king.square[0]) - FILES.indexOf(m.to[0])), Math.abs(+king.square[1] - +m.to[1])) <= 1) return null;
+  const safe = pieceSafeSquares(fen, m.to);
+  if (!safe || safe.length > 2) return null;
+  return { kind: 'trades-poor', taken: { piece: m.captured, square: m.to, color: m.color === 'w' ? 'b' : 'w' }, by: m.piece, squares: safe };
 }
 /** The try captures, the reply takes back with a rook, and their other rook
  *  can then step onto the same file — a file with no pawn of theirs on it. */
@@ -2219,6 +2239,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'lets-escape': return [c.unit.square];
     case 'leaves-taken': return [c.unit.square];
     case 'rooks-double': return [c.rook, c.join];
+    case 'trades-poor': return [c.taken.square, ...c.squares];
     case 'safe-grab': return [c.unit.square];
     case 'outpost-if-falls': return [c.pawn.square, c.square];
     case 'harmless-hole': return [c.hole, c.by.square];
@@ -2630,6 +2651,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     }
     const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover, seatCp(read, mover)), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
+    if (!isBest && cost >= 20) { const tp = tradesPoorRead(args.fen, m); if (tp) push(m, tp, null, 0, read); }
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (cost < 60) { const gb = gambitRead(args.fen, m, w, seatCp(read, mover), best, legal); if (gb) push(m, gb, null, 0, read); }
     if (cost < 60 && castleShot && m.piece !== 'k' && !m.flags.includes('k') && !m.flags.includes('q') && castleShotStands(args.fen, m, castleShot)) push(m, { kind: 'castle-waits', castle: castleShot.castle, shot: castleShot.shot }, null, 0, read);

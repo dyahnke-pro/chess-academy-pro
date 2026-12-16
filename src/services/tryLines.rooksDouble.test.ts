@@ -21,3 +21,14 @@ describe('the recapture doubles their rooks', () => {
     expect(tries.some((x) => x.uci === 'c4d5' && x.claim.kind === 'rooks-double')).toBe(false);
   });
 });
+
+describe('the trade for their poorest piece', () => {
+  const tries = tryLines({ fen: FEN, reads, rating: 1500, played: null });
+  it('Nxd7 trades the knight for the bishop on d7, which has only c8 and e8', () => {
+    const t = tries.find((x) => x.uci === 'c5d7' && x.claim.kind === 'trades-poor');
+    expect(t && renderTryLine(t, 'w', 0)).toBe('Nxd7 trades your knight for their bishop on d7, a piece with only c8 and e8 to go to: it rids them of a piece doing little.');
+  });
+  it('Bxd5 takes the knight on d5, which has more squares: no claim (control)', () => {
+    expect(tries.some((x) => x.uci === 'c4d5' && x.claim.kind === 'trades-poor')).toBe(false);
+  });
+});
