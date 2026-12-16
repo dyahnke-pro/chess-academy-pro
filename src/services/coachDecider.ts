@@ -29,6 +29,7 @@
 //   5. ORDER — most-important-first, with the student's weaknesses raised.
 // Steps 1–2 decide WHETHER, 3–5 decide WHAT. Silence at any step is a computed
 // verdict with a reason attached — never an absence.
+import { mirrorKeyOn, mirrorOrder } from './mirrorKey';
 import { inHisVoice } from './hisVoice';
 import { boardVeto, isMateKind, type BoardState } from './boardState';
 import { computeImportance, type ImportanceSignals, type ImportanceTier, type ImportanceVerdict } from './narrationImportance';
@@ -455,6 +456,18 @@ export function decide(
 ): CoachDecision {
   const { importance, speaks } = judgeMoment(signals, posture, student.momentBoost ?? NO_BOOST);
   const base = { tier: importance.tier, rank: importance.rank, faded: new Map<string, FadeLevel>() as ReadonlyMap<string, FadeLevel>, method: null };
+
+  // 0 — THE MIRROR KEY (`mirrorKey.ts`, David 2026-12-15: "Only the ideas he said get spoken by our
+  // coach"): on a mirrored video the key is the decider. His keyed sentences speak, in his order;
+  // every other fact is held as not-his-idea, and no other rule (importance, need, say-once, the
+  // method beat) adds or removes one. With no key loaded this step does nothing.
+  if (mirrorKeyOn()) {
+    const his = bundle.facts.filter((f) => mirrorOrder(f.text) !== null)
+      .sort((a, b) => (mirrorOrder(a.text) ?? 0) - (mirrorOrder(b.text) ?? 0));
+    const quiet = bundle.facts.filter((f) => !his.includes(f) && f.text.trim()).map((f) => ({ text: f.text, why: 'not-his-idea' as const }));
+    if (his.length === 0) return emit(posture, { ...base, speak: false, reason: 'empty', teaches: false, spoken: [], ...proofLedger([]), quiet }, student, null, bundle.facts, null);
+    return emit(posture, { ...base, speak: true, reason: 'spoken', teaches: true, spoken: his.map((f) => f.text), quiet, ...proofLedger(his) }, student, null, bundle.facts, his[0] ?? null, his);
+  }
 
   // 1 — THE MOMENT, but ONLY where silence is the default. On a 'walk' the
   // student asked for the sequence, so an unimportant moment is a QUIETER beat,
