@@ -1,0 +1,2 @@
+13:30 start; #5 deep reads running (40 game boards, d20)
+13:42 #5 cause: bench r1 had only depth-12 reads for 6si game boards | FIXED | data/danya-build-benchmark-r1/reads-extra.jsonl (+39 depth-20 MultiPV-5 reads, every game board; the mate board skipped) | - (d20 ply15: a4 +1.30, O-O +0.82, c3 +0.72; ply30 board: Rxe6+ +6.78, Ba3+ +5.70; ply33 board: d5 +6.92)
