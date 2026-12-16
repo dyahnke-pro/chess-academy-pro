@@ -97,6 +97,9 @@ export type HabitMoment =
    *  answer to it). */
   /** A pawn move that takes away the square their piece answers the plan
    *  move with (`plan` then `reply` in the engine's read before the move). */
+  /** A fianchetto start against their centre pawn, the student's own centre
+   *  pawns still home: the hypermodern idea (`bishop`: where it will stand). */
+  | { kind: 'hypermodern'; bishop: string; pawns: string[] }
   | { kind: 'prophylaxis'; square: string; piece: Unit; plan: string; reply: string }
   | { kind: 'looks-impossible'; piece: Unit; take: string; refute: string; gapCp: number }
   | { kind: 'think-budget'; mine: boolean; band: 'only' | 'complex' | 'won-many' | 'captures'; moves: string[]; gapCp: number; played: boolean; captures?: number }
@@ -1206,6 +1209,21 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       out.push({ kind: 'looks-impossible', piece: { square: take.m.to, piece: take.m.captured }, take: take.m.san, refute, gapCp: theirBest - cp });
       break;
     }
+  }
+
+  // THE HYPERMODERN START (his "let them build the centre, then strike at it
+  // from a distance"): in the first three moves the student pushes the knight
+  // pawn one step to make room for a fianchetto, their centre pawn already
+  // stands on the fourth rank, and the student's own d- and e-pawns are home.
+  if (mine && mv.piece === 'p' && !mv.captured && fullmoveNo <= 3 && (mv.from[0] === 'g' || mv.from[0] === 'b')
+    && Math.abs(Number(mv.to[1]) - Number(mv.from[1])) === 1) {
+    const home = mover === 'w' ? '2' : '7';
+    const fourth = mover === 'w' ? '5' : '4';
+    const ownHome = ['d', 'e'].every((f) => { const p0 = after.get(`${f}${home}` as Square); return !!p0 && p0.type === 'p' && p0.color === mover; });
+    const theirs = ['d', 'e'].map((f) => `${f}${fourth}`).filter((sq) => { const p0 = after.get(sq as Square); return !!p0 && p0.type === 'p' && p0.color !== mover; });
+    const bishopSq = `${mv.from[0]}${home}`;
+    const b = after.get((mv.from[0] === 'g' ? `f${mover === 'w' ? '1' : '8'}` : `c${mover === 'w' ? '1' : '8'}`) as Square);
+    if (ownHome && theirs.length > 0 && b && b.type === 'b' && b.color === mover) out.push({ kind: 'hypermodern', bishop: bishopSq, pawns: theirs });
   }
 
   // PROPHYLAXIS (his "prophylactic moves keep the plan running"): the

@@ -4805,6 +4805,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `You stepped off the main road with ${m.yours} (${m.yourPct === 0 ? 'no master game here plays it' : `only ${m.yourPct}% of master games`}), but ${san} is the sharpest answer, the engine's first choice. Dodging the main line does not always dodge the theory.`;
     case 'rim-for-centre':
       return `${san} leaves your ${habitUnitWords(m.rim)} for them to take, but it backs your ${andList(m.guards.map(habitUnitWords))}. A pawn on the rim is a fair price for holding the centre.`;
+    case 'hypermodern':
+      return `${san} is a hypermodern start: let them build the centre with their pawn on ${andList(m.pawns)}, then strike at it from a distance — your bishop from ${m.bishop}, and a pawn break later.`;
     case 'prophylaxis':
       return `${san} takes ${m.square} away from their ${habitUnitWords(m.piece)}: after ${m.plan}, ${m.reply} was their answer. A quiet move that takes away their answer keeps your plan running.`;
     case 'looks-impossible':
