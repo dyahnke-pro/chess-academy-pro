@@ -4209,7 +4209,7 @@ function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student
       const rookWho = imb ? tryWho(imb.minorsTo === 'w' ? 'b' : 'w', student) : '';
       const imbalanceWords = !imb ? ''
         : imb.phase === 'middlegame'
-          ? ` That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so ${minorsWho} stand better than a point says.`
+          ? ` That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so ${minorsWho} stand better than a point says. Trade down to an ending, though, and the rook often catches up, picking off pawns.`
           : ` That is two minor pieces for a rook, and with little else left a rook often holds its own or better, picking off pawns: ${rookWho} have more play than the count says.`;
       if (!c.named) return `If ${line}, ${who} come out ${up} up.${imbalanceWords}${verdict}`;
       // What was paid for it, in pieces ("for two knights"), when the line took any.
