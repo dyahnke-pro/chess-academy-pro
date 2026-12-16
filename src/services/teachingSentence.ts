@@ -938,12 +938,16 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
 }
 
 /** The target, with the count that chose it. */
-export function renderTarget(t: { mine: boolean; now: boolean; thing: string; attackers: number; defenders: number; levers: boolean; stem: number }): string {
+export function renderTarget(t: { mine: boolean; now: boolean; thing: string; shield: { king: string } | null; attackers: number; defenders: number; levers: boolean; stem: number }): string {
   const units = t.levers ? 'pieces and pawns' : 'pieces';
   const why = `${countOf(t.attackers)} ${t.mine ? `of your ${units}` : `of their ${units}`} can get at it, and ${t.defenders === 0 ? `nothing ${t.mine ? 'of theirs' : 'of yours'} can guard it` : `only ${countOf(t.defenders)} ${t.mine ? 'of theirs' : 'of yours'} can guard it`}`;
   const lead = t.now ? (t.mine ? 'The target is now' : 'Their target is now')
     : t.mine ? rotateStem(['The target is', 'Aim at'], t.stem) : rotateStem(['Their target is', 'They will aim at'], t.stem);
-  return `${lead} ${t.thing}: ${why}.`;
+  // The pawn that is the last cover in front of a king: why it is the target.
+  const shield = t.shield
+    ? ` It is the only pawn in front of ${t.mine ? 'their' : 'your'} king on ${t.shield.king}, so it stands between ${t.mine ? 'your' : 'their'} pieces and the king.`
+    : '';
+  return `${lead} ${t.thing}: ${why}.${shield}`;
 }
 
 /** The plan's target: the piece that wins the race and its way there, then

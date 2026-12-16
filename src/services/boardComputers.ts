@@ -10786,7 +10786,7 @@ export const BOARD_COMPUTERS = {
       const p = p0 && p0.best.entry.object !== t?.best.entry.object ? p0 : null;
       const planText = p ? planTargetText(p, ctx.student) : null;
       if (!t && !planText) return null;
-      const text = [t ? targetText(t, ctx.student) : null, planText].filter((x): x is string => !!x).join(' ');
+      const text = [t ? targetText(t, ctx.student, ctx.fen) : null, planText].filter((x): x is string => !!x).join(' ');
       const planSquares = p && planText ? [p.best.entry.square, ...(p.best.decisive?.route ?? [])] : [];
       const squares = [...new Set([...(t ? [t.best.entry.square] : []), ...planSquares])];
       const first = ctx.lines[0]?.moves[0];
@@ -10800,7 +10800,7 @@ export const BOARD_COMPUTERS = {
       // The target is the conclusion (the square now, or the plan's): a new one
       // is said as the change, with its cause off the board.
       const square = t ? t.best.entry.square : (p as NonNullable<typeof p>).best.entry.square;
-      const changedText = [t ? targetText(t, ctx.student, true) : null, planText].filter((x): x is string => !!x).join(' ');
+      const changedText = [t ? targetText(t, ctx.student, ctx.fen, true) : null, planText].filter((x): x is string => !!x).join(' ');
       const conclusion: PictureConclusionId = { key: threadKey('student', PLAN_GOAL.pictureTarget), variant: t ? square : `plan:${square}`, fen: ctx.fen, square, changedText, needsCause: true };
       return fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen, conclusion, ...(skill ? { skill } : {}) });
