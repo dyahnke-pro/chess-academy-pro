@@ -833,3 +833,12 @@ Parked until the mirror is done, not built now. The shape: his example game's mo
 
 ## Every mirrored video stays mirrored (David 2026-12-16: "Do you have a plan to strengthen the decider and composer without losing the lines from game 1?")
 A mirrored video's key is a standing regression check. After every merge, re-record each mirrored video with its key (`DANYA_MIRROR_KEY`, the walk plus the try plies) and measure with `scripts/danya-gold/key-measure.py`: the same number of his sentences, 0 extras, every keyed board idea said. A sentence a change rewords leaves the key; the rewording updates the key in the same commit, and only when the new sentence is still his idea and true. Keys stay the exact labels of mirrored videos; a fitted decider is used only on videos with no key, is tested on videos it never trained on, and must reproduce each mirrored video's key from the computed facts before it is used.
+
+## Parked: engine depth by surface — speak first, deepen while talking (David 2026-12-16)
+
+Parked until the narrations are done, not built now. David's ruling:
+- **Learn move-by-move and general teaching stay quick** (today's reads, depth 12 range).
+- **"Read this position" and Q&A want depth 18**, but not a wait before speaking: on an iPhone a depth-16 read was noted at ~17 s before any word ("way too long").
+- **The design:** the coach starts speaking at once with what needs no depth (what the last move did, attacked/loose pieces, the plans); depth 18 runs in the background while it talks; the VERDICTS ("equal", "costs a pawn", "the only move") come last, from the deep read. If the deep read is not done when the verdicts are due, they are held, never guessed.
+- **The rule that makes it safe:** the first part may only say board facts a deeper read cannot overturn. Verdict words rest on a read deep enough to trust them (builder 16's rule) on every surface, Learn included.
+- Today: read-position is one budgeted depth-10 search (`usePositionNarration.STOCKFISH_DEPTH`); chat piece questions depth 10 (`coachService` pieceOptions); `COACH_TURN_DEPTH` 14. Measure depth 18 on the phone's WASM build before setting any time limit.
