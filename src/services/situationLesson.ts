@@ -22,6 +22,7 @@
 // Fires with no "only when new" rule (the bench measures what fires
 // naturally; the WHEN rules come from data later). Pure: chess.js and the
 // reads it imports.
+import { forcedMateFor } from './kingWalk';
 import { kingOnlyGuards } from './guardThinned';
 import { safeSquaresOf } from './trappedPiece';
 import { guardCaptureOn } from './guardRemoval';
@@ -385,7 +386,9 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
   const a = count(c, leader); const b = count(c, other(leader));
   const out: SituationLesson[] = [];
   const onlyPawns = a.q === b.q && a.r === b.r && a.n + a.b === b.n + b.b && a.p > b.p;
-  if (onlyPawns) {
+  // "Nothing fancy, finish development first" is false while the leader mates
+  // by force (mirror 6si #8): then the win is the job.
+  if (onlyPawns && !forcedMateFor(c.fen(), leader, 3)) {
     const undeveloped = pieces(c, leader).filter((p) => minorAtHome(leader, p));
     out.push({ id: 'pawn-up-simple', leader, pawns: pts, ownPawns: a.p, theirPawns: b.p, undeveloped });
   }
@@ -563,6 +566,9 @@ export function pinKick(fen: string, owner: Color, pinnerSq: Square): { san: str
 
 function pinLesson(c: Chess): SituationLesson | null {
   const fen = c.fen();
+  // "Pins are often less than they look" is no lesson where a side mates by
+  // force (mirror 6si #9): there the board's story is the mate.
+  if (forcedMateFor(fen, 'w', 3) || forcedMateFor(fen, 'b', 3)) return null;
   const make = (side: Color, sq: [Square, Square, Square], threat: boolean, on: Chess, threatSan: string | null): SituationLesson | null => {
     const [a, b, k] = sq.map((s) => on.get(s));
     if (!a || !b || !k) return null;

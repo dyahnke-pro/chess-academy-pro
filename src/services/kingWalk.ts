@@ -350,6 +350,27 @@ export function mateByChecks(fen: string, moves: number, budget: { n: number } =
   return b ? mateSearch(b, moves, budget) : null;
 }
 
+/** A FORCED MATE BY CHECKS FOR `side` ON THIS BOARD (mirror 6si #8): with
+ *  `side` to move, its mate by checks within `moves`; with the other side to
+ *  move, a mate by checks within `moves` after EVERY legal answer. A spent
+ *  budget claims nothing. Advice to slow down ("finish developing first") is
+ *  false where this holds: the win is on the board now. */
+export function forcedMateFor(fen: string, side: Color, moves: number): boolean {
+  const b = boardOf(fen);
+  if (!b || b.isGameOver()) return false;
+  if (b.turn() === side) return !!mateSearch(b, moves, { n: 600 });
+  const replies = b.moves();
+  if (replies.length === 0 || replies.length > 12) return false;
+  const budget = { n: 2400 };
+  for (const r of replies) {
+    b.move(r);
+    const m = mateSearch(b, moves, budget);
+    b.undo();
+    if (!m) return false;
+  }
+  return true;
+}
+
 /** The search on one board, played and taken back in place. */
 function mateSearch(b: Chess, moves: number, budget: { n: number }): string[] | null {
   for (const mv of b.moves({ verbose: true })) {

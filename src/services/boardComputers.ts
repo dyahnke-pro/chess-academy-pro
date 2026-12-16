@@ -3555,7 +3555,7 @@ export const BOARD_COMPUTERS = {
         out.push(fact({ key, claims: [key], text: renderKingQueenLine({ mine, king: kq.king, queen: kq.queen, line: kq.line, between: kq.between }), proof: NO_PROOF.description, squares: [kq.king, kq.queen], stakes: null,
           seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
-      for (const dw of developWhenAhead(fen)) {
+      for (const dw of developWhenAhead(fen, ckdLines ?? null)) {
         const mine = dw.side === student;
         const board = new Chess(fen);
         const key = `develop-when-ahead:${dw.side}`;

@@ -55,3 +55,33 @@ describe('#11 a board inside a line is not named by its last move alone', () => 
     expect(det?.name ?? '').toMatch(/French/);
   });
 });
+
+import { developWhenAhead } from './principleTriggers';
+import { habitsOf } from './thinkAloud';
+import { forcedMateFor } from './kingWalk';
+
+const GAME6 = 'e4 e6 d4 d5 e5 c5 Nf3 Nc6 Bd3 c4 Be2 b5 b3 Qb6 a4 Ba6 axb5 Bxb5 bxc4 Bxc4 Bxc4 dxc4 O-O f6 exf6 Nxf6 Re1 Kf7 Ng5+ Ke7 Rxe6+ Kd7 d5 Rc8 dxc6+'.split(' ');
+
+describe('#8/#9 no "finish developing first" and no pin lesson beside a forced mate', () => {
+  const afterRc8 = '2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18';
+  const afterDxc6 = '2r2b1r/p2k2pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 18';
+  it('the boards carry a mate by checks for White', () => {
+    expect(forcedMateFor(afterRc8, 'w', 3)).toBe(true);
+    expect(forcedMateFor(afterDxc6, 'w', 3)).toBe(true);
+  });
+  it('a piece up with minors home: held after dxc6+', () => {
+    expect(developWhenAhead(afterDxc6, null)).toEqual([]);
+  });
+  it('the habit and the pawn-up lesson are held, and so is the pin lesson', () => {
+    expect(habitsOf(GAME6.slice(0, 34), 'w', 'your', null).map((h) => h.kind)).not.toContain('undeveloped');
+    expect(habitsOf(GAME6.slice(0, 35), 'w', 'your', null).map((h) => h.kind)).not.toContain('undeveloped');
+    const ids = situationLessons('r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17', 'Rc8').map((l) => l.id);
+    expect(ids).not.toContain('pawn-up-simple');
+    expect(ids).not.toContain('pin-breakable');
+  });
+  it('control: a piece up with no mate still says to develop', () => {
+    const ctrl = developWhenAhead('rnb1kb1r/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1', null);
+    expect(ctrl.map((d) => d.side)).toEqual(['w']);
+    expect(habitsOf(GAME6.slice(0, 33), 'w', 'your', null).map((h) => h.kind)).toContain('undeveloped');
+  });
+});
