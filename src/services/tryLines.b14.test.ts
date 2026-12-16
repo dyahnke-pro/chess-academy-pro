@@ -171,3 +171,16 @@ describe('a developing try that leaves the pawn: the gambit', () => {
     expect(said(FEN, rr, 'f1d3').join(' ')).not.toContain('develops instead of taking back');
   });
 });
+
+describe('the bishop square behind the pawn chain', async () => {
+  const { buildReviewMoveTeachingFact } = await import('./reviewMoveTeaching');
+  const PLY8 = 'r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5';
+  it('Bd3: the chain on dark squares never blocks the light-squared bishop', () => {
+    const f = buildReviewMoveTeachingFact(PLY8, 'Bd3', true, null);
+    expect(f?.text).toBe('Your bishop aims at their pawn on h7. Your centre pawns on d4 and e5 stand on dark squares, so they never block this light-squared bishop: d3 is its square in this structure, behind your pawn on d4.');
+  });
+  it('control: Be2 stands behind no pawn of the chain', () => {
+    const f = buildReviewMoveTeachingFact(PLY8, 'Be2', true, null);
+    expect(f?.text ?? '').not.toContain('its square in this structure');
+  });
+});
