@@ -6,8 +6,11 @@ plus each surface's extras (said sentences that are no keyed sentence)."""
 import json, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(__file__))
 SAN=r'…?(?:O-O(?:-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?)[+#]?'
+# the price a surface reads at its own depth is one token (key-measure.py and mirrorKey.ts read it the same)
+PRICE=r'\bthe engine rates (\S+) (?:(?:about|close to|nearly|roughly|far|much|more than|a little|slightly) )?(?:(?:a|half a|one|two|three|four|five|six|seven|eight|nine|ten|\d+(?:\.\d+)?) (?:pawns?|points?)(?: and a half)? )?(worse|lower|better)\b'
 def one(s):
   s=re.sub(r', and (?:the game stays|you stay|they stay) [^.]*\.$','.',s)
+  s=re.sub(PRICE,r'the engine rates \1 ~ \2',s)
   a=re.match(r'^(You|They) (?:play|played|go|went|went for|chose|choose) ('+SAN+r')(?: —|,|:)? (?:which|it) ',s)
   if a: return f"{a[1]}|{a[2]}|"+s[a.end():]
   b=re.match(r'^(Your|Their) ('+SAN+r') ',s)

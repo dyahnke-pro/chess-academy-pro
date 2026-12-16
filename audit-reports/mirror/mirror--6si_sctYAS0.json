@@ -1165,9 +1165,12 @@
     "ply": 23,
     "computer": "tryLines",
     "text": "After c3 …Nge7: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker.",
-    "where": "ply 23"
+    "where": "ply 23",
+    "alts": [
+     "The plan on this board, starting with c3 …Nge7: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker."
+    ]
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] | b26: key text updated word for word from the current recording (tryLines now opens 'After c3 …Nge7:'; same board, same idea)."
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] | b26: key text updated word for word from the current recording (tryLines now opens 'After c3 …Nge7:'; same board, same idea). Alt: the same tryLines sentence as the line walk words it on the board inside the line."
   },
   "49": {
    "ply": 23,
