@@ -4368,6 +4368,13 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const k = c.closes;
       return `${first} That is what lets ${mine}${k.defence} back ${tryUnit(k.target, student)} against ${theirs}${k.lever}: after ${theirs}${k.capture} ${mine}${k.takeBack}, ${theirs}${k.drop} is taken back.`;
     }
+    case 'threatens-mate': {
+      const mate = c.line.length === 1 ? c.line[0] : c.line.join(' ');
+      return rotateStem([
+        `If ${t.name}, ${t.mover === student ? 'you threaten' : 'they threaten'} mate with ${mate}. ${c.reply} stops it.`,
+        `${t.name} sets up a mate: ${mate}. ${c.reply} is the answer that stops it.`,
+      ], stem);
+    }
     case 'no-threat': return `If ${t.name}, it hits ${andList(c.hits.map((h) => tryUnit(h, student)))} but threatens nothing serious, so ${t.mover === student ? 'they have' : 'you have'} time for ${c.reply}.${c.held ? ` ${tryUnit(c.held.unit, student).replace(/^./, (x) => x.toUpperCase())} is guarded ${c.held.guards === 1 ? 'once' : c.held.guards === 2 ? 'twice' : `${c.held.guards} times`} and hit ${c.held.hitsOn === 1 ? 'once' : c.held.hitsOn === 2 ? 'twice' : `${c.held.hitsOn} times`}, so it can be left where it is.` : ''}`;
     case 'loose-holds': return `If ${t.name}, ${tryUnit(c.pawn, student)} has no pawn left to guard it, but nothing wins it at once: ${c.reply} comes instead.`;
     case 'compare': {
@@ -7270,7 +7277,7 @@ export function renderTradeAheadRookJoins(subject: string, you: boolean, why: st
 // ───────────── THE HOLES A PAWN LEFT (`findPawnLeftHoles`, read by the
 // colour-complex computer): his "…b6 weakened the light squares, where the
 // light bishop presses".
-export function renderPawnLeftHoles(h: { side: 'w' | 'b'; file: string; home: string; complex: 'light' | 'dark'; squares: readonly string[]; bishop: string | null; fix?: { from: string; route: readonly string[] } }, student: 'w' | 'b', stem: number): string {
+export function renderPawnLeftHoles(h: { side: 'w' | 'b'; file: string; home: string; complex: 'light' | 'dark'; squares: readonly string[]; bishop: string | null; hit: readonly string[]; fix?: { from: string; route: readonly string[] } }, student: 'w' | 'b', stem: number): string {
   const owner = h.side === student ? 'your' : 'their';
   const Owner = h.side === student ? 'Your' : 'Their';
   const bOwner = h.side === student ? 'their' : 'your';
@@ -7282,9 +7289,11 @@ export function renderPawnLeftHoles(h: { side: 'w' | 'b'; file: string; home: st
       `With ${owner} ${h.file}-pawn off ${h.home}, ${a} and ${b} are holes; a fianchetto covers them: ${andList(moves)} bring ${owner} bishop from ${h.fix.from} to ${h.home}.`,
     ], stem);
   }
+  // the bishop is said on the holes it bears on now, never on both when it reaches one
+  const on = h.hit.length >= h.squares.length ? 'them' : andList(h.hit);
   return rotateStem([
-    `${Owner} ${h.file}-pawn has left ${h.home}: ${a} and ${b} are ${h.complex}-square holes no pawn of ${owner === 'your' ? 'yours' : 'theirs'} can cover, and ${bOwner} bishop on ${h.bishop} bears on them.`,
-    `With ${owner} ${h.file}-pawn off ${h.home}, ${a} and ${b} are ${h.complex}-square holes, and ${bOwner} bishop on ${h.bishop} presses on them.`,
+    `${Owner} ${h.file}-pawn has left ${h.home}: ${a} and ${b} are ${h.complex}-square holes no pawn of ${owner === 'your' ? 'yours' : 'theirs'} can cover, and ${bOwner} bishop on ${h.bishop} bears on ${on}.`,
+    `With ${owner} ${h.file}-pawn off ${h.home}, ${a} and ${b} are ${h.complex}-square holes, and ${bOwner} bishop on ${h.bishop} presses on ${on}.`,
   ], stem);
 }
 

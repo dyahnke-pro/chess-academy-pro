@@ -20,6 +20,7 @@
 import { safeSquaresOf as sharedSafeSquares } from './trappedPiece';
 import { sideMaterial } from './pieceValues';
 import { leadUpWords } from './exchangeLedger';
+import { mateThreatsAgainst, checkThenMateAgainst } from './threatOut';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { seatCp, wcGap } from './winChance';
 import { legalSeeGainFor, pressureCount, asIfToMove } from './positionReadingService';
@@ -173,6 +174,10 @@ export type TryClaim =
   /** The try newly hits units of theirs, yet nothing it threatens wins a
    *  piece or mates: their line's reply is a quiet move of their own choice
    *  (his "after …Qb6 there is time for b4"). */
+  /** THE TRY THREATENS MATE (mirror 1671V8LrEwk #59): after the quiet try, its side would mate if it moved again —
+   *  at once, or by a check every reply to which allows a mate — a threat not there before the try, and the line's
+   *  reply (`reply`) takes it away. `line`: the mate it threatens, moves marked. */
+  | { kind: 'threatens-mate'; line: string[]; reply: string }
   | { kind: 'no-threat'; hits: TryUnit[]; reply: string;
     /** WHY it is no threat, when the count shows it: the single unit hit stays where it is in the reply and is
      *  guarded at least as often as it is hit (`guards` ≥ `hitsOn`, both one or more) — else null (mirror #58:
@@ -1854,9 +1859,38 @@ function theirQuietMoves(w: LineWalk, side: Color, n: number): string[] {
 
 /** A capture of the mover's on the try's board (them to pass) that wins a
  *  piece's worth, or a mate in one: a threat that has to be met. */
+/** The mate `fen`'s attacker of `target` would give if it moved again: a mate in one, or a check after which every
+ *  reply allows a mate (`checkThenMateAgainst`). Moves marked; null when there is none. */
+function mateThreatLine(fen: string, target: Color): string[] | null {
+  const by = other(target);
+  const one = mateThreatsAgainst(fen, target).moves[0];
+  if (one) return [dotted(one.san, by)];
+  const two = checkThenMateAgainst(fen, target);
+  return two ? [dotted(two.check.san, by), dotted(two.reply, target), dotted(two.mate.san, by)] : null;
+}
+
+/** THE TRY THREATENS MATE: a quiet try after which its side has a mate threat it did not have before, and the
+ *  line's reply meets it. */
+function threatensMateRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const m = w.moves[0]; const r = w.moves[1];
+  if (!r || !w.boards[2] || m.captured || /[+#]/.test(m.san)) return null;
+  const them = other(m.color);
+  const line = mateThreatLine(w.boards[1].fen(), them);
+  if (!line) return null;
+  if (mateThreatLine(w.boards[0].fen(), them)) return null;
+  if (mateThreatLine(w.boards[2].fen(), them)) return null;
+  return { claim: { kind: 'threatens-mate', line, reply: dotted(r.san, r.color) }, at: 1 };
+}
+
+/** A read this close to level (centipawns) does not bear out two pawns' worth or more of material a line counts
+ *  as won: the material is still coming back. */
+const MATERIAL_BORNE_CP = 100;
+
 function seriousThreat(b: Chess, mover: Color): boolean {
   const asMe = asTurn(b, mover);
   if (!asMe) return true;
+  // a mate by a check that leaves no escape is as serious as a mate in one
+  if (checkThenMateAgainst(asMe.fen(), other(mover))) return true;
   for (const x of asMe.moves({ verbose: true })) {
     if (x.san.includes('#')) return true;
     if (x.captured && legalSeeGainFor(asMe.fen(), x.to, mover) >= 2) return true;
@@ -2475,9 +2509,19 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
+    // MATERIAL THE ENGINE DOES NOT BEAR OUT IS NOT WON (mirror 1671V8LrEwk #70/#71, ply 14): two pawns' worth or
+    // more counted at a point of the line, on a read the engine has within a pawn of level, is material
+    // still coming back (Bxb4 …Nxb4 Bxf7+ …Kxf7 and Qb3+ takes the knight on b4 back) — not said as won.
+    for (let k = lineFacts.length - 1; k >= 0; k -= 1) {
+      const c = lineFacts[k].claim;
+      const g = c.kind === 'wins' && !c.back && c.net >= 2 ? c.gainer : c.kind === 'run-ends-up' ? mover : null;
+      // …on a level read only: a side clearly worse for all its material has given it for an attack, and the
+      // count stands (Rxf6 …gxf6 with the attack worth more than the exchange).
+      if (g && Math.abs(seatCp(read, mover)) < MATERIAL_BORNE_CP) lineFacts.splice(k, 1);
+    }
     if (!isBest && cost >= 60 && bestWalk) { const lw = landsWorseRead(w, bestWalk, mover); if (lw) lineFacts.push(lw); }
     for (const f of lineFacts) {
       if (f.claim.kind !== 'wins' || f.at + 1 >= w.boards.length) continue;

@@ -1062,6 +1062,9 @@ export function findColorComplexWeakness(fen: string): ColorComplexWeakness[] {
  *  one of them. Read with that side's own bishop still on the board (the
  *  colour complex, `findColorComplexWeakness`, owns the case where it is gone). */
 export interface PawnLeftHoles { side: Color; file: string; home: Square; complex: 'light' | 'dark'; squares: Square[]; bishop: Square | null;
+  /** The holes the bishop bears on now (one or both of `squares`); empty with no bishop (mirror 1671V8LrEwk #6:
+   *  the bishop on f1 reaches a6 but not c6, so it presses on a6 only). */
+  hit: Square[];
   /** Their bishop does not bear on them yet, but the side's own bishop of
    *  that colour reaches the pawn's home square — the fianchetto that covers
    *  both (his "the fianchetto would solve the kingside weaknesses"). */
@@ -1088,12 +1091,12 @@ export function findPawnLeftHoles(fen: string): PawnLeftHoles[] {
       if (!sqs.every((x) => sideHoles.has(x))) continue;
       const complex = squareColor(sqs[0]);
       const bishop = chess.board().flat().find((c) => c && c.color === enemy && c.type === 'b' && squareColor(c.square) === complex && sqs.some((x) => chess.attackers(x, enemy).includes(c.square)));
-      if (bishop) { out.push({ side, file: f, home, complex, squares: sqs, bishop: bishop.square }); continue; }
+      if (bishop) { out.push({ side, file: f, home, complex, squares: sqs, bishop: bishop.square, hit: sqs.filter((x) => chess.attackers(x, enemy).includes(bishop.square)) }); continue; }
       // The fianchetto that covers both: a b- or g-pawn's home, the side's own
       // bishop of that colour one or two quiet moves from it, the home empty.
       if ((f !== 'b' && f !== 'g') || chess.get(home)) continue;
       const fix = fianchettoRoute(fen, side, home, complex);
-      if (fix) out.push({ side, file: f, home, complex, squares: sqs, bishop: null, fix });
+      if (fix) out.push({ side, file: f, home, complex, squares: sqs, bishop: null, hit: [], fix });
     }
   }
   return out;
