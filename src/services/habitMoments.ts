@@ -170,7 +170,7 @@ export type HabitMoment =
   | { kind: 'square-first'; square: string; knight: string }
   /** mirror 26ZXZEiudhA #140: the student's passed pawn runs, and their king
    *  is outside its square (own pieces in its path counted as tempi). */
-  | { kind: 'pawn-runs'; pawn: string; promo: string; steps: number; clear: string[]; king: string; kingMoves: number }
+  | { kind: 'pawn-runs'; pawn: string; promo: string; steps: number; clear: Unit[]; king: string; kingMoves: number }
   /** gaps-r7 (QVw8 #51): their move answers a check, and a unit of the
    *  student's that was already hit before the check is still hit — the
    *  engine's best saves it. */
@@ -2238,7 +2238,7 @@ function roundFour(x: R4): HabitMoment[] {
     const road: Array<{ sq: string; p: ReturnType<typeof after.get> }> = [];
     for (let r = Number(mv.to[1]) + dir; r >= 1 && r <= 8; r += dir) road.push({ sq: `${file}${r}`, p: after.get(`${file}${r}` as Square) });
     const blocked = road.some((x) => x.p && (x.p.color === them || x.p.type === 'p'));
-    const clear = road.filter((x) => x.p && x.p.color === mover).map((x) => x.sq);
+    const clear: Unit[] = road.filter((x) => x.p && x.p.color === mover).map((x) => ({ square: x.sq, piece: x.p!.type }));
     const kSq = after.board().flat().find((u) => u && u.type === 'k' && u.color === them)?.square;
     // An ending, and no piece of theirs bears on the road now: the race is the
     // king's (queens on the board, or a piece already on the road, and it is not).
@@ -2583,7 +2583,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'retreat-or-trade': return [m.from, m.pawn];
     case 'knight-not-rim': return [m.to, m.rim, m.usual];
     case 'square-first': return [m.square, m.knight];
-    case 'pawn-runs': return [m.pawn, m.promo, m.king];
+    case 'pawn-runs': return [m.pawn, m.promo, m.king, ...m.clear.map((u) => u.square)];
     case 'threat-after-check': return [m.unit.square, m.by.square];
     case 'calm-threat': return [m.to, m.aim, m.king];
     case 'queen-hunted': return [m.queen, m.by.square, ...m.safe];
