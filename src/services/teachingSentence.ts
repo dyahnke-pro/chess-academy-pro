@@ -4098,7 +4098,7 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
   switch (t.claim.band) {
     case 'best': return t.claim.tiedWith
       ? `${t.name} is one of the engine's top moves here, with ${t.claim.tiedWith} just as good${tail}.`
-      : `${t.name} is the engine's own choice here${tail}.`;
+      : `${t.name} is the engine's own choice here${t.claim.develops ? `: it develops ${tryUnit(t.claim.develops, student).replace(/ on [a-h][1-8]$/, '')} to ${t.claim.develops.square}` : ''}${tail}.`;
     case 'close': return `${t.name} is about as good as ${t.bestName}${tail}.`;
     case 'playable': return `${t.name} is playable, a little below ${t.bestName}${tail}.`;
     case 'viable': return `${t.name} is a viable alternative to ${t.bestName}: a little less${tail}.`;

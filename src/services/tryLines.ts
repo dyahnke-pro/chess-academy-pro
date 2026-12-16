@@ -30,6 +30,7 @@ import type { CandidateWhy } from './coachFact';
 import type { WeighRead } from './weighedMoves';
 import { planIdeas, planIdeaSquares, type PlanIdea } from './planIdeas';
 import { openingAtPosition } from './openingPositions';
+import { isOnHomeSquare } from './development';
 import { recaptureDamage } from './tradeQuality';
 import { noPawnCanChallenge } from './outpost';
 import { pieceSafeSquares } from './queenNet';
@@ -149,7 +150,11 @@ export type TryClaim =
      *  the same read, so "the engine's own choice" would outrun the read
      *  (mirror 6si #3: Qxd4 −9 beside Nxd4 −13 at depth 12; Nbd2 leads at 18).
      *  Null otherwise. */
-    tiedWith: string | null }
+    tiedWith: string | null;
+    /** The try takes a knight or bishop off its starting square without
+     *  capturing: the job that makes a sound move sound (video 4, …Bf5 "the
+     *  engine's choice" said with what it does). Null otherwise. */
+    develops: TryUnit | null }
   /** THE BEST MOVE STANDS ALONE (mirror -FRuDd_oXz4 #291, his "the correct move
    *  is e5"): the try is the engine's first choice and the second-ranked read is
    *  a real point (100 cp) or more behind. Read off the two reads; nothing
@@ -2726,7 +2731,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       const rival = isBest && band === 'best' && ranked.length >= 2 && best.mate === null && ranked[1].mate === null
         && !best.ownBoard && !ranked[1].ownBoard
         && seatCp(best, mover) - seatCp(ranked[1], mover) <= TRY_EQUAL_CP ? legal.get(ranked[1].moves[0]) ?? null : null;
-      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), tiedWith: rival ? dotted(rival.san, mover) : null }, null, 0, read);
+      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), tiedWith: rival ? dotted(rival.san, mover) : null, develops: !m.captured && (m.piece === 'n' || m.piece === 'b') && isOnHomeSquare(m.piece, m.color, m.from) ? { piece: m.piece, color: m.color, square: m.to } : null }, null, 0, read);
       // A SOUND MOVE THAT ACCEPTS A WEAKNESS (6si_sctYAS0#110, "…f6 holds with exact play,
       // but e6 becomes a target"): the try's own target sentence carries its verdict.
       if (shift && shift.claim.kind === 'plan' && shift.claim.idea.kind === 'target-shift' && (band === 'best' || band === 'close' || band === 'playable' || band === 'viable')) shift.claim.idea.sound = true;
