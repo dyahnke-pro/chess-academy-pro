@@ -2165,7 +2165,12 @@ function roundFour(x: R4): HabitMoment[] {
     if (k && k[1] === back && 'abcfgh'.includes(k[0]) && Math.abs(mv.from.charCodeAt(0) - k.charCodeAt(0)) <= 1) {
       const dir = mover === 'w' ? 1 : -1;
       const guarded = [-1, 1].map((df) => `${String.fromCharCode(mv.from.charCodeAt(0) + df)}${Number(mv.from[1]) + dir}`).filter((s) => /^[a-h][1-8]$/.test(s));
-      const holes = guarded.filter((s) => !attackersOf(after, s, mover).some((u) => u.piece === 'p'));
+      // A hole is a square near the king (two steps at most: "beside your
+      // king") that holds no man of theirs — a square their pawn stands on
+      // was a target, not a guard post (Danya v4 26ZX 28…g5: f5 held their
+      // pawn, three ranks from the king on g8).
+      const near = (s: string): boolean => Math.max(Math.abs(s.charCodeAt(0) - k.charCodeAt(0)), Math.abs(Number(s[1]) - Number(k[1]))) <= 2;
+      const holes = guarded.filter((s) => near(s) && after.get(s as Square)?.color !== them && !attackersOf(after, s, mover).some((u) => u.piece === 'p'));
       const eyed = holes.flatMap((h) => { const a = attackersOf(after, h, them).filter((u) => u.piece !== 'p' && u.piece !== 'k'); return a.length ? [{ hole: h, by: a[a.length - 1] }] : []; });
       if (eyed.length > 0) out.push({ kind: 'push-drawback', mine, holes, eyed, king: k });
     }
