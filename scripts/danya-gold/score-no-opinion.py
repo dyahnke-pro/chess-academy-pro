@@ -9,7 +9,8 @@ ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 MIR = os.path.join(ROOT, 'audit-reports', 'mirror')
 JUDGE = {'FRuDd_oXz4': ['mirror--FRuDd_oXz4.json'], '6si_sctYAS0': ['judge-6si-v3.json'],
          '1671V8LrEwk': ['judge-1671-v2.json'], 'PmStO-m1Eu4': ['judge-PmStO-m1Eu4-v1.json'],
-         '26ZXZEiudhA': ['judge-v4-a.json', 'judge-v4-b.json']}
+         '26ZXZEiudhA': ['judge-v4-a.json', 'judge-v4-b.json'],
+         '358seoKegqA': ['mirror--358seoKegqA.json']}
 def load(name):
     p = os.path.join(MIR, name)
     if os.path.exists(p): return json.load(open(p))
