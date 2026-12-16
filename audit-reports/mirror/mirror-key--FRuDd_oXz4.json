@@ -84,11 +84,11 @@
   "order": 133.8
  },
  {
-  "text": "Their bishop on g4 could pin your knight on f3 to the queen on d1, but h3 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry. If it drops back to h5 to keep the pin, g4 hits it again.",
+  "text": "After …Bg4, their bishop on g4 could pin your knight on f3 to the queen on d1, but h3 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry. If it drops back to h5 to keep the pin, g4 hits it again.",
   "order": 145.2
  },
  {
-  "text": "Their bishop on g4 could pin your knight on f3 to the queen on d1, but h3 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry. If it drops back to h5 to keep the pin, g4 hits it again.",
+  "text": "After …Bg4, their bishop on g4 could pin your knight on f3 to the queen on d1, but h3 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry. If it drops back to h5 to keep the pin, g4 hits it again.",
   "order": 151.2
  },
  {
@@ -104,7 +104,7 @@
   "order": 181.2
  },
  {
-  "text": "…Ng6 is the engine's own choice here, and the game stays about level.",
+  "text": "…Ng6 is one of the engine's top moves here, with …O-O just as good, and the game stays about level.",
   "order": 1572.3
  },
  {
@@ -140,7 +140,7 @@
   "order": 210.8
  },
  {
-  "text": "Your bishop on g5 could pin their knight on f6 to the queen on d8, but …h6 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry.",
+  "text": "After Bg5, your bishop on g5 could pin their knight on f6 to the queen on d8, but …h6 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry.",
   "order": 210.8
  },
  {
