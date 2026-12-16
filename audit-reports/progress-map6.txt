@@ -3,3 +3,4 @@
 18:20 upgrade.py + recs_e.py (25 set-asides re-mapped, 1 what-if) + selfcheck v2: 0 failures; engine still running
 18:22 theory-order.md committed (playlist: 5 of 37)
 18:32 358seoKegqA refreshed: 260 mapped / 98 set aside / 0 unmapped, 45 screen-confirmed, 1 what-if, selfcheck 0, guard 0
+18:34 first-pass drafts for PmStO-m1Eu4 and J4WzTSR3hmo (code only, not hand-read)

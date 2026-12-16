@@ -1,0 +1,6103 @@
+{
+ "video": "J4WzTSR3hmo",
+ "title": "NEW SPEEDRUN!!! Fly to a Higher Elo | French, Nimzowitsch | Top Gun Speedrun | GM Naroditsky",
+ "seat": "white",
+ "game": "FrankfurtAirport (White) - rockyMcmarley (Black), chess.com 61454432179, 71 plies; clocks.json index 0, bench r5; the student plays White",
+ "ideas": 172,
+ "records_total": 172,
+ "stage": "FIRST PASS: boards located by code from the gold, not yet read idea by idea against his words",
+ "counts": {
+  "mapped": 151,
+  "unmapped": 21
+ },
+ "records": [
+  {
+   "id": 0,
+   "t": 26.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=26",
+   "gist": null,
+   "kind": "practical",
+   "board": {
+    "kind": "general",
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "ply": 2,
+    "fenPly": 2,
+    "from": {
+     "ply": 2,
+     "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 15,
+    "gapSeconds": 11.2,
+    "boardPart": "before",
+    "source": "source timeline entry at 15s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 15s (source timeline entry at 15s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 0
+  },
+  {
+   "id": 1,
+   "t": 26.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=26",
+   "gist": null,
+   "kind": "practical",
+   "board": {
+    "kind": "general",
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "ply": 2,
+    "fenPly": 2,
+    "from": {
+     "ply": 2,
+     "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 15,
+    "gapSeconds": 11.2,
+    "boardPart": "before",
+    "source": "source timeline entry at 15s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 15s (source timeline entry at 15s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 1
+  },
+  {
+   "id": 2,
+   "t": 48.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=48",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "general",
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "ply": 2,
+    "fenPly": 2,
+    "from": {
+     "ply": 2,
+     "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 2
+  },
+  {
+   "id": 3,
+   "t": 61.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=61",
+   "gist": null,
+   "kind": "opening-name",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "ply": 4,
+    "fenPly": 4,
+    "from": {
+     "ply": 4,
+     "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 62.5,
+    "gapSeconds": 1.3,
+    "boardPart": "before",
+    "source": "source timeline entry at 62.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 62.5s (source timeline entry at 62.5s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 3
+  },
+  {
+   "id": 4,
+   "t": 73.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=73",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "move": "Nc6",
+    "moveIsGameMove": true,
+    "ply": 4,
+    "fenPly": 3,
+    "from": {
+     "ply": 3,
+     "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "screenConfirmed": {
+    "t": 85,
+    "gapSeconds": 11.2,
+    "boardPart": "before",
+    "source": "source timeline entry at 85s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 85s (source timeline entry at 85s). checked by code: Nc6 is legal on the board and is the game move (ply 4)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 4
+  },
+  {
+   "id": 5,
+   "t": 73.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=73",
+   "gist": null,
+   "kind": "practical",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "ply": 4,
+    "fenPly": 4,
+    "from": {
+     "ply": 4,
+     "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 62.5,
+    "gapSeconds": 11.3,
+    "boardPart": "before",
+    "source": "source timeline entry at 62.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 62.5s (source timeline entry at 62.5s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 5
+  },
+  {
+   "id": 6,
+   "t": 101.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=101",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "ply": 4,
+    "fenPly": 4,
+    "from": {
+     "ply": 4,
+     "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 91.5,
+    "gapSeconds": 9.7,
+    "boardPart": "before",
+    "source": "source timeline entry at 91.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 91.5s (source timeline entry at 91.5s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 6
+  },
+  {
+   "id": 7,
+   "t": 101.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=101",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "move": "d5",
+    "moveIsGameMove": false,
+    "ply": 4,
+    "fenPly": 4,
+    "from": {
+     "ply": 4,
+     "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 91.5,
+    "gapSeconds": 9.7,
+    "boardPart": "before",
+    "source": "source timeline entry at 91.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 91.5s (source timeline entry at 91.5s). checked by code: d5 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 7
+  },
+  {
+   "id": 8,
+   "t": 120.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=120",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "move": "Nf3",
+    "moveIsGameMove": true,
+    "ply": 5,
+    "fenPly": 4,
+    "from": {
+     "ply": 4,
+     "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 111,
+    "gapSeconds": 9.0,
+    "boardPart": "after",
+    "source": "source timeline entry at 111s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 111s (source timeline entry at 111s). checked by code: Nf3 is legal on the board and is the game move (ply 5)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 3",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 8
+  },
+  {
+   "id": 9,
+   "t": 138.4,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=138",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 3",
+    "move": "d6",
+    "moveIsGameMove": true,
+    "ply": 6,
+    "fenPly": 5,
+    "from": {
+     "ply": 5,
+     "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 3",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "screenConfirmed": {
+    "t": 129,
+    "gapSeconds": 9.4,
+    "boardPart": "after",
+    "source": "source timeline entry at 129s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 129s (source timeline entry at 129s). checked by code: d6 is legal on the board and is the game move (ply 6)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 9
+  },
+  {
+   "id": 10,
+   "t": 138.4,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=138",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "move": "Nc3",
+    "moveIsGameMove": true,
+    "ply": 7,
+    "fenPly": 6,
+    "from": {
+     "ply": 6,
+     "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 129,
+    "gapSeconds": 9.4,
+    "boardPart": "before",
+    "source": "source timeline entry at 129s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 129s (source timeline entry at 129s). checked by code: Nc3 is legal on the board and is the game move (ply 7)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 10
+  },
+  {
+   "id": 11,
+   "t": 157.1,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=157",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "ply": 6,
+    "fenPly": 6,
+    "from": {
+     "ply": 6,
+     "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 129,
+    "gapSeconds": 28.1,
+    "boardPart": "before",
+    "source": "source timeline entry at 129s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 129s (source timeline entry at 129s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 11
+  },
+  {
+   "id": 12,
+   "t": 167.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=167",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+    "ply": 8,
+    "fenPly": 8,
+    "from": {
+     "ply": 8,
+     "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 168,
+    "gapSeconds": 0.8,
+    "boardPart": "before",
+    "source": "source timeline entry at 168s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 168s (source timeline entry at 168s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 12
+  },
+  {
+   "id": 13,
+   "t": 172.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=172",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 1 4",
+    "move": "Nf6",
+    "moveIsGameMove": true,
+    "ply": 8,
+    "fenPly": 7,
+    "from": {
+     "ply": 7,
+     "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 1 4",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "screenConfirmed": {
+    "t": 168,
+    "gapSeconds": 4.5,
+    "boardPart": "after",
+    "source": "source timeline entry at 168s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 168s (source timeline entry at 168s). checked by code: Nf6 is legal on the board and is the game move (ply 8)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 13
+  },
+  {
+   "id": 14,
+   "t": 172.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=172",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+    "move": "Bd3",
+    "moveIsGameMove": true,
+    "ply": 9,
+    "fenPly": 8,
+    "from": {
+     "ply": 8,
+     "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 168,
+    "gapSeconds": 4.5,
+    "boardPart": "before",
+    "source": "source timeline entry at 168s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 168s (source timeline entry at 168s). checked by code: Bd3 is legal on the board and is the game move (ply 9)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 14
+  },
+  {
+   "id": 15,
+   "t": 188.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=188",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+    "move": "Bd3",
+    "moveIsGameMove": true,
+    "ply": 9,
+    "fenPly": 8,
+    "from": {
+     "ply": 8,
+     "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 177,
+    "gapSeconds": 11.0,
+    "boardPart": "after",
+    "source": "source timeline entry at 177s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 177s (source timeline entry at 177s). checked by code: Bd3 is legal on the board and is the game move (ply 9)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 15
+  },
+  {
+   "id": 16,
+   "t": 188.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=188",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+    "move": "e5",
+    "moveIsGameMove": false,
+    "ply": 9,
+    "fenPly": 9,
+    "from": {
+     "ply": 9,
+     "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "screenConfirmed": {
+    "t": 177,
+    "gapSeconds": 11.0,
+    "boardPart": "before",
+    "source": "source timeline entry at 177s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 177s (source timeline entry at 177s). checked by code: e5 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 16
+  },
+  {
+   "id": 17,
+   "t": 210.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=210",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+    "ply": 10,
+    "fenPly": 10,
+    "from": {
+     "ply": 10,
+     "fen": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 17
+  },
+  {
+   "id": 18,
+   "t": 210.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=210",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+    "ply": 10,
+    "fenPly": 10,
+    "from": {
+     "ply": 10,
+     "fen": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 18
+  },
+  {
+   "id": 19,
+   "t": 232.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=232",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+    "ply": 10,
+    "fenPly": 10,
+    "from": {
+     "ply": 10,
+     "fen": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 19
+  },
+  {
+   "id": 20,
+   "t": 256.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=256",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "ply": 12,
+    "fenPly": 12,
+    "from": {
+     "ply": 12,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 20
+  },
+  {
+   "id": 21,
+   "t": 256.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=256",
+   "gist": null,
+   "kind": "weakness",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "ply": 12,
+    "fenPly": 12,
+    "from": {
+     "ply": 12,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 21
+  },
+  {
+   "id": 22,
+   "t": 281.9,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=281",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "ply": 12,
+    "fenPly": 12,
+    "from": {
+     "ply": 12,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 22
+  },
+  {
+   "id": 23,
+   "t": 307.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=307",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "move": "Bb5",
+    "moveIsGameMove": false,
+    "ply": 12,
+    "fenPly": 12,
+    "from": {
+     "ply": 12,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Bb5 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 23
+  },
+  {
+   "id": 24,
+   "t": 333.7,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=333",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "move": "Bb5",
+    "moveIsGameMove": false,
+    "then": [
+     "Bd7"
+    ],
+    "ply": 12,
+    "fenPly": 12,
+    "from": {
+     "ply": 12,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Bb5 is legal on the board; the continuation Bd7 is legal move by move",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 24
+  },
+  {
+   "id": 25,
+   "t": 333.7,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=333",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "move": "d5",
+    "moveIsGameMove": true,
+    "ply": 13,
+    "fenPly": 12,
+    "from": {
+     "ply": 12,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: d5 is legal on the board and is the game move (ply 13)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 25
+  },
+  {
+   "id": 26,
+   "t": 333.7,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=333",
+   "gist": null,
+   "kind": "threat-made",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "ply": 12,
+    "fenPly": 12,
+    "from": {
+     "ply": 12,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 26
+  },
+  {
+   "id": 27,
+   "t": 359.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=359",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "ply": 12,
+    "fenPly": 12,
+    "from": {
+     "ply": 12,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 27
+  },
+  {
+   "id": 28,
+   "t": 385.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=385",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "ply": 12,
+    "fenPly": 12,
+    "from": {
+     "ply": 12,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 28
+  },
+  {
+   "id": 29,
+   "t": 408.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=408",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "move": "d5",
+    "moveIsGameMove": true,
+    "ply": 13,
+    "fenPly": 12,
+    "from": {
+     "ply": 12,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 398.5,
+    "gapSeconds": 10.3,
+    "boardPart": "after",
+    "source": "source timeline entry at 398.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 398.5s (source timeline entry at 398.5s). checked by code: d5 is legal on the board and is the game move (ply 13)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/3P4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 7",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 29
+  },
+  {
+   "id": 30,
+   "t": 408.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=408",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+    "move": "d5",
+    "moveIsGameMove": true,
+    "ply": 13,
+    "fenPly": 12,
+    "from": {
+     "ply": 12,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 398.5,
+    "gapSeconds": 10.3,
+    "boardPart": "after",
+    "source": "source timeline entry at 398.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 398.5s (source timeline entry at 398.5s). checked by code: d5 is legal on the board and is the game move (ply 13)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/3P4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 7",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 30
+  },
+  {
+   "id": 31,
+   "t": 420.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=420",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+    "ply": 15,
+    "fenPly": 15,
+    "from": {
+     "ply": 15,
+     "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 421,
+    "gapSeconds": 1.0,
+    "boardPart": "before",
+    "source": "source timeline entry at 421s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 421s (source timeline entry at 421s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 31
+  },
+  {
+   "id": 32,
+   "t": 425.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=425",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3p4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 8",
+    "move": "exd5",
+    "moveIsGameMove": true,
+    "ply": 15,
+    "fenPly": 14,
+    "from": {
+     "ply": 14,
+     "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3p4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 8",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 421,
+    "gapSeconds": 4.2,
+    "boardPart": "after",
+    "source": "source timeline entry at 421s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 421s (source timeline entry at 421s). checked by code: exd5 is legal on the board and is the game move (ply 15)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 32
+  },
+  {
+   "id": 33,
+   "t": 441.4,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=441",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "ply": 16,
+    "fenPly": 16,
+    "from": {
+     "ply": 16,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 429.5,
+    "gapSeconds": 11.9,
+    "boardPart": "before",
+    "source": "source timeline entry at 429.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 429.5s (source timeline entry at 429.5s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 33
+  },
+  {
+   "id": 34,
+   "t": 441.4,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=441",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "ply": 16,
+    "fenPly": 16,
+    "from": {
+     "ply": 16,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 429.5,
+    "gapSeconds": 11.9,
+    "boardPart": "before",
+    "source": "source timeline entry at 429.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 429.5s (source timeline entry at 429.5s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 34
+  },
+  {
+   "id": 35,
+   "t": 441.4,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=441",
+   "gist": null,
+   "kind": "king-safety",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "ply": 16,
+    "fenPly": 16,
+    "from": {
+     "ply": 16,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 429.5,
+    "gapSeconds": 11.9,
+    "boardPart": "before",
+    "source": "source timeline entry at 429.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 429.5s (source timeline entry at 429.5s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 35
+  },
+  {
+   "id": 36,
+   "t": 465.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=465",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "move": "Re1+",
+    "moveIsGameMove": false,
+    "then": [
+     "Be7"
+    ],
+    "ply": 16,
+    "fenPly": 16,
+    "from": {
+     "ply": 16,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Re1+ is legal on the board; the continuation Be7 is legal move by move",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 36
+  },
+  {
+   "id": 37,
+   "t": 465.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=465",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "ply": 16,
+    "fenPly": 16,
+    "from": {
+     "ply": 16,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 37
+  },
+  {
+   "id": 38,
+   "t": 489.1,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=489",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "move": "Qe2+",
+    "moveIsGameMove": false,
+    "ply": 16,
+    "fenPly": 16,
+    "from": {
+     "ply": 16,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Qe2+ is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 38
+  },
+  {
+   "id": 39,
+   "t": 510.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=510",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "move": "Bb5+",
+    "moveIsGameMove": true,
+    "ply": 17,
+    "fenPly": 16,
+    "from": {
+     "ply": 16,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 501,
+    "gapSeconds": 9.0,
+    "boardPart": "after",
+    "source": "source timeline entry at 501s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 501s (source timeline entry at 501s). checked by code: Bb5+ is legal on the board and is the game move (ply 17)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 39
+  },
+  {
+   "id": 40,
+   "t": 510.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=510",
+   "gist": null,
+   "kind": "weakness",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+    "ply": 17,
+    "fenPly": 17,
+    "from": {
+     "ply": 17,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 501,
+    "gapSeconds": 9.0,
+    "boardPart": "before",
+    "source": "source timeline entry at 501s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 501s (source timeline entry at 501s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 40
+  },
+  {
+   "id": 41,
+   "t": 532.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=532",
+   "gist": null,
+   "kind": "weakness",
+   "board": {
+    "kind": "game",
+    "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+    "ply": 18,
+    "fenPly": 18,
+    "from": {
+     "ply": 18,
+     "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 519,
+    "gapSeconds": 13.0,
+    "boardPart": "before",
+    "source": "source timeline entry at 519s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 519s (source timeline entry at 519s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 41
+  },
+  {
+   "id": 42,
+   "t": 532.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=532",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+    "move": "Bxd7+",
+    "moveIsGameMove": true,
+    "ply": 19,
+    "fenPly": 18,
+    "from": {
+     "ply": 18,
+     "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 519,
+    "gapSeconds": 13.0,
+    "boardPart": "before",
+    "source": "source timeline entry at 519s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 519s (source timeline entry at 519s). checked by code: Bxd7+ is legal on the board and is the game move (ply 19)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 42
+  },
+  {
+   "id": 43,
+   "t": 549.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=549",
+   "gist": null,
+   "kind": "practical",
+   "board": {
+    "kind": "game",
+    "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+    "move": "Bxd7+",
+    "moveIsGameMove": true,
+    "then": [
+     "Kxd7"
+    ],
+    "ply": 19,
+    "fenPly": 18,
+    "from": {
+     "ply": 18,
+     "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 545,
+    "gapSeconds": 4.8,
+    "boardPart": "after",
+    "source": "source timeline entry at 545s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 545s (source timeline entry at 545s). checked by code: Bxd7+ is legal on the board and is the game move (ply 19); the continuation Kxd7 is legal move by move",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 43
+  },
+  {
+   "id": 44,
+   "t": 568.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=568",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+    "move": "Qxd7",
+    "moveIsGameMove": true,
+    "ply": 20,
+    "fenPly": 19,
+    "from": {
+     "ply": 19,
+     "fen": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "screenConfirmed": {
+    "t": 554.5,
+    "gapSeconds": 14.3,
+    "boardPart": "after",
+    "source": "source timeline entry at 554.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 554.5s (source timeline entry at 554.5s). checked by code: Qxd7 is legal on the board and is the game move (ply 20)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 44
+  },
+  {
+   "id": 45,
+   "t": 568.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=568",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+    "ply": 20,
+    "fenPly": 20,
+    "from": {
+     "ply": 20,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 554.5,
+    "gapSeconds": 14.3,
+    "boardPart": "before",
+    "source": "source timeline entry at 554.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 554.5s (source timeline entry at 554.5s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 45
+  },
+  {
+   "id": 46,
+   "t": 597.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=597",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+    "move": "a3",
+    "moveIsGameMove": true,
+    "then": [
+     "Na6"
+    ],
+    "ply": 21,
+    "fenPly": 20,
+    "from": {
+     "ply": 20,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 583,
+    "gapSeconds": 14.2,
+    "boardPart": "after",
+    "source": "source timeline entry at 583s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 583s (source timeline entry at 583s). checked by code: a3 is legal on the board and is the game move (ply 21); the continuation Na6 is legal move by move",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 46
+  },
+  {
+   "id": 47,
+   "t": 597.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=597",
+   "gist": null,
+   "kind": "habit",
+   "board": {
+    "kind": "general",
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+    "ply": 21,
+    "fenPly": 21,
+    "from": {
+     "ply": 21,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 583,
+    "gapSeconds": 14.2,
+    "boardPart": "before",
+    "source": "source timeline entry at 583s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 583s (source timeline entry at 583s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 47
+  },
+  {
+   "id": 48,
+   "t": 622.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=622",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w kq - 1 12",
+    "ply": 22,
+    "fenPly": 22,
+    "from": {
+     "ply": 22,
+     "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w kq - 1 12",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 611.5,
+    "gapSeconds": 11.3,
+    "boardPart": "before",
+    "source": "source timeline entry at 611.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 611.5s (source timeline entry at 611.5s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w kq - 1 12",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 48
+  },
+  {
+   "id": 49,
+   "t": 622.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=622",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "game",
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+    "move": "Na6",
+    "moveIsGameMove": true,
+    "ply": 22,
+    "fenPly": 21,
+    "from": {
+     "ply": 21,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "screenConfirmed": {
+    "t": 611.5,
+    "gapSeconds": 11.3,
+    "boardPart": "after",
+    "source": "source timeline entry at 611.5s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 611.5s (source timeline entry at 611.5s). checked by code: Na6 is legal on the board and is the game move (ply 22)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w kq - 1 12",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 49
+  },
+  {
+   "id": 50,
+   "t": 639.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=639",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w kq - 1 12",
+    "move": "Qe2+",
+    "moveIsGameMove": true,
+    "ply": 23,
+    "fenPly": 22,
+    "from": {
+     "ply": 22,
+     "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w kq - 1 12",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 634,
+    "gapSeconds": 5.5,
+    "boardPart": "after",
+    "source": "source timeline entry at 634s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 634s (source timeline entry at 634s). checked by code: Qe2+ is legal on the board and is the game move (ply 23)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP1QPPP/R1B2RK1 b kq - 2 12",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 50
+  },
+  {
+   "id": 51,
+   "t": 639.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=639",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP1QPPP/R1B2RK1 b kq - 2 12",
+    "ply": 23,
+    "fenPly": 23,
+    "from": {
+     "ply": 23,
+     "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP1QPPP/R1B2RK1 b kq - 2 12",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "screenConfirmed": {
+    "t": 634,
+    "gapSeconds": 5.5,
+    "boardPart": "before",
+    "source": "source timeline entry at 634s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 634s (source timeline entry at 634s)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP1QPPP/R1B2RK1 b kq - 2 12",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 51
+  },
+  {
+   "id": 52,
+   "t": 651.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=651",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+    "move": "Re1+",
+    "moveIsGameMove": false,
+    "ply": 18,
+    "fenPly": 18,
+    "from": {
+     "ply": 18,
+     "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "screenConfirmed": {
+    "t": 645,
+    "gapSeconds": 6.8,
+    "boardPart": "before",
+    "source": "source timeline entry at 645s"
+   },
+   "evidenceKind": "screen+words",
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 645s (source timeline entry at 645s). checked by code: Re1+ is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 52
+  },
+  {
+   "id": 53,
+   "t": 667.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=667",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "r3k2r/p1pqbpp1/np1p1n1p/3P4/8/P1N2N2/1PP1QPPP/R1B2RK1 w kq - 3 13",
+    "move": "Qxa6",
+    "moveIsGameMove": true,
+    "ply": 25,
+    "fenPly": 24,
+    "from": {
+     "ply": 24,
+     "fen": "r3k2r/p1pqbpp1/np1p1n1p/3P4/8/P1N2N2/1PP1QPPP/R1B2RK1 w kq - 3 13",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Qxa6 is legal on the board and is the game move (ply 25)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3k2r/p1pqbpp1/Qp1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 13",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 53
+  },
+  {
+   "id": 54,
+   "t": 667.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=667",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "general",
+    "fen": "r3k2r/p1pqbpp1/Qp1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 13",
+    "ply": 25,
+    "fenPly": 25,
+    "from": {
+     "ply": 25,
+     "fen": "r3k2r/p1pqbpp1/Qp1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 13",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3k2r/p1pqbpp1/Qp1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 13",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 54
+  },
+  {
+   "id": 55,
+   "t": 685.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=685",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "general",
+    "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+    "ply": 26,
+    "fenPly": 26,
+    "from": {
+     "ply": 26,
+     "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 55
+  },
+  {
+   "id": 56,
+   "t": 685.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=685",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+    "ply": 26,
+    "fenPly": 26,
+    "from": {
+     "ply": 26,
+     "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 56
+  },
+  {
+   "id": 57,
+   "t": 710.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=710",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+    "ply": 26,
+    "fenPly": 26,
+    "from": {
+     "ply": 26,
+     "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 57
+  },
+  {
+   "id": 58,
+   "t": 734.3,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=734",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+    "ply": 26,
+    "fenPly": 26,
+    "from": {
+     "ply": 26,
+     "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 58
+  },
+  {
+   "id": 59,
+   "t": 756.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=756",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+    "move": "Qxb5",
+    "moveIsGameMove": false,
+    "ply": 27,
+    "fenPly": 27,
+    "from": {
+     "ply": 27,
+     "fen": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Qxb5 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 59
+  },
+  {
+   "id": 60,
+   "t": 756.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=756",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+    "ply": 27,
+    "fenPly": 27,
+    "from": {
+     "ply": 27,
+     "fen": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 60
+  },
+  {
+   "id": 61,
+   "t": 775.9,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=775",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "game",
+    "fen": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+    "move": "c6",
+    "moveIsGameMove": true,
+    "ply": 28,
+    "fenPly": 27,
+    "from": {
+     "ply": 27,
+     "fen": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: c6 is legal on the board and is the game move (ply 28)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 61
+  },
+  {
+   "id": 62,
+   "t": 775.9,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=775",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+    "ply": 28,
+    "fenPly": 28,
+    "from": {
+     "ply": 28,
+     "fen": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 62
+  },
+  {
+   "id": 63,
+   "t": 794.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=794",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+    "move": "dxc6",
+    "moveIsGameMove": false,
+    "ply": 28,
+    "fenPly": 28,
+    "from": {
+     "ply": 28,
+     "fen": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: dxc6 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 63
+  },
+  {
+   "id": 64,
+   "t": 816.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=816",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+    "ply": 29,
+    "fenPly": 29,
+    "from": {
+     "ply": 29,
+     "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 64
+  },
+  {
+   "id": 65,
+   "t": 816.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=816",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+    "move": "Qxc6",
+    "moveIsGameMove": false,
+    "ply": 29,
+    "fenPly": 29,
+    "from": {
+     "ply": 29,
+     "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Qxc6 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 65
+  },
+  {
+   "id": 66,
+   "t": 841.3,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=841",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+    "ply": 29,
+    "fenPly": 29,
+    "from": {
+     "ply": 29,
+     "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 66
+  },
+  {
+   "id": 67,
+   "t": 855.3,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=855",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "general",
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+    "ply": 32,
+    "fenPly": 32,
+    "from": {
+     "ply": 32,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 67
+  },
+  {
+   "id": 68,
+   "t": 867.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=867",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "general",
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+    "ply": 32,
+    "fenPly": 32,
+    "from": {
+     "ply": 32,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 68
+  },
+  {
+   "id": 69,
+   "t": 867.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=867",
+   "gist": null,
+   "kind": "weakness",
+   "board": {
+    "kind": "game",
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+    "ply": 32,
+    "fenPly": 32,
+    "from": {
+     "ply": 32,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 69
+  },
+  {
+   "id": 70,
+   "t": 867.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=867",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "game",
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+    "ply": 32,
+    "fenPly": 32,
+    "from": {
+     "ply": 32,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 70
+  },
+  {
+   "id": 71,
+   "t": 887.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=887",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+    "move": "Be3",
+    "moveIsGameMove": true,
+    "ply": 33,
+    "fenPly": 32,
+    "from": {
+     "ply": 32,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Be3 is legal on the board and is the game move (ply 33)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 b - - 1 17",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 71
+  },
+  {
+   "id": 72,
+   "t": 887.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=887",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+    "ply": 32,
+    "fenPly": 32,
+    "from": {
+     "ply": 32,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 72
+  },
+  {
+   "id": 73,
+   "t": 910.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=910",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "ply": 34,
+    "fenPly": 34,
+    "from": {
+     "ply": 34,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 73
+  },
+  {
+   "id": 74,
+   "t": 910.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=910",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "game",
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "move": "Nb5",
+    "moveIsGameMove": false,
+    "ply": 34,
+    "fenPly": 34,
+    "from": {
+     "ply": 34,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Nb5 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 74
+  },
+  {
+   "id": 75,
+   "t": 910.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=910",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "move": "Rac1",
+    "moveIsGameMove": false,
+    "ply": 34,
+    "fenPly": 34,
+    "from": {
+     "ply": 34,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Rac1 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 75
+  },
+  {
+   "id": 76,
+   "t": 935.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=935",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "game",
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "move": "Rac1",
+    "moveIsGameMove": false,
+    "ply": 34,
+    "fenPly": 34,
+    "from": {
+     "ply": 34,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Rac1 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 76
+  },
+  {
+   "id": 77,
+   "t": 935.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=935",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "game",
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "move": "Nb5",
+    "moveIsGameMove": false,
+    "ply": 34,
+    "fenPly": 34,
+    "from": {
+     "ply": 34,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Nb5 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 77
+  },
+  {
+   "id": 78,
+   "t": 935.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=935",
+   "gist": null,
+   "kind": "why-not-move",
+   "board": {
+    "kind": "game",
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "ply": 34,
+    "fenPly": 34,
+    "from": {
+     "ply": 34,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 78
+  },
+  {
+   "id": 79,
+   "t": 956.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=956",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+    "move": "Nd4",
+    "moveIsGameMove": true,
+    "ply": 35,
+    "fenPly": 34,
+    "from": {
+     "ply": 34,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Nd4 is legal on the board and is the game move (ply 35)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 b - - 3 18",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 79
+  },
+  {
+   "id": 80,
+   "t": 973.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=973",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 b - - 3 18",
+    "ply": 35,
+    "fenPly": 35,
+    "from": {
+     "ply": 35,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 b - - 3 18",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 b - - 3 18",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 80
+  },
+  {
+   "id": 81,
+   "t": 973.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=973",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 b - - 3 18",
+    "ply": 35,
+    "fenPly": 35,
+    "from": {
+     "ply": 35,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 b - - 3 18",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 b - - 3 18",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 81
+  },
+  {
+   "id": 82,
+   "t": 973.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=973",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 b - - 3 18",
+    "ply": 35,
+    "fenPly": 35,
+    "from": {
+     "ply": 35,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 b - - 3 18",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "7r/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 b - - 3 18",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 82
+  },
+  {
+   "id": 83,
+   "t": 990.9,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=990",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 w - - 4 19",
+    "move": "b4",
+    "moveIsGameMove": false,
+    "ply": 36,
+    "fenPly": 36,
+    "from": {
+     "ply": 36,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 w - - 4 19",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: b4 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 w - - 4 19",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 83
+  },
+  {
+   "id": 84,
+   "t": 1010.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1010",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 w - - 4 19",
+    "move": "Rab1",
+    "moveIsGameMove": true,
+    "ply": 37,
+    "fenPly": 36,
+    "from": {
+     "ply": 36,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 w - - 4 19",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Rab1 is legal on the board and is the game move (ply 37)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 84
+  },
+  {
+   "id": 85,
+   "t": 1010.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1010",
+   "gist": null,
+   "kind": "threat-made",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+    "ply": 37,
+    "fenPly": 37,
+    "from": {
+     "ply": 37,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 85
+  },
+  {
+   "id": 86,
+   "t": 1010.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1010",
+   "gist": null,
+   "kind": "piece-square",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+    "ply": 37,
+    "fenPly": 37,
+    "from": {
+     "ply": 37,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 86
+  },
+  {
+   "id": 87,
+   "t": 1031.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1031",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+    "ply": 37,
+    "fenPly": 37,
+    "from": {
+     "ply": 37,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 87
+  },
+  {
+   "id": 88,
+   "t": 1031.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1031",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+    "ply": 37,
+    "fenPly": 37,
+    "from": {
+     "ply": 37,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 88
+  },
+  {
+   "id": 89,
+   "t": 1054.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1054",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+    "ply": 38,
+    "fenPly": 38,
+    "from": {
+     "ply": 38,
+     "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 89
+  },
+  {
+   "id": 90,
+   "t": 1079.3,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1079",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+    "move": "Rc5",
+    "moveIsGameMove": true,
+    "ply": 38,
+    "fenPly": 37,
+    "from": {
+     "ply": 37,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Rc5 is legal on the board and is the game move (ply 38)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 90
+  },
+  {
+   "id": 91,
+   "t": 1079.3,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1079",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+    "ply": 38,
+    "fenPly": 38,
+    "from": {
+     "ply": 38,
+     "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 91
+  },
+  {
+   "id": 92,
+   "t": 1104.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1104",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+    "move": "Nc6",
+    "moveIsGameMove": true,
+    "ply": 39,
+    "fenPly": 38,
+    "from": {
+     "ply": 38,
+     "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Nc6 is legal on the board and is the game move (ply 39)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 92
+  },
+  {
+   "id": 93,
+   "t": 1128.1,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1128",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+    "move": "Nc6",
+    "moveIsGameMove": true,
+    "ply": 39,
+    "fenPly": 38,
+    "from": {
+     "ply": 38,
+     "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Nc6 is legal on the board and is the game move (ply 39)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 93
+  },
+  {
+   "id": 94,
+   "t": 1128.1,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1128",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+    "move": "Nc6",
+    "moveIsGameMove": true,
+    "ply": 39,
+    "fenPly": 38,
+    "from": {
+     "ply": 38,
+     "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Nc6 is legal on the board and is the game move (ply 39)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 94
+  },
+  {
+   "id": 95,
+   "t": 1151.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1151",
+   "gist": null,
+   "kind": "habit",
+   "board": {
+    "kind": "general",
+    "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+    "ply": 39,
+    "fenPly": 39,
+    "from": {
+     "ply": 39,
+     "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 95
+  },
+  {
+   "id": 96,
+   "t": 1151.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1151",
+   "gist": null,
+   "kind": "habit",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+    "ply": 39,
+    "fenPly": 39,
+    "from": {
+     "ply": 39,
+     "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+    "boardCheck": "ok",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 96
+  },
+  {
+   "id": 97,
+   "t": 1168.1,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1168",
+   "gist": null,
+   "kind": "habit",
+   "board": {
+    "kind": "general",
+    "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+    "ply": 38,
+    "fenPly": 38,
+    "from": {
+     "ply": 38,
+     "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 97
+  },
+  {
+   "id": 98,
+   "t": 1179.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1179",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+    "ply": 39,
+    "fenPly": 39,
+    "from": {
+     "ply": 39,
+     "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 98
+  },
+  {
+   "id": 99,
+   "t": 1179.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1179",
+   "gist": null,
+   "kind": "habit",
+   "board": {
+    "kind": "general",
+    "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+    "ply": 39,
+    "fenPly": 39,
+    "from": {
+     "ply": 39,
+     "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 99
+  },
+  {
+   "id": 100,
+   "t": 1189.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1189",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p2kbpp1/2Np1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 w - - 0 21",
+    "move": "Nxd5",
+    "moveIsGameMove": false,
+    "ply": 40,
+    "fenPly": 40,
+    "from": {
+     "ply": 40,
+     "fen": "1r6/p2kbpp1/2Np1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 w - - 0 21",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Nxd5 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/2Np1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 w - - 0 21",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 100
+  },
+  {
+   "id": 101,
+   "t": 1194.3,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1194",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "game",
+    "fen": "1r6/p2kbpp1/2Np1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 w - - 0 21",
+    "move": "Nxd5",
+    "moveIsGameMove": false,
+    "ply": 40,
+    "fenPly": 40,
+    "from": {
+     "ply": 40,
+     "fen": "1r6/p2kbpp1/2Np1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 w - - 0 21",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Nxd5 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1r6/p2kbpp1/2Np1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 w - - 0 21",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 101
+  },
+  {
+   "id": 102,
+   "t": 1205.9,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1205",
+   "gist": null,
+   "kind": "practical",
+   "board": {
+    "kind": "general",
+    "fen": "1N6/p3bpp1/3p1n1p/3k4/8/P3B3/1PP2PPP/1R3RK1 w - - 0 23",
+    "ply": 44,
+    "fenPly": 44,
+    "from": {
+     "ply": 44,
+     "fen": "1N6/p3bpp1/3p1n1p/3k4/8/P3B3/1PP2PPP/1R3RK1 w - - 0 23",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1N6/p3bpp1/3p1n1p/3k4/8/P3B3/1PP2PPP/1R3RK1 w - - 0 23",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 102
+  },
+  {
+   "id": 103,
+   "t": 1219.1,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1219",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "1N6/p3bpp1/3p1n1p/3k4/8/P3B3/1PP2PPP/1R3RK1 w - - 0 23",
+    "move": "Bxa7",
+    "moveIsGameMove": true,
+    "ply": 45,
+    "fenPly": 44,
+    "from": {
+     "ply": 44,
+     "fen": "1N6/p3bpp1/3p1n1p/3k4/8/P3B3/1PP2PPP/1R3RK1 w - - 0 23",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Bxa7 is legal on the board and is the game move (ply 45)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1N6/p3bpp1/3p1n1p/3k4/8/P3B3/1PP2PPP/1R3RK1 w - - 0 23",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 103
+  },
+  {
+   "id": 104,
+   "t": 1234.3,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1234",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+    "ply": 45,
+    "fenPly": 45,
+    "from": {
+     "ply": 45,
+     "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 104
+  },
+  {
+   "id": 105,
+   "t": 1249.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1249",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R3RK1 w - - 1 24",
+    "ply": 46,
+    "fenPly": 46,
+    "from": {
+     "ply": 46,
+     "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R3RK1 w - - 1 24",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R3RK1 w - - 1 24",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 105
+  },
+  {
+   "id": 106,
+   "t": 1249.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1249",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R3RK1 w - - 1 24",
+    "ply": 46,
+    "fenPly": 46,
+    "from": {
+     "ply": 46,
+     "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R3RK1 w - - 1 24",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R3RK1 w - - 1 24",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 106
+  },
+  {
+   "id": 107,
+   "t": 1262.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1262",
+   "gist": null,
+   "kind": "practical",
+   "board": {
+    "kind": "general",
+    "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R2R1K1 b - - 2 24",
+    "ply": 47,
+    "fenPly": 47,
+    "from": {
+     "ply": 47,
+     "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R2R1K1 b - - 2 24",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R2R1K1 b - - 2 24",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 107
+  },
+  {
+   "id": 108,
+   "t": 1277.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1277",
+   "gist": null,
+   "kind": "habit",
+   "board": {
+    "kind": "general",
+    "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+    "ply": 50,
+    "fenPly": 50,
+    "from": {
+     "ply": 50,
+     "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 108
+  },
+  {
+   "id": 109,
+   "t": 1277.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1277",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+    "ply": 50,
+    "fenPly": 50,
+    "from": {
+     "ply": 50,
+     "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 109
+  },
+  {
+   "id": 110,
+   "t": 1287.5,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1287",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+    "ply": 50,
+    "fenPly": 50,
+    "from": {
+     "ply": 50,
+     "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 110
+  },
+  {
+   "id": 111,
+   "t": 1294.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1294",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+    "ply": 50,
+    "fenPly": 50,
+    "from": {
+     "ply": 50,
+     "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 111
+  },
+  {
+   "id": 112,
+   "t": 1302.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1302",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "8/B2Nbpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 b - - 2 26",
+    "ply": 51,
+    "fenPly": 51,
+    "from": {
+     "ply": 51,
+     "fen": "8/B2Nbpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 b - - 2 26",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "8/B2Nbpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 b - - 2 26",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 112
+  },
+  {
+   "id": 113,
+   "t": 1316.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1316",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "8/B2NRpp1/3p2kp/8/8/P7/1PP2PPP/1R4K1 w - - 1 28",
+    "ply": 54,
+    "fenPly": 54,
+    "from": {
+     "ply": 54,
+     "fen": "8/B2NRpp1/3p2kp/8/8/P7/1PP2PPP/1R4K1 w - - 1 28",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "8/B2NRpp1/3p2kp/8/8/P7/1PP2PPP/1R4K1 w - - 1 28",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 113
+  },
+  {
+   "id": 114,
+   "t": 1316.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1316",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "general",
+    "fen": "8/B2NRpp1/3p2kp/8/8/P7/1PP2PPP/1R4K1 w - - 1 28",
+    "ply": 54,
+    "fenPly": 54,
+    "from": {
+     "ply": 54,
+     "fen": "8/B2NRpp1/3p2kp/8/8/P7/1PP2PPP/1R4K1 w - - 1 28",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "8/B2NRpp1/3p2kp/8/8/P7/1PP2PPP/1R4K1 w - - 1 28",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 114
+  },
+  {
+   "id": 115,
+   "t": 1324.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1324",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+    "ply": 55,
+    "fenPly": 55,
+    "from": {
+     "ply": 55,
+     "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 115
+  },
+  {
+   "id": 116,
+   "t": 1327.4,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1327",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+    "ply": 55,
+    "fenPly": 55,
+    "from": {
+     "ply": 55,
+     "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 116
+  },
+  {
+   "id": 117,
+   "t": 1328.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1328",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+    "ply": 55,
+    "fenPly": 55,
+    "from": {
+     "ply": 55,
+     "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 117
+  },
+  {
+   "id": 118,
+   "t": 1339.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1339",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "8/B2NRpp1/6kp/1P1p4/8/P7/2P2PPP/1R4K1 b - - 0 29",
+    "ply": 57,
+    "fenPly": 57,
+    "from": {
+     "ply": 57,
+     "fen": "8/B2NRpp1/6kp/1P1p4/8/P7/2P2PPP/1R4K1 b - - 0 29",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "8/B2NRpp1/6kp/1P1p4/8/P7/2P2PPP/1R4K1 b - - 0 29",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 118
+  },
+  {
+   "id": 119,
+   "t": 1339.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1339",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "8/B2NRpp1/6kp/1P1p4/8/P7/2P2PPP/1R4K1 b - - 0 29",
+    "ply": 57,
+    "fenPly": 57,
+    "from": {
+     "ply": 57,
+     "fen": "8/B2NRpp1/6kp/1P1p4/8/P7/2P2PPP/1R4K1 b - - 0 29",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "8/B2NRpp1/6kp/1P1p4/8/P7/2P2PPP/1R4K1 b - - 0 29",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 119
+  },
+  {
+   "id": 120,
+   "t": 1350.1,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1350",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "8/B2NR1p1/1P4kp/3p1p2/8/P7/2P2PPP/1R4K1 b - - 0 30",
+    "ply": 59,
+    "fenPly": 59,
+    "from": {
+     "ply": 59,
+     "fen": "8/B2NR1p1/1P4kp/3p1p2/8/P7/2P2PPP/1R4K1 b - - 0 30",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "8/B2NR1p1/1P4kp/3p1p2/8/P7/2P2PPP/1R4K1 b - - 0 30",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 120
+  },
+  {
+   "id": 121,
+   "t": 1354.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1354",
+   "gist": null,
+   "kind": "habit",
+   "board": {
+    "kind": "general",
+    "fen": "8/B2NR1p1/1P4kp/3p1p2/8/P7/2P2PPP/1R4K1 b - - 0 30",
+    "ply": 59,
+    "fenPly": 59,
+    "from": {
+     "ply": 59,
+     "fen": "8/B2NR1p1/1P4kp/3p1p2/8/P7/2P2PPP/1R4K1 b - - 0 30",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "8/B2NR1p1/1P4kp/3p1p2/8/P7/2P2PPP/1R4K1 b - - 0 30",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 121
+  },
+  {
+   "id": 122,
+   "t": 1362.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1362",
+   "gist": null,
+   "kind": "habit",
+   "board": {
+    "kind": "general",
+    "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+    "ply": 61,
+    "fenPly": 61,
+    "from": {
+     "ply": 61,
+     "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 122
+  },
+  {
+   "id": 123,
+   "t": 1366.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1366",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+    "ply": 61,
+    "fenPly": 61,
+    "from": {
+     "ply": 61,
+     "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 123
+  },
+  {
+   "id": 124,
+   "t": 1369.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1369",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+    "ply": 61,
+    "fenPly": 61,
+    "from": {
+     "ply": 61,
+     "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 124
+  },
+  {
+   "id": 125,
+   "t": 1372.0,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1372",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+    "ply": 61,
+    "fenPly": 61,
+    "from": {
+     "ply": 61,
+     "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 125
+  },
+  {
+   "id": 126,
+   "t": 1373.6,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1373",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+    "ply": 61,
+    "fenPly": 61,
+    "from": {
+     "ply": 61,
+     "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 126
+  },
+  {
+   "id": 127,
+   "t": 1375.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1375",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "1Q6/B2NR1p1/6kp/8/3p1p2/P7/2P2PPP/1R4K1 b - - 0 32",
+    "ply": 63,
+    "fenPly": 63,
+    "from": {
+     "ply": 63,
+     "fen": "1Q6/B2NR1p1/6kp/8/3p1p2/P7/2P2PPP/1R4K1 b - - 0 32",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1Q6/B2NR1p1/6kp/8/3p1p2/P7/2P2PPP/1R4K1 b - - 0 32",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 127
+  },
+  {
+   "id": 128,
+   "t": 1390.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1390",
+   "gist": null,
+   "kind": "practical",
+   "board": {
+    "kind": "general",
+    "fen": "8/B2NR1p1/7p/4Q1k1/3p1p2/P7/2P2PPP/1R4K1 b - - 2 33",
+    "ply": 65,
+    "fenPly": 65,
+    "from": {
+     "ply": 65,
+     "fen": "8/B2NR1p1/7p/4Q1k1/3p1p2/P7/2P2PPP/1R4K1 b - - 2 33",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+game-order",
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "8/B2NR1p1/7p/4Q1k1/3p1p2/P7/2P2PPP/1R4K1 b - - 2 33",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 128
+  },
+  {
+   "id": 129,
+   "t": 1421.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1421",
+   "gist": null,
+   "kind": "opening-name",
+   "board": {
+    "kind": "game",
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "move": "e6",
+    "moveIsGameMove": true,
+    "ply": 2,
+    "fenPly": 1,
+    "from": {
+     "ply": 1,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: e6 is legal on the board and is the game move (ply 2)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 129
+  },
+  {
+   "id": 130,
+   "t": 1421.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1421",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 130
+  },
+  {
+   "id": 131,
+   "t": 1451.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1451",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 131
+  },
+  {
+   "id": 132,
+   "t": 1451.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1451",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "move": "Nf3",
+    "moveIsGameMove": true,
+    "ply": 5,
+    "fenPly": 4,
+    "from": {
+     "ply": 4,
+     "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "student",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Nf3 is legal on the board and is the game move (ply 5)",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 132
+  },
+  {
+   "id": 133,
+   "t": 1482.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1482",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "ply": 6,
+    "fenPly": 6,
+    "from": {
+     "ply": 6,
+     "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 133
+  },
+  {
+   "id": 134,
+   "t": 1482.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1482",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "ply": 6,
+    "fenPly": 6,
+    "from": {
+     "ply": 6,
+     "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 134
+  },
+  {
+   "id": 135,
+   "t": 1482.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1482",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "ply": 6,
+    "fenPly": 6,
+    "from": {
+     "ply": 6,
+     "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "white",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/ppp2ppp/2npp3/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 135
+  },
+  {
+   "id": 136,
+   "t": 1512.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1512",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+    "move": "e5",
+    "moveIsGameMove": false,
+    "ply": 9,
+    "fenPly": 9,
+    "from": {
+     "ply": 9,
+     "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: e5 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 136
+  },
+  {
+   "id": 137,
+   "t": 1512.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1512",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+    "ply": 9,
+    "fenPly": 9,
+    "from": {
+     "ply": 9,
+     "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 137
+  },
+  {
+   "id": 138,
+   "t": 1543.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1543",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 138
+  },
+  {
+   "id": 139,
+   "t": 1543.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1543",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 139
+  },
+  {
+   "id": 140,
+   "t": 1573.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1573",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 140
+  },
+  {
+   "id": 141,
+   "t": 1573.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1573",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 141
+  },
+  {
+   "id": 142,
+   "t": 1573.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1573",
+   "gist": null,
+   "kind": "habit",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 142
+  },
+  {
+   "id": 143,
+   "t": 1604.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1604",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/3P4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 7",
+    "ply": 13,
+    "fenPly": 13,
+    "from": {
+     "ply": 13,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/3P4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/3P4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 7",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 143
+  },
+  {
+   "id": 144,
+   "t": 1604.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1604",
+   "gist": null,
+   "kind": "other",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/3P4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 7",
+    "ply": 13,
+    "fenPly": 13,
+    "from": {
+     "ply": 13,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/3P4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 7",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/3P4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 7",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 144
+  },
+  {
+   "id": 145,
+   "t": 1634.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1634",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+    "ply": 15,
+    "fenPly": 15,
+    "from": {
+     "ply": 15,
+     "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 145
+  },
+  {
+   "id": 146,
+   "t": 1634.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1634",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 146
+  },
+  {
+   "id": 147,
+   "t": 1665.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1665",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "line",
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3Pn3/8/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "from": {
+     "ply": 15,
+     "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "game": 0
+    },
+    "game": 0,
+    "line": [
+     "Ne5"
+    ],
+    "sideToMove": "white"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record through the line Ne5",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3Pn3/8/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+    "boardCheck": "fixed",
+    "boardKind": "line"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 147
+  },
+  {
+   "id": 148,
+   "t": 1665.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1665",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 148
+  },
+  {
+   "id": 149,
+   "t": 1695.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1695",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 149
+  },
+  {
+   "id": 150,
+   "t": 1695.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1695",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 150
+  },
+  {
+   "id": 151,
+   "t": 1726.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1726",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 151
+  },
+  {
+   "id": 152,
+   "t": 1726.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1726",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 152
+  },
+  {
+   "id": 153,
+   "t": 1756.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1756",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 153
+  },
+  {
+   "id": 154,
+   "t": 1756.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1756",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 154
+  },
+  {
+   "id": 155,
+   "t": 1787.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1787",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+    "move": "Ne5",
+    "moveIsGameMove": false,
+    "ply": 15,
+    "fenPly": 15,
+    "from": {
+     "ply": 15,
+     "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Ne5 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 155
+  },
+  {
+   "id": 156,
+   "t": 1787.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1787",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+    "ply": 15,
+    "fenPly": 15,
+    "from": {
+     "ply": 15,
+     "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 156
+  },
+  {
+   "id": 157,
+   "t": 1817.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1817",
+   "gist": null,
+   "kind": "principle",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 157
+  },
+  {
+   "id": 158,
+   "t": 1817.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1817",
+   "gist": null,
+   "kind": "decision-weight",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 158
+  },
+  {
+   "id": 159,
+   "t": 1817.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1817",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 159
+  },
+  {
+   "id": 160,
+   "t": 1817.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1817",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 160
+  },
+  {
+   "id": 161,
+   "t": 1817.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1817",
+   "gist": null,
+   "kind": "habit",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 161
+  },
+  {
+   "id": 162,
+   "t": 1817.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1817",
+   "gist": null,
+   "kind": "plan",
+   "board": {
+    "kind": "none",
+    "fen": null
+   },
+   "whose": "n/a",
+   "status": "unmapped",
+   "reason": "the gold board is not a game position and no line of the moves he names reaches it",
+   "wouldSettle": "a hand reading of his words at this second",
+   "confidence": "unsure",
+   "evidenceKind": "words+replay",
+   "evidence": "",
+   "goldIdea": 162
+  },
+  {
+   "id": 163,
+   "t": 1848.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1848",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+    "ply": 21,
+    "fenPly": 21,
+    "from": {
+     "ply": 21,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 163
+  },
+  {
+   "id": 164,
+   "t": 1848.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1848",
+   "gist": null,
+   "kind": "move-purpose",
+   "board": {
+    "kind": "game",
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+    "ply": 21,
+    "fenPly": 21,
+    "from": {
+     "ply": 21,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 164
+  },
+  {
+   "id": 165,
+   "t": 1848.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1848",
+   "gist": null,
+   "kind": "tactic-found",
+   "board": {
+    "kind": "game",
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+    "move": "Nc6",
+    "moveIsGameMove": false,
+    "ply": 21,
+    "fenPly": 21,
+    "from": {
+     "ply": 21,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black"
+   },
+   "whose": "opponent",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record. checked by code: Nc6 is legal on the board",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 165
+  },
+  {
+   "id": 166,
+   "t": 1878.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1878",
+   "gist": null,
+   "kind": "other",
+   "board": {
+    "kind": "general",
+    "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+    "ply": 45,
+    "fenPly": 45,
+    "from": {
+     "ply": 45,
+     "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 166
+  },
+  {
+   "id": 167,
+   "t": 1878.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1878",
+   "gist": null,
+   "kind": "opening-name",
+   "board": {
+    "kind": "general",
+    "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+    "ply": 45,
+    "fenPly": 45,
+    "from": {
+     "ply": 45,
+     "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 167
+  },
+  {
+   "id": 168,
+   "t": 1878.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1878",
+   "gist": null,
+   "kind": "other",
+   "board": {
+    "kind": "general",
+    "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+    "ply": 45,
+    "fenPly": 45,
+    "from": {
+     "ply": 45,
+     "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 168
+  },
+  {
+   "id": 169,
+   "t": 1878.8,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1878",
+   "gist": null,
+   "kind": "evaluation",
+   "board": {
+    "kind": "general",
+    "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+    "ply": 45,
+    "fenPly": 45,
+    "from": {
+     "ply": 45,
+     "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 169
+  },
+  {
+   "id": 170,
+   "t": 1909.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1909",
+   "gist": null,
+   "kind": "other",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 3",
+    "ply": 5,
+    "fenPly": 5,
+    "from": {
+     "ply": 5,
+     "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 3",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": false,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 3",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 170
+  },
+  {
+   "id": 171,
+   "t": 1909.2,
+   "link": "https://youtu.be/J4WzTSR3hmo?t=1909",
+   "gist": null,
+   "kind": "other",
+   "board": {
+    "kind": "general",
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 3",
+    "ply": 5,
+    "fenPly": 5,
+    "from": {
+     "ply": 5,
+     "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 3",
+     "game": 0
+    },
+    "game": 0,
+    "line": [],
+    "sideToMove": "black",
+    "saidOn": "game"
+   },
+   "whose": "both",
+   "evidenceKind": "words+replay",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is the gold board located in the game record",
+   "status": "mapped",
+   "confidence": "first-pass (board from the gold, located and replayed by code; his words not yet read here)",
+   "hasWhy": true,
+   "goldBoardWas": {
+    "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 3",
+    "boardCheck": "fixed",
+    "boardKind": "game"
+   },
+   "goldBoardKept": true,
+   "firstPass": true,
+   "goldIdea": 171
+  }
+ ],
+ "note": "gist left empty on purpose: the gold wording shares 6-word runs with his captions; the hand pass writes the gists. goldIdea is the index into the gold list."
+}
