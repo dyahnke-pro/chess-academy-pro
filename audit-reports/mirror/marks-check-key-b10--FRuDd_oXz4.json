@@ -1,0 +1,522 @@
+{
+ "sentences": 239,
+ "plies": 70,
+ "byKind": {
+  "highlight-unnamed": 69,
+  "move-no-arrow": 4,
+  "unresolved-move": 10,
+  "arrow-unnamed": 2
+ },
+ "fails": [
+  {
+   "ply": 1,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 1,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b1"
+  },
+  {
+   "ply": 1,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c1"
+  },
+  {
+   "ply": 1,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g1"
+  },
+  {
+   "ply": 1,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h1"
+  },
+  {
+   "ply": 8,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b4"
+  },
+  {
+   "ply": 11,
+   "sentence": "After …O-O Nxe5 …Nexd5 exd5 …Re8 O-O …Rxe5 Bd2: your plan in the best line: h3 takes g4 from their bishop and is backed by your pawn on g2 against their bishop on c8, then a3 takes b4 from their bishop.",
+   "kind": "move-no-arrow",
+   "detail": "a3 (a2a3, line)"
+  },
+  {
+   "ply": 11,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 12,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 13,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 13,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d1"
+  },
+  {
+   "ply": 14,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "b4"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e7"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e8"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d3"
+  },
+  {
+   "ply": 15,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c1"
+  },
+  {
+   "ply": 18,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g5"
+  },
+  {
+   "ply": 18,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f6"
+  },
+  {
+   "ply": 18,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d8"
+  },
+  {
+   "ply": 19,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c3"
+  },
+  {
+   "ply": 19,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c1"
+  },
+  {
+   "ply": 20,
+   "sentence": "Theirs is to attack on the kingside with …f5 and a pawn storm.",
+   "kind": "unresolved-move",
+   "detail": "…f5"
+  },
+  {
+   "ply": 20,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 20,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e4"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c7"
+  },
+  {
+   "ply": 25,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c8"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e4"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 27,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 28,
+   "sentence": "The line opens with …exf4 gxf4 and then …f5: if you take with exf5, …Qxe3 takes the bishop, but fxg6 takes their knight on g6 in return, so it comes to a trade of pieces and not a lost bishop.",
+   "kind": "move-no-arrow",
+   "detail": "gxf4 (g3f4, line)"
+  },
+  {
+   "ply": 28,
+   "sentence": "The line opens with …exf4 gxf4 and then …f5: if you take with exf5, …Qxe3 takes the bishop, but fxg6 takes their knight on g6 in return, so it comes to a trade of pieces and not a lost bishop.",
+   "kind": "move-no-arrow",
+   "detail": "Qxe3 (e7e3, line)"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f2"
+  },
+  {
+   "ply": 28,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h2"
+  },
+  {
+   "ply": 30,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h4"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c5"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g3"
+  },
+  {
+   "ply": 31,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g4"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e7"
+  },
+  {
+   "ply": 32,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e3"
+  },
+  {
+   "ply": 33,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 33,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 33,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e4"
+  },
+  {
+   "ply": 33,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e5"
+  },
+  {
+   "ply": 37,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h4"
+  },
+  {
+   "ply": 38,
+   "sentence": "…exf4 takes without hitting anything: your bishop had already left e3 with Bxc5, so the pawn that would have attacked it there gains no time.",
+   "kind": "unresolved-move",
+   "detail": "Bxc5"
+  },
+  {
+   "ply": 38,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c8"
+  },
+  {
+   "ply": 38,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d1"
+  },
+  {
+   "ply": 38,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d3"
+  },
+  {
+   "ply": 39,
+   "sentence": "Blocking fails too: Qg4 puts a piece on g4, which is attacked twice and Qg3 puts a piece on g3, which is attacked twice.",
+   "kind": "move-no-arrow",
+   "detail": "Qg3 (f3g3, line)"
+  },
+  {
+   "ply": 39,
+   "sentence": "Bxc5 first paid off: …exf4 hit nothing, so you had a free move, and Qf3 spends it bringing your queen out from d1.",
+   "kind": "unresolved-move",
+   "detail": "Bxc5"
+  },
+  {
+   "ply": 39,
+   "sentence": "Bxc5 first paid off: …exf4 hit nothing, so you had a free move, and Qf3 spends it bringing your queen out from d1.",
+   "kind": "unresolved-move",
+   "detail": "…exf4"
+  },
+  {
+   "ply": 39,
+   "sentence": "",
+   "kind": "arrow-unnamed",
+   "detail": "f2f3"
+  },
+  {
+   "ply": 39,
+   "sentence": "",
+   "kind": "arrow-unnamed",
+   "detail": "h4g3"
+  },
+  {
+   "ply": 39,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g1"
+  },
+  {
+   "ply": 39,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c8"
+  },
+  {
+   "ply": 39,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d3"
+  },
+  {
+   "ply": 40,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 42,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "c8"
+  },
+  {
+   "ply": 45,
+   "sentence": "Nh3 has nothing to fear from …Bg4: their light-squared bishop is off the board, so no bishop is left to come to g4 and hit your knight on h3 and your queen on f3 at once.",
+   "kind": "unresolved-move",
+   "detail": "…Bg4"
+  },
+  {
+   "ply": 46,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "a1"
+  },
+  {
+   "ply": 48,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 48,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 48,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h4"
+  },
+  {
+   "ply": 48,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h5"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d5"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "d6"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f7"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g7"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f6"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g6"
+  },
+  {
+   "ply": 52,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f3"
+  },
+  {
+   "ply": 58,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "g8"
+  },
+  {
+   "ply": 59,
+   "sentence": "After …Ke7, the rook on g6 mates on e6.",
+   "kind": "unresolved-move",
+   "detail": "…Ke7"
+  },
+  {
+   "ply": 61,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e6"
+  },
+  {
+   "ply": 62,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e8"
+  },
+  {
+   "ply": 66,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "h3"
+  },
+  {
+   "ply": 66,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 72,
+   "sentence": "You can play Ne6+ and come back with Nf4+ once to gain time on the clock, but you are winning: do not settle for a draw.",
+   "kind": "unresolved-move",
+   "detail": "Nf4+"
+  },
+  {
+   "ply": 73,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f8"
+  },
+  {
+   "ply": 74,
+   "sentence": "The line: you play Ng5+ and Nxf7 a move later, and they answer Kxf7 — you win the exchange.",
+   "kind": "unresolved-move",
+   "detail": "Nxf7"
+  },
+  {
+   "ply": 74,
+   "sentence": "The line: you play Ng5+ and Nxf7 a move later, and they answer Kxf7 — you win the exchange.",
+   "kind": "unresolved-move",
+   "detail": "Kxf7"
+  },
+  {
+   "ply": 74,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "e6"
+  },
+  {
+   "ply": 78,
+   "sentence": "You can play Rf4+ and come back with Rg4+ once to gain time on the clock, but you are winning: do not settle for a draw.",
+   "kind": "unresolved-move",
+   "detail": "Rg4+"
+  },
+  {
+   "ply": 83,
+   "sentence": "",
+   "kind": "highlight-unnamed",
+   "detail": "f4"
+  }
+ ]
+}

@@ -655,12 +655,18 @@ export function namedMarks(text: string, fen: string, student: 'w' | 'b', prevFe
     const spans = extractMentionedSanSpans(sentence);
     ruledOut = ruledOutSans(sentence);
     let group: Ply[] = [];
+    const supposes = /^if\b/i.test(sentence.trim());
     if (!/^then\b/i.test(sentence.trim())) chain = null;
     for (let i = 0; i < spans.length; i++) {
       const san = spans[i].san;
       const gap = i > 0 ? spans[i].text.slice(spans[i - 1].end, spans[i].index) : '';
       const adjacent = i > 0 && /^[+#\s,…]*(?:and\s+(?:after\s+)?|then\s+(?:after\s+)?|after\s+)?…?$/.test(gap);
-      const carried: boolean = (i > 0 && !/\bor\b/.test(gap) && /\b(?:then|after)\b|:/.test(gap)) || (i === 0 && chain !== null);
+      // Words that carry the line on: "then", "after", a colon, the reply named
+      // as one ("…Kh4 is met by Re4#", "…Ke7 runs into Ng5+", "they answer
+      // Kxf7", "Nxf7 a move later"), and every move after the first in a
+      // sentence that opens on "If" — the move it supposes ("If …Nf6, … you
+      // have time for Qe2": Qe2 is played after …Nf6, not on the board shown).
+      const carried: boolean = (i > 0 && !/\bor\b/.test(gap) && (/\b(?:then|after|answers?|answered|met by|runs? into|later)\b|:/.test(gap) || supposes)) || (i === 0 && chain !== null);
       let ply: Ply | null = null;
       if (chain && (adjacent || carried)) {
         const boards: Array<string | null> = carried ? [chain, flipSideToMove(chain)] : [chain];
@@ -671,15 +677,33 @@ export function namedMarks(text: string, fen: string, student: 'w' | 'b', prevFe
         }
       }
       if (ply) { group.push(ply); chain = ply.after; continue; }
-      // A new start: the board shown, then the board before it. A word that
-      // is no move on any of them ("takes c5") leaves the line as it was.
-      for (const b of screenBoards) {
+      // A new start: the move just played when the words name it ("Castling is
+      // the natural move here: O-O gets your king safe" — never the other
+      // side's castling on the board shown), else the board shown, then the
+      // board before it. A word that is no move on any of them ("takes c5")
+      // leaves the line as it was.
+      if (prevFen && playedHere(san) !== null) {
+        const m = tryMove(prevFen, san);
+        if (m) ply = { san, ...m, fen: prevFen, played: true };
+      }
+      for (const b of ply ? [] : screenBoards) {
         const m = tryMove(b, san);
         if (m) { ply = { san, ...m, fen: b, played: false }; break; }
       }
       if (!ply && prevFen) {
         const m = tryMove(prevFen, san);
         if (m) ply = { san, ...m, fen: prevFen, played: playedHere(san) !== null };
+      }
+      // A move no board here can play, after a move of this sentence and not
+      // across an "or", is the reply on the board that move reached ("…Qh4+
+      // looks dangerous, but gxh4 just takes the queen").
+      if (!ply && chain && i > 0 && !/\bor\b/.test(gap)) {
+        for (const b of [chain, flipSideToMove(chain)]) {
+          if (!b) continue;
+          const m = tryMove(b, san);
+          if (m) { group.push({ san, ...m, fen: b, played: false }); chain = m.after; break; }
+        }
+        continue;
       }
       if (!ply) continue;
       close(group, sentence);

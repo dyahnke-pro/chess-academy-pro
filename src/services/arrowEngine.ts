@@ -144,6 +144,9 @@ const NON_MOVE_PHRASE_PRECEDERS = new Set([
   'off', 'onto', 'into', 'past',
 ]);
 
+/** The direction words of the list above, which precede a piece's move too. */
+const DIRECTION_PRECEDERS = new Set(['off', 'onto', 'into', 'past']);
+
 /** Strip `[BOARD: ...]` directives so the SAN scan doesn't match the
  *  coordinates inside an arrow marker (and so we can re-derive arrows
  *  from scratch, discarding any the LLM may have emitted). */
@@ -180,11 +183,18 @@ export function extractMentionedSanSpans(text: string): Array<{ san: string; ind
     const san = match[0];
     const before = cleaned.slice(Math.max(0, match.index - 16), match.index);
     const precedingWord = before.trim().split(/\s+/).pop()?.toLowerCase() ?? '';
-    if (NON_MOVE_PHRASE_PRECEDERS.has(precedingWord)) continue;
+    // "into"/"onto"/"off"/"past" name a square only when a bare square follows:
+    // "…Ke7 runs into Ng5+" names the knight's move (Review marks with the
+    // mirror key 2026-12-16: the discovered check that punishes …Ke7 went unarrowed).
+    if (NON_MOVE_PHRASE_PRECEDERS.has(precedingWord) && (/^[a-h][1-8]$/.test(san) || !DIRECTION_PRECEDERS.has(precedingWord))) continue;
     // A square in a LIST of squares ("hitting d4 and e5", "d4, e5") is a
     // square too (Learn walk 2026-10-01: an e7→e5 arrow off "and e5").
     if (/^[a-h][1-8]$/.test(san)) {
-      if (SQUARE_ONLY_PRECEDERS.has(precedingWord.replace(/[,;:]$/, ''))) continue;
+      // …but "then a3 takes b4 from their bishop" is a plan's next pawn move: a
+      // bare square after "then" that does something is a move, a stop on a
+      // route ("via c4, then d2") is not (mirror-key marks 2026-12-16).
+      const acts = precedingWord === 'then' && /^\s+(?:takes|hits|attacks|kicks|gains|opens|wins|threatens|stops|frees|chases|undermines|challenges)\b/.test(cleaned.slice(match.index + san.length, match.index + san.length + 16));
+      if (!acts && SQUARE_ONLY_PRECEDERS.has(precedingWord.replace(/[,;:]$/, ''))) continue;
       const words = cleaned.slice(Math.max(0, match.index - 24), match.index).trim().split(/\s+/);
       const w1 = (words[words.length - 1] ?? '').toLowerCase();
       const w2 = words[words.length - 2] ?? '';
@@ -199,7 +209,10 @@ export function extractMentionedSanSpans(text: string): Array<{ san: string; ind
       // …and opening theory names moves the same way: "…c5 is the main
       // move", "Nf3 is a known mistake" (2026-11-12: lit as a square).
       const judgedMove = /^\s+(?:is|was|isn't)\s+(?:stronger|better|cleaner|best|the\s+(?:better|best|only|right|stronger|main|usual)\s+move|the\s+move|the\s+one|one\s+of\s+the\s+main\s+moves|a\s+known\s+(?:mistake|trap))\b/.test(after);
-      if (!judgedMove && /^\s+(?:is|was|stays|remains)\b/.test(after)) continue;
+      if (!judgedMove && /^\s+(?:is|are|was|were|stays|remains)\b/.test(after)) continue;
+      // …and the first of two squares that are the subject together ("a6 and
+      // c6 are light-square holes" drew an a7→a6 arrow, mirror-key marks 2026-12-16).
+      if (/^,?\s+(?:and|or)\s+[a-h][1-8]\s+(?:are|were)\b/.test(after)) continue;
     }
     out.push({ san, index: match.index, end: match.index + san.length, text: cleaned });
   }
@@ -269,11 +282,19 @@ export function ruledOutSans(text: string): Set<string> {
     out.add(q[1]);
     for (const t of q[2].match(tok0) ?? []) out.add(t);
   }
-  const line = /(?:didn't|doesn't|does not|did not|no longer)\s+work:\s*([^—.]*)/g;
+  // The line after the colon is the refuted line only when it restates the
+  // move that fails ("h4 didn't work: h4, hxg5 …"). "…Kh7 looked natural, but
+  // it doesn't work: you play Rg5+ …" is the REFUTATION — the line that
+  // punishes the try, arrowed ply by ply (G6; Review marks with the mirror key
+  // 2026-12-16: the mate after …Kh7 was ruled out and its line read as unsaid).
+  const line = new RegExp(String.raw`(?:…?(${SAN})\s+)?(?:didn't|doesn't|does not|did not|no longer)\s+work:\s*([^—.]*)`, 'g');
   let l: RegExpExecArray | null;
   const tok = new RegExp(SAN, 'g');
+  const bareTok = (x: string): string => x.replace(/^…/, '').replace(/[+#]+$/, '');
   while ((l = line.exec(text)) !== null) {
-    for (const t of l[1].match(tok) ?? []) out.add(t);
+    const toks = l[2].match(tok) ?? [];
+    if (!l[1] || !toks.length || bareTok(toks[0]) !== bareTok(l[1])) continue;
+    for (const t of toks) out.add(t);
   }
   // ONE spelling: the mention reader hands moves over without their check or
   // mate sign ("stops Rf7+" is mentioned as Rf7), so a ruled-out move must be
