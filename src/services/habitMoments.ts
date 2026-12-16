@@ -126,6 +126,9 @@ export type HabitMoment =
   /** A plain move that stops their move, a little below the engine's best
    *  (Danya v4 h3 against …Bg4: unpleasant to face; d5 is the engine's). */
   | { kind: 'practical-stop'; mine: boolean; best: string; costCp: number; stops: string; would: string; squares: string[] }
+  /** The student's move stops their idea, and an earlier move of this game
+   *  did too (Danya v4: h3 against …Bg4, a4 against …b5). */
+  | { kind: 'prophylaxis-thread'; seat: 'student'; stops: string; would: string; earlierSan: string; earlierStops: string; squares: string[] }
   | { kind: 'left-loose'; mine: boolean; unit: Unit; by: Unit; costCp: number | null }
   | { kind: 'escape-squares'; seat: 'student'; piece: PieceSymbol; from: string; to: string; bad: string[]; safe: number }
   | { kind: 'queen-hunted'; queenMine: boolean; queen: string; by: Unit; safe: string[] }
@@ -419,6 +422,8 @@ const AUTOPILOT_STAKES = 0.03;
 const WINNING_CP = 300;
 /** Under a pawn below the best: a practical move, not a mistake. */
 const PRACTICAL_STOP_CP = 100;
+/** A prophylactic move is sound: within a third of a pawn of the best. */
+const PROPHYLAXIS_COST_CP = 35;
 const SOUND_CP = 30;
 
 /** No pawn on c–f can take a pawn on c–f, and a head-to-head pair stands there. */
@@ -1519,6 +1524,28 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       if (aim) out.push({ kind: 'calm-threat', mine, piece: mv.piece, to: mv.to, aim, king, gainCp: moverAfter - moverBefore });
     }
   }
+  // THE PROPHYLAXIS THREAD (Danya v4: h3 against …Bg4, then a4 against …b5 —
+  // "this game is about stopping their ideas"): the student's move takes a
+  // pin, kick or fork of theirs away, sound (within a third of a pawn), and
+  // an earlier student move of this game did the same.
+  if (mine && !mv.captured && i.history.length > 0 && (cost === null || cost <= PROPHYLAXIS_COST_CP)) {
+    const PROPHYLAXIS = new Set(['pin', 'kick', 'fork']);
+    const now = moveStops(i.fenBefore, i.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would));
+    if (now) {
+      let earlier: { san: string; stops: string } | null = null;
+      try {
+        const g = new Chess();
+        for (const h of i.history) {
+          const fb = g.fen();
+          const m = g.move(h);
+          if (m.color !== i.student || m.captured) continue;
+          const st = moveStops(fb, m.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would));
+          if (st) earlier = { san: m.san, stops: st.san };
+        }
+      } catch { earlier = null; }
+      if (earlier) out.push({ kind: 'prophylaxis-thread', seat: 'student', stops: now.san, would: now.would, earlierSan: earlier.san, earlierStops: earlier.stops, squares: now.squares });
+    }
+  }
   out.push(...roundFour({ i, before, after, mv, mover, mine, fenAfter, moverLines, playedLine, playedCost, playedCp, moverBefore, moverAfter, fullmoveNo }));
   return out;
 }
@@ -2335,6 +2362,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'win-objective': return [m.to, ...m.targets.map((u) => u.square)];
     case 'question-automatic': case 'autopilot': case 'convert-pawns': return [];
     case 'practical-stop': return m.squares;
+    case 'prophylaxis-thread': return m.squares;
     default: return null;
   }
 }

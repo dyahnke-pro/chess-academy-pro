@@ -4992,6 +4992,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         `${m.auto} is the move that comes first to mind, yet ${san} gains ${habitCpWords(m.gapCp)} more. Question each move instead of playing it automatically.`,
       ], stemKeyOf(key));
     }
+    case 'prophylaxis-thread':
+      return rotateStem([
+        `Your ${san} stops ${m.stops}, which ${m.would}. Earlier your ${m.earlierSan} stopped ${m.earlierStops}: this game you keep taking their ideas away before they come.`,
+        `Again you stop their idea before it comes: ${san} takes ${m.stops} away, which ${m.would}, as ${m.earlierSan} took ${m.earlierStops} away earlier.`,
+      ], stemKeyOf(key));
     case 'practical-stop':
       return rotateStem([
         `${m.mine ? 'Your' : 'Their'} ${san} is a plain move, but an unpleasant one to face: it stops ${m.stops}, which ${m.would}. The engine prefers ${m.best}, by ${habitCpWords(m.costCp)}.`,
