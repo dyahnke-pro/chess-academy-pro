@@ -1606,6 +1606,9 @@ function linePlans(w: LineWalk, read: WeighRead, root: ReadonlySet<string>): Arr
     const rest = w.moves.slice(at + 1).map(uciOf);
     const lines = rest.length ? [{ moves: rest, cp: read.mate === null ? read.evaluation : null, mate: read.mate }] : [];
     for (const p of planIdeas({ fen: w.boards[at + 1].fen(), prior: { fenBefore: w.boards[at].fen(), san: w.moves[at].san }, lines })) {
+      // A held chain is the reason for the board's development plan, a state
+      // of the structure — not a plan the try's line creates.
+      if (p.kind === 'chain-held') continue;
       const k = planKey(p);
       if (root.has(k) || seen.has(k)) continue;
       seen.add(k);
