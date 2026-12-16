@@ -13,3 +13,10 @@ describe('which rook', () => {
     expect(fs.some((f) => f.id === 'right-rook')).toBe(false);
   });
 });
+
+describe('a pawn behind the hit (mirror #50)', () => {
+  it('…Na5 hits the queen from a square the b6 pawn guards', () => {
+    const fs = computeMoveFundamentals('r4rk1/p1p2ppp/1pn1bq2/3p4/8/PQP2N2/5PPP/1R2RBK1 b - - 1 17', 'Na5', 'black');
+    expect(fs.find((f) => f.id === 'guarded-landing')?.led).toBe('lands on a5, where your pawn on b6 guards it: when their queen steps to a4, b4 or b5 it hits your knight but cannot take it');
+  });
+});

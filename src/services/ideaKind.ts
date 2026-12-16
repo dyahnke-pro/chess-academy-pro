@@ -53,6 +53,7 @@ export const FUNDAMENTAL_IDEA: Record<MoveFundamentalId, IdeaKind> = {
   'guards-two': 'guard',
   'guard-handover': 'guard',
   'right-rook': 'choice',
+  'guarded-landing': 'guard',
   'recapture-pinned': 'recapture',
   'x-ray': 'pressure',
   'mate-if-moves': 'mate',

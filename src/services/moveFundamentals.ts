@@ -20,7 +20,7 @@ import { Chess } from 'chess.js';
 import { namedSquares, squaresWithRole } from './squareRole';
 import { rotateStem } from '../utils/rotateStem';
 import { CENTRAL_SQUARES, CORE_CENTER, keyTargetSquares, kingZoneAmong, kingZoneClause, standingHoles } from './keySquares';
-import { andList, withArticle } from '../utils/andList';
+import { andList, orList, withArticle } from '../utils/andList';
 import type { Square } from 'chess.js';
 import { findXrays, landingIsSafe, legalSeeGainFor, seeReadsStanding, OPEN_FILE_REASON } from './positionReadingService';
 import { classifyPhase, isEndgameByMaterial } from './gamePhaseService';
@@ -61,6 +61,10 @@ export type MoveFundamentalId =
    *  could reach the same square, but sending it would leave this rook shut
    *  in with no move, while the rook left behind now keeps squares. */
   | 'right-rook'
+  /** A PAWN BEHIND THE HIT (mirror 1671V8LrEwk #50, …Na5 on a square the b6
+   *  pawn guards): the piece hits one worth more, and the squares it can run
+   *  to that hit back at the piece cannot take it — a pawn guards it. */
+  | 'guarded-landing'
   /** WHICH PIECE TAKES BACK (his "recapture with the knight: the bishop is
    *  pinned"): another piece of the mover's eyes the square but is pinned. */
   | 'recapture-pinned'
@@ -141,6 +145,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   'guards-two': null,
   'guard-handover': null,
   'right-rook': null,
+  'guarded-landing': null,
   'recapture-pinned': null,
   'x-ray': null,
   'mate-if-moves': null,
@@ -244,6 +249,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'guards-two': null,
   'guard-handover': null,
   'right-rook': null,
+  'guarded-landing': null,
   'recapture-pinned': null,
   'x-ray': null,
   'mate-if-moves': null,
@@ -1182,6 +1188,38 @@ export function computeMoveFundamentals(
     } catch { /* no read */ }
   }
 
+  // ── A PAWN BEHIND THE HIT (mirror 1671V8LrEwk #50, …Na5 hits the queen on
+  //    b3 from a square the b6 pawn guards): a quiet knight, bishop or rook
+  //    move hits a piece of theirs worth more, its landing square guarded by
+  //    a pawn of the mover's; two or more of the hit piece's safe moves go
+  //    to squares that hit back at it, and none of them can take it.
+  if ((mv.piece === 'n' || mv.piece === 'b' || mv.piece === 'r') && !mv.captured && !after.inCheck()) {
+    try {
+      const V: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+      const guard = after.attackers(mv.to as Square, mover).find((sq) => after.get(sq)?.type === 'p');
+      const asMover = (() => { const p2 = after.fen().split(' '); p2[1] = mover; p2[3] = '-'; try { return new Chess(p2.join(' ')); } catch { return null; } })();
+      const hit = guard && asMover ? asMover.moves({ verbose: true }).find((x) => x.from === mv.to && x.captured && x.captured !== 'k' && (V[x.captured] ?? 0) > (V[mv.piece] ?? 0)) : undefined;
+      if (guard && hit) {
+        const back = after.moves({ verbose: true }).filter((x) => x.from === hit.to && x.to !== mv.to).filter((x) => {
+          const c2 = new Chess(after.fen()); c2.move({ from: x.from, to: x.to, promotion: x.promotion });
+          return c2.attackers(mv.to as Square, enemy).includes(x.to as Square) && landingIsSafe(c2.fen(), x.to as Square);
+        }).map((x) => x.to).sort();
+        if (back.length >= 2 && back.length <= 4) {
+          const nm = (t: string): string => PIECE_NAME[t] ?? 'piece';
+          out.push({
+            id: 'guarded-landing',
+            weight: 48,
+            led: `lands on ${mv.to}, where your pawn on ${guard} guards it: when their ${nm(hit.captured as string)} steps to ${orList(back)} it hits your ${nm(mv.piece)} but cannot take it`,
+            selfContained: `puts your ${nm(mv.piece)} on ${mv.to}, guarded by your pawn on ${guard}, so their ${nm(hit.captured as string)} cannot take it from ${orList(back)}`,
+            imperative: `hit their ${nm(hit.captured as string)} from a square a pawn guards`,
+            pointer: `find the square from which your ${nm(mv.piece)} hits their ${nm(hit.captured as string)} and a pawn guards it`,
+            squares: [mv.to, guard, hit.to],
+          });
+        }
+      }
+    } catch { /* no read */ }
+  }
+
   // ── WHICH ROOK (mirror 1671V8LrEwk #62, …Rfe8 and not …Rae8): a quiet rook
   //    move to a square the other rook could also reach; had the other rook
   //    gone, this one would have no legal move left (shut in behind its own
@@ -2043,6 +2081,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   'guards-two': 'when two of your pieces are in danger, look for the one move that guards both',
   'guard-handover': 'a piece tied to a guard job does only half its work, and a pawn can take that job over',
   'right-rook': 'when either rook can take the file, send the one that would otherwise be shut in, and keep the other one free',
+  'guarded-landing': 'hit a big piece from a square a pawn guards, and its retreats that hit back cannot take',
   'recapture-pinned': 'before taking back, check which of your pieces is pinned — a pinned piece cannot take',
   'x-ray': 'a line through pieces is still a line: when they move, it opens',
   'mate-if-moves': 'a piece that blocks a mate is tied to its square: it cannot move',
@@ -2128,6 +2167,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   'guards-two': true,
   'guard-handover': false,
   'right-rook': false,
+  'guarded-landing': false,
   'recapture-pinned': true,
   'x-ray': true,
   'mate-if-moves': true,
@@ -2221,6 +2261,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   'guards-two': false,
   'guard-handover': true,
   'right-rook': true,
+  'guarded-landing': true,
   'recapture-pinned': false,
   'x-ray': false,
   'mate-if-moves': false,
@@ -2251,6 +2292,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   'guards-two': false,
   'guard-handover': false,
   'right-rook': false,
+  'guarded-landing': false,
   'recapture-pinned': false,
   'x-ray': false,
   'mate-if-moves': false,
