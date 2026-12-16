@@ -795,8 +795,8 @@
   },
   "21": {
    "ply": null,
-   "verdict": "wait-judge",
-   "note": "moved from set-aside 2026-12-16 (coordinator review, David: check the set-asides); mapped by the mapper; judge on the second run"
+   "verdict": "no-why",
+   "note": "said \"b5 is no mistake\"; the why (second guard on c4, queenside space) computed (moveJob, fundamental) but not said: key it"
   },
   "69": {
    "ply": 29,
@@ -825,8 +825,8 @@
   },
   "141": {
    "ply": null,
-   "verdict": "wait-judge",
-   "note": "moved from set-aside 2026-12-16 (coordinator review, David: check the set-asides); mapped by the mapper; judge on the second run"
+   "verdict": "whole",
+   "note": "said at ply 5: e5 a fully respected master line (11%), as good as the engine's Nc3"
   },
   "142": {
    "ply": 33,
@@ -835,8 +835,8 @@
   },
   "143": {
    "ply": null,
-   "verdict": "wait-judge",
-   "note": "moved from set-aside 2026-12-16 (coordinator review, David: check the set-asides); mapped by the mapper; judge on the second run"
+   "verdict": "missing",
+   "note": "computed at ply 35 (habitMoments \"see the whole line…\", lineTactics mate in 3), not said: key it"
   },
   "144": {
    "ply": null,
@@ -860,8 +860,8 @@
   },
   "155": {
    "ply": null,
-   "verdict": "wait-judge",
-   "note": "moved from set-aside 2026-12-16 (coordinator review, David: check the set-asides); mapped by the mapper; judge on the second run"
+   "verdict": "missing",
+   "note": "club share said only for the club top move; build 17"
   },
   "158": {
    "ply": 5,
