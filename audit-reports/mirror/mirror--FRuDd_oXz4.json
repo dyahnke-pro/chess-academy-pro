@@ -676,8 +676,15 @@
   },
   "51": {
    "ply": 25,
-   "verdict": "missing",
-   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them"
+   "verdict": "corrected",
+   "note": "his …f5 line (…f5 exf5 … g4 forks rook and knight): the coach never tries …f5 here — its tries come from the engine's top five, and …f5 is not among them [build 8a, probe-confirmed by builder; coordinator re-check owed]",
+   "was_verdict": "missing",
+   "coach": {
+    "ply": 25,
+    "computer": "tryLines",
+    "text": "…Nh5 makes room for …f5, which would hit your pawn on e4, but the engine's line never plays it: after …Nh5 g3 …Nf6 the knight is straight back on f6.",
+    "where": "line/probe"
+   }
   },
   "52": {
    "ply": 25,
@@ -2463,13 +2470,15 @@
   },
   "346": {
    "ply": 61,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": 61,
-    "computer": "habitMoments",
-    "text": "the straightforward Qc8+ comes with check, yet it gives up about a pawn next to Rxh6. Don't play a move only because it comes with tempo."
+    "computer": "tryLines",
+    "text": "Next to Rxh6, Qc8+ leaves your rook on g4 instead of h4: after Rxh6 …Rxe6 Rxh4 the rook on h4 hits their pawn on g4, which nothing guards, while after Qc8+ …Re8 Qxg4 …Qxg4 Rxg4 it hits nothing loose.",
+    "where": "ply 61"
    },
-   "note": "which square the rook ends on (g4 against h4) is not compared"
+   "note": "which square the rook ends on (g4 against h4) is not compared [build 8a, probe-confirmed by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "148": {
    "ply": 63,
@@ -3088,13 +3097,15 @@
   },
   "232": {
    "ply": null,
-   "verdict": "no-why",
+   "verdict": "whole",
    "coach": {
     "ply": null,
-    "computer": "tryLines(probe)",
-    "text": "If …Ng4+ hxg4 …Qxe4, they win back your bishop on e4."
+    "computer": "tryLines",
+    "text": "If …Ng4+ hxg4 …Qxe4, they win back your bishop on e4. Your queen on h5 is out of play there: it hits nothing loose of theirs, and every square it can safely reach is on the g- or h-file.",
+    "where": "line/probe"
    },
-   "note": "strict pass: the bishop is won; your queen left out of play is not said"
+   "note": "strict pass: the bishop is won; your queen left out of play is not said [build 8a, probe-confirmed by builder; coordinator re-check owed]",
+   "was_verdict": "no-why"
   },
   "233": {
    "ply": null,
