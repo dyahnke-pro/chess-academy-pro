@@ -1,1 +1,2 @@
 12:32 #50 cause: attacked-not-threat dropped the guards of every unit after the first ('the same goes for') | FIXED | habitMoments.roundFour attacked-not-threat (+guards) | Your pawn on e5 is safe too: their knight on c6 hits it, but your pawn on d4 and knight on f3 guard it.
+12:34 #136 cause: castlingTakenAway named only the newly covered wing, not the other wing the same piece also covers | FIXED | castlingTakenAway (also) | Your queen now sees c8 and g8, so they can't castle on either side while it stays there.
