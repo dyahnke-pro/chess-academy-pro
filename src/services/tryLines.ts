@@ -30,6 +30,7 @@ import type { CandidateWhy } from './coachFact';
 import type { WeighRead } from './weighedMoves';
 import { planIdeas, planIdeaSquares, type PlanIdea } from './planIdeas';
 import { openingAtPosition } from './openingPositions';
+import { isOnHomeSquare } from './development';
 import { recaptureDamage } from './tradeQuality';
 import { noPawnCanChallenge } from './outpost';
 import { pieceSafeSquares } from './queenNet';
@@ -76,7 +77,12 @@ export type TryClaim =
   | { kind: 'stuck'; unit: TryUnit; safe: number }
   /** A move of the line hits two units at once; `guard`: the next move of the
    *  other side that guards them both. */
-  | { kind: 'double-hit'; by: string; targets: TryUnit[]; guard: string | null }
+  | { kind: 'double-hit'; by: string; targets: TryUnit[]; guard: string | null;
+    /** THE FORK TRICK (video 4, …Nxe4 Nxe4 …d5): the line opens with a
+     *  capture, the piece is taken back on that square, and a pawn then hits
+     *  the recapturer and another unit at once. `square`: where the trick
+     *  takes; `other`: the second unit the pawn hits. Null otherwise. */
+    trick: { square: Square; other: TryUnit } | null }
   /** The try takes a piece off the line of a pin (standing, or the one a
    *  move of theirs would make next). */
   | { kind: 'unpin'; pinned: TryUnit; pinner: TryUnit | null; threat: string | null }
@@ -92,7 +98,11 @@ export type TryClaim =
   /** The try clears the last piece between the king and a rook. */
   | { kind: 'clears-castle' }
   /** In the line the piece goes on to `to`, where it hits `hits`. */
-  | { kind: 'route'; piece: PieceSymbol; to: Square; hits: TryUnit[]; frees: TryUnit | null; eyes: Square[]; atKing: boolean }
+  | { kind: 'route'; piece: PieceSymbol; to: Square; hits: TryUnit[]; frees: TryUnit | null; eyes: Square[]; atKing: boolean;
+    /** The try is a pawn that hit this piece, and the line's reply steps it
+     *  to `to`: the try itself drove it there (video 4, …b6 driving the
+     *  knight on c5 to d3, where it eyes e5). */
+    driven: boolean }
   /** What the try itself hits; `discovered`: a unit of theirs a piece of the
    *  mover's hits once the try clears its line. */
   | { kind: 'hits'; targets: TryUnit[]; discovered: { by: TryUnit; target: TryUnit } | null; pins: TryUnit[]; frees: TryUnit | null; /** the try is a pawn capture: the unit it took */ took?: TryUnit }
@@ -153,7 +163,11 @@ export type TryClaim =
      *  the same read, so "the engine's own choice" would outrun the read
      *  (mirror 6si #3: Qxd4 −9 beside Nxd4 −13 at depth 12; Nbd2 leads at 18).
      *  Null otherwise. */
-    tiedWith: string | null }
+    tiedWith: string | null;
+    /** The try takes a knight or bishop off its starting square without
+     *  capturing: the job that makes a sound move sound (video 4, …Bf5 "the
+     *  engine's choice" said with what it does). Null otherwise. */
+    develops: TryUnit | null }
   /** THE BEST MOVE STANDS ALONE (mirror -FRuDd_oXz4 #291, his "the correct move
    *  is e5"): the try is the engine's first choice and the second-ranked read is
    *  a real point (100 cp) or more behind. Read off the two reads; nothing
@@ -992,7 +1006,15 @@ function doubleHitRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number
       const nb = w.boards[j + 1];
       if (t.every((u) => nb.get(u.square)?.color === g.color && nb.attackers(u.square, g.color).includes(g.to))) guard = dotted(g.san, g.color);
     }
-    return { claim: { kind: 'double-hit', by: dotted(m.san, m.color), targets: t.slice(0, 2), guard }, at: i };
+    const m0 = w.moves[0]; const m1 = w.moves[1];
+    const two = t.slice(0, 2);
+    const otherUnit = two.find((u) => u.square !== m0?.to) ?? null;
+    // The capture on the square the pawn then hits: the line's own opening
+    // capture taken back there (…Nxe4 Nxe4 …d5), or the line opening on that
+    // recapture (Nxe4 …d5).
+    const capSq = i === 2 && m0?.captured && m1?.captured && m1.to === m0.to ? m0.to : i === 1 && m0?.captured && m0.color !== m.color ? m0.to : null;
+    const trick = m.piece === 'p' && capSq && two.some((u) => u.square === capSq) && otherUnit ? { square: capSq, other: otherUnit } : null;
+    return { claim: { kind: 'double-hit', by: dotted(m.san, m.color), targets: two, guard, trick }, at: i };
   }
   return null;
 }
@@ -1184,7 +1206,8 @@ function routeRead(w: LineWalk): Array<{ claim: TryClaim; at: number }> {
       const na = after.moves({ square: u.square, verbose: true }).length;
       if (na >= nb + 2 && after.moves({ square: u.square, verbose: true }).some((x) => x.to === m.from)) { frees = u; break; }
     }
-    out.push({ claim: { kind: 'route', piece: m.piece, to: m.to, hits, frees, eyes: holes, atKing }, at: i });
+    const driven = i === 1 && first.piece === 'p' && m.color !== first.color && w.boards[1].attackers(m.from, first.color).includes(first.to);
+    out.push({ claim: { kind: 'route', piece: m.piece, to: m.to, hits, frees, eyes: holes, atKing, driven }, at: i });
   }
   return out;
 }
@@ -2731,7 +2754,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       const rival = isBest && band === 'best' && ranked.length >= 2 && best.mate === null && ranked[1].mate === null
         && !best.ownBoard && !ranked[1].ownBoard
         && seatCp(best, mover) - seatCp(ranked[1], mover) <= TRY_EQUAL_CP ? legal.get(ranked[1].moves[0]) ?? null : null;
-      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), tiedWith: rival ? dotted(rival.san, mover) : null }, null, 0, read);
+      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), tiedWith: rival ? dotted(rival.san, mover) : null, develops: !m.captured && (m.piece === 'n' || m.piece === 'b') && isOnHomeSquare(m.piece, m.color, m.from) ? { piece: m.piece, color: m.color, square: m.to } : null }, null, 0, read);
       // A SOUND MOVE THAT ACCEPTS A WEAKNESS (6si_sctYAS0#110, "…f6 holds with exact play,
       // but e6 becomes a target"): the try's own target sentence carries its verdict.
       if (shift && shift.claim.kind === 'plan' && shift.claim.idea.kind === 'target-shift' && (band === 'best' || band === 'close' || band === 'playable' || band === 'viable')) shift.claim.idea.sound = true;

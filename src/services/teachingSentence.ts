@@ -2963,7 +2963,7 @@ export function renderStandingColour(d: { tier: 'crushing' | 'driver' | 'pleasan
 
 /** The move's grade. `subject` names the move ("Nc6", "Your move"), `owner`
  *  says whose pieces ("your" / "their"). */
-export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | 'odd' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean; turning?: { before: 'level' | 'better'; now: 'level' | 'slightly' | 'clearly' | 'decisive' } | null }, subject: string, owner: 'your' | 'their', key: string): string {
+export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | 'centre-grab' | 'castle' | 'odd' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean; turning?: { before: 'level' | 'better'; now: 'level' | 'slightly' | 'clearly' | 'decisive' } | null }, subject: string, owner: 'your' | 'their', key: string): string {
   const k = stemKeyOf(key);
   const piece = PIECE_WORD[v.piece] ?? 'piece';
   // WHERE THE GAME TURNED: the error that took a level (or better) board to a
@@ -2995,7 +2995,7 @@ export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest'
     case 'better-recapture': return `Both ways of taking back on ${v.square} hold, but ${v.bestSan} was the slightly better recapture.`;
     case 'clear-best': {
       const next = v.runnerUp && v.gapWords ? ` The next best, ${v.runnerUp.san}, gives up ${v.gapWords}.` : '';
-      const what = v.nature === 'retreat' ? 'goes backwards' : v.nature === 'again' ? `moves ${owner} ${piece} again after the pawn kicked it` : v.nature === 'develop' ? `brings out ${owner} ${piece}` : v.nature === 'grab' ? 'takes the pawn' : v.nature === 'castle' ? 'castles, the natural move,' : null;
+      const what = v.nature === 'retreat' ? 'goes backwards' : v.nature === 'again' ? `moves ${owner} ${piece} again after the pawn kicked it` : v.nature === 'develop' ? `brings out ${owner} ${piece}` : v.nature === 'grab' ? 'takes the pawn' : v.nature === 'centre-grab' ? `takes ${owner === 'your' ? 'their' : 'your'} pawn on ${v.square ?? ''} and breaks up ${owner === 'your' ? 'their' : 'your'} pawn centre` : v.nature === 'castle' ? 'castles, the natural move,' : null;
       return what ? `${subject} ${what}, and it is clearly the best move here.${next}` : `${subject} is clearly the best move here.${next}`;
     }
     case 'good':
@@ -3003,6 +3003,7 @@ export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest'
       if (v.nature === 'again') return `${subject} moves ${owner} ${piece} again after the pawn kicked it, and here that costs nothing: a lost move matters little when nothing can punish it.`;
       if (v.nature === 'develop') return `${subject} brings out ${owner} ${piece}, and it is the natural, best move here.`;
       if (v.nature === 'castle') return `Castling is the natural move here: ${subject} gets ${owner} king safe.`;
+      if (v.nature === 'centre-grab') return `${subject} takes ${owner === 'your' ? 'their' : 'your'} pawn on ${v.square ?? ''} and breaks up ${owner === 'your' ? 'their' : 'your'} two-pawn centre, and it costs nothing.`;
       if (v.nature === 'grab') return rotateStem([`${subject} takes the pawn, and the grab is sound: it costs nothing.`, `${subject} grabs a pawn, and it holds.`], k);
       if (v.nature === 'odd') return rotateStem([`${subject} may look odd, but nothing is wrong with it: it is as good as the engine's best here.`, `${subject} is a perfectly good move here, whatever it looks like: it costs nothing.`], k);
       return `${subject} is a good move.`;
@@ -3321,9 +3322,9 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'practical-move': {
       const w = (ds: StepDoes[]): string[] => ds.map((d) => stepDoesWords(d, your, their)).filter((x): x is string => !!x);
       const what = [...(w(p.does).length ? [`${p.move} ${andList(w(p.does))}`] : [p.move]), ...(p.then && w(p.then.does).length ? [`then ${p.then.move} ${andList(w(p.then.does))}`] : [])].join(', ');
-      if (p.costCp < 15) return `${openSentence(what)}: as good as the engine's ${p.best}.`;
+      if (p.costCp < 15) return `${openSentence(what)}: as good as the engine's ${p.best}${p.loosens ? `, and worth the small loosening in front of ${your} king on ${p.loosens}` : ''}.`;
       const price = p.costCp < 30 ? 'a little better' : 'about half a pawn better';
-      return `${openSentence(what)}: a fair plan. The engine prefers ${p.best}, ${price}.`;
+      return `${openSentence(what)}: a fair plan${p.loosens ? `, worth the small loosening in front of ${your} king on ${p.loosens}` : ''}. The engine prefers ${p.best}, ${price}.`;
     }
     case 'keep-pressure':
       return mine
@@ -3622,7 +3623,7 @@ export function renderWhyNot(d: WhyNotData): string {
       first = r.pinBlock
         ? `${d.name} pins ${opp} ${r.target} on ${r.targetSq} to ${opp} king, but that is no threat: the ${r.guard} on ${r.guardSq} guards it, and ${r.pinBlock} can step in to block the pin`
         : d.played
-        ? `${d.name} hits ${opp} ${r.target} on ${r.targetSq}, but it is guarded: the ${r.guard} on ${r.guardSq} covers it`
+        ? `${d.name} hits ${opp} ${r.target} on ${r.targetSq}, but it is guarded: the ${r.guard} on ${r.guardSq} covers it${r.forward.length ? `. ${opp === 'your' ? 'Your' : 'Their'} ${r.target} can also step to ${orList(r.forward)} and stay just as far up the board` : ''}`
         : `${d.name} lines up on ${opp} ${r.target} on ${r.targetSq}, but that is no threat: the ${r.guard} on ${r.guardSq} guards it`;
       break;
     case 'can-wait': {
@@ -4081,6 +4082,9 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
 // 2026-12-06). Relation `try`: always "if …" / "after …", the path from the
 // board on screen. ─────────────
 
+/** A try this far below the engine's best (cp) that drives their piece to a
+ *  better square is said to help them. */
+const TRY_HELPS_CP = 40;
 const TRY_PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 function tryUnit(u: TryUnit, student: 'w' | 'b'): string {
   return `${u.color === student ? 'your' : 'their'} ${TRY_PIECE[u.piece]} on ${u.square}`;
@@ -4117,7 +4121,7 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
   switch (t.claim.band) {
     case 'best': return t.claim.tiedWith
       ? `${t.name} is one of the engine's top moves here, with ${t.claim.tiedWith} just as good${tail}.`
-      : `${t.name} is the engine's own choice here${tail}.`;
+      : `${t.name} is the engine's own choice here${t.claim.develops ? `: it develops ${tryUnit(t.claim.develops, student).replace(/ on [a-h][1-8]$/, '')} to ${t.claim.develops.square}` : ''}${tail}.`;
     case 'close': return `${t.name} is about as good as ${t.bestName}${tail}.`;
     case 'playable': return `${t.name} is playable, a little below ${t.bestName}${tail}.`;
     case 'viable': return `${t.name} is a viable alternative to ${t.bestName}: a little less${tail}.`;
@@ -4212,7 +4216,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const targets = c.targets.map((u) => `${u.square}`).join(' and ');
       const owner = c.targets[0].color === student ? 'your' : 'their';
       const first = t.path.length > 1 ? `If ${t.path.slice(0, -1).join(' ')}, ${c.by} hits ${owner} units on ${targets} at once` : `${c.by} would hit ${owner} units on ${targets} at once`;
-      return c.guard ? `${first}. ${c.guard} guards both.` : `${first}.`;
+      // THE FORK TRICK, named as the pattern to look for next time.
+      const trick = c.trick && !c.guard
+        ? ` That is the fork trick to look for: when one push of ${owner === 'their' ? 'your' : 'their'} pawn would hit both ${owner} ${TRY_PIECE[c.trick.other.piece]} on ${c.trick.other.square} and the ${c.trick.square} square, a capture on ${c.trick.square} can be met by that fork.`
+        : '';
+      return c.guard ? `${first}. ${c.guard} guards both.` : `${first}.${trick}`;
     }
     case 'unpin': return c.threat
       ? `${t.name} takes the ${TRY_PIECE[t.piece]} off the line, so ${c.threat} would no longer pin ${tryUnit(c.pinned, student)}.`
@@ -4225,6 +4233,14 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'route': {
       const what = [c.hits.length ? `hits ${andList(c.hits.map((h) => tryUnit(h, student)))}` : '', c.atKing ? `stands next to ${t.mover === student ? 'their' : 'your'} king's file` : '', c.eyes.length ? `eyes ${andList(c.eyes)}, ${c.eyes.length > 1 ? 'holes' : 'a hole'} no pawn can cover` : ''].filter(Boolean).join(' and ');
       const free = c.frees ? ` Moving it also frees ${tryUnit(c.frees, student)}.` : '';
+      // THE TRY DROVE IT THERE: a pawn kick whose answer lands the piece on a
+      // better-placed square; said as help when the engine rates the try a
+      // real step below its best.
+      if (c.driven && t.path.length === 2) {
+        const whose = t.mover === student ? 'their' : 'your';
+        const helps = t.costCp >= TRY_HELPS_CP ? ` helps ${t.mover === student ? 'them' : 'you'}: it` : '';
+        return `${t.name}${helps} drives ${whose} ${TRY_PIECE[c.piece]} to ${c.to}, where it ${what}.${free}`;
+      }
       return `${lead}, the ${TRY_PIECE[c.piece]} is on ${c.to}, where it ${what}.${free}`;
     }
     case 'hits': {

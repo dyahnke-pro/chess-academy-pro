@@ -104,7 +104,11 @@ export type PlanIdea =
   | { kind: 'develop-lag'; side: Color; home: string[]; rooksApart: boolean; kingHome: boolean; lead: number }
   | { kind: 'ending-plan'; side: Color; king: string | null; rooks: Array<{ move: string; file: string; open: boolean }>; pieceUp?: 'n' | 'b' | 'r' | 'piece' }
   | { kind: 'regain-later'; side: Color; pawn: string; capture: string; hit: number; guarded: number; prep: string[] }
-  | { kind: 'practical-move'; side: Color; move: string; does: StepDoes[]; then: PlanStep | null; best: string; costCp: number }
+  | { kind: 'practical-move'; side: Color; move: string; does: StepDoes[]; then: PlanStep | null; best: string; costCp: number;
+    /** The move is a pawn step in front of the mover's own king on its back
+     *  rank (video 4, …h6 with the king on g8): the loosening is part of the
+     *  price. The king's square, or null. */
+    loosens: string | null }
   | { kind: 'best-retreat'; side: Color; move: string; piece: string; from: string; next: string | null; nextCost: number | null }
   | { kind: 'develop-race'; side: Color; need: number; theirNeed: number; strike: string; does: StepDoes[] }
   | { kind: 'split-majorities'; side: Color; wing: 'queenside' | 'centre'; count: number; against: number; theirCount: number; theirAgainst: number }
@@ -2221,7 +2225,11 @@ function practicalMove(prior: { fenBefore: string; san: string }, fen: string, l
     if (then) break;
   }
   if (does.length === 0 && !then) return null;
-  return { kind: 'practical-move', side, move: prior.san, does, then, best: best.san, costCp: cost };
+  const king = b.board().flat().find((x) => x && x.type === 'k' && x.color === side)?.square ?? null;
+  const backRank = side === 'w' ? '1' : '8';
+  const relFrom = side === 'w' ? Number(m.from[1]) : 9 - Number(m.from[1]);
+  const loosens = m.piece === 'p' && king && king[1] === backRank && 'abcgh'.includes(king[0]) && Math.abs(m.from.charCodeAt(0) - king.charCodeAt(0)) <= 1 && relFrom <= 3 ? king : null;
+  return { kind: 'practical-move', side, move: prior.san, does, then, best: best.san, costCp: cost, loosens };
 }
 
 // ── best-retreat ───────────────────────────────────────────────────────────
