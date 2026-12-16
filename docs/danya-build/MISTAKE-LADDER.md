@@ -1,5 +1,7 @@
 # The mistake ladder — how the coach answers a mistake (David 2026-12-16)
 
+**PARKED** (David 2026-12-16 1:36 PM CT): nothing here is built until the coach's voice is locked. Voice training is the focus.
+
 David, 1:28–1:35 PM CT: "I want the coach to guide the user to finding the right answer by saying what the better move does and how to find it … we need a coach, not a robot … use the words we are training into the coach to guide the user to the right answer and to help them read the board properly." → "The why is the most important thing to say." → "Sharpen by adding also what your opponent's move does, not just yours." → "Write it up."
 
 ## The idea
