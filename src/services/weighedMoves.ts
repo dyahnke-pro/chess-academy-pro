@@ -40,7 +40,7 @@ import { legalSeeGainFor, bestCaptureGainFor } from './positionReadingService';
 import { exchangeEnd } from './material';
 import { describeStructure, newPawnWeaknesses } from './boardStructure';
 import { lineProof, type Proof } from './proof';
-import { seatCp, expectedScore } from './winChance';
+import { seatCp, expectedScore, decidesAlike } from './winChance';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { markSaysMate, dotted } from '../utils/sanMark';
 import { pieceRef } from './pieceRef';
@@ -959,6 +959,11 @@ export function standingRefutations(args: {
     // "leads nowhere" well before it costs a pawn (his Qc5 at −0.85, "leads
     // nowhere after …Qd7!") — the result still has to change.
     if (cost < (plan ? PLAN_TRY_COST_CP : ACHIEVES_NOTHING_CP)) { drop('small-cost'); continue; }
+    // BOTH DECIDE THE GAME ALIKE (David 2026-12-16, the rule the try lines'
+    // "decides the game as surely" already reads): a swing inside a won game
+    // that does not change the result is not a cost, so the try gives back
+    // nothing to refute.
+    if (decidesAlike(bestCp, tryCp)) { drop('same-result'); continue; }
     // THE RESULT HOLDS, BUT THE TRY ACHIEVES NOTHING (his ?! moves: of 240
     // refuted tries, ~37 cost half a pawn to a pawn and keep the band): said
     // as giving back part of the edge, with its reason like any other. The

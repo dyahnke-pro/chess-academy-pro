@@ -4100,6 +4100,8 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
 }
 
 /** One try fact as a sentence, from the student's seat. */
+/** A read this far below level (mover's cp) leaves the mover clearly worse: material the mover wins in it is not the result. */
+const LOSING_LINE_CP = 120;
 /** The win of a try line, worded (the `wins` claim; the offside queen is added by the caller). */
 function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student: 'w' | 'b', line: string, stem: number): string {
       const who = tryWho(c.gainer, student);
@@ -4118,6 +4120,14 @@ function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student
       // 2 pawns' worth up" with the knight on a1 trapped, the engine level.)
       if (c.back && c.stillBehind !== undefined) return `If ${line}, ${who} win back ${what}, but that does not level the material: when the line settles ${who} are still ${c.stillBehind === -1 ? 'a pawn' : `${-c.stillBehind} pawns' worth`} down.${verdict}`;
       if (c.back) return `If ${line}, ${who} win back ${what}.${verdict}`;
+      // MATERIAL INSIDE A LOSING LINE (6si probe …O-O: "they win your bishop
+      // on h7 and come out 2 pawns' worth up", the engine +3.5 the other way):
+      // the mover's own gain on a read that leaves the mover clearly worse is
+      // not the line's result — the line goes on, and the standing is said.
+      if (c.gainer === t.mover && t.costCp >= 60 && c.moverCp !== undefined && c.moverCp <= -LOSING_LINE_CP) {
+        const other = tryWho(t.mover === 'w' ? 'b' : 'w', student);
+        return `If ${line}, ${who} win ${what}, but the line is not over: the engine has ${other} ${c.moverCp <= -300 ? 'winning' : 'clearly better'} after ${t.name}, and prefers ${t.bestName}.`;
+      }
       const up = c.net === 1 ? 'a pawn' : `${c.net} pawns' worth`;
       if (!c.named) return `If ${line}, ${who} come out ${up} up.${verdict}`;
       if (c.net < worth) return `If ${line}, ${who} win ${what} and come out ${up} up.${verdict}`;
@@ -4269,7 +4279,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'gambit': {
       const mine = t.mover === student;
       const head = `${t.name} develops instead of taking back on ${c.pawn.square}: the line leaves ${mine ? 'you' : 'them'} a pawn down for quicker development, and the engine still has the game about level.`;
-      return c.recapture ? `${head} ${c.recapture} takes the pawn back at once and gives up that idea; the engine rates it the best move.` : head;
+      return c.recapture ? `${head} ${c.recapture} takes the pawn back at once and gives up that idea; ${c.rival ? `the engine rates it about as good as ${c.rival}` : 'the engine rates it the best move'}.` : head;
     }
     case 'castle-waits': return `${t.name} keeps ${t.mover === student ? 'your' : 'their'} king in the centre for now: castling would still run into ${c.shot}.`;
     case 'fork-answered': return c.blockGuards
@@ -4552,7 +4562,11 @@ export function renderDecisiveThreat(d: { mine: boolean; threat: string; target:
   const what = `winning the ${SQ_PIECE[d.captured]} on ${d.target}`;
   const result = d.mateIn !== null ? `ends in mate in ${countWord(d.mateIn)}` : `leaves ${d.mine ? 'you' : 'them'} over ${pawnsWord(d.edgePawns)} up`;
   const desp = d.desperado ? ` It is a desperado: the ${SQ_PIECE[d.desperado.piece]} was attacked anyway, so it takes something first, and if ${d.mine ? 'they' : 'you'} take it back with ${d.desperado.recapture}, ${d.threat} still comes.` : '';
-  return `${subject} threatens ${d.threat}, and ${what} is not just material: the engine's line after it ${result}.${desp}`;
+  // The number is the PASS read's (`decisiveThreat`: the board where they let
+  // the threat land), so the line is anchored there — "the engine's line after
+  // it" read as the line after the move itself, which the engine has much
+  // lower once they answer (6si ply 27: Re1 +2.6 at depth 18, +5.3 if they pass).
+  return `${subject} threatens ${d.threat}, and ${what} is not just material: if ${d.mine ? 'they let' : 'you let'} it happen, the engine's line after ${d.threat} ${result}.${desp}`;
 }
 
 /** Several units hit the other side's pawns on one wing. */
@@ -5917,7 +5931,16 @@ export function renderDropShift(x: DropShift, student: 'w' | 'b'): string[] {
   for (const d of x.made) {
     const own = d.mover === 'w' ? '' : '…';
     const oth = d.mover === 'w' ? '…' : '';
-    out.push(closeSentence(`${mv} leaves ${unitWords(d.lost, student)} without a guard, so ${own}${d.lever} wins it: if ${oth}${d.defence}, ${own}${d.capture}, and taking back with ${oth}${d.takeBack} leaves it to ${own}${d.drop}`));
+    // What the move did: took the piece's last guard, or (the piece already
+    // loose) gave the lever its target. And what the lever does: wins the
+    // piece, or — when the pawn it hits can step past — wins it only if they
+    // defend with the pawn (the line said as an "if", never as a win).
+    const unit = unitWords(d.lost, student);
+    const line = (it: string): string => `if ${oth}${d.defence}, ${own}${d.capture}, and taking back with ${oth}${d.takeBack} leaves ${it} to ${own}${d.drop}`;
+    const text = d.wasLoose
+      ? (d.escapes ? `${mv} gives ${own}${d.lever} a target: ${line(unit)}` : `${mv} gives ${own}${d.lever} a target, and ${own}${d.lever} wins ${unit}: ${line('it')}`)
+      : (d.escapes ? `${mv} leaves ${unit} without a guard: ${line('it')}` : `${mv} leaves ${unit} without a guard, so ${own}${d.lever} wins it: ${line('it')}`);
+    out.push(closeSentence(text));
   }
   for (const d of x.closed) {
     const own = d.mover === 'w' ? '' : '…';

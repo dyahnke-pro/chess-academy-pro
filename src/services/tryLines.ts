@@ -22,7 +22,7 @@ import { sideMaterial } from './pieceValues';
 import { leadUpWords } from './exchangeLedger';
 import { mateThreatsAgainst, checkThenMateAgainst } from './threatOut';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
-import { seatCp, wcGap } from './winChance';
+import { seatCp, decidesAlike } from './winChance';
 import { legalSeeGainFor, pressureCount, asIfToMove } from './positionReadingService';
 import { weighedPicks, pawnLooseReason } from './whyNotMove';
 import { namedMovePrice } from './namedMovePrice';
@@ -316,7 +316,7 @@ export type TryClaim =
    *  piece instead, the line leaves the mover a pawn down, and the engine
    *  still has the game level (`moverCp` within half a pawn): a gambit.
    *  `recapture`: the taking-back move the engine rates best, said beside. */
-  | { kind: 'gambit'; pawn: TryUnit; recapture: string | null }
+  | { kind: 'gambit'; pawn: TryUnit; recapture: string | null; /** a move the read has within `TRY_EQUAL_CP` of the recapture: then the recapture is not "the best move", only as good as it */ rival: string | null }
   | { kind: 'fork-answered'; check: string; piece: TryUnit; reply: string;
     /** The reply steps between the checker and the king and itself guards
      *  the piece. */
@@ -1799,7 +1799,7 @@ function forkAnsweredRead(fen: string, m: Move): TryClaim | null {
  *  it now, the try is a quiet developing move (a knight or bishop off its home
  *  rank), the try's line never wins the pawn back (the mover ends a pawn
  *  down on material), and the engine keeps the game level for the mover. */
-function gambitRead(fen: string, m: Move, w: LineWalk, moverCp: number, best: WeighRead, legal: Map<string, Move>): TryClaim | null {
+function gambitRead(fen: string, m: Move, w: LineWalk, moverCp: number, best: WeighRead, legal: Map<string, Move>, reads: readonly WeighRead[]): TryClaim | null {
   if (m.captured || !'nb'.includes(m.piece) || m.from[1] !== (m.color === 'w' ? '1' : '8')) return null;
   if (Math.abs(moverCp) > 50) return null;
   const b = boardOf(fen);
@@ -1813,7 +1813,16 @@ function gambitRead(fen: string, m: Move, w: LineWalk, moverCp: number, best: We
   if (bal(fen) > -1 || bal(end.fen()) > bal(fen)) return null;
   const bm = legal.get(best.moves[0]);
   const recapture = bm && bm.to === sq && bm.captured ? dotted(bm.san, m.color) : null;
-  return { kind: 'gambit', pawn: { piece: 'p', square: sq, color: them }, recapture };
+  // "THE BEST MOVE" ONLY WHEN THE READ CAN CARRY IT (mirror 6si line boards,
+  // …cxd4: Qxd4 −0.09 beside Nxd4 −0.13 at depth 12, and Nxd4 on top at
+  // depth 18): a lead inside the equal bar is no ranking, so the recapture is
+  // said as good as the move next to it, never as the best. (The try itself
+  // is not that move: it is weighed in its own sentence.)
+  const bestCp = seatCp(best, m.color);
+  const next = recapture ? reads.filter((r) => r !== best && r.moves[0] && r.moves[0] !== `${m.from}${m.to}${m.promotion ?? ''}` && bestCp - seatCp(r, m.color) < TRY_EQUAL_CP)
+    .sort((a, z) => seatCp(z, m.color) - seatCp(a, m.color))[0] : undefined;
+  const nm = next ? legal.get(next.moves[0]) : undefined;
+  return { kind: 'gambit', pawn: { piece: 'p', square: sq, color: them }, recapture, rival: nm ? dotted(nm.san, m.color) : null };
 }
 
 /** Castling among the reads is a mistake (a pawn or more) and the engine's
@@ -2095,12 +2104,6 @@ function pushFreesRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 /** `sameStanding`: the try leaves the mover ahead in the same standing as
  *  the best does (both clearly better, both winning): then a try below the
  *  playable bar is still viable (his "Qxh7 was a viable alternative"). */
-/** The expected-score gap (`winChance.wcGap`) under which two winning moves
- *  are one standing: +7.4 against a mate (a bench read of QJ3YfBMrVls#45's
- *  Nf5) is ~0.06, +3.5 against +20 ~0.2, +5 against a mate ~0.14. */
-const DECIDED_GAP = 0.07;
-/** Both moves leave the mover winning by the standing ladder's own bar. */
-const DECIDED_FLOOR_CP = 300;
 function verdictBand(cost: number, isBest: boolean, sameStanding = false, decided = false): 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad' {
   if (isBest) return 'best';
   // BOTH MOVES DECIDE THE GAME (OMpuTbOzyoc#158, "the move to play is Nf6"):
@@ -2556,7 +2559,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
-    if (cost < 60) { const gb = gambitRead(args.fen, m, w, seatCp(read, mover), best, legal); if (gb) push(m, gb, null, 0, read); }
+    if (cost < 60) { const gb = gambitRead(args.fen, m, w, seatCp(read, mover), best, legal, uniq); if (gb) push(m, gb, null, 0, read); }
     if (cost < 60 && castleShot && m.piece !== 'k' && !m.flags.includes('k') && !m.flags.includes('q') && castleShotStands(args.fen, m, castleShot)) push(m, { kind: 'castle-waits', castle: castleShot.castle, shot: castleShot.shot }, null, 0, read);
     if (!isBest && cost >= 100 && m.piece === 'p' && !m.captured) {
       const dh = dropsHitRead(args.fen, m, best);
@@ -2581,7 +2584,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     // try the price pool does not hold is weighed too.
     const tryCp = seatCp(read, mover);
     const bestCp = seatCp(best, mover);
-    const decided = tryCp >= DECIDED_FLOOR_CP && bestCp >= DECIDED_FLOOR_CP && wcGap(bestCp, tryCp) < DECIDED_GAP;
+    const decided = decidesAlike(bestCp, tryCp);
     const sameStanding = decided || (!!ts && !!bs && ts.ahead && bs.ahead && ts.band === bs.band && ts.band !== 'level');
     if (own.length || lineFacts.length || cost < PLAYABLE_CP) {
       // THE WHY OF A BAD TRY starts with its answer: the engine's reply in the
