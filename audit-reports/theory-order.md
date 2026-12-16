@@ -11,10 +11,10 @@ Facts per video come from disk: gold list `wt-b1/data/danya-gold-<bench>/<id>.js
 | readiness | video | training # | playlist # | bench | ideas (gold) | game record | frame reads | map | what is missing to map / mirror it |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | -FRuDd_oXz4 (Four Knights) | 1 | 58 | r3 | 373 | 1 game, 85 plies (chess.com 79776002825) | 38 | yes, older method (2026-12-15: 302 mapped / 68 set aside / 3 unmapped in map--FRuDd_oXz4.json; MIRROR-ORDER says 372/373, #195 open) | the locked video, mirror in progress. Bring the map to the current method (screenConfirmed, what-ifs, board.game, engine d18) and close the open idea(s) |
-| 2 | 358seoKegqA (Scandinavian) | 2 | 53 | r4 | 357 (+1 added) | 1 game, 136 plies (76621176643) | 26 | **current method, done today (map6)**: 260 mapped / 98 set aside / 0 unmapped | ready to mirror |
+| 2 | 358seoKegqA (Scandinavian) | 2 | 53 | r4 | 357 (+1 added) | 1 game, 136 plies (76621176643) | 26 | **current method (map6)**: 280 mapped / 78 set aside / 0 unmapped (after the 2026-12-16 verdict ruling) | ready to mirror |
 | 3 | 6si_sctYAS0 (French Advance) | 3 | 9 | r1 | 166 gold + 3 added (169 in the map); a transcript gold list also exists | 1 game, 39 plies (frame-read game, no chess.com id) | 82 | yes on danya-map3 (154 / 15 / 0, 132 screen-confirmed), but without board.game, what-if pass or full d18 notes | upgrade to the current method (as done for 358seoKegqA today, about an hour); then mirror |
-| 4 | J4WzTSR3hmo (French, Nimzowitsch) | 5 | 1 | r5 | 172 | 1 game, 71 plies (61454432179) | 23 | none | a full map (gold list and game record are on disk; nothing else missing) |
-| 5 | PmStO-m1Eu4 (Sicilian, the exchange) | 4 | 63 | r8 | 391 | 1 game, 78 plies (82021884419) | 20 | none | a full map; the largest of the five (391 ideas over about 40 min, only 20 frame reads, so mostly words+game-order) |
+| 4 | J4WzTSR3hmo (French, Nimzowitsch) | 5 | 1 | r5 | 172 | 1 game, 71 plies (61454432179) | 23 | **current method (map6)**: 157 mapped / 15 set aside / 0 unmapped | ready to mirror |
+| 5 | PmStO-m1Eu4 (Sicilian, the exchange) | 4 | 63 | r8 | 391 | 1 game, 78 plies (82021884419) | 20 | **current method (map6)**: 327 mapped / 64 set aside / 0 unmapped | ready to mirror |
 
 Order rule used: most complete first (David 2026-12-15), so a map already in hand comes before one that has to be made, and the smaller unmapped one (J4Wz, 172 ideas) before the larger (PmStO, 391).
 
@@ -100,3 +100,6 @@ None of them has a gold idea list on disk (the only gold file found is for the h
 | 79 | Ust1WJO7KQ0 | Danya Defeats Exposed Cheater | 1 game id(s) in the bank | 126 | gold list; game record into a bench clocks.json |
 | 80 | srNXYAsaX7I | Unlocking IQP Positions | nothing on disk |  | transcript, frame reads, game record and gold list |
 | 81 | 6WyNj23mrCc | CRUSHING the Sicilian with the Alapin | no game id (frame-read boards only) | 162 | gold list; game record into a bench clocks.json (find the game first) |
+
+
+Update 2026-12-16 (later): 358seoKegqA, PmStO-m1Eu4 and J4WzTSR3hmo are all mapped on the current method (danya-map6). Still to bring up to it: -FRuDd_oXz4 (old method, 3 unmapped) and 6si_sctYAS0 (danya-map3, no board.game, what-if pass or full d18 notes).
