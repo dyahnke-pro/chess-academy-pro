@@ -297,6 +297,11 @@ export type TryClaim =
    *  two or more ways; none of those moves takes a piece, mates or hits the mover's queen (`queen`), and the
    *  engine's line plays one of them (`check`) with the mover still ahead. */
   | { kind: 'discovery-harmless'; front: TryUnit; back: TryUnit; queen: Square; check: string }
+  /** THE DISCOVERY THE KING SIDESTEPS (6si_sctYAS0 #71, Nxe6 against the king
+   *  on e7): the try puts the mover's piece as the only one between its own
+   *  slider and their king — a discovered check ready — and the line's reply
+   *  is the king stepping off that line, so the check never comes. */
+  | { kind: 'discovery-dodged'; front: TryUnit; back: TryUnit; king: Square; reply: string; to: Square }
   /** A GUARD THAT IS TIED DOWN, AND THE ATTACKER WITH IT (mirror -FRuDd_oXz4 #64/#65): the try (the engine's move or
    *  close to it) adds the guard `left` needs — before it the exchange on `guarded` won it for them (`take`), after
    *  it it does not — against one distant attacker (`attacker`); with that attacker gone the guard is not needed. */
@@ -1972,6 +1977,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'takes-all-lose': return [c.checker.square, c.lost.square];
     case 'tied-guard': return [c.guarded.square, c.attacker.square];
     case 'discovery-harmless': return [c.front.square, c.back.square, c.queen];
+    case 'discovery-dodged': return [c.front.square, c.back.square, c.king, c.to];
     case 'leaves-guard': return [c.left.square, c.from];
     case 'drops-hit': return [c.target.square, c.from];
     case 'forced-give': return [c.forker.square, c.forked[0].square, c.forked[1].square];
@@ -2283,7 +2289,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, cost >= 60 ? discoveryDodgedRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     if (!isBest && cost >= 60 && bestWalk) { const lw = landsWorseRead(w, bestWalk, mover); if (lw) lineFacts.push(lw); }
@@ -2505,6 +2511,39 @@ function discoveryHarmlessRead(w: LineWalk): { claim: TryClaim; at: number } | n
     return { claim: { kind: 'discovery-harmless', front: { piece: fp.type, square: from, color: them }, back: { piece: bp.type, square: list[0].back, color: them }, queen: queen.square, check: dotted(w.moves[i].san, them) }, at: 0 };
   }
   return null;
+}
+
+/** `discovery-dodged`: see the claim. */
+function discoveryDodgedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const r = w.moves[1]; const b1 = w.boards[1];
+  if (!t || !r || r.piece !== 'k' || b1.isCheck()) return null;
+  const mover = t.color; const them = other(mover);
+  const king = kingOf(b1, them);
+  if (!king || king !== r.from) return null;
+  // The slider behind the moved piece: on one line with the king, the moved
+  // piece the only unit between them.
+  const df = Math.sign(FILES.indexOf(king[0]) - FILES.indexOf(t.to[0])); const dr = Math.sign(Number(king[1]) - Number(t.to[1]));
+  const fd = FILES.indexOf(king[0]) - FILES.indexOf(t.to[0]); const rd = Number(king[1]) - Number(t.to[1]);
+  if (!(fd === 0 || rd === 0 || Math.abs(fd) === Math.abs(rd))) return null;
+  const at = (f: number, rr: number): Square | null => (f >= 0 && f < 8 && rr >= 1 && rr <= 8 ? `${FILES[f]}${rr}` as Square : null);
+  for (let k = 1; ; k += 1) { const q = at(FILES.indexOf(t.to[0]) + df * k, Number(t.to[1]) + dr * k); if (!q || q === king) break; if (b1.get(q)) return null; }
+  let back: Square | null = null;
+  for (let k = 1; ; k += 1) {
+    const q = at(FILES.indexOf(t.to[0]) - df * k, Number(t.to[1]) - dr * k);
+    if (!q) break;
+    const p = b1.get(q);
+    if (!p) continue;
+    const diag = df !== 0 && dr !== 0;
+    if (p.color === mover && (p.type === 'q' || (diag ? p.type === 'b' : p.type === 'r'))) back = q;
+    break;
+  }
+  if (!back) return null;
+  // The king's new square is off that line.
+  const nf = FILES.indexOf(r.to[0]) - FILES.indexOf(t.to[0]); const nr = Number(r.to[1]) - Number(t.to[1]);
+  const onLine = df === 0 ? nf === 0 && Math.sign(nr) === dr : dr === 0 ? nr === 0 && Math.sign(nf) === df : Math.abs(nf) === Math.abs(nr) && Math.sign(nf) === df && Math.sign(nr) === dr;
+  if (onLine) return null;
+  const bp = b1.get(back)!;
+  return { claim: { kind: 'discovery-dodged', front: { piece: t.piece, square: t.to as Square, color: mover }, back: { piece: bp.type, square: back, color: mover }, king, reply: dotted(r.san, them), to: r.to as Square }, at: 1 };
 }
 
 /** `tied-guard`: see the claim. Every count is the legal exchange on the square (`legalSeeGainFor`). */
