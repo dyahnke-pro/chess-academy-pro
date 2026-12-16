@@ -111,7 +111,11 @@ export type PlanIdea =
   | { kind: 'recapture-choice'; side: Color; pawn: string; piece: string; square: string; clears: string; users: string[]; costCp: number }
   | { kind: 'keep-pressure'; side: Color; cp: number; quiet: number; first: string }
   | { kind: 'knight-starved'; side: Color; knight: string; takes: Array<{ pawn: string; square: string }> }
-  | { kind: 'clear-queening'; side: Color; piece: string; square: string; pawn: string; move: string; promote: string };
+  | { kind: 'clear-queening'; side: Color; piece: string; square: string; pawn: string; move: string; promote: string }
+  /** A back-rank rook's road into the game: its own pawn ahead on its file
+   *  steps on (`push`), the rook comes to the square it left (`via`) and swings
+   *  along that rank to `to`, where it hits `target` down the file. */
+  | { kind: 'rook-road'; side: Color; rook: string; push: string; via: string; to: string; target: { piece: string; square: string } };
 
 /** What one move of a plan does, read off the board before and after it. */
 export type StepDoes =
@@ -2022,6 +2026,65 @@ function endingPlan(fen: string, side: Color, lines: readonly EngineLine[]): Pla
   return { kind: 'ending-plan', side, king, rooks };
 }
 
+// ── rook-road ─────────────────────────────────────────────────────────────
+/** A ROOK'S ROAD INTO THE GAME (Danya v4 26ZX 15…a5: "the rook can come via
+ *  a5 and b5"): a rook on its back rank, its own pawn the first man up its
+ *  file; the pawn's one-step push is legal, the rook then reaches the square
+ *  the pawn left over empty squares, and from there along that rank to a
+ *  square no pawn of theirs hits, from which it hits a piece of theirs (a
+ *  minor or more) straight down the new file. chess.js only. */
+function rookRoad(c: Chess, side: Color): PlanIdea | null {
+  const them = other(side);
+  const d = dirOf(side);
+  const back = side === 'w' ? 1 : 8;
+  for (const r of c.findPiece({ type: 'r', color: side })) {
+    if (rankOf(r) !== back) continue;
+    const f = fileOf(r);
+    let pawn: string | null = null;
+    for (let k = back + d; k >= 1 && k <= 8; k += d) {
+      const at = sq(f, k); const u = at ? c.get(at) : undefined;
+      if (!u) continue;
+      if (u.type === 'p' && u.color === side) pawn = at;
+      break;
+    }
+    if (!pawn) continue;
+    const ahead = sq(f, rankOf(pawn) + d);
+    if (!ahead || c.get(ahead)) continue;
+    // The board after the push, the side to move again for the rook.
+    const b = new Chess(withMover(c.fen(), side) ?? c.fen());
+    try { b.move({ from: pawn as Square, to: ahead }); } catch { continue; }
+    // The push is safe: no pawn of theirs takes it, and they win nothing there.
+    if (pawnAttackers(b, ahead, them) > 0 || legalSeeGainFor(b.fen(), ahead, them) > 0) continue;
+    const b2 = new Chess(withMover(b.fen(), side) ?? b.fen());
+    try { b2.move({ from: r as Square, to: pawn as Square }); } catch { continue; }
+    const rank = rankOf(pawn);
+    // Safe for the rook: nothing of theirs hits the square, but a piece the
+    // push itself hits (it has to move first).
+    const kicked = new Set([sq(f - 1, rankOf(ahead) + d), sq(f + 1, rankOf(ahead) + d)].filter((x): x is Square => !!x));
+    const safe = (t: Square): boolean => b2.attackers(t, them).every((a) => kicked.has(a));
+    if (!safe(pawn as Square)) continue;
+    for (const step of [-1, 1]) {
+      for (let x = f + step; x >= 0 && x <= 7; x += step) {
+        const to = sq(x, rank);
+        if (!to) break;
+        if (b2.get(to)) break;
+        if (!safe(to)) continue;
+        // Down the new file toward their side: the first man.
+        let target: { piece: string; square: string } | null = null;
+        for (let k = rank + d; k >= 1 && k <= 8; k += d) {
+          const at = sq(x, k); const u = at ? b2.get(at) : undefined;
+          if (!u) continue;
+          if (u.color === them && u.type !== 'p' && u.type !== 'k') target = { piece: u.type, square: at as string };
+          break;
+        }
+        if (!target) continue;
+        return { kind: 'rook-road', side, rook: r, push: `${ahead}`, via: pawn, to, target };
+      }
+    }
+  }
+  return null;
+}
+
 // ── clear-queening ─────────────────────────────────────────────────────────
 /** A pawn of the side one step from queening with its own piece on the
  *  queening square: the piece moves off (a good line does it), then the pawn
@@ -2293,6 +2356,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
       for (const lp of guard(() => linePlans(input.fen, input.lines, side), [] as PlanIdea[])) out.push(lp);
       push(guard(() => endingPlan(input.fen, side, input.lines), null));
       push(guard(() => clearQueening(c, input.fen, side, input.lines), null));
+      push(guard(() => rookRoad(c, side), null));
       if (side === toMove) push(stormSlow(c, input.fen, side, input.lines));
       push(guard(() => fianchettoTrade(input.fen, side, input.lines), null));
       const dn = developNext(input.fen, side, input.lines);
@@ -2457,6 +2521,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'develop-lag': return p.home.map((h) => h.slice(1));
     case 'ending-plan': return [...(p.king ? sqOf(p.king) : []), ...p.rooks.flatMap((r) => sqOf(r.move))];
     case 'clear-queening': return [p.square, p.pawn];
+    case 'rook-road': return [p.rook, p.via, p.to, p.target.square];
     case 'regain-later': return [p.pawn, ...p.prep.flatMap(sqOf)];
     case 'knight-starved': return [p.knight, ...p.takes.map((t) => t.square)];
     case 'practical-move': return [...sqOf(p.move), ...(p.then ? sqOf(p.then.move) : [])];
@@ -2477,7 +2542,7 @@ const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
   'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king', 'tension-gone': 'tempo', 'move-order': 'order',
-  'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn', 'regain-later': 'win-material', 'knight-starved': 'pressure', 'practical-move': 'choice', 'best-retreat': 'choice', 'recapture-choice': 'choice', 'keep-pressure': 'pressure', 'develop-race': 'tempo', 'split-majorities': 'structure',
+  'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn', 'rook-road': 'activity', 'regain-later': 'win-material', 'knight-starved': 'pressure', 'practical-move': 'choice', 'best-retreat': 'choice', 'recapture-choice': 'choice', 'keep-pressure': 'pressure', 'develop-race': 'tempo', 'split-majorities': 'structure',
 };
 export function planIdeaKind(key: string): IdeaKind {
   return PLAN_IDEA_KIND[key.split(':')[1] as PlanIdea['kind']] ?? 'plan';

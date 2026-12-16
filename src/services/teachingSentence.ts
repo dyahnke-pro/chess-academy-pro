@@ -3110,6 +3110,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'cannot-stop': return { ...p, move: own(p.move) };
     case 'ending-plan': return { ...p, king: ownN(p.king), rooks: p.rooks.map((r) => ({ ...r, move: own(r.move) })) };
     case 'clear-queening': return { ...p, move: own(p.move), promote: own(p.promote) };
+    case 'rook-road': return { ...p, push: own(p.push) };
     case 'practical-move': return { ...p, move: own(p.move), best: own(p.best), then: p.then ? { ...p.then, move: own(p.then.move) } : null };
     case 'best-retreat': return { ...p, move: own(p.move), next: ownN(p.next) };
     case 'recapture-choice': return { ...p, pawn: own(p.pawn), piece: own(p.piece) };
@@ -3297,6 +3298,8 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       }
       return `With the queens off, the plan is activity: ${andList(out)}.`;
     }
+    case 'rook-road':
+      return `${openSentence(your)} rook on ${p.rook} has a road into the game: after ${p.push} it comes to ${p.via} and swings to ${p.to}, where it hits ${their} ${PIECE[p.target.piece] ?? 'piece'} on ${p.target.square}.`;
     case 'clear-queening':
       return `${Your} ${PIECE[p.piece] ?? 'piece'} on ${p.square} stands on the queening square of ${your} pawn on ${p.pawn}: ${p.move} clears it, and the pawn comes through with ${p.promote}.`;
     case 'practical-move': {
