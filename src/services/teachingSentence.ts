@@ -7300,6 +7300,9 @@ export function renderPreparedOrder(x: import('./preparedOrder').PreparedOrder, 
     const them = PIECE_NAMES[x.theirPiece as keyof typeof PIECE_NAMES] ?? 'piece';
     const guard = x.prevPiece === 'k' ? 'king' : PIECE_NAMES[x.prevPiece as keyof typeof PIECE_NAMES] ?? 'piece';
     const unit = PIECE_NAMES[x.guardedPiece as keyof typeof PIECE_NAMES] ?? 'piece';
+    if (x.ahead) {
+      return `${dot(x.prevSan)} gets ${dot(x.pawn)} ready to meet ${odot(x.theirSan)}: ${dot(x.pawn)} would keep ${other} ${them} out of ${x.keptOut}, because from ${x.prevTo} ${own} ${guard} now guards ${own} ${unit} on ${x.guarded}. With the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would win that ${unit}.`;
+    }
     return `${own === 'your' ? 'Your' : 'Their'} pawn on ${x.pawn} answers ${odot(x.theirSan)}: it keeps ${other} ${them} out of ${x.keptOut}. ${dot(x.prevSan)} readied it: from ${x.prevTo} ${own} ${guard} guards ${own} ${unit} on ${x.guarded}, and with the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would have won it.`;
   }
   const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';

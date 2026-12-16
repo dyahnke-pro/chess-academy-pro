@@ -16,7 +16,7 @@ import { Chess, type Color, type Square } from 'chess.js';
 export interface OutsideChain { kind: 'outside-chain'; mover: Color; pawn: string; bishop: string; chainWith: string }
 export interface RoomMade { kind: 'room-made'; mover: Color; pawnSan: string; pawnFrom: string; piece: string; to: string; pliesAgo: number }
 /** The answer the mover's previous move readied (mirror build 9, -FRuD #39). */
-export interface GuardMade { kind: 'guard-made'; mover: Color; pawn: string; keptOut: string; theirSan: string; theirPiece: string; theirFrom: string; prevSan: string; prevPiece: string; prevFrom: string; prevTo: string; guarded: string; guardedPiece: string; loser: string }
+export interface GuardMade { kind: 'guard-made'; mover: Color; pawn: string; keptOut: string; theirSan: string; theirPiece: string; theirFrom: string; prevSan: string; prevPiece: string; prevFrom: string; prevTo: string; guarded: string; guardedPiece: string; loser: string; /** Said from the move that readied it, before the answer is played. */ ahead?: boolean }
 export type PreparedOrder = OutsideChain | RoomMade | GuardMade;
 
 const light = (sq: string): boolean => (sq.charCodeAt(0) - 97 + Number(sq[1])) % 2 === 1;

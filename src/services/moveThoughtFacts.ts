@@ -590,7 +590,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   push(readBoardAll('structureFormed', { words }), 'structureLines');
   // THE ORDER THAT PREPARED THE MOVE (danya b3r6): the bishop out before the
   // chain closed, the retreat square an own pawn made earlier.
-  push(readBoardAll('orderPrepared', { words, history: i.history }), 'moveOrder');
+  push(readBoardAll('orderPrepared', { words, history: i.history, after: i.reads?.after ?? [] }), 'moveOrder');
   // A GUARD TAKEN AWAY (danya b3r6): the pawn's step leaves an own piece looser.
   push(readBoardAll('guardThin', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'studentMove');
   // THE PLAN IN EVERY LINE (danya b3r6): the same follow-up after each of their top answers.
