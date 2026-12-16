@@ -130,7 +130,8 @@ export function storedFanBefore(rec: StoredMoveRead, playedUci: string | null): 
   if (bestEval == null) return [];
   const out: AnalysisLine[] = [{ rank: 1, evaluation: bestEval, mate: storedMate(bestEval), moves: [rec.bestMove, ...(rec.pv?.afterBest ?? [])] }];
   if (playedUci && playedUci !== rec.bestMove && rec.evaluation != null && rec.pv?.afterPlayed.length) {
-    out.push({ rank: 2, evaluation: rec.evaluation, mate: storedMate(rec.evaluation), moves: [playedUci, ...rec.pv.afterPlayed] });
+    // The played move's score is the board-after search (its own board).
+    out.push({ rank: 2, evaluation: rec.evaluation, mate: storedMate(rec.evaluation), moves: [playedUci, ...rec.pv.afterPlayed], ownBoard: true });
   }
   return out;
 }

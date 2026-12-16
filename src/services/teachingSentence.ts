@@ -3091,6 +3091,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'majority-push': return { ...p, support: ownN(p.support), push: own(p.push) };
     case 'rooks-centre': return { ...p, open: p.open ? { ...p.open, move: own(p.open.move) } : null, behind: p.behind ? { ...p.behind, move: own(p.behind.move) } : null };
     case 'develop-next': return { ...p, moves: p.moves.map(own) };
+    case 'chain-held': return p;
     case 'swing': case 'castle-signal': case 'pawn-freed': case 'plan-held': case 'material-open': case 'rook-behind': case 'outpost-trade':
       return p.kind === 'pawn-freed' ? { ...p, move: own(p.move), pushes: p.pushes.map(own) } : p.kind === 'plan-held' ? { ...p, move: own(p.move), held: own(p.held), by: own(p.by) } : { ...p, move: own(p.move) };
     case 'base-choice': return { ...p, hold: own(p.hold), develop: own(p.develop), capture: opp(p.capture) };
@@ -3189,6 +3190,10 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       if (p.behind) out.push(`${p.behind.move} backs ${your} pawn on ${p.behind.pawn}.`);
       return out.join(' ');
     }
+    case 'chain-held':
+      return mine
+        ? `Your pawn chain on ${andList(p.pawns)} needs nothing now: no pawn of theirs hits it, and each pawn is guarded at least as often as it is hit.`
+        : `Their pawn chain on ${andList(p.pawns)} needs nothing now: no pawn of yours hits it, and each pawn is guarded at least as often as it is hit.`;
     case 'develop-next':
       if (p.then) {
         const w = p.whyFirst;
@@ -3197,7 +3202,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
         return `${mine ? 'Finish development' : 'They finish development'} before going after ${their} pawn on ${p.then}: ${p.moves.length === 1 ? p.moves[0] : `${p.moves[0]}, then ${andList(p.moves.slice(1))}`}${p.moves.length === 1 ? castleWords(p.moves[0]) : ''} first.${why}`;
       }
       return p.moves.length === 1
-        ? (mine ? `${p.held ? `Your pawn chain on ${andList(p.held)} needs nothing now: no pawn of theirs hits it, and each pawn is guarded at least as often as it is hit. So n` : 'N'}ext comes development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.`)
+        ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}${p.blocked ? `, though the bishop is a little passive there: ${your} own pawn on ${p.blocked} blocks its long diagonal` : ''}.`)
         : p.groups
           ? `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${andList(p.groups.map((g) => orList(g)))}.`
           : `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${p.moves[0]} first, then ${andList(p.moves.slice(1))}.`;

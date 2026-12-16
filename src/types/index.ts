@@ -1485,6 +1485,11 @@ export interface AnalysisLine {
    *  proving it. A claim built on a bound is weaker than one built on an exact
    *  score, and until now nothing downstream could tell the difference. */
   bound?: 'lower' | 'upper' | null;
+  /** The move's score read on the board the move made (the record's played
+   *  move: its eval is that board's own search, a ply deeper than a MultiPV
+   *  line for it), not a line of the board's own MultiPV. Two moves are
+   *  compared on one search only when neither is so read. */
+  ownBoard?: boolean;
   /** The depth THIS line was searched to. Stockfish reports a line it has not
    *  re-searched in the current iteration at depth − 1, so the lines of one
    *  read can differ, and a time-cut read stops short of the depth asked. */

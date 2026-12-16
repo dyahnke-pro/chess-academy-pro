@@ -64,12 +64,13 @@ export type PlanIdea =
   | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string; storm: { king: string; moves: readonly string[]; hope?: boolean } | null }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
   | { kind: 'rooks-centre'; side: Color; open: { file: string; move: string; presses?: { piece: string; square: string; pinned: boolean; behind?: string } } | null; behind: { pawn: string; move: string } | null }
-  | { kind: 'develop-next'; side: Color; moves: string[]; then?: string; whyFirst?: { king: string | null; pawn: string | null }; blocked?: string; groups?: string[][];
-    /** The side's locked chain pawns (each faces a pawn of theirs), all held:
-     *  no pawn of theirs hits them and each is guarded at least as often as
-     *  it is hit — the chain needs no move now, so the moves go to
-     *  development. */
-    held?: string[] }
+  | { kind: 'develop-next'; side: Color; moves: string[]; then?: string; whyFirst?: { king: string | null; pawn: string | null }; blocked?: string; groups?: string[][] }
+  /** THE CHAIN NEEDS NOTHING (6si #20): the side's locked chain pawns (each
+   *  faces a pawn of theirs), all held — no pawn of theirs hits them and each
+   *  is guarded at least as often as it is hit. Its own idea, said beside the
+   *  side's develop-next (it is why the moves go to development), never glued
+   *  into that sentence. */
+  | { kind: 'chain-held'; side: Color; pawns: string[] }
   | { kind: 'swing'; side: Color; move: string; piece: string; king: string; gain: number; first: boolean; best: boolean }
   | { kind: 'castle-signal'; side: Color; move: string; king: string }
   | { kind: 'pawn-freed'; side: Color; move: string; pawn: string; pushes: string[]; hits: string }
@@ -873,8 +874,7 @@ function developNext(fen: string, side: Color, lines: readonly EngineLine[]): Pl
     }
     if (out.length) {
       const blocked = fianchettoBlocker(boards[start], moves[start]);
-      const held = start === 0 ? chainHeld(c, side) : null;
-      return { kind: 'develop-next', side, moves: out, ...(blocked ? { blocked } : {}), ...(held ? { held } : {}) };
+      return { kind: 'develop-next', side, moves: out, ...(blocked ? { blocked } : {}) };
     }
   }
   return rawFiring() ? developHome(fen, side, lines) : null;
@@ -2275,7 +2275,14 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
       push(guard(() => clearQueening(c, input.fen, side, input.lines), null));
       if (side === toMove) push(stormSlow(c, input.fen, side, input.lines));
       push(guard(() => fianchettoTrade(input.fen, side, input.lines), null));
-      push(developNext(input.fen, side, input.lines));
+      const dn = developNext(input.fen, side, input.lines);
+      push(dn);
+      // The chain that needs nothing, on the mover's own board, beside the
+      // development it frees the moves for (its own sentence).
+      if (dn && dn.kind === 'develop-next' && !dn.groups && side === toMove) {
+        const held = chainHeld(c, side);
+        if (held) push({ kind: 'chain-held', side, pawns: held });
+      }
       push(swing(input.fen, side, input.lines));
     } else if (rawFiring()) {
       push(developHome(input.fen, side, []));
@@ -2327,7 +2334,10 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   const was = input.priorLines && input.priorLines.length > 0
     ? planIdeas({ fen: input.prior.fenBefore, prior: null, lines: input.priorLines }).filter((p) => !EVENT_KINDS.has(p.kind))
     : [];
-  return out.filter((p) => EVENT_KINDS.has(p.kind) || (planIsNew(p, input.prior!, input.fen) && !was.some((w) => samePlan(w, p))));
+  // The held chain is new exactly when the development beside it is: it is
+  // the reason for that plan, never a standing plan of its own.
+  const kept = out.filter((p) => p.kind === 'chain-held' || EVENT_KINDS.has(p.kind) || (planIsNew(p, input.prior!, input.fen) && !was.some((w) => samePlan(w, p))));
+  return kept.filter((p) => p.kind !== 'chain-held' || kept.some((q) => q.kind === 'develop-next' && q.side === p.side));
 }
 
 /** THE DECISION KINDS (Builder C, 2026-12-08): read on the board BEFORE a
@@ -2400,6 +2410,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'majority-push': return [p.pawn, ...sqOf(p.push), ...(p.support ? sqOf(p.support) : [])];
     case 'rooks-centre': return [...(p.open ? sqOf(p.open.move) : []), ...(p.behind ? [p.behind.pawn] : [])];
     case 'develop-next': return [...p.moves.flatMap(sqOf), ...(p.then ? [p.then] : []), ...(p.blocked ? [p.blocked] : [])];
+    case 'chain-held': return [...p.pawns];
     case 'swing': return [...sqOf(p.move), p.king];
     case 'castle-signal': return [p.king];
     case 'pawn-freed': return [p.pawn, p.hits];
@@ -2442,7 +2453,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
 const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'chain-lever': 'structure', 'pawn-guard': 'guard', 'pawn-target': 'weakness', 'capture-target': 'weakness',
   'fianchetto-attack': 'attack-king', 'fianchetto-trade': 'king-safety', 'storm-slow': 'attack-king', 'central-squares': 'center', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
-  'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'plan-held': 'plan', 'target-shift': 'weakness',
+  'develop-next': 'develop', 'chain-held': 'structure', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'plan-held': 'plan', 'target-shift': 'weakness',
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
   'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king', 'tension-gone': 'tempo', 'move-order': 'order',

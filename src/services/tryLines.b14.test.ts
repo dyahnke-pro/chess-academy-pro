@@ -191,13 +191,17 @@ describe('development comes next because the chain needs nothing', async () => {
   const L = (cp: number, m: string) => ({ moves: m.split(' '), cp, mate: null });
   it('after …b5: d4 and e5 are held, so O-O comes', () => {
     const FEN = 'r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7';
-    const ps = planIdeas({ fen: FEN, prior: null, lines: [L(30, 'e1g1 g8e7 b2b3 a7a6')] } as never).filter((p) => p.kind === 'develop-next');
-    expect(ps.map((p) => renderPlanIdea(p, 'w', 'k')).join(' ')).toContain('Your pawn chain on d4 and e5 needs nothing now: no pawn of theirs hits it, and each pawn is guarded at least as often as it is hit. So next comes development: O-O');
+    const ps = planIdeas({ fen: FEN, prior: null, lines: [L(30, 'e1g1 g8e7 b2b3 a7a6')] } as never).filter((p) => p.side === 'w' && (p.kind === 'develop-next' || p.kind === 'chain-held'));
+    // Two ideas, two sentences: the held chain, then the development it frees.
+    const s = ps.map((p) => renderPlanIdea(p, 'w', 'k'));
+    expect(s).toContain('Your pawn chain on d4 and e5 needs nothing now: no pawn of theirs hits it, and each pawn is guarded at least as often as it is hit.');
+    expect(s.some((x) => x.startsWith('Next comes development: O-O'))).toBe(true);
+    expect(s.join(' ')).not.toContain('So next comes');
   });
   it('control: with …f6 hitting e5 the chain is not held', () => {
     const FEN = 'r1bqkbnr/p5pp/2n1pp2/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 8';
-    const ps = planIdeas({ fen: FEN, prior: null, lines: [L(30, 'e1g1 g8e7 b2b3 a7a6')] } as never).filter((p) => p.kind === 'develop-next');
-    expect(ps.length).toBeGreaterThan(0);
+    const ps = planIdeas({ fen: FEN, prior: null, lines: [L(30, 'e1g1 g8e7 b2b3 a7a6')] } as never).filter((p) => p.side === 'w' && (p.kind === 'develop-next' || p.kind === 'chain-held'));
+    expect(ps.some((p) => p.kind === 'develop-next')).toBe(true);
     expect(ps.map((p) => renderPlanIdea(p, 'w', 'k')).join(' ')).not.toContain('needs nothing now');
   });
 });

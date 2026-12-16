@@ -1606,6 +1606,9 @@ function linePlans(w: LineWalk, read: WeighRead, root: ReadonlySet<string>): Arr
     const rest = w.moves.slice(at + 1).map(uciOf);
     const lines = rest.length ? [{ moves: rest, cp: read.mate === null ? read.evaluation : null, mate: read.mate }] : [];
     for (const p of planIdeas({ fen: w.boards[at + 1].fen(), prior: { fenBefore: w.boards[at].fen(), san: w.moves[at].san }, lines })) {
+      // A held chain is the reason for the board's development plan, a state
+      // of the structure — not a plan the try's line creates.
+      if (p.kind === 'chain-held') continue;
       const k = planKey(p);
       if (root.has(k) || seen.has(k)) continue;
       seen.add(k);
@@ -2528,7 +2531,14 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       // prefers X" (David 2026-12-15: the why is an absolute must).
       const band = verdictBand(cost, isBest, sameStanding, decided);
       const rep = band === 'bad' && w.moves[1] ? dotted(w.moves[1].san, w.moves[1].color) : undefined;
+      // A tie is a claim about ONE search: two lines of the board's own read
+      // within TRY_EQUAL_CP. A move read on its own board (the record's move
+      // played, a ply deeper) is not on that read — its deeper score is the
+      // ranking read, and it settles the order (mirror -FRuDd_oXz4 ply 52: Re6
+      // +4.83 on its own board beside Re7 +4.69 on the root read; at depth 20
+      // Re6 +4.42 leads Re7 +3.91).
       const rival = isBest && band === 'best' && ranked.length >= 2 && best.mate === null && ranked[1].mate === null
+        && !best.ownBoard && !ranked[1].ownBoard
         && seatCp(best, mover) - seatCp(ranked[1], mover) <= TRY_EQUAL_CP ? legal.get(ranked[1].moves[0]) ?? null : null;
       push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), tiedWith: rival ? dotted(rival.san, mover) : null }, null, 0, read);
       const second = isBest && band === 'best' && ranked.length >= 3 && best.mate === null && ranked[1].mate === null ? ranked[1] : null;
