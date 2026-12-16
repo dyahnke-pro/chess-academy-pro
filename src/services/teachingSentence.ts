@@ -3740,6 +3740,14 @@ export function renderWhyNot(d: WhyNotData): string {
         `${d.name} gives up the ${r.square} square for good: no pawn of ${d.mine ? 'yours' : 'theirs'} can cover it again, and ${opp} ${r.by.piece} on ${r.by.square} can get there`,
         `After ${d.name}, no pawn of ${d.mine ? 'yours' : 'theirs'} can ever cover ${r.square} again, a hole for ${opp} ${r.by.piece} on ${r.by.square}`,
       ], d.stem);
+      // The other side of the ledger: the mover's pieces still cover the
+      // square, and a pawn behind it can step onto it later and fill it.
+      if (r.cover.length > 0 || r.fill) {
+        const covers = r.cover.length > 0 ? `${own} ${andList(r.cover.map((c) => `${c.piece} on ${c.square}`))} still ${r.cover.length === 1 ? 'covers' : 'cover'} ${r.square}, though` : '';
+        const fills = r.fill ? `${own} pawn on ${r.fill} can still step up to ${r.square} later to fill it${covers ? '' : ', though'}` : '';
+        const both = `${covers}${covers && fills ? ', and ' : ''}${fills}`;
+        first += `. ${both.charAt(0).toUpperCase()}${both.slice(1)}`;
+      }
       break;
     case 'hands-square':
       first = rotateStem([
