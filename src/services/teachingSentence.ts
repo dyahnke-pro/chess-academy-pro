@@ -2820,7 +2820,9 @@ export function renderMoveOrder(w: { played: string; first: string; cost: { move
   const raw = tradeWords(w.cost.lost, w.cost.took);
   if (!raw) return head;
   const what = raw.replace(/^the queen/, `${w.cost.whose} queen`);
-  return `${head} Played right away, after ${w.cost.moves.slice(0, 6).join(' ')} ${w.cost.who} ${/\bfor\b/.test(what) ? 'give up' : 'lose'} ${what}.`;
+  // His "timing decides: the idea can be right and the execution wrong": said
+  // where the order has its price on the board.
+  return `${head} Played right away, after ${w.cost.moves.slice(0, 6).join(' ')} ${w.cost.who} ${/\bfor\b/.test(what) ? 'give up' : 'lose'} ${what}. The idea was right; the timing decides.`;
 }
 
 // ── THEIR IDEA, ASKED THEN ANSWERED (David 2026-12-06, his Scandinavian
