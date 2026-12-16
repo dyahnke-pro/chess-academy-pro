@@ -22,6 +22,8 @@ Map: `audit-reports/map--6si_sctYAS0.json`, 169 records. Ids 0–161 are the gol
 
 ## Readings to check first
 
+- **#162** (corrected 2026-12-16): the line is …Bd7 h4 …Nge7 h5 …Nf5, then g4. The earlier order (g4 before …Nf5) let the knight hang; both orders reach the same screen board.
+
 - **#71**: the caption says "knight takes c6", but no White knight can reach c6. Only Nxe6 sets up the discovery on the e-file and lets the king answer …Kf7 and then …Kg8, as he describes. Mapped as Nxe6. Engine: Nxe6 …Kf7 +5.17 against Rxe6+ +6.63, so he is right that it is worse.
 - **#70**: "walks right into the pin". The caption does not say which pin. The record states the facts (king behind e6 facing Re1, so Rxe6+ pins the c6 knight, #72) without choosing between the two readings.
 - **#119 / #163**: the viewer's "a4 b4 b3" is read as a4 …b4 b3 …c3 (buried, engine −1.87) and, separately, a4 …b4 c3 …b3 (the frame read at 1578 s, engine −0.25: "not as disastrous"). This matches his two sentences.

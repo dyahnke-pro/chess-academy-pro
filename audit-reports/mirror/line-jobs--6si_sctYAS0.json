@@ -253,9 +253,9 @@
  },
  {
   "id": 162,
-  "fenBefore": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn2/2pP2PP/1P3N2/P1P1BP2/RNBQK2R w KQkq - 1 10",
-  "san": "h5",
-  "fenAfter": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn1P/2pP2P1/1P3N2/P1P1BP2/RNBQK2R b KQkq - 0 10"
+  "fenBefore": "r2qkb1r/p2bnppp/2n1p3/1p1pP2P/2pP4/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 9",
+  "san": "Nf5",
+  "fenAfter": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn1P/2pP4/1P3N2/P1P1BPP1/RNBQK2R w KQkq - 1 10"
  },
  {
   "id": 163,

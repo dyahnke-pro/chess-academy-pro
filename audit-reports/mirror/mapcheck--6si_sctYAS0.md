@@ -15,6 +15,10 @@ Method, as in the 358 check: I read every record against the transcript (all 34 
 
 Six set-asides moved to mapped as computable teaching points, each engine-checked at depth 18 (and against the masters or club database where the idea is about frequency): #21, #110, #139, #141, #143 and #155. #139 and #155 gained flags. The other 15 stay set aside.
 
+## #162 move order (2026-12-16)
+
+A builder found that the line "…Bd7 g4 …Nge7 h4 …Nf5 h5" walks the knight onto f5 while g4 already attacks it, so it would hang (gxf5 +3.66). The order that fits his point is …Bd7 h4 …Nge7 h5 …Nf5, then g4. Both orders reach exactly the same final board, the one on screen at 1499.5 s, so only the path changed. The record now sits on the board before g4, with g4 as its move. Engine d18: g4 is among White's top three there (+0.21); after it, …Nh6 +0.16 and …Nfe7 +0.64, so the knight goes back, as he says.
+
 ## Result
 
 169 records: 154 mapped, 15 set aside, 0 unmapped. 132 mapped boards are screen-confirmed. Self-check 0 failures. Six-word guard 0 hits.
