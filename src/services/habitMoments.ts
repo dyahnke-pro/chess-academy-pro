@@ -31,7 +31,7 @@
 // PURE: chess.js and the shared board readers.
 import { clockReads, type ClockRead, type GameClock } from './timeTroubleDetector';
 import { moveJob, THEIRS } from './bookMoveWhy';
-import { NO_FOLLOW } from './exchangeLedger';
+import { NO_FOLLOW, settledNetForLine, computeExchangeLedger, materialGainWords } from './exchangeLedger';
 import { moveStops } from './moveStops';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
@@ -66,7 +66,10 @@ export type HabitMoment =
   | { kind: 'king-walk'; mine: boolean; king: string }
   | { kind: 'assets'; material: string; passers: string[]; bishopPair: boolean; kingHome: string | null }
   | { kind: 'won-ending'; wing: 'queenside' | 'kingside' | null; passers: string[] }
-  | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number }
+  | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number;
+      /** What each line nets for the student at its settled end, in pieces
+       *  ("a knight", "a pawn"), or null when the ledger cannot say. */
+      bestWins: string | null; nextWins: string | null }
   // ── need 14-16 (2026-12-08) ──
   | { kind: 'castling-opens'; mine: boolean; wing: 'kingside' | 'queenside'; castle: string; both: boolean }
   | { kind: 'grab-or-simple'; seat: 'student'; piece: PieceSymbol; square: string; rim: boolean; alt: string; gapCp: number; best: boolean }
@@ -839,11 +842,28 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   }
 
   // SEVERAL MOVES WIN — THE BEST WINS THE MOST.
+  // A QUIET BEST MOVE THAT WINS MORE THAN THE GRAB (Danya v4 Nge5 against
+  // Rxd1: the knight move nets a knight, the capture only a pawn): the
+  // comparison is with the best capture among the lines.
   if (mine && playedLine === i.before[0]) {
-    const a = cpFor(i.before[0], mover); const b = cpFor(i.before[1], mover);
-    const nextSan = sanOf(i.fenBefore, i.before[1]?.moves[0]);
-    if (a != null && b != null && nextSan && a >= 150 && b >= 40 && a - b >= 100 && a < 10000 && mv.captured) {
-      out.push({ kind: 'win-most', seat: 'student', best: mv.san, next: nextSan, gapCp: a - b });
+    const a0 = cpFor(i.before[0], mover);
+    // The grab compared is a capture the engine has clearly below the best.
+    const nextLine = mv.captured ? i.before[1] : i.before.slice(1, 5).find((l) => { const c = cpFor(l, mover); return (sanOf(i.fenBefore, l.moves[0]) ?? '').includes('x') && a0 != null && c != null && a0 - c >= 100; });
+    const a = cpFor(i.before[0], mover); const b = nextLine ? cpFor(nextLine, mover) : null;
+    const nextSan = sanOf(i.fenBefore, nextLine?.moves[0]);
+    if (nextLine && a != null && b != null && nextSan && a >= 150 && b >= 40 && a - b >= 100 && a < 10000) {
+      const nets = (l: AnalysisLine): { net: number | null; words: string | null } => {
+        const sans: string[] = [];
+        try { const c = new Chess(i.fenBefore); for (const u of l.moves) sans.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { /* the playable prefix */ }
+        const net = settledNetForLine(i.fenBefore, sans, mover);
+        const ledger = net !== null && net > 0 ? computeExchangeLedger(i.fenBefore, sans, mover) : null;
+        return { net, words: ledger ? materialGainWords(ledger) : null };
+      };
+      const x = nets(i.before[0]); const y = nets(nextLine);
+      // The pieces are said only where the count agrees with the engine: the
+      // best nets more than the other line.
+      const said = x.words && y.words && x.net !== null && y.net !== null && x.net > y.net;
+      out.push({ kind: 'win-most', seat: 'student', best: mv.san, next: nextSan, gapCp: a - b, bestWins: said ? x.words : null, nextWins: said ? y.words : null });
     }
   }
   // IT LOOKS SCARY — JUDGE IT CONCRETELY. After the move, three or more of

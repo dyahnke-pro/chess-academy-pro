@@ -4743,7 +4743,9 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         `${m.took} invites ${m.recapture}, but before you take back on ${m.square}, see what else is on offer: ${m.best} wins their ${habitUnitWords(m.wins)}, which is worth more.`,
       ], stemKeyOf(key));
     case 'win-most':
-      return `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
+      return m.bestWins && m.nextWins
+        ? `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} nets ${m.bestWins}, ${m.next} only ${m.nextWins}.`
+        : `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
     case 'two-jobs': {
       const job = (j: HabitJob): string => j.job === 'blocks-check' ? 'blocks the check'
         : j.job === 'defends' ? `guards ${yours(m.mine)} ${habitUnitWords(j.unit)}`
