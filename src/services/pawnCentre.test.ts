@@ -29,3 +29,16 @@ describe('pawnCentre', () => {
     expect(pawnCentre(NO_PAWNS, 'w')).toBeNull();
   });
 });
+
+describe('the side without a centre can still hit it (video 4, the Modern)', () => {
+  it('1.e4 g6 2.d4: …Bg7 and the knights aim at it, the c-, d-, e- and f-pawns strike at it', () => {
+    const t = pawnCentre('rnbqkbnr/pppppp1p/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2', 'b')?.text ?? '';
+    expect(t).toContain('You can still hit them with pieces and pawns: …Bg7, …Nc6 and …Nf6 aim at them, and …c5, …d5, …e5 and …f5 strike at them.');
+  });
+  it('control: with no foe pawn or home minor able to reach it, nothing more is said', () => {
+    // A bare board: White's e4/d4, Black only a king.
+    const t = pawnCentre('4k3/8/8/8/3PP3/8/8/4K3 b - - 0 1', 'b')?.text ?? '';
+    expect(t).toContain('hold the centre');
+    expect(t).not.toMatch(/can still hit/);
+  });
+});
