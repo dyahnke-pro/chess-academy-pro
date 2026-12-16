@@ -8,7 +8,7 @@ const [video, out, only] = process.argv.slice(2);
 const ONLY = only ? new Set(only.split(',').map(Number)) : null;
 const dir = process.env.DANYA_FACTS_DIR!;
 const seat = (JSON.parse(readFileSync(`${dir}/seats.json`, 'utf8')) as Record<string, 'w' | 'b'>)[video];
-const games = (JSON.parse(readFileSync(`${dir}/clocks.json`, 'utf8')) as Record<string, Array<{ moves: Array<{ ply: number; fen: string; san: string | null }> }>>)[video] ?? [];
+const games = (JSON.parse(readFileSync(`${dir}/clocks.json`, 'utf8')) as Record<string, Array<{ studentSeat?: 'w' | 'b'; moves: Array<{ ply: number; fen: string; san: string | null }> }>>)[video] ?? [];
 writeFileSync(out, '');
 games.forEach((g, gi) => {
   for (let k = 0; k + 1 < g.moves.length; k += 1) {
@@ -18,8 +18,8 @@ games.forEach((g, gi) => {
     const held = { live: [] as Array<{ fact: ThoughtFact; why: string }>, review: [] as Array<{ fact: ThoughtFact; why: string }> };
     let err: string | null = null;
     let all: ThoughtFact[] = [];
-    try { all = factsOn(fen, san, seat, { video, spoken, held }); } catch (e) { err = String(e).slice(0, 200); }
-    appendFileSync(out, JSON.stringify({ game: gi, ply: k + 1, fen, san, seat, err,
+    try { all = factsOn(fen, san, g.studentSeat ?? seat, { video, spoken, held }); } catch (e) { err = String(e).slice(0, 200); }
+    appendFileSync(out, JSON.stringify({ game: gi, ply: k + 1, fen, san, seat: g.studentSeat ?? seat, err,
       // the fact's own features, for the fit's label table (scripts/danya-fit/label-table.py)
       all: all.map((f) => ({ computer: f.computer, text: f.text, idea: f.idea, kind: f.kind, weight: f.weight, stakes: f.stakes ?? null, squares: f.squares, source: f.source, restates: f.restates ?? false, claims: f.claims ?? [] })),
       said: spoken.review.map((f) => ({ computer: f.computer, text: f.text })),
