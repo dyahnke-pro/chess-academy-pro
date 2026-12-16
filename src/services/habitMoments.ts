@@ -92,7 +92,7 @@ export type HabitMoment =
   | { kind: 'toothless'; mine: false; best: string; costCp: number }
   | { kind: 'sideline-met'; mine: false; yours: string; yourPct: number; engineBest: boolean; bookPct: number | null }
   | { kind: 'rim-for-centre'; seat: 'student'; rim: Unit; guards: Unit[] }
-  | { kind: 'think-budget'; mine: boolean; band: 'only' | 'complex' | 'won-many'; moves: string[]; gapCp: number; played: boolean; captures?: number }
+  | { kind: 'think-budget'; mine: boolean; band: 'only' | 'complex' | 'won-many' | 'captures'; moves: string[]; gapCp: number; played: boolean; captures?: number }
   | { kind: 'clock'; read: ClockRead }
   | { kind: 'won-not-simple'; mine: boolean; only: string; next: string; bestCp: number; nextCp: number }
   | { kind: 'dynamic'; mine: boolean; contacts: Array<{ from: string; to: string }> }
@@ -719,6 +719,9 @@ export function shieldTrap(fen: string, side: Color): { shield: Unit; by: Unit; 
   return null;
 }
 
+/** A capture this close to the best (cp) is one that works. */
+const CAPTURE_WORKS_CP = 50;
+
 export function habitMoments(i: HabitInput): HabitMoment[] {
   const out: HabitMoment[] = [];
   const before = boardOf(i.fenBefore);
@@ -1158,6 +1161,11 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     else if (best >= WON_CP && best < 5000 && keeps.length >= 4 && played) out.push({ kind: 'think-budget', mine, band: 'won-many', moves: keeps.map((x) => x.san as string), gapCp: 0, played: true });
     else if (!choice && best - (moverLines[1].cp as number) >= ONLY_GAP_CP && moverLines[0].san && Math.abs(best) < 600) {
       out.push({ kind: 'think-budget', mine, band: 'only', moves: [moverLines[0].san, moverLines[1].san ?? ''].filter(Boolean), gapCp: best - (moverLines[1].cp as number), played: playedLine === i.before[0] });
+    } else if (captures !== null && mv.captured && playedCost != null && playedCost <= CAPTURE_WORKS_CP) {
+      // SEVERAL CAPTURES, GO THROUGH EACH (his "with several captures on the
+      // board, check each one for tactics"): a loaded board, and the student's
+      // capture is one that works (within half a pawn of the best).
+      out.push({ kind: 'think-budget', mine, band: 'captures', moves: [mv.san], gapCp: playedCost, played: true, captures });
     }
   }
 
