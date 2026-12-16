@@ -114,6 +114,11 @@ export type TryClaim =
    *  other rook can join on d8): the reply takes back with a rook, and their
    *  other rook can step onto the same file, which holds no pawn of theirs. */
   | { kind: 'rooks-double'; reply: string; rook: Square; join: Square; file: string; open: boolean }
+  /** THE HIT PIECE GETS OUT (Danya v4 …Bc8 against the knight on a6: Bxd5
+   *  …exd5 Nxc7 gets it out): the try hits a piece of theirs, and the line
+   *  takes that piece off its square to a square the try's side cannot win
+   *  it on. `line` runs from the reply to the escape. */
+  | { kind: 'hit-escapes'; unit: TryUnit; line: readonly string[]; to: Square }
   /** THE TRADE FOR THEIR POOREST PIECE (Danya v4 Nxd7: their bishop on d7
    *  had only c8 and e8 to go to): the try takes a bishop with a minor, and
    *  the bishop, unpinned, had two safe squares or fewer. */
@@ -844,6 +849,30 @@ function tradesPoorRead(fen: string, m: Move): TryClaim | null {
   const safe = pieceSafeSquares(fen, m.to);
   if (!safe || safe.length > 2) return null;
   return { kind: 'trades-poor', taken: { piece: m.captured, square: m.to, color: m.color === 'w' ? 'b' : 'w' }, by: m.piece, squares: safe };
+}
+/** The try hits a piece of theirs it did not hit before (a minor or more)
+ *  that then has no safe square, and within the next four moves the line
+ *  moves that piece away to a square the try's side cannot win it on. */
+function hitEscapesRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t0 = w.moves[0];
+  if (!t0 || t0.captured || !w.boards[1]) return null;
+  const b0 = w.boards[0]; const b1 = w.boards[1];
+  const them = other(t0.color);
+  const hit = units(b1, them).find((u) => u.piece !== 'p' && u.piece !== 'k' && b1.attackers(u.square, t0.color).includes(t0.to) && !b0.attackers(u.square, t0.color).includes(t0.from));
+  if (!hit) return null;
+  // …and the piece has no safe square right then: a plain retreat is no
+  // escape worth naming.
+  const safe = pieceSafeSquares(b1.fen(), hit.square);
+  if (!safe || safe.length > 0) return null;
+  for (let i = 1; i < Math.min(w.moves.length, 5); i += 1) {
+    const x = w.moves[i];
+    if (x.color === t0.color && x.to === hit.square) return null; // taken first
+    if (x.color !== them || x.from !== hit.square) continue;
+    const there = w.boards[i + 1];
+    try { if (legalSeeGainFor(there.fen(), x.to, t0.color) >= 1) return null; } catch { return null; }
+    return { claim: { kind: 'hit-escapes', unit: hit, line: w.moves.slice(1, i + 1).map((y) => dotted(y.san, y.color)), to: x.to }, at: i };
+  }
+  return null;
 }
 /** The try captures, the reply takes back with a rook, and their other rook
  *  can then step onto the same file — a file with no pawn of theirs on it. */
@@ -2239,6 +2268,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'lets-escape': return [c.unit.square];
     case 'leaves-taken': return [c.unit.square];
     case 'rooks-double': return [c.rook, c.join];
+    case 'hit-escapes': return [c.unit.square, c.to];
     case 'trades-poor': return [c.taken.square, ...c.squares];
     case 'safe-grab': return [c.unit.square];
     case 'outpost-if-falls': return [c.pawn.square, c.square];
@@ -2623,6 +2653,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!isBest && cost >= 60 && bestWalk) { const le = letsEscapeRead(w, bestWalk); if (le) lineFacts.push(le); }
     if (!isBest && cost >= 60 && bestWalk) { const lt = leavesTakenRead(w, bestWalk); if (lt) lineFacts.push(lt); }
     { const rd = rooksDoubleRead(w); if (rd) lineFacts.push(rd); }
+    if (!isBest && cost >= 100) { const he = hitEscapesRead(w); if (he) lineFacts.push(he); }
     for (const f of lineFacts) {
       if (f.claim.kind !== 'wins' || f.at + 1 >= w.boards.length) continue;
       const off = queenOutOfPlay(w.boards[f.at + 1], other(f.claim.gainer));

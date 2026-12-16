@@ -4255,6 +4255,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'open-file': return `${t.name} puts the rook on the ${c.open ? 'open' : 'half-open'} ${c.file}-file.`;
     case 'break-reply': return `If ${t.name}, ${c.reply} strikes in the centre and hits ${tryUnit(c.target, student)}.`;
     case 'lets-escape': return `If ${t.name}, ${tryUnit(c.unit, student)} gets away with ${c.reply}. ${c.best} takes it first.`;
+    case 'hit-escapes':
+      return `If ${t.name} hits ${tryUnit(c.unit, student)}, it has no safe square, but ${c.line.join(' ')} gets it out.`;
     case 'trades-poor': {
       const own = t.mover === student ? 'your' : 'their';
       const where = c.squares.length === 0 ? 'with no safe square at all' : `with only ${andList([...c.squares])} to go to`;
