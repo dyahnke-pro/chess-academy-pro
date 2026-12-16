@@ -1,0 +1,21 @@
+Re-walk of videos 2 and 3 with mirror keys, bench r1 — 2026-12-16 3:41 PM CST
+
+== 6si_sctYAS0 section-score (game + tries walk) ==
+6si_sctYAS0 play   counted  82  computed  78 (95%)  Review says  60 (73%)  Learn says  56 (68%)
+6si_sctYAS0 review counted  72  computed  65 (90%)  Review says  20 (28%)  Learn says  19 (26%)
+6si_sctYAS0 extras (sentences said that are no keyed idea): Review 6 of 326, Learn 3 of 286
+
+== 6si_sctYAS0 key-measure ==
+plies 39; said 113; his 91; extra 0; game-board keyed ideas in range 95, said 85; missing ['2', '4', '83', '10', '11', '12', '48', '59', '61', '74']
+reworded (his idea, other wording): [(8, '104'), (11, '16'), (15, '104'), (22, '104'), (27, '58'), (36, '78')]
+
+== 1671V8LrEwk section-score ==
+1671V8LrEwk play   counted  78  computed  74 (95%)  Review says  46 (59%)  Learn says  51 (65%)
+1671V8LrEwk review counted   6  computed   6 (100%)  Review says   3 (50%)  Learn says   3 (50%)
+1671V8LrEwk extras (sentences said that are no keyed idea): Review 9 of 177, Learn 6 of 193
+
+== 1671V8LrEwk key-measure ==
+plies 56; said 88; his 68; extra 2; game-board keyed ideas in range 72, said 52; missing ['5', '9', '10', '11', '12', '13', '14', '19', '21', '31', '33', '34', '42', '44', '51', '54', '57', '59', '60', '74']
+reworded (his idea, other wording): [(36, '56'), (44, '61')]
+EXTRA (36, 'computeMoveFundamentals', 'It also kicks their queen off b5, gaining time.')
+EXTRA (43, 'planThreadTurn', "The plan from here is to get your passed pawn on d5 promoting. It is four pushes from queening. Here's how: their knight")
