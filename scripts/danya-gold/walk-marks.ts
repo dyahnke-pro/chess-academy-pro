@@ -6,6 +6,7 @@
 // (its plyInput, read-only copy: the stored engine reads, the record's grade).
 // usage: DANYA_FACTS_DIR=<bench dir> DANYA_NO_TRIES=1 tsx scripts/danya-gold/walk-marks.ts <video> <out.jsonl> [plies "1-15"]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { setMirrorKey, type MirrorKeyEntry } from '../../src/services/mirrorKey';
 import { Chess } from 'chess.js';
 import { linesOf, evalOf, type EngineRead } from '../../src/test/replayGame';
 import { classifyMove } from '../../src/services/moveRating';
@@ -16,6 +17,8 @@ import { leadingBookPlies } from '../../src/services/bookDeparture';
 import { __setLocalDbForTests } from '../../src/services/masterPlayLookup';
 import { __setExplorerBookForTests } from '../../src/services/mastersContinuation';
 import type { GameClock } from '../../src/services/timeTroubleDetector';
+// DANYA_MIRROR_KEY: the mirror key decides what is said (mirrorKey.ts), so the marks are the ones a mirrored video draws.
+if (process.env.DANYA_MIRROR_KEY && existsSync(process.env.DANYA_MIRROR_KEY)) setMirrorKey(JSON.parse(readFileSync(process.env.DANYA_MIRROR_KEY, 'utf8')) as MirrorKeyEntry[]);
 
 const [video, out, range] = process.argv.slice(2);
 const [lo, hi] = range ? range.split('-').map(Number) : [1, 9999];
