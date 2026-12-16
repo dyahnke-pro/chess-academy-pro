@@ -3374,8 +3374,12 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const behind = s.behind ? s.behind : null;
       return `hits ${t[0]}, pinned to ${behind ? unitWords(behind, student) : 'what stands behind it'}: it cannot move without losing the ${behind ? STRIKE_PIECE[behind.piece] : 'piece behind it'}`;
     }
-    case 'discovered':
+    case 'discovered': {
+      // A discovery that comes with check: the king has to answer first, and
+      // the unit the uncovered piece hits falls (the line proves it, `wins`).
+      if (s.check && s.wins && s.wins.square === s.targets[0]?.square && s.targets[0]?.piece !== 'k') return `is a discovered attack: it gives check and uncovers ${s.uncovered ? unitWords(s.uncovered, student) : 'a piece'} onto ${t[0]}, so the ${STRIKE_PIECE[s.wins.piece]} on ${s.wins.square} falls`;
       return `uncovers ${s.uncovered ? unitWords(s.uncovered, student) : 'a piece'} onto ${t[0]}`;
+    }
     case 'greek-gift':
       return 'is the Greek gift: the bishop takes on h7 with check and the knight follows with check';
     case 'f7-shot':
@@ -5049,9 +5053,14 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'threat-after-check': {
       // gaps-r7 (QVw8 #51): the check is over, the old threat is not.
       const u = habitUnitWords(m.unit); const b = habitUnitWords(m.by);
+      // The second fact to collect: how few squares it has to go to
+      // (mirror 26ZXZEiudhA #133), said when two or fewer are safe.
+      const few = m.safe && m.safe.length <= 2
+        ? m.safe.length === 0 ? ' It has no safe square to go to.' : ` It has only ${m.safe.length === 1 ? `one safe square, ${m.safe[0]}` : `two safe squares, ${andList(m.safe)}`}.`
+        : '';
       return rotateStem([
-        `${m.answer} meets the check, but your ${u} is still hit by their ${b}. Once the checks stop, look back at what was hanging before them: save it first.`,
-        `The check is answered, and the old threat is back: their ${b} still attacks your ${u}. Don't let the checks make you forget a piece that was already loose.`,
+        `${m.answer} meets the check, but your ${u} is still hit by their ${b}.${few} Once the checks stop, look back at what was hanging before them: save it first.`,
+        `The check is answered, and the old threat is back: their ${b} still attacks your ${u}.${few} Don't let the checks make you forget a piece that was already loose.`,
       ], stemKeyOf(key));
     }
     case 'calm-threat': {

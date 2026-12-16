@@ -33,6 +33,7 @@ import { clockReads, type ClockRead, type GameClock } from './timeTroubleDetecto
 import { moveJob, THEIRS } from './bookMoveWhy';
 import { NO_FOLLOW, settledNetForLine, computeExchangeLedger, materialGainWords } from './exchangeLedger';
 import { moveStops } from './moveStops';
+import { pieceSafeSquares } from './queenNet';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { leadUpWords } from './exchangeLedger';
@@ -154,7 +155,10 @@ export type HabitMoment =
   /** gaps-r7 (QVw8 #51): their move answers a check, and a unit of the
    *  student's that was already hit before the check is still hit — the
    *  engine's best saves it. */
-  | { kind: 'threat-after-check'; answer: string; unit: Unit; by: Unit }
+  | { kind: 'threat-after-check'; answer: string; unit: Unit; by: Unit;
+      /** REQUIRED: the squares the hit unit can go to without being won there
+       *  (`pieceSafeSquares`, read on the board after the answer); null when the read cannot stand. */
+      safe: string[] | null }
   /** lessons-none-r7 (OE2p #30, QVw8 #234/#257): a quiet move newly aims a piece
    *  at a square next to the other king, and the engine says it wins nothing:
    *  one move rarely decides — do not fear every one-move threat. */
@@ -2084,7 +2088,7 @@ function roundFour(x: R4): HabitMoment[] {
         if (best.slice(0, 2) !== p.square && best.slice(2, 4) !== by.square) continue;
         found = { unit: { square: p.square, piece: p.type }, by };
       }
-      if (found) out.push({ kind: 'threat-after-check', answer: mv.san, unit: found.unit, by: found.by });
+      if (found) out.push({ kind: 'threat-after-check', answer: mv.san, unit: found.unit, by: found.by, safe: pieceSafeSquares(fenAfter, found.unit.square as Square) });
     }
   }
 

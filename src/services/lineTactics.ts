@@ -543,6 +543,20 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
         // What the line takes on a target's square — or, where the targets
         // run and are caught later, at least a minor's worth over the window.
         const taken = bestTaken(w, i + 1, seat, pieces.map((u) => u.square));
+        // THE DISCOVERY BEHIND THE FORK: the unit that falls is taken by a
+        // slider the move uncovered (the knight checks and is taken, and the
+        // queen behind it takes the queen it now hits). The forker did not
+        // win it; the line the move opened did, so the motif is the
+        // discovered attack.
+        if (taken) {
+          const by = w.moves.slice(i + 1, i + 1 + GAIN_WINDOW).find((x) => x.color === seat && x.to === taken.square && x.captured === taken.piece);
+          const slider = by && 'brq'.includes(by.piece) && by.from !== m.to && lineThrough(by.from, taken.square, m.from) ? after.get(by.from) : null;
+          if (by && slider && slider.color === seat && attackedBy(after, by.from).includes(taken.square)) {
+            out.push({ ...base, motif: 'discovered', sans: sansOf(w, Math.min(w.moves.length - 1, i + 2)), path: pathOf(w, Math.min(w.moves.length - 1, i + 2)), striker: { piece: m.piece, square: m.to, color: seat },
+              targets: [unitAt(after, taken.square) as StrikeUnit], behind: null, uncovered: { piece: slider.type, square: by.from, color: seat }, wins: taken });
+            continue;
+          }
+        }
         if (taken || gain >= 2 || bigTwo) {
           out.push({ ...base, motif: 'fork', sans: sansOf(w, Math.min(w.moves.length - 1, i + 2)), path: pathOf(w, Math.min(w.moves.length - 1, i + 2)),
             striker: { piece: m.piece, square: m.to, color: seat }, targets: hit.sort((a, b) => STRIKE_VALUE[b.piece] - STRIKE_VALUE[a.piece]), behind: null, uncovered: null, wins: taken });
