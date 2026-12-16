@@ -85,3 +85,33 @@ describe('#8/#9 no "finish developing first" and no pin lesson beside a forced m
     expect(habitsOf(GAME6.slice(0, 33), 'w', 'your', null).map((h) => h.kind)).toContain('undeveloped');
   });
 });
+
+import { computeMoveFacets, NO_TEACHING_CONTEXT } from './reviewFullData';
+import { NO_SECOND_READ } from './inaccuracyCall';
+import { facetLines } from '../test/reviewFacetLines';
+import { mateEvalFor } from './engineConstants';
+
+describe('#9 a move that hands over mate is not called an inaccuracy', () => {
+  const run = (classification: string, evaluation: number, preMoveEval: number): string => facetLines(computeMoveFacets({
+    secondReads: NO_SECOND_READ, seenFundamentals: new Set(), teaching: NO_TEACHING_CONTEXT,
+    fenBefore: 'r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17',
+    fenAfter: '2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18', san: 'Rc8', ply: 34,
+    moverColor: 'black', playerColor: 'white', studentColorWB: 'w',
+    evaluation, preMoveEval, costCp: 200, heardVerdict: null,
+    classification, bestMoveSan: 'Qc7',
+    prevCap: { square: null, capturedValue: 0, net: 0 }, allSans: [],
+    forcedRunStartPly: null, forcedRunFact: null, playedLineEarlierUci: null,
+    playedLineUci: ['d5c6', 'd7c7', 'c1f4', 'f8d6', 'd1d6'], bestLineUci: ['b6c7'],
+    replyBestSan: 'dxc6+', replyEvaluation: mateEvalFor(3),
+  })).join(' ');
+  it('…Rc8 with a mate in 3 read after it: a blunder, not an inaccuracy', () => {
+    const all = run('inaccuracy', mateEvalFor(3), 450);
+    expect(all).not.toMatch(/Rc8 was an inaccuracy/);
+    expect(all).toMatch(/Rc8 was a blunder/);
+  });
+  it('control: with no mate read the band stands', () => {
+    const all = run('inaccuracy', 650, 450);
+    expect(all).not.toMatch(/Rc8 was a blunder/);
+    expect(all).toMatch(/Rc8 was an inaccuracy/);
+  });
+});

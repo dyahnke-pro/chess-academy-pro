@@ -496,7 +496,16 @@ export function computeMoveFacets(
     // (amateur review walk 2026-09-27). The label stands; the number goes.
     // A cost that rounds to nothing contradicts its own grade too. ONE TABLE
     // decides both (unity U2, `costFitsGrade`) — Learn reads the same one.
-    const swingBit = costsPoints && costFitsGrade(ctx.classification as SpokenGradeLabel, swing) ? `, costing ${costWords(swing as number)}` : '';
+    const storedAfter = storedMate(ctx.evaluation);
+    const allowedMate = storedAfter !== null && (ctx.moverColor === 'white' ? storedAfter < 0 : storedAfter > 0) ? Math.abs(storedAfter) : null;
+    // ONE GRADE WITH ITS MATE (mirror 6si #9: "Their Rc8 was an inaccuracy —
+    // it hands you a forced mate in 3"): a move whose read is a mate against
+    // the mover, from a board that was not already mated, is a blunder by the
+    // one grader's mate rule (`gradeMove`), whatever band the cost alone read.
+    const storedBefore = storedMate(ctx.preMoveEval);
+    const matedBefore = storedBefore !== null && (ctx.moverColor === 'white' ? storedBefore < 0 : storedBefore > 0);
+    const gradeSaid = costsPoints && allowedMate !== null && !matedBefore ? 'blunder' : ctx.classification;
+    const swingBit = costsPoints && costFitsGrade(gradeSaid as SpokenGradeLabel, swing) ? `, costing ${costWords(swing as number)}` : '';
     // WHY it's a mistake, when we can prove it (a premature central break). Danya
     // leads with the positional reason, THEN names the better move — so does this.
     const whyBad = (ctx.classification === 'mistake' || ctx.classification === 'blunder' || ctx.classification === 'inaccuracy')
@@ -535,8 +544,6 @@ export function computeMoveFacets(
     // Ke6 was a blunder. It let them play Qe5#." — the record's own read was
     // a mate against the mover, and the one error computer was handed none, so
     // it worded the mate as an ordinary reply and the mate came second).
-    const storedAfter = storedMate(ctx.evaluation);
-    const allowedMate = storedAfter !== null && (ctx.moverColor === 'white' ? storedAfter < 0 : storedAfter > 0) ? Math.abs(storedAfter) : null;
     allowedMateHere = allowedMate;
     const ew = bestSan && fellShort
       ? errorWhy({
@@ -545,7 +552,7 @@ export function computeMoveFacets(
         bestSan, bestLineUci: ctx.bestLineUci, replyLineUci: costsPoints ? ctx.playedLineUci : [],
         missedMate: null, allowedMate,
         bestMate: moverGaveUpMate(ctx.preMoveEval, ctx.evaluation, ctx.moverColor) ? 'forced' : null,
-        quality: ctx.classification === 'inaccuracy' ? 'inaccuracy' : ctx.classification === 'blunder' ? 'blunder' : 'mistake',
+        quality: gradeSaid === 'inaccuracy' ? 'inaccuracy' : gradeSaid === 'blunder' ? 'blunder' : 'mistake',
         priorMove: priorMoveLeadingTo(ply >= 2 && ctx.teaching.prevFenBefore ? { fenBefore: ctx.teaching.prevFenBefore, san: ctx.allSans[ply - 2] } : null, fenBefore),
         replySan: ctx.allSans[ply] ?? null,
         // Their reply's score against their best, from the replying side.
@@ -629,7 +636,7 @@ export function computeMoveFacets(
     // — they come out two pawns up"); review dropped it.
     const tailSaid = consequence && ew?.tail ? (opponentMoved ? seatPieces(toOtherSeat(ew.tail)) : seatPieces(ew.tail)) : '';
     const praiseBit = positive ? praiseWhy(ctx.classification, ctx.preMoveEval, ctx.evaluation, ctx.moverColor) : '';
-    const qf = put('errorWhy', positive ? 'praise' : 'quality', `${verdictSentence(ctx.classification, isStudent, san)}${swingBit}${praiseBit}${mateRides ? ` — ${continueSentence(consequence)}` : ''}.${after}${heardNow && heardRides ? ` ${heardNow.text}` : ''}${failedSaid ? ` ${failedSaid}` : ''}${tailSaid}`);
+    const qf = put('errorWhy', positive ? 'praise' : 'quality', `${verdictSentence(gradeSaid, isStudent, san)}${swingBit}${praiseBit}${mateRides ? ` — ${continueSentence(consequence)}` : ''}.${after}${heardNow && heardRides ? ` ${heardNow.text}` : ''}${failedSaid ? ` ${failedSaid}` : ''}${tailSaid}`);
     // The verdict's proof is the line its words name: the better move's own
     // line when the reason came from it, the line after the move when the
     // punishment did.
