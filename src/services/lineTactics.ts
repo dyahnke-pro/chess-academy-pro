@@ -38,7 +38,7 @@ export const STRIKE_VALUE: Readonly<Record<PieceSymbol, number>> = { p: 1, n: 3,
 export interface StrikeUnit { piece: PieceSymbol; square: Square; color: Color }
 
 export type StrikeMotif = 'mate' | 'fork' | 'pin' | 'discovered' | 'pinned-hit' | 'greek-gift' | 'f7-shot' | 'loose' | 'outweighs'
-  | 'double-check' | 'trapped' | 'hunted' | 'xray-answer' | 'two-for-rook' | 'self-pin' | 'tempo';
+  | 'double-check' | 'trapped' | 'hunted' | 'xray-answer' | 'two-for-rook' | 'self-pin' | 'tempo' | 'decoy';
 
 export interface Strike {
   motif: StrikeMotif;
@@ -67,6 +67,10 @@ export interface Strike {
   mateIn: number | null;
   /** In a mate line: the defender's moves that only block a check. */
   blocks: readonly string[];
+  /** A decoy (mirror 26ZXZEiudhA #142): the king's capture that lands it on
+   *  the square, the check that follows there, the promotion it makes time
+   *  for — each as said ("…" on a Black move). */
+  decoy?: { take: string; check: string; promotes: string };
   /** A trapped or hunted piece's safe squares (none when trapped). */
   safe?: readonly Square[];
   /** A mate in two that starts with a check: every king reply and the mate
@@ -445,6 +449,26 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
           striker: pin.pinner, targets: [pin.pinned], behind: pin.behind, uncovered: null, wins: null, ...(pile ? { pileOn: nx.san } : {}) });
       }
     }
+    // THE DECOY (mirror 26ZXZEiudhA #142): the move starts the trades, their
+    // king takes back and lands on a square where the next move of the
+    // striker checks it, and the check buys the move for a promotion.
+    if (m.captured) {
+      const said = (x: Move): string => `${x.color === 'b' ? '…' : ''}${x.san}`;
+      for (let j = i + 1; j <= Math.min(w.moves.length - 2, i + 4); j += 1) {
+        const k = w.moves[j];
+        if (!k.captured && k.color !== seat) break;
+        if (k.color === seat || k.piece !== 'k' || !k.captured) continue;
+        const chk = w.moves[j + 1];
+        const pro = w.moves.slice(j + 2, j + 5).find((x) => x.color === seat && !!x.promotion);
+        if (chk && chk.color === seat && /\+/.test(chk.san) && pro) {
+          const upto = w.moves.indexOf(pro);
+          out.push({ ...base, motif: 'decoy', sans: sansOf(w, upto), path: pathOf(w, upto), striker: { piece: m.piece, square: m.to, color: seat },
+            targets: [{ piece: 'k', square: k.to as Square, color: other(seat) }], behind: null, uncovered: null, wins: null,
+            decoy: { take: said(k), check: said(chk), promotes: said(pro) } });
+        }
+        break;
+      }
+    }
     // TWO PIECES FOR A ROOK: the move gives a rook for a minor piece, and
     // the trades that follow collect a second minor (…Rxf4 Nxf4 …Qxf4).
     if (m.piece === 'r' && m.captured && (m.captured === 'b' || m.captured === 'n')) {
@@ -820,7 +844,7 @@ const seatScore = (l: EngineLine, c: Color): number => {
 /** Worth naming: a mate, a pin to the king or queen, a fork that wins, a
  *  discovery on their king or a piece, a pinned piece hit, the Greek gift, a
  *  loose piece taken. */
-const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'f7-shot', 'double-check', 'fork', 'trapped', 'pinned-hit', 'pin', 'discovered', 'xray-answer', 'two-for-rook', 'self-pin', 'hunted', 'outweighs', 'loose'];
+const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'f7-shot', 'double-check', 'fork', 'trapped', 'pinned-hit', 'pin', 'discovered', 'xray-answer', 'two-for-rook', 'decoy', 'self-pin', 'hunted', 'outweighs', 'loose'];
 
 /** How deep into a line a shot is still said: the move, the reply and the
  *  shot after it (his tries are two or three moves long). */

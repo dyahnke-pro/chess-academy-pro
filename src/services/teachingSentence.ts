@@ -3347,6 +3347,15 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
   }
 }
 
+/** THE PIECE THAT STOOD WAITING (`longBackers`): the capture a long-placed
+ *  bishop makes work, said on the capture. */
+export function renderLongBacker(l: { side: 'w' | 'b'; capture: string; square: string; bishop: string; placed: string; placedAt: number; at: number }, student: 'w' | 'b'): string {
+  const mine = l.side === student;
+  const dot = (san: string): string => `${l.side === 'b' ? '…' : ''}${san}`;
+  const moves = countWord(Math.round((l.at - l.placedAt) / 2));
+  return `${dot(l.capture)} works because of ${mine ? 'your' : 'their'} bishop on ${l.bishop}: it has stood there since ${dot(l.placed)}, ${moves} moves ago, and it covers ${l.square}.`;
+}
+
 // ── THE TACTIC IN A LINE (`lineTactics`, transcript gold 2026-12-06) ──────
 
 const STRIKE_PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
@@ -3408,6 +3417,11 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
     case 'self-pin': {
       const pile = s.pileOn ? `, and ${s.seat === 'b' ? '…' : ''}${s.pileOn} piles on the pinned ${STRIKE_PIECE[s.targets[0].piece]}` : '';
       return `walks into a pin: ${unitWords(s.striker, student)} pins ${t[0]} to ${s.behind ? unitWords(s.behind, student) : 'what stands behind it'}${pile}`;
+    }
+    case 'decoy': {
+      const d = s.decoy;
+      const king = unitWords(s.targets[0], student).replace(/ on .*/, '');
+      return d ? `starts the trades that draw ${king} to ${s.targets[0].square}: after ${d.take}, ${d.check} comes with check, and that gains the move for ${d.promotes}` : `draws ${king} to ${s.targets[0].square}`;
     }
     case 'two-for-rook':
       return `gives up the rook, and the trades that follow win ${andList(s.targets.map((u) => `the ${STRIKE_PIECE[u.piece]}`))} for it: two pieces for a rook`;
