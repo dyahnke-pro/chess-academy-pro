@@ -15,6 +15,7 @@
 // shapes are their tries, and a try that attacks a piece is said with its
 // answer ("If …h6, Bh4: …"). Data only: `teachingSentence.renderWhyNot`
 // writes the sentence.
+import { pieceSafeSquares } from './queenNet';
 import { guardLost } from './squareReads';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, temptingRefuted, temptingOnBoard, squareChoiceSiblings, type WeighRead } from './weighedMoves';
@@ -64,7 +65,11 @@ export type WhyNotReason =
     /** The try pins the unit to their king, and this move of theirs (SAN)
      *  steps a piece between: the pin is blocked as well as guarded
      *  (…Bd7 against Bb5). Null when it is no pin or nothing can block. */
-    pinBlock: string | null }
+    pinBlock: string | null;
+    /** A rook or queen hit deep in the other half: the squares it can step to
+     *  safely and stay at least as far up the board (video 4, the rook on f4:
+     *  guarded, and e4 is there for it). Empty otherwise. */
+    forward: string[] }
   /** A try that hits a piece, met by that piece stepping away and still
    *  hitting a unit of the try's side. */
   | { kind: 'met'; reply: string; piece: string; from: string; to: string; hits: { piece: string; square: string } | null; pin: boolean }
@@ -462,9 +467,20 @@ function guardedReason(fen: string, m: Move): WhyNotReason | null {
     if (!g) continue;
     const gp = again.get(g);
     if (!gp || gp.type === 'k') continue;
-    return { kind: 'guarded', target: name(again.get(t)!.type), targetSq: t, guard: name(gp.type), guardSq: g, pinBlock: pinBlockOf(after, m, t as Square, kingAt as Square | null) };
+    return { kind: 'guarded', target: name(again.get(t)!.type), targetSq: t, guard: name(gp.type), guardSq: g, pinBlock: pinBlockOf(after, m, t as Square, kingAt as Square | null), forward: forwardSafe(after.fen(), t as Square) };
   }
   return null;
+}
+
+/** A rook or queen standing in the other side's half: the squares it can step
+ *  to without being won there and stay at least as far up the board. */
+function forwardSafe(fen: string, t: Square): string[] {
+  const b = boardOf(fen);
+  const p = b?.get(t);
+  if (!p || (p.type !== 'r' && p.type !== 'q')) return [];
+  const up = (sq: string): number => (p.color === 'w' ? Number(sq[1]) : 9 - Number(sq[1]));
+  if (up(t) < 5) return [];
+  return (pieceSafeSquares(fen, t) ?? []).filter((sq) => up(sq) >= up(t) && !b!.get(sq as Square)).sort();
 }
 
 /** The try's piece on `m.to` pins the unit on `t` to their king on `king`

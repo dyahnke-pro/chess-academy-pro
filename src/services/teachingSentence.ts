@@ -3603,7 +3603,7 @@ export function renderWhyNot(d: WhyNotData): string {
       first = r.pinBlock
         ? `${d.name} pins ${opp} ${r.target} on ${r.targetSq} to ${opp} king, but that is no threat: the ${r.guard} on ${r.guardSq} guards it, and ${r.pinBlock} can step in to block the pin`
         : d.played
-        ? `${d.name} hits ${opp} ${r.target} on ${r.targetSq}, but it is guarded: the ${r.guard} on ${r.guardSq} covers it`
+        ? `${d.name} hits ${opp} ${r.target} on ${r.targetSq}, but it is guarded: the ${r.guard} on ${r.guardSq} covers it${r.forward.length ? `. ${opp === 'your' ? 'Your' : 'Their'} ${r.target} can also step to ${orList(r.forward)} and stay just as far up the board` : ''}`
         : `${d.name} lines up on ${opp} ${r.target} on ${r.targetSq}, but that is no threat: the ${r.guard} on ${r.guardSq} guards it`;
       break;
     case 'can-wait': {
