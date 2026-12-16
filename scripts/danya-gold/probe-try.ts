@@ -24,7 +24,8 @@ const ranked = [...all].sort((a, b) => (white ? 1 : -1) * ((b.evaluation ?? 0) -
 // WEIGHING READ HOLDS EVERY LEGAL MOVE, and a claim about "every other move"
 // (`forced-give`, `takes-all-lose`) is said only with all of them: the whole
 // read is handed once more and only those claims are added from it.
-const EVERY_MOVE_KINDS = new Set(['forced-give', 'takes-all-lose']);
+// `castle-waits` reads ANOTHER move (castling) and its answer, so it needs that read too.
+const EVERY_MOVE_KINDS = new Set(['forced-give', 'takes-all-lose', 'castle-waits']);
 const shape = (l: (typeof ranked)[number]) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null });
 const reads = [...ranked.slice(0, 3), ...ranked.slice(3).filter((l) => want.has(l.moves[0]))].map(shape);
 for (const l of reads) console.log('  read', l.moves.slice(0, 8).join(' '), l.evaluation);

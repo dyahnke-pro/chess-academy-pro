@@ -37,7 +37,7 @@ for (const r of recs) {
   let said: Array<{ kind: string; text: string }> = []; let err: string | null = null;
   try {
     said = [...tryLines({ fen: B.fen, reads, rating: DEFAULT_STUDENT_RATING, played: null }),
-      ...tryLines({ fen: B.fen, reads: ranked.map(shape), rating: DEFAULT_STUDENT_RATING, played: null }).filter((t) => t.claim.kind === 'forced-give' || t.claim.kind === 'takes-all-lose')].filter((t) => t.uci === uci)
+      ...tryLines({ fen: B.fen, reads: ranked.map(shape), rating: DEFAULT_STUDENT_RATING, played: null }).filter((t) => t.claim.kind === 'forced-give' || t.claim.kind === 'takes-all-lose' || t.claim.kind === 'castle-waits')].filter((t) => t.uci === uci)
       .map((t) => ({ kind: t.claim.kind, text: renderTryLine(t, seat, stemKeyOf(`${B.fen}|try|${t.key}`)) })).filter((x) => x.text);
   } catch (e) { err = String(e).slice(0, 160); }
   appendFileSync(out, JSON.stringify({ id: r.id, move: B.move, line: B.line ?? [], rank: ranked.findIndex((l) => l.moves[0] === uci) + 1, of: ranked.length, err, said }) + '\n');
