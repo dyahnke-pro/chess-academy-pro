@@ -1,0 +1,3 @@
+20:01 UTC start v2: v1 texts re-found 80/81 (#76 changed)
+20:01 UTC re-judged open rows + #76; engine d18 on plies 18, 22-board, 44
+20:01 UTC done: judge-1671-v2.json written (77 whole, 3 corrected, 4 no-why, 0 missing, 19 set-aside)
