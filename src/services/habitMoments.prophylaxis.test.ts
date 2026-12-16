@@ -26,3 +26,10 @@ it('…c5 takes d4 from the knight on b3, their answer to …Ra4', () => {
 it('…c6 covers no square their answer uses (control)', () => {
   expect(run('c6').some((x) => x.kind === 'prophylaxis')).toBe(false);
 });
+
+it('the act carries its habit: ask where their pieces want to go next (v4 #157)', () => {
+  const m = run('c5').find((x) => x.kind === 'prophylaxis');
+  expect(renderHabitMoment(m!, '…c5', 'k')).toMatch(/Before each move, ask where their pieces want to go next\.$/);
+  // said once on the board: no second square-first habit for the same square
+  expect(run('c5').some((x) => x.kind === 'square-first' && x.square === 'd4')).toBe(false);
+});

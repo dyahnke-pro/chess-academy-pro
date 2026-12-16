@@ -4873,7 +4873,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'hypermodern':
       return `${san} is a hypermodern start: let them build the centre with their pawn on ${andList(m.pawns)}, then strike at it from a distance — your bishop from ${m.bishop}, and a pawn break later.`;
     case 'prophylaxis':
-      return `${san} takes ${m.square} away from their ${habitUnitWords(m.piece)}: after ${m.plan}, ${m.reply} was their answer. A quiet move that takes away their answer keeps your plan running.`;
+      return `${san} takes ${m.square} away from their ${habitUnitWords(m.piece)}: after ${m.plan}, ${m.reply} was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.`;
     case 'looks-impossible':
       return `${san} seems to drop your ${habitUnitWords(m.piece)} to ${m.take}, yet ${m.take} runs into ${m.refute}. Look twice at a move that seems impossible: the plain capture is often the trap.`;
     case 'think-budget':

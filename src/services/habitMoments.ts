@@ -2183,6 +2183,8 @@ function roundFour(x: R4): HabitMoment[] {
         try { k.move({ from: jump.from, to: jump.to }); } catch { return false; }
         return k.moves({ verbose: true }).some((x) => x.from === sq && !!x.captured && x.captured !== 'p') || attackedPieces(k, sq, mover);
       };
+      // The habit is said once: the prophylaxis read on the same square says it.
+      if (out.some((x) => x.kind === 'prophylaxis' && x.square === sq)) break;
       if (jump && hitsPiece()) { out.push({ kind: 'square-first', square: sq, knight: jump.from }); break; }
     }
   }
