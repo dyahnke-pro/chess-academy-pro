@@ -40,6 +40,8 @@ export type TryClaim =
   /** The line wins a unit for `gainer` (net, at its quiet end); `back`: the
    *  gainer had been behind in the line and the capture levels it. */
   | { kind: 'wins'; gainer: Color; unit: TryUnit; back: boolean; net: number; named: boolean;
+    /** The gainer's pieces (minor and up) the other side takes in the line, through the gainer's last capture. */
+    paid: readonly PieceSymbol[];
     /** The engine's score of the try, the mover's seat (cp; a mate is ±MATE_CP): "gets enough for it" is said only when the mover is not left clearly worse. */
     moverCp?: number;
     /** A win BACK that still leaves the gainer behind on the board: its material balance at the line's quiet end (pawns' worth, negative = behind), set when it is two or more behind although the gainer stood no further behind on the board than the unit is worth and a pawn — the win back looks as if it levels the game and does not (mirror -FRuDd_oXz4 #54). */
@@ -640,7 +642,12 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     const unitSq = (pick.x.flags.includes('e') ? `${pick.x.to[0]}${pick.x.from[1]}` : pick.x.to) as Square;
     const unit: TryUnit = { piece: pick.x.captured as PieceSymbol, square: unitSq, color: other(gainer) };
     const abs = material(w.boards[q + 1], gainer) - material(w.boards[q + 1], other(gainer));
-    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, ...(back && abs <= -2 && startFor >= -V[unit.piece] - 1.5 ? { stillBehind: abs } : {}) }, at };
+    // WHAT THE GAINER PAID FOR IT in the line (Danya v4 …fxg4 gxf4 …gxf3:
+    // the queen goes for two knights): the other side's captures, minor
+    // pieces and up.
+    // …through the gainer's last capture, the line the sentence says.
+    const paid = w.moves.slice(0, at + 1).filter((x) => x.color !== gainer && x.captured && x.captured !== 'p').map((x) => x.captured as PieceSymbol);
+    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, paid, ...(back && abs <= -2 && startFor >= -V[unit.piece] - 1.5 ? { stillBehind: abs } : {}) }, at };
   }
   return null;
 }

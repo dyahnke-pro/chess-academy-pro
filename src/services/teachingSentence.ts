@@ -4121,6 +4121,13 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
 
 /** One try fact as a sentence, from the student's seat. */
 /** The win of a try line, worded (the `wins` claim; the offside queen is added by the caller). */
+/** Pieces counted in words: "two knights", "a rook and a bishop". */
+function piecesWords(ps: readonly string[]): string {
+  const NUM = ['', 'a', 'two', 'three', 'four'];
+  const order = ['q', 'r', 'b', 'n'];
+  const parts = order.filter((p) => ps.includes(p)).map((p) => { const k = ps.filter((x) => x === p).length; return k === 1 ? `a ${TRY_PIECE[p]}` : `${NUM[k] ?? k} ${TRY_PIECE[p]}s`; });
+  return andList(parts);
+}
 function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student: 'w' | 'b', line: string, stem: number): string {
       const who = tryWho(c.gainer, student);
       const what = tryUnit(c.unit, student);
@@ -4140,7 +4147,9 @@ function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student
       if (c.back) return `If ${line}, ${who} win back ${what}.${verdict}`;
       const up = c.net === 1 ? 'a pawn' : `${c.net} pawns' worth`;
       if (!c.named) return `If ${line}, ${who} come out ${up} up.${verdict}`;
-      if (c.net < worth) return `If ${line}, ${who} win ${what} and come out ${up} up.${verdict}`;
+      // What was paid for it, in pieces ("for two knights"), when the line took any.
+      const paid = c.paid.length > 0 ? ` for ${piecesWords(c.paid)}` : '';
+      if (c.net < worth) return `If ${line}, ${who} win ${what}${paid} and come out ${up} up.${verdict}`;
       return `${rotateStem([`If ${line}, ${who} win ${what}.`, `${line} wins ${what} for ${c.gainer === student ? 'you' : 'them'}.`], stem)}${verdict}`;
     }
 
