@@ -334,6 +334,21 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
   // under attack at once — the pawn method of taking a chain apart.
   const second = ((): string => {
     if (!base) return '';
+    // A break that TAKES the base (axb5): the base was held by pieces only,
+    // and the lever on the head is still there after they take back (his
+    // "pieces are poor at keeping a pawn chain together").
+    if (mv.captured === 'p' && mv.to === struck) {
+      const guards = before.attackers(struck as Square, them).map((g) => ({ g, p: before.get(g) }));
+      if (guards.length === 0 || guards.some((x) => x.p?.type === 'p' || x.p?.type === 'k')) return '';
+      for (const held of pawnHits(struck, them)) {
+        const h = before.get(held);
+        if (!h || h.type !== 'p' || h.color !== them) continue;
+        const lever = before.attackers(held, me).find((a) => a !== mv.from && before.get(a)?.type === 'p');
+        if (!lever) continue;
+        return ` ${openSentence(theirs)} pawn on ${struck} had only pieces to guard it, ${andList(guards.map((x) => `the ${NAME[x.p!.type]} on ${x.g}`))}, and pieces hold a pawn chain badly: whichever takes back, ${whose} pawn on ${lever} still takes ${theirs} pawn on ${held}, the head of the chain.`;
+      }
+      return '';
+    }
     for (const held of pawnHits(struck, them)) {
       const h = before.get(held);
       if (!h || h.type !== 'p' || h.color !== them) continue;
