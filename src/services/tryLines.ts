@@ -142,6 +142,10 @@ export type TryClaim =
    *  of theirs can step onto it at once — and it does not matter (bc8,
    *  QVw89_6fh2Y#68–69: …a5 hands b5 to the bishop on d3, "pedantic"). */
   | { kind: 'harmless-hole'; hole: Square; by: TryUnit }
+  /** A pawn try that costs (not the engine's choice) takes the last pawn
+   *  guard off a piece of the mover's, and no pawn of the mover's can ever
+   *  cover that square again (mirror 26ZXZEiudhA #121: a4 gives up b3). */
+  | { kind: 'guard-gone'; square: Square; unit: TryUnit }
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
   | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null; reply?: string;
@@ -2288,6 +2292,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'safe-grab': return [c.unit.square];
     case 'outpost-if-falls': return [c.pawn.square, c.square];
     case 'harmless-hole': return [c.hole, c.by.square];
+    case 'guard-gone': return [c.square];
     case 'reply-pins': return [c.pinned.square, c.behind.square];
     case 'kicked': return [c.target.square, c.to, ...c.covered.map((x) => x.square)];
     case 'reply-hits': return [c.target.square];
@@ -2757,6 +2762,13 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       const hh = harmlessHole(args.fen, m);
       if (hh) push(m, hh, null, 0, read);
     }
+    // THE GUARD A COSTLY PAWN TRY GIVES UP FOR GOOD: not the engine's choice
+    // (40cp or more behind it), it leaves a piece of the mover's with no pawn
+    // guard that can ever come back.
+    if (m.piece === 'p' && !m.captured && !isBest && cost >= 40) {
+      const gg = guardGone(args.fen, m);
+      if (gg) push(m, gg, null, 0, read);
+    }
   }
   for (const tl of takesAllLose(args.fen, uniq, legal, mover)) push(tl.move, tl.claim, null, 0, tl.read);
   { const fg = forcedGive(args.fen, ranked, legal, mover); if (fg) push(bestMove, fg, null, 0, best); }
@@ -3158,6 +3170,29 @@ function takesAllLose(fen: string, reads: readonly WeighRead[], legal: Map<strin
  *  the pawn, a rank it passed, coverable by a pawn of the mover's before the
  *  try and by none after, empty, and a knight or bishop of theirs can step
  *  onto it now. The nearest such square to the pawn's new square. */
+/** The piece of the mover's a pawn try leaves without its last pawn guard,
+ *  on a square no pawn of the mover's can ever cover again (`guard-gone`). */
+function guardGone(fen: string, m: Move): TryClaim | null {
+  const before = boardOf(fen);
+  const after = boardOf(fen);
+  if (!before || !after) return null;
+  try { after.move({ from: m.from, to: m.to, promotion: m.promotion }); } catch { return null; }
+  const me = m.color; const them = other(me);
+  const dir = me === 'w' ? 1 : -1;
+  for (const df of [-1, 1]) {
+    const f = m.from.charCodeAt(0) + df; const r = Number(m.from[1]) + dir;
+    if (f < 97 || f > 104 || r < 1 || r > 8) continue;
+    const s = `${String.fromCharCode(f)}${r}` as Square;
+    const u = after.get(s);
+    if (!u || u.color !== me || u.type === 'p' || u.type === 'k') continue;
+    // no pawn of the mover's guards it after the try, and none can ever again
+    if (after.attackers(s, me).some((a) => after.get(a)?.type === 'p')) continue;
+    if (noPawnCanChallenge(before, s, them) || !noPawnCanChallenge(after, s, them)) continue;
+    return { kind: 'guard-gone', square: s, unit: { piece: u.type, square: s, color: me } };
+  }
+  return null;
+}
+
 function harmlessHole(fen: string, m: Move): TryClaim | null {
   const before = boardOf(fen);
   const after = boardOf(fen);
