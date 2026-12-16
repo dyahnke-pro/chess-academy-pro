@@ -949,6 +949,21 @@ function kingRunsReason(fen: string, m: Move, line: readonly string[]): WhyNotRe
     // the king has stepped, the mover comes out at least a pawn up, or mates.
     const rest = boardAfter(fen, line.slice(0, 6));
     if (rest && line.length > 2 && (rest.isCheckmate() || (m.color === 'w' ? 1 : -1) * (materialBalance(rest.fen()) - materialBalance(after.fen())) >= 1)) return null;
+    // …nor when the check gains the move: the mover's next move of the line
+    // (not a king move) gives check again, wins material by the exchange
+    // count, or hits a PIECE (never a pawn) worth more or unguarded — and is
+    // not the checker going back where it came from (Ba3+ …Kd7 Bc5, hitting the queen on b6).
+    if (line[2]) {
+      const nb = new Chess(after.fen());
+      const nm = play(nb, line[2]);
+      if (nm && nm.color === m.color && nm.piece !== 'k' && !(nm.from === m.to && nm.to === m.from)) {
+        const them: Color = m.color === 'w' ? 'b' : 'w';
+        const hitsPiece = nb.board().flat().some((x) => !!x && x.color === them && x.type !== 'k' && x.type !== 'p'
+          && nb.attackers(x.square, m.color).includes(nm.to)
+          && (nb.attackers(x.square, them).length === 0 || (MATERIAL_VALUE[x.type] ?? 0) > (MATERIAL_VALUE[nm.piece] ?? 0)));
+        if (nm.san.includes('+') || (!!nm.captured && legalSeeGainFor(after.fen(), nm.to as Square, m.color) > 0) || hitsPiece) return null;
+      }
+    }
   }
   return { kind: 'king-runs', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', to: rm.to };
 }

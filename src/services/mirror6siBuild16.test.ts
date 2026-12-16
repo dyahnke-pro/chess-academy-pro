@@ -41,3 +41,11 @@ describe('#3 "bring your pieces out first" is not said where the engine wins by 
     expect(kinds([{ evaluation: 40, mate: null, moves: ['d4d5'] }])).toContain('habit:your:undeveloped');
   });
 });
+
+describe('#4b a check that gains the move (the next move hits the queen) does not "only chase"', () => {
+  it('Ba3+ …Kd7 Bc5: the bishop then hits the queen on b6', () => {
+    const fen = 'r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16';
+    const reads = [rd(678, 'e1e6 e7d7 d4d5 b6c7'), rd(570, 'c1a3 e7d7 a3c5 b6b8 b1a3'), rd(556, 'b1d2 b6b5 g5e6 e7f7')];
+    expect(kinds(fen, reads, 'Ba3+')).not.toContain('king-runs');
+  });
+});
