@@ -4196,14 +4196,14 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       `${lead}, ${tryUnit(c.unit, student)} has no way out: every square it can go to loses it, and ${c.win} comes to take it.`,
     ], stem);
     case 'run-ends-up': {
-      const lead = c.lead >= 9 ? 'a queen' : c.lead >= 5 ? 'a rook' : 'a piece';
+      const lead = c.words;
       return rotateStem([
         `If ${line}, ${tryWho(t.mover, student)} are still ${lead} up.`,
         `After ${line}, the trades are done and ${tryWho(t.mover, student)} are still ${lead} up.`,
       ], stem);
     }
     case 'keeps-lead': {
-      const lead = c.lead >= 9 ? 'a queen' : c.lead >= 5 ? 'a rook' : c.lead >= 3 ? 'a piece' : `${c.lead} pawns`;
+      const lead = c.words;
       return rotateStem([
         `If ${line}, ${tryWho(c.side, student)} stay ${lead} up: the capture changes nothing.`,
         `${t.name} gets nowhere: after ${line}, ${tryWho(c.side, student)} are still ${lead} up.`,
@@ -4617,7 +4617,6 @@ export function renderFianchettoNoVeto(d: { mine: boolean; pawn: string; bishop:
 // ───────────── HABIT MOMENTS (`habitMoments`): his rules of thumb, said on
 // the move they belong to (Danya gold, principle / habit / practical).
 const habitUnitWords = (u: Unit): string => `${PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${u.square}`;
-const habitPawnsLead = (n: number): string => (n === 1 ? 'a pawn' : `${countWord(n)} pawns`);
 /** Centipawns as a player says them ("about half a pawn"). */
 const habitCpWords = (cp: number): string => (cp < 40 ? 'a little' : cp < 75 ? 'about half a pawn' : cp < 150 ? 'about a pawn' : `about ${countWord(Math.round(cp / 100))} pawns`);
 /** One habit moment as a sentence. `san`: the move it is read on. */
@@ -4628,7 +4627,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const check = m.loose.length === 0
         ? 'Nothing of yours is loose right now, so the simple, sound move is enough.'
         : `Your ${andList(m.loose.map(habitUnitWords))} ${m.loose.length === 1 ? 'is' : 'are'} loose, so deal with that before anything sharp.`;
-      return `${rotateStem(['You are', 'You\'re now', 'You sit'], stemKeyOf(key))} ${habitPawnsLead(m.lead)} up. The moves right after winning material are where most players slip, so before you relax, ask what is loose and what they threaten. ${check} With a lead like this you need sound moves, not brilliant calculation.`;
+      return `${rotateStem(['You are', 'You\'re now', 'You sit'], stemKeyOf(key))} ${m.leadWords} up. The moves right after winning material are where most players slip, so before you relax, ask what is loose and what they threaten. ${check} With a lead like this you need sound moves, not brilliant calculation.`;
     }
     case 'fork-scan': {
       if (m.forks.length === 0) return `Before grabbing with ${m.grab}, scan for forks: after it, no knight of theirs can land on a square that hits two of your pieces, so the grab is safe.`;
@@ -4660,7 +4659,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `This ending is won, so name your priorities and chart their order before you play: ${plan}. With the plan set in advance you can play quickly, trusting judgement over calculation.`;
     }
     case 'ahead-trade':
-      return `${m.coming ? `Once this line wins its material you are ${habitPawnsLead(m.lead)} up` : `You are ${habitPawnsLead(m.lead)} up`}, and ${san} trades like for like. When you are ahead, trade pieces: every trade leaves your extra material counting for more.`;
+      return `${m.coming ? `Once this line wins its material you are ${m.leadWords} up` : `You are ${m.leadWords} up`}, and ${san} trades like for like. When you are ahead, trade pieces: every trade leaves your extra material counting for more.`;
     case 'defender-back':
       return `${san} looks passive, but a piece that defends is underrated: from ${m.to} the ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} covers ${andList(m.covers)}.`;
     case 'see-the-mate':
@@ -4811,7 +4810,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'save-or-play':
       return `${san} takes your pawn from ${m.pawn} out of reach so they get no counterplay against it. ${m.best} was a touch stronger but leaves that pawn unprotected: saving a pawn costs a move, and a move can give them time to regroup.`;
     case 'cash-in':
-      return `${san} cashes in: by the end of the line you are ${habitPawnsLead(m.lead)} up. Turning pressure into material is worth it when it wins this much — not for a single pawn.`;
+      return `${san} cashes in: by the end of the line you are ${m.leadWords} up. Turning pressure into material is worth it when it wins this much — not for a single pawn.`;
     case 'castle-side':
       return `Castling ${m.wing === 'queenside' ? 'short' : 'long'} is right here: your ${m.wing} pawns are a fine structure, but with ${m.gap} empty they would make a poor shelter for the king.`;
     case 'opening-character': {
@@ -5407,8 +5406,9 @@ export function renderGoodForBad(v: { mine: boolean; capture: string; knight: st
 
 /** TRADE WHEN AHEAD (`simplifyAhead`). `mine`: the side ahead is the
  *  student's. Moves come marked. */
-export function renderSimplifyAhead(v: { mine: boolean; lead: number; trades: readonly string[]; queenTrade: boolean }): string {
-  const up = v.lead >= 9 ? 'a queen' : v.lead >= 5 ? 'a rook' : v.lead >= 3 ? 'a piece' : `${countWord(v.lead)} pawns`;
+export function renderSimplifyAhead(v: { mine: boolean; lead: number; leadWords: string; trades: readonly string[]; queenTrade: boolean }): string {
+  // the lead by piece (`leadUpWords`), never a point total named as a piece
+  const up = v.leadWords;
   const t = orList(v.trades);
   return v.mine
     ? rotateStem([

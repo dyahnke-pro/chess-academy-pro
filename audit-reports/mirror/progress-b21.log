@@ -1,0 +1,1 @@
+16:32 A2/A3 cause: lead said from a point total mapped to a piece name (3 pts→'a piece', 5→'a rook') in tryLines run-ends-up/keeps-lead, simplifyAhead and habit ahead-check/ahead-trade/cash-in | FIXED | exchangeLedger.leadUpWords (piece count, like-for-like + minor cancel, 'the exchange') | 'After …Qxc3 Rxb7 …Qxa3, the trades are done and you are still three pawns up.'

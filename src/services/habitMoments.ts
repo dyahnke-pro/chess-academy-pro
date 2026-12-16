@@ -32,6 +32,9 @@
 import { clockReads, type ClockRead, type GameClock } from './timeTroubleDetector';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
+import { leadUpWords } from './exchangeLedger';
+/** A point count as pawns, only where the board has no pieces to name. */
+const pawnsWords = (n: number): string => (n === 1 ? 'a pawn' : `${n} pawns' worth`);
 import { legalSeeGainFor } from './positionReadingService';
 import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
@@ -48,7 +51,7 @@ import CLUB_PRACTICE from '../data/club-practice.json';
 
 export interface Unit { square: string; piece: PieceSymbol }
 export type HabitMoment =
-  | { kind: 'ahead-check'; seat: 'student'; lead: number; loose: Unit[] }
+  | { kind: 'ahead-check'; seat: 'student'; lead: number; leadWords: string; loose: Unit[] }
   | { kind: 'fork-scan'; seat: 'student'; grab: string; forks: Array<{ knight: string; square: string; targets: Unit[] }> }
   | { kind: 'threat-bias'; seat: 'student'; threatSan: string; hit: Unit; quietSan: string; gapCp: number }
   | { kind: 'centre-locked'; mine: boolean; white: string; black: string; early: boolean }
@@ -65,7 +68,7 @@ export type HabitMoment =
   | { kind: 'plain-move'; seat: 'student'; flashy: string; how: 'check' | 'sacrifice'; gapCp: number }
   | { kind: 'looks-scary'; mine: boolean; king: string; attackers: Unit[]; winning: boolean }
   | { kind: 'not-the-recapture'; seat: 'student'; took: string; square: string; recapture: string; best: string; wins: Unit }
-  | { kind: 'ahead-trade'; seat: 'student'; lead: number; coming: boolean }
+  | { kind: 'ahead-trade'; seat: 'student'; lead: number; leadWords: string; coming: boolean }
   | { kind: 'defender-back'; mine: boolean; piece: PieceSymbol; to: string; covers: string[] }
   | { kind: 'see-the-mate'; seat: 'student'; moves: number }
   | { kind: 'book-standing'; mine: boolean; band: 'main' | 'respected' | 'rare'; pct: number; games: number; total: number; main?: { san: string; pct: number } }
@@ -94,7 +97,7 @@ export type HabitMoment =
   | { kind: 'squeeze'; seat: 'student'; only: string; next: string; gapCp: number; squares: string[] }
   | { kind: 'centre-piece'; seat: 'student'; piece: PieceSymbol; square: string; eyes: string[]; theirKing?: string | null }
   | { kind: 'save-or-play'; seat: 'student'; pawn: string; best: string; gapCp: number }
-  | { kind: 'cash-in'; seat: 'student'; lead: number; plies: number }
+  | { kind: 'cash-in'; seat: 'student'; lead: number; leadWords: string; plies: number }
   | { kind: 'castle-side'; seat: 'student'; wing: 'kingside' | 'queenside'; gap: string; healthy: boolean }
   | { kind: 'opening-character'; name: string; classes: OpeningClass[]; mine: boolean | null; against: boolean; gist: string | null; made: boolean }
   | { kind: 'out-of-book'; mine: boolean; total: number; games: number }
@@ -690,7 +693,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const lead = sign(i.student) * materialBalance(i.fenBefore);
     const run = runLength(bals, (b) => b >= LEAD);
     if (lead >= LEAD && run > 0 && run <= JUST_WON_PLIES && moverBefore != null && moverBefore >= 150) {
-      out.push({ kind: 'ahead-check', seat: 'student', lead, loose: looseUnits(i.fenBefore, i.student) });
+      out.push({ kind: 'ahead-check', seat: 'student', lead, leadWords: leadUpWords(i.fenBefore, i.student) ?? pawnsWords(lead), loose: looseUnits(i.fenBefore, i.student) });
     }
   }
 
@@ -849,10 +852,13 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   if (mine && mv.captured && mv.captured !== 'p' && MATERIAL_VALUE[mv.captured] === MATERIAL_VALUE[mv.piece] && cost != null && cost <= 50) {
     // The lead counts what the engine's line wins by force (a piece hanging
     // to the next move is already the student's).
-    const pvEnd = playedLine ? (() => { const c2 = boardOf(i.fenBefore); for (const u of playedLine.moves.slice(0, 4)) { try { c2!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { break; } } return c2 ? sign(i.student) * materialBalance(c2.fen()) : -99; })() : -99;
+    const pvEndFen = playedLine ? (() => { const c2 = boardOf(i.fenBefore); for (const u of playedLine.moves.slice(0, 4)) { try { c2!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { break; } } return c2 ? c2.fen() : null; })() : null;
+    const pvEnd = pvEndFen ? sign(i.student) * materialBalance(pvEndFen) : -99;
     const now = sign(i.student) * materialBalance(i.fenBefore);
     const lead = Math.max(now, pvEnd);
-    if (lead >= LEAD) out.push({ kind: 'ahead-trade', seat: 'student', lead, coming: now < LEAD });
+    // the lead in words from the pieces on the board it is counted on
+    const leadFen = pvEnd > now && pvEndFen ? pvEndFen : i.fenBefore;
+    if (lead >= LEAD) out.push({ kind: 'ahead-trade', seat: 'student', lead, leadWords: leadUpWords(leadFen, i.student) ?? pawnsWords(lead), coming: now < LEAD });
   }
 
   // A DEFENDER COMES HOME. A minor steps back to its own back rank, and the
@@ -1316,7 +1322,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     for (const u of i.before[0].moves.slice(0, 8)) { try { c!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); plies++; } catch { break; } }
     const end = c ? sign(i.student) * materialBalance(c.fen()) : 0;
     const start = Math.min(...bals.slice(-6));
-    if (plies >= 4 && end >= 2 && end <= 4 && start <= 0) out.push({ kind: 'cash-in', seat: 'student', lead: end, plies });
+    if (plies >= 4 && end >= 2 && end <= 4 && start <= 0 && c) out.push({ kind: 'cash-in', seat: 'student', lead: end, leadWords: leadUpWords(c.fen(), i.student) ?? pawnsWords(end), plies });
   }
 
   // WHICH WING FOR THE KING. Castling while the other wing's pawns, healthy as

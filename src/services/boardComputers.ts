@@ -3602,7 +3602,7 @@ export const BOARD_COMPUTERS = {
       const sa = simplifyAhead(fen);
       if (sa && (sa.side !== student || names)) {
         const mine = sa.side === student;
-        const text = renderSimplifyAhead({ mine, lead: sa.lead, trades: sa.side === 'b' ? sa.trades.map((x) => `…${x}`) : sa.trades, queenTrade: sa.queenTrade });
+        const text = renderSimplifyAhead({ mine, lead: sa.lead, leadWords: sa.leadWords, trades: sa.side === 'b' ? sa.trades.map((x) => `…${x}`) : sa.trades, queenTrade: sa.queenTrade });
         const key = `simplify:${sa.side}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));

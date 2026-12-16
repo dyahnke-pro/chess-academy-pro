@@ -19,6 +19,7 @@
 // chess.js and the engine reads handed in (no engine call).
 import { safeSquaresOf as sharedSafeSquares } from './trappedPiece';
 import { sideMaterial } from './pieceValues';
+import { leadUpWords } from './exchangeLedger';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { seatCp, wcGap } from './winChance';
 import { legalSeeGainFor, pressureCount, asIfToMove } from './positionReadingService';
@@ -235,10 +236,10 @@ export type TryClaim =
     shields: TryUnit | null }
   /** A capture try answered by a capture that leaves the side ahead exactly as far ahead (a piece or more):
    *  the grab changes nothing (OE2p #71: "White takes Black's bishop and stays a piece up"). */
-  | { kind: 'keeps-lead'; side: Color; lead: number; squares: Square[] }
+  | { kind: 'keeps-lead'; side: Color; lead: number; words: string; squares: Square[] }
   /** A try that opens a run of three or more captures, after which the mover is a piece or more up
    *  (Nd2 #141: "we take the rook, they take the bishop, we retake: still up a piece"). */
-  | { kind: 'run-ends-up'; lead: number; squares: Square[] }
+  | { kind: 'run-ends-up'; lead: number; words: string; squares: Square[] }
   /** THE TRAPPED PIECE (general): on a board of the line, a piece in the other half with no safe square
    *  (every move of it lost by the exchange count), and a move of the other side (`win`) that hits it and wins
    *  it, every escape still lost (QVw8 #153: "after Bxb3 the knight is trapped"). */
@@ -2178,7 +2179,10 @@ function keepsLeadRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const bal = (x: Chess): number => materialOf(x, mover) - materialOf(x, other(mover));
   const l0 = bal(w.boards[0]); const l2 = bal(w.boards[2]);
   if (Math.abs(l0) < 3 || l0 !== l2) return null;
-  return { claim: { kind: 'keeps-lead', side: l0 > 0 ? mover : other(mover), lead: Math.abs(l0), squares: [a.to as Square, b2.to as Square] }, at: 1 };
+  const side = l0 > 0 ? mover : other(mover);
+  const words = leadUpWords(w.boards[2].fen(), side);
+  if (!words) return null;
+  return { claim: { kind: 'keeps-lead', side, lead: Math.abs(l0), words, squares: [a.to as Square, b2.to as Square] }, at: 1 };
 }
 
 /** The trapped-piece read on one board: units with no safe square that the other side can then win. */
@@ -2304,7 +2308,10 @@ function runEndsUpRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const end = w.boards[at + 1];
   const lead = materialOf(end, mover) - materialOf(end, other(mover));
   if (lead < 3) return null;
-  return { claim: { kind: 'run-ends-up', lead, squares: w.moves.slice(0, at + 1).map((m) => m.to as Square) }, at };
+  // the lead by piece on the board the run ends on, never a point total
+  const words = leadUpWords(end.fen(), mover);
+  if (!words) return null;
+  return { claim: { kind: 'run-ends-up', lead, words, squares: w.moves.slice(0, at + 1).map((m) => m.to as Square) }, at };
 }
 
 /** Material a side has on the board (pawn = 1). */

@@ -8,8 +8,9 @@
 import { Chess, type Color } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
 import { sideMaterial, MATERIAL_VALUE } from './pieceValues';
+import { leadUpWords } from './exchangeLedger';
 
-export interface SimplifyAhead { side: Color; lead: number; trades: string[]; queenTrade: boolean }
+export interface SimplifyAhead { side: Color; lead: number; leadWords: string; trades: string[]; queenTrade: boolean }
 
 export const SIMPLIFY_LEAD = 3;
 
@@ -33,5 +34,7 @@ export function simplifyAhead(fen: string): SimplifyAhead | null {
     if (m.captured === 'q') queenTrade = true;
   }
   if (trades.length === 0) return null;
-  return { side, lead, trades, queenTrade };
+  const leadWords = leadUpWords(fen, side);
+  if (!leadWords) return null;
+  return { side, lead, leadWords, trades, queenTrade };
 }
