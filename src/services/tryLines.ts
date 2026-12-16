@@ -2422,13 +2422,28 @@ export function trappedOn(b: Chess): Array<{ unit: TryUnit; win: string }> {
   }
   return out;
 }
+/** The line itself gets the piece out (mirror v4 game 0: after …Bc8 the
+ *  knight on a6 has no square, yet Bxd5 …exd5 Nxc7 walks it out): its owner
+ *  moves it off before anything takes it there, to a square it is not won on.
+ *  Then "it has no way out" is refuted by the line. */
+function escapesInLine(w: LineWalk, from: number, unit: TryUnit): boolean {
+  for (let j = from; j < w.moves.length; j += 1) {
+    const x = w.moves[j];
+    if (x.color !== unit.color && x.to === unit.square) return false;
+    if (x.color === unit.color && x.from === unit.square) {
+      try { return legalSeeGainFor(w.boards[j + 1].fen(), x.to, other(unit.color)) < 1; } catch { return false; }
+    }
+  }
+  return false;
+}
 function trappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const q = quietIndex(w);
   const at = q < 0 ? w.moves.length - 1 : q;
   const root = trappedOn(w.boards[0]);
   // the first board of the line (to its quiet end) where a piece is newly trapped
   for (let i = 1; i <= at + 1 && i < w.boards.length; i += 1) {
-    const t = trappedOn(w.boards[i]).find((x) => !root.some((y) => y.unit.square === x.unit.square) && !(w.moves[i - 1].color === x.unit.color && w.moves[i - 1].to === x.unit.square));
+    const t = trappedOn(w.boards[i]).find((x) => !root.some((y) => y.unit.square === x.unit.square) && !(w.moves[i - 1].color === x.unit.color && w.moves[i - 1].to === x.unit.square)
+      && !escapesInLine(w, i, x.unit));
     if (t) return { claim: { kind: 'trapped', unit: t.unit, win: t.win }, at: i - 1 };
   }
   return null;
