@@ -842,3 +842,7 @@ Parked until the narrations are done, not built now. David's ruling:
 - **The design:** the coach starts speaking at once with what needs no depth (what the last move did, attacked/loose pieces, the plans); depth 18 runs in the background while it talks; the VERDICTS ("equal", "costs a pawn", "the only move") come last, from the deep read. If the deep read is not done when the verdicts are due, they are held, never guessed.
 - **The rule that makes it safe:** the first part may only say board facts a deeper read cannot overturn. Verdict words rest on a read deep enough to trust them (builder 16's rule) on every surface, Learn included.
 - Today: read-position is one budgeted depth-10 search (`usePositionNarration.STOCKFISH_DEPTH`); chat piece questions depth 10 (`coachService` pieceOptions); `COACH_TURN_DEPTH` 14. Measure depth 18 on the phone's WASM build before setting any time limit.
+
+## THE MISTAKE LADDER (David 2026-12-16 1:28–1:35 PM CT): a coach, not a robot
+
+On a mistake the coach climbs a ladder of hints, built from the facts the Danya training ranks: 0 what THEIR move does and why, 1 what your move allowed (with its line), 2 what the better move would do and why (never its name), 3 where to look (his reading cue), 4 try again, 5 the answer + line only on a tap or a second miss, 6 the habit last in fixed words. The WHY rides every rung. The composer joins rungs and facts with flow words picked by code from each fact's relation (cause / contrast / next / result), rotated. Full spec + a worked example on a real board: MISTAKE-LADDER.md.
