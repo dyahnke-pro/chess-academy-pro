@@ -6,16 +6,17 @@ Map: `audit-reports/map--1671V8LrEwk.json`, 103 records. Ids 0–93 are the gold
 
 ## Counts
 
-- **Mapped (board proven): 78.** By board kind: game boards 73, line boards 3 (the …Bc5 Nde4 …Bb6 Nd5 try, and two boards of the …Nxe4 review line), general ideas tied to the board he says them on 2 (#83 the safety check before relaxing, #84 choose the luft pawn on purpose). As in the earlier maps, a try played from a game board stays a *game* board with `move`/`then`.
-- **Set aside: 25.** Off-board: other game 9 (the Rosentalis–McNab example: #77–#79, #86–#88, #94, #95, #102), remark 9 (popularity of d3 and of …Nxe4, amount of theory, his Sevian game, the series' history, repertoire advice, time-use advice, his practical approach when ahead, the Hellsten book), judgement 2 (#3 …Bc5 recommended, #75 the main line is dry), what-if 2 (#46 king on e8, #96 pawn still on c7; the board half of each is mapped), off-board: clock 2, not-chess 1 (the speedrun's premise).
+- **Mapped (board proven): 84.** By board kind: game boards 77, line boards 3 (the …Bc5 Nde4 …Bb6 Nd5 try, and two boards of the …Nxe4 review line), what-if boards 2 (#46, #96), general ideas tied to the board he says them on 2 (#83 the safety check before relaxing, #84 choose the luft pawn on purpose). As in the earlier maps, a try played from a game board stays a *game* board with `move`/`then`.
+- **Set aside: 19.** Off-board: other game 9 (the Rosentalis–McNab example: #77–#79, #86–#88, #94, #95, #102), remark 5 (#80 repertoire advice, #81 his Sevian game, #85 the Hellsten book, #32 time-use advice, #97 the series' history), judgement 2 (#3 …Bc5 recommended, #75 the main line is dry), off-board: clock 2 (#91, #101), not-chess 1 (#92 the speedrun's premise).
 - **Unmapped: 0.** By the map's rules the video is **100% mapped: 103 of 103** (94 of 94 gold ideas).
+- **David's rulings applied (2026-12-16):** the Rosentalis example stays set aside; the what-ifs #46 and #96 are mapped on what-if boards; #60 stays mapped as read; #6, #8, #82 and #55 moved from set-aside to mapped as computable teaching points (see below).
 - **hasWhy:false: 6.** #4 (c3 the main move), #7 (d4 the old main line), #18 (take with the knight on d2, not c3), #41 (rooks to the centre), #54 (kick the queen with …c6), #61 (the e-file first). He gives no reason for these; each note carries the reason to be computed from the board.
 - 23 records are marked `continues`.
 
 ## How sure the boards are: screen-confirmed
 
-- **72 of the 78 mapped boards are screen-confirmed** (`screenConfirmed`): the idea board, before or after the named move, is a board read off the video frames within 30 s of the idea. Sources are the bank timeline (every live board and the review line after …Nxe4) and the gold's frame reads (`set from screen`, `match`). `selfcheck.py` re-verifies all 88 screen claims (mapped and set aside), 0 failures.
-- **The 6 without a frame read:** #0 (the Italian is named at 133 s, long after the Bc4 board left the screen), #28 (a line he calculates out loud), #68 and #69 (near the end the bank trails his words by about 40 s, so the h5 and d4 boards appear later than he names them), #84 (said on the g6 board 45 s after it was shown), #89 (review remark about White's O-O). Each is fixed by the moves he names, in game order or replayed.
+- **76 of the 84 mapped boards are screen-confirmed** (`screenConfirmed`): the idea board, before or after the named move, is a board read off the video frames within 30 s of the idea. Sources are the bank timeline (every live board and the review line after …Nxe4) and the gold's frame reads (`set from screen`, `match`). `selfcheck.py` re-verifies all 86 screen claims (mapped and set aside), 0 failures.
+- **The 8 without a frame read:** #46 and #96 (what-if boards, never on screen), #0 (the Italian is named at 133 s, long after the Bc4 board left the screen), #28 (a line he calculates out loud), #68 and #69 (near the end the bank trails his words by about 40 s, so the h5 and d4 boards appear later than he names them), #84 (said on the g6 board 45 s after it was shown), #89 (review remark about White's O-O). Each is fixed by the moves he names, in game order or replayed.
 
 ## Readings to check first
 
@@ -25,7 +26,18 @@ Map: `audit-reports/map--1671V8LrEwk.json`, 103 records. Ids 0–93 are the gold
 - **#60**: said while White was still to move after …Qxc3; the choice (…h6 or …Rfe8) is Black's next move and sits on the board after a4. "Over another pawn" is read as …Rfe8 before a pawn move like …h6, not a pawn grab.
 - **#72**: the gold board was after …Kxf7; the discovered-check threat exists only after …Qe7, so it sits there (code proves Qa4 …Nc3+ is a discovered check).
 
-## Where the engine disagrees with him (`checkerFlag`, 7)
+## The six records mapped by David's rulings
+
+- **#46** (what-if): the real board after …b6 with Black's king put back on e8 (`board.kind` `whatif`, `whatifChange` g8-e8, `from` the real board; legal, checked by code). Bb5 and Qa4 pin the loose c6 knight. Engine: the real board is −2.65, the what-if +5.62 for White. He is right.
+- **#96** (what-if): the real board after Qd3 with the c6 pawn back on c7, and …Bf5 played. Engine: …Bf5 is still best (−5.05); White can take on d5 and Black stays far ahead. He is right.
+- **#6**: masters database on this board: d3 10,207 games, d4 2,846.
+- **#8**: opening database: 19 named lines after d4 (the longest runs to move 14), against 9 after d3 (to move 9).
+- **#82**: masters database on board 13: …Bxd2+ 524 games, …Nxe4 182. Flagged: it is the less common answer, not unknown (about one master game in four).
+- **#55**: on the …c6 board Black is about +3.2 (engine), so the sound …c6 is enough and there is no need to calculate …Qxc3.
+
+## Where the engine disagrees with him (`checkerFlag`, 8)
+
+- #82: …Nxe4 is the masters' second choice (182 of 710 games), not little known.
 
 - #23: …Re8+ after Nf3 is fine (−1.85) but no stronger than calm …d5 (−2.22).
 - #28: after …Bc5 Nde4 …Bb6, White's best is a4 (−1.62); Nd5 gives −2.13.
@@ -47,15 +59,13 @@ Where the engine agrees, the `engine` field says so: #9/#10 (the retreat …Bb6 
 
 ## Set-asides, the rule used
 
-Same as videos 1, 2-old and 2. An idea with a real board half is mapped, even when phrased as a verdict. Set aside: verdicts with no board reason, popularity and the amount of theory, his own history, study and time-use advice, what-ifs about a different position, and the example from another game. Human lines (4) sit on set-aside records #32, #55, #80, #85.
+Same as videos 1, 2-old and 2. An idea with a real board half is mapped, even when phrased as a verdict. Set aside: verdicts with no board reason, popularity and the amount of theory, his own history, study and time-use advice, what-ifs about a different position, and the example from another game. Human lines (4): #32, #80 and #85 (set aside) and #55 (now mapped).
 
 ## For David to decide
 
-1. **The Rosentalis–McNab example (9 records).** The gold dropped it under your 2026-12-07 ruling ("example games from another board are cut"), and it is set aside here the same way. An older line in the README says other games get built. If you want them built, the board has to be read off the video (it is not in the bank) and the 9 records become line boards.
-2. **#46 / #96 what-ifs** (king on e8; pawn on c7): set aside as a different position, each with its board half mapped.
-3. **#60**: "over another pawn" read as …Rfe8 before …h6.
+Settled (David, 2026-12-16): the Rosentalis example stays set aside; #46 and #96 are mapped on what-if boards; #60 stays mapped as read. Nothing is open.
 
 ## Self-check
 
-- `selfcheck.py` replays every record from the game record alone: `from.fen` is the game position, line/move/then are legal (check and mate marks verified), every `checks` token holds, and every `screenConfirmed` claim is backed by a frame read of that exact board within 30 s. It also runs the six-word guard. **Result: 103 records, 0 failures.**
+- `selfcheck.py` replays every record from the game record alone: `from.fen` is the game position, line/move/then are legal (check and mate marks verified), every `checks` token holds, and every `screenConfirmed` claim is backed by a frame read of that exact board within 30 s. It also runs the six-word guard. **Result: 103 records, 0 failures.** For what-if boards it applies the stated change to the real board, checks the position is legal and equals `board.fen` (a negative control with a wrong change fails).
 - Six-word guard against his captions: **0 hits** (2 gists reworded to get there).

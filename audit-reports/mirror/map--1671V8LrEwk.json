@@ -5,26 +5,26 @@
  "game": "Bizcreeper (White, 1175) - SenseiDanya (Black, 970), 10+5, chess.com 33116376041: 0-1, White resigned after 28...d4 (ply 56)",
  "ideas": 94,
  "records_total": 103,
- "generatedAt": "2026-12-16 12:09 UTC",
+ "generatedAt": "2026-12-16 12:41 UTC",
  "counts": {
-  "mapped": 78,
-  "set-aside": 25,
+  "mapped": 84,
+  "set-aside": 19,
   "unmapped": 0,
   "mappedByBoard": {
-   "game": 73,
+   "game": 77,
    "line": 3,
+   "whatif": 2,
    "general": 2
   },
   "setAsideBy": {
    "judgement": 2,
-   "remark": 9,
-   "what-if": 2,
+   "remark": 5,
    "off-board: other game": 9,
    "off-board: clock": 2,
    "not-chess": 1
   },
   "hasWhyFalse": 6,
-  "screenConfirmedMapped": 72,
+  "screenConfirmedMapped": 76,
   "added": [
    94,
    95,
@@ -40,7 +40,7 @@
  "how": {
   "ids": "0-93 are the gold ideas (data/danya-gold-transcript/1671V8LrEwk.json) in its order; 94+ are ideas in the transcript the gold lacks (added, tEstimated)",
   "fen": "board.fen is the position BEFORE board.move when a move is given, otherwise the position the idea describes; board.then are the moves he goes on to name after board.move; board.from + board.line replay to board.fen",
-  "kinds": "game = a game position (a try from it is move/then); line = a position off the game, reached by board.line from a game position; general = a general idea tied to the board he says it on; none = set aside with no board",
+  "kinds": "game = a game position (a try from it is move/then); line = a position off the game, reached by board.line from a game position; general = a general idea tied to the board he says it on; whatif = a hypothetical board he asks about: the real game board from.fen with the change in whatifChange (a piece moved, e.g. g8-e8), not reachable by moves, checked legal by code; none = set aside with no board",
   "evidenceKind": {
    "screen+words": "the idea board (before or after the named move) equals a board read off the video frames within 30 s of the idea (screenConfirmed gives the second, the gap and the source: the bank timeline, a gold frame read set from screen, or a gold frame check match)",
    "words+game-order": "live game, no frame read of this exact board within 30 s: the board is fixed by the moves he names, in game order (the live bank follows the game; near the end it trails his words by up to ~40 s, so #68/#69 are words+game-order)",
@@ -307,7 +307,7 @@
    "id": 6,
    "t": 56.6,
    "link": "https://youtu.be/1671V8LrEwk?t=56",
-   "gist": "d3 is the choice of top players.",
+   "gist": "d3 is what top players choose here: in the masters database d3 has about 10,200 games on this board against about 2,850 for d4.",
    "kind": "move-purpose",
    "board": {
     "kind": "game",
@@ -331,16 +331,20 @@
     "source": "frame check 'match' for gold idea 4 at 56.6s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 56.6s (frame check 'match' for gold idea 4 at 56.6s). checked by code: d3 is legal on the board",
-   "status": "set-aside",
-   "why": "remark (popularity among strong players, no claim about the board)",
+   "checks": [
+    "U:d3",
+    "U:d4"
+   ],
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 56.6s (frame check 'match' for gold idea 4 at 56.6s). checked by code: d3 is legal on the board; from the idea board: d3 is legal; from the idea board: d4 is legal. Masters database (public/data/openings-masters-db.json) on this board: d3 10,207 games, d4 2,846, b4 367",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
    "goldBoardWas": {
     "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true
   },
   {
    "id": 7,
@@ -389,7 +393,7 @@
    "id": 8,
    "t": 66.2,
    "link": "https://youtu.be/1671V8LrEwk?t=66",
-   "gist": "d4 leads to very heavy theory.",
+   "gist": "d4 leads into heavy theory: the opening database names 19 lines after it, running to move 14, against 9 lines to move 9 after d3.",
    "kind": "other",
    "board": {
     "kind": "game",
@@ -413,16 +417,20 @@
     "source": "frame check 'match' for gold idea 7 at 66.2s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 66.2s (frame check 'match' for gold idea 7 at 66.2s). checked by code: d4 is legal on the board and is the game move (ply 9)",
-   "status": "set-aside",
-   "why": "remark (the amount of theory, no claim about the board)",
+   "checks": [
+    "U:d4"
+   ],
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 66.2s (frame check 'match' for gold idea 7 at 66.2s). checked by code: d4 is legal on the board and is the game move (ply 9); from the idea board: d4 is legal. Opening database (src/data/openings-lichess.json): 19 named lines start with this position + d4, the longest 27 plies; 9 with d3, the longest 17 plies",
+   "continues": 7,
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
    "goldBoardWas": {
     "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true
   },
   {
    "id": 9,
@@ -2076,15 +2084,15 @@
    "id": 46,
    "t": 461.0,
    "link": "https://youtu.be/1671V8LrEwk?t=461",
-   "gist": "With the king on e8 that loose knight would be a real danger.",
+   "gist": "With Black's king still on e8 the loose c6 knight would be a real danger: Bb5 or Qa4 pins it to the king and the d5 pawn falls too.",
    "kind": "weakness",
    "board": {
-    "kind": "game",
-    "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17",
-    "move": "Qb3",
-    "moveIsGameMove": true,
-    "ply": 33,
-    "fenPly": 32,
+    "kind": "whatif",
+    "fen": "r3kr2/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17",
+    "whatifChange": [
+     "g8-e8"
+    ],
+    "whatifNote": "a hypothetical board: the real game board from.fen with the piece on g8 moved to e8 (no move sequence reaches it); legal position, checked by code",
     "from": {
      "ply": 32,
      "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17"
@@ -2093,17 +2101,20 @@
     "sideToMove": "white"
    },
    "whose": "student",
-   "screenConfirmed": {
-    "t": 461.0,
-    "gapSeconds": 0.0,
-    "boardPart": "before",
-    "source": "frame check 'match' for gold idea 46 at 461.0s"
-   },
-   "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 461.0s (frame check 'match' for gold idea 46 at 461.0s). checked by code: Qb3 is legal on the board and is the game move (ply 33)",
-   "status": "set-aside",
-   "why": "what-if (a different position: his king on e8; not counted; the board half is #45)",
+   "evidenceKind": "words+game-order",
+   "checks": [
+    "bNc6",
+    "bKe8",
+    "Z:b:c6:0",
+    "U:Bb5",
+    "U:Qa4"
+   ],
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. checked by code: Black knight on c6; Black king on e8; Black attacks c6 exactly 0 time(s) on the board after the line; from the idea board: Bb5 is legal; from the idea board: Qa4 is legal. His what-if: the real board after …b6 with the king put back on e8 (rook stays on f8). The real board is -2.65; this one is +5.62 for White",
+   "continues": 45,
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
+   "engine": "d18: real board (king g8) -2.65; with the king on e8, +5.62 for White (Qxd5, Bb5 or Qa4 against the c6 knight): agrees",
    "goldBoardWas": {
     "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17",
     "screenCheck": "match",
@@ -2468,7 +2479,7 @@
    "id": 55,
    "t": 573.2,
    "link": "https://youtu.be/1671V8LrEwk?t=573",
-   "gist": "When well ahead, he prefers sound moves to calculation.",
+   "gist": "Well ahead (two pawns up, about +3.2 for Black), the sound …c6 is enough; no need to calculate …Qxc3 lines.",
    "kind": "decision-weight",
    "board": {
     "kind": "game",
@@ -2484,7 +2495,7 @@
     "line": [],
     "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "student",
    "screenConfirmed": {
     "t": 573.2,
     "gapSeconds": 0.0,
@@ -2492,21 +2503,26 @@
     "source": "frame read ('set from screen') for gold idea 55 at 573.2s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 573.2s (frame read ('set from screen') for gold idea 55 at 573.2s). checked by code: c6 is legal on the board and is the game move (ply 36)",
-   "status": "set-aside",
-   "why": "remark (his practical approach at this rating, no board claim)",
+   "checks": [
+    "wQb5",
+    "wPc3"
+   ],
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 573.2s (frame read ('set from screen') for gold idea 55 at 573.2s). checked by code: c6 is legal on the board and is the game move (ply 36); White queen on b5; White pawn on c3. Engine d18 on this board: …Qxc3 -3.52, …c6 -3.23; both keep a winning lead",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
    "humanLine": {
     "kind": "practical-advice",
     "moment": "when well ahead",
     "gist": "Up material, the sound move beats the sharp calculation."
    },
+   "engine": "d18 on board 35: …Qxc3 -3.52, …c6 -3.23, …Rfe8 -3.04; after …Qxc3 Rec1: …Qxa3 -3.91",
    "goldBoardWas": {
     "fen": "r4rk1/p4ppp/1pp1bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 w - - 0 19",
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true
   },
   {
    "id": 56,
@@ -3613,7 +3629,7 @@
    "id": 82,
    "t": 133.2,
    "link": "https://youtu.be/1671V8LrEwk?t=133",
-   "gist": "…Nxe4 here is little known even among Italian players.",
+   "gist": "…Nxe4 is the less common answer here: masters chose …Bxd2+ in 524 games and …Nxe4 in 182.",
    "kind": "history",
    "board": {
     "kind": "game",
@@ -3629,7 +3645,7 @@
     "line": [],
     "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "student",
    "screenConfirmed": {
     "t": 133.2,
     "gapSeconds": 0.0,
@@ -3637,10 +3653,15 @@
     "source": "frame read ('set from screen') for gold idea 0 at 133.2s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 133.2s (frame read ('set from screen') for gold idea 0 at 133.2s). checked by code: Nxe4 is legal on the board and is the game move (ply 14)",
-   "status": "set-aside",
-   "why": "remark (popularity, no claim about the board)",
+   "checks": [
+    "U:Bxd2+"
+   ],
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 133.2s (frame read ('set from screen') for gold idea 0 at 133.2s). checked by code: Nxe4 is legal on the board and is the game move (ply 14); from the idea board: Bxd2+ is legal. Masters database on this board: …Bxd2+ 524 games, …Nxe4 182, …d5 4. Less common, not unknown: about one master game in four",
+   "continues": 15,
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
+   "checkerFlag": "He calls …Nxe4 little known; among masters it is the second choice, about a quarter of the games on this board (182 of 710)",
    "goldBoardWas": {
     "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
     "screenCheck": null,
@@ -4095,17 +4116,19 @@
    "id": 96,
    "t": 607.0,
    "link": "https://youtu.be/1671V8LrEwk?t=607",
-   "gist": "He would have played …Bf5 here even with the pawn still on c7.",
+   "gist": "Even with the pawn still on c7, …Bf5 would be the move: it hits the queen and wins the b1 rook; White can grab d5, but Black stays far ahead.",
    "kind": "added",
    "tEstimated": true,
    "added": "by the mapper (idea in the transcript the gold list lacks)",
    "board": {
-    "kind": "game",
-    "fen": "r4rk1/p4ppp/1pp1bq2/n2p4/8/P1PQ1N2/5PPP/1R2RBK1 b - - 1 19",
+    "kind": "whatif",
+    "fen": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/P1PQ1N2/5PPP/1R2RBK1 b - - 1 19",
+    "whatifChange": [
+     "c6-c7"
+    ],
+    "whatifNote": "a hypothetical board: the real game board from.fen with the piece on c6 moved to c7 (no move sequence reaches it); legal position, checked by code",
     "move": "Bf5",
-    "moveIsGameMove": true,
-    "ply": 38,
-    "fenPly": 37,
+    "moveIsGameMove": false,
     "from": {
      "ply": 37,
      "fen": "r4rk1/p4ppp/1pp1bq2/n2p4/8/P1PQ1N2/5PPP/1R2RBK1 b - - 1 19"
@@ -4114,17 +4137,18 @@
     "sideToMove": "black"
    },
    "whose": "student",
-   "screenConfirmed": {
-    "t": 607.0,
-    "gapSeconds": 0.0,
-    "boardPart": "before",
-    "source": "source timeline entry at 607.0s"
-   },
-   "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 607.0s (source timeline entry at 607.0s). checked by code: Bf5 is legal on the board and is the game move (ply 38)",
-   "status": "set-aside",
-   "why": "what-if (a different position: the pawn on c7; not counted; the board half is #57)",
-   "confidence": "proven"
+   "evidenceKind": "words+game-order",
+   "checks": [
+    "wQd3",
+    "wRb1",
+    "V:Qxd5,Bxb1"
+   ],
+   "evidence": "live game. no frame read of this exact board within 30 s; the board is fixed by the moves he names, in game order. checked by code: Bf5 is legal on the board; White queen on d3; White rook on b1; from the board after the line: Qxd5 Bxb1 is legal. His what-if: the real board after Qd3 with the c6 pawn back on c7",
+   "continues": 57,
+   "status": "mapped",
+   "confidence": "proven",
+   "hasWhy": true,
+   "engine": "d18 with the pawn on c7: …Bf5 -5.05 is best (…Nc4 -3.43); after Qxd5 …Bxb1 -4.94: agrees"
   },
   {
    "id": 97,
