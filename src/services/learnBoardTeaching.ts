@@ -660,10 +660,10 @@ export function namedMarks(text: string, fen: string, student: 'w' | 'b', prevFe
       const san = spans[i].san;
       const gap = i > 0 ? spans[i].text.slice(spans[i - 1].end, spans[i].index) : '';
       const adjacent = i > 0 && /^[+#\s,…]*(?:and\s+(?:after\s+)?|then\s+(?:after\s+)?|after\s+)?…?$/.test(gap);
-      const carried = (i > 0 && !/\bor\b/.test(gap) && /\b(?:then|after)\b|:/.test(gap)) || (i === 0 && chain !== null);
+      const carried: boolean = (i > 0 && !/\bor\b/.test(gap) && /\b(?:then|after)\b|:/.test(gap)) || (i === 0 && chain !== null);
       let ply: Ply | null = null;
       if (chain && (adjacent || carried)) {
-        const boards = carried ? [chain, flipSideToMove(chain)] : [chain];
+        const boards: Array<string | null> = carried ? [chain, flipSideToMove(chain)] : [chain];
         for (const b of boards) {
           if (!b) continue;
           const m = tryMove(b, san);

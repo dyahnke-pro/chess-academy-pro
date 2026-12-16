@@ -1,3 +1,4 @@
+import { namedLineMarks } from './namedLineMarks';
 import type { GameClock } from './timeTroubleDetector';
 import { oneMoveHead } from './teachingSentence';
 import { fadeLevelsFrom, fadeText } from './fadeText';
@@ -466,7 +467,11 @@ export function segmentMarks(
   studentColor: 'white' | 'black',
 ): SegmentMarks {
   const highlights = segmentLitSquares(seg);
-  const named = segmentNamedArrows(seg, studentColor);
+  // Every named move on the board it is played on: the board on screen's own moves as arrows, a
+  // line the words play out as a line, ply by ply (`namedLineMarks`; Review marks check 2026-12-16:
+  // flattening lines onto the screen board drew 1,980 line moves there, 148 from the wrong piece).
+  const namedLM = namedLineMarks(seg.narration ?? null, seg.fenAfter, seg.fenBefore ?? null, studentColor);
+  const named = namedLM.arrows;
   const costly = seg.classification === 'inaccuracy' || seg.classification === 'mistake' || seg.classification === 'blunder';
   // The better move lives on the board BEFORE the move; the walk shows the
   // board AFTER it — the door checks both.
@@ -495,9 +500,9 @@ export function segmentMarks(
   const lineIsSaid = ((): boolean => {
     const said = new Set(extractMentionedSans(seg.narration ?? '').map((x) => x.replace(/^…/, '').replace(/[+#?!]/g, '')));
     // …by its moves, or by where they go ("it heads on to e6 a move later").
-    const named = new Set((seg.narration ?? '').match(/\b[a-h][1-8]\b/g) ?? []);
+    // …by its moves: a square named alone is not the line said (ply 9 drew …Nxe4 dxc6 for words
+    // that only named e4 and c6 as squares — Review marks check 2026-12-16).
     return (seg.spokenLineArrows ?? []).some((a) => {
-      if (named.has(a.uci.slice(2, 4))) return true;
       try {
         const m = new Chess(a.fenBefore).move({ from: a.uci.slice(0, 2), to: a.uci.slice(2, 4), promotion: a.uci[4] as 'q' | undefined });
         return !!m && said.has(m.san.replace(/[+#]/g, ''));
@@ -512,7 +517,7 @@ export function segmentMarks(
       return drawn ? [{ ply: a, drawn }] : [];
     })
     : [];
-  const lines = drawnPlies.length >= 2 ? [drawnPlies.map((p) => p.drawn)] : [];
+  const lines = [...(drawnPlies.length >= 2 ? [drawnPlies.map((p) => p.drawn)] : []), ...namedLM.lines.map((l) => l.arrows)];
   const viewer: 'w' | 'b' = studentColor === 'white' ? 'w' : 'b';
   // A key square carries the sentence of the fact it belongs to — its anchor
   // when the words describe it without naming it ("only four squares").
@@ -527,7 +532,7 @@ export function segmentMarks(
       const plan = seg.planArrows?.some((p) => p.startSquare === a.startSquare && p.endSquare === a.endSquare);
       return { from: a.startSquare, to: a.endSquare, ...(plan && seg.planArrowsSaid ? { said: seg.planArrowsSaid } : {}) };
     }),
-    lines: lines.length ? [{ moves: drawnPlies.map((p) => ({ from: p.ply.uci.slice(0, 2), to: p.ply.uci.slice(2, 4), fen: p.ply.fenBefore })), ...(seg.spokenLineSaid ? { said: seg.spokenLineSaid } : {}) }] : [],
+    lines: [...(drawnPlies.length >= 2 ? [{ moves: drawnPlies.map((p) => ({ from: p.ply.uci.slice(0, 2), to: p.ply.uci.slice(2, 4), fen: p.ply.fenBefore })), ...(seg.spokenLineSaid ? { said: seg.spokenLineSaid } : {}) }] : []), ...namedLM.lines.map((l) => ({ moves: l.moves, said: l.said }))],
   });
   return { highlights, arrows, lines, items };
 }
