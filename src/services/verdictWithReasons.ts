@@ -223,6 +223,16 @@ export function boardReasons(fen: string, student: Color, lines: readonly Initia
       const clause = `${foe} pawns are doubled on the ${andList(files.map((f) => `${f}-file`))}${lone.length ? ` and ${foe} pawn${lone.length > 1 ? 's' : ''} on ${andList(lone)} ${lone.length > 1 ? 'stand' : 'stands'} alone` : ''}, a damaged structure`;
       out.push({ kind: 'structure', side: x, weight: 35, clause, sentence: `${cap(clause)}.`, squares: [...weak.doubled, ...lone] });
     }
+    // THE WORSE PAWNS (6si_sctYAS0 #152, his "a terrible e6 and White's fine
+    // chain"): y has two or more isolated pawns and x none — a lasting plus.
+    {
+      const xs = findWeakPawns(fen, x);
+      const iso = [...weak.isolated].sort();
+      if (weak.doubled.length === 0 && iso.length >= 2 && xs.isolated.length === 0 && xs.doubled.length === 0) {
+        const clause = `${foe} pawns on ${andList(iso)} are isolated and none of ${own === 'your' ? 'yours' : 'theirs'} are`;
+        out.push({ kind: 'structure', side: x, weight: 15 * iso.length, clause, sentence: `${cap(clause)}: every one of them has to be guarded by pieces.`, squares: iso });
+      }
+    }
     const kinds: Array<[Square, string]> = [
       ...weak.isolated.map((s): [Square, string] => [s, 'isolated']),
       ...weak.backward.map((s): [Square, string] => [s, 'backward']),
