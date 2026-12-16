@@ -354,7 +354,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // THE LESSON A MATE TEACHES (D7sb#139, "do not be afraid to promote to a
       // rook when it is mate"): the board-state lessons that read the mating
       // move itself — the rest of the turn's reads have nothing after mate.
-      for (const f of readBoardAll('situationLesson', { fenBefore: i.fenBefore, san: i.san, student, history: i.history }).filter((x) => x.claims.some((c) => c.startsWith('situation:underpromote-mate')))) {
+      for (const f of readBoardAll('situationLesson', { fenBefore: i.fenBefore, san: i.san, student, history: i.history, lines: i.reads?.after.length ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })) : null }).filter((x) => x.claims.some((c) => c.startsWith('situation:underpromote-mate')))) {
         facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'plan', weight: 66 });
       }
     }
@@ -1173,7 +1173,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
           ...readBoardAll('pinComing', { fenBefore: i.fenBefore, san: i.san, student, namesMoves: i.namesPlayedMove }).map((f) => ({ f, idea: 'threat' as IdeaKind, weight: 56 })),
           ...readBoardAll('deadWing', { fenBefore: i.fenBefore, san: i.san, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 50 })),
           // Builder A (Danya gold, games 6–10): the lesson the board's state teaches.
-          ...readBoardAll('situationLesson', { fenBefore: i.fenBefore, san: i.san, student, history: i.history }).map((f) => ({ f, idea: situationIdea(f.claims), weight: 54 })),
+          ...readBoardAll('situationLesson', { fenBefore: i.fenBefore, san: i.san, student, history: i.history, lines: i.reads?.after.length ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })) : null }).map((f) => ({ f, idea: situationIdea(f.claims), weight: 54 })),
         );
         {
           const lines = (i.reads?.before ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null }));

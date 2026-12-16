@@ -1570,7 +1570,12 @@ export interface BoardContexts {
    *  breakable pin, loose pieces, a king walk, the bishop pair, a locked
    *  centre, a blocked c-pawn, an early queen that wins something). */
   /** `history`: the game (or the line played) up to `fenBefore`, from the start — the lessons that read what came before (b19 r3); absent where a surface has none. */
-  situationLesson: { fenBefore: string; san: string; student: Color; history?: readonly string[] };
+  situationLesson: { fenBefore: string; san: string; student: Color; history?: readonly string[];
+    /** REQUIRED: the engine's read of the board after `san` (best first), null
+     *  where none — "a pawn up: finish development first" is not said where
+     *  the read has the side ahead winning decisively by another plan
+     *  (`thinkAloud.winsByAnotherPlan`, the one rule `yourHabit` holds by). */
+    lines: ReadonlyArray<{ evaluation: number; mate: number | null; moves: readonly string[] }> | null };
   /** The dead wing after `san`, and where the play is. */
   deadWing: { fenBefore: string; san: string; student: Color };
   /** The sideline's practical frame (`history`: the game to the board). */
@@ -9544,11 +9549,15 @@ export const BOARD_COMPUTERS = {
   // Builder A (Danya gold, games 6–10, gaps-r2-lessons): the lesson a state of
   // the board teaches, both seats, each naming this board's pieces.
   situationLesson: {
-    read: ({ fenBefore, san, student, history }, fact) => safe(() => {
+    read: ({ fenBefore, san, student, history, lines }, fact) => safe(() => {
       const after = boardAfter(fenBefore, san);
       if (!after) return null;
       const out: CoachFact[] = [];
       for (const l of situationLessons(fenBefore, san, history ?? [])) {
+        // "Finish development first" is the plan only where the side ahead
+        // has no faster one: with the read winning decisively by a move that
+        // develops nothing, the lesson is not said (6si ply 33, d5 +6.9).
+        if (l.id === 'pawn-up-simple' && l.undeveloped.length && winsByAnotherPlan(after, l.leader, lines)) continue;
         const text = renderSituationLesson(l, student, after.split(' ').slice(0, 4).join(' '));
         const squares = lessonSquares(l);
         const key = `situation:${l.id}:${squares.join('')}`;
