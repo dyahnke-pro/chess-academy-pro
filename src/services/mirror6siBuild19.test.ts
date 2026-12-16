@@ -18,3 +18,23 @@ describe('situationLesson: "finish development first" yields to a decisive other
     expect(develop([line(120, 'c6a5 e6b6 a7b6'), line(150, 'a8d8 e6c6 b6b7')]).length).toBe(1);
   });
 });
+
+describe('tryLines: a piece is not "nearly trapped" because its king is in check', async () => {
+  const { tryLines } = await import('./tryLines');
+  const { renderTryLine } = await import('./teachingSentence');
+  const { DEFAULT_STUDENT_RATING } = await import('./ratingBands');
+  // The …Be7 board (6si #130): Qc6+ …Kf7 — the f6 knight's only legal move
+  // after the check is the block on d7.
+  const FEN = 'r3k2r/p3b1pp/4Qn2/8/2pq4/8/2P2PPP/RNB2RK1 w kq - 1 17';
+  const read = (cp: number, uci: string) => ({ evaluation: cp, mate: null, moves: uci.split(' '), earlier: null });
+  const said = (reads: ReturnType<typeof read>[]) => tryLines({ fen: FEN, reads, rating: DEFAULT_STUDENT_RATING, played: null })
+    .filter((t) => t.uci === 'e6c6').map((t) => renderTryLine(t, 'w', 1)).filter((x): x is string => !!x);
+  // The bench's depth-18 fan (try-reads-extra), top three and the check.
+  const reads = [read(380, 'f1e1 d4d7 e6c4 e8f8 a1a6 a8c8 c4b3 d7c7 c1a3 e7a3 b3a3 c7c5 a3c5 c8c5 a6a7'), read(345, 'a1a5 e8f8 f1e1 d4d6 e6e3 d6c7 a5e5 e7d6 c1a3 d6a3 b1a3 f8f7 a3b5'),
+    read(286, 'a1a6 d4d7 f1e1 d7e6 a6e6 f6g8 b1a3 a8c8 c1g5 c8c7 a3b5 c7d7 b5d6 e8f8 g5e7'), read(63, 'e6c6 e8f7 a1a6 h8c8 c6e6 f7f8 e6e2 c4c3 b1a3 e7c5 a3b5 d4d7 b5c3 f8g8 c3e4')];
+  it('no nearly-trapped knight on f6; the check-connects reason still said', () => {
+    const t = said(reads);
+    expect(tryLines({ fen: FEN, reads, rating: DEFAULT_STUDENT_RATING, played: null }).some((x) => x.uci === 'e6c6' && x.claim.kind === 'nearly-trapped')).toBe(false);
+    expect(t.some((x) => /Qc6\+ is a hasty check: …Kf7 steps out of it and connects their rooks/.test(x))).toBe(true);
+  });
+});
