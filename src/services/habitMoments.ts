@@ -100,7 +100,7 @@ export type HabitMoment =
   | { kind: 'out-of-book'; mine: boolean; total: number; games: number }
   | { kind: 'study-pointer'; theme: StudyTheme; squares: string[] }
   | { kind: 'reply-findable'; best: string; band: 'natural' | 'hard'; p1400: number; p2000: number; rank: number }
-  | { kind: 'club-practice'; mine: boolean; band: 'most-played' | 'dubious-scores' | 'scores-well'; pct: number; score: number; others: number; games: number; best: string | null; costCp: number | null; motif: 'greek-gift' | null }
+  | { kind: 'club-practice'; mine: boolean; band: 'most-played' | 'dubious-scores' | 'scores-well' | 'met-in-practice'; pct: number; oneIn?: number; masterPct?: number; score: number; others: number; games: number; best: string | null; costCp: number | null; motif: 'greek-gift' | null }
   // ── round 4 (games 6–10 habits, 2026-12-08) ──
   | { kind: 'attacked-not-threat'; seat: 'student'; hits: Array<{ unit: Unit; by: Unit[]; guards: Unit[] }>; gaveUp: boolean }
   | { kind: 'king-xray-flight'; mine: boolean; king: string; flight: string; slider: Unit; again: Unit | null }
@@ -1406,6 +1406,26 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       // A real choice: at least three moves each in a tenth of the games.
       const choice = club.m.filter((x) => (x[1] + x[2] + x[3]) / Math.max(1, total) >= 0.1).length >= 3;
       if (!out.some((x) => x.kind === 'club-practice') && isTop && pct >= 30 && total >= 1000 && fullmoveNo <= 10 && choice) out.push({ ...base, band: 'most-played' });
+      // MET IN PRACTICE, THOUGH MASTERS AVOID IT (6si_sctYAS0#155, …c4 in the
+      // Advance French: 4.4% of 217,329 club games, the fifth choice, against
+      // 5 of 229 master games). A sideline club players choose often enough to
+      // meet over the board — at least 3% of the games (1 in 33), on a board
+      // of 1,000+ club games — that the masters rarely play (under 3% of 100+
+      // master games, and at most two-thirds of the club share). Not one of
+      // the club's three main moves: those are the main lines, not the
+      // sideline you get surprised by. Measured over the club table: it fires
+      // on 6.5% of club games on the boards it covers (173 moves of 617 boards).
+      if (!out.some((x) => x.kind === 'club-practice') && total >= 1000) {
+        const ranked = [...club.m].sort((a, b) => (b[1] + b[2] + b[3]) - (a[1] + a[2] + a[3]));
+        const rank = ranked.findIndex((x) => clean(x[0]) === clean(i.san)) + 1;
+        const book = mastersMovesSync(i.fenBefore);
+        const mTotal = (book ?? []).reduce((n, m) => n + m.games, 0);
+        const mGames = (book ?? []).find((m) => clean(m.san) === clean(i.san))?.games ?? 0;
+        const share = games / total; const mShare = mTotal > 0 ? mGames / mTotal : 1;
+        if (rank >= 4 && share >= 0.03 && mTotal >= 100 && mShare < 0.03 && share >= 1.5 * mShare) {
+          out.push({ ...base, band: 'met-in-practice', oneIn: Math.round(total / games), masterPct: Math.round(100 * mShare) });
+        }
+      }
     }
   }
   // ONE MOVE RARELY DECIDES (lessons-none-r7, OE2p #30, QVw8 #234/#257): a

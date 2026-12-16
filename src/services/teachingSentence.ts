@@ -4820,6 +4820,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const who = 'club players (1600–2000)';
       if (m.band === 'scores-well') return `${m.motif === 'greek-gift' ? `${san}, the Greek gift, ` : `${san} `}scores ${m.score}% for ${who} here, over ${m.games} games: a pattern that wins a lot of games in practice.`;
       if (m.band === 'dubious-scores') return `${san} is the move ${who} play most here (${m.pct}% of their games), and it scores ${m.score}% for them, ${m.score >= m.others + 2 ? 'better than' : 'about as well as'} the other moves (${m.others}%), though the engine has it ${habitCpWords(m.costCp ?? 0)} behind ${m.best}: the practical result and the engine's verdict are not the same thing.`;
+      if (m.band === 'met-in-practice') return `${san} comes up in practice: ${who} choose it in about 1 game in ${m.oneIn} here, while masters ${(m.masterPct ?? 0) === 0 ? 'almost never play it' : `play it in only ${m.masterPct}% of theirs`}. ${m.mine ? 'It is a club move, not a master\'s one.' : 'You will meet it, so it pays to know the answer.'}`;
       return `${san} is the most common move of ${who} here: ${m.pct}% of their games go this way, more than any other move.`;
     }
     case 'attacked-not-threat': {
