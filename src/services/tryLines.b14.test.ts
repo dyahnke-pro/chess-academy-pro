@@ -119,3 +119,15 @@ describe('a piece steps onto the diagonal aimed at the h-pawn', () => {
     expect(said(FEN, reads, 'c8d7').join(' ')).not.toContain('steps into the diagonal');
   });
 });
+
+describe('a try that keeps the king in the centre while castling runs into the Greek gift', () => {
+  // d18: …O-O Bxh7+ is +3.5 for you.
+  const FEN = 'r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9';
+  const reads = [r(-21, 'h7h6 c2c3 d4c3'), r(-16, 'c8d7 a2a4 a7a6'), r(0, 'f7f6 a2a4 e8g8'), r(13, 'e7g6 d3g6 h7g6'), r(227, 'e8g8 d3h7 g8h8 h7d3')];
+  it('…Bd7 keeps the king in the centre: castling still runs into Bxh7+', () => {
+    expect(said(FEN, reads, 'c8d7').join(' ')).toContain('…Bd7 keeps their king in the centre for now: castling would still run into Bxh7+.');
+  });
+  it('control: after …h6 there is no Bxh7+ to wait for', () => {
+    expect(said(FEN, reads, 'h7h6').join(' ')).not.toContain('castling would still run');
+  });
+});

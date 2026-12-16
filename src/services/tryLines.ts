@@ -21,7 +21,7 @@ import { safeSquaresOf as sharedSafeSquares } from './trappedPiece';
 import { sideMaterial } from './pieceValues';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { seatCp, wcGap } from './winChance';
-import { legalSeeGainFor, pressureCount } from './positionReadingService';
+import { legalSeeGainFor, pressureCount, asIfToMove } from './positionReadingService';
 import { weighedPicks, pawnLooseReason } from './whyNotMove';
 import { namedMovePrice } from './namedMovePrice';
 import type { CandidateWhy } from './coachFact';
@@ -297,6 +297,10 @@ export type TryClaim =
   /** The try leaves a loose piece a check of theirs also hits, but one reply
    *  answers the check and keeps the piece (`forkAnswered`): Bb5 and …Qa5+
    *  is met by Nc3, which blocks and guards the bishop. */
+  /** Castling now is a mistake to a check-capture on the king's shield (the
+   *  Greek gift), and the try leaves that shot standing: the king stays in
+   *  the centre for now (…Bd7 against Bxh7+). */
+  | { kind: 'castle-waits'; castle: string; shot: string }
   | { kind: 'fork-answered'; check: string; piece: TryUnit; reply: string;
     /** The reply steps between the checker and the king and itself guards
      *  the piece. */
@@ -1756,6 +1760,34 @@ function forkAnsweredRead(fen: string, m: Move): TryClaim | null {
   return { kind: 'fork-answered', check: dotted(f.check, other(m.color)), piece: { piece: f.piece.piece, square: f.piece.square, color: f.piece.color }, reply: dotted(f.reply, m.color), blockGuards };
 }
 
+/** Castling among the reads is a mistake (a pawn or more) and the engine's
+ *  answer takes a shield pawn with check. */
+function castleShotOf(fen: string, uniq: readonly WeighRead[], best: WeighRead, mover: Color, legal: Map<string, Move>): { castle: string; shot: string; uci: string; sq: Square } | null {
+  for (const r of uniq) {
+    const m = legal.get(r.moves[0]);
+    if (!m || !(m.flags.includes('k') || m.flags.includes('q')) || !r.moves[1]) continue;
+    if (seatCp(best, mover) - seatCp(r, mover) < 100) continue;
+    const c = new Chess(fen); c.move(m.san);
+    let y: Move;
+    try { y = c.move({ from: r.moves[1].slice(0, 2), to: r.moves[1].slice(2, 4) }); } catch { continue; }
+    if (!y.captured || y.captured !== 'p' || !y.san.includes('+')) continue;
+    return { castle: dotted(m.san, mover), shot: dotted(y.san, y.color), uci: r.moves[0], sq: y.to as Square };
+  }
+  return null;
+}
+
+/** After the try and a free move of theirs, castling still runs into the same
+ *  check-capture on the same square. */
+function castleShotStands(fen: string, m: Move, cs: { uci: string; shot: string; sq: Square }): boolean {
+  const c = new Chess(fen); c.move(m.san);
+  const pass = asIfToMove(c.fen(), m.color);
+  if (!pass) return false;
+  const d = boardOf(pass);
+  if (!d) return false;
+  try { d.move({ from: cs.uci.slice(0, 2), to: cs.uci.slice(2, 4) }); } catch { return false; }
+  return d.moves({ verbose: true }).some((y) => y.to === cs.sq && y.captured === 'p' && y.san.includes('+') && dotted(y.san, y.color) === cs.shot);
+}
+
 /** The first `n` moves of `side` in the line, as long as each is quiet (no
  *  capture, no check); stops at the first that is not. */
 function theirQuietMoves(w: LineWalk, side: Color, n: number): string[] {
@@ -2068,6 +2100,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'forced-give': return [c.forker.square, c.forked[0].square, c.forked[1].square];
     case 'pin-loose': return [c.pinned.square, c.behind.square];
     case 'fork-answered': return [c.piece.square];
+    case 'castle-waits': return [];
     case 'back-piece': return [c.back.square, c.front.square];
     case 'take-opens-line': return [c.slider.square, c.target.square];
     case 'compare': return c.mode === 'max-back' && c.lost ? [c.lost.square] : [];
@@ -2367,6 +2400,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     out.push({ name: dotted(m.san, m.color), uci: uciOf(m), piece: m.piece, mover, path, pathUci, claim, costCp: cost, bestName: isBest ? null : dotted(bestMove.san, mover), squares: [...new Set(sqs)], key, claims: [key, ...(squaresOf(claim).length > 0 ? [`try:${claim.kind}:${squaresOf(claim).join(',')}`] : [])], candidateWhy: tryWhy(m, cost, rank) });
   };
   const bestWalk = walk(args.fen, best.moves, TRY_PLIES);
+  const castleShot = castleShotOf(args.fen, uniq, best, mover, legal);
   for (const uci of picks) {
     const m = legal.get(uci);
     const read = uniq.find((r) => r.moves[0] === uci);
@@ -2405,6 +2439,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
+    if (cost < 60 && castleShot && m.piece !== 'k' && !m.flags.includes('k') && !m.flags.includes('q') && castleShotStands(args.fen, m, castleShot)) push(m, { kind: 'castle-waits', castle: castleShot.castle, shot: castleShot.shot }, null, 0, read);
     if (!isBest && cost >= 100 && m.piece === 'p' && !m.captured) {
       const dh = dropsHitRead(args.fen, m, best);
       if (dh) push(m, dh, null, 0, read);

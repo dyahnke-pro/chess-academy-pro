@@ -4226,6 +4226,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const [x, y] = c.forked;
       return `${t.name} gives up the ${TRY_PIECE[c.gives.piece]} for ${tryUnit(c.for, student)}, and nothing else saves material: ${tryUnit(c.forker, student)} hits ${tryUnit(x, student)} and ${tryUnit(y, student)} at once, and no move saves both. The engine rates every other move at least ${worse} worse for ${mine ? 'you' : 'them'}, ${c.next} the next best.`;
     }
+    case 'castle-waits': return `${t.name} keeps ${t.mover === student ? 'your' : 'their'} king in the centre for now: castling would still run into ${c.shot}.`;
     case 'fork-answered': return c.blockGuards
       ? `${t.name} does not hang ${tryUnit(c.piece, student)}: ${c.check} hits it with check, but ${c.reply} blocks the check and guards the ${TRY_PIECE[c.piece.piece]}.`
       : `${t.name} does not hang ${tryUnit(c.piece, student)}: ${c.check} hits it with check, but ${c.reply} answers the check and keeps the ${TRY_PIECE[c.piece.piece]} safe.`;
