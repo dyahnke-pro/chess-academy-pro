@@ -7294,6 +7294,17 @@ export function renderPreparedOrder(x: import('./preparedOrder').PreparedOrder, 
   if (x.kind === 'outside-chain') {
     return `${own === 'your' ? 'Your' : 'Their'} bishop came out to ${x.bishop} before the pawn reached ${x.pawn}, so it stands outside the pawn chain (${x.chainWith} and ${x.pawn}) instead of being shut in behind it.`;
   }
+  if (x.kind === 'guard-made') {
+    const other = own === 'your' ? 'their' : 'your';
+    const odot = (san: string): string => (x.mover === 'b' ? san : `…${san}`);
+    const them = PIECE_NAMES[x.theirPiece as keyof typeof PIECE_NAMES] ?? 'piece';
+    const guard = x.prevPiece === 'k' ? 'king' : PIECE_NAMES[x.prevPiece as keyof typeof PIECE_NAMES] ?? 'piece';
+    const unit = PIECE_NAMES[x.guardedPiece as keyof typeof PIECE_NAMES] ?? 'piece';
+    if (x.ahead) {
+      return `${dot(x.prevSan)} gets ${dot(x.pawn)} ready to meet ${odot(x.theirSan)}: ${dot(x.pawn)} would keep ${other} ${them} out of ${x.keptOut}, because from ${x.prevTo} ${own} ${guard} now guards ${own} ${unit} on ${x.guarded}. With the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would win that ${unit}.`;
+    }
+    return `${own === 'your' ? 'Your' : 'Their'} pawn on ${x.pawn} answers ${odot(x.theirSan)}: it keeps ${other} ${them} out of ${x.keptOut}. ${dot(x.prevSan)} readied it: from ${x.prevTo} ${own} ${guard} guards ${own} ${unit} on ${x.guarded}, and with the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would have won it.`;
+  }
   const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
   return `${dot(x.pawnSan)} earlier made room for this: ${own} ${pc} drops back to ${x.to}, the square the pawn left.`;
 }

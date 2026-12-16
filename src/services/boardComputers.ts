@@ -411,7 +411,7 @@ import { namedStructureFormed, namedStructureLine, namedStructureStanding } from
 import { stopsBreak } from './moveStops';
 import { pieceRoute } from './pieceRoute';
 import { moveOrder } from './moveOrder';
-import { outsideChain, roomMade } from './preparedOrder';
+import { outsideChain, roomMade, guardMade } from './preparedOrder';
 import { guardThinned } from './guardThinned';
 import { nextInEveryLine } from './nextInEveryLine';
 import { replyTransposes, setupNamed } from './openingAhead';
@@ -1313,7 +1313,8 @@ export interface BoardContexts {
   /** THE ORDER THAT PREPARED THE MOVE (`preparedOrder`): the bishop out before
    *  the pawn chain closed, or a square an own pawn left earlier (`history`:
    *  the moves before `words.fenBefore`, from the start). */
-  orderPrepared: { words: MoveWords; history: readonly string[] };
+  /** `after`: the engine's lines on the board after the move (the other side to move) — the answer the move readies is read off them. REQUIRED. */
+  orderPrepared: { words: MoveWords; history: readonly string[]; after: readonly AnalysisLine[] };
   /** A GUARD TAKEN AWAY (`guardThinned`): the pawn move leaves one of its own pieces with one guard or none. */
   guardThin: { words: MoveWords; student: Color };
   /** THE ROOK IN ITS OWN PASSER'S PATH (`rookBlocksPasser`). */
@@ -7574,12 +7575,34 @@ export const BOARD_COMPUTERS = {
     // THE ORDER THAT PREPARED THE MOVE (danya b3r6): the bishop came out before
     // the pawn reached the chain, so it stands outside it; or the square the
     // piece goes to was made by an own pawn earlier in the game.
-    read: ({ words: w, history }, fact) => safe(() => {
+    read: ({ words: w, history, after }, fact) => safe(() => {
       const own = w.moverIsStudent !== false ? 'your' as const : 'their' as const;
       const out: CoachFact[] = [];
+      // THE ANSWER THIS MOVE READIES (mirror build 9, -FRuD #39, "Kh2 gets g3
+      // ready for …Nh5"): in an engine line after the move, their reply and
+      // the mover's answer to it — the same read as `guardMade` one move on,
+      // this move as the one that readied it.
+      for (const a of after.slice(0, 4)) {
+        if ((a.moves ?? []).length < 2) continue;
+        try {
+          const c = new Chess(w.fenBefore); const x = c.move(w.san);
+          const r1 = c.move({ from: a.moves[0].slice(0, 2), to: a.moves[0].slice(2, 4), promotion: a.moves[0][4] });
+          const y = new Chess(c.fen()).move({ from: a.moves[1].slice(0, 2), to: a.moves[1].slice(2, 4), promotion: a.moves[1][4] });
+          const gm = x && r1 && y ? guardMade(c.fen(), y.san, [...history, x.san, r1.san]) : null;
+          if (!gm) continue;
+          const text = renderPreparedOrder({ ...gm, ahead: true }, own);
+          const f = moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 60, text, alsoText: text, squares: [gm.pawn, gm.keptOut, gm.prevTo, gm.guarded], extraClaims: [`order-prepared:readies:${gm.prevTo}${gm.guarded}`] });
+          if (f) { out.push(f); break; }
+        } catch { /* the next line */ }
+      }
       const oc = outsideChain(w.fenBefore, w.san);
       if (oc) {
         const f = moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 54, text: renderPreparedOrder(oc, own), alsoText: renderPreparedOrder(oc, own), squares: [oc.bishop, oc.pawn, oc.chainWith], extraClaims: [`order-prepared:outside:${oc.bishop}${oc.pawn}`] });
+        if (f) out.push(f);
+      }
+      const gm = guardMade(w.fenBefore, w.san, history);
+      if (gm) {
+        const f = moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 58, text: renderPreparedOrder(gm, own), alsoText: renderPreparedOrder(gm, own), squares: [gm.pawn, gm.keptOut, gm.prevTo, gm.guarded], extraClaims: [`order-prepared:guard:${gm.prevTo}${gm.guarded}`] });
         if (f) out.push(f);
       }
       const rm = roomMade(w.fenBefore, w.san, history);
@@ -10844,6 +10867,21 @@ function perpetualInLines(fenBefore: string, san: string, fenAfter: string, stud
   };
   for (const l of replies) read(fenAfter, l, false);
   for (const l of tries) if (l.moves[0] !== played) read(fenBefore, l, true);
+  // THE CHECKS RIGHT AFTER THE MOVE (mirror build 9, -FRuD #257: after Bxc5
+  // the engine's line is …Qg5+ Kh1 …Qh4+ Kg2, back to the same board): a
+  // reply line that starts with the checks is the board's own perpetual only
+  // when the checks-only search proves it, and here it did not (this read
+  // runs only then). The line, the move played in front of it, is the
+  // evidence: the move's own line on the board before (the weighed fan) and
+  // the replies that open with a check.
+  if (played) {
+    for (const l of tries) if (l.moves[0] === played) read(fenBefore, l, false);
+    for (const l of replies) {
+      let opensWithCheck = false;
+      try { const c = new Chess(fenAfter); const m = c.move({ from: l.moves[0].slice(0, 2), to: l.moves[0].slice(2, 4), promotion: l.moves[0][4] }); opensWithCheck = !!m && c.inCheck(); } catch { opensWithCheck = false; }
+      if (opensWithCheck) read(fenBefore, { ...l, moves: [played, ...l.moves] }, false);
+    }
+  }
   return out.length ? out : null;
 }
 
