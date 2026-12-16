@@ -43,3 +43,7 @@ with open(D+'human-lines-map--J4WzTSR3hmo.jsonl','w') as f:
         if r.get('humanLine'):
             h=r['humanLine']; f.write(json.dumps({'id':f"J4WzTSR3hmo#{r['id']}",'t':r['t'],'kind':h['kind'],'moment':h['moment'],'gist':h['gist'],('setAside' if r['status']=='set-aside' else 'mapped'):r.get('why','mapped')},ensure_ascii=False)+'\n')
 print(json.dumps(out['counts']))
+
+# add play/review sections (2026-12-16)
+import subprocess
+subprocess.run(['python3','/home/claude/wt-map6/audit-reports/map-sections/sections.py','J4WzTSR3hmo',D+'map--J4WzTSR3hmo.json'],check=True)

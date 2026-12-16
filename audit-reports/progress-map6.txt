@@ -9,3 +9,4 @@
 13:03 CT verdict ruling applied: 358seoKegqA 280/78/0 (18 flags), PmStO-m1Eu4 327/64/0 (10 flags); selfcheck 0, guard 0
 13:09 CT J4WzTSR3hmo hand map done: 157 mapped / 15 set aside / 0 unmapped, 31 screen-confirmed, selfcheck 0, guard 0
 13:15 CT set-aside re-check: 358 281/77/0, PmStO 337/54/0, J4Wz 158/14/0; six categories; selfcheck 0, guard 0
+13:49 CT play/review sections added to all 7 maps (map-sections/); sectioncheck 0, selfchecks 0, guard 0

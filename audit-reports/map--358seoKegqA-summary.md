@@ -13,6 +13,17 @@ Map: `audit-reports/map--358seoKegqA.json`, 358 records (ids 0–356 are the gol
 - **hasWhy:false: 67.** Whose (mapped): student 167, opponent 87, both 6. 87 records are marked `continues`.
 - **Engine:** every mapped record carries an `engine` note at depth 18 (auto from eng18.jsonl, hand-written for the re-mapped ones); `checkerFlag` on 18.
 
+## Sections: play and review
+
+Every record has `section` ('play' = said while the game is played; 'review' = said after the game ended, including talk about the finished game). Boundary **2017.6 s**. Evidence: the gold's gameEndsAt is 2017.6. The draw is final around 2020–2030 s by his words, where he says it is a draw and GG, and the review starts at 2025 s. #250–#256 (1984–2017.6 s) are said during the last checks before the draw, so they count as play. The bank's times run late here (its last ply is stamped 2125 s), so the bank is not used for the boundary.
+
+| section | records | mapped | set aside | unmapped |
+|---|---|---|---|---|
+| play | 257 | 215 | 42 | 0 |
+| review | 101 | 66 | 35 | 0 |
+
+Checked by `audit-reports/map-sections/sectioncheck.py` (every record has a section matching the boundary, no review record says "live game" and no play record says "post-game review", counts agree): 0 failures.
+
 ## What changed from the 2026-12-15 map
 
 - **25 set-asides re-mapped** under the current rule (an idea sitting on a board he names is mapped, even as a verdict): #24, #41, #42, #75, #79, #81, #99, #113, #116, #125, #145, #170, #180, #192, #213, #214, #224, #227, #249, #250, #302, #325, #345, #347, #348. Each keeps its old reason in `setAsideBefore`. Mapped 235 → 260 (then 280 after the verdict ruling), set aside 123 → 78.

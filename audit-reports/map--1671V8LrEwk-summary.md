@@ -13,6 +13,17 @@ Map: `audit-reports/map--1671V8LrEwk.json`, 103 records. Ids 0–93 are the gold
 - **hasWhy:false: 6.** #4 (c3 the main move), #7 (d4 the old main line), #18 (take with the knight on d2, not c3), #41 (rooks to the centre), #54 (kick the queen with …c6), #61 (the e-file first). He gives no reason for these; each note carries the reason to be computed from the board.
 - 23 records are marked `continues`.
 
+## Sections: play and review
+
+Every record has `section` ('play' = said while the game is played; 'review' = said after the game ended, including talk about the finished game). Boundary **898 s**. Evidence: the gold's gameEndsAt is 898. His words report the resignation at about 874 s. The bank's last move (28…d4) is stamped 917.7 s, but bank times trail his words here. After the game (900–1133 s) he shows the Rosentalis–McNab example and the …Nxe4 theory. No idea falls between 874 and 898 s. #86 and #94 (900.6 and 917.7 s, the Rosentalis example) are review; their evidence prefix now says so.
+
+| section | records | mapped | set aside | unmapped |
+|---|---|---|---|---|
+| play | 88 | 78 | 10 | 0 |
+| review | 15 | 6 | 9 | 0 |
+
+Checked by `audit-reports/map-sections/sectioncheck.py` (every record has a section matching the boundary, no review record says "live game" and no play record says "post-game review", counts agree): 0 failures.
+
 ## How sure the boards are: screen-confirmed
 
 - **76 of the 84 mapped boards are screen-confirmed** (`screenConfirmed`): the idea board, before or after the named move, is a board read off the video frames within 30 s of the idea. Sources are the bank timeline (every live board and the review line after …Nxe4) and the gold's frame reads (`set from screen`, `match`). `selfcheck.py` re-verifies all 86 screen claims (mapped and set aside), 0 failures.

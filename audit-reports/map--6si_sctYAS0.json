@@ -5,25 +5,25 @@
  "game": "FrankfurtAirport (White, 1256) - nubpiyu (1134), 15+10, chess.com 64218791327: 1-0, mate on ply 39",
  "ideas": 162,
  "records_total": 169,
- "generatedAt": "2026-12-16 01:11 UTC",
+ "generatedAt": "2026-12-16 13:09 UTC",
  "counts": {
-  "mapped": 148,
-  "set-aside": 21,
+  "mapped": 154,
+  "set-aside": 15,
   "unmapped": 0,
   "mappedByBoard": {
-   "game": 95,
-   "line": 43,
-   "general": 10
+   "game": 98,
+   "line": 45,
+   "general": 11
   },
   "setAsideBy": {
-   "judgement": 8,
+   "judgement": 5,
    "off-board: clock": 1,
-   "remark": 10,
+   "remark": 7,
    "not-chess": 1,
    "off-board: people": 1
   },
   "hasWhyFalse": 4,
-  "screenConfirmedMapped": 126,
+  "screenConfirmedMapped": 132,
   "added": [
    162,
    163,
@@ -32,7 +32,21 @@
    166,
    167,
    168
-  ]
+  ],
+  "bySection": {
+   "play": {
+    "records": 88,
+    "mapped": 82,
+    "setAside": 6,
+    "unmapped": 0
+   },
+   "review": {
+    "records": 81,
+    "mapped": 72,
+    "setAside": 9,
+    "unmapped": 0
+   }
+  }
  },
  "how": {
   "ids": "0-161 are the gold ideas (data/danya-gold-transcript/6si_sctYAS0.json) in its order; 162+ are ideas in the transcript the gold lacks (added, tEstimated)",
@@ -45,7 +59,8 @@
   },
   "checks": "tokens verified by code: wNf3 piece on square before the move; pwNf3 after the move; -f4 empty; N:x legal for the side not to move after move/then (a threat); V:a,b variation legal after the line/move/then; U:a,b legal from the idea board; X:w:h3:2 side attacks square at least n times after move/then; Z:w:h3:0 exactly n times",
   "engine": "engine notes and checkerFlag use local Stockfish, depth 18, multipv 3, on the record board; scores are from White's side",
-  "selfCheck": "audit-reports/map-src-6si_sctYAS0/selfcheck.py replays every record from the game record alone and verifies every screenConfirmed claim; qg.py is the six-word guard against his captions"
+  "selfCheck": "audit-reports/map-src-6si_sctYAS0/selfcheck.py replays every record from the game record alone and verifies every screenConfirmed claim; qg.py is the six-word guard against his captions",
+  "section": "section: play = said while the game is being played, review = said after the game ended (post-game review, and talk about the finished game); boundaries per video in audit-reports/map-sections/sections.py and the summary"
  },
  "records": [
   {
@@ -88,7 +103,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 1,
@@ -127,7 +143,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 2,
@@ -170,7 +187,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 3,
@@ -213,7 +231,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 4,
@@ -256,7 +275,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 5,
@@ -301,7 +321,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 6,
@@ -345,7 +366,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 7,
@@ -388,7 +410,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 8,
@@ -435,7 +458,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 9,
@@ -479,7 +503,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 10,
@@ -519,7 +544,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 11,
@@ -567,7 +593,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 12,
@@ -615,7 +642,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 13,
@@ -659,7 +687,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 14,
@@ -703,7 +732,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 15,
@@ -746,7 +776,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 16,
@@ -788,7 +819,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 17,
@@ -830,7 +862,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 18,
@@ -876,7 +909,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 19,
@@ -919,7 +953,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 20,
@@ -963,13 +998,14 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 21,
    "t": 280.5,
    "link": "https://youtu.be/6si_sctYAS0?t=280",
-   "gist": "…b5 is a decent move in itself.",
+   "gist": "…b5 is a decent move in itself: it backs the c4 pawn and gains queenside space.",
    "kind": "evaluation",
    "board": {
     "kind": "game",
@@ -993,16 +1029,21 @@
     "source": "frame check 'match' for gold idea 21 at 280.5s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 280.5s (frame check 'match' for gold idea 21 at 280.5s). checked by code: b5 is legal on the board and is the game move (ply 12)",
-   "status": "set-aside",
-   "why": "judgement (verdict with no board reason; he goes on to explain why the plan behind it overreaches, #22)",
+   "checks": [
+    "bPc4",
+    "pbPb5"
+   ],
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 280.5s (frame check 'match' for gold idea 21 at 280.5s). checked by code: b5 is legal on the board and is the game move (ply 12); Black pawn on c4; after the move: Black pawn on b5. Engine d18 on this board: …Nge7 +0.41, …b5 +0.47, …Bd7 +0.49: …b5 is the engine's second choice, within a tenth of a pawn of the best. The overreach he explains next (#22) is the plan behind it",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
    "goldBoardWas": {
     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 22,
@@ -1047,7 +1088,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 23,
@@ -1091,7 +1133,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 24,
@@ -1139,7 +1182,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 25,
@@ -1182,7 +1226,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 26,
@@ -1226,7 +1271,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 27,
@@ -1270,7 +1316,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 28,
@@ -1314,7 +1361,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 29,
@@ -1358,7 +1406,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 30,
@@ -1408,7 +1457,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 31,
@@ -1454,7 +1504,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 32,
@@ -1497,7 +1548,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 33,
@@ -1541,7 +1593,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 34,
@@ -1583,7 +1636,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 35,
@@ -1626,7 +1680,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 36,
@@ -1669,7 +1724,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 37,
@@ -1713,7 +1769,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 38,
@@ -1756,7 +1813,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 39,
@@ -1796,7 +1854,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 40,
@@ -1844,7 +1903,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 41,
@@ -1889,7 +1949,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 42,
@@ -1931,7 +1992,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 43,
@@ -1976,7 +2038,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 44,
@@ -2018,7 +2081,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 45,
@@ -2059,7 +2123,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 46,
@@ -2108,7 +2173,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 47,
@@ -2153,7 +2219,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 48,
@@ -2200,7 +2267,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 49,
@@ -2246,7 +2314,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 50,
@@ -2285,7 +2354,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 51,
@@ -2330,7 +2400,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 52,
@@ -2371,7 +2442,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 53,
@@ -2415,7 +2487,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 54,
@@ -2455,7 +2528,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 55,
@@ -2499,7 +2573,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 56,
@@ -2540,7 +2615,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 57,
@@ -2585,7 +2661,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 58,
@@ -2625,7 +2702,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 59,
@@ -2669,7 +2747,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 60,
@@ -2712,7 +2791,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 61,
@@ -2755,7 +2835,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 62,
@@ -2796,7 +2877,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 63,
@@ -2838,7 +2920,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 64,
@@ -2881,7 +2964,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 65,
@@ -2919,7 +3003,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 66,
@@ -2962,7 +3047,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 67,
@@ -3006,7 +3092,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 68,
@@ -3048,7 +3135,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 69,
@@ -3090,7 +3178,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 70,
@@ -3137,7 +3226,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 71,
@@ -3185,7 +3275,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 72,
@@ -3231,7 +3322,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 73,
@@ -3278,7 +3370,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 74,
@@ -3322,7 +3415,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 75,
@@ -3366,7 +3460,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 76,
@@ -3412,7 +3507,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 77,
@@ -3453,7 +3549,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 78,
@@ -3497,7 +3594,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 79,
@@ -3540,7 +3638,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 80,
@@ -3584,7 +3683,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 81,
@@ -3623,7 +3723,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 82,
@@ -3668,7 +3769,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 83,
@@ -3708,7 +3810,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 84,
@@ -3752,7 +3855,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 85,
@@ -3797,7 +3901,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 86,
@@ -3841,7 +3946,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 87,
@@ -3880,7 +3986,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 88,
@@ -3926,7 +4033,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 89,
@@ -3967,7 +4075,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 90,
@@ -4010,7 +4119,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 91,
@@ -4056,7 +4166,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 92,
@@ -4100,7 +4211,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 93,
@@ -4147,7 +4259,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 94,
@@ -4192,7 +4305,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 95,
@@ -4240,7 +4354,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 96,
@@ -4292,7 +4407,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 97,
@@ -4354,7 +4470,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 98,
@@ -4405,7 +4522,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 99,
@@ -4460,7 +4578,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 100,
@@ -4514,7 +4633,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 101,
@@ -4574,7 +4694,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 102,
@@ -4631,7 +4752,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 103,
@@ -4672,7 +4794,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 104,
@@ -4717,7 +4840,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 105,
@@ -4762,7 +4886,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 106,
@@ -4806,7 +4931,8 @@
     "screenCheck": "screen not in bank",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 107,
@@ -4850,7 +4976,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 108,
@@ -4902,7 +5029,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 109,
@@ -4946,13 +5074,14 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 110,
    "t": 1288.9,
    "link": "https://youtu.be/6si_sctYAS0?t=1288",
-   "gist": "…f6 is not a cure-all; it is risky, though an informed Black can get away with it.",
+   "gist": "…f6 is not a cure-all: it is risky, but with exact play Black gets away with it.",
    "kind": "evaluation",
    "board": {
     "kind": "line",
@@ -4978,16 +5107,21 @@
     "source": "source timeline entry at 1288s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1288s (source timeline entry at 1288s)",
-   "status": "set-aside",
-   "why": "judgement (no board reason)",
+   "checks": [
+    "wPe5",
+    "pbPf6"
+   ],
+   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1288s (source timeline entry at 1288s). checked by code: White pawn on e5; after the move: Black pawn on f6. Engine d18: before …f6 the best move …a6 is -0.14; after …f6 White's best Bb5 gives +0.11 (…Qc7 Qxd4 …fxe5 Qxe5), Qe2 -0.17, Re1 -0.20. The margin is narrow: about a quarter of a pawn worse than the best move, still close to level",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
    "goldBoardWas": {
     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 111,
@@ -5028,7 +5162,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 112,
@@ -5069,7 +5204,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 113,
@@ -5109,7 +5245,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 114,
@@ -5147,7 +5284,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 115,
@@ -5191,7 +5329,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 116,
@@ -5234,7 +5373,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn1P/2pP2P1/1P3N2/P1P1BP2/RNBQK2R b KQkq - 0 10"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 117,
@@ -5277,7 +5417,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r2qkbnr/3b1ppp/p1n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 9"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 118,
@@ -5328,7 +5469,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 119,
@@ -5371,7 +5513,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 120,
@@ -5408,7 +5551,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r1bqkbnr/p4ppp/2n1p3/3pP3/P1pP4/1pP2N2/1P2BPPP/RNBQK2R w KQkq - 0 9"
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 121,
@@ -5447,7 +5591,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 122,
@@ -5487,7 +5632,8 @@
     "screenCheck": "before named move",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 123,
@@ -5539,7 +5685,8 @@
     "screenCheck": "analysis line",
     "screenFen": "3rkb1r/p3nppp/2n1p3/1q2P3/2pP4/2P2N2/3NQPPP/R1B2RK1 b k - 4 15"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 124,
@@ -5594,7 +5741,8 @@
     "screenCheck": "analysis line",
     "screenFen": "3rk2r/p3bppp/2n1p3/1q1nP3/2pPN3/2P5/3NQPPP/R1B2RK1 b k - 4 17"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 125,
@@ -5637,7 +5785,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 126,
@@ -5678,7 +5827,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 127,
@@ -5715,7 +5865,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 128,
@@ -5760,7 +5911,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 129,
@@ -5794,7 +5946,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16"
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 130,
@@ -5849,7 +6002,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r3k2r/p3b1pp/4Qn2/8/2pq4/8/2P2PPP/RNB2RK1 w kq - 0 17"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 131,
@@ -5886,7 +6040,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r3k2r/p2qb1pp/5n2/8/2Q5/8/2P2PPP/RNB1R1K1 b kq - 0 18"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 132,
@@ -5928,7 +6083,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 133,
@@ -5966,7 +6122,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 134,
@@ -6013,7 +6170,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 135,
@@ -6059,7 +6217,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r2qkbnr/3b1ppp/p1n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 9"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 136,
@@ -6112,7 +6271,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r3k2r/p2qb1pp/5n2/8/2Q5/8/2P2PPP/RNB1R1K1 b kq - 0 18"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 137,
@@ -6162,7 +6322,8 @@
     "screenCheck": "analysis line",
     "screenFen": "3rkb1r/p3nppp/1qn1p3/4P3/2pP4/2P2N2/3N1PPP/R1BQ1RK1 b k - 0 14"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 138,
@@ -6218,13 +6379,14 @@
     "screenCheck": "analysis line",
     "screenFen": "3rk2r/p3bppp/4p3/nq1nP3/2pPN3/B1P5/3NQPPP/R4RK1 b k - 4 18"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 139,
    "t": 1205.6,
    "link": "https://youtu.be/6si_sctYAS0?t=1205",
-   "gist": "Black has several ways to equalise, but the line has real substance.",
+   "gist": "Black has several ways to stay close to level here, but the line has real substance.",
    "kind": "evaluation",
    "board": {
     "kind": "line",
@@ -6251,7 +6413,7 @@
     ],
     "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "opponent",
    "screenConfirmed": {
     "t": 1188,
     "gapSeconds": 17.6,
@@ -6259,16 +6421,22 @@
     "source": "source timeline entry at 1188s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1188s (source timeline entry at 1188s)",
-   "status": "set-aside",
-   "why": "judgement (no board reason)",
+   "checks": [
+    "bBb6",
+    "bNc6"
+   ],
+   "evidence": "post-game review. the idea board (before the named move) is the board read off the screen at 1188s (source timeline entry at 1188s). checked by code: Black bishop on b6; Black knight on c6. Engine d18 on this board, Black to move: …Rh5 +0.28, …Bd7 +0.32, …f6, …a6 and …a5 all +0.56",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
+   "checkerFlag": "Several moves keep it close, but none fully equalises at depth 18: the best is …Rh5 at +0.28, the rest +0.32 to +0.57 for White",
    "goldBoardWas": {
     "fen": "r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12",
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 140,
@@ -6312,46 +6480,52 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 141,
    "t": 125.6,
    "link": "https://youtu.be/6si_sctYAS0?t=125",
-   "gist": "The Advance French is fully playable and has become popular, even at the very top.",
+   "gist": "The Advance (e5) is fully playable and popular at the top: the engine rates it level with the main moves, and masters have played it in about 15,900 games here.",
    "kind": "history",
    "board": {
     "kind": "game",
-    "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
-    "move": "c3",
-    "moveIsGameMove": false,
-    "ply": 6,
-    "fenPly": 6,
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+    "move": "e5",
+    "moveIsGameMove": true,
+    "ply": 5,
+    "fenPly": 4,
     "from": {
-     "ply": 6,
-     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4"
+     "ply": 4,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3"
     },
     "line": [],
     "sideToMove": "white"
    },
-   "whose": "n/a",
+   "whose": "student",
    "screenConfirmed": {
-    "t": 115.3,
-    "gapSeconds": 10.3,
-    "boardPart": "before",
-    "source": "frame check 'match' for gold idea 5 at 115.3s"
+    "t": 112.5,
+    "gapSeconds": 13.1,
+    "boardPart": "after",
+    "source": "source timeline entry at 112.5s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 115.3s (frame check 'match' for gold idea 5 at 115.3s). checked by code: c3 is legal on the board",
-   "status": "set-aside",
-   "why": "remark (popularity of the opening, a statistic the board cannot show)",
+   "checks": [
+    "wPe4",
+    "bPd5"
+   ],
+   "evidence": "live game. the idea board (after the named move) is the board read off the screen at 112.5s (source timeline entry at 112.5s). checked by code: e5 is legal on the board and is the game move (ply 5); White pawn on e4; Black pawn on d5. Engine d18 on this board: Nc3 +0.39, e5 +0.33, Nd2 +0.31, exd5 +0.22. Masters database: Nc3 70,617 games, Nd2 43,735, e5 15,864 (third, about 11%), exd5 8,188",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
    "goldBoardWas": {
     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 142,
@@ -6393,16 +6567,17 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "play"
   },
   {
    "id": 143,
    "t": 850.8,
    "link": "https://youtu.be/6si_sctYAS0?t=850",
-   "gist": "Try to see a mating line from start to finish in your head before you move.",
+   "gist": "Before you move, see the mating line from start to finish: here dxc6+ …Kc7 Bf4+ …Bd6 Qxd6 is mate in three.",
    "kind": "habit",
    "board": {
-    "kind": "game",
+    "kind": "general",
     "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
     "ply": 34,
     "fenPly": 34,
@@ -6411,9 +6586,10 @@
      "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18"
     },
     "line": [],
+    "saidOn": "game",
     "sideToMove": "white"
    },
-   "whose": "n/a",
+   "whose": "student",
    "screenConfirmed": {
     "t": 844.5,
     "gapSeconds": 6.3,
@@ -6421,10 +6597,13 @@
     "source": "source timeline entry at 844.5s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 844.5s (source timeline entry at 844.5s)",
-   "status": "set-aside",
-   "why": "remark (study advice)",
+   "checks": [
+    "U:dxc6+,Kc7,Bf4+,Bd6,Qxd6#"
+   ],
+   "evidence": "live game. the idea board (before the named move) is the board read off the screen at 844.5s (source timeline entry at 844.5s). checked by code: from the idea board: dxc6+ Kc7 Bf4+ Bd6 Qxd6# is legal and ends in mate. A calculation habit said on the board where the mate is there to be seen; engine d18: mate in 3 (dxc6+ …Kc7 Bf4+ …Bd6 Qxd6#)",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
    "humanLine": {
     "kind": "study-advice",
     "moment": "mating line",
@@ -6435,7 +6614,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 144,
@@ -6458,7 +6638,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 145,
@@ -6497,7 +6678,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 146,
@@ -6543,7 +6725,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 147,
@@ -6586,7 +6769,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 148,
@@ -6627,7 +6811,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 149,
@@ -6679,7 +6864,8 @@
     "screenCheck": "analysis line",
     "screenFen": "3rkb1r/p4ppp/2n1p3/1q1nP3/2pP4/2P2N2/3NQPPP/R1B2RK1 w k - 1 16"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 150,
@@ -6731,7 +6917,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 151,
@@ -6763,7 +6950,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 152,
@@ -6812,7 +7000,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r2nk2r/p3b1pp/1q2pn2/8/2pP4/2P2N2/5PPP/RNBQR1K1 w kq - 1 16"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 153,
@@ -6845,7 +7034,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 154,
@@ -6884,13 +7074,14 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "play"
   },
   {
    "id": 155,
    "t": 1308.7,
    "link": "https://youtu.be/6si_sctYAS0?t=1308",
-   "gist": "…c4 is a very common choice at lower levels; he has analysed it for that reason.",
+   "gist": "…c4 comes up at club level, which is why he analysed it.",
    "kind": "practical",
    "board": {
     "kind": "game",
@@ -6906,7 +7097,7 @@
     "line": [],
     "sideToMove": "black"
    },
-   "whose": "n/a",
+   "whose": "opponent",
    "screenConfirmed": {
     "t": 1308.7,
     "gapSeconds": 0.0,
@@ -6914,16 +7105,21 @@
     "source": "frame check 'match' for gold idea 111 at 1308.7s"
    },
    "evidenceKind": "screen+words",
-   "evidence": "post-game review. the idea board (after the named move) is the board read off the screen at 1308.7s (frame check 'match' for gold idea 111 at 1308.7s). checked by code: c4 is legal on the board and is the game move (ply 10)",
-   "status": "set-aside",
-   "why": "remark (popularity at lower levels, a statistic)",
+   "checks": [
+    "bPc5"
+   ],
+   "evidence": "post-game review. the idea board (after the named move) is the board read off the screen at 1308.7s (frame check 'match' for gold idea 111 at 1308.7s). checked by code: c4 is legal on the board and is the game move (ply 10); Black pawn on c5. Lichess database, players rated 1200-1600 on this board: …Qb6 39.9%, …cxd4 27.5%, …Bd7 16.5%, …Nge7 6.4%, …c4 4.2% (5,205 of 124,102 games). Masters database: …c4 5 of about 229 games (2.2%)",
+   "status": "mapped",
    "confidence": "proven",
+   "hasWhy": true,
+   "checkerFlag": "…c4 is not very common at club level: 4.2% of 1200-1600 games, the fifth choice, though about twice its share among masters (2.2%)",
    "goldBoardWas": {
     "fen": null,
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 156,
@@ -6958,7 +7154,8 @@
     "screenCheck": "set from screen",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 157,
@@ -6999,7 +7196,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r2qkbnr/3b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 10"
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 158,
@@ -7043,7 +7241,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 159,
@@ -7087,7 +7286,8 @@
     "screenCheck": "match",
     "screenFen": null
    },
-   "goldBoardKept": true
+   "goldBoardKept": true,
+   "section": "review"
   },
   {
    "id": 160,
@@ -7110,7 +7310,8 @@
     "screenCheck": null,
     "screenFen": null
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 161,
@@ -7155,7 +7356,8 @@
     "screenCheck": "analysis line",
     "screenFen": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16"
    },
-   "goldBoardKept": false
+   "goldBoardKept": false,
+   "section": "review"
   },
   {
    "id": 162,
@@ -7167,20 +7369,21 @@
    "added": "by the mapper (idea in the transcript the gold list lacks)",
    "board": {
     "kind": "line",
-    "fen": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn1P/2pP2P1/1P3N2/P1P1BP2/RNBQK2R b KQkq - 0 10",
+    "fen": "r2qkb1r/p2b1ppp/2n1p3/1p1pPn1P/2pP4/1P3N2/P1P1BPP1/RNBQK2R w KQkq - 1 10",
+    "move": "g4",
+    "moveIsGameMove": false,
     "from": {
      "ply": 13,
      "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
     },
     "line": [
      "Bd7",
-     "g4",
-     "Nge7",
      "h4",
-     "Nf5",
-     "h5"
+     "Nge7",
+     "h5",
+     "Nf5"
     ],
-    "sideToMove": "black"
+    "sideToMove": "white"
    },
    "whose": "student",
    "evidenceKind": "words+replay",
@@ -7188,14 +7391,16 @@
     "X:w:h4:1",
     "X:w:f5:1",
     "wRh1",
-    "bNf5"
+    "bNf5",
+    "pwPg4"
    ],
-   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is fixed by the moves he names and replayed from the game. checked by code: White attacks h4 2 time(s) on the board after the line; White attacks f5 1 time(s) on the board after the line; White rook on h1; Black knight on f5. He compares the two versions out loud; this board was on screen (frame read 1499.5 s)",
+   "evidence": "post-game review. no frame read of this exact board within 30 s; the board is fixed by the moves he names and replayed from the game. checked by code: g4 is legal on the board; White attacks h4 2 time(s) on the board after the line; White attacks f5 1 time(s) on the board after the line; White rook on h1; Black knight on f5; after the move: White pawn on g4. He compares the two versions out loud. Move order corrected 2026-12-16: …Bd7 h4 …Nge7 h5 …Nf5 and then g4 (the earlier order put g4 before …Nf5, so the knight would have walked onto an attacked square and hung, gxf5 +3.66). Both orders reach the same final board, which was on screen (frame read 1499.5 s)",
    "continues": 118,
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "engine": "d18 on this board: …Nh6 +0.18 is the engine's choice, …Nfe7 +0.64: agrees the knight goes back"
+   "engine": "d18 after g4: …Nh6 +0.16 is the engine's choice, …Nfe7 +0.64: agrees the knight goes back; before g4, g4 is among White's top three (+0.21)",
+   "section": "review"
   },
   {
    "id": 163,
@@ -7239,7 +7444,8 @@
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "engine": "d18 after a4 …b4 c3 …b3: -0.25: agrees it is less bad but gives White nothing"
+   "engine": "d18 after a4 …b4 c3 …b3: -0.25: agrees it is less bad but gives White nothing",
+   "section": "review"
   },
   {
    "id": 164,
@@ -7274,7 +7480,8 @@
    "evidence": "live game. the idea board (before the named move) is the board read off the screen at 733.2s (frame check 'match' for gold idea 68 at 733.2s). checked by code: Kg8 is legal on the board",
    "status": "set-aside",
    "why": "judgement (a guess at the reply, no reason)",
-   "confidence": "proven"
+   "confidence": "proven",
+   "section": "play"
   },
   {
    "id": 165,
@@ -7321,7 +7528,8 @@
    "status": "mapped",
    "confidence": "proven",
    "hasWhy": true,
-   "engine": "d18 after …Qxc4 (Black to move): +3.91 to +4.43"
+   "engine": "d18 after …Qxc4 (Black to move): +3.91 to +4.43",
+   "section": "review"
   },
   {
    "id": 166,
@@ -7340,7 +7548,8 @@
    "evidence": "post-game review",
    "status": "set-aside",
    "why": "off-board: people",
-   "confidence": "proven"
+   "confidence": "proven",
+   "section": "review"
   },
   {
    "id": 167,
@@ -7375,7 +7584,8 @@
    "evidence": "post-game review. the idea board (after the named move) is the board read off the screen at 1001.9s (frame check 'match' for gold idea 159 at 1001.9s). checked by code: cxd4 is legal on the board",
    "status": "set-aside",
    "why": "remark (chess history, a statistic about old games)",
-   "confidence": "proven"
+   "confidence": "proven",
+   "section": "review"
   },
   {
    "id": 168,
@@ -7394,7 +7604,8 @@
    "evidence": "post-game review",
    "status": "set-aside",
    "why": "judgement (summary verdict, no board reason)",
-   "confidence": "proven"
+   "confidence": "proven",
+   "section": "review"
   }
  ]
 }

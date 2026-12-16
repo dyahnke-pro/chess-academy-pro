@@ -1,6 +1,6 @@
 # Map of PmStO-m1Eu4: summary (2026-12-16; hand pass)
 
-Video: the Sicilian theory speedrun on the exchange (on David's theory playlist; title in the map). He plays **Black** (account FrankfurtAirport): timo224–FrankfurtAirport, 15+10, chess.com 82021884419, 0-1, White resigned after 39…Ne2+ (78 plies). It is a Moscow (Bb5+ …Nd7, a4) that turns into a Scheveningen/hedgehog structure. The live game runs to about 2190 s; the review (to about 3630 s) is a long engine walk through the game plus a detour into Vaganian–Polgar.
+Video: the Sicilian theory speedrun on the exchange (on David's theory playlist; title in the map). He plays **Black** (account FrankfurtAirport): timo224–FrankfurtAirport, 15+10, chess.com 82021884419, 0-1, White resigned after 39…Ne2+ (78 plies). It is a Moscow (Bb5+ …Nd7, a4) that turns into a Scheveningen/hedgehog structure. The live game runs to the resignation at about 2175 s; the review (to about 3630 s) is a long engine walk through the game plus a detour into Vaganian–Polgar.
 
 Map: `audit-reports/map--PmStO-m1Eu4.json`, 391 records, ids 0–390 = the gold ideas (data/danya-gold-r8). Sources: `audit-reports/map-src-PmStO-m1Eu4/`: `recs_a..h.py` (one record per idea, board spec and our own gist), `build.py`, `eng18.py` + `eng18.jsonl` (Stockfish depth 18 multipv 3 on every record board), `engnotes.py`, `finalize.py`, `selfcheck.py`, `qg.py`. Human lines: `human-lines-map--PmStO-m1Eu4.jsonl` (4). The first pass from earlier today (`map--PmStO-m1Eu4.first-pass.json`) is replaced by this map.
 
@@ -13,6 +13,17 @@ Map: `audit-reports/map--PmStO-m1Eu4.json`, 391 records, ids 0–390 = the gold 
 - **hasWhy:false: 179** (many are bare verdicts or move names in the review). Whose (mapped): {'student': 177, 'both': 45, 'opponent': 103}.
 - **What-ifs: 2.** #227 and #228 sit on the real board after …b6 with White's c-pawn moved from c2 to c4 (checked legal): with the pawn on c4 the set-up is a Maroczy bind, and the Nd5 sacrifice he describes belongs to that structure.
 - **Engine:** depth-18 note on all 337 mapped records; **checkerFlag on 13**.
+
+## Sections: play and review
+
+Every record has `section` ('play' = said while the game is played; 'review' = said after the game ended, including talk about the finished game). Boundary **2175 s**. Evidence: his words announce the resignation, with good game, in the 2169–2175 s stretch, right after the …Ne2+ point (#212). The gold's gameEndsAt is 2198.2, where the review talk starts with the Scheveningen history. The bank lags the game, stamping its last move 2365.8 s. #213 and #214 (2198.2 s) are now review, and their evidence says post-game review (the build's live limit moved from 2198.2 to 2175).
+
+| section | records | mapped | set aside | unmapped |
+|---|---|---|---|---|
+| play | 213 | 205 | 8 | 0 |
+| review | 178 | 132 | 46 | 0 |
+
+Checked by `audit-reports/map-sections/sectioncheck.py` (every record has a section matching the boundary, no review record says "live game" and no play record says "post-game review", counts agree): 0 failures.
 
 ## How the boards were found
 

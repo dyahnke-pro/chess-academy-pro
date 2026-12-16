@@ -20,6 +20,17 @@ Human lines: `human-lines-map--J4WzTSR3hmo.jsonl` (3). His words were read from 
 - **What-ifs: 0.** No idea fixes a hypothetical board.
 - **Engine:** every mapped record has a depth-18 note; `checkerFlag` on 4.
 
+## Sections: play and review
+
+Every record has `section` ('play' = said while the game is played; 'review' = said after the game ended, including talk about the finished game). Boundary **1407 s**. Evidence: in the auto-captions he gives the mate Qg4# at about 1401–1405 s, and at about 1409–1412 s he says the first speedrun game is in the books. The gold's gameEndsAt is 1390.8, its last live idea. The bank's last move (ply 71) is at 1375.5 s. The review opens at 1421 s.
+
+| section | records | mapped | set aside | unmapped |
+|---|---|---|---|---|
+| play | 129 | 122 | 7 | 0 |
+| review | 43 | 36 | 7 | 0 |
+
+Checked by `audit-reports/map-sections/sectioncheck.py` (every record has a section matching the boundary, no review record says "live game" and no play record says "post-game review", counts agree): 0 failures.
+
 ## Readings to check first
 
 - **#111:** the gold had Rxe7; his words name the knight check Nd7+ (the game move). #112 Bd4+ is the second way he gives.

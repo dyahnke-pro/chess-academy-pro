@@ -2,7 +2,7 @@ import json,re,glob,sys,chess
 sys.path.insert(0,'/home/claude/mapP')
 from lib import G,SANS,at,GS,SS
 VID='PmStO-m1Eu4'
-LIVE_END=2198.2
+LIVE_END=2175.0
 gold=json.load(open('/home/claude/wt-b1/data/danya-gold-r8/PmStO-m1Eu4.json'))['ideas']
 NEW={}   # id -> t for records the gold lacks
 def key(fen): return ' '.join(fen.split(' ')[:2])

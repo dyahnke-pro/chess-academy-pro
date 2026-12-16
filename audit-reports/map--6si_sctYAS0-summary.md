@@ -6,20 +6,34 @@ Map: `audit-reports/map--6si_sctYAS0.json`, 169 records. Ids 0–161 are the gol
 
 ## Counts
 
-- **Mapped (board proven): 148.** By board kind: game boards 95, line boards 43, general ideas tied to the board he says them on 10. As in videos 1 and 2-old, a try played from a game board stays a *game* board with `move`/`then`. *Line* means the board itself is off the game.
-- **Set aside: 21.** Remark 10 (history ×3, popularity ×2, personal history, players in general, study advice, practical results, …), judgement 8, not-chess 1 (how the speedrun is taught), off-board: clock 1 (the opponent's pace), off-board: people 1 (losses to cheaters).
+- **Mapped (board proven): 154.** By board kind: game boards 98, line boards 45, general ideas tied to the board he says them on 11. As in videos 1 and 2-old, a try played from a game board stays a *game* board with `move`/`then`. *Line* means the board itself is off the game.
+- **Set aside: 15.** Remark 7 (#140, #142, #144, #145, #146, #147, #167), judgement 5 (#1, #81, #158, #160, #168), not-chess 1 (#164), off-board: clock 1 (#69), off-board: people 1 (#166).
+- **Coordinator review (2026-12-16):** six former set-asides are now mapped as computable teaching points: #21, #110, #139, #141, #143, #155 (see below).
 - **Unmapped: 0.** Every idea is mapped or set aside with its reason, so by the map's own rules the video is **100% mapped: 169 of 169** (162 of 162 gold ideas).
 - **hasWhy:false: 4.** #79 (the g5 knight guarding the e6 rook), #112 (…b5 an inaccuracy), #135 (…Ne7-f5 typical), #137 (Qe2 the simplest answer to …Qb5). Each carries "reason to be computed from the board" and the computed reason in its note.
 - 62 records are marked `continues`.
 
+## Sections: play and review
+
+Every record has `section` ('play' = said while the game is played; 'review' = said after the game ended, including talk about the finished game). Boundary **915 s**. Evidence: the gold's gameEndsAt is 900, where he says the bishop check ends the game (901 s). The bank shows the mate Qxd6# at 915 s, and the review opens at 915 s, where he says they will quickly go over the game. No idea falls between 900.6 and 925.8 s, so either second gives the same split.
+
+| section | records | mapped | set aside | unmapped |
+|---|---|---|---|---|
+| play | 88 | 82 | 6 | 0 |
+| review | 81 | 72 | 9 | 0 |
+
+Checked by `audit-reports/map-sections/sectioncheck.py` (every record has a section matching the boundary, no review record says "live game" and no play record says "post-game review", counts agree): 0 failures.
+
 ## How sure the boards are: screen-confirmed
 
-- **126 of the 148 mapped boards are screen-confirmed** (`screenConfirmed`): the idea board, before or after the named move, is a board read off the video frames within 30 s of the idea. Live: 76 of 79. Review: 50 of 69. Sources are the bank timeline (every live board, and the review boards up to t≈1303), the gold's frame reads of analysis lines (`screenFen`, 17), and the gold's per-second frame checks (`match`). `selfcheck.py` re-verifies all 143 screen claims (126 mapped + 17 set-aside), with 0 failures.
+- **132 of the 154 mapped boards are screen-confirmed** (`screenConfirmed`): the idea board, before or after the named move, is a board read off the video frames within 30 s of the idea. Live: 76 of 79. Review: 50 of 69. Sources are the bank timeline (every live board, and the review boards up to t≈1303), the gold's frame reads of analysis lines (`screenFen`, 17), and the gold's per-second frame checks (`match`). `selfcheck.py` re-verifies all 143 screen claims (132 mapped + 11 set-aside), with 0 failures.
 - In this video the live bank does **not** lag the game. Every bank board is the game position at its second, from e6 at 48 s to Qxd6# at 915 s, so the live boards are the screen.
 - **The 22 mapped boards without a frame read**: #50 #60 #77 (live lines he calculates out loud), #114 #116 #117 #118 #119 #120 #121 #122 #127 #129 #131 #132 #133 #148 #151 #153 #156 #157 #162 (review). They are fixed by the moves he names and replayed. Of them, #162's board was on screen at 1499.5 s, but that is not within 30 s of when he says it, and #116's final position was on screen at 1520.3 s.
 - **The review lines come from the frames, not from guesses.** The analysis boards he shows (…Rd8/Qe2/Qb5/Nbd2/…Nd5 Ne4, the Ba3 idea, the Qe2 …Nxd4 line and Re1, …Kg8 Nxe6, …Nd8 c3 …Be7, the h5 version of the …Nf5/g4 fight, a4 …b4 c3 …b3) were each replayed from the game, and each reached exactly the frame read. The only moves he implies without naming are in **#118** (`inferredMoves`: c3 and "a developing move", taken as castling, with the knight going …Nge7 before …Nf5). The idea does not depend on them.
 
 ## Readings to check first
+
+- **#162** (corrected 2026-12-16): the line is …Bd7 h4 …Nge7 h5 …Nf5, then g4. The earlier order (g4 before …Nf5) let the knight hang; both orders reach the same screen board.
 
 - **#71**: the caption says "knight takes c6", but no White knight can reach c6. Only Nxe6 sets up the discovery on the e-file and lets the king answer …Kf7 and then …Kg8, as he describes. Mapped as Nxe6. Engine: Nxe6 …Kf7 +5.17 against Rxe6+ +6.63, so he is right that it is worse.
 - **#70**: "walks right into the pin". The caption does not say which pin. The record states the facts (king behind e6 facing Re1, so Rxe6+ pins the c6 knight, #72) without choosing between the two readings.
@@ -27,7 +41,21 @@ Map: `audit-reports/map--6si_sctYAS0.json`, 169 records. Ids 0–161 are the gol
 - **#152**: he speaks of "an extra pawn", but material is level on the …Nd8 c3 …Be7 board. The note reads it as c4 falling once Nbd2 comes.
 - **#78 / #80**: said on board 34–35, but the idea describes board 36 (Bf4+). It is placed there, with a note.
 
-## Where the engine disagrees with him (`checkerFlag`, 7)
+## The six mapped by the coordinator review (engine d18, databases)
+
+| id | board | what checks it |
+|---|---|---|
+| #21 | game ply 11, move …b5 (`r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6`) | engine: …Nge7 +0.41, …b5 +0.47 (second choice), …Bd7 +0.49 |
+| #110 | line from ply 7: …cxd4 Bd3 …Nc6 O-O …f6 (`r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7`) | engine: best before …f6 is …a6 −0.14; after …f6, Bb5 +0.11: about a quarter pawn worse, still close to level |
+| #139 | line from ply 7 to h3 (`r1bqk2r/pp3pp1/1bn1p1p1/3pP3/3p4/1N3N1P/PPP2PP1/R1BQR1K1 b kq - 0 11`) | engine: …Rh5 +0.28, …Bd7 +0.32, …f6/…a6/…a5 +0.56 (flagged) |
+| #141 | game ply 4, move e5 (`rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3`) | engine: Nc3 +0.39, e5 +0.33, Nd2 +0.31; masters: e5 15,864 games, third after Nc3 and Nd2 |
+| #143 | general on game ply 34 (`2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18`) | engine: mate in 3, dxc6+ …Kc7 Bf4+ …Bd6 Qxd6# (the line he should see whole) |
+| #155 | game ply 9, move …c4 (`r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5`) | Lichess 1200–1600: …c4 4.2% (fifth); masters 2.2% (flagged) |
+
+## Where the engine disagrees with him (`checkerFlag`, 9)
+
+- #139: several moves stay close, but none fully equalises at depth 18 (…Rh5 +0.28 is the best).
+- #155: …c4 is not very common at club level (4.2% of 1200–1600 games, the fifth choice), though about twice its master share.
 
 - #60: he doubted White had a clear win after Qe2 …Nxd4; d18 gives +3.96 with Re1, which he finds himself in the review (#130).
 - #89: he calls Bd3 "the" move after …cxd4; Nxd4 −0.05, Nbd2 −0.09 and Bd3 −0.10 are all equal.
@@ -50,7 +78,7 @@ Where the engine agrees, the record's `engine` field says so: #30 (…a6 fails, 
 
 ## Set-asides, the rule used
 
-The rule is the same as in videos 1 and 2-old. An idea with a real board half is mapped, even when it is phrased as a verdict. Bare development plans stay mapped as plans (#20, #42, #87, #92, #103). Set aside are verdicts with no board reason, remarks about history, popularity, himself or players in general, study advice, the opponent's pace, stream format, and the talk about cheaters (off-board: people). All 5 human lines sit on set-aside records (#69, #140, #142, #143, #158).
+The rule is the same as in videos 1 and 2-old. An idea with a real board half is mapped, even when it is phrased as a verdict. Bare development plans stay mapped as plans (#20, #42, #87, #92, #103). Set aside are verdicts with no board reason, remarks about history, popularity, himself or players in general, study advice, the opponent's pace, stream format, and the talk about cheaters (off-board: people). Human lines (5): #69, #140, #142, #158 (set aside) and #143 (now mapped).
 
 ## For David to decide
 

@@ -15,6 +15,20 @@ Map: `audit-reports/map--26ZXZEiudhA.json`, 194 records. Ids 0–191 are the gol
 - **hasWhy:false: 23** (#2, #11, #12, #13, #15, #20, #25, #29, #30, #35, #37, #39, #45, #49, #68, #88, #125, #128, #147, #182, #188, #191, #193).
 - Whose (mapped): {'opponent': 38, 'student': 137}. 68 records are marked `continues`.
 
+## Sections: play and review
+
+Every record has `section` ('play' = said while the game is played; 'review' = said after the game ended, including talk about the finished game). Two games, each with its own play and review; `sectionGame` gives the game.
+- **Game 0:** play to **535 s**, review 535–970 s. Evidence: gameEndsAt 535 (Black resigns after 31.Nxd7); the review opens at about 540 s.
+- **Game 1:** play **970–1553 s**, review after 1553 s. Evidence: the second game's first move is in the bank at 979.0 s, and the 965–979 s talk introduces it. The mate …Rh3# is in the bank at 1552.9 s, where he says good game. The gold's secondGameEndsAt is 1565; no idea falls between 1553 and 1565 s.
+- Counts by game: game 0 has 80 play and 36 review; game 1 has 58 play and 20 review.
+
+| section | records | mapped | set aside | unmapped |
+|---|---|---|---|---|
+| play | 138 | 132 | 6 | 0 |
+| review | 56 | 43 | 13 | 0 |
+
+Checked by `audit-reports/map-sections/sectioncheck.py` (every record has a section matching the boundary, no review record says "live game" and no play record says "post-game review", counts agree): 0 failures.
+
 ## How sure the boards are: screen-confirmed
 
 - **133 of 175 mapped boards are screen-confirmed** (game 0: 80; game 1: 53). `selfcheck.py` re-verifies every screen claim, 0 failures.

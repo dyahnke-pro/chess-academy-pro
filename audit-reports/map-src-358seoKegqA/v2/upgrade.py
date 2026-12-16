@@ -180,3 +180,7 @@ def main():
     json.dump(out,open(sys.argv[1] if len(sys.argv)>1 else os.path.join(H,'map.json'),'w'),indent=1,ensure_ascii=False)
     print('fails',bad,json.dumps(counts))
 main()
+
+# add play/review sections (2026-12-16)
+import subprocess
+if len(sys.argv)>1: subprocess.run(['python3','/home/claude/wt-map6/audit-reports/map-sections/sections.py','358seoKegqA',sys.argv[1]],check=True)
