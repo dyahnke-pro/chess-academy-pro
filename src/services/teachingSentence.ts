@@ -5128,6 +5128,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ? `${san} gives up your ${u} — their ${habitUnitWords(m.by)} can take it — and the engine still rates the move ${m.costCp != null && m.costCp <= 10 ? 'best' : 'about level with the best'}. Judge a sacrifice by the board, not because the move looks good.`
         : `${san} leaves your ${u} for their ${habitUnitWords(m.by)} to take, and the engine says it costs ${habitCpWords(m.costCp ?? 0)}. Don't give material away just because the move looks good — judge a sacrifice by the board.`;
     }
+    case 'pawn-runs': {
+      const clear = m.clear.length === 0 ? '' : `, plus ${countWord(m.clear.length)} more to clear your own ${m.clear.length === 1 ? 'piece' : 'pieces'} off ${andList(m.clear)}`;
+      return `${san} sets your passed pawn running: ${countWord(m.steps)} steps to ${m.promo}${clear}, and their king on ${m.king} is ${countWord(m.kingMoves)} moves from ${m.promo}, too far to catch it. Count the king's moves before you react to their threats.`;
+    }
     case 'square-first':
       return rotateStem([
         `${san} takes ${m.square} before their knight on ${m.knight} can jump there. Before each move, ask where their pieces want to go, and take that square first.`,

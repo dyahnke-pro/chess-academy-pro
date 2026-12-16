@@ -164,6 +164,9 @@ export type HabitMoment =
   | { kind: 'knight-not-rim'; mine: boolean; from: string; to: string; rim: string; usual: string }
   /** mirror 26ZXZEiudhA #157: the student's pawn push takes a central square their knight could jump to next. */
   | { kind: 'square-first'; square: string; knight: string }
+  /** mirror 26ZXZEiudhA #140: the student's passed pawn runs, and their king
+   *  is outside its square (own pieces in its path counted as tempi). */
+  | { kind: 'pawn-runs'; pawn: string; promo: string; steps: number; clear: string[]; king: string; kingMoves: number }
   /** gaps-r7 (QVw8 #51): their move answers a check, and a unit of the
    *  student's that was already hit before the check is still hit — the
    *  engine's best saves it. */
@@ -2189,6 +2192,39 @@ function roundFour(x: R4): HabitMoment[] {
     }
   }
 
+  // THE PAWN THAT RUNS (his "ignore the threats, the pawn is too fast"): the
+  // student pushes a passed pawn, near the best, with no piece of theirs on
+  // its road; counting each piece of the student's own still on the road as a
+  // move to clear it, their king (to move) is outside the pawn's square — too
+  // far from the queening square to catch it. Only the king's race is claimed.
+  if (mine && mv.piece === 'p' && !mv.promotion && (playedCost == null || playedCost <= 50)) {
+    const them = mover === 'w' ? 'b' : 'w';
+    const dir = mover === 'w' ? 1 : -1;
+    const file = mv.to[0];
+    const promoRank = mover === 'w' ? 8 : 1;
+    const passed = [-1, 0, 1].every((df) => {
+      const f = String.fromCharCode(file.charCodeAt(0) + df);
+      if (f < 'a' || f > 'h') return true;
+      for (let r = Number(mv.to[1]) + dir; r >= 1 && r <= 8; r += dir) { const p = after.get(`${f}${r}` as Square); if (p && p.type === 'p' && p.color === them) return false; }
+      return true;
+    });
+    const road: Array<{ sq: string; p: ReturnType<typeof after.get> }> = [];
+    for (let r = Number(mv.to[1]) + dir; r >= 1 && r <= 8; r += dir) road.push({ sq: `${file}${r}`, p: after.get(`${file}${r}` as Square) });
+    const blocked = road.some((x) => x.p && (x.p.color === them || x.p.type === 'p'));
+    const clear = road.filter((x) => x.p && x.p.color === mover).map((x) => x.sq);
+    const kSq = after.board().flat().find((u) => u && u.type === 'k' && u.color === them)?.square;
+    // An ending, and no piece of theirs bears on the road now: the race is the
+    // king's (queens on the board, or a piece already on the road, and it is not).
+    const queens = after.board().flat().some((u) => u && u.type === 'q');
+    const watched = road.some((x) => after.attackers(x.sq as Square, them).some((a) => after.get(a)?.type !== 'k'));
+    if (passed && !blocked && !queens && !watched && kSq && road.length >= 2) {
+      const promo = `${file}${promoRank}`;
+      const kingMoves = Math.max(Math.abs(kSq.charCodeAt(0) - promo.charCodeAt(0)), Math.abs(Number(kSq[1]) - promoRank));
+      const steps = road.length;
+      if (kingMoves > steps + clear.length) out.push({ kind: 'pawn-runs', pawn: mv.to, promo, steps, clear, king: kSq, kingMoves });
+    }
+  }
+
   // KNIGHTS TOWARD THE CENTRE, NOT THE RIM (his "knights should not be
   // developed to the rim", KwbA #61): a knight leaves b1/g1 (b8/g8) for a
   // square off the rim while its usual square (c3/f3, c6/f6) holds a piece of
@@ -2520,6 +2556,7 @@ export function habitRoundFourSquares(m: HabitMoment): string[] | null {
     case 'retreat-or-trade': return [m.from, m.pawn];
     case 'knight-not-rim': return [m.to, m.rim, m.usual];
     case 'square-first': return [m.square, m.knight];
+    case 'pawn-runs': return [m.pawn, m.promo, m.king];
     case 'threat-after-check': return [m.unit.square, m.by.square];
     case 'calm-threat': return [m.to, m.aim, m.king];
     case 'queen-hunted': return [m.queen, m.by.square, ...m.safe];
