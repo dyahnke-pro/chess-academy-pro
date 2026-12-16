@@ -2503,7 +2503,9 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const path = w ? sansTo(w, at) : [dotted(m.san, m.color)];
     const pathUci = w ? ucisTo(w, at) : [uciOf(m)];
     const sqs = [m.from, m.to, ...squaresOf(claim)];
-    const key = `try:${uciOf(m)}:${claim.kind}:${squaresOf(claim).join(',')}`;
+    // A try's verdict has no square, so its claim is the board's (6si_sctYAS0 #39: "O-O is playable"
+    // said on the a4 board held "O-O is a real mistake" on the bxc4 board as already said).
+    const key = `try:${uciOf(m)}:${claim.kind}:${squaresOf(claim).join(',')}${squaresOf(claim).length === 0 ? `@${args.fen.split(' ').slice(0, 2).join(' ')}` : ''}`;
     if (out.some((x) => x.key === key)) return;
     const rank = ranked.findIndex((r) => r.moves[0] === uciOf(m));
     // The claim without the move is the finding on its squares, said once

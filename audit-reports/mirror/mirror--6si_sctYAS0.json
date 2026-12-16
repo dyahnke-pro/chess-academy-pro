@@ -75,7 +75,7 @@
    "coach": {
     "ply": 6,
     "computer": "planIdeas",
-    "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Nf3 develops and lets …cxd4 take the base of your chain. The engine rates Nf3 about half a pawn lower than c3: that is the price of the time.",
+    "text": "Nf3 or c3: two ways to meet the pressure on your pawn on d4. Nf3 develops and lets …cxd4 take the base of your chain, while c3 keeps a pawn behind it. The engine rates Nf3 about half a pawn lower than c3: that is the price of the time.",
     "where": "ply 6"
    }
   },
@@ -86,7 +86,7 @@
    "coach": {
     "ply": 6,
     "computer": "planIdeas",
-    "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Nf3 develops and lets …cxd4 take the base of your chain. The engine rates Nf3 about half a pawn lower than c3: that is the price of the time.",
+    "text": "Nf3 or c3: two ways to meet the pressure on your pawn on d4. Nf3 develops and lets …cxd4 take the base of your chain, while c3 keeps a pawn behind it. The engine rates Nf3 about half a pawn lower than c3: that is the price of the time.",
     "where": "ply 6"
    }
   },
@@ -416,7 +416,7 @@
    "coach": {
     "ply": 8,
     "computer": "planIdeas",
-    "text": "Two ways to meet the pressure on your pawn on d4: c3 keeps a pawn behind it, while Bd3 develops and lets …cxd4 take the base of your chain. The engine rates Bd3 about half a pawn lower than c3: that is the price of the time.",
+    "text": "Bd3 or c3: two ways to meet the pressure on your pawn on d4. Bd3 develops and lets …cxd4 take the base of your chain, while c3 keeps a pawn behind it. The engine rates Bd3 about half a pawn lower than c3: that is the price of the time.",
     "where": "ply 8"
    }
   },
