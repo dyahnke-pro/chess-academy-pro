@@ -7,6 +7,8 @@
 // words it.
 import { Chess, type Color, type Square } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
+import { seatCp } from './winChance';
+import type { ReplyLine } from './bothSaved';
 
 export interface HarmlessCheck {
   /** The side in check. */
@@ -157,9 +159,39 @@ function kickReads(fenBefore: string, san: string): KickRead[] {
   return out;
 }
 
-export function harmlessAttack(fenBefore: string, san: string): HarmlessAttack | null {
-  const k = kickReads(fenBefore, san).find((r) => r.steps.length > 0);
-  return k ? { defender: k.defender, attacker: k.attacker, attackerType: k.attackerType, target: k.target, targetType: k.targetType, steps: k.steps } : null;
+/** A step the engine prices this far below the defender's best answer is no
+ *  "safe square": nothing hangs at once, but the line costs about a pawn
+ *  (1671V8LrEwk ply 21: after a3, …Bd6 runs into Nde4 and is a pawn below …Be7). */
+export const STEP_COST_CP = 80;
+
+/** What a step costs the defender against its best answer, by the engine's
+ *  lines on the board after the attack (White-POV cp, UCI moves): the step's
+ *  own line, or — a full five-line read without it — at least the gap to the
+ *  last line read. Null: the read cannot price it. */
+function stepCost(fenAfter: string, step: string, defender: Color, replies: readonly ReplyLine[]): number | null {
+  if (replies.length === 0) return null;
+  let uci: string;
+  try { const m = new Chess(fenAfter).move(step); uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
+  const valued = replies.filter((l) => l.moves.length > 0 && (l.cp !== null || l.mate !== null))
+    .map((l) => ({ first: l.moves[0], v: seatCp({ evaluation: l.cp ?? 0, mate: l.mate }, defender) }));
+  if (valued.length === 0) return null;
+  const best = Math.max(...valued.map((x) => x.v));
+  const own = valued.find((x) => x.first === uci);
+  if (own) return best - own.v;
+  return valued.length >= 5 ? best - Math.min(...valued.map((x) => x.v)) : null;
+}
+
+/** THE HARMLESS ATTACK: the move hits a piece it would win, and the piece has
+ *  a safe square. `replies`: the engine's lines on the board after the move —
+ *  a step it prices a pawn or so below the best answer is not offered as safe. */
+export function harmlessAttack(fenBefore: string, san: string, replies: readonly ReplyLine[]): HarmlessAttack | null {
+  let fenAfter: string;
+  try { const c = new Chess(fenBefore); c.move(san); fenAfter = c.fen(); } catch { return null; }
+  for (const k of kickReads(fenBefore, san)) {
+    const steps = k.steps.filter((st) => { const cost = stepCost(fenAfter, st, k.defender, replies); return cost === null || cost < STEP_COST_CP; });
+    if (steps.length > 0) return { defender: k.defender, attacker: k.attacker, attackerType: k.attackerType, target: k.target, targetType: k.targetType, steps };
+  }
+  return null;
 }
 
 /** THE KICK THAT SETS UP A FORK (his "after …c5 and a knight move, the pawn

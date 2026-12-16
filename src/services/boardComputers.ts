@@ -5182,7 +5182,7 @@ export const BOARD_COMPUTERS = {
       // THE HARMLESS ATTACK: the move hits a piece it would win, and the piece
       // steps to a safe square with nothing left loose (his "…b4 is not a
       // threat: the knight just steps away").
-      const ha = harmlessAttack(fenBefore, san);
+      const ha = harmlessAttack(fenBefore, san, replies);
       if (ha) {
         const mine = ha.defender === student;
         let moveSan = san;
