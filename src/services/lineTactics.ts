@@ -1030,7 +1030,34 @@ export function guardedCapture(fenBefore: string, san: string): GuardedCaptureRe
  *  …Bd7 lets the queen guard the rook on a8). `guard`: the mover's unit that
  *  now guards the piece, for a closed trick. */
 export type LeverDrop = DropRead & { lever: string };
-export interface DropShift { san: string; mover: Color; made: LeverDrop[]; closed: Array<LeverDrop & { guard: StrikeUnit | null }> }
+/** A trick the move MADE, with what made it: `wasLoose` — the lost piece had
+ *  no guard before the move either (6si_sctYAS0 ply 12: the c8 bishop already
+ *  cut the rook on a8 off, so …b5 took no guard away, it gave the lever a
+ *  target); `escapes` — the pawn the lever hits can step forward to a square
+ *  the lever's side cannot take on (…b4 against a4), so the lever does not
+ *  WIN the piece, it only wins it if they defend with the pawn. */
+export type MadeDrop = LeverDrop & { wasLoose: boolean; escapes: boolean };
+export interface DropShift { san: string; mover: Color; made: MadeDrop[]; closed: Array<LeverDrop & { guard: StrikeUnit | null }> }
+/** The lever's target pawn, after the lever, can push to a square nothing of
+ *  the lever's side hits. */
+function targetPushesAway(fenAfterMove: string, d: LeverDrop): boolean {
+  let b: Chess;
+  try { b = new Chess(fenAfterMove); } catch { return false; }
+  const lb = withTurn(b, d.mover);
+  if (!lb) return false;
+  let lever: Move;
+  try { lever = lb.move(d.lever); } catch { return false; }
+  const target = d.capture.match(/x([a-h][1-8])/)?.[1];
+  if (!target || !lever) return false;
+  const unit = lb.get(target as Square);
+  if (!unit || unit.type !== 'p') return false;
+  return lb.moves({ verbose: true }).some((x) => {
+    if (x.from !== target || x.captured) return false;
+    const a = new Chess(lb.fen());
+    a.move(x);
+    return a.attackers(x.to, d.mover).length === 0;
+  });
+}
 function leverDrops(b: Chess, by: Color): LeverDrop[] {
   const t = withTurn(b, by);
   if (!t) return [];
@@ -1052,7 +1079,8 @@ export function dropsShifted(fenBefore: string, san: string): DropShift | null {
   const after = leverDrops(b, them);
   const was = new Set(before.map(sig));
   const now = new Set(after.map(sig));
-  const made = after.filter((d) => !was.has(sig(d)) && d.lost.square !== m.to);
+  const made = after.filter((d) => !was.has(sig(d)) && d.lost.square !== m.to)
+    .map((d) => ({ ...d, wasLoose: !guarded(new Chess(fenBefore), d.lost.square as Square, them), escapes: targetPushesAway(b.fen(), d) }));
   const closed = before.filter((d) => !now.has(sig(d)) && b.get(d.lost.square)?.type === d.lost.piece && b.get(d.lost.square)?.color === m.color)
     .map((d) => {
       const g = b.attackers(d.lost.square, m.color).find((sq) => !new Chess(fenBefore).attackers(d.lost.square, m.color).includes(sq));

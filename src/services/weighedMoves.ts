@@ -40,7 +40,7 @@ import { legalSeeGainFor, bestCaptureGainFor } from './positionReadingService';
 import { exchangeEnd } from './material';
 import { describeStructure, newPawnWeaknesses } from './boardStructure';
 import { lineProof, type Proof } from './proof';
-import { seatCp, expectedScore } from './winChance';
+import { seatCp, expectedScore, wcGap, decidesAlike } from './winChance';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { markSaysMate, dotted } from '../utils/sanMark';
 import { pieceRef } from './pieceRef';
@@ -959,6 +959,11 @@ export function standingRefutations(args: {
     // "leads nowhere" well before it costs a pawn (his Qc5 at −0.85, "leads
     // nowhere after …Qd7!") — the result still has to change.
     if (cost < (plan ? PLAN_TRY_COST_CP : ACHIEVES_NOTHING_CP)) { drop('small-cost'); continue; }
+    // BOTH DECIDE THE GAME ALIKE (David 2026-12-16, the rule the try lines'
+    // "decides the game as surely" already reads): a swing inside a won game
+    // that does not change the result is not a cost, so the try gives back
+    // nothing to refute.
+    if (decidesAlike(bestCp, tryCp)) { drop('same-result'); continue; }
     // THE RESULT HOLDS, BUT THE TRY ACHIEVES NOTHING (his ?! moves: of 240
     // refuted tries, ~37 cost half a pawn to a pawn and keep the band): said
     // as giving back part of the edge, with its reason like any other. The
@@ -972,7 +977,11 @@ export function standingRefutations(args: {
     // middle sentences are known; the band is read here.
     const shiftOf = (subject: string): string | null => (plan || cost >= SHIFT_COST_CP ? resultShift(bestCp, tryCp, mine, subject) : null);
     const bandShift = shiftOf('It');
-    if (!bandShift && cost < ACHIEVES_NOTHING_CP) { drop('same-result'); continue; }
+    // THE SAME BAR IN WINNING CHANCES: half a pawn is the cost in a level
+    // game; with an edge already in hand the same centipawns weigh less, and
+    // a try that gives back less than that in expected score achieves as much
+    // as the best (+2.82 against +2.25 is 0.042, under the level game's 0.046).
+    if (!bandShift && wcGap(bestCp, tryCp) < ACHIEVES_NOTHING_WC) { drop('same-result'); continue; }
     const m = moveOn(args.fen, c.uci);
     if (!m || read.moves.length < 2) continue;
     const sans: string[] = [];
@@ -1109,6 +1118,8 @@ export type StandingGate = 'not-tempting' | 'mate-line' | 'small-cost' | 'same-r
 export const SHIFT_COST_CP = TEMPTING_COST_CP;
 /** A try that keeps the result but achieves nothing: half a pawn given back. */
 export const ACHIEVES_NOTHING_CP = 50;
+/** The same half pawn, as the expected score it costs in a level game. */
+export const ACHIEVES_NOTHING_WC = wcGap(ACHIEVES_NOTHING_CP, 0);
 /** The plan's direct try: under a pawn, as long as the result changes. */
 export const PLAN_TRY_COST_CP = 40;
 

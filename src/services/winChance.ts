@@ -70,3 +70,21 @@ export function wcGap(cpFor: number, cpAgainst: number): number {
   return Math.max(0, expectedScore(cpFor) - expectedScore(cpAgainst));
 }
 
+
+/** The expected-score gap (`wcGap`) under which two winning moves are one
+ *  standing: +7.4 against a mate (a bench read of QJ3YfBMrVls#45's Nf5) is
+ *  ~0.06, +3.5 against +20 ~0.2, +5 against a mate ~0.14. */
+export const DECIDED_GAP = 0.07;
+/** Both moves leave the mover winning by the standing ladder's own bar. */
+export const DECIDED_FLOOR_CP = 300;
+
+/** BOTH MOVES DECIDE THE GAME ALIKE (David 2026-12-16: "use the rules we
+ *  already have"): each leaves the mover winning, and the expected-score gap
+ *  between them is nil — a swing that does not change the result is not a
+ *  cost. ONE test, read by every computer that weighs a try against the best
+ *  (the try lines' "decides the game as surely", the result refuter's "gives
+ *  back part of your edge"), so two of them can never contradict on one
+ *  board. Scores are the mover's centipawns. */
+export function decidesAlike(bestCp: number, tryCp: number): boolean {
+  return tryCp >= DECIDED_FLOOR_CP && bestCp >= DECIDED_FLOOR_CP && wcGap(bestCp, tryCp) < DECIDED_GAP;
+}
