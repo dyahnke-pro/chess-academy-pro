@@ -35,7 +35,7 @@ r(99,'G:44||g3',"A queen can be trapped even in the centre in the middlegame.",'
 r(100,'G:44||g3',"Many pieces around the queen warn that it may run out of squares.",'s',cont=99,facts='X:w:f4:1')
 r(166,'G:44||g3',"A queen surrounded by heavy traffic may be short of air.",'s',cont=100,facts='bQf4')
 r(102,'48||Nge5',"After …Nc3 White turned the edge into a whole extra knight.",'s',facts='bNd1')
-r(103,'43||c5',"Instead of …f5, …c5 or …c6 gives the queen escape squares.",'o',facts='U:c6',flag="d18: …c5 leaves White far better; Black's real resource was …fxg4, which both players missed (see engine)")
+r(103,'43||c5',"Instead of …f5, …c5 or …c6 gives the queen escape squares.",'o',facts='U:c6')
 r(104,'43||c5|c4',"Then c4 drives one knight away; Black is still miserable.",'s',cont=103,facts='X:w:d5:1')
 # the second game of the video (6017411483, Modern Defence, he plays Black): not the benchmark game
 SG='off-board: other game (the video\'s second game, chess.com 6017411483, Modern Defence; not the benchmark game, so no board of this game)'

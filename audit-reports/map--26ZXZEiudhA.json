@@ -4296,7 +4296,7 @@
    "confidence": "proven",
    "hasWhy": true,
    "engine": "d18 on board 43: after …c5, c4 +4.12; after …c6, c4 +4.69; after …f5, +5.08; Black's best is …Nc3 +3.33",
-   "checkerFlag": "d18: …c5 leaves White far better; Black's real resource was …fxg4, which both players missed (see engine)",
+   "checkerFlag": "…c5 and …c6 give the queen squares but White stays winning (+4.12/+4.69, d18); the gold's note of a Black resource …fxg4 does not hold",
    "goldBoardWas": {
     "fen": "r2rb1k1/2p1n1pp/pp2R3/4Np2/P2P1P2/1P1B1N1P/2P2P2/R2n2K1 b - - 1 25",
     "screenCheck": "set from screen",
