@@ -15,6 +15,9 @@ import { sideMaterial } from './pieceValues';
 import { isOnHomeSquare } from './development';
 import { findPins } from './pinGeometry';
 import { asIfToMove, legalSeeGainFor } from './positionReadingService';
+import { forcedMateFor } from './kingWalk';
+import { lineScore, type EngineLine } from './engineLineRead';
+import { MATE_CP } from './mateScale';
 
 export interface KingQueenLine { side: Color; king: Square; queen: Square; line: 'file' | 'rank' | 'diagonal'; between: Square[] }
 
@@ -72,7 +75,13 @@ export function kingQueenLine(fen: string): KingQueenLine[] {
 
 export interface DevelopWhenAhead { side: Color; lead: number; home: Square[] }
 
-export function developWhenAhead(fen: string): DevelopWhenAhead[] {
+export function developWhenAhead(
+  fen: string,
+  /** REQUIRED: the engine's top lines on `fen` (White's view), or null where
+   *  the surface has none. A mate the engine finds for the side ahead holds
+   *  the advice (mirror 6si #8: "finish developing" beside a mate in 3). */
+  lines: readonly EngineLine[] | null,
+): DevelopWhenAhead[] {
   let c: Chess;
   try { c = new Chess(fen); } catch { return []; }
   const out: DevelopWhenAhead[] = [];
@@ -82,6 +91,11 @@ export function developWhenAhead(fen: string): DevelopWhenAhead[] {
     if (lead < 3) continue;
     const home = c.board().flat().filter((x) => x && x.color === side && (x.type === 'n' || x.type === 'b') && isOnHomeSquare(x.type, side, x.square)).map((x) => x?.square as Square);
     if (home.length < 2) continue;
+    // The win is on the board now: developing is not the job "before anything
+    // else" when the side ahead mates by force (a mate by checks on the board,
+    // or the engine's own mate for it).
+    if (lines?.[0] && lineScore(lines[0], side) >= MATE_CP) continue;
+    if (forcedMateFor(fen, side, 3)) continue;
     out.push({ side, lead, home });
   }
   return out;

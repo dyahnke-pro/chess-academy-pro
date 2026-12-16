@@ -4035,7 +4035,9 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
   const st = tryStanding(t.claim.cp, t.claim.mate, student);
   const tail = st ? `, ${st}` : '';
   switch (t.claim.band) {
-    case 'best': return `${t.name} is the engine's own choice here${tail}.`;
+    case 'best': return t.claim.tiedWith
+      ? `${t.name} is one of the engine's top moves here, with ${t.claim.tiedWith} just as good${tail}.`
+      : `${t.name} is the engine's own choice here${tail}.`;
     case 'close': return `${t.name} is about as good as ${t.bestName}${tail}.`;
     case 'playable': return `${t.name} is playable, a little below ${t.bestName}${tail}.`;
     case 'viable': return `${t.name} is a viable alternative to ${t.bestName}: a little less${tail}.`;
@@ -6043,6 +6045,10 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const behind = `the ${PIECE_WORD[l.behind.piece]} on ${l.behind.square}`;
       const how = l.how === 'castle' ? 'castling breaks it' : l.how === 'step-off' ? `${behind} can step off the line` : `a piece can come in between${l.via ? ` on ${l.via}` : ''}`;
       const verb = l.threat ? 'could pin' : 'pins';
+      // A pin one move away: the pinner is not on its square yet, so the
+      // sentence names the move that puts it there (mirror 6si #7: "your
+      // queen on f3" with the queen still on d1).
+      const lead = l.threat && l.threatSan ? `After ${l.pinnerSide === 'b' ? '…' : ''}${l.threatSan}, ` : '';
       const duty = l.duty?.length ? ` The ${PIECE_WORD[l.pinned.piece]} guards ${andList([...l.duty])}, which ${poss(l.pinnerSide)} pieces attack, so the pin ${l.threat ? 'would add' : 'adds'} pressure on ${andList([...l.duty])}.` : '';
       // The pawn that chases the pinner leads the reason: it is the answer played on the board.
       if (l.kick) {
@@ -6050,13 +6056,13 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         const kick = `${l.pinnerSide === 'w' ? '…' : ''}${l.kick.san}`;
         const again = l.kick.again ? ` If it drops back to ${l.kick.again.retreat} to keep the pin, ${l.pinnerSide === 'w' ? '…' : ''}${l.kick.again.san} hits it again.` : '';
         return rotateStem([
-          `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${kick} chases it: the pawn hits the ${pw}, which must trade itself off or go back, so the pin is no worry.${again}${duty}`,
-          `A pin can often be chased away: ${pinner} ${verb} ${pinned} to ${behind}, yet ${kick} hits the ${pw} with a pawn, and it must trade itself off or go back.${again}${duty}`,
+          `${lead ? `${lead}${pinner}` : `${pinner[0].toUpperCase()}${pinner.slice(1)}`} ${verb} ${pinned} to ${behind}, but ${kick} chases it: the pawn hits the ${pw}, which must trade itself off or go back, so the pin is no worry.${again}${duty}`,
+          `A pin can often be chased away: ${lead}${pinner} ${verb} ${pinned} to ${behind}, yet ${kick} hits the ${pw} with a pawn, and it must trade itself off or go back.${again}${duty}`,
         ], k);
       }
       return rotateStem([
-        `${pinner[0].toUpperCase()}${pinner.slice(1)} ${verb} ${pinned} to ${behind}, but ${how}, and the pin costs only a tempo: pins are often less than they look.${duty}`,
-        `A pin can often be broken: ${pinner} ${verb} ${pinned} to ${behind}, yet ${how} for the price of one tempo.${duty}`,
+        `${lead ? `${lead}${pinner}` : `${pinner[0].toUpperCase()}${pinner.slice(1)}`} ${verb} ${pinned} to ${behind}, but ${how}, and the pin costs only a tempo: pins are often less than they look.${duty}`,
+        `A pin can often be broken: ${lead}${pinner} ${verb} ${pinned} to ${behind}, yet ${how} for the price of one tempo.${duty}`,
       ], k);
     }
     case 'king-walk': {
@@ -6590,14 +6596,18 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     }
     case 'isolani-avoid': {
       // KwbA #110: avoid an isolated pawn when a recapture can keep the pawns together.
-      const iso = `${l.isolated.length === 1 ? 'the pawn' : 'the pawns'} on ${andList([...l.isolated])}`;
+      // After a possessive ("their"), no article: "their pawn on c4", never
+      // "their the pawn" (mirror 6si #10). Black's moves carry the ellipsis.
+      const iso = `${l.isolated.length === 1 ? 'pawn' : 'pawns'} on ${andList([...l.isolated])}`;
+      const dot = l.owner === 'b' ? '…' : '';
+      const clean = `${dot}${l.clean}`; const isolating = `${dot}${l.isolating}`;
       if (l.event === 'made') return rotateStem([
-        `${l.isolating} leaves ${poss(l.owner)} ${iso} isolated, where ${l.clean} would have kept the pawns together. Avoid isolated pawns when you can: no pawn can ever guard them.`,
-        `Taking back with ${l.isolating} costs structure: ${poss(l.owner)} ${iso} ${l.isolated.length === 1 ? 'is' : 'are'} now isolated, and ${l.clean} kept ${l.isolated.length === 1 ? 'it' : 'them'} connected. An isolated pawn is a lasting target.`,
+        `${isolating} leaves ${poss(l.owner)} ${iso} isolated, where ${clean} would have kept the pawns together. Avoid isolated pawns when you can: no pawn can ever guard them.`,
+        `Taking back with ${isolating} costs structure: ${poss(l.owner)} ${iso} ${l.isolated.length === 1 ? 'is' : 'are'} now isolated, and ${clean} kept ${l.isolated.length === 1 ? 'it' : 'them'} connected. An isolated pawn is a lasting target.`,
       ], k);
       return rotateStem([
-        `Two ways to take back on ${l.square}: ${l.clean} keeps ${poss(l.owner)} pawns together, while ${l.isolating} leaves ${iso} isolated. Avoid isolated pawns when you can.`,
-        `On ${l.square} ${l.clean} is the structural recapture: ${l.isolating} would leave ${poss(l.owner)} ${iso} with no pawn beside ${l.isolated.length === 1 ? 'it' : 'them'}, a weakness for the rest of the game.`,
+        `Two ways to take back on ${l.square}: ${clean} keeps ${poss(l.owner)} pawns together, while ${isolating} leaves the ${iso} isolated. Avoid isolated pawns when you can.`,
+        `On ${l.square} ${clean} is the structural recapture: ${isolating} would leave ${poss(l.owner)} ${iso} with no pawn beside ${l.isolated.length === 1 ? 'it' : 'them'}, a weakness for the rest of the game.`,
       ], k);
     }
     case 'rim-knight-theme': {

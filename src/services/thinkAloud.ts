@@ -21,6 +21,7 @@ import { pvSans, holeAccess } from './moveInsight';
 import { walkableLine, isProof, NO_PROOF, type FactProof } from './proof';
 import { kingAttackReads, type KingRead } from './kingAttackReads';
 import { homeMinorCount } from './development';
+import { forcedMateFor } from './kingWalk';
 import { legalSeeGainFor } from './positionReadingService';
 import type { Stakes } from './factStakes';
 import type { GamePromise } from './learnBoardTeaching';
@@ -238,7 +239,9 @@ export function habitsOf(
   const c = new Chess();
   for (const s of sans) { try { c.move(s); } catch { break; } }
   const home = homeMinorCount(c, side);
-  if (sans.length >= 16 && home >= 2) {
+  // Not while the side mates by force: "before anything else" is false with
+  // the win on the board (mirror 6si #8).
+  if (sans.length >= 16 && home >= 2 && !forcedMateFor(c.fen(), side, 3)) {
     out.push({ kind: 'undeveloped', text: seat === 'their'
       ? `They still have ${num(home)} minor pieces at home — the more they wait, the more you attack.`
       : rotateStem([`You still have ${num(home)} minor pieces at home. Bring them out before anything else: a piece at home can't join the fight.`, `${openSentence(num(home))} of your minor pieces are still at home. Get them out first — a piece at home can't join the fight.`], sans.length) });

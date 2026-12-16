@@ -22,6 +22,7 @@
 // Fires with no "only when new" rule (the bench measures what fires
 // naturally; the WHEN rules come from data later). Pure: chess.js and the
 // reads it imports.
+import { forcedMateFor } from './kingWalk';
 import { kingOnlyGuards } from './guardThinned';
 import { safeSquaresOf } from './trappedPiece';
 import { guardCaptureOn } from './guardRemoval';
@@ -59,7 +60,7 @@ export type SituationLesson =
   | { id: 'loose-pieces'; loose: Array<PieceAt & { color: Color }>; weakKing: { owner: Color; king: Square } | null }
   /** A pin (on the board, or one move away) that the pinned side can break for a tempo. */
   /** `duty`: the pinned piece's own units it guards that the pinner's side attacks — the pressure the pin adds there. */
-  | { id: 'pin-breakable'; pinnerSide: Color; pinner: PieceAt; pinned: PieceAt; behind: PieceAt; how: 'castle' | 'step-off' | 'block'; threat: boolean; via: Square | null; duty?: Square[]; atFen?: string; /** a pawn push of the pinned side that hits the pinner and cannot be taken for nothing: the pinner must trade itself or go back */ kick?: { san: string; to: Square; /** the pinner steps back along the line and a second pawn push hits it there too */ again?: { retreat: Square; san: string } } }
+  | { id: 'pin-breakable'; pinnerSide: Color; pinner: PieceAt; pinned: PieceAt; behind: PieceAt; how: 'castle' | 'step-off' | 'block'; threat: boolean; /** the quiet move that makes a pin one move away (null when the pin stands): the pinner is not on its square yet */ threatSan: string | null; via: Square | null; duty?: Square[]; atFen?: string; /** a pawn push of the pinned side that hits the pinner and cannot be taken for nothing: the pinner must trade itself or go back */ kick?: { san: string; to: Square; /** the pinner steps back along the line and a second pawn push hits it there too */ again?: { retreat: Square; san: string } } }
   /** The king, with castling rights, in check on a line or walking: a king move gives castling up. */
   | { id: 'king-walk'; owner: Color; king: Square; to: Square | null; line: 'file' | 'rank' | 'diagonal' | null; lineName: string | null; blocks: Square[]; checker: PieceAt | null }
   /** The bishop pair against fewer bishops, with the centre files open. */
@@ -385,7 +386,9 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
   const a = count(c, leader); const b = count(c, other(leader));
   const out: SituationLesson[] = [];
   const onlyPawns = a.q === b.q && a.r === b.r && a.n + a.b === b.n + b.b && a.p > b.p;
-  if (onlyPawns) {
+  // "Nothing fancy, finish development first" is false while the leader mates
+  // by force (mirror 6si #8): then the win is the job.
+  if (onlyPawns && !forcedMateFor(c.fen(), leader, 3)) {
     const undeveloped = pieces(c, leader).filter((p) => minorAtHome(leader, p));
     out.push({ id: 'pawn-up-simple', leader, pawns: pts, ownPawns: a.p, theirPawns: b.p, undeveloped });
   }
@@ -563,7 +566,10 @@ export function pinKick(fen: string, owner: Color, pinnerSq: Square): { san: str
 
 function pinLesson(c: Chess): SituationLesson | null {
   const fen = c.fen();
-  const make = (side: Color, sq: [Square, Square, Square], threat: boolean, on: Chess): SituationLesson | null => {
+  // "Pins are often less than they look" is no lesson where a side mates by
+  // force (mirror 6si #9): there the board's story is the mate.
+  if (forcedMateFor(fen, 'w', 3) || forcedMateFor(fen, 'b', 3)) return null;
+  const make = (side: Color, sq: [Square, Square, Square], threat: boolean, on: Chess, threatSan: string | null): SituationLesson | null => {
     const [a, b, k] = sq.map((s) => on.get(s));
     if (!a || !b || !k) return null;
     // a pin worth breaking: a piece (not a pawn), no dearer than its pinner,
@@ -595,9 +601,9 @@ function pinLesson(c: Chess): SituationLesson | null {
         }
       } catch { kick = kick0; }
     }
-    return { id: 'pin-breakable', pinnerSide: side, pinner: { square: sq[0], piece: a.type }, pinned: { square: sq[1], piece: b.type }, behind: { square: sq[2], piece: k.type }, how: br.how, threat, via: br.via, ...(duty.length ? { duty } : {}), ...(threat ? { atFen: on.fen() } : {}), ...(kick ? { kick } : {}) };
+    return { id: 'pin-breakable', pinnerSide: side, pinner: { square: sq[0], piece: a.type }, pinned: { square: sq[1], piece: b.type }, behind: { square: sq[2], piece: k.type }, how: br.how, threat, threatSan, via: br.via, ...(duty.length ? { duty } : {}), ...(threat ? { atFen: on.fen() } : {}), ...(kick ? { kick } : {}) };
   };
-  for (const p of PINS(fen)) { const l = make(p.side, p.sq, false, c); if (l) return l; }
+  for (const p of PINS(fen)) { const l = make(p.side, p.sq, false, c, null); if (l) return l; }
   // one move away: a quiet slider move of the side to move that makes a new pin
   const now = new Set(PINS(fen).map((p) => `${p.sq[0]}${p.sq[1]}`));
   const mover = c.turn();
@@ -607,7 +613,7 @@ function pinLesson(c: Chess): SituationLesson | null {
     for (const p of PINS(n.fen())) {
       if (p.side !== mover || p.sq[0] !== m.to || now.has(`${p.sq[0]}${p.sq[1]}`)) continue;
       if (n.attackers(m.to as Square, other(mover)).length > 0) continue;
-      const l = make(p.side, p.sq, true, n);
+      const l = make(p.side, p.sq, true, n, m.san);
       if (l) return l;
     }
   }

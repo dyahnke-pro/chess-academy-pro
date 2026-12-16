@@ -349,11 +349,30 @@ export function studentJustLeftBook(history: readonly string[], studentColor: 'w
 /** The name to announce for this board: the move-order match, or — when the
  *  board is a named DB position the move order never reached — that position's
  *  name, flagged as a transposition (`openingPositions`). */
+/** Does a move list of this length reach `fen` from the start? The board's own
+ *  counters (full move, side to move) give its ply from the opening position. */
+export function historyReachesBoard(fen: string, historyLength: number): boolean {
+  const parts = fen.split(' ');
+  const full = Number(parts[5]);
+  if (!Number.isFinite(full) || full < 1) return true;
+  return (full - 1) * 2 + (parts[1] === 'b' ? 1 : 0) === historyLength;
+}
+
 export function openingNameForBoard(
   byOrder: DetectedOpening | null,
   fen: string,
   historyLength: number,
 ): { det: DetectedName | null; transposed: boolean } {
+  // THE ORDER MUST BE THIS BOARD'S (mirror 6si #11): a move list that does not
+  // start at the opening position (a board inside a line, handed only its last
+  // move) is not the game's order, so naming by it called a move-9 board "the
+  // Nimzo-Larsen Attack" off a lone b3. The fen's own move counter says how
+  // many plies reach it; a list of another length names nothing by order, and
+  // only the position itself may still be a book board.
+  if (!historyReachesBoard(fen, historyLength)) {
+    const pos = transposedOpening(fen, historyLength, null);
+    return { det: pos ? { name: pos } : null, transposed: false };
+  }
   const t = transposedOpening(fen, historyLength, byOrder);
   if (t) return { det: { name: t }, transposed: true };
   return { det: byOrder, transposed: false };
