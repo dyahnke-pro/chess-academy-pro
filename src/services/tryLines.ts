@@ -89,7 +89,11 @@ export type TryClaim =
   /** The try clears the last piece between the king and a rook. */
   | { kind: 'clears-castle' }
   /** In the line the piece goes on to `to`, where it hits `hits`. */
-  | { kind: 'route'; piece: PieceSymbol; to: Square; hits: TryUnit[]; frees: TryUnit | null; eyes: Square[]; atKing: boolean }
+  | { kind: 'route'; piece: PieceSymbol; to: Square; hits: TryUnit[]; frees: TryUnit | null; eyes: Square[]; atKing: boolean;
+    /** The try is a pawn that hit this piece, and the line's reply steps it
+     *  to `to`: the try itself drove it there (video 4, …b6 driving the
+     *  knight on c5 to d3, where it eyes e5). */
+    driven: boolean }
   /** What the try itself hits; `discovered`: a unit of theirs a piece of the
    *  mover's hits once the try clears its line. */
   | { kind: 'hits'; targets: TryUnit[]; discovered: { by: TryUnit; target: TryUnit } | null; pins: TryUnit[]; frees: TryUnit | null; /** the try is a pawn capture: the unit it took */ took?: TryUnit }
@@ -1184,7 +1188,8 @@ function routeRead(w: LineWalk): Array<{ claim: TryClaim; at: number }> {
       const na = after.moves({ square: u.square, verbose: true }).length;
       if (na >= nb + 2 && after.moves({ square: u.square, verbose: true }).some((x) => x.to === m.from)) { frees = u; break; }
     }
-    out.push({ claim: { kind: 'route', piece: m.piece, to: m.to, hits, frees, eyes: holes, atKing }, at: i });
+    const driven = i === 1 && first.piece === 'p' && m.color !== first.color && w.boards[1].attackers(m.from, first.color).includes(first.to);
+    out.push({ claim: { kind: 'route', piece: m.piece, to: m.to, hits, frees, eyes: holes, atKing, driven }, at: i });
   }
   return out;
 }

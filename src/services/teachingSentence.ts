@@ -4062,6 +4062,9 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
 // 2026-12-06). Relation `try`: always "if …" / "after …", the path from the
 // board on screen. ─────────────
 
+/** A try this far below the engine's best (cp) that drives their piece to a
+ *  better square is said to help them. */
+const TRY_HELPS_CP = 40;
 const TRY_PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 function tryUnit(u: TryUnit, student: 'w' | 'b'): string {
   return `${u.color === student ? 'your' : 'their'} ${TRY_PIECE[u.piece]} on ${u.square}`;
@@ -4197,6 +4200,14 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'route': {
       const what = [c.hits.length ? `hits ${andList(c.hits.map((h) => tryUnit(h, student)))}` : '', c.atKing ? `stands next to ${t.mover === student ? 'their' : 'your'} king's file` : '', c.eyes.length ? `eyes ${andList(c.eyes)}, ${c.eyes.length > 1 ? 'holes' : 'a hole'} no pawn can cover` : ''].filter(Boolean).join(' and ');
       const free = c.frees ? ` Moving it also frees ${tryUnit(c.frees, student)}.` : '';
+      // THE TRY DROVE IT THERE: a pawn kick whose answer lands the piece on a
+      // better-placed square; said as help when the engine rates the try a
+      // real step below its best.
+      if (c.driven && t.path.length === 2) {
+        const whose = t.mover === student ? 'their' : 'your';
+        const helps = t.costCp >= TRY_HELPS_CP ? ` helps ${t.mover === student ? 'them' : 'you'}: it` : '';
+        return `${t.name}${helps} drives ${whose} ${TRY_PIECE[c.piece]} to ${c.to}, where it ${what}.${free}`;
+      }
       return `${lead}, the ${TRY_PIECE[c.piece]} is on ${c.to}, where it ${what}.${free}`;
     }
     case 'hits': {
