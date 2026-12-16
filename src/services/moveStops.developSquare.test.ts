@@ -18,3 +18,15 @@ describe('a developing square taken from their minor at home', () => {
     expect(moveStops(fen, 'd5', true).some((x) => /would now lose material/.test(x.clause))).toBe(false);
   });
 });
+
+describe('a stopped knight attack that would also eye a hole', () => {
+  it('…h6 stops Neg5, which would hit the rook on f7 and eye e6', () => {
+    const fen = 'rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8';
+    const s = moveStops(fen, 'h6', true).find((x) => x.kind === 'attack');
+    expect(s?.clause).toBe('stops Neg5, which would hit your rook on f7 and eye e6, a hole no pawn of yours can cover');
+  });
+  it('control: with the f-pawn on f7 to cover e6, no hole is said', () => {
+    const fen = 'rnbq1rk1/ppp1ppbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8';
+    expect(moveStops(fen, 'h6', true).some((x) => /a hole no pawn/.test(x.clause))).toBe(false);
+  });
+});

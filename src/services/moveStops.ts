@@ -14,7 +14,7 @@ import { legalSeeGainFor, asIfToMove } from './positionReadingService';
 import type { AnalysisLine } from '../types';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { seatPieceWords } from './pieceRef';
-import { isOutpost } from './outpost';
+import { isOutpost, noPawnCanChallenge } from './outpost';
 import { MATERIAL_VALUE } from './pieceValues';
 
 export interface MoveStop {
@@ -255,7 +255,11 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
           } catch { guardedBy = null; }
         }
         if (!stopped && !guardedBy) continue;
-        const would = `would hit ${own} ${NAME[hit.piece] ?? 'piece'} on ${hit.square}`;
+        // A knight that lands there also eyes a hole in the mover's camp (video
+        // 4: Ng5 hits the rook on f7, and from g5 it eyes e6, which no pawn of
+        // Black's can cover).
+        const holes = x.piece === 'n' ? knightHoles(fb, x.to, me) : [];
+        const would = `would hit ${own} ${NAME[hit.piece] ?? 'piece'} on ${hit.square}${holes.length ? ` and eye ${holes.length === 1 ? `${holes[0]}, a hole` : `${holes.slice(0, -1).join(', ')} and ${holes[holes.length - 1]}, holes`} no pawn of ${mine ? 'yours' : 'theirs'} can cover` : ''}`;
         out.push({ kind: 'attack', san: dot(x.san), would, clause: guardedBy ? `stops ${dot(x.san)}, which ${would}: from ${moved.to} ${own} ${guardedBy} guards it` : `stops ${dot(x.san)}, which ${would}`, squares: guardedBy ? [x.to, hit.square, moved.to] : [x.to, hit.square] });
         break;
       }
@@ -427,6 +431,25 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
     }
   }
   return out;
+}
+
+/** The squares a knight on `to` jumps to that are holes in `me`'s half: empty
+ *  or held by `me`, and no pawn of `me` can ever cover them. */
+function knightHoles(fen: string, to: string, me: Color): string[] {
+  const b = new Chess(fen);
+  const out: string[] = [];
+  const f = to.charCodeAt(0) - 97; const r = Number(to[1]);
+  for (const [dx, dy] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) {
+    const x = f + dx; const y = r + dy;
+    if (x < 0 || x > 7 || y < 1 || y > 8) continue;
+    const sq = `${String.fromCharCode(97 + x)}${y}`;
+    const rel = me === 'w' ? y : 9 - y;
+    if (rel < 3 || rel > 4) continue;
+    const p = b.get(sq as Square);
+    if (p && p.color !== me) continue;
+    if (noPawnCanChallenge(b, sq, them0(me))) out.push(sq);
+  }
+  return out.sort();
 }
 
 function them0(c: Color): Color { return c === 'w' ? 'b' : 'w'; }
