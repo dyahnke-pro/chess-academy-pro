@@ -478,7 +478,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   playItAnyway: (b) => { const MOVE = theirMove(b); const s = earlierOf(b); return MOVE && s ? { studentFenBefore: s.fenBefore, studentFenAfter: MOVE.fenBefore, reply: MOVE.san, fenNow: b.fen, lines: scoredLines(b.lines), student: b.student } : null; },
   trickSidestepped: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student } : null; },
   theirHabit: (b) => (gameOf(b) ? { history: b.history, student: b.student, sound: b.soundPlies ?? null } : null),
-  yourHabit: (b) => (gameOf(b) ? { history: b.history, student: b.student, sound: b.soundPlies ?? null } : null),
+  yourHabit: (b) => (gameOf(b) ? { history: b.history, student: b.student, sound: b.soundPlies ?? null, lines: analysisOf(b).map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })) } : null),
   knownAttack: (b) => ({ fen: b.fen, student: b.student, studentCp: studentCp(b), lines: b.lines.length ? b.lines : null }),
   timing: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, history: b.history, student: b.student } : null; },
   bluff: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, reply: replySan(b), student: b.student } : null; },

@@ -1044,7 +1044,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       {
         const game = [...i.history, i.san];
         for (const f of readBoardAll('theirHabit', { history: game, student, sound: i.soundPlies })) facts.push({ ...f, source: 'teachingMove', idea: 'plan', weight: 54 });
-        for (const f of readBoardAll('yourHabit', { history: game, student, sound: i.soundPlies })) facts.push({ ...f, source: 'teachingMove', idea: 'plan', weight: 54 });
+        for (const f of readBoardAll('yourHabit', { history: game, student, sound: i.soundPlies, lines: i.reads?.after.length ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })) : null })) facts.push({ ...f, source: 'teachingMove', idea: 'plan', weight: 54 });
         for (const f of readBoardAll('knownAttack', { fen: i.fenBefore, student, studentCp: null, lines: i.reads?.before.length ? i.reads.before.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })) : null })) facts.push({ ...f, source: 'teachingMove', idea: 'attack-king', weight: 64 });
       }
       // Reading their move: what it threatens quietly, needs, lifted, wrongly

@@ -174,7 +174,7 @@ import { pieceWish } from './pieceWish';
 import { theirMoveCost } from './theirMoveCost';
 import { threatStoppedBy, playItAnyway } from './opponentMovePurpose';
 import { trickSidestepped } from './forkTrick';
-import { habitsOf, opponentHabits } from './thinkAloud';
+import { habitsOf, opponentHabits, winsByAnotherPlan } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
 import { planIdeas, planIdeaSquares, chainLeversOf, DECISION_KINDS } from './planIdeas';
 import { lineTactics, newHitPins, takeBackDrops, newXrays, guardedCapture, dropsShifted, forkAnswered, shotsStopped } from './lineTactics';
@@ -1274,7 +1274,12 @@ export interface BoardContexts {
    *  against it; `sound`: the plies the grader called sound (never a habit's
    *  evidence), empty where no grades are in hand. One fact per habit. */
   theirHabit: { history: readonly string[]; student: Color; sound: ReadonlySet<number> | null };
-  yourHabit: { history: readonly string[]; student: Color; sound: ReadonlySet<number> | null };
+  yourHabit: { history: readonly string[]; student: Color; sound: ReadonlySet<number> | null;
+    /** REQUIRED: the engine's read of the board the moves reach (best first),
+     *  null where none — "bring your pieces out first" is not said where the
+     *  read has the student winning decisively by another plan
+     *  (`thinkAloud.winsByAnotherPlan`). */
+    lines: ReadonlyArray<{ evaluation: number; mate: number | null; moves: readonly string[] }> | null };
   /** A KNOWN ATTACKING STRUCTURE (`knownAttack`) on `fen` for the student, by
    *  its conditions; `studentCp`: the student's score, or null. */
   knownAttack: { fen: string; student: Color; studentCp: number | null; lines: readonly EngineLine[] | null };
@@ -7243,9 +7248,9 @@ export const BOARD_COMPUTERS = {
     },
   },
   yourHabit: {
-    read: ({ history, student, sound }, fact) => safe(() => {
+    read: ({ history, student, sound, lines }, fact) => safe(() => {
       const side: Color = student;
-      const hs = habitsOf(history, side, 'your', sound);
+      const hs = habitsOf(history, side, 'your', sound).filter((h) => h.kind !== 'undeveloped' || !winsByAnotherPlan(fenOfGame(history), side, lines));
       if (hs.length === 0) return null;
       return hs.map((h) => fact({ key: `yourHabit:${h.kind}`, claims: [`habit:your:${h.kind}`], text: h.text, proof: NO_PROOF.description, squares: [], stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenOfGame(history) }));
