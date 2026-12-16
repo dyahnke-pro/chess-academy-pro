@@ -37,17 +37,27 @@ for r in recs:
     fr=b['from']
     if G[fr['ply']]['fen']!=fr['fen']: F(i,'from.fen is not the game position at from.ply'); continue
     x=chess.Board(fr['fen'])
-    try:
+    if b['kind']=='whatif':
+        for ch in b.get('whatifChange',[]):
+            a_,b_=ch.split('-'); p=x.remove_piece_at(chess.parse_square(a_))
+            if p is None or x.piece_at(chess.parse_square(b_)): F(i,'whatif change impossible '+ch)
+            x.set_piece_at(chess.parse_square(b_),p)
+        x.castling_rights=chess.BB_EMPTY; x.clear_stack()
+        if not x.is_valid(): F(i,'whatif board not legal')
+        if x.fen().split()[:2]!=b['fen'].split()[:2]: F(i,'whatif change does not reach board.fen'); continue
+        x=chess.Board(b['fen'])
+    else:
+      try:
         for s in b['line']: push(x,s)
-    except Exception as e: F(i,f'line illegal: {e}'); continue
-    if x.fen()!=b['fen']: F(i,'replayed line does not reach board.fen'); continue
+      except Exception as e: F(i,f'line illegal: {e}'); continue
+      if x.fen()!=b['fen']: F(i,'replayed line does not reach board.fen'); continue
     if b['kind']=='game' and b['line']: F(i,'game board with a line')
     if b['kind']=='line' and not b['line']: F(i,'line board without a line')
     pre=x.copy(); post=x.copy()
     if 'move' in b:
         try: push(post,b['move'])
         except Exception as e: F(i,f'move illegal: {e}'); continue
-        isgame=(not b['line']) and fr['ply']<len(G)-1 and G[fr['ply']+1]['san'].rstrip('+#')==b['move'].rstrip('+#')
+        isgame=(not b['line']) and b['kind']!='whatif' and fr['ply']<len(G)-1 and G[fr['ply']+1]['san'].rstrip('+#')==b['move'].rstrip('+#')
         if isgame!=b.get('moveIsGameMove'): F(i,'moveIsGameMove flag wrong')
         if isgame and b.get('ply')!=fr['ply']+1: F(i,'ply of the game move wrong')
         # whose vs mover (skip general ideas)

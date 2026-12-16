@@ -66,11 +66,23 @@ def build(rec):
     if B is None:
         board={'kind':'none','fen':None}
     else:
+        whatif=None
         if B.startswith('G:'): general=True; B=B[2:]
-        parts=(B.split('|')+['','','',''])[:4]
-        ply=int(parts[0]); line=parts[1].split(); move=parts[2].strip(); then=parts[3].split()
-        try: pre=at(ply,line)
-        except Exception as e: errs.append(f'line illegal: {e!r}'); pre=at(ply)
+        if B.startswith('W:'):
+            B=B[2:]; parts=(B.split('|')+['','','',''])[:4]
+            ply=int(parts[0]); whatif=parts[1].split(); line=[]; move=parts[2].strip(); then=parts[3].split()
+            pre=at(ply)
+            for ch in whatif:
+                a,b_=ch.split('-'); p=pre.remove_piece_at(chess.parse_square(a))
+                if p is None or pre.piece_at(chess.parse_square(b_)) is not None: errs.append('whatif change impossible: '+ch)
+                pre.set_piece_at(chess.parse_square(b_),p)
+            pre.castling_rights=chess.BB_EMPTY; pre.clear_stack()
+            if not pre.is_valid(): errs.append('whatif board not a legal position')
+        else:
+          parts=(B.split('|')+['','','',''])[:4]
+          ply=int(parts[0]); line=parts[1].split(); move=parts[2].strip(); then=parts[3].split()
+          try: pre=at(ply,line)
+          except Exception as e: errs.append(f'line illegal: {e!r}'); pre=at(ply)
         post=pre.copy(); isgame=False
         if move:
             try:
@@ -78,7 +90,7 @@ def build(rec):
                 if move.endswith('#') and not post.is_checkmate(): errs.append('move not mate')
                 if move.endswith('+') and not post.is_check(): errs.append('move not check')
                 if not move.endswith(('+','#')) and post.is_check(): errs.append('move gives check but SAN has no +')
-                isgame=(not line) and ply<len(SANS) and SANS[ply].rstrip('+#')==move.rstrip('+#')
+                isgame=(not line) and not whatif and ply<len(SANS) and SANS[ply].rstrip('+#')==move.rstrip('+#')
                 proved.append(f"{move} is legal on the board"+(f" and is the game move (ply {ply+1})" if isgame else ''))
             except Exception as e: errs.append(f'move illegal: {move} {e!r}')
         b2=post.copy(); seq=[key(pre.fen()),key(post.fen())]
@@ -90,16 +102,17 @@ def build(rec):
                 if not s.endswith(('+','#')) and b2.is_check(): errs.append('then gives check, SAN lacks +: '+s)
             except Exception as e: errs.append(f'then illegal: {s} {e!r}'); break
         if then and not any('then' in e for e in errs):
-            if (isgame or not move) and not line:
+            if (isgame or not move) and not line and not whatif:
                 st0=ply+(1 if move else 0); gm=SANS[st0:st0+len(then)]
                 proved.append('the continuation '+' '.join(then)+(' is what was played in the game' if [x.rstrip('+#') for x in gm]==[x.rstrip('+#') for x in then] else ' is legal move by move'))
             else: proved.append('the continuation '+' '.join(then)+' is legal move by move')
         for tok in rec['facts'].split(): chk_fact(tok,pre,post,b2,errs,proved)
-        kind='general' if general else ('line' if line else 'game')
+        kind='whatif' if whatif else ('general' if general else ('line' if line else 'game'))
         board={'kind':kind,'fen':pre.fen()}
+        if whatif: board['whatifChange']=whatif; board['whatifNote']='a hypothetical board: the real game board from.fen with '+', '.join(f"the piece on {c.split('-')[0]} moved to {c.split('-')[1]}" for c in whatif)+' (no move sequence reaches it); legal position, checked by code'
         if move: board['move']=move; board['moveIsGameMove']=isgame
         if then: board['then']=then
-        if not line:
+        if not line and not whatif:
             board['ply']=ply+1 if (move and isgame) else ply
             board['fenPly']=ply
         board['from']={'ply':ply,'fen':G[ply]['fen']}

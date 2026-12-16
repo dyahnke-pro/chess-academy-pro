@@ -15,7 +15,7 @@ out={'video':'1671V8LrEwk','title':'The Italian Game | The Sensei Speedrun | Gra
 'how':{
  'ids':'0-93 are the gold ideas (data/danya-gold-transcript/1671V8LrEwk.json) in its order; 94+ are ideas in the transcript the gold lacks (added, tEstimated)',
  'fen':'board.fen is the position BEFORE board.move when a move is given, otherwise the position the idea describes; board.then are the moves he goes on to name after board.move; board.from + board.line replay to board.fen',
- 'kinds':'game = a game position (a try from it is move/then); line = a position off the game, reached by board.line from a game position; general = a general idea tied to the board he says it on; none = set aside with no board',
+ 'kinds':'game = a game position (a try from it is move/then); line = a position off the game, reached by board.line from a game position; general = a general idea tied to the board he says it on; whatif = a hypothetical board he asks about: the real game board from.fen with the change in whatifChange (a piece moved, e.g. g8-e8), not reachable by moves, checked legal by code; none = set aside with no board',
  'evidenceKind':{
   'screen+words':'the idea board (before or after the named move) equals a board read off the video frames within 30 s of the idea (screenConfirmed gives the second, the gap and the source: the bank timeline, a gold frame read set from screen, or a gold frame check match)',
   'words+game-order':'live game, no frame read of this exact board within 30 s: the board is fixed by the moves he names, in game order (the live bank follows the game; near the end it trails his words by up to ~40 s, so #68/#69 are words+game-order)',

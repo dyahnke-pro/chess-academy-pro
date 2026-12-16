@@ -12,6 +12,14 @@ Method, as in the 6si check: I read every record against the transcript (all 20 
 - **Engine reads added** for the moves he names but the first sweep did not score: …Nxc3 on board 15, …Bc5 and …Bf5, …d5 on board 23 (this gave the new flag on #31), …h6, …h5, …d4 and …Nb3.
 - **Checked and kept.** Every mapped board is the board its words describe. Near the end the bank trails his words by about 40 s (h5 and d4), so #68 and #69 are not screen-confirmed; their boards are fixed by game order. The 9 Rosentalis records stay set aside under David's 2026-12-07 ruling and are listed for his call. The whose mismatches left against the side to move (#23, White's Nf3 answered by Black's …Re8+) are tries for the other side, so they are right.
 
+## David's rulings (2026-12-16, applied after the second pass)
+
+- Rosentalis–McNab example (#77, #78, #79, #86, #87, #94, #95, #102; #88 too): stays set aside.
+- #46 and #96 mapped on what-if boards (new `whatif` kind with `whatifChange`), each legal, engine-checked, and verified by `selfcheck.py`.
+- #60 stays mapped as read.
+- #6, #8, #82 and #55 mapped as board ideas, using the masters database, the opening database and the engine on their boards. #82 gained a flag.
+- Still set aside: #3, #32, #75, #80, #81, #85, #88, #91, #92, #97, #101.
+
 ## Result
 
-103 records: 78 mapped, 25 set aside, 0 unmapped. 72 mapped boards are screen-confirmed. Self-check 0 failures. Six-word guard 0 hits.
+103 records: 84 mapped, 19 set aside, 0 unmapped. 76 mapped boards are screen-confirmed. Self-check 0 failures. Six-word guard 0 hits.

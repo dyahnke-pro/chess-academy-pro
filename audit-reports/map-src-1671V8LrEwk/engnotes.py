@@ -46,3 +46,6 @@ E[69]="d18 on board 55: …Nb7 -6.29; …d4 -6.30, …Nb3 -6.03: both win"
 E[71]="d18 on board 14: Bxb4 -0.05 (…Nxb4 Bxf7+ …Kxf7 Qb3+): agrees"
 E[72]="d18 after …Qe7: Qxe7+ -0.04 best; Qa3 …Nf6+ -0.25"
 E[73]="d18 after …Kxe7: +0.01: agrees it is equal"
+E[46]="d18: real board (king g8) -2.65; with the king on e8, +5.62 for White (Qxd5, Bb5 or Qa4 against the c6 knight): agrees"
+E[96]="d18 with the pawn on c7: …Bf5 -5.05 is best (…Nc4 -3.43); after Qxd5 …Bxb1 -4.94: agrees"
+E[55]=E[53]
