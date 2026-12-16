@@ -715,8 +715,11 @@ function majorityPush(c: Chess, fen: string, side: Color, sideCp: number | null)
   const queensOff = c.findPiece({ type: 'q', color: 'w' }).length + c.findPiece({ type: 'q', color: 'b' }).length === 0;
   if (mine.length <= theirs.length && !queensOff) return null;
   const wingOf = (s: string): 'q' | 'k' => (fileOf(s) <= 3 ? 'q' : 'k');
+  // A pawn already passed is not part of the majority: the majority is there
+  // to MAKE a passer, and one already made is pushed for its own reasons.
+  const passed = (p: string): boolean => !theirs.some((x) => Math.abs(fileOf(x) - fileOf(p)) <= 1 && (rankOf(x) - rankOf(p)) * d > 0);
   for (const wing of ['q', 'k'] as const) {
-    const m = mine.filter((p) => wingOf(p) === wing); const t = theirs.filter((p) => wingOf(p) === wing);
+    const m = mine.filter((p) => wingOf(p) === wing && !passed(p)); const t = theirs.filter((p) => wingOf(p) === wing);
     if (m.length <= t.length || new Set(m.map((p) => p[0])).size <= t.length) continue;
     // The candidate: a pawn with no enemy pawn ahead on its file, the most advanced.
     const ahead = (p: string): boolean => t.some((x) => x[0] === p[0] && (rankOf(x) - rankOf(p)) * d > 0);
