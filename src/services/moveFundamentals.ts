@@ -518,8 +518,8 @@ export function computeMoveFundamentals(
         : {
           id: 'tempo',
           weight: 88,
-          led: `kicks their ${name} off ${hit.square}, gaining time${breakWords(fenBefore, after, hit.square, mover, mv.to) || blockedRetreatWords(after, hit.square, mover)}`,
-          selfContained: `the pawn kicks their ${name} off ${hit.square}, so they spend a move while you gain one${breakWords(fenBefore, after, hit.square, mover, mv.to) || blockedRetreatWords(after, hit.square, mover)}`,
+          led: `kicks their ${name} off ${hit.square}, gaining time${breakWords(fenBefore, after, hit.square, mover, mv.to) || blockedRetreatWords(after, hit.square, mover) || centreKeepWords(after, hit.square, mover, mv.to)}`,
+          selfContained: `the pawn kicks their ${name} off ${hit.square}, so they spend a move while you gain one${breakWords(fenBefore, after, hit.square, mover, mv.to) || blockedRetreatWords(after, hit.square, mover) || centreKeepWords(after, hit.square, mover, mv.to)}`,
           imperative: `kick their ${name} off ${hit.square} with a pawn and gain the time`,
           pointer: `kick their ${name} off ${hit.square} with a pawn and gain the time`,
           squares: [mv.to, hit.square],
@@ -2532,6 +2532,24 @@ export function ruleForPurpose(
 // behind the knight that it could go to is either held by one of its own
 // pieces or covered by a pawn of the mover, and at least one is held by its
 // own piece. Names that square and the piece blocking it.
+/** THE CENTRE PAWN THAT KEEPS THE SQUARE (v4 26ZXZEiudhA game 1, …d5
+ *  against Ne4): the pawn lands in the centre (d4, e4, d5 or e5) and kicks a
+ *  piece off a centre square it now covers, so while the pawn stands there
+ *  the piece cannot settle back on that square. Only where the pawn really
+ *  covers it: its capture there is legal (not pinned). Never "for good" — a
+ *  pawn of theirs may still come to challenge it. */
+function centreKeepWords(board: Chess, sq: string, mover: 'w' | 'b', from: string): string {
+  const CENTRE = ['d4', 'e4', 'd5', 'e5'];
+  if (!CENTRE.includes(sq) || !CENTRE.includes(from)) return '';
+  const parts = board.fen().split(' ');
+  parts[1] = mover; parts[3] = '-';
+  let probe: Chess;
+  try { probe = new Chess(parts.join(' ')); } catch { return ''; }
+  if (probe.inCheck()) return '';
+  const can = probe.moves({ verbose: true }).some((m) => m.from === from && m.to === sq && !!m.captured);
+  return can ? `, and from ${from} the pawn keeps it from coming back to ${sq}` : '';
+}
+
 function blockedRetreatWords(board: Chess, sq: string, mover: 'w' | 'b'): string {
   const p = board.get(sq as Square);
   if (!p || p.type !== 'n' || p.color === mover) return '';
