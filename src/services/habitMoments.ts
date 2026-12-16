@@ -39,7 +39,7 @@ import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { leadUpWords } from './exchangeLedger';
 /** A point count as pawns, only where the board has no pieces to name. */
 const pawnsWords = (n: number): string => (n === 1 ? 'a pawn' : `${n} pawns' worth`);
-import { legalSeeGainFor } from './positionReadingService';
+import { legalSeeGainFor, bestCaptureGainFor, asIfToMove } from './positionReadingService';
 import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
 import { mastersMovesSync, respectedMasterMove } from './masterPlayLookup';
@@ -1656,7 +1656,20 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // an earlier student move of this game did the same.
   if (mine && !mv.captured && i.history.length > 0 && (cost === null || cost <= PROPHYLAXIS_COST_CP)) {
     const PROPHYLAXIS = new Set(['pin', 'kick', 'fork']);
-    const now = moveStops(i.fenBefore, i.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would));
+    // PROPHYLAXIS IS A QUIET MOVE (mirror v4 game 0: g3 hit the queen on f4,
+    // so …h5 only had to wait — g3 trapped the queen, it took nothing away).
+    // A move that makes a capture threat of its own puts their idea off a
+    // move; it is not the thread of taking their ideas away.
+    const quietStop = (fb: string, san: string): boolean => {
+      try {
+        const c = new Chess(fb); const me = c.turn(); c.move(san);
+        const was = asIfToMove(fb, me); const now = asIfToMove(c.fen(), me);
+        const before = was ? bestCaptureGainFor(was, me) : 0;
+        const after = now ? bestCaptureGainFor(now, me) : 0;
+        return !(after >= 1 && after > before);
+      } catch { return false; }
+    };
+    const now = quietStop(i.fenBefore, i.san) ? moveStops(i.fenBefore, i.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would)) : undefined;
     if (now) {
       let earlier: { san: string; stops: string } | null = null;
       try {
@@ -1665,7 +1678,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
           const fb = g.fen();
           const m = g.move(h);
           if (m.color !== i.student || m.captured) continue;
-          const st = moveStops(fb, m.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would));
+          const st = quietStop(fb, m.san) ? moveStops(fb, m.san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would)) : undefined;
           if (st) earlier = { san: m.san, stops: st.san };
         }
       } catch { earlier = null; }
