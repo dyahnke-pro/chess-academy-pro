@@ -306,6 +306,11 @@ export type TryClaim =
    *  king's answer steps off its back rank and connects their rooks, which
    *  the king stood between. */
   | { kind: 'check-connects'; reply: string; rooks: [Square, Square] }
+  /** TWO KNIGHTS, TWO JOBS (6si_sctYAS0 #149, Ne4 with the other knight for
+   *  c4): the knight try newly guards `guards`, and the mover's other knight
+   *  can hop to `to`, where it hits `pawn`, a pawn of theirs with no pawn to
+   *  guard it that cannot advance — so it is not running away. */
+  | { kind: 'knight-jobs'; guards: TryUnit; other: Square; to: Square; pawn: TryUnit }
   /** A GUARD THAT IS TIED DOWN, AND THE ATTACKER WITH IT (mirror -FRuDd_oXz4 #64/#65): the try (the engine's move or
    *  close to it) adds the guard `left` needs — before it the exchange on `guarded` won it for them (`take`), after
    *  it it does not — against one distant attacker (`attacker`); with that attacker gone the guard is not needed. */
@@ -1983,6 +1988,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'discovery-harmless': return [c.front.square, c.back.square, c.queen];
     case 'discovery-dodged': return [c.front.square, c.back.square, c.king, c.to];
     case 'check-connects': return [...c.rooks];
+    case 'knight-jobs': return [c.guards.square, c.other, c.to, c.pawn.square];
     case 'leaves-guard': return [c.left.square, c.from];
     case 'drops-hit': return [c.target.square, c.from];
     case 'forced-give': return [c.forker.square, c.forked[0].square, c.forked[1].square];
@@ -2294,7 +2300,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, cost >= 60 ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, cost >= 60 ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     if (!isBest && cost >= 60 && bestWalk) { const lw = landsWorseRead(w, bestWalk, mover); if (lw) lineFacts.push(lw); }
@@ -2514,6 +2520,44 @@ function discoveryHarmlessRead(w: LineWalk): { claim: TryClaim; at: number } | n
     if (!queenThen || queenThen.square !== queen.square || w.boards[i + 1].attackers(queen.square, them).length > w.boards[i].attackers(queen.square, them).length) continue;
     const fp = b1.get(from)!; const bp = b1.get(list[0].back)!;
     return { claim: { kind: 'discovery-harmless', front: { piece: fp.type, square: from, color: them }, back: { piece: bp.type, square: list[0].back, color: them }, queen: queen.square, check: dotted(w.moves[i].san, them) }, at: 0 };
+  }
+  return null;
+}
+
+/** `knight-jobs`: see the claim. */
+function knightJobsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0];
+  if (!t || t.piece !== 'n' || t.captured) return null;
+  const b0 = w.boards[0]; const b1 = w.boards[1];
+  const mover = t.color; const them = other(mover);
+  const guards = units(b1, mover).find((u) => u.piece !== 'k' && u.square !== t.to
+    && b1.attackers(u.square, them).length > 0
+    && b1.attackers(u.square, mover).includes(t.to as Square) && !b0.attackers(u.square, mover).some((a) => a === t.from));
+  if (!guards || b0.attackers(guards.square, mover).length > 0) return null;
+  const fwd = them === 'w' ? 1 : -1;
+  for (const k of units(b1, mover)) {
+    if (k.piece !== 'n' || k.square === t.to) continue;
+    const f0 = FILES.indexOf(k.square[0]); const r0 = Number(k.square[1]);
+    for (const [df, dr] of [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]]) {
+      const f = f0 + df; const r = r0 + dr;
+      if (f < 0 || f > 7 || r < 1 || r > 8) continue;
+      const to = `${FILES[f]}${r}` as Square;
+      if (b1.get(to)) continue;
+      for (const [ef, er] of [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]]) {
+        const pf = f + ef; const pr = r + er;
+        if (pf < 0 || pf > 7 || pr < 1 || pr > 8) continue;
+        const psq = `${FILES[pf]}${pr}` as Square;
+        const p = b1.get(psq);
+        if (!p || p.type !== 'p' || p.color !== them) continue;
+        if (b1.attackers(psq, them).some((a) => b1.get(a)?.type === 'p')) continue;
+        const ahead = `${psq[0]}${pr + fwd}` as Square;
+        // An advanced pawn in the mover's half, blocked by a pawn of the mover.
+        const inHalf = mover === 'w' ? pr <= 4 : pr >= 5;
+        const blocker = pr + fwd >= 1 && pr + fwd <= 8 ? b1.get(ahead) : null;
+        if (!inHalf || !blocker || blocker.type !== 'p' || blocker.color !== mover) continue;
+        return { claim: { kind: 'knight-jobs', guards, other: k.square, to, pawn: { piece: 'p', square: psq, color: them } }, at: 0 };
+      }
+    }
   }
   return null;
 }

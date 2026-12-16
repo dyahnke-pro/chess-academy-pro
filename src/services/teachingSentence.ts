@@ -4254,6 +4254,12 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const f = TRY_PIECE[c.front.piece];
       return `${t.name} leaves ${mine ? 'them' : 'you'} a discovered check, ${tryUnit(c.front, student)} stepping off the line of ${tryUnit(c.back, student)}, but it does no harm: no square the ${f} can go to with check hits ${mine ? 'your' : 'their'} queen on ${c.queen} or takes a piece. The engine's line lets ${c.check} happen and still has ${mine ? 'you' : 'them'} ahead.`;
     }
+    case 'knight-jobs': {
+      const mine = t.mover === student;
+      const owner = mine ? 'your' : 'their';
+      const to = t.uci.slice(2, 4);
+      return `${t.name} gives each knight a job: the one on ${to} holds ${tryUnit(c.guards, student)}, and ${owner} knight on ${c.other} can go to ${c.to}, where it hits ${tryUnit(c.pawn, student)}. That pawn cannot advance and no pawn guards it, so there is no hurry to take it.`;
+    }
     case 'check-connects':
       return `${t.name} is a hasty check: ${c.reply} steps out of it and connects ${t.mover === student ? 'their' : 'your'} rooks on ${c.rooks[0]} and ${c.rooks[1]}, which the king stood between${t.bestName ? `. The engine prefers ${t.bestName}` : ''}.`;
     case 'discovery-dodged': {
