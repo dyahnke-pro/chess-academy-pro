@@ -26,6 +26,7 @@ import { isReviewUncapped } from '../services/reviewNarrationBuild';
 import { onEverything } from '../services/everythingEvents';
 import { DEFAULT_STUDENT_RATING } from '../services/ratingBands';
 import { leadingBookPlies } from '../services/bookDeparture';
+import { orderFollowUps, followFirstBoard } from '../services/swappedOrder';
 
 const DIR = process.env.DANYA_FACTS_DIR ?? 'data/danya-build-benchmark';
 const key = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
@@ -285,7 +286,7 @@ type WalkPly = { said: ThoughtFact[]; held: Array<{ fact: ThoughtFact; why: stri
 // app's record has one there. The bench's own MultiPV read of the board is
 // that fan (danya unfired fixer, 2026-12-10: 33 of 39 rows computed and
 // absent from the walk sat on boards without try-reads).
-function plyInput(ply: number, fen: string, san: string, first: boolean, video: string | null = null, inBook = false): ReviewMoveInput | null {
+function plyInput(ply: number, fen: string, san: string, first: boolean, video: string | null = null, inBook = false, gameNextOwn: string | null = null): ReviewMoveInput | null {
   let fenAfter: string; let mover: 'w' | 'b'; let uci: string;
   try { const c = new Chess(fen); const m = c.move(san); fenAfter = c.fen(); mover = m.color; uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
   const before = READS!.get(key(fen)) ?? [];
@@ -311,6 +312,20 @@ function plyInput(ply: number, fen: string, san: string, first: boolean, video: 
       ...(after[0]?.earlier?.length ? { earlierPlayed: [...after[0].earlier] } : {}),
     },
     ...(weigh ? { weighed: { depth: 14, reads: weigh.map((r) => ({ moves: [...r.moves], evaluation: r.evaluation, mate: r.mate })) } } : {}),
+    // THE SWAPPED ORDERS, as the record reads them (`gameAnalysisService.orderReadsFor`): each
+    // follow-up played first on this board, its read the bench's read of that board.
+    ...((): { orderReads?: ReviewMoveInput['orderReads'] } => {
+      const lineAfter = (after[0]?.pv ?? []).length ? (() => { const cc = new Chess(fenAfter); const o: string[] = []; for (const u of after[0].pv) { try { o.push(cc.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })() : null;
+      const bestLine = (top?.pv ?? []).length ? (() => { const cc = new Chess(fen); const o: string[] = []; for (const u of top!.pv) { try { o.push(cc.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })() : null;
+      const follows = orderFollowUps(fen, san, lineAfter, gameNextOwn, bestLine, new Set((weigh ?? []).map((r) => r.moves[0]).filter((u): u is string => !!u)));
+      const reads = follows.filter((f) => f.read).flatMap((f) => {
+        const b = followFirstBoard(fen, f.uci);
+        const r = b ? READS!.get(key(b.fen))?.[0] : undefined;
+        return r && r.pv.length ? [{ moves: [f.uci, ...r.pv], evaluation: evalOf(r), mate: r.mate }] : [];
+      });
+      const gameNext = follows.find((f) => f.role === 'game')?.uci ?? null;
+      return reads.length || gameNext ? { orderReads: { depth: 14, reads, gameNext } } : {};
+    })(),
   };
 }
 /** The walk over a run of moves: each ply's said and held, by the board after it. */
@@ -321,7 +336,7 @@ function walk(start: string, sans: readonly string[], student: 'w' | 'b', video:
   const fromStart = start.split(' ')[0] === 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
   const book = fromStart ? leadingBookPlies(sans) : 0;
   for (let k = 0; k < sans.length; k += 1) {
-    const inp = plyInput(ply0 + k + 1, c.fen(), sans[k], k === 0, video, k < book);
+    const inp = plyInput(ply0 + k + 1, c.fen(), sans[k], k === 0, video, k < book, sans[k + 2] ?? null);
     if (!inp) break;
     inputs.push(inp);
     c.move(sans[k]);
