@@ -22,7 +22,12 @@ let key: Map<string, number> | null = null;
 const SAN = String.raw`…?(?:O-O(?:-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?)[+#]?`;
 const INTRO = new RegExp(String.raw`^(You|They) (?:play|played|go|went|went for|chose|choose) (${SAN})(?: —|,|:)? (?:which|it) `);
 const OWN = new RegExp(String.raw`^(Your|Their) (${SAN}) `);
-const normOne = (s: string): string => {
+// The standing a verdict closes on ("…, and the game stays about level") is read off the
+// surface's own engine read, so Learn and Review word it by their own band; the idea is the
+// verdict before it.
+const STANDING_TAIL = /, and (?:the game stays|you stay|they stay) [^.]*\.$/;
+const normOne = (raw: string): string => {
+  const s = raw.replace(STANDING_TAIL, '.');
   const a = INTRO.exec(s);
   if (a) return `${a[1]}|${a[2]}|${s.slice(a[0].length)}`;
   const b = OWN.exec(s);
