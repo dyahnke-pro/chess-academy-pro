@@ -48,14 +48,30 @@ describe('spaceWithoutPlay', () => {
   });
 });
 
-// The wire: the registry's fact carries the lesson after the wing sentence.
+// The wire: the space verdict is its OWN fact after the crippled-wing fact
+// (one idea a fact; coordinator, builder 12), so the decider can say the wing
+// without it.
 import { readBoardAll } from './boardComputers';
-describe('harmlessWeakPawns registry row — the lesson rides on the crippled-wing fact', () => {
+describe('harmlessWeakPawns registry row — the wing and the space verdict are two facts', () => {
   const texts = (fen: string, cp: number): string[] =>
     readBoardAll('harmlessWeakPawns', { fen, student: 'w', best: { cp, mate: null } }).map((f) => f.text);
-  it('says it on the row board, after the wing sentence', () => {
-    const t = texts(FEN, -18).find((x) => /more space/.test(x));
-    expect(t).toMatch(/\. You have more space, but it is no edge by itself: with no passed pawn to be made on the queenside, the engine has the game level\. Space counts only where there is a plan to use it\.$/);
+  // -FRuDd_oXz4 ply 20, after …b6.
+  const PLY20 = 'r1bq1rk1/p1p2ppp/1p1p1nn1/3Pp3/2P1P3/3B1N1P/P1P2PP1/R1BQ1RK1 w - - 0 11';
+  it('ply 20: two facts, the first exactly the two wing sentences', () => {
+    const t = texts(PLY20, 0);
+    expect(t).toHaveLength(2);
+    expect(t[0]).toBe('Your three pawns on the queenside, a2, c2 and c4, stand on only two files because of the doubled c-pawns. Against their three there, pushing them cannot make a passed pawn, so that wing gives you no pawn play.');
+    expect(t[1]).toBe('You have more space, but it is no edge by itself: with no passed pawn to be made on the queenside, the engine has the game level. Space counts only where there is a plan to use it.');
+  });
+  it('the row board: the space verdict is its own fact', () => {
+    const t = texts(FEN, -18);
+    expect(t.filter((x) => /more space/.test(x))).toEqual(['You have more space, but it is no edge by itself: with no passed pawn to be made on the queenside, the engine has the game level. Space counts only where there is a plan to use it.']);
+    expect(t.some((x) => /queenside/.test(x) && !/more space/.test(x))).toBe(true);
+  });
+  it('control: no space edge (after …f5) — the wing fact alone, no second fact', () => {
+    const t = texts(AFTER_F5, -20);
+    expect(t.some((x) => /queenside/.test(x))).toBe(true);
+    expect(t.some((x) => /more space/.test(x))).toBe(false);
   });
   it('control: one side clearly better — the wing sentence stands alone', () => {
     const all = texts(FEN, 140);
