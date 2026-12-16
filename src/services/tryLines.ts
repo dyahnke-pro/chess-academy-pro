@@ -156,6 +156,10 @@ export type TryClaim =
    *  of theirs can step onto it at once — and it does not matter (bc8,
    *  QVw89_6fh2Y#68–69: …a5 hands b5 to the bishop on d3, "pedantic"). */
   | { kind: 'harmless-hole'; hole: Square; by: TryUnit }
+  /** A pawn try that costs (not the engine's choice) takes the last pawn
+   *  guard off a piece of the mover's, and no pawn of the mover's can ever
+   *  cover that square again (mirror 26ZXZEiudhA #121: a4 gives up b3). */
+  | { kind: 'guard-gone'; square: Square; unit: TryUnit }
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
   | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null; reply?: string;
@@ -257,7 +261,10 @@ export type TryClaim =
    *  end the material count is exactly what it was on the board — where `side` was already `lead` ahead, and the
    *  engine does not score that side as worse. The try wins nothing back (mirror -FRuDd_oXz4 #52: …e4 hits two
    *  pieces, everything comes off, and the pawn already won stays won). */
-  | { kind: 'settles-ahead'; side: Color; lead: number; captures: number; squares: Square[] }
+  | { kind: 'settles-ahead'; side: Color; lead: number; captures: number; squares: Square[];
+      /** REQUIRED: a pawn capture of the side ahead in the line that leaves its own file
+       *  half-open onto a pawn of theirs (…cxb3 opens the c-file onto c3), or null. */
+      opens: { san: string; file: string; target: Square } | null }
   /** A pawn try newly guards `hole`: an empty square deep in their camp no pawn of theirs can ever cover, now held
    *  by the `pawns` of the mover, with the mover's `knight` one jump away (mirror #213: exf5 and the knight on g5
    *  has e6). `guard`: a piece of theirs that covers the hole. */
@@ -509,7 +516,19 @@ function settlesAheadRead(w: LineWalk, moverCp: number): { claim: TryClaim; at: 
   const fen = end.fen();
   if (end.moves({ verbose: true }).some((m) => m.captured && legalSeeGainFor(fen, m.to as Square, end.turn()) > 0)) return null;
   const at = caps[caps.length - 1].i;
-  return { claim: { kind: 'settles-ahead', side, lead: Math.abs(start), captures: caps.length, squares: [...new Set(caps.map(({ m }) => m.to as Square))] }, at };
+  // The file the trades open for the side ahead (mirror 26ZXZEiudhA #135):
+  // its pawn captured off a file where no pawn of its own is left, and a pawn
+  // of theirs stands on that file at the quiet end.
+  let opens: { san: string; file: string; target: Square } | null = null;
+  for (const { m } of caps) {
+    if (m.color !== side || m.piece !== 'p' || m.from[0] === m.to[0]) continue;
+    const file = m.from[0];
+    const sq = (r: number): Square => `${file}${r}` as Square;
+    let own = false; let target: Square | null = null;
+    for (let r = 1; r <= 8; r += 1) { const p = end.get(sq(r)); if (p?.type === 'p') { if (p.color === side) own = true; else target ??= sq(r); } }
+    if (!own && target) { opens = { san: `${m.color === 'b' ? '…' : ''}${m.san}`, file, target }; break; }
+  }
+  return { claim: { kind: 'settles-ahead', side, lead: Math.abs(start), captures: caps.length, squares: [...new Set(caps.map(({ m }) => m.to as Square))], opens }, at };
 }
 
 /** A mate in one for the side to move on `b` (its SAN), or null. */
@@ -2301,6 +2320,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'safe-grab': return [c.unit.square];
     case 'outpost-if-falls': return [c.pawn.square, c.square];
     case 'harmless-hole': return [c.hole, c.by.square];
+    case 'guard-gone': return [c.square];
     case 'reply-pins': return [c.pinned.square, c.behind.square];
     case 'kicked': return [c.target.square, c.to, ...c.covered.map((x) => x.square)];
     case 'reply-hits': return [c.target.square];
@@ -2770,6 +2790,13 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       const hh = harmlessHole(args.fen, m);
       if (hh) push(m, hh, null, 0, read);
     }
+    // THE GUARD A COSTLY PAWN TRY GIVES UP FOR GOOD: not the engine's choice
+    // (40cp or more behind it), it leaves a piece of the mover's with no pawn
+    // guard that can ever come back.
+    if (m.piece === 'p' && !m.captured && !isBest && cost >= 40) {
+      const gg = guardGone(args.fen, m);
+      if (gg) push(m, gg, null, 0, read);
+    }
   }
   for (const tl of takesAllLose(args.fen, uniq, legal, mover)) push(tl.move, tl.claim, null, 0, tl.read);
   { const fg = forcedGive(args.fen, ranked, legal, mover); if (fg) push(bestMove, fg, null, 0, best); }
@@ -3171,6 +3198,29 @@ function takesAllLose(fen: string, reads: readonly WeighRead[], legal: Map<strin
  *  the pawn, a rank it passed, coverable by a pawn of the mover's before the
  *  try and by none after, empty, and a knight or bishop of theirs can step
  *  onto it now. The nearest such square to the pawn's new square. */
+/** The piece of the mover's a pawn try leaves without its last pawn guard,
+ *  on a square no pawn of the mover's can ever cover again (`guard-gone`). */
+function guardGone(fen: string, m: Move): TryClaim | null {
+  const before = boardOf(fen);
+  const after = boardOf(fen);
+  if (!before || !after) return null;
+  try { after.move({ from: m.from, to: m.to, promotion: m.promotion }); } catch { return null; }
+  const me = m.color; const them = other(me);
+  const dir = me === 'w' ? 1 : -1;
+  for (const df of [-1, 1]) {
+    const f = m.from.charCodeAt(0) + df; const r = Number(m.from[1]) + dir;
+    if (f < 97 || f > 104 || r < 1 || r > 8) continue;
+    const s = `${String.fromCharCode(f)}${r}` as Square;
+    const u = after.get(s);
+    if (!u || u.color !== me || u.type === 'p' || u.type === 'k') continue;
+    // no pawn of the mover's guards it after the try, and none can ever again
+    if (after.attackers(s, me).some((a) => after.get(a)?.type === 'p')) continue;
+    if (noPawnCanChallenge(before, s, them) || !noPawnCanChallenge(after, s, them)) continue;
+    return { kind: 'guard-gone', square: s, unit: { piece: u.type, square: s, color: me } };
+  }
+  return null;
+}
+
 function harmlessHole(fen: string, m: Move): TryClaim | null {
   const before = boardOf(fen);
   const after = boardOf(fen);

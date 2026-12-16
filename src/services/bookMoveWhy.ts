@@ -427,10 +427,16 @@ function guardJob(main: Chess, played: Chess, student: Color, mainTo: Square, w:
     if (!byPiece) continue;
     const by = seatPieceWords(main.fen(), p.by, w.other, `${w.other} ${NAME[byPiece.type]} on ${p.by}`);
     const pressure = p.pin ? `which ${by} pins` : `which ${by} attacks`;
+    // TIED TO IT (mirror 26ZXZEiudhA #136): a rook that guards a pawn hit
+    // exactly as often as it is guarded cannot leave without the pawn
+    // falling — a passive job.
+    const hitters = main.attackers(p.square, student === 'w' ? 'b' : 'w').length;
+    const tied = p.piece === 'p' && main.get(mainTo)?.type === 'r' && hitters >= 2 && hitters === mine
+      ? `, so ${w.own} rook is tied to it: if it leaves, the pawn falls` : '';
     return {
       kind: 'guard',
       squares: [p.square, p.by],
-      clause: `it adds ${times(mine)} guard to ${w.own} ${NAME[p.piece]} on ${p.square}, ${pressure}`,
+      clause: `it adds ${times(mine)} guard to ${w.own} ${NAME[p.piece]} on ${p.square}, ${pressure}${tied}`,
       compact: `it adds ${times(mine)} guard to ${w.own} ${NAME[p.piece]} on ${p.square}`,
       contextKey: `${p.pin ? 'pin' : 'hit'}:${p.by}:${p.square}`,
       short: theirs === 0 ? 'leaves it unguarded' : `leaves it guarded ${theirs === 1 ? 'once' : theirs === 2 ? 'twice' : 'fewer times'}`,

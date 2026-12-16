@@ -430,6 +430,9 @@ export interface AllowedData {
   /** The line ends in a mark that already says mate ("#"). */
   saysMate: boolean;
   trusted: boolean;
+  /** REQUIRED: the method of a mating line its moves show (`mateMethod`), or
+   *  null — the queen and rook taking turns to check, the ladder. */
+  method: 'ladder' | null;
 }
 
 /** The move's predicate: ONE sentence with the move as its subject — the
@@ -439,7 +442,11 @@ export interface AllowedData {
 export function renderAllowedClause(a: AllowedData): string | null {
   if (a.sans.length === 0) return null;
   if (!a.trusted) return /x|\+|#/.test(a.sans[0]) ? `lets ${a.whom} play ${a.sans[0]}` : null;
-  if (a.mate) return `walks into mate: ${a.lineWords}${a.saysMate ? '' : ", and it's mate"}`;
+  if (a.mate) {
+    const mine = a.whom === 'you' ? 'your' : 'their';
+    const how = a.method === 'ladder' ? `, with ${mine} queen and rook taking turns to check: the ladder mate, each check taking another line from the king` : '';
+    return `walks into mate: ${a.lineWords}${a.saysMate ? '' : ", and it's mate"}${how}`;
+  }
   return a.won ? `lets ${a.whom} play ${a.sans[0]}, winning ${a.won}` : null;
 }
 
@@ -3360,6 +3367,15 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
   }
 }
 
+/** THE PIECE THAT STOOD WAITING (`longBackers`): the capture a long-placed
+ *  bishop makes work, said on the capture. */
+export function renderLongBacker(l: { side: 'w' | 'b'; capture: string; square: string; bishop: string; placed: string; placedAt: number; at: number }, student: 'w' | 'b'): string {
+  const mine = l.side === student;
+  const dot = (san: string): string => `${l.side === 'b' ? '…' : ''}${san}`;
+  const moves = countWord(Math.round((l.at - l.placedAt) / 2));
+  return `${dot(l.capture)} works because of ${mine ? 'your' : 'their'} bishop on ${l.bishop}: it has stood there since ${dot(l.placed)}, ${moves} moves ago, and it covers ${l.square}.`;
+}
+
 // ── THE TACTIC IN A LINE (`lineTactics`, transcript gold 2026-12-06) ──────
 
 const STRIKE_PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
@@ -3394,8 +3410,12 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const behind = s.behind ? s.behind : null;
       return `hits ${t[0]}, pinned to ${behind ? unitWords(behind, student) : 'what stands behind it'}: it cannot move without losing the ${behind ? STRIKE_PIECE[behind.piece] : 'piece behind it'}`;
     }
-    case 'discovered':
+    case 'discovered': {
+      // A discovery that comes with check: the king has to answer first, and
+      // the unit the uncovered piece hits falls (the line proves it, `wins`).
+      if (s.check && s.wins && s.wins.square === s.targets[0]?.square && s.targets[0]?.piece !== 'k') return `is a discovered attack: it gives check and uncovers ${s.uncovered ? unitWords(s.uncovered, student) : 'a piece'} onto ${t[0]}, so the ${STRIKE_PIECE[s.wins.piece]} on ${s.wins.square} falls`;
       return `uncovers ${s.uncovered ? unitWords(s.uncovered, student) : 'a piece'} onto ${t[0]}`;
+    }
     case 'greek-gift':
       return 'is the Greek gift: the bishop takes on h7 with check and the knight follows with check';
     case 'f7-shot':
@@ -3417,6 +3437,11 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
     case 'self-pin': {
       const pile = s.pileOn ? `, and ${s.seat === 'b' ? '…' : ''}${s.pileOn} piles on the pinned ${STRIKE_PIECE[s.targets[0].piece]}` : '';
       return `walks into a pin: ${unitWords(s.striker, student)} pins ${t[0]} to ${s.behind ? unitWords(s.behind, student) : 'what stands behind it'}${pile}`;
+    }
+    case 'decoy': {
+      const d = s.decoy;
+      const king = unitWords(s.targets[0], student).replace(/ on .*/, '');
+      return d ? `starts the trades that draw ${king} to ${s.targets[0].square}: after ${d.take}, ${d.check} comes with check, and that gains the move for ${d.promotes}` : `draws ${king} to ${s.targets[0].square}`;
     }
     case 'two-for-rook':
       return `gives up the rook, and the trades that follow win ${andList(s.targets.map((u) => `the ${STRIKE_PIECE[u.piece]}`))} for it: two pieces for a rook`;
@@ -4520,7 +4545,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const up = c.lead === 1 ? 'a pawn' : `${c.lead} pawns' worth`;
       const who = c.side === student ? 'you are' : 'they are';
       const tail = c.side !== t.mover ? ` ${t.name} wins nothing back.` : '';
-      return `After ${line}, every capture has been answered, and ${who} still ${up} up, exactly as before.${tail}`;
+      const opened = c.opens ? ` And ${c.opens.san} opens the ${c.opens.file}-file onto ${c.side === student ? 'their' : 'your'} pawn on ${c.opens.target}.` : '';
+      return `After ${line}, every capture has been answered, and ${who} still ${up} up, exactly as before.${tail}${opened}`;
     }
     case 'backs-hole': {
       const mine = t.mover === student;
@@ -4538,6 +4564,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     ], stem);
     case 'setup-holds': return `If ${c.side === student ? 'you play' : 'they play'} ${andList(c.moves)}, ${c.side === student ? 'you hold' : 'they hold'}: none of the best lines wins anything.`;
     case 'outpost-if-falls': return `If ${tryUnit(c.pawn, student)} falls (${t.name}), no pawn can ever kick a knight from ${c.square}: a perfect square for ${c.pawn.color === student ? 'their' : 'your'} knight.`;
+    case 'guard-gone': {
+      const mine = t.mover === student;
+      return `${t.name} takes the last pawn guard off ${tryUnit(c.unit, student)}, and no pawn of ${mine ? 'yours' : 'theirs'} can ever cover ${c.square} again: a weakness for good.`;
+    }
     case 'harmless-hole': return rotateStem([
       `${t.name} gives up ${c.hole} for good, and ${tryUnit(c.by, student)} can land there, but that does not matter here: the engine plays it anyway, and ${tryWho(t.mover, student)} stay winning.`,
       `Strictly, ${t.name} leaves a hole on ${c.hole} for ${tryUnit(c.by, student)}. In this position it is a detail: the engine still picks ${t.name}, and ${tryWho(t.mover, student)} stay winning.`,
@@ -5090,6 +5120,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ? `${san} gives up your ${u} — their ${habitUnitWords(m.by)} can take it — and the engine still rates the move ${m.costCp != null && m.costCp <= 10 ? 'best' : 'about level with the best'}. Judge a sacrifice by the board, not because the move looks good.`
         : `${san} leaves your ${u} for their ${habitUnitWords(m.by)} to take, and the engine says it costs ${habitCpWords(m.costCp ?? 0)}. Don't give material away just because the move looks good — judge a sacrifice by the board.`;
     }
+    case 'square-first':
+      return rotateStem([
+        `${san} takes ${m.square} before their knight on ${m.knight} can jump there. Before each move, ask where their pieces want to go, and take that square first.`,
+        `Their knight on ${m.knight} had its eye on ${m.square}, and ${san} takes it away first. Ask where their pieces want to go, then get there before them.`,
+      ], stemKeyOf(key));
     case 'knight-not-rim': {
       // gaps-r6 (KwbA #61): with the usual square taken, the knight still heads for the centre.
       return rotateStem([
@@ -5100,9 +5135,14 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'threat-after-check': {
       // gaps-r7 (QVw8 #51): the check is over, the old threat is not.
       const u = habitUnitWords(m.unit); const b = habitUnitWords(m.by);
+      // The second fact to collect: how few squares it has to go to
+      // (mirror 26ZXZEiudhA #133), said when two or fewer are safe.
+      const few = m.safe && m.safe.length <= 2
+        ? m.safe.length === 0 ? ' It has no safe square to go to.' : ` It has only ${m.safe.length === 1 ? `one safe square, ${m.safe[0]}` : `two safe squares, ${andList(m.safe)}`}.`
+        : '';
       return rotateStem([
-        `${m.answer} meets the check, but your ${u} is still hit by their ${b}. Once the checks stop, look back at what was hanging before them: save it first.`,
-        `The check is answered, and the old threat is back: their ${b} still attacks your ${u}. Don't let the checks make you forget a piece that was already loose.`,
+        `${m.answer} meets the check, but your ${u} is still hit by their ${b}.${few} Once the checks stop, look back at what was hanging before them: save it first.`,
+        `The check is answered, and the old threat is back: their ${b} still attacks your ${u}.${few} Don't let the checks make you forget a piece that was already loose.`,
       ], stemKeyOf(key));
     }
     case 'calm-threat': {

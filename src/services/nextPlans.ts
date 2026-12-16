@@ -583,7 +583,17 @@ export function deriveNextPlanFacts(
       : heavies.length > 0
       ? `${heavyNoun}${tradeOff}`
       : `bring your king and pieces to it${tradeOff}`;
-    add('weak-pawn', `win their weak pawn on ${weak}`, `winning their weak pawn on ${weak}`, `${blockBit ? `${blockBit}. Then ` : ''}${pile}${countBit(chess, weak as Square, studentColorWB)}`, [weak, block]);
+    // THE SECOND TARGET (mirror 26ZXZEiudhA #138: f5 and h3 in one rook
+    // ending): another isolated pawn of theirs that nothing guards is said
+    // beside the first, so the plan names every pawn there is to collect.
+    // Only a true isolani with no guard at all — a pawn left behind walks,
+    // and a guarded one is not yet a target.
+    // An ending's target (queens off): a pawn still on its home rank behind
+    // its wall in a middlegame is no target yet.
+    const homeRank = enemy === 'w' ? '2' : '7';
+    const second = queensOn ? undefined : isolatedSiege.find((sq) => sq !== weak && sq[0] !== weak[0] && sq[1] !== homeRank && chess.attackers(sq as Square, enemy).length === 0);
+    const secondFact = second ? `Their pawn on ${second} is a second target: nothing of theirs guards it.` : null;
+    add('weak-pawn', `win their weak pawn on ${weak}`, `winning their weak pawn on ${weak}`, `${blockBit ? `${blockBit}. Then ` : ''}${pile}${countBit(chess, weak as Square, studentColorWB)}`, second ? [weak, block, second] : [weak, block], null, secondFact);
   }
 
   // 4. An open file you don't yet own with a heavy piece → seize it, HOW
