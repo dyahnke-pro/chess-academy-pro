@@ -167,10 +167,10 @@
    "coach": {
     "ply": 14,
     "computer": "evalWords",
-    "text": "…Nxe4 grabs a pawn, and it holds.",
+    "text": "…Nxe4 takes their pawn on e4 and breaks up their two-pawn centre, and it costs nothing.",
     "where": "ply 14"
    },
-   "note": "the grab is sound; the forcing line (#71) carries the 'know the theory' half"
+   "note": "the grab is sound; the forcing line (#71) carries the 'know the theory' half [v4 session 2: evalWords centre-grab rewording, same claim plus the centre reason]"
   },
   "16": {
    "ply": 15,
