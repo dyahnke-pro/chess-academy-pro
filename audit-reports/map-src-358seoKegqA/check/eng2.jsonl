@@ -1,0 +1,13 @@
+{"id": 232, "ply": 107, "line": ["Kc8"], "best": [[0.0, "55. bxc6 Rd3+ 56. Kc5 Kc7 57. Ra7+ Kb8"], [-0.1, "55. Kxc6 Kb8 56. b6 Re3 57. Ra7 Rc3+"], [-3.55, "55. Rc4 a2 56. Rxc6+ Kb7 57. Ra6 Rxg4"]], "priced": {"Kxc6": -0.06}}
+{"id": 232.1, "ply": 107, "line": [], "best": [[0.0, "54... Kc8 55. bxc6 Rd3+ 56. Kc5 Kc7 57. Ra7+"], [0.0, "54... Rd3+ 55. Kxc6 Rc3+ 56. Kb7 Rc7+ 57. Ka6"], [3.08, "54... Ke8 55. b6 Rb3 56. Kxc6 Ke7 57. b7"]], "priced": {"Kc8": 0.0, "Rd3+": 0.0}}
+{"id": 147, "ply": 43, "line": [], "best": [[-1.19, "22... Ne5 23. Rac1 Nf3+ 24. Bxf3 Rxf3 25. b4"], [-1.19, "22... d3 23. Rf1 Qf7 24. b3 Qh5 25. h3"], [-1.15, "22... Qf7 23. Qe2 Ne5 24. b3 d3 25. Qd2"]], "priced": {"Ne5": -1.23, "Bxe4": -0.09}}
+{"id": 222, "ply": 93, "line": [], "best": [[-2.59, "47... Ke7 48. Ke4 Rc3 49. g5 hxg5 50. Rxg5"], [-2.42, "47... Rc3 48. g5 hxg5 49. Kd6 Rxb3 50. Rxg5"], [-0.44, "47... Rb2 48. Rd3 Rg2 49. Rd4 Rc2 50. Kd6"]], "priced": {"Rb2": -0.25, "Rd2": 7.28, "Rc3": -3.04, "Ke7": -3.11}}
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "<string>", line 15, in <module>
+  File "<string>", line 9, in mv
+  File "/usr/local/lib/python3.13/site-packages/chess/__init__.py", line 3830, in push_san
+    move = self.parse_san(san)
+  File "/usr/local/lib/python3.13/site-packages/chess/__init__.py", line 3812, in parse_san
+    raise IllegalMoveError(f"illegal san: {san!r} in {self.fen()}")
+chess.IllegalMoveError: illegal san: 'Re2' in 3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17

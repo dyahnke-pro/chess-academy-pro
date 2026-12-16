@@ -1,0 +1,3 @@
+00:46 mapcheck2 started: read map, sources; working copy /home/claude/mapcheck2; read chunks to t=1000, notes taken
+00:50 read all 49 chunks against all 357 records; fixes listed: #13 #16 #17 #82 (why), #117 (line), #213 #232 (gist/line), ~25 line-board conversions, new review record (a5); engine batch next
+00:55 done: 358 records, 0 selfcheck failures, 0 six-word hits; report mapcheck--358seoKegqA.md
