@@ -31,7 +31,7 @@ import { pieceRef } from './pieceRef';
 import { describeStructure } from './boardStructure';
 import { homeMinorCount } from './development';
 import { isolaniStructure, passerTrumpSentence } from './nextPlans';
-import { Chess, type Color, type Square } from 'chess.js';
+import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { strandedAt } from './trappedPiece';
 import { countWord, andList } from '../utils/andList';
 import { renderPieceRead } from './teachingSentence';
@@ -689,6 +689,35 @@ function observationsFor(
         squares: [entry],
         text: `The ${file}-file is open, and nothing of theirs covers ${entry} — a rook there gets into their camp.`,
       });
+    }
+    // THE OPEN FILE FOR LATER (6si_sctYAS0 #121, his "an open queenside to use
+    // later, a rook on b1"): no rook of the side is on an open file or can
+    // step onto one, but a rook on the back rank is cut off from it only by
+    // its own minor still on its starting square on that file.
+    if (!openFiles.some(rookOn) && !file) {
+      const b = chessOf(fen);
+      const back = color === 'w' ? '1' : '8';
+      const homeMinor: Record<string, PieceSymbol> = { b: 'n', g: 'n', c: 'b', f: 'b' };
+      for (const f of openFiles) {
+        if (!b || !homeMinor[f]) continue;
+        const blocker = b.get(`${f}${back}` as Square);
+        if (!blocker || blocker.color !== color || blocker.type !== homeMinor[f]) continue;
+        const rook = b.board().flat().find((c) => {
+          if (!c || c.color !== color || c.type !== 'r' || c.square[1] !== back) return false;
+          const a = c.square.charCodeAt(0); const z = f.charCodeAt(0); const st = z > a ? 1 : -1;
+          for (let x = a + st; x !== z; x += st) if (b.get(`${String.fromCharCode(x)}${back}` as Square)) return false;
+          return true;
+        });
+        if (!rook) continue;
+        const name = blocker.type === 'n' ? 'knight' : 'bishop';
+        out.push({
+          key: `${side}-file-${f}-later`, side, kind: 'file', rank: rank('file'),
+          aliases: [`file-${f}`],
+          squares: [rook.square, `${f}${back}`],
+          text: `The ${f}-file is open and no rook is on it yet: once your ${name} leaves ${f}${back}, R${f}${back} puts your rook on ${rook.square} there, ready to use the file later.`,
+        });
+        break;
+      }
     }
   }
   void your;
