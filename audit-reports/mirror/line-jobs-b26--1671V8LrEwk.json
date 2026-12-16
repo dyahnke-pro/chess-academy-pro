@@ -10,5 +10,17 @@
   "fenBefore": "r1b2k1r/ppppQ1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R b KQ - 0 12",
   "san": "Kxe7",
   "fenAfter": "r1b4r/ppppk1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R w KQ - 0 13"
+ },
+ {
+  "id": 46,
+  "fenBefore": "r3kr2/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17",
+  "san": "Bb5",
+  "fenAfter": "r3kr2/p1p2ppp/1pn1bq2/1B1p4/8/P1P2N2/5PPP/1R1QR1K1 b - - 1 17"
+ },
+ {
+  "id": 96,
+  "fenBefore": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/P1PQ1N2/5PPP/1R2RBK1 b - - 1 19",
+  "san": "Bf5",
+  "fenAfter": "r4rk1/p1p2ppp/1p3q2/n2p1b2/8/P1PQ1N2/5PPP/1R2RBK1 w - - 2 20"
  }
 ]

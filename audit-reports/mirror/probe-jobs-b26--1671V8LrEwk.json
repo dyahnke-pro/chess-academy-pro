@@ -1,0 +1,26 @@
+[
+ {
+  "id": 28,
+  "fenBefore": "r1bq1rk1/pppp1ppp/8/2b5/2BnN3/P1N5/1P3PPP/R2Q1RK1 b - - 2 12",
+  "san": "d6",
+  "fenAfter": "r1bq1rk1/ppp2ppp/3p4/2b5/2BnN3/P1N5/1P3PPP/R2Q1RK1 w - - 0 13"
+ },
+ {
+  "id": 39,
+  "fenBefore": "r1bq1rk1/ppp2ppp/2n5/3p4/8/P1P5/3N1PPP/R2QRBK1 b - - 1 14",
+  "san": "Be6",
+  "fenAfter": "r2q1rk1/ppp2ppp/2n1b3/3p4/8/P1P5/3N1PPP/R2QRBK1 w - - 2 15"
+ },
+ {
+  "id": 43,
+  "fenBefore": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+  "san": "b6",
+  "fenAfter": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17"
+ },
+ {
+  "id": 49,
+  "fenBefore": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/PQP2N2/5PPP/1R2RBK1 b - - 1 17",
+  "san": "Na5",
+  "fenAfter": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/PQP2N2/5PPP/1R2RBK1 w - - 2 18"
+ }
+]
