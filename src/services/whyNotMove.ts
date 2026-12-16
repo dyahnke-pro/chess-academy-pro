@@ -936,6 +936,15 @@ function kingRunsReason(fen: string, m: Move, line: readonly string[]): WhyNotRe
   if (!king || !tryBoard.attackers(king.square, m.color).includes(m.to) || line[1].slice(0, 2) !== king.square) return null;
   const rm = ((): Move | null => { const c = new Chess(tryBoard.fen()); return play(c, line[1]); })();
   if (!rm || rm.captured) return null;
+  // NOT "ONLY" WHEN THE CHECK WINS SOMETHING (mirror 6si #6: Ng5+ …Kg8 and
+  // the knight takes on e6). After the king steps, the checking piece hits a
+  // unit it wins by the exchange count: the check gained a target.
+  const after = boardAfter(fen, line.slice(0, 2));
+  if (after) {
+    const c = new Chess(after.fen());
+    const wins = c.moves({ square: m.to, verbose: true }).some((x) => !!x.captured && legalSeeGainFor(after.fen(), x.to as Square, m.color) > 0);
+    if (wins) return null;
+  }
   return { kind: 'king-runs', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', to: rm.to };
 }
 

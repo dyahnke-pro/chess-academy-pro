@@ -115,3 +115,22 @@ describe('#9 a move that hands over mate is not called an inaccuracy', () => {
     expect(all).toMatch(/Rc8 was an inaccuracy/);
   });
 });
+
+import { whyNotMove } from './whyNotMove';
+import type { WeighRead } from './weighedMoves';
+
+describe('#6 a check that wins a pawn does not "only chase the king"', () => {
+  const rd = (evaluation: number, moves: string): WeighRead => ({ evaluation, mate: null, moves: moves.split(' ') });
+  const kinds = (fen: string, reads: WeighRead[], san: string): string[] => whyNotMove({ fen, student: 'w', rating: 1500, reads, played: null, priorMove: null })
+    .filter((w) => w.san === san).map((w) => (w as { reason?: { kind?: string } }).reason?.kind ?? '');
+  it('Ng5+ …Kg8: the knight then wins the pawn on e6', () => {
+    const fen = 'r4b1r/p4kpp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 w - - 2 15';
+    const reads = [rd(409, 'c2c3 b6b5 d1e2 b5d5 c1f4'), rd(385, 'b1d2 c6d4 d2c4'), rd(340, 'f3g5 f7g8 c2c3 c6d8 b1d2')];
+    expect(kinds(fen, reads, 'Ng5+')).not.toContain('king-runs');
+  });
+  it('control: a rook check that wins nothing still only chases', () => {
+    const fen = '4k3/8/8/8/8/8/8/R3K3 w - - 0 1';
+    const reads = [rd(600, 'e1d2 e8d7 a1a7'), rd(530, 'a1a8 e8d7 e1d2')];
+    expect(kinds(fen, reads, 'Ra8+')).toContain('king-runs');
+  });
+});
