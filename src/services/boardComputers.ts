@@ -176,7 +176,7 @@ import { threatStoppedBy, playItAnyway } from './opponentMovePurpose';
 import { trickSidestepped } from './forkTrick';
 import { habitsOf, opponentHabits, winsByAnotherPlan } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
-import { planIdeas, planIdeaSquares, chainLeversOf, DECISION_KINDS } from './planIdeas';
+import { planIdeas, planIdeaSquares, chainLeversOf, DECISION_KINDS, pawnGuardPlan } from './planIdeas';
 import { lineTactics, newHitPins, takeBackDrops, guardsInTime, newXrays, guardedCapture, dropsShifted, forkAnswered, shotsStopped } from './lineTactics';
 import { purposeIdeas, purposeSquares, type PurposeIdea } from './purposeIdeas';
 import { readTiming, timingClause } from './moveTiming';
@@ -8389,7 +8389,9 @@ export const BOARD_COMPUTERS = {
       const fenAfter = boardAfter(w.fenBefore, w.san);
       if (!fenAfter) return out;
       const key = `${w.fenBefore}|${w.san}`;
-      for (const m of habitMoments({ fenBefore: w.fenBefore, san: w.san, history, student, before, after, every: every ?? null, clock: clock ?? null })) {
+      for (const m0 of habitMoments({ fenBefore: w.fenBefore, san: w.san, history, student, before, after, every: every ?? null, clock: clock ?? null })) {
+        // The opening recap hands on the pawn guard the plan needs (planIdeas' pawn-guard read).
+        const m = m0.kind === 'opening-recap' ? { ...m0, guard: pawnGuardPlan(fenAfter, student, []) } : m0;
         const text = renderHabitMoment(m, w.san.replace(/[!?]+$/, ''), key);
         const squares = habitRoundFourSquares(m) ?? (m.kind === 'ahead-check' ? m.loose.map((u) => u.square) : m.kind === 'fork-scan' ? m.forks.flatMap((f) => [f.square, ...f.targets.map((t) => t.square)])
           : m.kind === 'threat-bias' ? [m.hit.square] : m.kind === 'centre-locked' ? [m.white, m.black] : m.kind === 'second-move' ? [m.to] : m.kind === 'chain-defence' ? [m.pawn, m.target]

@@ -4,10 +4,17 @@
 import { describe, it, expect } from 'vitest';
 import { habitMoments } from './habitMoments';
 import { renderHabitMoment } from './teachingSentence';
+import { pawnGuardPlan } from './planIdeas';
+import { Chess } from 'chess.js';
 
 const GAME = ['e4', 'd5', 'exd5', 'Qxd5', 'Nc3', 'Qd6', 'd4', 'Nf6', 'Nf3', 'Nc6', 'h3', 'a6', 'Bc4', 'e6', 'O-O', 'Be7', 'Bg5', 'O-O'];
-const recap = (fen: string, san: string, history: string[]) => habitMoments({ fenBefore: fen, san, history, student: 'w', before: [], after: [] })
-  .find((m) => m.kind === 'opening-recap');
+// The registry (boardComputers) fills the recap's guard from planIdeas' pawn-guard read.
+const recap = (fen: string, san: string, history: string[]) => {
+  const m = habitMoments({ fenBefore: fen, san, history, student: 'w', before: [], after: [] }).find((x) => x.kind === 'opening-recap');
+  if (!m || m.kind !== 'opening-recap') return m;
+  const c = new Chess(fen); c.move(san);
+  return { ...m, guard: pawnGuardPlan(c.fen(), 'w', []) };
+};
 
 describe('opening recap: the pawn guard the plan needs', () => {
   it('a4: h3 and a4, then c3 secures d4 once the knight moves', () => {

@@ -39,8 +39,7 @@ import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { leadUpWords } from './exchangeLedger';
 /** A point count as pawns, only where the board has no pieces to name. */
 const pawnsWords = (n: number): string => (n === 1 ? 'a pawn' : `${n} pawns' worth`);
-import { legalSeeGainFor, bestCaptureGainFor, asIfToMove } from './positionReadingService';
-import { pawnGuardPlan } from './planIdeas';
+import { legalSeeGainFor, bestCaptureGainFor, asIfToMove as asIfToMoveOrNull } from './positionReadingService';
 import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
 import { mastersMovesSync, respectedMasterMove } from './masterPlayLookup';
@@ -1340,7 +1339,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     } catch { stops.length = 0; }
     if (!mv.captured) { const st = stopOf(i.fenBefore, i.san); if (st) stops.push({ san: mv.san, stops: st, now: true }); }
     if (first || (rawFiring() && brk)) out.push({ kind: 'development-done', seat: 'student', first, brk });
-    if (first && stops.length >= 2) out.push({ kind: 'opening-recap', seat: 'student', stops, guard: pawnGuardPlan(fenAfter, i.student, []) });
+    if (first && stops.length >= 2) out.push({ kind: 'opening-recap', seat: 'student', stops, guard: null }); // the guard is filled by the registry (boardComputers), which owns planIdeas: importing it here closes an import cycle (planIdeas → moveInsight → boardComputers → habitMoments)
   }
   if (!mine && i.after[0]) {
     const t = attackerTrade(i.fenBefore, i.san, i.after[0].moves, i.student);
@@ -1678,7 +1677,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const quietStop = (fb: string, san: string): boolean => {
       try {
         const c = new Chess(fb); const me = c.turn(); c.move(san);
-        const was = asIfToMove(fb, me); const now = asIfToMove(c.fen(), me);
+        const was = asIfToMoveOrNull(fb, me); const now = asIfToMoveOrNull(c.fen(), me);
         const before = was ? bestCaptureGainFor(was, me) : 0;
         const after = now ? bestCaptureGainFor(now, me) : 0;
         return !(after >= 1 && after > before);
