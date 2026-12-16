@@ -64,6 +64,15 @@ describe('a structure named as a goal or a principle is not a board claim (revie
     expect(falseConfigurationClaim('Your passed pawn on d5 decides it.', START)).toBe('passed pawn');
     expect(falseConfigurationClaim('Your rook owns the open file.', START)).toBe('open file');
   });
+  it('a push for a passed pawn is a push toward one, not a claim one stands (1671V8LrEwk#51)', async () => {
+    const { falseConfigurationClaim } = await import('./configurationClaims');
+    // their board after Qb5: four pawns against two on the queenside, no passer yet
+    const QB5 = 'r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18';
+    expect(falseConfigurationClaim('Your queenside majority, four pawns against two, is the plan. …c5 and then …d4 push for a passed pawn.', QB5)).toBeNull();
+    expect(falseConfigurationClaim('After Qd1 …c5: your queenside majority, four pawns against two, is the plan. …d4 pushes for a passed pawn.', QB5)).toBeNull();
+    // the control: a passer said to stand on this board is still refused
+    expect(falseConfigurationClaim('Your passed pawn on d5 is the plan: push it.', QB5)).toBe('passed pawn');
+  });
   it('a structure still to come is no claim about this board (the IQP before the c-pawn is taken)', () => {
     expect(falseConfigurationClaim('Once you take on c5, their pawn on d5 will stand alone — an isolated pawn that you can play against.', START)).toBeNull();
     expect(falseConfigurationClaim('Their isolated pawn on d5 is weak.', START)).toBe('isolated pawn');
