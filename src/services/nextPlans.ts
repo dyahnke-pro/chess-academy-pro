@@ -1175,6 +1175,30 @@ function passerStopper(fen: string, square: string, color: Color): { front: Squa
   return by && piece ? { front, by, piece } : null;
 }
 
+/** `color`'s lead in PIECES (knight/bishop 3, rook 5, queen 9; pawns not
+ *  counted) once the side to move cashes its best legal capture (legal SEE):
+ *  the piece it takes comes off, and the capturer comes off when the exchange
+ *  costs it (a pawn capturer leaves the piece count alone). */
+export function settledPieceLead(fen: string, color: Color): number {
+  const V: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return 0; }
+  let lead = 0;
+  for (const p of c.board().flat()) if (p && p.type !== 'p' && V[p.type]) lead += (p.color === color ? 1 : -1) * V[p.type];
+  const mover = c.turn();
+  let best = 0; let shift = 0;
+  for (const p of c.board().flat()) {
+    if (!p || p.color === mover || p.type === 'k') continue;
+    const g = legalSeeGainFor(fen, p.square, mover);
+    if (g <= best) continue;
+    best = g;
+    const took = V[p.type] ?? 0;
+    const lost = took - g;
+    shift = (p.type === 'p' ? 0 : took) - (lost >= 3 ? lost : 0);
+  }
+  return lead + (mover === color ? shift : -shift);
+}
+
 export function structurePlanFact(fen: string, studentColor: Color): StructurePlanFact | null {
   const s = describeStructure(fen);
   if (!s) return null;
@@ -1260,11 +1284,10 @@ export function structurePlanFact(fen: string, studentColor: Color): StructurePl
   // 27.axb3: a piece up with an isolated e-pawn, "keep pieces on" was the
   // opposite of the plan): the isolated pawn's advice about trades is said
   // only when the student does not lead by a piece.
-  let pieceLead = 0;
-  try {
-    const V: Record<string, number> = { n: 3, b: 3, r: 5, q: 9 };
-    for (const p of new Chess(fen).board().flat()) if (p && V[p.type]) pieceLead += (p.color === studentColor ? 1 : -1) * V[p.type];
-  } catch { pieceLead = 0; }
+  // The lead is the SETTLED one (Danya v4 26ZX game 1, gxf5 with …cxb3 to
+  // come): the side to move's best capture is cashed first, so a piece just
+  // taken that wins one back next move is no level board.
+  const pieceLead = settledPieceLead(fen, studentColor);
   const myIso = pieceLead >= 3 ? undefined : s.pawns.isolatedPawns[studentColor].filter(centralFile)[0];
   if (myIso) {
     return { id: 'iqp-mine', squares: [myIso], text: ending
