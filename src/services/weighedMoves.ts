@@ -168,6 +168,9 @@ export interface WeighRead {
   /** Read by the board's own deep search (its root MultiPV), not a try's
    *  board read on its own. The board's move is the best of these. */
   root?: boolean;
+  /** Read on the board the move made (`AnalysisLine.ownBoard`), a ply deeper
+   *  than the fan's line for it — not one search with the fan's lines. */
+  ownBoard?: boolean;
 }
 
 export interface CandidateMove {

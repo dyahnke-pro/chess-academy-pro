@@ -796,7 +796,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // of it is a read of its first move. A lesson has no student's rating in
     // hand, so the eye is the cold-start one (`DEFAULT_STUDENT_RATING`).
     const weighReads: readonly WeighRead[] | null = i.reads?.weigh
-      ?? (i.reads && i.reads.before.length >= 2 ? i.reads.before.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) : null);
+      ?? (i.reads && i.reads.before.length >= 2 ? i.reads.before.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null, ...(l.ownBoard ? { ownBoard: true } : {}) })) : null);
     for (const { f, weight } of !i.moveReads ? [] : weighedReads({ fenBefore: i.fenBefore, san: i.san, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, priorMove: i.theirLast,
       bestUci: i.reads?.before[0]?.moves[0] ?? null, costCp: i.costCp, namesStudentMoves: true })) {
       // A lesson shows its line, so the move is named (the full text).
@@ -809,7 +809,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // is guarded); after it, the other side's tries and the answer to the one
     // that hits a piece — each with the engine's verdict on it.
     if (i.moveReads) {
-      const afterReads: readonly WeighRead[] | null = i.reads && i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) : null;
+      const afterReads: readonly WeighRead[] | null = i.reads && i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null, ...(l.ownBoard ? { ownBoard: true } : {}) })) : null;
       for (const f of [
         ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(weighReads, i.fenBefore, i.san, i.reads?.after[0] ?? null), played: i.san, priorMove: i.theirLast }),
         ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san } }),
@@ -834,7 +834,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // "an idea built from a board must be said on that board"): a surface
       // that does not walk the tries (Review) still takes the try whose line
       // ends in a mate its proof plays out (`mateProven`), and nothing else.
-      const afterReads: readonly WeighRead[] | null = i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) : null;
+      const afterReads: readonly WeighRead[] | null = i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null, ...(l.ownBoard ? { ownBoard: true } : {}) })) : null;
       for (const f of [
         ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san }),
         ...readBoardAll('tryLines', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
@@ -2007,9 +2007,9 @@ export function withPlayedRead(reads: readonly WeighRead[] | null, fenBefore: st
   // Not when the fan's own top line IS the move played: then it was no error,
   // and a deeper read would only reshuffle it among the tries (Nd2NeAbF3k8
   // #120: Nxd5, the engine's own choice, lost its verdict).
-  if (ownBoard && reads[0]?.moves[0] !== uci) return [...reads.filter((r) => r.moves[0] !== uci), { evaluation: after.evaluation, mate: after.mate, moves: [uci, ...after.moves] }];
+  if (ownBoard && reads[0]?.moves[0] !== uci) return [...reads.filter((r) => r.moves[0] !== uci), { evaluation: after.evaluation, mate: after.mate, moves: [uci, ...after.moves], ownBoard: true }];
   if (reads.some((r) => r.moves[0] === uci)) return reads;
-  return [...reads, { evaluation: after.evaluation, mate: after.mate, moves: [uci, ...after.moves] }];
+  return [...reads, { evaluation: after.evaluation, mate: after.mate, moves: [uci, ...after.moves], ownBoard: true }];
 }
 
 export function weighedReads(r: { fenBefore: string; san: string; student: Color; rating: number; reads: readonly WeighRead[] | null; priorMove: { fenBefore: string; san: string } | null; bestUci: string | null; costCp: number | null; namesStudentMoves: boolean }): Array<{ id: 'temptingRefuted' | 'alsoGood' | 'squareChoice'; f: BoardFact<'temptingRefuted' | 'alsoGood' | 'squareChoice'>; weight: number }> {
