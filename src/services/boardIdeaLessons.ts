@@ -785,6 +785,11 @@ function graniteBishopLesson(fenBefore: string, san: string, c: Chess): BoardIde
     const foe: Color = x.color === 'w' ? 'b' : 'w';
     for (const y of c.board().flat()) {
       if (!y || y.type !== 'p' || y.color !== foe || !longs.some((f) => f(y.square))) continue;
+      // Granite cuts the diagonal in the middle: the pawn stands on a centre
+      // square (his d4 against the bishop on g7). A guarded pawn at the far
+      // end of the diagonal leaves the bishop the whole centre (Danya v4 26ZX
+      // 19…Bf6: e5 and d4 are the bishop's, c3 is a target).
+      if (!['d4', 'e4', 'd5', 'e5'].includes(y.square)) continue;
       if (!c.attackers(y.square, x.color).includes(x.square)) continue;
       const guards = c.attackers(y.square, foe).filter((s) => c.get(s)?.type === 'p');
       if (!guards.length) continue;
