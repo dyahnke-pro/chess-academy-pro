@@ -459,6 +459,15 @@ export function moveOrder(
       `Their ${X} comes first for a reason — ${Y} straight away would have run into your ${R}, ${cost}.`,
       `They get the order right: ${X} before ${Y}, because ${Y} at once would have walked into your ${R}, ${cost}.`,
     ], key);
+  // THE IDEA RIGHT, THE TIMING WRONG (v4 game 1, …b6 before …Qd6): when the
+  // swapped order costs only a little by the engine and nothing on the board,
+  // the follow-up is still the plan's own move (it is the best line's next
+  // move) — the order alone decides. Said where the price is that small.
+  const timing = !held && evalOnly && vX - vY < 150 && xLine.moves[1] === followUpUci
+    ? ` ${rotateStem(seat === 'student'
+      ? ['Both moves belong in the plan; the order is what decides.', 'The idea is sound; the timing is what decides.']
+      : ['Both moves belong in their plan; the order is what decides.', 'Their idea is sound; the timing is what decides.'], key)}`
+    : '';
   // X removes the piece that would take Y: said as the reason for the order.
   const said = squareReady
     ? (held
@@ -486,7 +495,7 @@ export function moveOrder(
     ? (seat === 'student'
       ? `${X} first: it pins their ${NAME[r.piece] ?? 'piece'} on ${r.from} to their king, so after it ${Y} can no longer be met by ${R}. ${Y} straight away would have run into ${R}, ${cost}.`
       : `Their ${X} comes first: it pins your ${NAME[r.piece] ?? 'piece'} on ${r.from} to your king, so after it ${Y} can no longer be met by your ${R}. ${Y} straight away would have run into your ${R}, ${cost}.`)
-    : text;
+    : `${text}${timing}`;
   const tensed = ahead
     ? said.replace(/would have been/g, 'would be').replace(/would simply have dropped/g, 'would simply drop').replace(/would have met/g, 'would meet').replace(/would have walked into/g, 'would walk into').replace(/would have /g, 'would ').replace(/^Their (\S+) comes first for a reason/, 'For them, $1 comes first')
       // the order is ahead of them, not one they played: not "they get it right"
