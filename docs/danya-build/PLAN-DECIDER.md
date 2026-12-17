@@ -130,7 +130,7 @@ the three held-out videos (KNwKz9Ssi8c, Y-a6cV08zDM, lLkqjBOGgek) touched for th
 ## 7. Decisions (David 2026-12-16 ~10 PM CT)
 
 - The measure: my call, and it stays: coverage / choice / extras, plus lead, with **false sentences = 0 as a gate**, not a number.
-- Step 1 starts now.
+- Step 1 starts now, and uses ALL 37 gold videos (David 10:01 PM: "can you not use the 37 gold for step one?" — yes, and it is better): gold boards are exact and engine reads exist for all 37 (bench r1–r8), so walk all 37 and label by matching each gold idea to the fired fact on ITS board. The 6 hand-keyed videos stay clean: they measure the matcher's accuracy first and are the test set. None of the three held-out videos is in gold (checked). Caveat: 31 of the 37 have never been mirrored, so coverage on them is low (first runs 53–82%) — that limits how many positives there are, not whether choice can be learned.
 - The big walk (step 4) waits until the mirroring is done: 95% on NEW videos with no new builds (coverage proven), so the walk records every computer we will ship.
 
 ## 7a. Old questions (answered above)
