@@ -4194,6 +4194,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'lever': return `${t.name} hits ${tryUnit(c.target, student)}: a pawn break against the chain.`;
     case 'guard-kills': return `${c.guardMove} guards ${c.square}, and then ${c.tryName} holds: the line no longer wins ${tryUnit(c.lost, student)}.`;
     case 'clears-castle': return `${t.name} clears the way, so ${tryWho(t.mover, student)} can castle next.`;
+    case 'king-keeps-out': return `${t.name} takes ${c.square} from ${t.mover === student ? 'their' : 'your'} king, the square it steps to after ${c.after}.`;
     case 'route': {
       const what = [c.hits.length ? `hits ${andList(c.hits.map((h) => tryUnit(h, student)))}` : '', c.atKing ? `stands next to ${t.mover === student ? 'their' : 'your'} king's file` : '', c.eyes.length ? `eyes ${andList(c.eyes)}, ${c.eyes.length > 1 ? 'holes' : 'a hole'} no pawn can cover` : ''].filter(Boolean).join(' and ');
       const free = c.frees ? ` Moving it also frees ${tryUnit(c.frees, student)}.` : '';

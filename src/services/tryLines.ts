@@ -85,6 +85,9 @@ export type TryClaim =
   | { kind: 'guard-kills'; guardMove: string; square: Square; tryName: string; lost: TryUnit }
   /** The try clears the last piece between the king and a rook. */
   | { kind: 'clears-castle' }
+  /** A king try that takes `square` from their king: the square their king
+   *  steps to in the engine's best line, after `after`. */
+  | { kind: 'king-keeps-out'; square: Square; after: string }
   /** In the line the piece goes on to `to`, where it hits `hits`. */
   | { kind: 'route'; piece: PieceSymbol; to: Square; hits: TryUnit[]; frees: TryUnit | null; eyes: Square[]; atKing: boolean }
   /** What the try itself hits; `discovered`: a unit of theirs a piece of the
@@ -1059,6 +1062,29 @@ function leverRead(fen: string, m: Move): TryClaim | null {
   if (!after || !play(after, uciOf(m))) return null;
   const t = hitsFrom(after, m.to).find((u) => u.piece === 'p');
   return t ? { kind: 'lever', target: t } : null;
+}
+
+/** THE KING THAT KEEPS THEIRS OUT: in the engine's best line their king's
+ *  answer is a step to a square; a king try (no capture) covers that square,
+ *  so after the try their king cannot go there, where it could before. */
+function kingKeepsOutRead(fen: string, m: Move, best: WeighRead): TryClaim | null {
+  if (m.piece !== 'k' || m.captured) return null;
+  const b = boardOf(fen);
+  if (!b || best.moves[0] === uciOf(m) || !best.moves[1]) return null;
+  const first = play(b, best.moves[0]);
+  if (!first) return null;
+  const answer = play(b, best.moves[1]);
+  if (!answer || answer.piece !== 'k' || answer.captured) return null;
+  const square = answer.to as Square;
+  const them = other(m.color);
+  // Their king could step there on the board before the try (their move now).
+  const now = asTurn(boardOf(fen)!, them);
+  if (!now || !now.moves({ square: answer.from as Square, verbose: true }).some((x) => x.to === square)) return null;
+  const after = boardOf(fen);
+  if (!after || !play(after, uciOf(m))) return null;
+  if (!after.attackers(square, m.color).includes(m.to as Square)) return null;
+  if (after.moves({ square: answer.from as Square, verbose: true }).some((x) => x.to === square)) return null;
+  return { kind: 'king-keeps-out', square, after: dotted(first.san, m.color) };
 }
 
 /** The try clears the last piece between the king and a rook of the mover's. */
@@ -2642,7 +2668,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (wins && wins.claim.kind === 'wins' && wins.claim.gainer !== mover && !wins.claim.back) {
       lossTries.push({ name: dotted(m.san, m.color), uci, lost: wins.claim.unit, line: read.moves.slice(0, wins.at + 1) });
     }
-    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m)].filter((x): x is TryClaim => !!x);
+    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m), cost < 60 ? kingKeepsOutRead(args.fen, m, best) : null].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (cost < 60) { const gb = gambitRead(args.fen, m, w, seatCp(read, mover), best, legal, uniq); if (gb) push(m, gb, null, 0, read); }
