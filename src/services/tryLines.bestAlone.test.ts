@@ -2,13 +2,14 @@
 // e5"). The old sentence ended "you get enough for it", a tail that leaned on
 // the line's material; what the reads themselves show at every depth is that
 // e5 is first and the next move is a pawn or more behind.
+import { agreeing } from '../test/agreeingRead';
 import { describe, it, expect } from 'vitest';
 import { tryLines } from './tryLines';
 import { renderTryLine } from './teachingSentence';
 import { DEFAULT_STUDENT_RATING } from './ratingBands';
 
 const said = (fen: string, lines: Array<[number, string[]]>): string[] =>
-  tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null })
+  tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null, confirm: agreeing(lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves }))) })
     .map((t) => renderTryLine(t, 'w', 1)).filter((x): x is string => !!x);
 
 const FEN = 'r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R1R2KN1 w - - 6 23';

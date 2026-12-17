@@ -1,4 +1,5 @@
 // Builder 13, video 2 (6si): sentences that were false or misleading on their board.
+import { agreeing } from '../test/agreeingRead';
 import { describe, it, expect } from 'vitest';
 import { situationLessons } from './situationLesson';
 import { renderSituationLesson } from './teachingSentence';
@@ -141,7 +142,7 @@ import { DEFAULT_STUDENT_RATING } from './ratingBands';
 
 describe('#3 a best move four centipawns clear is not "the engine\'s own choice"', () => {
   const said = (fen: string, lines: Array<[number, string[]]>): string[] =>
-    tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null })
+    tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null, confirm: agreeing(lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves }))) })
       .map((t) => renderTryLine(t, 'w', 1)).filter((x): x is string => !!x);
   it('after …cxd4: Qxd4 −9, Nxd4 −13 — one of the top moves, Nxd4 just as good', () => {
     const fen = 'rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5';
@@ -153,7 +154,7 @@ describe('#3 a best move four centipawns clear is not "the engine\'s own choice"
 
 describe('#2 between two winning moves a third of a pawn is not "a little below"', () => {
   const said = (fen: string, lines: Array<[number, string[]]>): string[] =>
-    tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null })
+    tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null, confirm: agreeing(lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves }))) })
       .map((t) => renderTryLine(t, 'w', 1)).filter((x): x is string => !!x);
   const FEN = 'r3k2r/p3b1pp/4Qn2/8/2pq4/8/2P2PPP/RNB2RK1 w kq - 1 17';
   it('Re1 +3.05 beside Ba3 +3.39: Re1 decides as surely', () => {

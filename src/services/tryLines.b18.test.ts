@@ -1,4 +1,5 @@
 // Builder 18 (video -FRuDd_oXz4 ply 52): a tie is a claim about one search.
+import { agreeing } from '../test/agreeingRead';
 import { describe, it, expect } from 'vitest';
 import { tryLines } from './tryLines';
 import { renderTryLine } from './teachingSentence';
@@ -6,7 +7,7 @@ import { DEFAULT_STUDENT_RATING } from './ratingBands';
 import type { WeighRead } from './weighedMoves';
 
 const FEN = '5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - - 0 27';
-const said = (reads: WeighRead[]): string[] => tryLines({ fen: FEN, reads, rating: DEFAULT_STUDENT_RATING, played: null })
+const said = (reads: WeighRead[]): string[] => tryLines({ fen: FEN, reads, rating: DEFAULT_STUDENT_RATING, played: null, confirm: agreeing(reads) })
   .filter((t) => t.claim.kind === 'verdict' && t.uci === 'e1e6').map((t) => renderTryLine(t, 'w', 'k') ?? '');
 // The record's reads after …g5: the board's own read (Re7 first) and Re6, the
 // move played next, read on its own board (a ply deeper).

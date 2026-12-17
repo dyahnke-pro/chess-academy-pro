@@ -1,0 +1,473 @@
+{
+"note": "Second reads for the tryLines unit tests: the local Stockfish at depth 16 (REVIEW_READ_DEPTH), searchmoves = the moves each test reads, MultiPV = all of them. White POV. Generated 2026-12-17 by the danya-finish builder.",
+"reads": {
+"rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq -": [
+{
+"uci": [
+"f3d4"
+],
+"cp": -14,
+"mate": null
+},
+{
+"uci": [
+"d1d4"
+],
+"cp": -17,
+"mate": null
+},
+{
+"uci": [
+"f1b5"
+],
+"cp": -31,
+"mate": null
+}
+],
+"r3k2r/p3b1pp/4Qn2/8/2pq4/8/2P2PPP/RNB2RK1 w kq -": [
+{
+"uci": [
+"f1e1"
+],
+"cp": 371,
+"mate": null
+},
+{
+"uci": [
+"a1a5"
+],
+"cp": 312,
+"mate": null
+},
+{
+"uci": [
+"c1a3"
+],
+"cp": 302,
+"mate": null
+}
+],
+"4kr2/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K b - -": [
+{
+"uci": [
+"b7b5"
+],
+"cp": 359,
+"mate": null
+},
+{
+"uci": [
+"a7a5"
+],
+"cp": 395,
+"mate": null
+},
+{
+"uci": [
+"f8f7"
+],
+"cp": 395,
+"mate": null
+},
+{
+"uci": [
+"f8g8"
+],
+"cp": 399,
+"mate": null
+},
+{
+"uci": [
+"c7b8"
+],
+"cp": 409,
+"mate": null
+},
+{
+"uci": [
+"c7b6"
+],
+"cp": 445,
+"mate": null
+}
+],
+"2k2r2/pp1nn2p/2p2pp1/4q3/4P3/2PB1R1Q/PP4P1/5R1K w - -": [
+{
+"uci": [
+"f1d1"
+],
+"cp": 257,
+"mate": null
+},
+{
+"uci": [
+"d3c4"
+],
+"cp": 214,
+"mate": null
+},
+{
+"uci": [
+"d3c2"
+],
+"cp": 213,
+"mate": null
+},
+{
+"uci": [
+"b2b4"
+],
+"cp": 203,
+"mate": null
+},
+{
+"uci": [
+"d3b1"
+],
+"cp": 203,
+"mate": null
+}
+],
+"2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - -": [
+{
+"uci": [
+"h3e6"
+],
+"cp": 317,
+"mate": null
+},
+{
+"uci": [
+"f1d1"
+],
+"cp": 317,
+"mate": null
+},
+{
+"uci": [
+"d3b1"
+],
+"cp": 264,
+"mate": null
+},
+{
+"uci": [
+"d3e2"
+],
+"cp": 254,
+"mate": null
+},
+{
+"uci": [
+"h3h7"
+],
+"cp": 140,
+"mate": null
+}
+],
+"r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq -": [
+{
+"uci": [
+"c6d8"
+],
+"cp": 264,
+"mate": null
+},
+{
+"uci": [
+"f8e7"
+],
+"cp": 293,
+"mate": null
+},
+{
+"uci": [
+"c6b4"
+],
+"cp": 363,
+"mate": null
+}
+],
+"r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - -": [
+{
+"uci": [
+"d5c3"
+],
+"cp": -43,
+"mate": null
+},
+{
+"uci": [
+"a6a5"
+],
+"cp": 17,
+"mate": null
+},
+{
+"uci": [
+"d7e8"
+],
+"cp": 37,
+"mate": null
+},
+{
+"uci": [
+"f7f6"
+],
+"cp": 57,
+"mate": null
+}
+],
+"r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - -": [
+{
+"uci": [
+"d5c3"
+],
+"cp": 334,
+"mate": null
+},
+{
+"uci": [
+"h7h5"
+],
+"cp": 397,
+"mate": null
+},
+{
+"uci": [
+"c7c5"
+],
+"cp": 424,
+"mate": null
+},
+{
+"uci": [
+"e8d7"
+],
+"cp": 433,
+"mate": null
+}
+],
+"r1bqk2r/ppppnppp/5n2/3PN3/1b2P3/2N5/PPP2PPP/R1BQKB1R b KQkq -": [
+{
+"uci": [
+"d7d6"
+],
+"cp": 2,
+"mate": null
+},
+{
+"uci": [
+"f6e4"
+],
+"cp": 2,
+"mate": null
+},
+{
+"uci": [
+"b4c3"
+],
+"cp": 58,
+"mate": null
+}
+],
+"r1bqk2r/ppppnppp/5n2/2bPN3/4P3/8/PPP2PPP/RNBQKB1R b KQkq -": [
+{
+"uci": [
+"d7d6"
+],
+"cp": 3,
+"mate": null
+},
+{
+"uci": [
+"e8g8"
+],
+"cp": 31,
+"mate": null
+},
+{
+"uci": [
+"f6e4"
+],
+"cp": 83,
+"mate": null
+}
+],
+"r1b2rkn/p1p1qppp/1p1p4/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 w - -": [
+{
+"uci": [
+"d1e2"
+],
+"cp": -20,
+"mate": null
+},
+{
+"uci": [
+"h2g2"
+],
+"cp": -46,
+"mate": null
+},
+{
+"uci": [
+"f2f4"
+],
+"cp": -67,
+"mate": null
+}
+],
+"r1b2rkn/p1p1qppp/1p1p4/2nPp3/2P1P3/3BB1P1/P1P2P1P/R2Q1RK1 w - -": [
+{
+"uci": [
+"f2f4"
+],
+"cp": -536,
+"mate": null
+},
+{
+"uci": [
+"g1g2"
+],
+"cp": -551,
+"mate": null
+},
+{
+"uci": [
+"d1e2"
+],
+"cp": -551,
+"mate": null
+}
+],
+"r1bqk2r/pppp1ppp/2n2n2/4N3/1b1PP3/2N5/PPP2PPP/R1BQKB1R b KQkq -": [
+{
+"uci": [
+"f6e4"
+],
+"cp": 18,
+"mate": null
+},
+{
+"uci": [
+"e8g8"
+],
+"cp": 53,
+"mate": null
+},
+{
+"uci": [
+"c6e5"
+],
+"cp": 126,
+"mate": null
+},
+{
+"uci": [
+"d7d6"
+],
+"cp": 162,
+"mate": null
+}
+],
+"r1b3k1/p1p1p1b1/1pnq2pp/3p4/3P1r2/1NPQ1N1P/PP3PP1/2KR3R b - -": [
+{
+"uci": [
+"c8f5"
+],
+"cp": -558,
+"mate": null
+},
+{
+"uci": [
+"a7a5"
+],
+"cp": -522,
+"mate": null
+},
+{
+"uci": [
+"f4f6"
+],
+"cp": -515,
+"mate": null
+}
+],
+"r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - -": [
+{
+"uci": [
+"h5f6"
+],
+"cp": -7,
+"mate": null
+},
+{
+"uci": [
+"f8e8"
+],
+"cp": 55,
+"mate": null
+},
+{
+"uci": [
+"f7f5"
+],
+"cp": 200,
+"mate": null
+}
+],
+"r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R1R2KN1 w - -": [
+{
+"uci": [
+"e4e5"
+],
+"cp": -26,
+"mate": null
+},
+{
+"uci": [
+"f1e1"
+],
+"cp": -170,
+"mate": null
+},
+{
+"uci": [
+"a1b1"
+],
+"cp": -256,
+"mate": null
+}
+],
+"5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w - -": [
+{
+"uci": [
+"e1e7"
+],
+"cp": 415,
+"mate": null
+},
+{
+"uci": [
+"e1e6"
+],
+"cp": 384,
+"mate": null
+},
+{
+"uci": [
+"f1e2"
+],
+"cp": 365,
+"mate": null
+},
+{
+"uci": [
+"f3d3"
+],
+"cp": 261,
+"mate": null
+}
+]
+}
+}

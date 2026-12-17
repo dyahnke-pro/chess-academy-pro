@@ -3,13 +3,14 @@
 // engine rates f4 most of a pawn below the best move, and the board shows his
 // reason: with the f-pawn gone from f2 and the h-pawn already past, nothing can
 // guard g3, the pawn in front of the king.
+import { agreeing } from '../test/agreeingRead';
 import { describe, it, expect } from 'vitest';
 import { tryLines } from './tryLines';
 import { renderTryLine } from './teachingSentence';
 import { DEFAULT_STUDENT_RATING } from './ratingBands';
 
 const said = (fen: string, lines: Array<[number, string[]]>): string[] =>
-  tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null })
+  tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null, confirm: agreeing(lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves }))) })
     .map((t) => renderTryLine(t, 'w', 1)).filter((x): x is string => !!x);
 
 const FEN = 'r1b2rkn/p1p1qppp/1p1p4/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 w - - 1 17';

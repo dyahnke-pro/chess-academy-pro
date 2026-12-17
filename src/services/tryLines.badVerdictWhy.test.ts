@@ -1,5 +1,6 @@
 // A bad try's verdict names the answer and the price, never a bare "the engine
 // prefers X" (David 2026-12-15: "We cannot skip the why").
+import '../test/trySecondReads';
 import { describe, it, expect } from 'vitest';
 import { tryLines } from './tryLines';
 import { renderTryLine } from './teachingSentence';

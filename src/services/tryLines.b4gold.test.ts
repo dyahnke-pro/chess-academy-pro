@@ -2,6 +2,7 @@
 // read on the board it is weighed on, from the bench's stored engine reads
 // (tryLines.b4gold.reads.json — the fan / board reads of those boards), and
 // said as "if …" with the line played out.
+import { agreeing } from '../test/agreeingRead';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { tryLines, type TryLine } from './tryLines';
@@ -11,7 +12,7 @@ import type { WeighRead } from './weighedMoves';
 const FX = JSON.parse(readFileSync('src/services/tryLines.b4gold.reads.json', 'utf8')) as Record<string, { fen: string; reads: WeighRead[] }>;
 function said(id: string, student: 'w' | 'b', played: string | null = null): Array<TryLine & { text: string }> {
   const { fen, reads } = FX[id];
-  return tryLines({ fen, reads, rating: 2000, played }).map((t) => ({ ...t, text: renderTryLine(t, student, 0) }));
+  return tryLines({ fen, reads, rating: 2000, played, confirm: agreeing(reads) }).map((t) => ({ ...t, text: renderTryLine(t, student, 0) }));
 }
 
 describe('his tries on his gold boards', () => {
@@ -27,7 +28,7 @@ describe('his tries on his gold boards', () => {
   it('475QvJRimkI#203: Qxh7 keeps White clearly better beside Qe6 — viable, not a step down', () => {
     const t = said('203', 'w', 'Qe6').find((x) => x.claim.kind === 'verdict' && x.name === 'Qxh7');
     expect(t?.claim).toMatchObject({ band: 'viable' });
-    expect(t?.text).toBe('Qxh7 is a viable alternative to Qe6: a little less, and you stay clearly better.');
+    expect(t?.text).toBe('Qxh7 is a viable alternative to Qe6, about a pawn less, and you stay clearly better.');
   });
   it('6si_sctYAS0#130: …Nd8 guards e6, then c3 comes', () => {
     const t = said('130', 'w').find((x) => x.claim.kind === 'new-guard' && x.name === '…Nd8');

@@ -1,12 +1,13 @@
 // A sound developing move is said with its job (video 4 game 1: …Bf5 is the
 // engine's choice because it develops the bishop off c8).
+import { agreeing } from '../test/agreeingRead';
 import { describe, it, expect } from 'vitest';
 import { tryLines } from './tryLines';
 import { renderTryLine } from './teachingSentence';
 import { DEFAULT_STUDENT_RATING } from './ratingBands';
 
 const said = (fen: string, lines: Array<[number, string[]]>): string[] =>
-  tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null })
+  tryLines({ fen, reads: lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves, earlier: null })), rating: DEFAULT_STUDENT_RATING, played: null, confirm: agreeing(lines.map(([evaluation, moves]) => ({ evaluation, mate: null, moves }))) })
     .map((t) => renderTryLine(t, 'b', 1)).filter((x): x is string => !!x);
 
 const FEN = 'r1b3k1/p1p1p1b1/1pnq2pp/3p4/3P1r2/1NPQ1N1P/PP3PP1/2KR3R b - - 1 14';

@@ -3,6 +3,7 @@
 // good as anything and the game is level; the pawn is safe to take because the
 // knight that guards e4 is pinned. (The fork Qg4 the key used to carry belongs
 // to another board — on this one the engine rates Qg4 a clear step down.)
+import '../test/trySecondReads';
 import { describe, it, expect } from 'vitest';
 import { tryLines } from './tryLines';
 import { renderTryLine } from './teachingSentence';

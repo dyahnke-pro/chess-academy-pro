@@ -1,5 +1,6 @@
 // Mirror build 7, -FRuDd_oXz4 #188: the engine's capture, and why the natural
 // one (taking back on e5) is worse.
+import '../test/trySecondReads';
 import { describe, it, expect } from 'vitest';
 import { tryLines } from './tryLines';
 import { renderTryLine } from './teachingSentence';
