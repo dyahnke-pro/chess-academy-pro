@@ -1193,7 +1193,9 @@ function replyHitsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   // THE PIECE THAT TAKES BACK AND HITS (v6b #344: …Bxd6 Rxd6, the rook on d6
   // goes after b6 along the rank): a piece takes back on the try's square and,
   // from there, newly hits a unit of the mover's it would win.
-  if (r && r.captured && r.piece !== 'p' && r.piece !== 'k' && t.captured && r.to === t.to && !w.boards[2].inCheck()) {
+  // (the piece that took back must stand: a hit the target answers by taking
+  // it, …Bxd6 Qxd6 "hits your queen" with …Qxd6 there, is no hit)
+  if (r && r.captured && r.piece !== 'p' && r.piece !== 'k' && t.captured && r.to === t.to && !w.boards[2].inCheck() && legalSeeGainFor(w.boards[2].fen(), r.to as Square, t.color) <= 0) {
     const piece = hitsFrom(w.boards[2], r.to).find((u) => u.color === t.color && u.piece !== 'k'
       && !w.boards[1].attackers(u.square, r.color).includes(r.from as Square)
       && legalSeeGainFor(w.boards[2].fen(), u.square, r.color) > 0);
@@ -1209,6 +1211,7 @@ function replyGrabHitsRead(w: LineWalk): { claim: TryClaim; at: number } | null 
   const t = w.moves[0]; const r = w.moves[1]; const n = w.moves[2];
   if (!t || !r || !n || !r.captured || r.to === t.to || r.piece === 'k' || n.captured || w.boards[2].inCheck()) return null;
   const mover = t.color;
+  if (legalSeeGainFor(w.boards[2].fen(), r.to as Square, mover) > 0) return null;
   const hit = hitsFrom(w.boards[2], r.to as Square).find((u) => u.color === mover && u.piece !== 'p' && u.piece !== 'k'
     && !w.boards[1].attackers(u.square, r.color).includes(r.from as Square)
     && legalSeeGainFor(w.boards[2].fen(), u.square, r.color) > 0);

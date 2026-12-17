@@ -21,3 +21,4 @@ describe('a piece that takes back and hits', () => {
     expect(t.some((x) => /hits your pawn on b6/.test(x))).toBe(false);
   });
 });
+

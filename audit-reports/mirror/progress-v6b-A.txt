@@ -39,3 +39,4 @@
 6:40 PM #184 probe on the bench read: '[leaves-entry] …Ne6 takes your knight off the guard of d7: Rd7+ comes in there with check, a move that loses material while the knight still guards d7.' | FIXED | tryLines.leavesEntryRead | (as logged)
 6:40 PM #202 probe on the bench read: '[reply-grab-hits] If …Bxd6 Rxb6, the capture on b6 also hits your bishop on c6, and …Rc8 covers it.' (the probe's d20 line plays …Rc8) | FIXED | tryLines.replyGrabHitsRead | (as logged)
 6:40 PM #344 probe on the line board read: '[reply-hits] If …Bxd6, Rxd6 takes back and hits your pawn on b6 as it does.' | FIXED | tryLines.replyHitsRead | (as logged)
+6:56 PM sample check (r8 try reads, all boards): 112 sentences of the new/changed kinds read; gives-hole / reply-hits / reply-grab-hits / leaves-entry lines read true on their boards; added a guard that the taking-back or grabbing piece itself is not lost by the count | - | tryLines | -
