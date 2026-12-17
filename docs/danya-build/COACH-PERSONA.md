@@ -77,6 +77,36 @@ walked past.
 - **The record drives it:** what they keep missing gets taught more and comes back in later games; what they have
   proven goes quiet; a new player gets everything (absent is not mastered).
 
+## 6b. Memory — the persona reads and writes the student's record (David 2026-12-17)
+The coach is one coach across games: everything the persona does reads the record, and everything the student does
+answers into it. The record STEERS; it is never read back to them ("you've missed this before" stays deleted,
+David 2026-10-28).
+
+**What it remembers** (all existing stores — no second memory): each skill's hold rate over the last 20 times posed
+(the heat map: grey / red / amber / green); the KIND of each mistake (didn't check / didn't know / miscalculated /
+wrong order) on the miss row; the patterns owed from a miss (`OwedPattern`, carried to the next game); how far up the
+ladder each miss went before it was found; the processes it praised (held evidence); the student's own answers in
+Review.
+
+**How each behaviour uses it:**
+- **The why** — full reason on grey/red, the point only on amber, silent on green (the fade).
+- **The ladder** — a red concept gets the where-to-look cue sooner; the cue comes unasked after two misses of the same
+  kind in a game, or when the record shows that kind red across games.
+- **The kind of mistake** — the kind that repeats across games chooses the habit line and the question before the move.
+- **The question before the move** — only while the threat-check record is grey or red; it fades as it turns green.
+- **Praise** — praises the process when the student holds a skill that is still red/grey/amber (the moment that is
+  growth); a proven green skill is not praised every time.
+- **Chances come back** — a missed pattern is owed and set up again next game until found unaided (existing focus rule).
+- **Review** — asks first about the game's biggest slip, of the kind the record shows most.
+
+**What it writes:** every ladder outcome goes to the record with its weight — found unaided = held; found after the cue
+or a Try again = prompted (counts neither way, the existing symmetric rule); the answer shown = a miss. The mistake kind
+is stored on the miss; a praised process is stored as held evidence. Nothing new is kept outside the existing stores.
+
+**Research:** adaptive tutors model each skill from the student's answers and pick the next help from it (knowledge
+tracing, Corbett & Anderson 1995); spaced, repeated retrieval of the same pattern beats one exposure (Roediger &
+Karpicke 2006; Cepeda et al. 2006); help that fades with proven skill (expertise reversal, Kalyuga 2003).
+
 ## 7. How it asks
 - **Ask before telling, where it helps:** "What did their bishop just start doing?" — then the answer.
 - **In Review, the student goes first** (where did the game turn? what was your plan?) before the coach shows it —
