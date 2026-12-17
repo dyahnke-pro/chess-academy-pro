@@ -95,6 +95,16 @@ function reach(c: Chess, from: Square, to: Square, type: PieceSymbol, guard: Col
   return null;
 }
 
+/** Is the square within two steps of `side`'s king? */
+function kingNear(c: Chess, s: Square, side: Color): boolean {
+  for (const row of c.board()) for (const p of row) {
+    if (p && p.type === 'k' && p.color === side) {
+      return Math.max(Math.abs(p.square.charCodeAt(0) - s.charCodeAt(0)), Math.abs(Number(p.square[1]) - Number(s[1]))) <= 2;
+    }
+  }
+  return false;
+}
+
 /** The pawn move's hole that their minor pieces cannot reach soon, or null. */
 export function inaccessibleHole(fenBefore: string, san: string, student: Color): InaccessibleHole | null {
   let before: Chess; let after: Chess;
@@ -107,8 +117,9 @@ export function inaccessibleHole(fenBefore: string, san: string, student: Color)
   const f = m.from.charCodeAt(0) - 97;
   // Every hole the push leaves, central (c- to f-file) first. A rim hole (the
   // a-, b-, g- or h-file) is never the lesson alone; it is named only beside a
-  // central one the same push leaves, so "the pawn move is not weakening" is
-  // said of all of it (g3 with the g-pawn gone leaves f3 AND h3).
+  // central one the same push leaves, and only within two squares of the
+  // mover's own king, so "the pawn move is not weakening" is said of the
+  // squares round the king too (g3 with the king on g1 leaves f3 AND h3).
   const central: { hole: Square; best: number | null }[] = [];
   const rim: { hole: Square; best: number | null }[] = [];
   let minors = 0;
@@ -137,7 +148,9 @@ export function inaccessibleHole(fenBefore: string, san: string, student: Color)
       }
       // A hole they reach soon is a real weakness, never called harmless.
       if (best !== null && best < INACCESSIBLE_MOVES) continue;
-      ('cdef'.includes(hole[0]) ? central : rim).push({ hole, best });
+      if ('cdef'.includes(hole[0])) central.push({ hole, best });
+      // A rim hole matters only next to the mover's own king (h3 beside a king on g1).
+      else if (kingNear(after, hole, me)) rim.push({ hole, best });
     }
   }
   if (!central.length) return null;

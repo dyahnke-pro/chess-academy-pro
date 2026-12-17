@@ -49,3 +49,10 @@ describe('inaccessibleHole: the rim hole beside the central one', () => {
     expect(r?.holes ?? []).not.toContain('h3');
   });
 });
+
+describe('inaccessibleHole: a rim hole far from the king is left out', () => {
+  it('b6 with the king on g8: only c6 is named, not a6', () => {
+    const r = inaccessibleHole('r1bq1rk1/ppp2ppp/3p1nn1/3Pp3/2P1P3/3B1N1P/P1P2PP1/R1BQ1RK1 b - - 0 10', 'b6', 'w');
+    expect(r?.holes).toEqual(['c6']);
+  });
+});

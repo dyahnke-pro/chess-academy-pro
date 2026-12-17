@@ -355,6 +355,10 @@ export type TryClaim =
    *  away (past the mover's centre line, no pawn of the other side can ever hit it), another unit of the
    *  mover's covers it already, and a piece of the other side contests it. */
   | { kind: 'outpost-guard-on'; piece: TryUnit; square: Square; knight: TryUnit }
+  /** The try puts a piece on a line in front of its own queen or king, with an enemy rook, bishop or queen
+   *  looking down that line through one piece of its own side only: once that piece moves, the slider hits
+   *  the try's piece with the queen (or king) behind it. */
+  | { kind: 'xray-front'; piece: TryUnit; behind: TryUnit; blocker: TryUnit; slider: TryUnit; line: 'file' | 'rank' | 'diagonal' }
   /** ROOM FOR A FIANCHETTO (358seoKegqA #65/#66): the try is the knight's pawn one square up from home (b3/g3,
    *  …b6/…g6) with the bishop of that wing still on its home square, so the bishop can now step to the
    *  fianchetto square `square` on the long diagonal, which no pawn blunts within three squares; read only on
@@ -2271,6 +2275,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'knight-jobs': return [c.guards.square, c.other, c.to, c.pawn.square];
     case 'outpost-watch-off': return [c.piece.square, c.square, c.knight.square];
     case 'outpost-guard-on': return [c.piece.square, c.square, c.knight.square];
+    case 'xray-front': return [c.piece.square, c.behind.square, c.blocker.square, c.slider.square];
     case 'fianchetto-room': return [c.bishop.square, c.square];
     case 'outpost-rival-gone': return [c.bishop.square, c.square, c.knight.square];
     case 'leaves-guard': return [c.left.square, c.from];
@@ -2602,7 +2607,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), runsThroughRead(w, seatCp(read, mover)), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), outpostWatchOffRead(w), outpostGuardOnRead(w), outpostRivalGoneRead(w), cost < 60 ? fianchettoRoomRead(w) : null, cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), runsThroughRead(w, seatCp(read, mover)), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), outpostWatchOffRead(w), outpostGuardOnRead(w), xrayFrontRead(w), outpostRivalGoneRead(w), cost < 60 ? fianchettoRoomRead(w) : null, cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     // MATERIAL THE ENGINE DOES NOT BEAR OUT IS NOT WON (mirror 1671V8LrEwk #70/#71, ply 14): two pawns' worth or
@@ -2959,6 +2964,50 @@ function outpostGuardOnRead(w: LineWalk): { claim: TryClaim; at: number } | null
     const land = asTurn(b1, mover);
     if (!land || !play(land, `${x.from}${x.to}`) || legalSeeGainFor(land.fen(), sq, them) > 0) continue;
     return { claim: { kind: 'outpost-guard-on', piece: { piece: t.piece, square: t.from as Square, color: mover }, square: sq, knight: { piece: 'n', square: x.from as Square, color: mover } }, at: 0 };
+  }
+  return null;
+}
+
+/** `xray-front`: see the claim. Geometry on the board after the try, chess.js only. */
+function xrayFrontRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const b1 = w.boards[1];
+  if (!t || !b1 || t.piece === 'p' || t.piece === 'k' || t.piece === 'q' || t.captured || b1.isCheck()) return null;
+  const mover = t.color; const them = other(mover);
+  const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+  const at = (f: number, r: number): Square | null => (f >= 0 && f < 8 && r >= 1 && r <= 8 ? (`${String.fromCharCode(97 + f)}${r}` as Square) : null);
+  const f0 = t.to.charCodeAt(0) - 97; const r0 = Number(t.to[1]);
+  const firstUnit = (df: number, dr: number, f: number, r: number): Square | null => {
+    for (let k = 1; k < 8; k += 1) { const s = at(f + df * k, r + dr * k); if (!s) return null; if (b1.get(s)) return s; }
+    return null;
+  };
+  for (const [df, dr] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+    const diag = df !== 0 && dr !== 0;
+    // behind the piece: its own queen or king
+    const back = firstUnit(-df, -dr, f0, r0);
+    const bp = back ? b1.get(back) : null;
+    if (!back || !bp || bp.color !== mover || (bp.type !== 'q' && bp.type !== 'k')) continue;
+    // in front: one piece of theirs (not a pawn, not the king), then their slider on that line
+    const block = firstUnit(df, dr, f0, r0);
+    const xp = block ? b1.get(block) : null;
+    if (!block || !xp || xp.color !== them || xp.type === 'p' || xp.type === 'k') continue;
+    const slider = firstUnit(df, dr, block.charCodeAt(0) - 97, Number(block[1]));
+    const sp = slider ? b1.get(slider) : null;
+    if (!slider || !sp || sp.color !== them) continue;
+    if (!(sp.type === 'q' || (diag ? sp.type === 'b' : sp.type === 'r'))) continue;
+    // the slider must be worth less than what stands behind, or the line is no threat to it
+    if (VALUE[sp.type] >= VALUE[bp.type] && bp.type !== 'k') continue;
+    // the blocker can step off the line (a move of theirs that leaves it)
+    const steps = b1.moves({ square: block, verbose: true }).filter((m) => {
+      const mf = m.to.charCodeAt(0) - 97 - f0; const mr = Number(m.to[1]) - r0;
+      return !(mf * dr === mr * df && Math.sign(mf) * Math.sign(df) >= 0 && Math.sign(mr) * Math.sign(dr) >= 0);
+    });
+    if (!steps.length) continue;
+    // the line was not there before: the piece came onto it with this move
+    const ff = t.from.charCodeAt(0) - 97 - f0; const fr = Number(t.from[1]) - r0;
+    if (ff * dr === fr * df) continue;
+    const line = df === 0 ? 'file' : dr === 0 ? 'rank' : 'diagonal';
+    const u = (sq: Square, p: { type: PieceSymbol; color: Color }): TryUnit => ({ piece: p.type, square: sq, color: p.color });
+    return { claim: { kind: 'xray-front', piece: u(t.to as Square, { type: t.piece, color: mover }), behind: u(back, bp), blocker: u(block, xp), slider: u(slider, sp), line }, at: 0 };
   }
   return null;
 }
