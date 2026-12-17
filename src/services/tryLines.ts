@@ -3273,8 +3273,13 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
           if (srt[0]?.moves[0] !== uciOf(m)) return -1;
           return srt.length > 1 && srt[1].mate === null ? seatCp(srt[0], mover) - seatCp(srt[1], mover) : null;
         };
-        const leads = [leadOn(ranked), ...seconds.filter((x) => !!readIn(x, uciOf(m))).map((x) => leadOn(x.lines))];
-        if (leads.some((x) => x !== null && x < CLOSE_CP)) near = legal.get(ranked[1].moves[0]) ?? null;
+        // every read must put it first; the deciding read (the deepest, as the price rule reads) must give it a
+        // quarter-pawn lead — so the choice and the other tries' prices never contradict each other
+        const holding = seconds.filter((x) => !!readIn(x, uciOf(m)));
+        const firstOn = [leadOn(ranked), ...holding.map((x) => leadOn(x.lines))];
+        const deepest = holding.length ? Math.max(...holding.map((x) => x.depth)) : -1;
+        const deciding = firstDepth > deepest || holding.length === 0 ? [leadOn(ranked)] : holding.filter((x) => x.depth === deepest).map((x) => leadOn(x.lines));
+        if (firstOn.some((x) => x === -1) || deciding.some((x) => x !== null && x < CLOSE_CP)) near = legal.get(ranked[1].moves[0]) ?? null;
       }
       push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), ...(!isBest && best.mate !== null && seatCp(best, mover) > 0 ? { bestMate: Math.abs(best.mate) } : {}), tiedWith: rival ? dotted(rival.san, mover) : null, ...(near ? { near: dotted(near.san, mover) } : {}), develops: !m.captured && (m.piece === 'n' || m.piece === 'b') && isOnHomeSquare(m.piece, m.color, m.from) ? { piece: m.piece, color: m.color, square: m.to } : null }, null, 0, read);
       // A SOUND MOVE THAT ACCEPTS A WEAKNESS (6si_sctYAS0#110, "…f6 holds with exact play,
