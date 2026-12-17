@@ -4744,6 +4744,13 @@ export function renderBackingGone(x: import('./actNow').BackingGone, name: strin
   return `${openSentence(name)} takes ${own} ${P(x.unit.piece)} off ${x.unit.from}, and ${tryName} needed it there to take back after ${captureName}, so now ${tryName} would just drop the ${P(x.active.piece)}.`;
 }
 
+/** THE FILE KEPT OPEN FOR THE ROOK (`fileKeptOpen`): `name` / `blockerName`
+ *  / `rookName` as said (dotted for Black); `mine`: the mover is the student. */
+export function renderFileKeptOpen(x: import('./fileKeptOpen').FileKeptOpen, name: string, blockerName: string, rookName: string, mine: boolean): string {
+  const other = mine ? 'their' : 'your';
+  return `${openSentence(name)} keeps the ${x.file}-file open: ${blockerName}, which the engine rates about the same, would stand in the way of ${rookName} against ${other} pawn on ${x.pawn}.`;
+}
+
 // ───────────── BOARD JUDGEMENTS (`boardJudgements`): development and time,
 // passivity, a healthy structure, a safe king, a threat the engine proves
 // decisive, pressure on a wing. Each computer read is data; these write it.

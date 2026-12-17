@@ -838,6 +838,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       for (const f of readBoardAll('forkDetour', { fen: i.fenBefore, student, reads: weighReads })) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'route', weight: 50 });
       }
+      // THE FILE KEPT OPEN FOR THE ROOK (`fileKeptOpen`, bot B video 6).
+      push(readBoardAll('fileKeptOpen', { words, reads: weighReads }), 'moveGains');
       // ACT AT ONCE (`actNow`, bot B video 6): the one active move on the board,
       // and the move played that took its backing away.
       if (i.reads) for (const f of readBoardAll('actNow', { words, student, before: i.reads.before, after: i.reads.after })) {

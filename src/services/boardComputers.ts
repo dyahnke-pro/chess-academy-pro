@@ -388,6 +388,8 @@ import { boardJudgements } from './boardJudgements';
 import { renderLeverBeforeGuard } from './teachingSentence';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
+import { fileKeptOpen, fileKeptOpenSquares } from './fileKeptOpen';
+import { renderFileKeptOpen } from './teachingSentence';
 import { onlyActiveMove, backingGone, activeSquares } from './actNow';
 import { renderOnlyActive, renderBackingGone } from './teachingSentence';
 import { forkDetours, forkDetourSquares } from './forkDetour';
@@ -1417,6 +1419,8 @@ export interface BoardContexts {
    *  that came first. `lines`: what follows the move (SAN, the reply first);
    *  `reads`: the engine's reads around it, or null. Both seats. */
   purposeIdeas: { words: MoveWords; student: Color; lines: ReadonlyArray<readonly string[]>; reads: IntentReads | null };
+  /** THE FILE KEPT OPEN FOR THE ROOK (`fileKeptOpen`): the piece goes elsewhere, leaving the rook's file clear. */
+  fileKeptOpen: { words: MoveWords; reads: readonly WeighRead[] | null };
   /** ACT AT ONCE (`actNow`): the one active move, and the move that took its backing away. */
   actNow: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
   /** THE WAY ROUND A FORK (`forkDetour`): the piece goes the long way because the direct square loses to a forking pawn push. */
@@ -8532,6 +8536,23 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'actNow',
     kind: 'judgement',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  fileKeptOpen: {
+    // THE FILE KEPT OPEN FOR THE ROOK (bot B, video 6 #183): …Nd7, not
+    // …Nh7, keeps the h-file clear for …Rh8 against the pawn on h3.
+    read: ({ words: w, reads }, fact) => safe(() => {
+      const x = fileKeptOpen(w.fenBefore, w.san, reads);
+      if (!x) return null;
+      const mover = sideToMove(w.fenBefore);
+      const mine = w.moverIsStudent !== false;
+      const name = mine && w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(x.san, mover);
+      const f = moveIdeaFact(fact, w, { kind: 'point', idea: 'file', weight: 46, text: renderFileKeptOpen(x, name, dotted(x.blocker.san, mover), dotted(x.rook.san, mover), mine), squares: fileKeptOpenSquares(x), extraClaims: [`file-kept-open:${x.file}:${x.pawn}`] });
+      return f ? [f] : null;
+    }),
+    computer: 'fileKeptOpen',
+    kind: 'point',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },
