@@ -16,6 +16,8 @@ import { detectSlip, slipSeverityLabel, type SlipInput, type SlipResult } from '
 import { detectTactics } from './tacticsDetector';
 import { buildReviewMoveTeaching } from './reviewMoveTeaching';
 import { errorCallFor, NO_SECOND_READ } from './inaccuracyCall';
+import { correctionWhy, reviewCorrectionText } from './whyUnit';
+import { MISTAKE_KIND_LINE, mistakeKind } from './mistakeLadder';
 import { correctionHabit } from './methodBeat';
 import {
   classifyMisconception,
@@ -157,6 +159,18 @@ export function buildSlipReveal(args: {
     }
   } catch { /* the playable prefix */ }
   const quality = slipSeverityLabel(args.cpLoss);
+  // THE WHY UNIT LEADS (one coach, PLAN-WHY-DECIDER fix P): the same unit
+  // Learn and Review use — the move, what it allowed, the better move named
+  // (the move is past), proved on the line — then the mistake kind and its
+  // habit. The error computer below speaks when the board proves no unit.
+  if (quality && args.bestSan) {
+    const w = correctionWhy({ fenBefore: args.fenBefore, playedSan: args.playedSan, bestSan: args.bestSan, replyLineUci: args.replyPvUci ?? [], bestLineUci, namedSquares: [], computedCause: null });
+    if (w.unit) {
+      const kind = mistakeKind({ fenBefore: args.fenBefore, playedSan: args.playedSan, bestSan: args.bestSan, bestLineUci, replyLineUci: args.replyPvUci ?? [], candidateUci: [], causeKind: w.unit.cause.direction === 'loss' ? (w.unit.cause.kind === 'mate' ? 'allowed-mate' : 'allowed-capture') : 'missed-win' });
+      const habit = correctionHabit({ bestSan: args.bestSan, cpLossCp: args.cpLoss, ignoredThreat: false, slip: null, allowed: w.unit.cause.direction === 'loss', habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []) });
+      return `${reviewCorrectionText(w, quality)} ${MISTAKE_KIND_LINE[kind]} ${habit?.text ?? ''}`.trim();
+    }
+  }
   const call = quality ? errorCallFor({
     secondReads: NO_SECOND_READ,
     fenBefore: args.fenBefore, playedSan: args.playedSan, moverColor: moverFull,
