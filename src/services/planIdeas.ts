@@ -38,6 +38,8 @@ import { Chess, type Color, type Move, type Square } from 'chess.js';
 import { rawFiring } from './firingSwitch';
 import { withMover } from '../utils/sideToMove';
 import { type EngineLine, lineScore, playLine, sortedLines } from './engineLineRead';
+import { expectedScore } from './winChance';
+import { SAME_CHOICE_ES } from './evalWords';
 import { pawnHook } from './moveInsight';
 import { openingAtPosition, openingPositionsLoaded } from './openingPositions';
 import type { IdeaKind } from './ideaKind';
@@ -104,7 +106,9 @@ export type PlanIdea =
   | { kind: 'develop-lag'; side: Color; home: string[]; rooksApart: boolean; kingHome: boolean; lead: number }
   | { kind: 'ending-plan'; side: Color; king: string | null; rooks: Array<{ move: string; file: string; open: boolean }>; pieceUp?: 'n' | 'b' | 'r' | 'piece' }
   | { kind: 'regain-later'; side: Color; pawn: string; capture: string; hit: number; guarded: number; prep: string[] }
-  | { kind: 'practical-move'; side: Color; move: string; does: StepDoes[]; then: PlanStep | null; best: string; costCp: number }
+  // `bestNamed`: the read before the move singles out `best` — no other move
+  // of it sits inside one expected score of the top (danya v5b-3 F-ply29).
+  | { kind: 'practical-move'; side: Color; move: string; does: StepDoes[]; then: PlanStep | null; best: string; bestNamed: boolean; costCp: number }
   | { kind: 'best-retreat'; side: Color; move: string; piece: string; from: string; next: string | null; nextCost: number | null }
   | { kind: 'develop-race'; side: Color; need: number; theirNeed: number; strike: string; does: StepDoes[] }
   | { kind: 'split-majorities'; side: Color; wing: 'queenside' | 'centre'; count: number; against: number; theirCount: number; theirAgainst: number }
@@ -2154,7 +2158,13 @@ function practicalMove(prior: { fenBefore: string; san: string }, fen: string, l
     if (then) break;
   }
   if (does.length === 0 && !then) return null;
-  return { kind: 'practical-move', side, move: prior.san, does, then, best: best.san, costCp: cost };
+  // WHICH MOVE THE ENGINE PREFERS IS SAID ONLY WHEN ITS READ RESOLVES IT: a
+  // second move of the read before the move inside one expected score of the
+  // top means a deeper read may rank them the other way (358seoKegqA: Ne4 and
+  // Ne5 three centipawns apart at depth 12, Bd3 the engine's move at 18).
+  const topEs = expectedScore(lineScore(pls[0], side));
+  const bestNamed = !pls.slice(1).some((l) => (l.moves[0] ?? '').slice(0, 4) !== `${m.from}${m.to}` && topEs - expectedScore(lineScore(l, side)) < SAME_CHOICE_ES);
+  return { kind: 'practical-move', side, move: prior.san, does, then, best: best.san, bestNamed, costCp: cost };
 }
 
 // ── best-retreat ───────────────────────────────────────────────────────────

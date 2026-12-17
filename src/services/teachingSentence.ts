@@ -3309,6 +3309,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       const what = [...(w(p.does).length ? [`${p.move} ${andList(w(p.does))}`] : [p.move]), ...(p.then && w(p.then.does).length ? [`then ${p.then.move} ${andList(w(p.then.does))}`] : [])].join(', ');
       if (p.costCp < 15) return `${openSentence(what)}: as good as the engine's ${p.best}.`;
       const price = p.costCp < 30 ? 'a little better' : 'about half a pawn better';
+      if (!p.bestNamed) return `${openSentence(what)}: a fair plan. The engine has a move ${price}.`;
       return `${openSentence(what)}: a fair plan. The engine prefers ${p.best}, ${price}.`;
     }
     case 'keep-pressure':
