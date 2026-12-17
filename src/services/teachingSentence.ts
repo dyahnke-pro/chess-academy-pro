@@ -4751,6 +4751,16 @@ export function renderFileKeptOpen(x: import('./fileKeptOpen').FileKeptOpen, nam
   return `${openSentence(name)} keeps the ${x.file}-file open: ${blockerName}, which the engine rates about the same, would stand in the way of ${rookName} against ${other} pawn on ${x.pawn}.`;
 }
 
+/** THE ROUTE TO PILE ON (`routePileOn`): `name` as said; `mine`: the mover is the student. */
+export function renderRoutePileOn(x: import('./routePileOn').RoutePileOn, name: string, mine: boolean): string {
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const own = mine ? 'your' : 'their';
+  const other = mine ? 'their' : 'your';
+  const partner = x.partner.sameNow ? `${own} ${P(x.partner.piece)} on ${x.partner.square}` : `${own} ${P(x.partner.piece)}`;
+  const unit = x.target.piece === 'p' ? 'pawn' : P(x.target.piece);
+  return `${openSentence(name)} is on its way to ${x.to}, where ${own} ${P(x.piece)} joins ${partner} against ${other} ${unit} on ${x.target.square}.`;
+}
+
 // ───────────── BOARD JUDGEMENTS (`boardJudgements`): development and time,
 // passivity, a healthy structure, a safe king, a threat the engine proves
 // decisive, pressure on a wing. Each computer read is data; these write it.

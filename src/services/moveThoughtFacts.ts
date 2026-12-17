@@ -692,6 +692,9 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // THE KICK THAT CAN WAIT (`kickWaits`, bot B video 6): the move first, the
   // pawn kick next, both orders about the same by the engine.
   push(readBoardAll('kickWaits', { words, reads: i.reads }), 'moveOrder');
+  // THE ROUTE TO PILE ON (`routePileOn`, bot B video 6): the piece's next
+  // square in the engine's line adds a second attacker on a unit of theirs.
+  if (i.reads?.after[0]) push(readBoardAll('routePileOn', { words, line: i.reads.after[0].moves }), 'pieceRoute');
 
   // NOT YET — FIRST THIS (his "I didn't take on h4 right away; Be5 first"):
   // the one in-between detector, said about the move just played. Both seats.

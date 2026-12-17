@@ -388,6 +388,8 @@ import { boardJudgements } from './boardJudgements';
 import { renderLeverBeforeGuard } from './teachingSentence';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
+import { routePileOn, routePileOnSquares } from './routePileOn';
+import { renderRoutePileOn } from './teachingSentence';
 import { fileKeptOpen, fileKeptOpenSquares } from './fileKeptOpen';
 import { renderFileKeptOpen } from './teachingSentence';
 import { onlyActiveMove, backingGone, activeSquares } from './actNow';
@@ -1419,6 +1421,8 @@ export interface BoardContexts {
    *  that came first. `lines`: what follows the move (SAN, the reply first);
    *  `reads`: the engine's reads around it, or null. Both seats. */
   purposeIdeas: { words: MoveWords; student: Color; lines: ReadonlyArray<readonly string[]>; reads: IntentReads | null };
+  /** THE ROUTE TO PILE ON (`routePileOn`): the piece's next square in the line adds a second attacker. */
+  routePileOn: { words: MoveWords; line: readonly string[] };
   /** THE FILE KEPT OPEN FOR THE ROOK (`fileKeptOpen`): the piece goes elsewhere, leaving the rook's file clear. */
   fileKeptOpen: { words: MoveWords; reads: readonly WeighRead[] | null };
   /** ACT AT ONCE (`actNow`): the one active move, and the move that took its backing away. */
@@ -8552,6 +8556,23 @@ export const BOARD_COMPUTERS = {
       return f ? [f] : null;
     }),
     computer: 'fileKeptOpen',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  routePileOn: {
+    // THE ROUTE TO PILE ON (bot B, video 6 #168, the engine-true version of
+    // the mating-net read): …Nd7 on to f6, a second attacker on e4.
+    read: ({ words: w, line }, fact) => safe(() => {
+      const x = routePileOn(w.fenBefore, w.san, line);
+      if (!x) return null;
+      const mover = sideToMove(w.fenBefore);
+      const mine = w.moverIsStudent !== false;
+      const name = mine && w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(x.san, mover);
+      const f = moveIdeaFact(fact, w, { kind: 'point', idea: 'route', weight: 48, text: renderRoutePileOn(x, name, mine), squares: routePileOnSquares(x), extraClaims: [`route-pile:${x.to}:${x.target.square}`] });
+      return f ? [f] : null;
+    }),
+    computer: 'routePileOn',
     kind: 'point',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
