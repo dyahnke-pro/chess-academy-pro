@@ -456,12 +456,15 @@ export function cueUnasked(previousKinds: readonly MistakeKind[], kind: MistakeK
 }
 
 /** HOW A CLIMB ENDED, as the record weighs it (COACH-PERSONA §6b, the existing
- *  symmetric rule): found with no help = held; found after a Hint tap, the cue
- *  unasked, or the coach's Try again = prompted (counts neither way); the
- *  answer shown (Show me) or a second miss at the same decision = a miss. */
+ *  symmetric rule). A ladder exists only after a correction, and being told the
+ *  move was wrong is itself help: ANY find on it is prompted (counts neither
+ *  way), whether or not a Hint, the cue or Try again came too. Only an unaided
+ *  find with no correction is held — the per-move scoring already credits a
+ *  first move that was right. The answer shown (Show me) or a second miss at the
+ *  same decision = a miss. */
 export type LadderEnd = 'found' | 'shown' | 'second-miss';
 export interface LadderOutcome { outcome: 'held' | 'broken'; prompted: boolean }
-export function ladderOutcome(end: LadderEnd, climbed: number, tryAgain: boolean): LadderOutcome {
+export function ladderOutcome(end: LadderEnd): LadderOutcome {
   if (end !== 'found') return { outcome: 'broken', prompted: false };
-  return { outcome: 'held', prompted: climbed > 1 || tryAgain };
+  return { outcome: 'held', prompted: true };
 }

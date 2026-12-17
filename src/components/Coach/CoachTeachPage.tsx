@@ -970,13 +970,13 @@ function logReasonSource(fenBefore: string, playedSan: string, said: string, bes
  *  the ladder the Hint button climbs. A second miss at the same decision (a
  *  retry from the looked-back board that is a mistake again) is answered with
  *  rung 5 — the answer and its line — said with the move. Returns that text. */
-type LadderHeld = { ladder: MistakeLadder; climbed: number; boards: string[]; tryAgain: boolean };
+type LadderHeld = { ladder: MistakeLadder; climbed: number; boards: string[] };
 type LadderGame = { gameId: string | null; kinds: MistakeKind[]; tags: string[] };
 
 /** A CLIMB'S END ON THE RECORD (COACH-PERSONA §6b): one lane row on the
  *  ladder's concept, weighed by `ladderOutcome`. Never said to the student. */
 function recordLadderEnd(held: LadderHeld, end: LadderEnd, playedSan: string, gameId: string | null): void {
-  const w = ladderOutcome(end, held.climbed, held.tryAgain);
+  const w = ladderOutcome(end);
   const seat = held.ladder.fenBefore.split(' ')[1] === 'b' ? 'black' as const : 'white' as const;
   const args = ladderEvidenceArgs({ tag: held.ladder.tag, fenBefore: held.ladder.fenBefore, playedSan, studentSeat: seat, outcome: w.outcome, prompted: w.prompted, mistakeKind: held.ladder.kind, sourceGameId: gameId });
   if (args) void recordLaneEvidence(args);
@@ -1017,7 +1017,7 @@ function holdLadder(
   if (retry && prev) {
     recordLadderEnd(prev, 'second-miss', move.san, gameId);
     const answer = prev.ladder.rungs.find((x) => x.rung === 5) ?? null;
-    ref.current = { ladder, climbed: 5, boards, tryAgain: false };
+    ref.current = { ladder, climbed: 5, boards };
     return answer?.text ?? null;
   }
   if (kinds.current.gameId !== gameId) kinds.current = { gameId, kinds: [], tags: [] };
@@ -1031,7 +1031,7 @@ function holdLadder(
   kinds.current.kinds.push(ladder.kind);
   if (tag) kinds.current.tags.push(tag);
   const cue = unasked ? ladder.rungs.find((x) => x.rung === 3) ?? null : null;
-  ref.current = { ladder, climbed: cue ? 3 : 1, boards, tryAgain: false };
+  ref.current = { ladder, climbed: cue ? 3 : 1, boards };
   if (cue) setShowMe(true);
   return cue?.text ?? null;
 }
@@ -15511,7 +15511,7 @@ export function CoachTeachPage({ mode }: {
         {/* THE MISSION (WO-MISSIONS-01): its name and progress, and on a miss
             the rewind — Try again first, Play on beside it. */}
         {!walkthrough.isActive && (
-          !bossGameOn && <MissionBanner view={mission.view} onTryAgain={() => { if (ladderRef.current) ladderRef.current.tryAgain = true; mission.tryAgain(); }} onPlayOn={mission.playOn} />
+          !bossGameOn && <MissionBanner view={mission.view} onTryAgain={mission.tryAgain} onPlayOn={mission.playOn} />
         )}
         {/* THE CAMPAIGN UI (Lane C): this game's missions before it starts, a
             new idea's briefing, and the recap when it ends. */}
@@ -15579,7 +15579,7 @@ export function CoachTeachPage({ mode }: {
         <div className="relative px-2 pb-1">
           {/* THE FOCUS REWIND lies over this row on a miss (`FocusBanner`):
               a row of its own resized the board every time it came and went. */}
-          {!walkthrough.isActive && <FocusBanner view={focus.view} onTryAgain={() => { if (ladderRef.current) ladderRef.current.tryAgain = true; focus.tryAgain(); }} onPlayOn={focus.playOn} onShowMe={focus.showMe} />}
+          {!walkthrough.isActive && <FocusBanner view={focus.view} onTryAgain={focus.tryAgain} onPlayOn={focus.playOn} onShowMe={focus.showMe} />}
           <PlayerInfoBar
             name={activeProfile?.name ?? 'You'}
             rating={activeProfile?.currentRating ?? undefined}

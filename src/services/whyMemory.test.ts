@@ -72,13 +72,11 @@ describe('a cause another computer proved is named by its piece', () => {
 
 describe('the ladder writes to the record (§6b)', () => {
   beforeEach(async () => { db.close(); await db.delete(); await db.open(); });
-  it('found unaided = held; found after Hint, the cue or Try again = prompted; Show me or a second miss = a miss', () => {
-    expect(ladderOutcome('found', 1, false)).toEqual({ outcome: 'held', prompted: false });
-    expect(ladderOutcome('found', 2, false)).toEqual({ outcome: 'held', prompted: true });
-    expect(ladderOutcome('found', 3, false)).toEqual({ outcome: 'held', prompted: true });
-    expect(ladderOutcome('found', 1, true)).toEqual({ outcome: 'held', prompted: true });
-    expect(ladderOutcome('shown', 5, false)).toEqual({ outcome: 'broken', prompted: false });
-    expect(ladderOutcome('second-miss', 1, false)).toEqual({ outcome: 'broken', prompted: false });
+  it('any find after a correction is prompted (being told it was wrong is help); Show me or a second miss = a miss', () => {
+    // A find with no rung climbed past the correction itself is still prompted.
+    expect(ladderOutcome('found')).toEqual({ outcome: 'held', prompted: true });
+    expect(ladderOutcome('shown')).toEqual({ outcome: 'broken', prompted: false });
+    expect(ladderOutcome('second-miss')).toEqual({ outcome: 'broken', prompted: false });
   });
   it('the ladder carries its concept, and a miss row carries the KIND of mistake', async () => {
     const l = learnMistakeTurn(SCANDI).ladder!;
