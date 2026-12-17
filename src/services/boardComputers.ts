@@ -388,6 +388,8 @@ import { boardJudgements } from './boardJudgements';
 import { renderLeverBeforeGuard } from './teachingSentence';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
+import { onlyActiveMove, backingGone, activeSquares } from './actNow';
+import { renderOnlyActive, renderBackingGone } from './teachingSentence';
 import { forkDetours, forkDetourSquares } from './forkDetour';
 import { renderForkDetour } from './teachingSentence';
 import { kickWaits, kickWaitsSquares } from './kickWaits';
@@ -1415,6 +1417,8 @@ export interface BoardContexts {
    *  that came first. `lines`: what follows the move (SAN, the reply first);
    *  `reads`: the engine's reads around it, or null. Both seats. */
   purposeIdeas: { words: MoveWords; student: Color; lines: ReadonlyArray<readonly string[]>; reads: IntentReads | null };
+  /** ACT AT ONCE (`actNow`): the one active move, and the move that took its backing away. */
+  actNow: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
   /** THE WAY ROUND A FORK (`forkDetour`): the piece goes the long way because the direct square loses to a forking pawn push. */
   forkDetour: { fen: string; student: Color; reads: readonly WeighRead[] | null };
   /** THE KICK THAT CAN WAIT (`kickWaits`): the move first, the pawn kick after, both orders about the same. */
@@ -8498,6 +8502,36 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'forkDetour',
     kind: 'refuted',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  actNow: {
+    // ACT AT ONCE (bot B, video 6 #339 #341 #342 #343 #350): the one active
+    // move on the board, and the move that took its backing away.
+    read: ({ words: w, student, before, after }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const mover = sideToMove(w.fenBefore);
+      const them: Color = mover === 'w' ? 'b' : 'w';
+      const only = onlyActiveMove(w.fenBefore, before);
+      if (only) {
+        const mine = mover === student;
+        const text = renderOnlyActive(only, dotted(only.san, mover), mine);
+        const squares = activeSquares(only);
+        out.push(fact({ key: `only|${only.uci}`, claims: [`only-active:${only.uci}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares,
+          stakes: costStakes(only.gapCp), seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: w.fenBefore }));
+      }
+      const gone = backingGone(w.fenBefore, w.san, before, after);
+      if (gone) {
+        const mine = w.moverIsStudent !== false;
+        const name = mine && !w.namesPlayedMove ? 'Your move' : dotted(gone.san, mover);
+        const text = renderBackingGone(gone, name, dotted(gone.active.san, mover), dotted(gone.capture, them), mine);
+        const f = moveIdeaFact(fact, w, { kind: 'point', idea: 'weakness', weight: 56, text, squares: [gone.unit.from, gone.unit.to, ...activeSquares(gone.active)], extraClaims: [`backing-gone:${gone.active.uci}`] });
+        if (f) out.push(f);
+      }
+      return out.length > 0 ? out : null;
+    }),
+    computer: 'actNow',
+    kind: 'judgement',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

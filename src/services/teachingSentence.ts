@@ -4726,6 +4726,24 @@ export function renderForkDetour(x: import('./forkDetour').ForkDetour, name: str
   return `${openSentence(name)} takes ${own} ${P(x.piece)} the long way, ${way}: ${directName} at once runs into ${pushName}, which hits it and ${own} ${P(x.second.piece)} on ${x.second.square} together.`;
 }
 
+/** ACT AT ONCE (`actNow`): the one active move. `name` the move as said
+ *  (dotted for Black); `mine`: the side to move is the student. */
+export function renderOnlyActive(x: import('./actNow').ActiveTry, name: string, mine: boolean): string {
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const other = mine ? 'their' : 'your';
+  const gap = x.gapCp >= 200 ? 'two pawns' : x.gapCp >= 100 ? 'a pawn' : 'half a pawn';
+  const hits = andList(x.hits.map((h) => `${other} ${P(h.piece)} on ${h.square}`));
+  return `Only acting at once keeps it close here: ${name} hits ${hits} together, and the engine rates every other move at least ${gap} worse.`;
+}
+
+/** ACT AT ONCE (`actNow`): the move that took the active try's backing away.
+ *  `name` / `tryName` / `captureName` as said; `mine`: the mover is the student. */
+export function renderBackingGone(x: import('./actNow').BackingGone, name: string, tryName: string, captureName: string, mine: boolean): string {
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const own = mine ? 'your' : 'their';
+  return `${openSentence(name)} takes ${own} ${P(x.unit.piece)} off ${x.unit.from}, and ${tryName} needed it there to take back after ${captureName}, so now ${tryName} would just drop the ${P(x.active.piece)}.`;
+}
+
 // ───────────── BOARD JUDGEMENTS (`boardJudgements`): development and time,
 // passivity, a healthy structure, a safe king, a threat the engine proves
 // decisive, pressure on a wing. Each computer read is data; these write it.

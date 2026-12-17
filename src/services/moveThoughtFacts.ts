@@ -838,6 +838,13 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       for (const f of readBoardAll('forkDetour', { fen: i.fenBefore, student, reads: weighReads })) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'route', weight: 50 });
       }
+      // ACT AT ONCE (`actNow`, bot B video 6): the one active move on the board,
+      // and the move played that took its backing away.
+      if (i.reads) for (const f of readBoardAll('actNow', { words, student, before: i.reads.before, after: i.reads.after })) {
+        const k = thoughtKey(f);
+        if (k.idea in IDEA_FAMILY && Number.isFinite(k.weight)) facts.push({ ...f, source: 'refuted', idea: k.idea, weight: k.weight, restates: k.restates });
+        else facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'eval', weight: 54 });
+      }
       // WHAT A TRY LEADS TO (the Danya gold about = "try", 2026-12-06): the
       // same moves walked along their own engine line — what the try does and
       // what its line leads to, each said as "if …" on its own board.
