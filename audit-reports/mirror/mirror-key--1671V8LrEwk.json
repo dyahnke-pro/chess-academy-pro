@@ -26,7 +26,7 @@
   "id": "1"
  },
  {
-  "text": "After …Nf6, masters often answer Ng5, hitting your pawn on f7 twice. …Bc5 gives them no forcing answer like that.",
+  "text": "After …Nf6, masters often answer Ng5, hitting your pawn on f7 twice — a sharp line to know by heart. …Bc5 gives them no forcing answer like that: fewer tricky lines to learn.",
   "order": 22.0,
   "boards": [
    {
@@ -303,7 +303,7 @@
   "id": "20"
  },
  {
-  "text": "…O-O: …Nxd4 is just as good, but that pawn is still there to take after their reply.",
+  "text": "…O-O keeps it simple: …Nxd4 is just as good, but that pawn is still there to take after their reply, so there is nothing to work out yet.",
   "order": 196.2,
   "boards": [
    {
@@ -769,7 +769,7 @@
   "id": "54"
  },
  {
-  "text": "You are two pawns up, seven pawns against five. Trade toward the ending, where the extra pawn counts most.",
+  "text": "You are two pawns up, seven pawns against five, so there is no need for anything fancy. Trade toward the ending, where the extra pawn counts most. A pawn won is no time to relax: keep checking each move before playing it.",
   "order": 573.2,
   "boards": [
    {
@@ -808,7 +808,7 @@
   "id": "57"
  },
  {
-  "text": "…Qxc3 is not the engine's first choice, but the capture keeps the game won.",
+  "text": "…Qxc3 is not the engine's first choice, but it is the simplest: the capture keeps the game won.",
   "order": 618.8,
   "boards": [
    {
@@ -843,7 +843,7 @@
   "id": "59"
  },
  {
-  "text": "You go Rfe8, which takes the open e-file.",
+  "text": "You go Rfe8, which takes the open e-file — a highway straight into their position.",
   "order": 654.7,
   "boards": [
    {
@@ -1085,7 +1085,7 @@
   "id": "82"
  },
  {
-  "text": "With g6 your king has its breathing square, and you are the exchange and three pawns up. Ask what is loose and what they threaten. Nothing of yours is loose right now.",
+  "text": "With g6 your king has its breathing square, and you are the exchange and three pawns up: this is when players relax. Before you do, ask what is loose and what they threaten. Nothing of yours is loose right now, so the simple, sound move is enough.",
   "order": 705.7,
   "boards": [
    {
@@ -1195,7 +1195,7 @@
   "id": "99"
  },
  {
-  "text": "You go Re8, which takes the open e-file.",
+  "text": "You go Re8, which takes the open e-file — a highway straight into their position.",
   "order": 701.3,
   "boards": [
    {

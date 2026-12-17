@@ -212,7 +212,7 @@
   "id": "84"
  },
  {
-  "text": "…Nc6 brings out their knight, and it is the best move here.",
+  "text": "…Nc6 brings out their knight, and it is the natural, best move here.",
   "order": 1024.4,
   "boards": [
    {
@@ -228,7 +228,7 @@
   "id": "85"
  },
  {
-  "text": "You are a pawn down for time: that is the gambit, and the point is to develop fast. The compensation lasts only until they finish developing. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
+  "text": "You are a pawn down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
   "order": 1033.2,
   "boards": [
    {
@@ -463,7 +463,7 @@
   "id": "102"
  },
  {
-  "text": "You are a pawn down for time: that is the gambit, and the point is to develop fast. The compensation lasts only until they finish developing. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
+  "text": "You are a pawn down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
   "order": 1232.2,
   "boards": [
    {
@@ -1211,6 +1211,19 @@
    }
   ],
   "id": "143"
+ },
+ {
+  "text": "c4 comes up in practice: club players (1600–2000) choose it in about 1 game in 23 here, while masters play it in only 2% of theirs. You will meet it, so it pays to know the answer.",
+  "order": 1308.7,
+  "boards": [
+   {
+    "after": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/3B1N2/PPP2PPP/RNBQK2R w KQkq"
+   },
+   {
+    "at": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq"
+   }
+  ],
+  "id": "155"
  },
  {
   "text": "A pawn break: a4 attacks their pawn on b5, the base of the pawn chain. If they take, a file opens on the queenside for your rooks whichever way you take back: the b-file after bxa4 or the a-file after Rxa4. The pieces join the attack, not just the pawns. Your pawn on b3 already hits their pawn on c4, which the pawn on b5 holds: with a4 both pawns of the chain are hit, and two pawn levers like these take a chain apart.",
@@ -1967,7 +1980,7 @@
   "id": "80"
  },
  {
-  "text": "Qb6 gives up about a pawn: Nge7 was the stronger move.",
+  "text": "Qb6 is the autopilot move: Nge7 was about a pawn better. Unless time is short, always look for the strongest move.",
   "order": 1329.2,
   "boards": [
    {
@@ -2073,7 +2086,7 @@
   "id": "125"
  },
  {
-  "text": "exf6 is not the engine's first choice, but the capture keeps the game won.",
+  "text": "exf6 is not the engine's first choice, but it is the simplest: the capture keeps the game won.",
   "order": 1706.0,
   "boards": [
    {

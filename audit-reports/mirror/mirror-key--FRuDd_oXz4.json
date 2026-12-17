@@ -197,7 +197,7 @@
   "id": "199"
  },
  {
-  "text": "d5 hits their knight on c6. The engine prefers Nxe5, about half a pawn better.",
+  "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better.",
   "order": 1540.9,
   "boards": [
    {
@@ -280,7 +280,7 @@
   "id": "15"
  },
  {
-  "text": "O-O castles and gets your king safe.",
+  "text": "Castling is the natural move here: O-O gets your king safe.",
   "order": 133.8,
   "boards": [
    {
@@ -549,7 +549,7 @@
   "id": "33"
  },
  {
-  "text": "Be3 brings out your bishop, and it is the best move here.",
+  "text": "Be3 brings out your bishop, and it is the natural, best move here.",
   "order": 219.8,
   "boards": [
    {
@@ -575,7 +575,7 @@
   "id": "35"
  },
  {
-  "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot.",
+  "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space.",
   "order": 232.2,
   "boards": [
    {
@@ -591,7 +591,7 @@
   "id": "36"
  },
  {
-  "text": "d5 hits their knight on c6. The engine prefers Nxe5, about half a pawn better.",
+  "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better.",
   "order": 2546.4,
   "boards": [
    {
@@ -607,7 +607,7 @@
   "id": "359"
  },
  {
-  "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot.",
+  "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space.",
   "order": 2546.4,
   "boards": [
    {
@@ -1038,7 +1038,7 @@
   "id": "66"
  },
  {
-  "text": "Their f5 can be punished in more than one way: Ng5 and exf5 both leave you a pawn or more ahead by the engine's count. Ng5 is the strongest.",
+  "text": "Their f5 can be punished in more than one way: Ng5 and exf5 both leave you a pawn or more ahead by the engine's count. Ng5 is the strongest; choose the one you can calculate to the end.",
   "order": 1635.1,
   "boards": [
    {
@@ -1076,7 +1076,7 @@
   "id": "225"
  },
  {
-  "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot.",
+  "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space.",
   "order": 2546.4,
   "boards": [
    {
@@ -1150,7 +1150,7 @@
   "id": "70"
  },
  {
-  "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later.",
+  "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply.",
   "order": 2577.9,
   "boards": [
    {
@@ -1169,7 +1169,7 @@
   "id": "364"
  },
  {
-  "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later.",
+  "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply.",
   "order": 545.6,
   "boards": [
    {
@@ -1182,7 +1182,7 @@
   "id": "71"
  },
  {
-  "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later.",
+  "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply.",
   "order": 2577.9,
   "boards": [
    {
@@ -1326,7 +1326,7 @@
   "id": "238"
  },
  {
-  "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot.",
+  "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space.",
   "order": 1823.7,
   "boards": [
    {
@@ -1342,7 +1342,7 @@
   "id": "239"
  },
  {
-  "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later.",
+  "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply.",
   "order": 599.9,
   "boards": [
    {
@@ -1355,7 +1355,7 @@
   "id": "78"
  },
  {
-  "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later.",
+  "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply.",
   "order": 2577.9,
   "boards": [
    {
@@ -1400,7 +1400,7 @@
   "id": "80"
  },
  {
-  "text": "…Qh3+ is a check, but Nxh3 just takes the queen. The engine prefers …f5.",
+  "text": "…Qh3+ looks dangerous, but Nxh3 just takes the queen. The engine prefers …f5.",
   "order": 625.8,
   "boards": [
    {
@@ -1416,7 +1416,7 @@
   "id": "81"
  },
  {
-  "text": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6. The engine prefers Rb1, a little better.",
+  "text": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan. The engine prefers Rb1, a little better.",
   "order": 650.2,
   "boards": [
    {
@@ -1478,6 +1478,25 @@
    }
   ],
   "id": "89"
+ },
+ {
+  "text": "h5 hits their knight on g6, so the next move needs care: Nf4, Nh8 and Nxd3 hold, while Nh4 gives up about a pawn. Never take it for granted that a knight that is hit has to go back: Nf4 moves it forward and holds as well.",
+  "order": 1855.1,
+  "boards": [
+   {
+    "after": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 b -"
+   },
+   {
+    "at": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 w -"
+   },
+   {
+    "at": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 b -"
+   },
+   {
+    "after": "r1b2rkn/p1p1qppp/1p1p4/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 w -"
+   }
+  ],
+  "id": "241"
  },
  {
   "text": "…Nxd3 is playable, a little below …Nf4, and the game stays about level.",
@@ -1630,7 +1649,7 @@
   "id": "250"
  },
  {
-  "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot.",
+  "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space.",
   "order": 1918.0,
   "boards": [
    {
@@ -1804,7 +1823,7 @@
   "id": "261"
  },
  {
-  "text": "…Qh4+ is a check, but gxh4 just takes the queen.",
+  "text": "…Qh4+ looks dangerous, but gxh4 just takes the queen.",
   "order": 785.8,
   "boards": [
    {
@@ -2552,7 +2571,7 @@
   "id": "114"
  },
  {
-  "text": "Their …f5 lets you trade off an attacker: after exf5 …Bxf5 Bxf5 their bishop from c8 is gone, and from there it was aimed at h3, next to your king on g2.",
+  "text": "Their …f5 lets you trade off an attacker: after exf5 …Bxf5 Bxf5 their bishop from c8 is gone, and from there it was aimed at h3, next to your king on g2. Each attacker traded makes the defence easier.",
   "order": 1980.8,
   "boards": [
    {
@@ -2591,7 +2610,7 @@
   "id": "269"
  },
  {
-  "text": "Their f5 is the right break at the wrong moment: it does hit your pawn on e4, but the engine plays …g5 first and only then the same push. Played at once it costs about two pawns.",
+  "text": "Their f5 is the right break at the wrong moment: it does hit your pawn on e4, but the engine plays …g5 first and only then the same push. Played at once it costs about two pawns. A good idea still has to be timed.",
   "order": 2295.0,
   "boards": [
    {
@@ -2946,6 +2965,19 @@
   "id": "333"
  },
  {
+  "text": "…g5 leaves their pawn on h6 with no pawn to guard it, on a file open to your rooks.",
+  "order": 2389.3,
+  "boards": [
+   {
+    "after": "5rk1/p1p5/3p3p/2pP2pr/2P2p1q/5Q1N/P1P2P2/4RK1R w -"
+   },
+   {
+    "at": "5rk1/p1p3p1/3p3p/2pP3r/2P2p1q/5Q1N/P1P2P2/4RK1R b -"
+   }
+  ],
+  "id": "334"
+ },
+ {
   "text": "You go Re6, which defends your queen and knight indirectly: neither is moved or given a new guard, but after …g4, Rg6+ is check, and whatever they answer, Rxg4 takes the pawn that made the threat.",
   "order": 1033.5,
   "boards": [
@@ -3178,7 +3210,7 @@
   "id": "338"
  },
  {
-  "text": "On the engine's count you are winning, but only Qe6 keeps the win, and a 400 player misses Qe6 about 81% of the time. The natural Nxf4 gives up at least about five pawns.",
+  "text": "On the engine's count you are winning, but in practice it is far from simple: only Qe6 keeps the win, and a 400 player misses Qe6 about 81% of the time. The natural Nxf4 gives up at least about five pawns.",
   "order": 2389.3,
   "boards": [
    {
@@ -3282,7 +3314,7 @@
   "id": "346"
  },
  {
-  "text": "You are a piece (for a pawn) up: convert by trading pieces or by attack. Every trade of their queen on h4, rook on a8 and rook on f5 brings the win closer. Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice.",
+  "text": "You are a piece (for a pawn) up: convert by trading pieces or by attack. Every trade of their queen on h4, rook on a8 and rook on f5 brings the win closer and takes the risk out. Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice.",
   "order": 1115.2,
   "boards": [
    {
@@ -4029,7 +4061,7 @@
   "id": "233"
  },
  {
-  "text": "d5 hits their knight on c6. The engine prefers Nxe5, about half a pawn better.",
+  "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better.",
   "order": 2546.4,
   "boards": [
    {

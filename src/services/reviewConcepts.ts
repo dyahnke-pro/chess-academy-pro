@@ -373,8 +373,8 @@ function detectRookActivation(ctx: ConceptCtx): ConceptBeat | null {
   // Open file only counts if the rook actually just took it (moved onto it).
   if (fileIsOpen(ctx.fenAfter, file) && mv.from[0] !== dest[0]) {
     const text = mine
-      ? `Your rook swings onto the open ${dest[0]}-file, the one open file into their position.`
-      : `Your opponent seizes the open ${dest[0]}-file with the rook, the open file into your camp. Contest the file.`;
+      ? `Your rook swings onto the open ${dest[0]}-file — the one highway into their position. Open files belong to rooks. This is how they get into the game.`
+      : `Your opponent seizes the open ${dest[0]}-file with the rook — the highway into your camp. Contest the file or your own rooks stay passive.`;
     return { concept: 'rook-open-file', text, source: 'concept:pos-open-file' };
   }
   return null;

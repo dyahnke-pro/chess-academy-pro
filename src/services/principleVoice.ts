@@ -565,7 +565,7 @@ function fullVerdict(a: PrincipleAttribution, v: number): string {
       const s = [
         `Rooks belong on open files: the ${f.file}-file was open and ${f.better} takes it — now they get there first.`,
         `The open ${f.file}-file was yours for ${f.better}. Leave it and they occupy it.`,
-        `${f.better} puts a rook on the open ${f.file}-file before they do.`,
+        `An open file is a highway — ${f.better} puts a rook on the ${f.file}-file before they do.`,
       ];
       return s[v % s.length];
     }
@@ -675,9 +675,9 @@ function fullVerdict(a: PrincipleAttribution, v: number): string {
       const s = [
         // An empty `better` means the line beside this verdict already names
         // the move (Learn's grade: "h5 was the move — …") — one fact once.
-        `You had it won — this move throws away ${lost}${f.better ? `. ${openSentence(String(f.better))} holds the advantage` : ''}.`,
-        `You were clearly winning and this hands most of it back${f.better ? ` — ${f.better} kept it` : ''}.`,
-        `This gives up ${lost}${f.better ? `. ${openSentence(String(f.better))} stays on track` : ''}.`,
+        `You had it won and rushed — this move throws away ${lost}${f.better ? `. ${openSentence(String(f.better))} keeps it simple and holds the advantage` : ''}.`,
+        `Convert with patience: you were clearly winning and this hands most of it back${f.better ? ` — ${f.better} was the calm move` : ''}.`,
+        `A won position needs care, not haste — this gives up ${lost}${f.better ? `. ${openSentence(String(f.better))} stays on track` : ''}.`,
       ];
       return s[v % s.length];
     }

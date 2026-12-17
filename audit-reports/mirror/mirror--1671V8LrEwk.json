@@ -40,7 +40,7 @@
    "coach": {
     "ply": 6,
     "computer": "openingTheoryFacts",
-    "text": "After …Nf6, masters often answer Ng5, hitting your pawn on f7 twice. …Bc5 gives them no forcing answer like that.",
+    "text": "After …Nf6, masters often answer Ng5, hitting your pawn on f7 twice — a sharp line to know by heart. …Bc5 gives them no forcing answer like that: fewer tricky lines to learn.",
     "where": "ply 6"
    },
    "note": "v2: text found word for word at the same place; verdict kept. …Nf6 allows Ng5 against f7 twice, a sharp line a learner must know; the Fried Liver is not named, the risk is",
@@ -336,7 +336,7 @@
    "coach": {
     "ply": 18,
     "computer": "evalWords",
-    "text": "…O-O: …Nxd4 is just as good, but that pawn is still there to take after their reply.",
+    "text": "…O-O keeps it simple: …Nxd4 is just as good, but that pawn is still there to take after their reply, so there is nothing to work out yet.",
     "where": "ply 18"
    },
    "note": "v2 (build 23 pawn-can-wait): castling chosen as the simple move, the grab can wait, nothing to calculate — his reason. d18 check: …O-O +1.91, …Nxd4 +1.90 (Black POV), and the game went O-O O-O …Nxd4, so the pawn did stay. The \"tucks the king away\" half is the castle fundamental on the same board. Held not-his-idea in Review today; the key decides.",
@@ -874,7 +874,7 @@
    "coach": {
     "ply": 36,
     "computer": "situationLesson",
-    "text": "You are two pawns up, seven pawns against five. Trade toward the ending, where the extra pawn counts most.",
+    "text": "You are two pawns up, seven pawns against five, so there is no need for anything fancy. Trade toward the ending, where the extra pawn counts most. A pawn won is no time to relax: keep checking each move before playing it.",
     "where": "ply 36"
    },
    "note": "v2: unchanged — …Qxc3 still not in the ply-36 read (build 23 BLOCKED); the keep-it-simple lesson is not tied to …c6 over the grab. Build: the d12 read must contain the grab (d18 …Qxc3 -3.52, …c6 -3.23) and the pawn-can-wait/simple-move reading must fire when the sharper grab is equal. | v1: the reason (two pawns up, keep it simple) is said, but not tied to the choice: …c6 is enough, no need to calculate …Qxc3 (d18 …Qxc3 -3.52, …c6 -3.23, both winning). Build: the simple-play lesson should name the sound move and the sharper grab it lets you skip when both stay winning",
@@ -922,7 +922,7 @@
    "coach": {
     "ply": 42,
     "computer": "evalWords",
-    "text": "…Qxc3 is not the engine's first choice, but the capture keeps the game won.",
+    "text": "…Qxc3 is not the engine's first choice, but it is the simplest: the capture keeps the game won.",
     "where": "ply 42"
    },
    "note": "v2: text found word for word at the same place; verdict kept. …Bxb1 ('You go Bxb1, which wins a rook for a bishop.', ply 40) then …Qxc3: d18 on ply 42 has …Rfe8 +5.59 and …Qxc3 +4.55 for Black, so 'no reason not to' is not quite borne out; we say the true version: not the best, simplest, still won",
@@ -954,7 +954,7 @@
    "coach": {
     "ply": 44,
     "computer": "buildReviewMoveTeachingFact",
-    "text": "You go Rfe8, which takes the open e-file.",
+    "text": "You go Rfe8, which takes the open e-file — a highway straight into their position.",
     "where": "ply 44"
    },
    "note": "v2: unchanged — …h6 never in the read; d18 MultiPV5 on the ply-44 board: …Rae8 +5.53, …Rfe8 +5.49, …Qf6 +5.20, …Nc4 +5.08, …h6 +4.62 (fifth, about a pawn below, still winning). Build: alsoGood/choiceWeight on a deeper multi-line read that names a winning luft move; at d12 top-5 it is not there. | v1: …Rfe8 takes the open e-file is said; that …h6 is also fine here (d18 -4.96 v -5.66, both winning) is not said on this board — alsoGood names …Nc4 instead. Build: alsoGood should list the luft move …h6 among the winning alternatives",
@@ -1261,7 +1261,7 @@
    "coach": {
     "ply": 50,
     "computer": "habitMoments",
-    "text": "With g6 your king has its breathing square, and you are the exchange and three pawns up. Ask what is loose and what they threaten. Nothing of yours is loose right now.",
+    "text": "With g6 your king has its breathing square, and you are the exchange and three pawns up: this is when players relax. Before you do, ask what is loose and what they threaten. Nothing of yours is loose right now, so the simple, sound move is enough.",
     "where": "ply 50"
    },
    "note": "v2 (build 21 ahead-check at the luft): the before-you-relax check, on the g6 board. Material: rook + 6 pawns v bishop + 3 pawns = the exchange and three pawns.",
@@ -1444,7 +1444,7 @@
    "coach": {
     "ply": 48,
     "computer": "buildReviewMoveTeachingFact",
-    "text": "You go Re8, which takes the open e-file.",
+    "text": "You go Re8, which takes the open e-file — a highway straight into their position.",
     "where": "ply 48"
    },
    "note": "v2: text found word for word at the same place; verdict kept. the second rook to e8, keeping the open e-file",

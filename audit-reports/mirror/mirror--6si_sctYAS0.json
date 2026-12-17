@@ -155,7 +155,7 @@
    "coach": {
     "ply": null,
     "computer": "evalWords",
-    "text": "…Nc6 brings out their knight, and it is the best move here.",
+    "text": "…Nc6 brings out their knight, and it is the natural, best move here.",
     "where": "line board rnbqkbnr/pp3ppp/4p3/3pP3/3N4/8/PPP2PPP/RNBQKB1R b KQkq - 0 5 Nc6"
    }
   },
@@ -166,7 +166,7 @@
    "coach": {
     "ply": null,
     "computer": "situationLesson",
-    "text": "You are a pawn down for time: that is the gambit, and the point is to develop fast. The compensation lasts only until they finish developing. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
+    "text": "You are a pawn down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
     "where": "line board rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5 Bd3"
    }
   },
@@ -342,7 +342,7 @@
    "coach": {
     "ply": null,
     "computer": "situationLesson",
-    "text": "You are a pawn down for time: that is the gambit, and the point is to develop fast. The compensation lasts only until they finish developing. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
+    "text": "You are a pawn down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
     "where": "line board rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5 Bd3"
    }
   },
@@ -1519,7 +1519,7 @@
    "coach": {
     "ply": 14,
     "computer": "habitMoments",
-    "text": "Qb6 gives up about a pawn: Nge7 was the stronger move.",
+    "text": "Qb6 is the autopilot move: Nge7 was about a pawn better. Unless time is short, always look for the strongest move.",
     "where": "ply 14"
    },
    "note": "…Qb6 named as the costly move, about a pawn (d18 +0.4 -> +1.4); the better move is now given as …Nge7 (reworded from v1's …Bd7) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
@@ -1596,7 +1596,7 @@
    "coach": {
     "ply": 25,
     "computer": "evalWords",
-    "text": "exf6 is not the engine's first choice, but the capture keeps the game won.",
+    "text": "exf6 is not the engine's first choice, but it is the simplest: the capture keeps the game won.",
     "where": "ply 25"
    },
    "note": "engine d18 agrees exf6 not top three (Nbd2 +3.86) [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
