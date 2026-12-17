@@ -21,6 +21,13 @@ describe('H1 — the piece lead read on the settled board', () => {
     expect(quietEnd(AFTER_C4)?.sans).toEqual(['gxf5', 'cxb3', 'axb3']);
     expect(settledPieceLead(AFTER_C4, 'b')).toBe(3);
   });
+  it('an end with a piece still en prise is not settled (the one-capture read stands)', () => {
+    // Bxc5 …Nxd3 Bxb6 leaves the bishop on b6 and the knight on d3 both en prise (engine: level)
+    expect(quietEnd('r1b2rk1/p1p1qppp/1p1p4/2BPp2P/2P1Pn2/3B2P1/P1P2P1K/R2Q1RN1 b - - 0 17')).toBeNull();
+  });
+  it('control: …Nxe5 dxe5 …Qxe5 is quiet (the queen on e5 guards the rook on f4)', () => {
+    expect(quietEnd('r5k1/2p1p1b1/1p1q2pp/p2pnb2/3P1r2/1NP4P/PP1Q1PP1/2KR3R w - - 0 17')?.sans).toEqual(['dxe5', 'Qxe5']);
+  });
   it('no isolated-pawn "keep pieces on" plan when a piece up', () => {
     expect(structurePlanFact(AFTER_C4, 'b')?.id).not.toBe('iqp-mine');
   });

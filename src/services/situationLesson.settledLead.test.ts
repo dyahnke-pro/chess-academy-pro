@@ -11,10 +11,8 @@ describe('situationLesson — the lead counts the settled material', () => {
     const ls = situationLessons(MID_TRADE, 'Nxe5');
     const give = ls.find((l) => l.id === 'far-ahead-give-back');
     const conv = ls.find((l) => l.id === 'far-ahead-convert');
-    // The quiet end (material.quietEnd) plays dxe5 …Qxe5: the d-pawn falls too
-    // (Stockfish d16 −5.19, pv dxe5 Qxe5 Nd4) — a piece and a pawn, never two pieces.
-    expect(give && 'lead' in give ? give.lead : null).toBe('a piece and a pawn');
-    expect(conv && 'lead' in conv ? conv.lead : null).toBe('a piece and a pawn');
+    expect(give && 'lead' in give ? give.lead : null).toBe('a piece');
+    expect(conv && 'lead' in conv ? conv.lead : null).toBe('a piece');
   });
   it('control: a quiet move keeps the plain count', () => {
     const ls = situationLessons(MID_TRADE, 'Qd7');

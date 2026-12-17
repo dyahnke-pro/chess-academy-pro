@@ -75,11 +75,16 @@ export function quietBalance(fen: string): number {
  * captures-only search, both sides standing pat, legal moves only (pins
  * honoured), queen promotions counted, played out along its principal line.
  * `sans` is that line; an empty line is the board itself. Null when the search
- * runs past its node budget, so a caller falls back to its one-capture read.
+ * runs past its node budget, when the side to move is in check, or when the end
+ * is no quiet board (a piece still en prise for either side), so a caller falls back to its one-capture read.
  */
 export function quietEnd(fen: string): { fen: string; sans: string[] } | null {
   let c: Chess;
   try { c = new Chess(fen); } catch { return null; }
+  // A side in check is mid-tactic: its answer is not a capture count's to read
+  // (Kh1 against …Bh2+ keeps the bishop on c5 en prise both ways; the engine
+  // reads it +2.75, a capture search reads it level).
+  if (c.inCheck()) return null;
   const budget = { nodes: 0 };
   const worthFor = (b: Chess, side: Color): number => {
     let n = 0;
@@ -121,12 +126,22 @@ export function quietEnd(fen: string): { fen: string; sans: string[] } | null {
   if (!r) return null;
   const end = new Chess(fen);
   for (const san of r.line) end.move(san);
+  // THE END MUST BE QUIET: a board where either side still wins a piece by the
+  // legal exchange is a tactic the capture count cannot settle (…Nxe5 dxe5
+  // …Qxe5 leaves their rook on f4 hanging; Bxc5 …Nxd3 Bxb6 leaves the bishop
+  // on b6 and the knight on d3 both en prise, a level board by the engine).
+  // A pawn still to be taken is settled enough.
+  for (const p of end.board().flat()) {
+    if (!p || p.type === 'k') continue;
+    if (legalSeeGainFor(end.fen(), p.square, p.color === 'w' ? 'b' : 'w') >= QUIET_END_PIECE) return null;
+  }
   return { fen: end.fen(), sans: r.line };
 }
 const QUIET_END_PLIES = 8;
 const QUIET_END_CHECK_PLIES = 2;
 const QUIET_END_NODES = 20000;
 const QUIET_END_MATE = 1000;
+const QUIET_END_PIECE = 3;
 
 /** The settled lead for `color` — positive when `color` is ahead. */
 export function settledLeadFor(fen: string, color: Color, lastMove: LastMove | null): number {

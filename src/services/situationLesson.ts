@@ -335,40 +335,37 @@ export function leadWords(c: Chess, leader: Color, points: number): string {
   return `${points} points of material`;
 }
 
-/** The material balance (White minus Black, in pawns) once a trade the move
- *  started completes (`midTradeSquare`): the piece that took is counted lost. */
 /** The board once a trade the move started completes (`midTradeSquare`): the
- *  piece that took is off it. The board itself when no trade is under way. */
+ *  piece that took is off it. The board itself when no trade is under way.
+ *  ONE SETTLED BOARD for the balance and the counts alike (Danya v4 26ZX game
+ *  1, gxf5 with …cxb3 to come: removing the capturer read "a pawn more", five
+ *  pawns against four, when the knight on b3 falls too): when every capture
+ *  that pays, both sides (`material.quietEnd`), changes the PIECE count by a
+ *  whole piece, that quiet end is the settled board; a pawn-only difference
+ *  keeps the trade read (a capture search alone mis-reads gambit pawns, c3 d4
+ *  …exd4 with Bb4+ to come). */
 function settledBoard(fenBefore: string, san: string, c: Chess): Chess {
-  // ONE SETTLED BOARD (Danya v4 26ZX game 1, gxf5 with …cxb3 to come: the
-  // pawn count read the trade on f5 and missed the knight on b3, so a bishop
-  // up was said as "a pawn more"): every capture that pays, both sides.
-  // Read only while a trade is under way: a quiet board is counted as it stands.
   try {
     const b = new Chess(fenBefore); const m = b.move(san);
     if (m && midTradeSquare(c.fen(), m.color, { fenBefore, san })) {
-      const end = quietEnd(c.fen());
-      if (end) return new Chess(end.fen);
       const s = new Chess(c.fen());
       s.remove(m.to);
+      const end = quietEnd(c.fen());
+      if (end && Math.abs(piecePoints(end.fen) - piecePoints(s.fen())) >= 3) return new Chess(end.fen);
       return s;
     }
   } catch { /* the board itself */ }
   return c;
 }
+/** White minus Black in pieces (pawns and kings not counted). */
+function piecePoints(fen: string): number {
+  let n = 0;
+  for (const p of new Chess(fen).board().flat()) if (p && p.type !== 'p' && p.type !== 'k') n += (p.color === 'w' ? 1 : -1) * (MATERIAL_VALUE[p.type] ?? 0);
+  return n;
+}
 
 function settledBalance(fenBefore: string, san: string, after: string): number {
-  let bal = materialBalance(after);
-  try {
-    const c = new Chess(fenBefore); const m = c.move(san);
-    if (m && midTradeSquare(after, m.color, { fenBefore, san })) {
-      const end = quietEnd(after);
-      if (end) return materialBalance(end.fen);
-      const v = MATERIAL_VALUE[m.promotion ?? m.piece] ?? 0;
-      bal += m.color === 'w' ? -v : v;
-    }
-  } catch { /* the plain balance */ }
-  return bal;
+  try { return materialBalance(settledBoard(fenBefore, san, new Chess(after)).fen()); } catch { return materialBalance(after); }
 }
 
 function squareOf(f: number, r: number): Square | null {
