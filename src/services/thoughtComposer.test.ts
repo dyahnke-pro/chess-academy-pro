@@ -309,14 +309,18 @@ describe('his voice', () => {
   const plain = fact({ idea: 'king-safety', text: 'You play h3 — it makes luft.', alsoText: 'It also makes luft.', weight: 60 });
   const hidden = fact({ source: 'deepFact', idea: 'set-up', text: 'You play h3 — then Bxh3 drops a bishop.', alsoText: 'Then Bxh3 drops a bishop.', squares: ['h3'], weight: 50 });
   const choice = fact({ step: 'choices', source: 'weighed', idea: 'choice', text: 'Why h3? On a3 it would leave the bishop free to pin.', squares: ['a3'], weight: 50 });
-  const eye = fact({ step: 'theirs', seat: 'opponent', source: 'boardDepth', computer: 'buildOpponentIntent', idea: 'threat', text: "Keep an eye on the opponent's Nd4 — that's their strongest try here.", squares: ['d4'], weight: 60 });
-  const menu = fact({ step: 'board', source: 'boardDepth', computer: 'boardPlanFacts', idea: 'plan', text: 'The plan from here: bring your bishops out.', weight: 60 });
-  it('a lesson says one reason a move: a plain second job waits, a hidden consequence is added', () => {
+  // BY STRUCTURE (2026-12-17): the gate reads the computer, so the negative
+  // controls are computers that are not his idea types (`hisVoice`).
+  const eye = fact({ step: 'theirs', seat: 'opponent', source: 'boardDepth', computer: 'exploreInvite', idea: 'threat', text: "Keep an eye on the opponent's Nd4 — that's their strongest try here.", squares: ['d4'], weight: 60 });
+  const menu = fact({ step: 'board', source: 'boardDepth', computer: 'murkyRead', idea: 'plan', text: 'The plan from here: bring your bishops out.', weight: 60 });
+  // BY STRUCTURE (2026-12-17): a job of his computer (`moveJob`) is never held
+  // for its words; whether a second job is said is the composer's own rule
+  // (a second job only when it weighs near the lead — 60 against 70 does).
+  it('a lesson: the lead and the hidden consequence speak; the gate never holds a job of his computer', () => {
     const out = composeThought([job, plain, hidden], 'lesson', null, NOT_LED, null);
     expect(out.spoken).toContain('keeps their bishop off g4');
     expect(out.spoken).toContain('drops a bishop');
-    expect(out.spoken).not.toContain('luft');
-    expect(out.held.find((h) => h.fact.id === plain.id)?.why).toBe('not-his-idea');
+    expect(out.held.find((h) => h.fact.id === plain.id)?.why).not.toBe('not-his-idea');
   });
   it('Review is the deep dive: every job speaks', () => {
     expect(composeThought([job, plain, hidden], 'review', null, NOT_LED, null).spoken).toContain('luft');
