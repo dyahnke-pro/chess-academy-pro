@@ -24,6 +24,7 @@ import type { EngineLine } from './engineLineRead';
 import type { MoveWords } from './thoughtReads';
 import { computePvLine, type PvEngine } from './pvPlayback';
 import { nullMoveFen, type IntentReads } from './moveIntent';
+import { priceAtBest } from './moveOrder';
 import { computeLeansOn, type EvalBoardFn } from './perturbation';
 import { readZugzwang } from './zugzwang';
 import { DECISIVE_LINE_CP } from './threatPurpose';
@@ -188,7 +189,7 @@ export async function readEngineComputers(b: BoardBundle, engine: BundleEngine, 
     if (!sw) { out.push(...read('followUpFirst', { words, followFirst: { uci: y, line: a }, line: a })); continue; }
     if (y === follow) continue;
     const yl = (await linesAt(sw))[0];
-    if (yl) out.push(...read('followUpFirst', { words, followFirst: { uci: y, line: yl }, line: a }));
+    if (yl) out.push(...read('followUpFirst', { words, followFirst: { uci: y, line: yl }, line: priceAtBest(a, after[0], mover) }));
   }
   // THE ORDER ON THE BOARD AHEAD (work-b29): the side to move's best move
   // before its follow-up in the same line — the follow-up played first is

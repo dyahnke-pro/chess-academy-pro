@@ -67,6 +67,67 @@ export function quietBalance(fen: string): number {
   return mover === 'w' ? raw + best : raw - best;
 }
 
+/**
+ * THE BOARD ONCE EVERY CAPTURE THAT PAYS IS MADE, BY BOTH SIDES (Danya v4
+ * 26ZXZEiudhA game 1: after …c4 the side to move takes a bishop with gxf5, and
+ * …cxb3 takes their knight back — the one-capture counts read the board as
+ * level, or a pawn up, when the settled board is a whole piece up). A
+ * captures-only search, both sides standing pat, legal moves only (pins
+ * honoured), queen promotions counted, played out along its principal line.
+ * `sans` is that line; an empty line is the board itself. Null when the search
+ * runs past its node budget, so a caller falls back to its one-capture read.
+ */
+export function quietEnd(fen: string): { fen: string; sans: string[] } | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const budget = { nodes: 0 };
+  const worthFor = (b: Chess, side: Color): number => {
+    let n = 0;
+    for (const row of b.board()) for (const p of row) if (p) n += (p.color === side ? 1 : -1) * (MATERIAL_VALUE[p.type] ?? 0);
+    return n;
+  };
+  const gain = (m: { captured?: string; promotion?: string }): number => (MATERIAL_VALUE[m.captured ?? ''] ?? 0) + (m.promotion ? 8 : 0);
+  // Checks are searched too in the first plies, and a side in check answers
+  // with every legal move and may not stand pat: a capture that walks into a
+  // forking check (G5, …Nxe5 with Qxf4 met by …Nd3+) is no capture that pays.
+  const search = (depth: number, alpha: number, beta: number): { score: number; line: string[] } | null => {
+    budget.nodes += 1;
+    if (budget.nodes > QUIET_END_NODES) return null;
+    const inCheck = c.inCheck();
+    const all = c.moves({ verbose: true });
+    if (all.length === 0) return { score: inCheck ? -QUIET_END_MATE : 0, line: [] };
+    const stand = worthFor(c, c.turn());
+    if (depth === 0 || (!inCheck && stand >= beta)) return { score: stand, line: [] };
+    let best = { score: inCheck ? -Infinity : stand, line: [] as string[] };
+    let a = inCheck ? alpha : Math.max(alpha, stand);
+    const checksToo = QUIET_END_PLIES - depth < QUIET_END_CHECK_PLIES;
+    const ms = all
+      .filter((m) => inCheck || !!m.captured || m.promotion === 'q' || (checksToo && m.san.includes('+')))
+      .filter((m) => !m.promotion || m.promotion === 'q')
+      .sort((x, y) => gain(y) - gain(x) || (MATERIAL_VALUE[x.piece] ?? 0) - (MATERIAL_VALUE[y.piece] ?? 0));
+    for (const m of ms) {
+      c.move(m);
+      const r = search(depth - 1, -beta, -a);
+      c.undo();
+      if (!r) return null;
+      const v = -r.score;
+      if (v > best.score) best = { score: v, line: [m.san, ...r.line] };
+      if (v > a) a = v;
+      if (a >= beta) break;
+    }
+    return best;
+  };
+  const r = search(QUIET_END_PLIES, -Infinity, Infinity);
+  if (!r) return null;
+  const end = new Chess(fen);
+  for (const san of r.line) end.move(san);
+  return { fen: end.fen(), sans: r.line };
+}
+const QUIET_END_PLIES = 8;
+const QUIET_END_CHECK_PLIES = 2;
+const QUIET_END_NODES = 20000;
+const QUIET_END_MATE = 1000;
+
 /** The settled lead for `color` — positive when `color` is ahead. */
 export function settledLeadFor(fen: string, color: Color, lastMove: LastMove | null): number {
   const b = settledBalance(fen, lastMove);

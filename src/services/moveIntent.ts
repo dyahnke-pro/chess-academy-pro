@@ -26,6 +26,7 @@ import { MATERIAL_VALUE } from './pieceValues';
 import { materialDeficit } from './exchangeLedger';
 import { isOnHomeSquare } from './development';
 import { unmarked } from '../utils/sanMark';
+import { priceAtBest } from './moveOrder';
 
 export interface IntentReads {
   /** Mover to move at the board BEFORE the move (the ordinary read). */
@@ -195,6 +196,7 @@ export function storedIntentReads(fenBefore: string, san: string, rec: StoredMov
   // …and where the fan did not weigh it, the record read the swapped order
   // itself (`orderReads`, the one helper the lesson's read shares,
   // `swappedOrder.orderFollowUps`).
+  const mover: 'w' | 'b' = fenBefore.split(' ')[1] === 'b' ? 'b' : 'w';
   const fanFirst = (y: string): AnalysisLine | null => swappedRead(before, rec, y);
   const legalBefore = (y: string): boolean => { try { return !!new Chess(fenBefore).move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] }); } catch { return false; } };
   const y0 = played[0]?.moves[1];
@@ -202,7 +204,7 @@ export function storedIntentReads(fenBefore: string, san: string, rec: StoredMov
   const more = after.slice(0, 4).flatMap((a) => [a.moves[1], a.moves[3]].filter((y): y is string => !!y && y !== playedUci).flatMap((y) => {
     if (!legalBefore(y)) return [{ uci: y, line: a, xLine: a }];
     const l = fanFirst(y);
-    return l ? [{ uci: y, line: l, xLine: a }] : [];
+    return l ? [{ uci: y, line: l, xLine: priceAtBest(a, after[0], mover) }] : [];
   // one read per follow-up, against the best line that holds it: the same
   // swap priced against two lines would say two different costs for one order
   })).filter((m, k, all) => all.findIndex((o) => o.uci === m.uci) === k);

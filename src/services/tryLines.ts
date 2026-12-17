@@ -450,6 +450,10 @@ function play(b: Chess, uci: string): Move | null {
   try { return b.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }); } catch { return null; }
 }
 function uciOf(m: Pick<Move, 'from' | 'to' | 'promotion'>): string { return `${m.from}${m.to}${m.promotion ?? ''}`; }
+/** The try lands a PAWN on its square: a pawn move that is not a promotion.
+ *  A promotion lands a new piece (Danya v4 26ZX game 1, …h1=Q: the queen on
+ *  h1 hits f3 and guards c1, and none of that is a pawn break or a pawn guard). */
+function landsPawn(m: Pick<Move, 'piece' | 'promotion'>): boolean { return m.piece === 'p' && !m.promotion; }
 function units(b: Chess, c: Color): TryUnit[] {
   const out: TryUnit[] = [];
   for (const row of b.board()) for (const p of row) if (p && p.color === c) out.push({ piece: p.type, square: p.square, color: p.color });
@@ -579,7 +583,7 @@ function shieldMateRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 
 /** A pawn try that newly guards a hole deep in their camp which a knight of the mover's is one jump from. */
 function backsHoleRead(fen: string, m: Move): TryClaim | null {
-  if (m.piece !== 'p') return null;
+  if (!landsPawn(m)) return null;
   const before = boardOf(fen); const after = boardOf(fen);
   if (!before || !after || !play(after, uciOf(m))) return null;
   const deep = (s: Square): boolean => (m.color === 'w' ? Number(s[1]) >= 6 : Number(s[1]) <= 3) && 'cdef'.includes(s[0]);
@@ -1096,7 +1100,7 @@ function unpinRead(fen: string, m: Move): TryClaim | null {
 
 /** A pawn try that guards a unit of the mover's they hit. */
 function pawnGuardRead(fen: string, m: Move): TryClaim | null {
-  if (m.piece !== 'p') return null;
+  if (!landsPawn(m)) return null;
   const b = boardOf(fen); const after = boardOf(fen);
   if (!b || !after || !play(after, uciOf(m))) return null;
   for (const u of units(after, m.color)) {
@@ -1112,7 +1116,7 @@ function pawnGuardRead(fen: string, m: Move): TryClaim | null {
 /** After the try, a pawn of the mover's can push one square to hit a pawn of
  *  theirs, a push it could not make before. */
 function readiesLeverRead(fen: string, m: Move): TryClaim | null {
-  if (m.piece !== 'p' || !m.captured) return null;
+  if (!landsPawn(m) || !m.captured) return null;
   const b = boardOf(fen); const after = boardOf(fen);
   if (!b || !after || !play(after, uciOf(m))) return null;
   const dir = m.color === 'w' ? 1 : -1;
@@ -1131,7 +1135,7 @@ function readiesLeverRead(fen: string, m: Move): TryClaim | null {
 
 /** A pawn try that hits a pawn of theirs. */
 function leverRead(fen: string, m: Move): TryClaim | null {
-  if (m.piece !== 'p' || m.captured) return null;
+  if (!landsPawn(m) || m.captured) return null;
   const after = boardOf(fen);
   if (!after || !play(after, uciOf(m))) return null;
   const t = hitsFrom(after, m.to).find((u) => u.piece === 'p');
@@ -1254,12 +1258,12 @@ function hitsRead(fen: string, m: Move): TryClaim | null {
     // A PAWN THAT TAKES AND HITS A PIECE AS IT LANDS (mirror -FRuDd_oXz4 #256: …exf4 takes the pawn and hits
     // the bishop on e3). Pawn captures only (a pawn's hit on a piece is always a threat), never en passant,
     // and only a piece the pawn did not hit before.
-    if (m.piece !== 'p' || m.flags.includes('e')) return null;
+    if (!landsPawn(m) || m.flags.includes('e')) return null;
     const was = hitsFrom(b, m.from).map((u) => u.square);
     const t = hitsFrom(after, m.to).filter((u) => u.piece !== 'p' && u.piece !== 'k' && !was.includes(u.square));
     return t.length ? { kind: 'hits', targets: t, discovered: null, pins: [], frees: null, took: { piece: m.captured, square: m.to, color: other(m.color) } } : null;
   }
-  if (m.piece === 'p') {
+  if (landsPawn(m)) {
     const t = hitsFrom(after, m.to).filter((u) => u.piece !== 'p' && u.piece !== 'k');
     // the pawn step can also open a piece of the mover's onto a unit (Nd2 #223: "after d5 the bishop on e3 attacks the knight on b6")
     let disc: { by: TryUnit; target: TryUnit } | null = null;
@@ -1284,7 +1288,7 @@ function hitsRead(fen: string, m: Move): TryClaim | null {
     const cover = m.color === 'w' ? ['f7', 'g7', 'h7'] : ['f2', 'g2', 'h2'];
     if (!targets.some((u) => cover.includes(u.square))) return null;
   }
-  return { kind: 'hits', targets, discovered, pins, frees: freedBy(b, after, m.from, m.to, m.color, m.piece === 'q' ? 1 : 2) };
+  return { kind: 'hits', targets, discovered, pins, frees: freedBy(b, after, m.from, m.to, m.color, (m.promotion ?? m.piece) === 'q' ? 1 : 2) };
 }
 
 /** The line's reply pins the piece the try moved — or pins another piece TO
@@ -1499,7 +1503,7 @@ function takeOpensLineRead(w: LineWalk): { claim: TryClaim; at: number } | null 
 /** A pawn try hits a piece and the reply steps it away. */
 function kickedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0]; const r = w.moves[1];
-  if (!r || t.piece !== 'p' || t.captured) return null;
+  if (!r || !landsPawn(t) || t.captured) return null;
   const hit = hitsFrom(w.boards[1], t.to).find((u) => u.piece !== 'p' && u.piece !== 'k' && u.square === r.from);
   if (!hit || r.captured) return null;
   const covered: Array<{ square: Square; by: TryUnit[] }> = [];

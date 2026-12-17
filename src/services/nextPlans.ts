@@ -18,6 +18,7 @@ import { computePieceRoute, computeSliderRoute } from './forwardTeaching';
 import { isOutpost } from './outpost';
 import { routeVia } from '../utils/routeWords';
 import { findPieceQuality, legalSeeGainFor, pieceScope } from './positionReadingService';
+import { quietEnd } from './material';
 import { enemyKingStuckInCenter } from './reviewSacrifice';
 import { openSentence } from '../utils/openSentence';
 import { withMover } from '../utils/sideToMove';
@@ -1176,15 +1177,22 @@ function passerStopper(fen: string, square: string, color: Color): { front: Squa
 }
 
 /** `color`'s lead in PIECES (knight/bishop 3, rook 5, queen 9; pawns not
- *  counted) once the side to move cashes its best legal capture (legal SEE):
- *  the piece it takes comes off, and the capturer comes off when the exchange
- *  costs it (a pawn capturer leaves the piece count alone). */
+ *  counted) on the board once every capture that pays is made, by both sides
+ *  (`material.quietEnd`): after …c4 with gxf5 and …cxb3 both on, the board is
+ *  a piece up, not level (Danya v4 26ZX game 1, ply 50). Past the search's
+ *  budget, the side to move's best legal capture alone is cashed. */
 export function settledPieceLead(fen: string, color: Color): number {
   const V: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+  const piecesOn = (f: string): number => {
+    let lead = 0;
+    try { for (const p of new Chess(f).board().flat()) if (p && p.type !== 'p' && V[p.type]) lead += (p.color === color ? 1 : -1) * V[p.type]; } catch { return 0; }
+    return lead;
+  };
+  const end = quietEnd(fen);
+  if (end) return piecesOn(end.fen);
   let c: Chess;
   try { c = new Chess(fen); } catch { return 0; }
-  let lead = 0;
-  for (const p of c.board().flat()) if (p && p.type !== 'p' && V[p.type]) lead += (p.color === color ? 1 : -1) * V[p.type];
+  const lead = piecesOn(fen);
   const mover = c.turn();
   let best = 0; let shift = 0;
   for (const p of c.board().flat()) {

@@ -57,6 +57,17 @@ const valueFor = (l: AnalysisLine | undefined, pov: 'w' | 'b'): number | null =>
   if (typeof v !== 'number') return null;
   return pov === 'w' ? v : -v;
 };
+/** X's line priced at the opponent's BEST reply (Danya v4 26ZX game 1, …Nc6
+ *  before …Qd6: the follow-up came from the line where White answers with
+ *  their blunder Bf4, so …Qd6 at once read "about 5 pawns worse" against a
+ *  board where the opponent had thrown a piece away). The follow-up still
+ *  comes from `line`; what X is worth is what the best reply leaves. `best` is
+ *  the engine's top line after X. */
+export function priceAtBest(line: AnalysisLine, best: AnalysisLine | undefined, mover: 'w' | 'b'): AnalysisLine {
+  const vLine = valueFor(line, mover); const vBest = valueFor(best, mover);
+  if (!best || vLine === null || vBest === null || vBest >= vLine) return line;
+  return { ...line, evaluation: best.evaluation, mate: best.mate };
+}
 const moveOf = (uci: string): { from: string; to: string; promotion?: string } =>
   ({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.slice(4, 5) || undefined });
 

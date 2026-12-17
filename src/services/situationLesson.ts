@@ -33,6 +33,7 @@ import { loadedDiscoveries } from './kingSiege';
 import { queenVsSeventh } from './queenVsPawn';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
+import { quietEnd } from './material';
 import { midTradeSquare, mateThreatsAgainst, checkThenMateAgainst, checkChainMateAgainst, sideToMoveAs } from './threatOut';
 import { detectTactics } from './tacticsDetector';
 import { findLoosePieces } from './loosePieces';
@@ -339,9 +340,15 @@ export function leadWords(c: Chess, leader: Color, points: number): string {
 /** The board once a trade the move started completes (`midTradeSquare`): the
  *  piece that took is off it. The board itself when no trade is under way. */
 function settledBoard(fenBefore: string, san: string, c: Chess): Chess {
+  // ONE SETTLED BOARD (Danya v4 26ZX game 1, gxf5 with …cxb3 to come: the
+  // pawn count read the trade on f5 and missed the knight on b3, so a bishop
+  // up was said as "a pawn more"): every capture that pays, both sides.
+  // Read only while a trade is under way: a quiet board is counted as it stands.
   try {
     const b = new Chess(fenBefore); const m = b.move(san);
     if (m && midTradeSquare(c.fen(), m.color, { fenBefore, san })) {
+      const end = quietEnd(c.fen());
+      if (end) return new Chess(end.fen);
       const s = new Chess(c.fen());
       s.remove(m.to);
       return s;
@@ -355,6 +362,8 @@ function settledBalance(fenBefore: string, san: string, after: string): number {
   try {
     const c = new Chess(fenBefore); const m = c.move(san);
     if (m && midTradeSquare(after, m.color, { fenBefore, san })) {
+      const end = quietEnd(after);
+      if (end) return materialBalance(end.fen);
       const v = MATERIAL_VALUE[m.promotion ?? m.piece] ?? 0;
       bal += m.color === 'w' ? -v : v;
     }
