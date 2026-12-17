@@ -10,3 +10,14 @@
 6:17 PM F8 cause: d20 reads — now 'After …Bxb4, their queen on e3 can come to g5, where it would hit your rook on d8. The engine prefers …Qf6.' (true: Qf6 +2.85 is best, Bxb4 +4.19) | ALREADY | whyNotMove | After …Bxb4 … The engine prefers …Qf6.
 6:17 PM F9 cause: d20 reads — the false 'engine prefers …Bxb4' half is gone; '…Bf6 lets Nbd6 in, and no pawn of yours can ever kick the knight from d6' is true (Bf6 Nbd6 is the engine line, no black pawn can reach c7/e7) | ALREADY | whyNotMove | …Bf6 lets Nbd6 in, and no pawn of yours can ever kick the knight from d6.
 6:19 PM F6 cause: answeringMove judged every non-natural move by one-ply loss alone, so Ncb5 (hits the queen on c7; …Nxa6 Nxc7) counted as losing and Qd3 was called the one answer (d18: Ncb5 +2.37, Qd3 lower) | FIXED | answeringMove (a counter-threat worth the target, new since the board, is an answer) | (no 'one answer' claim on this board). Note: threatComputers.realGame 'teaches through the registry, naming the carrying move…' fails before and after this change.
+6:20 PM F1 cause: depth-20 reads replaced the first-run sentence; ply 34: no 'real mistake' for …Nd7 any more; now '…Nd7 is about as good as …Nxa4, and they stay clearly better' (d20 1.83 vs 1.81) | ALREADY | tryLines | -
+6:20 PM F2 cause: depth-20 reads replaced the first-run sentence; ply 33: 'nothing else comes close' gone; Nd7 said level with Nxa4 | ALREADY | tryLines | -
+6:20 PM F3 cause: depth-20 reads replaced the first-run sentence; ply 33 now 'Ne6 would cost about a pawn, Nxa4 and Nd7 do not' — d20: Ne6 +2.70 vs Nxa4 +1.81, true | ALREADY | habitMoments | -
+6:20 PM F4 cause: depth-20 reads replaced the first-run sentence; ply 34 'only Nxa4 keeps the score' gone | ALREADY | habitMoments | -
+6:20 PM F5 cause: depth-20 reads replaced the first-run sentence; ply 27 'best move is a retreat: Bh4' gone; now 'Bg5 … a hair from Be3, the engine's choice' | ALREADY | tryLines | -
+6:20 PM F7 cause: depth-20 reads replaced the first-run sentence; ply 43 '…Bxb4 is the engine's own choice' gone (d20: …Qf6 best) | ALREADY | tryLines | -
+6:20 PM F10 cause: depth-20 reads replaced the first-run sentence; ply 44 '…Bxb4 … grab is sound' gone | ALREADY | tryLines | -
+6:20 PM F16 cause: depth-20 reads replaced the first-run sentence; ply 73 'inaccuracy' gone; now 'Rb1 is a real mistake … about two pawns worse' (d18 2.4) | ALREADY | tryLines | -
+6:20 PM F17 cause: depth-20 reads replaced the first-run sentence; ply 73 '…Ne6 before …Bxd6' order gone | ALREADY | moveOrder | -
+6:20 PM F25 cause: depth-20 reads replaced the first-run sentence; ply 24 '…Bb7 first — …Ne5 … tempo' gone; now '…Bb7 develops… engine prefers …Ne5, a little better' (true) | ALREADY | planIdeas | -
+6:20 PM F27 cause: depth-20 reads replaced the first-run sentence; ply 28 now '…e5 is a clear step down from …Nc5, and they stay clearly better' (d20 +1.36) | ALREADY | tryLines | -
