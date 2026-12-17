@@ -68,6 +68,10 @@ import { ChessBoard } from '../Board/ChessBoard';
 import type { NarrationArrow, NarrationHighlight, PunishLesson } from '../../types/walkthroughTree';
 import { trapPlayPosition } from '../../services/trapPlayPosition';
 import { transferClause, recordMotif, withTransfer, studentMoveAfterReply } from '../../services/motifLedger';
+import { habitNeedFrom } from '../../services/coachDecider';
+import { weaknessSignalsNow } from '../../services/weaknessSignalLoader';
+import { cueUnasked, lineSans as ladderLineSans, nextRung, type MistakeKind, type MistakeLadder } from '../../services/mistakeLadder';
+import { processPraise } from '../../services/processPraise';
 import { type LearnDecision, learnErrorBarCp, FACT_ROLE, looseClaim, nextLooseSpells, plyOfFen, buildVoicePackage, coachTurn, decidePhaseWave, learnFact, type LaneFact, type LearnFactParts, DANGER_LANES, describeTurnDecision, describeVoicePackage, keptLines, markableSquares, spokenSentenceKeys, STORY_LANE, DNA_BEAT, VERDICT_TURN_CP, instantWaitsForVerdict, type FactStakes, type SpokenLine, type TurnDecision, type VoicePackage, type VoiceFactKind, type VoiceOwner, type ChanceHold, learnThoughtTurn, type LearnTurnMove } from '../../services/coachDecider';
 import { buildPositionalRead } from '../../services/positionalRead';
 import { intentRule, intentWithFallback, nullMoveFen } from '../../services/movePurpose';
@@ -956,6 +960,44 @@ function logReasonSource(fenBefore: string, playedSan: string, said: string, bes
     fen: fenBefore,
     details: JSON.stringify({ playedSan, said, bestPv: bestPvUci.slice(0, 12), replyPv: replyPvUci.slice(0, 12) }),
   });
+}
+
+/** HOLD THE LADDER (COACH-PERSONA §4): the student's new correction becomes
+ *  the ladder the Hint button climbs. A second miss at the same decision (a
+ *  retry from the looked-back board that is a mistake again) is answered with
+ *  rung 5 — the answer and its line — said with the move. Returns that text. */
+function holdLadder(
+  ref: { current: { ladder: MistakeLadder; climbed: number; boards: string[] } | null },
+  setShowMe: (v: boolean) => void,
+  ladder: MistakeLadder | null,
+  boards: string[],
+  /** This game's corrections so far, by kind (piece 5: the cue unasked). */
+  kinds: { current: { gameId: string | null; kinds: MistakeKind[] } },
+  gameId: string | null,
+): string | null {
+  const prev = ref.current;
+  setShowMe(false);
+  if (!ladder) { ref.current = null; return null; }
+  // THE KIND OF MISTAKE IS RECORDED (COACH-PERSONA §4): one row per
+  // correction, with the rungs that were said with the move.
+  void logAppAudit({
+    kind: 'mistake-ladder', category: 'subsystem', source: 'CoachTeachPage.holdLadder',
+    summary: `correction: ${ladder.kind} (${ladder.direction})`,
+    details: JSON.stringify({ rung: 'correction', kind: ladder.kind, direction: ladder.direction, rungs: ladder.rungs.map((x) => x.rung), retry: !!prev && samePosition(prev.ladder.fenBefore, ladder.fenBefore) }),
+    fen: ladder.fenBefore,
+  });
+  if (prev && prev.climbed < 5 && samePosition(prev.ladder.fenBefore, ladder.fenBefore)) {
+    const answer = prev.ladder.rungs.find((x) => x.rung === 5) ?? null;
+    ref.current = { ladder, climbed: 5, boards };
+    return answer?.text ?? null;
+  }
+  if (kinds.current.gameId !== gameId) kinds.current = { gameId, kinds: [] };
+  const unasked = cueUnasked(kinds.current.kinds, ladder.kind);
+  kinds.current.kinds.push(ladder.kind);
+  const cue = unasked ? ladder.rungs.find((x) => x.rung === 3) ?? null : null;
+  ref.current = { ladder, climbed: cue ? 3 : 1, boards };
+  if (cue) setShowMe(true);
+  return cue?.text ?? null;
 }
 
 export function CoachTeachPage({ mode }: {
@@ -1994,6 +2036,13 @@ export function CoachTeachPage({ mode }: {
   /** The board a move is held on (the "Show me" label) — the move itself
    *  lives in `learnMemRef.current.heldMove`. */
   const [heldMoveFen, setHeldMoveFen] = useState<string | null>(null);
+  /** THE MISTAKE LADDER IN PLAY (COACH-PERSONA §4): the student's last
+   *  correction, the rung it has climbed to (1 = said with the move), and the
+   *  boards a Hint tap climbs it from — the board after the mistake and its
+   *  reply, or the board before it once looked back at (Try again). */
+  const ladderRef = useRef<{ ladder: MistakeLadder; climbed: number; boards: string[] } | null>(null);
+  const [ladderShowMe, setLadderShowMe] = useState(false);
+  const ladderKindsRef = useRef<{ gameId: string | null; kinds: MistakeKind[] }>({ gameId: null, kinds: [] });
   // THE REWARD LAYER'S GAME TALLY (David 2026-10-01): the decision streak, the
   // recap medals and the capabilities this game turned green.
   const [learnTally, setLearnTally] = useState<LearnTally>(EMPTY_TALLY);
@@ -10899,7 +10948,13 @@ export function CoachTeachPage({ mode }: {
           // PRAISE WHEN THE BURST FIRES, THEN THE WHY (David 2026-10-18:
           // "Praise!"). Only the burst kinds, from the one praise table the
           // voice rules let through (dnaRules.EARNED_PRAISE).
-          praise = learnPraise(earned, next.streak, move.history.length);
+          // PROCESS PRAISE FIRST (COACH-PERSONA §5): what the student did right —
+          // checked their threat, punished the slip, compared the candidates —
+          // when a computer can prove it; else the plain earned praise.
+          praise = earned
+            ? processPraise({ prior: priorMoveLeadingTo(lastBoardMoveRef.current, fenBefore), fenBefore, san: move.san, reason: grade.reason, rot: move.history.length })?.text
+              ?? learnPraise(earned, next.streak, move.history.length)
+            : null;
           if (next !== learnTallyRef.current) {
             learnTallyRef.current = next;
             setLearnTally(next);
@@ -12846,10 +12901,12 @@ export function CoachTeachPage({ mode }: {
                           theirReplySan: reply ? reply.replace(/^…/, '') : null, ply: move.history.length,
                         },
                         fenAfterReply, student: studentW, holdOf, memory: learnMemRef.current.mistakes() ?? null, focusOwnsMove: ownsTheMoveForFocus,
+                        habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []),
                       });
+                      const ladderSaid = holdLadder(ladderRef, setLadderShowMe, turn.ladder, [fenAfterReply, fenBefore], ladderKindsRef, learnMemRef.current.gameId ?? null);
                       const next = turn.memory;
                       const theirsText = turn.theirs;
-                      const yoursText = turn.yours;
+                      const yoursText = turn.yours && ladderSaid ? `${turn.yours} ${ladderSaid}` : turn.yours;
                       learnMemRef.current.noteMistakes(move.history.length, next);
                       // NO FIRE HOSE (David 2026-12-06): when the turn door
                       // already spoke this turn, it said the mistake in its
@@ -13870,9 +13927,11 @@ export function CoachTeachPage({ mode }: {
               fenAfterReply: move.fen, student: playerColor === 'white' ? 'w' : 'b',
               holdOf: (tag: string) => studentRecordRef.current.capabilities?.get(tag as MisconceptionTagId)?.hold,
               memory: learnMemRef.current.mistakes() ?? null, focusOwnsMove: ownsTheMoveForFocus,
+              habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []),
             });
             learnMemRef.current.noteMistakes(move.history.length, turn.memory);
-            for (const line of [turn.theirs, turn.yours]) {
+            const ladderSaid = holdLadder(ladderRef, setLadderShowMe, turn.ladder, [move.fen, fenBefore], ladderKindsRef, learnMemRef.current.gameId ?? null);
+            for (const line of [turn.theirs, turn.yours && ladderSaid ? `${turn.yours} ${ladderSaid}` : turn.yours]) {
               if (line) speechChainRef.current = speechChainRef.current
                 .then(() => speakLearn(line, { channel: 'mistake', forced: true, intent: 'learn-live' }))
                 .catch(() => undefined);
@@ -14596,6 +14655,26 @@ export function CoachTeachPage({ mode }: {
     // With the question cards gone (2026-08-05) Hint has ONE job again: the
     // engine's best move on the live board.
     const fen = liveFenRef.current;
+    // THE LADDER OWNS HINT AFTER A MISTAKE (COACH-PERSONA §4): each tap climbs
+    // one rung — the better move's job, then where to look, then (Show me) the
+    // answer and its line. Never the answer first.
+    const lad = ladderRef.current;
+    if (lad && lad.boards.some((b) => samePosition(b, fen))) {
+      const rung = nextRung(lad.ladder, lad.climbed);
+      if (rung) {
+        lad.climbed = rung.rung;
+        // A rung past 1 is a hint: the move played from the mistake's board is told.
+        announcedBoardsRef.current.add(lad.ladder.fenBefore.split(' ').slice(0, 2).join(' '));
+        setLadderShowMe(nextRung(lad.ladder, lad.climbed)?.rung === 5);
+        const sans = rung.line && rung.rung === 5 ? ladderLineSans(rung.line.fen, rung.line.uci) : [];
+        const line = rung.line && sans.length > 0 ? walkableLine(rung.line.fen, sans, sans[0]) : null;
+        if (line) setLineWalkArrows(lineArrowsOf(line));
+        if (rung.squares.length > 0) setHighlights(rung.squares.map((square) => ({ square, color: '#eab308' })));
+        void logAppAudit({ kind: 'mistake-ladder', category: 'subsystem', source: 'CoachTeachPage.handleHint', summary: `rung ${rung.rung} (${lad.ladder.kind}, ${lad.ladder.direction})`, details: JSON.stringify({ rung: rung.rung, kind: lad.ladder.kind, direction: lad.ladder.direction, text: rung.text }), fen });
+        void coachDrillSay(rung.text, line ? { lines: [line] } : undefined);
+        return;
+      }
+    }
     // Hint after their own takeback, at that board: the miss they took back
     // weighs in full (David 2026-11-07).
     const tookBack = lastOwnTakebackRef.current;
@@ -14667,7 +14746,7 @@ export function CoachTeachPage({ mode }: {
     } finally {
       setHintBusy(false);
     }
-  }, [hintBusy, coachDrillSay, playerColor]);
+  }, [hintBusy, coachDrillSay, playerColor, lineArrowsOf, setLineWalkArrows]);
 
   // NARRATED CONTINUATION (David 2026-07-18): after a lesson, the coach can
   // play out both sides with Stockfish from where the opening ended and
@@ -15594,7 +15673,7 @@ export function CoachTeachPage({ mode }: {
             onBack={canStepBack ? goToPrevMove : null}
             onForward={canStepForward ? goToNextMove : null}
             onHint={hintBusy ? null : () => void handleHint()}
-            hintLabel={hintBusy ? 'Thinking…' : heldMoveFen ? 'Show me' : undefined}
+            hintLabel={hintBusy ? 'Thinking…' : heldMoveFen || ladderShowMe ? 'Show me' : undefined}
             onRead={handleReadPosition}
             reading={positionNarration.isNarrating}
             onWhy={whyReady && whyAnswer(learnMemRef.current.lastSaid, game.fen) ? handleWhy : null}

@@ -21,6 +21,8 @@ import { lineProofFromUci, type Proof } from './proof';
 import { lineSeatAt } from '../utils/andList';
 import { BLUNDER_CP, INACCURACY_CP, MISTAKE_CP, type SpokenGradeLabel } from './engineConstants';
 import type { HoldRecord } from './holdRate';
+import { correctionTurnText, mistakeLadder, type MistakeLadder } from './mistakeLadder';
+import type { HabitNeed } from './methodBeat';
 
 /** The slice of an engine read the turn uses. */
 export interface TurnRead {
@@ -52,6 +54,9 @@ export interface LearnMistakeInput {
   ply: number;
   /** Their lesson leads this turn. */
   seatLed: boolean;
+  /** REQUIRED — this student's habit standing (`habitNeedFrom`): the ladder's
+   *  closing habit is not re-taught where the record says it is held. */
+  habitNeed: HabitNeed;
 }
 
 /** The grade a cost carries. */
@@ -62,11 +67,11 @@ export function gradeOfCost(costCp: number | null): SpokenGradeLabel {
 
 /** THE MISTAKE TURN: errorWhy's cause, worded by the one recipe table, with
  *  the proof the line gives (marked on the board). */
-export function learnMistakeTurn(i: LearnMistakeInput): MistakeLesson & { proof: Proof | null } {
+export function learnMistakeTurn(i: LearnMistakeInput): MistakeLesson & { proof: Proof | null; ladder: MistakeLadder | null } {
   const sign = i.moverColor === 'white' ? 1 : -1;
   const bestLineUci = i.before.topLines?.[0]?.moves ?? [];
   const replyLineUci = i.after.topLines?.[0]?.moves ?? [];
-  const ew = errorWhy({
+  const errorArgs = {
     secondReads: secondReadsOf(i.before, i.after),
     costCp: i.costCp,
     fenBefore: i.fenBefore,
@@ -79,8 +84,8 @@ export function learnMistakeTurn(i: LearnMistakeInput): MistakeLesson & { proof:
     ...mateContext(i.before, i.after, i.moverColor),
     quality: gradeOfCost(i.costCp),
     priorMove: i.priorMove,
-    namesBetterMove: false,
-  });
+  };
+  const ew = errorWhy({ ...errorArgs, namesBetterMove: false });
   const evalBeforeCp = i.before.isMate
     ? (i.before.mateIn !== null && i.before.mateIn * sign > 0 ? 100_000 : -100_000)
     : i.before.evaluation * sign;
@@ -91,7 +96,14 @@ export function learnMistakeTurn(i: LearnMistakeInput): MistakeLesson & { proof:
     studentReplySan: i.seat === 'them' ? i.studentReplySan : null,
     seatLed: i.seatLed,
   });
-  return { ...out, proof: out.text ? proofOf(i, ew.allowedReasonLine ?? ew.missedReasonLine ?? null) : null };
+  // THE LADDER (COACH-PERSONA §4): the student's own mistake is said as rungs
+  // 0–1, its kind and its habit; the better move's job, the cue and the answer
+  // wait for the student's taps.
+  const ladder = i.seat === 'you' && out.silentWhy !== 'decided-game' && out.silentWhy !== 'below-floor'
+    ? mistakeLadder({ errorArgs, ew, lesson: out, priorMove: i.priorMove, candidateUci: (i.before.topLines ?? []).map((l) => l.moves[0]).filter((u): u is string => !!u), habitNeed: i.habitNeed })
+    : null;
+  const text = ladder ? correctionTurnText(ladder) : out.text;
+  return { ...out, text, ladder, proof: text ? proofOf(i, ew.allowedReasonLine ?? ew.missedReasonLine ?? null) : null };
 }
 
 /** The line the lesson rests on, from the student's seat. */
@@ -123,7 +135,7 @@ export function learnGoodDecision(i: {
 }
 
 /** THE PENDING LESSON of their last move, waiting for the student's reply. */
-export type PendingTheirMistake = Omit<LearnMistakeInput, 'seat' | 'theirReplySan' | 'studentReplySan' | 'holdOf' | 'memory' | 'seatLed'> & { fenAfter: string };
+export type PendingTheirMistake = Omit<LearnMistakeInput, 'seat' | 'theirReplySan' | 'studentReplySan' | 'holdOf' | 'memory' | 'seatLed' | 'habitNeed'> & { fenAfter: string };
 
 /** THE LEARN TURN, whole: their mistake (the coach's last move, said after the
  *  student's reply), then the student's own, or one good-decision line — and
@@ -133,27 +145,29 @@ export function learnMistakeTurns(i: {
   pending: PendingTheirMistake | null;
   /** The pending lesson belongs to the board the student just moved from. */
   pendingOnBoard: boolean;
-  yours: Omit<LearnMistakeInput, 'seat' | 'studentReplySan' | 'holdOf' | 'memory' | 'seatLed'>;
+  yours: Omit<LearnMistakeInput, 'seat' | 'studentReplySan' | 'holdOf' | 'memory' | 'seatLed' | 'habitNeed'>;
   fenAfterReply: string;
   student: 'w' | 'b';
   holdOf: (tag: string) => HoldRecord | undefined;
   memory: MistakeGameMemory | null;
   focusOwnsMove: boolean;
-}): { theirs: string | null; yours: string | null; memory: MistakeGameMemory } {
+  /** REQUIRED — the student's habit standing, for the ladder's habit. */
+  habitNeed: HabitNeed;
+}): { theirs: string | null; yours: string | null; ladder: MistakeLadder | null; memory: MistakeGameMemory } {
   let mem = i.memory ?? NEW_GAME_MEMORY;
   let theirs: string | null = null;
   if (i.pending && i.pendingOnBoard) {
     const { fenAfter: theirBoard, ...pendIn } = i.pending;
-    const t = learnMistakeTurn({ ...pendIn, seat: 'them', theirReplySan: null, studentReplySan: i.yours.playedSan, holdOf: i.holdOf, memory: mem, seatLed: false });
+    const t = learnMistakeTurn({ ...pendIn, seat: 'them', theirReplySan: null, studentReplySan: i.yours.playedSan, holdOf: i.holdOf, memory: mem, seatLed: false, habitNeed: i.habitNeed });
     mem = nextGameMemory(mem, t, theirBoard, i.student);
     theirs = t.text;
   }
-  const y = learnMistakeTurn({ ...i.yours, seat: 'you', studentReplySan: null, holdOf: i.holdOf, memory: mem, seatLed: !!theirs });
+  const y = learnMistakeTurn({ ...i.yours, seat: 'you', studentReplySan: null, holdOf: i.holdOf, memory: mem, seatLed: !!theirs, habitNeed: i.habitNeed });
   let next = nextGameMemory(mem, y, i.fenAfterReply, i.student);
   let yours = y.text;
   if (!yours && i.yours.costCp !== null && !isFault(i.yours.costCp)) {
     const good = learnGoodDecision({ fenBefore: i.yours.fenBefore, playedSan: i.yours.playedSan, before: i.yours.before, holdOf: i.holdOf, memory: mem, ply: i.yours.ply, priorMove: i.yours.priorMove, seatLed: !!theirs, focusOwnsMove: i.focusOwnsMove });
     if (good) { yours = good.text; next = withStems(next, [good.stem]); }
   }
-  return { theirs, yours, memory: next };
+  return { theirs, yours, ladder: y.ladder, memory: next };
 }

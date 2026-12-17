@@ -74,7 +74,23 @@ export function affirmMove(why: string, key: number): string {
   return `${AFFIRM_STEMS[Math.abs(Math.trunc(key)) % AFFIRM_STEMS.length]} — it ${why}.`;
 }
 
-const PRAISE_ALLOWED = new Set<string>([...Object.values(EARNED_PRAISE).flat(), ...STREAK_PRAISE]);
+/** PROCESS PRAISE (COACH-PERSONA §5, David 2026-12-17): earned praise names
+ *  WHAT the student did right — the step of the thought process that found
+ *  the move — never the person (Mueller & Dweck 1998: process praise builds
+ *  persistence; person praise makes a setback a verdict). Said only where a
+ *  computer proves the process (`processPraise`); else the plain earned praise. */
+export type ProcessKind = 'checked-threat' | 'compared' | 'punished';
+export const PROCESS_PRAISE: Readonly<Record<ProcessKind, readonly string[]>> = {
+  'checked-threat': ['You checked their threat first, and that is what found this move.', 'Their threat came first in your thinking, and this move answers it.'],
+  compared: ['You compared the candidates instead of playing the first move you saw.', 'Weighing the candidates found the move that works here.'],
+  punished: ['You asked what their move gave away, and took it.', 'You looked at what their move left behind, and made them pay.'],
+};
+export function processPraiseLine(kind: ProcessKind, rot: number): string {
+  const stems = PROCESS_PRAISE[kind];
+  return stems[((rot % stems.length) + stems.length) % stems.length];
+}
+
+const PRAISE_ALLOWED = new Set<string>([...Object.values(EARNED_PRAISE).flat(), ...STREAK_PRAISE, ...Object.values(PROCESS_PRAISE).flat()]);
 
 /** DNA rule 7 — no move-number prefixes ("12.Nf3" is read "twelve"). A
  *  rephrase, never a drop: the move stays, the number goes. */
