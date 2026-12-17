@@ -91,6 +91,10 @@ export type TryClaim =
   | { kind: 'hits'; targets: TryUnit[]; discovered: { by: TryUnit; target: TryUnit } | null; pins: TryUnit[]; frees: TryUnit | null; /** the try is a pawn capture: the unit it took */ took?: TryUnit }
   /** The reply hits the piece the try moved (a quiet move of theirs). */
   | { kind: 'reply-hits'; reply: string; target: TryUnit; /** the reply is a pawn taking back on the try's square, and it hits another piece of the mover's as it does */ takesBack?: boolean }
+  /** The reply grabs a unit elsewhere and, from there, hits a piece of the
+   *  mover's it would win; the mover's next move in the line guards it (v6b #202:
+   *  …Bxd6 Rxb6 hits the bishop on c6, …Rc8 covers it). */
+  | { kind: 'reply-grab-hits'; reply: string; grabbed: TryUnit; target: TryUnit; cover: string }
   /** The try takes a unit and the reply takes one of the same worth on ANOTHER square, safely: nothing is won. `pinned`: a guard of that square that cannot take back because it is pinned to its king. */
   | { kind: 'reply-regains'; reply: string; taken: TryUnit; pinned: TryUnit | null }
   /** The try clears a line for the mover's queen toward their king. */
@@ -1184,6 +1188,18 @@ function replyHitsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return { claim: { kind: 'reply-hits', reply: dotted(r.san, r.color), target: hit }, at: 1 };
 }
 
+function replyGrabHitsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const r = w.moves[1]; const n = w.moves[2];
+  if (!t || !r || !n || !r.captured || r.to === t.to || r.piece === 'k' || n.captured || w.boards[2].inCheck()) return null;
+  const mover = t.color;
+  const hit = hitsFrom(w.boards[2], r.to as Square).find((u) => u.color === mover && u.piece !== 'p' && u.piece !== 'k'
+    && !w.boards[1].attackers(u.square, r.color).includes(r.from as Square)
+    && legalSeeGainFor(w.boards[2].fen(), u.square, r.color) > 0);
+  if (!hit || n.from === hit.square) return null;
+  if (legalSeeGainFor(w.boards[3].fen(), hit.square, r.color) > 0) return null;
+  return { claim: { kind: 'reply-grab-hits', reply: dotted(r.san, r.color), grabbed: { piece: r.captured as PieceSymbol, square: r.to as Square, color: mover }, target: hit, cover: dotted(n.san, n.color) }, at: 2 };
+}
+
 /** The squares strictly between two squares on one file, rank or diagonal; null when they share no line. */
 function betweenSquares(a: Square, b: Square): Square[] | null {
   const af = FILES.indexOf(a[0]); const ar = Number(a[1]); const bf = FILES.indexOf(b[0]); const br = Number(b[1]);
@@ -2173,6 +2189,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'reply-pins': return [c.pinned.square, c.behind.square];
     case 'kicked': return [c.target.square, c.to, ...c.covered.map((x) => x.square)];
     case 'reply-hits': return [c.target.square];
+    case 'reply-grab-hits': return [c.grabbed.square, c.target.square];
     case 'reply-regains': return [c.taken.square, ...(c.pinned ? [c.pinned.square] : [])];
     case 'bad-bishop': return [c.bishop.square, ...c.pawns];
     case 'plan': return planIdeaSquares(c.idea);
@@ -2549,7 +2566,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyGrabHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     // MATERIAL THE ENGINE DOES NOT BEAR OUT IS NOT WON (mirror 1671V8LrEwk #70/#71, ply 14): two pawns' worth or

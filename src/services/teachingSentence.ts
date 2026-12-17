@@ -4257,6 +4257,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const why = c.pinned ? `: ${tryUnit(c.pinned, student)}, the guard of ${c.taken.square}, is pinned to ${c.pinned.color === student ? 'your' : 'their'} king and cannot take back` : `, and nothing can punish it on ${c.taken.square}`;
       return `If ${t.name}, ${c.reply} takes ${what} straight back${why}. So ${t.name} wins nothing.`;
     }
+    case 'reply-grab-hits': return `If ${t.name} ${c.reply}, the capture on ${c.grabbed.square} also hits ${tryUnit(c.target, student)}, and ${c.cover} covers it.`;
     case 'reply-hits': return c.takesBack ? `If ${t.name}, ${c.reply} takes back and hits ${tryUnit(c.target, student)} as it does.` : `If ${t.name}, ${c.reply} hits ${tryUnit(c.target, student)}.`;
     case 'kicked': return c.covered.length
       ? `${t.name} hits ${tryUnit(c.target, student)} and ${(c.target.color === 'b') === (+c.to[1] > +c.target.square[1]) ? 'drives it back' : 'sends it'} to ${c.to} (${c.reply}): ${andList(c.covered.map((x) => `${andList(x.by.map((u) => tryUnit(u, student)))} ${x.by.length > 1 ? 'cover' : 'covers'} ${x.square}`))}, so the ${TRY_PIECE[c.target.piece]} cannot use ${c.covered.length > 1 ? 'those squares' : 'it'}.`
