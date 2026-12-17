@@ -67,11 +67,16 @@ describe('the turn\'s moment', () => {
     expect(d.spoke).toEqual(['movePoint']);
   });
 
-  it('an error speaks: the verdict, and the danger that costs something now', () => {
-    const d = decideTurn([verdict, threat, plan], '', undefined, null, null, false, turn(140, null));
-    expect(d.spoke).toContain('mistake');
-    expect(d.spoke).toContain('threat');
-    expect(d.spoke).not.toContain('planArc');
+  // FIX C step 1 (2026-12-17): the verdict is the ladder's (one producer of
+  // the correction); the door says only the danger still on the board. Was:
+  // the door spoke the verdict too, and the page then dropped the ladder.
+  it('an error: the ladder owns the verdict, the door says the danger that costs something now', () => {
+    let spoke: string[] = [];
+    const why = heldWhy(() => { spoke = decideTurn([verdict, threat, plan], '', undefined, null, null, false, turn(140, null)).spoke; });
+    expect(spoke).not.toContain('mistake');
+    expect(why.mistake).toBe('ladder-owns');
+    expect(spoke).toContain('threat');
+    expect(spoke).not.toContain('planArc');
   });
 
   it('a phase change, their new plan and an only-move moment speak on any turn', () => {
@@ -149,5 +154,25 @@ describe('the Learn slots', () => {
     expect(row.slots?.theirMove).toMatch(/^empty:/);
     expect(row.words).toBeGreaterThan(0);
     expect(row.heldWhy.planArc).toBe('not-in-slot');
+  });
+});
+
+// FIX C step 1 — THE LADDER OWNS THE CORRECTION. The door builds no second
+// correction (its theirMove / allowed / habit slots are the ladder's), and the
+// page always says the ladder's line on a correction: today it was skipped
+// whenever the door had spoken first (`trackAStarted`).
+describe('the ladder owns the correction', () => {
+  it('the row marks the correction slots as the ladder\'s; the page never drops the ladder line', () => {
+    const habit = fact('mistakeHabit', 'Before every move, ask what their last move threatens.', []);
+    const rows: LearnTurnRow[] = [];
+    const off = onLearnTurn((r) => rows.push(r));
+    try { decideTurn([verdict, habit, threat], '', undefined, null, null, false, turn(140, null)); } finally { off(); }
+    const row = rows.at(-1)!;
+    expect(row.slots?.allowed).toBe('ladder');
+    expect(row.slots?.habit).toBe('ladder');
+    expect(row.slots?.theirMove).toBe('ladder');
+    expect(row.heldWhy.mistakeHabit).toBe('ladder-owns');
+    const page = readFileSync('src/components/Coach/CoachTeachPage.tsx', 'utf8');
+    expect(page).toMatch(/if \(yoursText && \(turn\.ladder \|\| !trackAStarted\)\)/);
   });
 });

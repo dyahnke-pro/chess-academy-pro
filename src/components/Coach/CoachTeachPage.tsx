@@ -12908,12 +12908,13 @@ export function CoachTeachPage({ mode }: {
                       const theirsText = turn.theirs;
                       const yoursText = turn.yours && ladderSaid ? `${turn.yours} ${ladderSaid}` : turn.yours;
                       learnMemRef.current.noteMistakes(move.history.length, next);
-                      // NO FIRE HOSE (David 2026-12-06): when the turn door
-                      // already spoke this turn, it said the mistake in its
-                      // own words; the lesson is not said on top of it.
-                      for (const line of [theirsText, yoursText]) {
-                        if (line && !trackAStarted) chainLine(line, () => speakLearn(line, { channel: 'mistake', forced: true, intent: 'learn-live' }));
-                      }
+                      // THE LADDER OWNS THE CORRECTION (fix C step 1): on a
+                      // correction the door holds its own correction lanes
+                      // (`ladder-owns`), so the ladder's line is the one
+                      // correction and is always said. Their lesson still
+                      // yields to a door that spoke (NO FIRE HOSE, 2026-12-06).
+                      if (theirsText && !trackAStarted) chainLine(theirsText, () => speakLearn(theirsText, { channel: 'mistake', forced: true, intent: 'learn-live' }));
+                      if (yoursText && (turn.ladder || !trackAStarted)) chainLine(yoursText, () => speakLearn(yoursText, { channel: 'mistake', forced: true, intent: 'learn-live' }));
                     } catch { /* the lesson never blocks the turn */ }
                     // THE THREAD ACROSS MOVES (David 2026-10-06): the student's move
                     // pays off an idea the coach said earlier — close the loop.

@@ -47,7 +47,8 @@ describe('the opening story in the door', () => {
     const d = decideTurn([roads, theirs, cost], '', undefined, null, null, false, { kind: 'late', ply: 12, slipCp: 300, priceSettled: true, price: null, midExchange: null, decision: null });
     expect(d.spoke).not.toContain(STORY_LANE.fork);
     expect(d.spoke).not.toContain(STORY_LANE['their-setup']);
-    expect(d.spoke).toContain(STORY_LANE['structure-cost']);
+    // FIX C step 1: the move's price is the correction's cause — the ladder's.
+    expect(d.held).toContain(STORY_LANE['structure-cost']);
   });
   it('a trade in progress keeps even the move\'s price for after it, with the reason', () => {
     const rows: Array<{ heldWhy?: Record<string, string> }> = [];
@@ -55,7 +56,8 @@ describe('the opening story in the door', () => {
     try {
       const d = decideTurn([roads, theirs, cost], '', undefined, null, null, false, { kind: 'instant', ply: 12, slipCp: 300, priceSettled: true, price: null, midExchange: 'd5', decision: null });
       expect(d.spoke).toEqual([]);
-      expect(rows.at(-1)?.heldWhy?.[STORY_LANE['structure-cost']]).toBe('mid-exchange');
+      // FIX C step 1: the price is the ladder's whatever the trade.
+      expect(rows.at(-1)?.heldWhy?.[STORY_LANE['structure-cost']]).toBe('ladder-owns');
     } finally { off(); }
   });
 });

@@ -124,15 +124,17 @@ describe('the thought: one reason for each move, whichever computer gave it', ()
     expect(d.spoke).toEqual(['theirPurpose', 'theirMoveCost']);
   });
 
-  // FIX A (the slots, 2026-12-17): a correction says ONE cause — the verdict's
-  // other readings (the drawback, the fundamental) fill no slot and wait.
-  it('a slip says one cause: the verdict leads its slot, its other readings wait', () => {
+  // FIX A (the slots, 2026-12-17): a correction says ONE cause. FIX C step 1:
+  // that cause is the ladder's (one producer, mistakeLadder.boards.test); the
+  // door holds the verdict and its other readings as the ladder's.
+  it('a slip says one cause: the verdict and its other readings are the ladder\'s', () => {
     const d = decideTurn([
       fact('mistake', 'That was a mistake.', ['d6'], { stakes: costStakes(300) ?? undefined }),
       fact('drawback', 'It left the pawn behind it without a guard.', ['f6'], { stakes: costStakes(50) ?? undefined }),
       fact('fundamental', 'The same piece moved twice in the opening.', ['e7'], { stakes: costStakes(100) ?? undefined }),
     ], undefined, undefined, null, null, false, { ...LATE, slipCp: 300 });
-    expect(d.spoke).toEqual(['mistake']);
+    expect(d.spoke).toEqual([]);
+    expect(d.held).toContain('mistake');
   });
 });
 
@@ -201,26 +203,29 @@ describe('every lane and every clause kind answers which step it says', () => {
 });
 
 describe('the thought: the habit closes the turn (WO-ONE-COACH-01)', () => {
-  it("a mistake's habit is its own fact, said after the loss and the board's news", () => {
+  // FIX C step 1: the loss and its habit are the ladder's (its spoken order:
+  // their move, what yours allowed, the habit — turnSlots.SPOKEN_ORDER); the
+  // door says only the board's news.
+  it("a mistake's loss and habit are the ladder's; the door says the board's news", () => {
     const d = decideTurn([
       fact('mistakeHabit', 'Next time: before taking a free pawn, ask why they let you.', [], { claims: ['method:mistake-turn'] }),
       fact('mistake', 'That took the pawn on f7, but the king takes back — you lose a bishop for a pawn.', ['f7'], { stakes: { points: 2, plies: 1 } }),
       fact('tactic', 'And now their knight can fork your king and rook.', ['c2', 'e1', 'a1'], { stakes: { points: 5, plies: 2 } }),
     ], undefined, undefined, null, null, false, { ...LATE, slipCp: 200 });
-    expect(d.spoke).toContain('mistake');
-    expect(d.spoke.at(-1)).toBe('mistakeHabit');
-    expect(d.pkg.kept.at(-1)?.text).toMatch(/^Next time:/);
+    expect(d.spoke).toEqual(['tactic']);
   });
 });
 
 describe('the thought: one habit a turn, and it is the mistake\'s own', () => {
-  it('the mistake\'s habit holds another habit lane, whatever its value', () => {
+  // FIX C step 1: on a correction the habit is the ladder's rung 6 (chosen by
+  // the kind of mistake); the door says no habit lane at all.
+  it('on a correction the door says no habit: the ladder\'s is the one', () => {
     const d = decideTurn([
       fact('mistake', 'That took the pawn on f7, but the king takes back — you lose a bishop for a pawn.', ['f7'], { stakes: { points: 2, plies: 1 } }),
       fact('blunderCheck', 'Blunder check before you let go of a piece: run CCT for them.', ['f7'], { claims: ['method:blunder-check'], stakes: { points: 3, plies: 1 } }),
       fact('mistakeHabit', 'Next time: before taking a free pawn, ask why they let you.', [], { claims: ['method:mistake-turn'] }),
     ], undefined, undefined, null, null, false, { ...LATE, slipCp: 200 });
-    expect(d.spoke).toContain('mistakeHabit');
+    expect(d.spoke).not.toContain('mistakeHabit');
     expect(d.spoke).not.toContain('blunderCheck');
   });
 });

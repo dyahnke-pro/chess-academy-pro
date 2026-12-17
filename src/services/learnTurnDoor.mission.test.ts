@@ -101,13 +101,15 @@ describe('the Learn door under a mission', () => {
     const nextChance = { fen: nextBoard, squares: ['e5', 'c4'], mate: false, theirMate: false };
     const rows: LearnTurnRow[] = [];
     const off = onLearnTurn((r) => rows.push(r));
-    const said = coachTurn({ posture: 'learn', turn: { ...turn, ply: 25, slipCp: 900 }, facts: laneFacts([miss]), priorLead: null, green: null, beginner: false, turnHolds: new Set(), owner: 'focus:tactics', chance: nextChance });
+    // FIX C step 1: on a correction the miss is the ladder's; the chance hold
+    // is read on an open turn (no moment).
+    const said = coachTurn({ posture: 'learn', turn: null, facts: laneFacts([miss]), priorLead: null, green: null, beginner: false, turnHolds: new Set(), owner: 'focus:tactics', chance: nextChance });
     off();
     expect(said.pkg.spoken).toMatch(/queen on d7/);
     expect(rows[0].heldWhy.mistake).toBeUndefined();
     // CONTROL: the same square holding the same piece on both boards is the
     // next chance itself — the line waits.
-    const same = coachTurn({ posture: 'learn', turn: { ...turn, ply: 25, slipCp: 900 }, facts: laneFacts([{ ...miss, fen: nextBoard }]), priorLead: null, green: null, beginner: false, turnHolds: new Set(), owner: 'focus:tactics', chance: nextChance });
+    const same = coachTurn({ posture: 'learn', turn: null, facts: laneFacts([{ ...miss, fen: nextBoard }]), priorLead: null, green: null, beginner: false, turnHolds: new Set(), owner: 'focus:tactics', chance: nextChance });
     expect(same.pkg.spoken).toBe('');
   });
   it('their mate threat waits too', () => {

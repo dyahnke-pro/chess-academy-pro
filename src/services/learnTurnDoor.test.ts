@@ -683,8 +683,9 @@ describe('a good move always gets its own reason (David 2026-10-14)', () => {
 
   it('their move gets one reason too, across both waves (Learn tape 2026-10-29: d4 explained twice)', () => {
     const B = 'rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4';
-    // A turn Learn speaks on (a correction priced at zero isolates the claims).
-    const turn = { kind: 'late' as const, ply: 6, slipCp: 0, priceSettled: true, price: null, midExchange: null, decision: null };
+    // A turn Learn speaks on with a their-move slot: a decision (FIX C step 1 —
+    // a correction's their-move slot is the ladder's).
+    const turn = { kind: 'late' as const, ply: 6, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: 'clear-best' as const };
     const one = decideTurn([
       { lane: 'theirIntent', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, text: 'Their d4 frees their bishop on c1 to come out with bishop to d2.', fen: B, squares: ['d4', 'c1', 'd2'] },
       // The board job, as `theirBoardPoint` emits it: the fallback reason for
@@ -739,11 +740,12 @@ describe('the turn\'s lead is a fact that spoke (prod Learn audit 2026-10-29, pl
     // carried its own habit, and "one habit a turn" kept the verdict's — the
     // row still named the held blunder check as the lead, and the next wave
     // anchored on a sentence nobody heard.
-    const turn = { kind: 'late' as const, ply: 18, slipCp: 242, priceSettled: true, price: null, midExchange: null, decision: null };
+    // FIX C step 1: on a correction both lanes are the ladder's, so the lead
+    // rule is read on an open turn (no moment).
     const d = decideTurn([
       { lane: 'mistake', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, claims: ['method:what-it-left'], text: 'Bishop to d6 was a mistake. The question that catches this: what did their last move attack?', fen: FEN, squares: ['d6'], stakes: costStakes(242) ?? undefined },
       { lane: 'blunderCheck', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.method, claims: ['method:blunder-check'], text: 'Blunder check before you let go of a piece: run CCT for them. Here the answer was your rook on h8.', fen: FEN, squares: ['h8'], stakes: { points: 5, plies: 1 } },
-    ], undefined, undefined, null, null, false, turn);
+    ], undefined, undefined, null, null, false, null);
     expect(d.spoke.length).toBeGreaterThan(0);
     if (d.lead) expect(d.spoke).toContain(d.lead.lane);
   });
