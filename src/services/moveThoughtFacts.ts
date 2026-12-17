@@ -23,7 +23,7 @@ import { knownSlipIndexNow, knownSlipsAt, type KnownSlipIndex } from './knownSli
 import { lineSeatAt } from '../utils/andList';
 import { newLessonVoice } from './reviewMoveBriefing';
 import { IDEA_FAMILY, depthClaim, type IdeaKind } from './ideaKind';
-import { composeThought, mateProven, NOT_LED, type ComposedThought, type ThoughtFact, type ThoughtSource } from './thoughtComposer';
+import { composeThought, mateProven, NOT_LED, ownClaims, type ComposedThought, type ThoughtFact, type ThoughtSource } from './thoughtComposer';
 import { placeFact, stakesOf, LOCAL_THREAD, type CoachFact, type CoachFactKind, type FactSeat, type FactGroup } from './coachFact';
 import { depthClauses, type DepthClause } from './thinkAloud';
 import type { LessonVoice } from './reviewMoveBriefing';
@@ -1706,7 +1706,11 @@ const MOVE_STEPS_OF_STORY: ReadonlySet<string> = new Set(['yours', 'theirs']);
  *  the groups the question asks about ("why did they play that?" — their
  *  move, their side, the danger, the line; `questionThought.QUESTION_IDEAS`):
  *  one ordering for every surface, never a lane's own stack of sentences. */
-export function questionThought(asked: Omit<MoveThoughtInput, 'phrases' | 'tense' | 'moveReads' | 'soundPlies' | 'unpricedCredit'>, groups: ReadonlySet<FactGroup>, refuted: RefutedAlternative | null, reason: DecisiveReason | null): ComposedThought {
+export function questionThought(asked: Omit<MoveThoughtInput, 'phrases' | 'tense' | 'moveReads' | 'soundPlies' | 'unpricedCredit'>, groups: ReadonlySet<FactGroup>, refuted: RefutedAlternative | null, reason: DecisiveReason | null,
+  /** Claims the answer already says ahead of the thought (the why unit's,
+   *  `whyUnitClaims`) — a fact that says only these is its second producer. */
+  saidClaims: ReadonlySet<string> = new Set(),
+): ComposedThought {
   // A question is answered on the board in front of the student, in the present.
   const input: Omit<MoveThoughtInput, 'phrases'> = { ...asked, tense: 'now', moveReads: writerFor('chat').moveReads, soundPlies: null, unpricedCredit: writerFor('chat').unpricedCredit };
   const voice = newLessonVoice();
@@ -1720,7 +1724,8 @@ export function questionThought(asked: Omit<MoveThoughtInput, 'phrases' | 'tense
   const all = [...facts, ...(alt ? [alt] : []), ...(next ? [next] : []), ...(purpose ? [purpose] : []), ...studentMoveFacts(input), ...lessonBoardFacts(input)];
   // A story line about the board, not the move ("both kings are on the
   // kingside"), answers no question about a move: the lesson's thread only.
-  return composeThought(all.filter((f) => groups.has(f.group) && !(f.source === 'openingStory' && !MOVE_STEPS_OF_STORY.has(f.step))), 'chat', voice, NOT_LED, null, moveSquaresOf(input.fenBefore, input.san));
+  const saysOnlySaid = (f: ThoughtFact): boolean => { const own = ownClaims(f); return own.length > 0 && own.every((c) => saidClaims.has(c)); };
+  return composeThought(all.filter((f) => groups.has(f.group) && !(f.source === 'openingStory' && !MOVE_STEPS_OF_STORY.has(f.step)) && !saysOnlySaid(f)), 'chat', voice, NOT_LED, null, moveSquaresOf(input.fenBefore, input.san));
 }
 
 /** A "Learn how to think" step board: the board the question was asked on

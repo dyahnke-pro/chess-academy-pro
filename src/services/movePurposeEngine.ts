@@ -15,6 +15,9 @@ import { stepThought } from './moveThoughtFacts';
 import type { ThinkingStep } from './thinkingSteps';
 import type { LessonPositionCandidate } from './thinkingPositions';
 import { candidateMoves, type WeighRead } from './weighedMoves';
+import { askedDecisionText, decisionWhy, whyUnitClaims } from './whyUnit';
+import { db } from '../db/schema';
+import { DEFAULT_STUDENT_RATING } from './ratingBands';
 
 const DEPTH = 14;
 const BUDGET_MS = 900;
@@ -167,7 +170,24 @@ export async function askedMoveThought(
   const me = board.studentColor === 'white' ? 'w' : 'b';
   const seat: 'student' | 'opponent' = (fenBefore.split(' ')[1] === 'b' ? 'b' : 'w') === me ? 'student' : 'opponent';
   const reason = q === 'opponent-move' ? null : decisiveReason({ fenBefore, san, reads, seat, prevCapture: captureRunOfMoves(null, board.history), namesStudentMoves: true });
-  const answer = answerQuestionThought(q, { fen: board.fen, history: board.history, studentColor: board.studentColor, bestUci: uci, reads, reason });
+  // THE WHY UNIT LEADS A "WHY IS THIS BEST?" ANSWER (one coach, PLAN-WHY-DECIDER
+  // fix P): the move against the one a player at the student's rating weighs,
+  // the difference proved on the lines — the same unit Learn and Review open
+  // with. The composed thought follows, without the facts that say its claims.
+  let lead: string | null = null;
+  let saidClaims: ReadonlySet<string> = new Set();
+  if (q === 'why-best-move') {
+    const rating = (await db.profiles.get('main').catch(() => undefined))?.currentRating ?? DEFAULT_STUDENT_RATING;
+    const best = reads.before.find((l) => l.rank === 1) ?? reads.before[0] ?? null;
+    const weigh = await temptingReads(fenBefore, rating, best ? { evaluation: best.evaluation, mate: best.mate ?? null, moves: best.moves } : null).catch(() => null);
+    const w = weigh ? decisionWhy({ fenBefore, playedSan: san, lines: weigh, rating }) : null;
+    if (w?.unit) { lead = askedDecisionText(w.unit); saidClaims = new Set(whyUnitClaims(w.unit, fenBefore)); }
+  }
+  const answer = answerQuestionThought(q, { fen: board.fen, history: board.history, studentColor: board.studentColor, bestUci: uci, reads, reason, saidClaims });
+  if (lead) {
+    const mv = new Chess(fenBefore).move(san);
+    return { text: answer ? `${lead} ${answer.text}` : lead, move: answer?.move ?? { san: mv.san, from: mv.from, to: mv.to }, reason };
+  }
   return answer ? { ...answer, reason } : null;
 }
 

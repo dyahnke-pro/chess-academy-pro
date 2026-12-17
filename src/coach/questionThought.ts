@@ -79,6 +79,8 @@ export interface QuestionContext {
   reads: IntentReads | null;
   /** THE reason the move is best (`decisiveReason`), for its choices step. */
   reason: DecisiveReason | null;
+  /** Claims said ahead of the thought (the why unit's); none = empty. */
+  saidClaims?: ReadonlySet<string>;
 }
 
 export interface QuestionAnswer { text: string; move: { san: string; from: string; to: string } }
@@ -139,7 +141,7 @@ export function answerQuestionThought(q: ThoughtQuestion, ctx: QuestionContext):
     reads: ctx.reads, costCp: null,
     // Asked: the answer says what their move aims at, however plain.
     plainThreatsSeen: plainThreatsSeenFor(CHAT_WRITER, false),
-  }, new Set(spec.groups), null, spec.move === 'best' ? ctx.reason : null);
+  }, new Set(spec.groups), null, spec.move === 'best' ? ctx.reason : null, ctx.saidClaims ?? new Set());
   const text = composed.spoken.trim();
   return text ? { text, move: { san: mv.san, from: mv.from, to: mv.to } } : null;
 }

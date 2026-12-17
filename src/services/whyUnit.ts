@@ -444,6 +444,15 @@ export function reviewDecisionText(u: WhyUnit): string {
   return `${withConcept(`Your ${u.move} ${job}`, u.concept)} ${u.contrast.san} would have ${would}.`;
 }
 
+/** THE DECISION'S WHY, AS CHAT SAYS IT (the student asked about the move, so
+ *  both moves are named, present tense): "Nxg5 wins their queen. Nc3 would
+ *  let their queen get away." */
+export function askedDecisionText(u: WhyUnit): string {
+  const job = keptWords(u.cause).replace(/^kept/, 'keeps').replace(/^won/, 'wins').replace(/^mated/, 'mates');
+  const would = causeWords(u.cause, 'would').replace(/^lets/, 'let').replace(/^hands/, 'hand').replace(/^gives/, 'give').replace(/^costs/, 'cost');
+  return `${withConcept(`${u.move} ${job}`, u.concept)} ${u.contrast.san} would ${would}.`;
+}
+
 /** THE UNIT'S CLAIMS, in the walk's claim vocabulary — the error computer's
  *  `better-move:`, `lineCompare`'s `line-compare:` / `allows:`, the try
  *  reader's `try:<move>:wins|leaves-taken|lets-escape:<square>` (and its
