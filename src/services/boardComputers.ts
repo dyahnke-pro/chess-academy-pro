@@ -374,7 +374,7 @@ import { oppositeWingsRace } from './planRace';
 import { moveIdeaFact, moveLead, moveGerund, moveSeat, closeSentence, placedAs, castlePrepClaim, linePlays, followPvOf, orderMatters, horizonSaid, replyAnswers, boardTeacherThought, deepThought, FACT_SET_SURFACES, JOB_WEIGHT, STOCK_PHRASE, onlyMove, type MoveWords, type FactSetMultiKind } from './thoughtReads';
 import { renderMustDefend, renderMustDefendHit, renderNewThreat, renderLineEnd, renderDeflection } from './teachingSentence';
 import type { PhraseMemory } from '../utils/phraseMemory';
-import { sayIdea } from '../utils/phraseMemory';
+import { sayIdea, phrasesNoted } from '../utils/phraseMemory';
 import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
@@ -2054,9 +2054,8 @@ function teacherWithIdeas(
   const phrases = new Map(spokenIdeas);
   const read = buildReviewMoveTeachingFact(fenBefore, san, moverIsStudent, phrases);
   if (!read) return null;
-  const ideaClaims = [...phrases]
-    .filter(([k, n]) => n !== (spokenIdeas.get(k) ?? 0))
-    .map(([k]) => `idea:${k}:${spokenIdeas.get(k) ?? 0}`);
+  // the ideas its read picked words for (noted, not yet said: `phraseMemory.phrasesNoted`)
+  const ideaClaims = phrasesNoted(phrases).map((k) => `idea:${k}:${spokenIdeas.get(k) ?? 0}`);
   return { fact: read, ideaClaims };
 }
 
@@ -7445,7 +7444,7 @@ export const BOARD_COMPUTERS = {
         return moveIdeaFact(fact, w, { kind: 'checkmate', idea: 'mate', weight: 100, text: `${who} checkmate — the king has no reply`, squares: [] });
       }
       return r.aspects.flatMap((a) => {
-        const verb = a.horizon && horizonSaid(phrases, a.kind) ? `${a.verb}${a.horizon}` : a.verb;
+        const verb = a.horizon && horizonSaid(phrases, a.kind, a.horizon) ? `${a.verb}${a.horizon}` : a.verb;
         const f = moveIdeaFact(fact, w, { kind: a.kind, idea: a.idea, weight: a.weight, text: moveLead(w, verb), alsoText: `It also ${verb}`, squares: a.squares, restates: a.restates === true, tag: a.kind === 'aspect-threat' ? a.squares[0] ?? '' : '', ...(a.claims ? { extraClaims: a.claims } : {}) });
         return f ? [f] : [];
       });

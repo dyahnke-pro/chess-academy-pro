@@ -116,7 +116,7 @@ import { FACET_ROLE, type FacetTag } from './reviewFacetRank';
 import { stepOf, FACT_GROUP, type ComputerName, type CoachFact } from './coachFact';
 import { reviewFacet, reworded, type ReviewFacet, type ReviewFacetParts } from './reviewFacet';
 import { type Proof } from './proof';
-import { newPhraseMemory } from '../utils/phraseMemory';
+import { newPhraseMemory, phrasesSpoken } from '../utils/phraseMemory';
 import type { GamePly } from './gameEndReads';
 import { positionOf } from '../utils/samePosition';
 import { yieldToScreen } from '../utils/yieldToScreen';
@@ -2266,6 +2266,8 @@ function* reviewSegmentSteps(
     // THE MIRROR KEY'S BOARD (bench only; nothing reads it with no key loaded): what is composed and
     // decided from here to the end of this move is about this move's boards.
     setMirrorBoard(fenPair);
+    // A wording picked on an earlier move and never said is forgotten: this move's words start clean.
+    phrasesSpoken(reviewPhrases, []);
     const forcedRunFact = readBoard('forcedRun', { fenBefore: fenPair.fenBefore, san: m.san, student: playerColor === 'black' ? 'b' : 'w', history: sansForRun.slice(0, i), line: sansForRun.slice(i + 1), evalsAfter: gameEvals });
     if (forcedRunFact) forcedRunStart = m.ply;
     const fullMove = Math.ceil(m.ply / 2);
@@ -2978,6 +2980,9 @@ function* reviewSegmentSteps(
           facets.push(raw);
           facetCommits.set(raw, () => {
             for (const k of memoryHere.keys) { thoughtKeys.add(k); if (!nearKeys.has(k)) thoughtLastSaid.set(k, m.ply); }
+            // The wording memory learns what the thought SAID, never what its facts computed
+            // (builder 27: a held luft made the next one "the same back-rank insurance").
+            phrasesSpoken(phrasesHere, thought.kept.map((f) => f.text));
             for (const [k, n] of phrasesHere) thoughtPhrases.set(k, n);
             // A kept fact on a plan thread (a passer made, an outpost
             // planted) is a step the story follows.
@@ -3584,6 +3589,8 @@ function* reviewSegmentSteps(
         // What SPOKE is what survived the turn's length too, not the door's
         // list — an evicted fact is not said and must stay free to speak later.
         const spokenSet = new Set(uncappedParts);
+        // The facets' wording memory advances on what this move SAID (`phrasesSpoken`).
+        phrasesSpoken(reviewPhrases, uncappedParts);
         keptRaw.forEach((raw, i) => {
           if (!spokenSet.has(kept[i].text)) return;
           commitByRaw.get(raw)?.();

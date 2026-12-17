@@ -1,3 +1,4 @@
+import { phrasesSpoken } from '../utils/phraseMemory';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { introHead } from '../test/introPattern';
@@ -319,8 +320,9 @@ describe('the long horizon is said twice a lesson, then the change alone', () =>
   it('the third file opened says only that it opens', () => {
     const fen = 'rnbqkbnr/ppp2ppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3';
     const phrases = new Map<string, number>();
-    const said = [1, 2, 3].map(() => moveThoughtFacts({ register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, tense: 'now', fenBefore: fen, san: 'exd5', moverIsStudent: true, prev: NO_PREV_CAPTURE, line: null, theirLast: null, history: [], phrases, reads: null, costCp: null })
-      .find((f) => f.kind === 'aspect-opens-file')?.text ?? '');
+    // each saying is SAID before the next: the memory counts what was spoken (builder 27)
+    const said = [1, 2, 3].map(() => { const t = moveThoughtFacts({ register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, tense: 'now', fenBefore: fen, san: 'exd5', moverIsStudent: true, prev: NO_PREV_CAPTURE, line: null, theirLast: null, history: [], phrases, reads: null, costCp: null })
+      .find((f) => f.kind === 'aspect-opens-file')?.text ?? ''; phrasesSpoken(phrases, [t]); return t; });
     expect(said[0]).toMatch(/opens the e-file, a road for the rooks from now on\.$/);
     expect(said[1]).toMatch(/a road for the rooks from now on/);
     expect(said[2]).toMatch(/opens the e-file\.$/);
