@@ -1733,10 +1733,10 @@
    "coach": {
     "ply": 30,
     "computer": "moveOrder",
-    "text": "Rxe6+ first — d5 straight away would run into …Nd8, and the engine rates it about a pawn worse.",
+    "text": "Rxe6+ first — d5 straight away would run into …Nd8, and the engine rates it about a pawn worse. Both moves belong in the plan; the order is what decides.",
     "where": "ply 30"
    },
-   "note": "on his board (after the blunder …Ke7) the right order of the punishment is computed: Rxe6+ before d5. The v1 'one clean way to cash in' habit line no longer fires on a game ply (it now fires on line boards, e.g. after Qxc4) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
+   "note": "on his board (after the blunder …Ke7) the right order of the punishment is computed: Rxe6+ before d5. The v1 'one clean way to cash in' habit line no longer fires on a game ply (it now fires on line boards, e.g. after Qxc4) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] [v4 session 2: moveOrder timing principle (#153) appended]"
   },
   "157": {
    "ply": 14,

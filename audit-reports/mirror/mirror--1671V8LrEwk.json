@@ -639,10 +639,10 @@
    "coach": {
     "ply": 43,
     "computer": "moveOrder",
-    "text": "Their a4 comes first for a reason — Ng5 straight away would have run into your …g6, and the engine rates it a little worse.",
+    "text": "Their a4 comes first for a reason — Ng5 straight away would have run into your …g6, and the engine rates it a little worse. Both moves belong in their plan; the order is what decides.",
     "where": "ply 43"
    },
-   "note": "Ng5 met by …g6 is said; the mate threat it carries (Qxh7#, the f8 rook boxing the king) is never named, and the lesson 'a mate-in-one threat is easy to parry' is missing. Worse, ply 44 has a false 'If Ng5, it hits your pawn on f7 and your pawn on h7 but threatens nothing serious…' Build: the threat reader must name a mate threat as mate (and the parry), never 'nothing serious'"
+   "note": "Ng5 met by …g6 is said; the mate threat it carries (Qxh7#, the f8 rook boxing the king) is never named, and the lesson 'a mate-in-one threat is easy to parry' is missing. Worse, ply 44 has a false 'If Ng5, it hits your pawn on f7 and your pawn on h7 but threatens nothing serious…' Build: the threat reader must name a mate threat as mate (and the parry), never 'nothing serious' [v4 session 2: moveOrder timing principle (#153) appended]"
   },
   "60": {
    "ply": 44,
