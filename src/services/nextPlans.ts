@@ -680,7 +680,7 @@ export function deriveNextPlanFacts(
       : pawnDiff >= 1 ? `your extra pawn${pawnDiff > 1 ? 's' : ''}`
       : 'your material edge';
     const anyPawns = all.some((c) => c.type === 'p' && c.color === studentColorWB);
-    add('convert', `convert your extra material`, `converting your extra material`, `trade pieces${anyPawns ? ', keep the pawns,' : ''} and keep it simple — every trade makes ${surplus} count for more`, []);
+    add('convert', `convert your extra material`, `converting your extra material`, `trade pieces${anyPawns ? ', keep the pawns,' : ''}`, []);
   }
 
   // 8. Bishop pair → open the position for the two bishops, HOW spelled out.

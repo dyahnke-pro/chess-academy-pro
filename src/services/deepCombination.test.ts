@@ -112,14 +112,14 @@ describe('the bait taken — the natural capture of the piece that just landed',
     // Below the frequency bar, said as the natural capture — never "many players".
     expect(b!.p).toBeLessThan(0.2);
     const text = baitSentence(t, b!, student, 'live', true)!;
-    expect(text).toMatch(/^This sets a trap: taking the knight on d6 looks natural, but after …Rxd6, Rxd6 wins the exchange/);
+    expect(text).toMatch(/^This sets a trap on the knight on d6: after …Rxd6, Rxd6 wins the exchange/);
     expect(text).not.toMatch(/many players/);
   });
   it('remembering-im-emory-tate#2: …Nxg6 walks into mate, and the answer is held while it is still the student\'s', () => {
     const { t, student } = treeOf(fan('remembering-im-emory-tate#2'));
     const b = baitBranch(t, student);
     expect(b?.kind).toBe('mate');
-    expect(baitSentence(t, b!, student, 'live', false)).toBe('This sets a trap: taking the pawn on g6 looks natural, but …Nxg6 walks into mate.');
+    expect(baitSentence(t, b!, student, 'live', false)).toBe('This sets a trap on the pawn on g6: …Nxg6 walks into mate.');
   });
   it('without the landed square the take is not read (the frequency bar alone)', () => {
     const f = fan('modern-chess-technique#3');

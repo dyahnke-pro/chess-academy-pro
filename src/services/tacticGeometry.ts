@@ -490,15 +490,15 @@ export function zwischenzugRefuted(ctx: GeometryContext): GeometryRead | null {
   const piece = pieceWord('your', kept.type, owedAt.sq);
   const text = tense(ctx,
     rot(ctx.fen,
-      `Their in-between check looks scary, but it runs out of steam: ${step}, and ${piece} stays yours.`,
+      `Their in-between check runs out: ${step}, and ${piece} stays yours.`,
       `That in-between check is their last trick: ${step}, and ${piece} is safe again.`),
-    `Their in-between check looked scary, but it ran out of steam: ${step}, and ${piece} would have stayed yours.`);
+    `Their in-between check ran out: ${step}, and ${piece} would have stayed yours.`);
   const proof = lineProofFromUci(ctx.fen, ctx.pv.slice(0, 4), lineSeatAt(ctx.fen, ctx.me));
   if (!proof) return null;
   const owed = owedAt.won;
   return {
     act: 'zwischenzug-refuted', text, namesMove: true,
-    idea: 'Their in-between check looks scary — follow it one move further before giving anything back.',
+    idea: 'Follow their in-between check one move further before giving anything back.',
     squares: [e.mv.from, e.mv.to, lm.to, owedAt.sq], proof, stakes: { points: owed, plies: 1 }, motif: 'zwischenzug', claim: `geo:zwischen:${lm.to}`,
   };
 }

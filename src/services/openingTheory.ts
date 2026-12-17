@@ -174,7 +174,7 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
     const sharp = alt ? forcingReplyOf(fenBefore, alt) : null;
     if (alt && sharp && !forcingReplyOf(fenBefore, san)) {
       const them: Color = mover === 'w' ? 'b' : 'w';
-      out.push({ kind: 'book-alternatives', clause: 'keeps the lines simpler than the other road', sentence: renderFewerTrickyLines({ chosen: dotted(clean(san), mover), alt: dotted(clean(alt), mover), reply: dotted(sharp.reply, them), target: sharp.target, targetPiece: PIECE_WORD[sharp.piece] ?? 'piece', hits: sharp.hits, mine }), squares: [sharp.target], names: [san, alt, sharp.reply] });
+      out.push({ kind: 'book-alternatives', clause: 'gives fewer forcing answers than the other road', sentence: renderFewerTrickyLines({ chosen: dotted(clean(san), mover), alt: dotted(clean(alt), mover), reply: dotted(sharp.reply, them), target: sharp.target, targetPiece: PIECE_WORD[sharp.piece] ?? 'piece', hits: sharp.hits, mine }), squares: [sharp.target], names: [san, alt, sharp.reply] });
     }
   }
   const ownAim = aimOf(fenBefore, san, mover, mine);

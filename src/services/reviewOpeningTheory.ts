@@ -262,7 +262,7 @@ function scoreClause(
 ): string {
   if (m.scoreForMover == null) return '';
   const side = moverColor === 'white' ? 'White' : 'Black';
-  const benefit = studentColor && moverColor !== studentColor && m.scoreForMover <= 0.47 ? ' — comfortable for you' : '';
+  const benefit = studentColor && moverColor !== studentColor && m.scoreForMover <= 0.47 ? ' — it scores under half for them' : '';
   return `, and from here it ${scoreWords(m.scoreForMover)} for ${side}${benefit}`;
 }
 
@@ -626,7 +626,7 @@ function lineCompareClause(
   // only about the mainline, which is what we actually computed.
   const forcing = dive.filter((d) => d.san.includes('x') || d.san.includes('+') || d.san.includes('#')).length;
   if (forcing >= 2) {
-    parts.push('The main line runs sharp — captures and checks come within the next few moves.');
+    parts.push('The main line turns tactical — captures and checks come within the next few moves.');
   }
   return parts.length ? ` ${parts.join(' ')}` : '';
 }
@@ -729,7 +729,7 @@ function whyMainClause(mainline: TheoryMove, sidelines: TheoryMove[]): string {
   if (mainline.scoreForMover >= bestSide) {
     return ' It leads the pack on BOTH counts — most-played and best-scoring — which is exactly why it earns the "main line" label.';
   }
-  return ' Interestingly it\'s the most POPULAR without being the top-scorer here — a practical, well-trodden choice more than a proven edge.';
+  return ' It is the most played move here without being the top scorer.';
 }
 
 /** THE CHARACTER OF THE GAME THE OPENING WAS HEADING FOR (his beat 6), from
@@ -869,7 +869,7 @@ export function buildTheoryLectureBeats(
     const eb = b.engineBest.san;
     if (eb === b.mainline.san) return oncePhrase(' The engine backs it, too — this is simply best play.');
     if (eb === b.played?.san) return oncePhrase(` And the engine likes this — ${eb} is its own top pick.`);
-    if (b.sidelines.some((s) => s.san === eb)) return oncePhrase(` The engine, though, leans toward ${eb} — a sharper, more testing try than the crowd's move.`);
+    if (b.sidelines.some((s) => s.san === eb)) return oncePhrase(` The engine, though, leans toward ${eb} rather than the crowd's move.`);
     return oncePhrase(` The engine has its own idea here — ${eb}, a testing move off the beaten path.`);
   };
 

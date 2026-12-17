@@ -125,7 +125,7 @@ export function summarizeVerdict(
     if (band === 'decisive') return { kind: 'equal', mateIn: null, studentCp, text: 'lost — there is no read to give here' };
     return { kind: 'edge', mateIn: null, studentCp, text: band === 'clearly' ? 'clearly worse' : 'slightly worse' };
   }
-  if (band === 'slightly') return { kind: 'edge', mateIn: null, studentCp, text: 'a pleasant edge' };
+  if (band === 'slightly') return { kind: 'edge', mateIn: null, studentCp, text: 'a small edge' };
   if (band === 'clearly') return { kind: 'winning', mateIn: null, studentCp, text: mat ? `clearly better — ${mat}` : 'clearly better' };
   // Winning: material framing ONLY when the board backs the count.
   if (materialDeltaPawns != null && materialDeltaPawns >= 5) {
@@ -396,7 +396,7 @@ const APPEAL_AFFIRM: Record<string, string> = {
   promotion: 'push it and queen',
   'central-develop': 'develop right into the middle',
   recapture: 'take it back',
-  natural: 'play the natural move',
+  natural: 'play the most common move',
 };
 
 /** A move renderer: the SAN and the position it is played from (null = none). */

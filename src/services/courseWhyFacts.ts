@@ -94,7 +94,7 @@ export function proSublineFact(s: CourseSubline): { text: string; fix?: string }
   if (s.dubious && s.engineBest) {
     // Practical line the pro rode + the honest engine caveat + the sound fix.
     return {
-      text: `${faced}. This practical line ${scoreWords(score / 100)} in real games — dangerous at human speed — but the engine prefers ${s.engineBest} as the objectively soundest reply.`,
+      text: `${faced}. This line ${scoreWords(score / 100)} in real games, but the engine prefers ${s.engineBest}.`,
       fix: s.engineBest,
     };
   }

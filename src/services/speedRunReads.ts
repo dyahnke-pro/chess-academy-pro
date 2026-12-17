@@ -126,7 +126,7 @@ export function uglyButRight(fen: string, bestSan: string | null): Read | null {
   if (!retreatHome && !doublesOwn) return null;
   const why = doublesOwn ? 'it doubles your own pawns' : `it walks your ${name(r.move.piece)} back home`;
   // Two sentences, never three dashes in one (Learn tape 2026-10-15).
-  return { claim: `srr:ugly:${r.move.to}`, namesMove: true, text: `${sayMoveClause(r.move.san, fen).replace(/^./, (c) => c.toUpperCase())} looks ugly — ${why} — but it is the move. Don't reject a move for how it looks. Check it.` };
+  return { claim: `srr:ugly:${r.move.to}`, namesMove: true, text: `${sayMoveClause(r.move.san, fen).replace(/^./, (c) => c.toUpperCase())} is the move, though ${why}.` };
 }
 
 /** C8 WHICH SIDE TO CASTLE: both ways are legal and one wing's pawn cover is
@@ -361,8 +361,8 @@ export function playAnyway(fen: string, lines: Lines): Read | null {
   const rTo = play(a.board.fen(), replySan)?.move;
   const hits = replySan.includes('+') ? 'lets them check your king'
     : rTo?.captured && rTo.to === a.move.to ? `offers the ${name(rTo.captured)}` // naming the square would give the move away
-      : rTo?.captured ? `lets them take your ${name(rTo.captured)} on ${rTo.to}` : 'allows a scary-looking reply';
-  return { claim: `srr:play-anyway:${a.move.to}`, ideaNames: { from: a.move.from, to: a.move.to }, idea: `Your strongest ${name(a.move.piece)} move ${hits} — ${rot(fen, 'look one move past it: nothing follows for them.', 'check what happens next — the scare is empty.', 'follow it one more move and the danger disappears.')}`, namesMove: true, text: `${sayMoveClause(bestSan, fen).replace(/^./, (c) => c.toUpperCase())} allows ${what} — ${sayMoveClause(replySan, a.board.fen())} — and you play it anyway: look one move past the scary reply and nothing follows for them.` };
+      : rTo?.captured ? `lets them take your ${name(rTo.captured)} on ${rTo.to}` : 'allows a forcing reply';
+  return { claim: `srr:play-anyway:${a.move.to}`, ideaNames: { from: a.move.from, to: a.move.to }, idea: `Your strongest ${name(a.move.piece)} move ${hits} — ${rot(fen, 'look one move past it: nothing follows for them.', 'check what happens next — nothing follows.', 'follow it one more move: nothing follows for them.')}`, namesMove: true, text: `${sayMoveClause(bestSan, fen).replace(/^./, (c) => c.toUpperCase())} allows ${what} — ${sayMoveClause(replySan, a.board.fen())} — and you play it anyway: look one move past the scary reply and nothing follows for them.` };
 }
 
 /** SKIP THE MIDDLEMAN: the break is there and the engine plays it now rather
@@ -562,7 +562,7 @@ export function bestCasePlan(fen: string, lines: Lines): Read | null {
   if (gap < criticalityThresholds().notable || Math.abs(moverCp(fen, two)) > 50) return null;
   const a = sanOf(fen, one.moves[0]); const b2 = sanOf(fen, two.moves[0]);
   if (!a || !b2) return null;
-  return { claim: 'srr:best-case', stakes: costStakes(gap) ?? undefined, idea: `Test the slow plan with ${b2} by its best case: even if everything goes right, it only gets you level — something sharper is there.`, ideaSquares: toSquares(fen, [b2]), namesMove: true, text: `Test the slow plan with ${b2} by its best case: even when everything goes right for you, you end up no better than level. ${a} gets more.`, squares: toSquares(fen, [b2, a]) };
+  return { claim: 'srr:best-case', stakes: costStakes(gap) ?? undefined, idea: `Test the slow plan with ${b2} by its best case: even if everything goes right, it only gets you level — something stronger is there.`, ideaSquares: toSquares(fen, [b2]), namesMove: true, text: `Test the slow plan with ${b2} by its best case: even when everything goes right for you, you end up no better than level. ${a} gets more.`, squares: toSquares(fen, [b2, a]) };
 }
 
 /** What the moves before a capture change about its target square, from the

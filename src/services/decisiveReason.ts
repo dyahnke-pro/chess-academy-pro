@@ -271,7 +271,7 @@ export function decisiveReason(input: {
   // Whose alternative it is leads the sentence: on their move, "The natural
   // alternative, king to b6" was heard as the student's own option (prod focus
   // audit 2026-11-07).
-  const altLead = seat === 'student' ? 'The natural alternative' : 'Their natural alternative';
+  const altLead = seat === 'student' ? 'The main alternative' : 'Their main alternative';
 
   type Cand = { source: ReasonSource; stake: number; text: string; line: DecisiveReason['line']; squares: string[]; /** The reason is about the next-best, which it names. */ alt: boolean };
   const cands: Cand[] = [];

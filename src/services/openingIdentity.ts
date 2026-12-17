@@ -262,7 +262,7 @@ export function openingIdentityLine(name: string, student: 'w' | 'b', voice: 'se
     }
   }
   if (!theory) { /* how deep the theory runs is theory */ } else if (f.theoryPlies >= 12 && f.forcing >= 30) {
-    out.push(`It is sharp and theory-heavy: the master line stays common for ${moves(f.theoryPlies)} moves, and ${f.forcing >= 50 ? 'most' : 'a lot'} of them are captures or checks.`);
+    out.push(`It is theory-heavy: the master line stays common for ${moves(f.theoryPlies)} moves, and ${f.forcing >= 50 ? 'most' : 'a lot'} of them are captures or checks.`);
   } else if (f.theoryPlies >= 14 && f.forcing <= 10) {
     out.push(`It is a quiet opening: ${moves(f.theoryPlies)} moves of master theory with almost no captures, so understanding the plans matters more than memory.`);
   }

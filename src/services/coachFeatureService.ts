@@ -400,7 +400,7 @@ export function recapSecondPerson(r: {
   // in the student's voice the move is theirs.
   const moments = r.keyMoments.map((k) => k.replace(/^On move (\d+), (\S+) was a (\w+)/, 'On move $1 your $2 was a $3'));
   const tip = r.totalErrors === 0
-    ? 'Keep that accuracy and pick one sharper idea to try next game.'
+    ? 'Keep that accuracy into the next game.'
     : 'The one thing to carry into the next game: slow down at the flagged moments.';
   return [outcome, errors, ...moments, tip].join(' ');
 }
@@ -1415,7 +1415,7 @@ function buildDeterministicNarration(params: {
     // teaching). Only fall back to the eval line when there's no concrete note.
     const concrete = buildReviewMoveTeaching(fenBefore, playedSan, true);
     if (concrete) return concrete;
-    return studentEvalWord ? `Accurate — ${studentEvalWord}. Simple chess.` : null;
+    return studentEvalWord ? `Accurate — ${studentEvalWord}.` : null;
   }
 
   if (classification === 'miss') {
@@ -1429,7 +1429,7 @@ function buildDeterministicNarration(params: {
     if (isStudentMove) {
       if (bestMoveSan) {
         const stems = [
-          `Slightly off — ${bestMoveSan} was sharper.`,
+          `Slightly off — ${bestMoveSan} was stronger.`,
           `${bestMoveSan} keeps the edge. This lets a little of it slip.`,
           `The precise move was ${bestMoveSan}. Small thing, but it adds up.`,
         ];
@@ -3988,7 +3988,7 @@ function* reviewSegmentSteps(
         let honest: string;
         if (oppEdge != null && oppEdge >= 0.5) {
           const alt = bestMoveSan ? ` the engine would rather have ${bestMoveSan}, which keeps it closer to level` : ' the engine prefers the quieter route';
-          honest = `Be honest about the eval, though: this is a gambit the engine doesn't fully trust — it reads about ${oppEdge.toFixed(1)} in ${favored}'s favor here, and ${alt}. You're trading the safe edge for a sharp, less-charted fight — a fair bet, not a blunder.`;
+          honest = `Be honest about the eval, though: this is a gambit the engine doesn't fully trust — it reads about ${oppEdge.toFixed(1)} in ${favored}'s favor here, and ${alt}. It is not a blunder.`;
         } else {
           honest = `The engine calls it roughly level here — a sound theory choice.`;
         }
@@ -6387,7 +6387,7 @@ function varyRepeatedStems(segments: ReviewMoveSegment[]): void {
     if (/\bClean\./.test(t)) {
       const n = bump('clean');
       if (n > 0) {
-        const alts = ['', ' Simple.', ' Nothing fancy.', ' Just good chess.'];
+        const alts = [''];
         t = t.replace(/\s*Clean\./, alts[n % alts.length]);
       }
     }
@@ -6454,7 +6454,7 @@ function varyRepeatedStems(segments: ReviewMoveSegment[]): void {
     t = t.replace(/quiet development, getting the pieces coordinated/, (m0: string) => {
       const n = bump('quiet-dev');
       if (n === 0) return m0;
-      const forms = ['just getting a piece into play', 'a quiet developing move', 'bringing a piece toward the action', 'simple development'];
+      const forms = ['just getting a piece into play', 'a quiet developing move', 'bringing a piece toward the action', 'a developing move'];
       return forms[n % forms.length];
     });
 

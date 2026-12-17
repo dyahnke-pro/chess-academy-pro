@@ -133,7 +133,7 @@ export function openingRoadsAhead(history: readonly string[], fenAfter: string, 
  *  line hears it, never one board. */
 const OPENING_KIN: ReadonlyArray<{ test: (family: string, part: string) => boolean; say: string }> = [
   { test: (f, p) => f === 'Sicilian Defense' && /^(?:Closed|Grand Prix Attack|Bowdlerian Attack|Nyezhmetdinov-Rossolimo Attack|Canal Attack|Moscow Variation|McDonnell Attack|Wing Gambit|Snyder Variation)$/.test(p),
-    say: 'It is an anti-Sicilian: White does not open the centre with an early d4, so the sharp Open Sicilian lines are avoided, though White can still play d4 later and transpose into one.' },
+    say: 'It is an anti-Sicilian: White does not open the centre with an early d4, so the Open Sicilian lines are avoided, though White can still play d4 later and transpose into one.' },
   { test: (f) => f === 'Pirc Defense',
     say: 'The Pirc is a sister of the Modern Defense: both are built on …d6 and …g6, with the bishop on g7. The Pirc adds …Nf6 early, so e4 comes under fire at once.' },
   { test: (f) => f === 'Modern Defense',

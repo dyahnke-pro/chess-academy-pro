@@ -64,7 +64,7 @@ describe('murkyRead — the engine\'s read would not hold still', () => {
   const g = game(['e4', 'e5', 'Nf3'], [null, null, 150], [null, null, 'g1f3']);
   it('your engine move, two searches in different bands: an honest unclear', () => {
     const r = murkyRead({ ...g[2], bestMoveEval: -40 }, 2, 'w');
-    expect(r?.text).toMatch(/unexplored/);
+    expect(r?.text).toMatch(/would not hold still|changed its mind/);
     expect(r?.text).not.toMatch(/(?<![a-h])\d/);
     expect(r?.proof.full).toMatch(/about level/);
   });

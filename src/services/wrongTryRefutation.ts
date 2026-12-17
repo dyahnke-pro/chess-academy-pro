@@ -78,7 +78,7 @@ export async function readWrongTry(
     return { kind: 'holds', text: `${trySan} works too — it keeps the position as well as the best move does.` };
   }
   if (moverEval >= STILL_WINNING_CP) {
-    return { kind: 'also-good', text: `${trySan} still keeps you on top, but there's a sharper move here.` };
+    return { kind: 'also-good', text: `${trySan} still keeps you on top, but there's a stronger move here.` };
   }
 
   const reply = uciToSan(afterTry, read.bestMove);

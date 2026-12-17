@@ -89,7 +89,7 @@ const THEME_HINTS: Record<string, string[]> = {
     'Sometimes the best tactic is a calm defensive move.',
   ],
   crushing: [
-    'You have a decisive advantage — find the sharpest continuation.',
+    'You have a decisive advantage — find the strongest continuation.',
   ],
   advancedPawn: [
     'Push the passed pawn forward.',

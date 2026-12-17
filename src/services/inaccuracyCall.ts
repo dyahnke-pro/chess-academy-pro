@@ -910,8 +910,8 @@ export function callInaccuracyDetailed(args: {
   if (gambit) {
     const b = args.namesBetterMove ? better() : null;
     const said = args.namesBetterMove
-      ? `Your move offers a pawn — if they take, the ${gambit}-file opens toward their king. The engine prefers ${args.bestSan}${b ? `, to ${b.why}` : ''}, so it is a practical try, not a free one.`
-      : `Your move offers a pawn — if they take, the ${gambit}-file opens toward their king. It is a practical try, not a free one.`;
+      ? `Your move offers a pawn — if they take, the ${gambit}-file opens toward their king. The engine prefers ${args.bestSan}${b ? `, to ${b.why}` : ''}, so the pawn is not free.`
+      : `Your move offers a pawn — if they take, the ${gambit}-file opens toward their king, and the pawn is not free.`;
     return { call: { quality, side: 'student', cost, said, square: b?.square ?? '', ...(args.namesBetterMove ? { namesBetter: args.bestSan } : {}) } };
   }
   // STILL WINNING IS SAID FIRST (hand walk 1380, move 22: "gxh5 was a

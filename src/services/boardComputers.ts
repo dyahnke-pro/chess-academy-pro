@@ -3702,7 +3702,7 @@ export const BOARD_COMPUTERS = {
           seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
       }
       // The count is the one computer's, never the tier's.
-      const text = opponentOnlyMoveStatement(read) ?? (critical ? 'This is where the opponent has to find something — the position is sharp for them.' : null);
+      const text = opponentOnlyMoveStatement(read) ?? (critical ? 'This is where the opponent has to find something: one of their moves is far ahead of the rest.' : null);
       if (!text) return null;
       return fact({ key: text, claims: [], text, proof: NO_PROOF.description, squares: [], stakes: null,
         seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });

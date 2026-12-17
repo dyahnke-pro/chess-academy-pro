@@ -29,7 +29,7 @@ describe('his habits of thought, computed (each checked against the existing com
   it('the ugly move that is correct: the engine doubles your own pawns', () => {
     // bxc3 doubles the c-pawns (c3 and c2)
     const fen = '4k3/8/8/8/8/2n5/1PP5/4K3 w - - 0 1';
-    expect(uglyButRight(fen, 'bxc3')?.text).toMatch(/looks ugly — it doubles your own pawns/);
+    expect(uglyButRight(fen, 'bxc3')?.text).toMatch(/is the move, though it doubles your own pawns/);
     expect(uglyButRight(fen, 'Kd1')).toBeNull();
     // No held idea: "an ugly pawn move — it doubles your own pawns" picks out
     // bxc3 (Smith-Morra walk 2026-10-19, ply 35, next move axb3).

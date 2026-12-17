@@ -413,13 +413,12 @@ export function baitSentence(t: ReplyTree, b: ReplyBranch, student: Color, tense
   const loses = b.kind === 'mate' ? 'walks into mate' : b.win ? `loses ${b.win}` : null;
   const past = (s: string): string => (tense === 'live' ? s : s.replace(/^loses/, 'would have lost').replace(/^walks/, 'would have walked'));
   if (takenWord) {
-    // "This sets a trap: taking the knight on g6 looks natural, but after
+    // "This sets a trap on the knight on g6, but after
     // …Nxg6, Qh7+ forces mate."
-    const looks = tense === 'live' ? 'looks' : 'looked';
-    const open = `${tense === 'live' ? 'This sets' : 'That set'} a trap: taking ${takenWord} ${looks} natural`;
-    if (!nameAnswer) return loses ? `${open}, but ${reply} ${past(loses)}.` : null;
+    const open = `${tense === 'live' ? 'This sets' : 'That set'} a trap on ${takenWord}`;
+    if (!nameAnswer) return loses ? `${open}: ${reply} ${past(loses)}.` : null;
     const ans = answerWords(b, mover, mover === student ? 'you' : 'they', tense, boardAfterReply(t, b));
-    return ans ? `${open}, but after ${reply}, ${ans}.` : null;
+    return ans ? `${open}: after ${reply}, ${ans}.` : null;
   }
   const lead = tense === 'live' ? `This sets a trap: ${who} players at this level answer ${reply}` : `That set a trap: ${who} players at this level answer ${reply} there`;
   if (!nameAnswer) {

@@ -22,7 +22,7 @@ describe('decisiveReason — THE reason when one accounts for the gap', () => {
   it('the next-best walking into mate is the reason — said once, no second "anything else"', () => {
     const r = run('Kd8');
     expect(r?.kind).toBe('the');
-    expect(r?.text).toMatch(/natural alternative, …Kd7, walks into a forced mate/);
+    expect(r?.text).toMatch(/main alternative, …Kd7, walks into a forced mate/);
     expect(r?.text).not.toMatch(/Anything else/);
   });
   it('a material win proven by the line', () => {
@@ -180,7 +180,7 @@ describe('two plans, about equal — the close call (David 2026-10-18)', () => {
 });
 
 describe('an alternative "fails" only when the engine says so (Black walk 2026-10-19, move 26)', () => {
-  it('a line that drops material but sits 45cp off best is not "the natural alternative fails"', () => {
+  it('a line that drops material but sits 45cp off best is not "the main alternative fails"', () => {
     // 1.e4 e5 2.Nf3 Nc6: the second line's Nxe5 Nxe5 counts as a knight lost,
     // but its own eval is only 45cp behind the best — the count is an artifact.
     const fen = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3';
@@ -192,12 +192,12 @@ describe('an alternative "fails" only when the engine says so (Black walk 2026-1
       after: [], passBefore: [], passAfter: [],
     });
     const small = decisiveReason({ namesStudentMoves: true, fenBefore: fen, san: 'Bb5', reads: reads(45), seat: 'student', prevCapture: null });
-    expect(small?.text ?? '').not.toMatch(/natural alternative, Nxe5, (fails|comes out)/);
+    expect(small?.text ?? '').not.toMatch(/main alternative, Nxe5, (fails|comes out)/);
     const big = decisiveReason({ namesStudentMoves: true, fenBefore: fen, san: 'Bb5', reads: reads(300), seat: 'student', prevCapture: null });
-    expect(big?.text ?? '').toMatch(/natural alternative, Nxe5/);
+    expect(big?.text ?? '').toMatch(/main alternative, Nxe5/);
   });
 
-  it('their move\'s alternative is theirs: "Their natural alternative", never one the student would read as their own (prod focus audit 2026-11-07)', () => {
+  it('their move\'s alternative is theirs: "Their main alternative", never one the student would read as their own (prod focus audit 2026-11-07)', () => {
     const fen = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3';
     const reads: IntentReads = {
       before: [
@@ -207,8 +207,8 @@ describe('an alternative "fails" only when the engine says so (Black walk 2026-1
       after: [], passBefore: [], passAfter: [],
     };
     const theirs = decisiveReason({ namesStudentMoves: true, fenBefore: fen, san: 'Bb5', reads, seat: 'opponent', prevCapture: null });
-    expect(theirs?.text ?? '').toMatch(/^Their natural alternative, Nxe5/);
+    expect(theirs?.text ?? '').toMatch(/^Their main alternative, Nxe5/);
     const yours = decisiveReason({ namesStudentMoves: true, fenBefore: fen, san: 'Bb5', reads, seat: 'student', prevCapture: null });
-    expect(yours?.text ?? '').toMatch(/^The natural alternative, Nxe5/);
+    expect(yours?.text ?? '').toMatch(/^The main alternative, Nxe5/);
   });
 });

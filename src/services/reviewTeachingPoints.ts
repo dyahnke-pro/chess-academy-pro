@@ -617,7 +617,7 @@ function temptingCaptureText(
         if (!fileHasEnemyPawn && enemyHeavyOnFile && kingNear) {
           const kingPoss = perspective === 'you' ? 'your king' : perspective === 'they' ? 'their own king' : `${moverName}'s own king`;
           const opener = perspective === 'you' ? 'their heavy piece' : 'a heavy piece';
-          return `The trade ${t.san} looks natural, but after the ${recapNoun} takes back, the ${file}-file rips open — straight at ${kingPoss}, with ${opener} already sitting on it. ${openSentence(lineWhose)} keeps the tension instead.`;
+          return `After the trade ${t.san} and the ${recapNoun} taking back, the ${file}-file rips open — straight at ${kingPoss}, with ${opener} already sitting on it. ${openSentence(lineWhose)} keeps the tension instead.`;
         }
       }
     }

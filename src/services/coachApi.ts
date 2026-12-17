@@ -3171,8 +3171,7 @@ export async function voiceFacts(
       'facts give; the consequence IS the judgment. Where it fits naturally, pose the ' +
       'question the student should be asking and answer it from the facts ("so what does ' +
       'this actually do? …"). Teach with a natural spoken cadence — reach for "the point ' +
-      'is…", "the idea here is…", "notice that…", "let\'s not overthink it", and a quick ' +
-      'warm aside where it lands ("clean", "nothing wrong with that", "simple chess"). ' +
+      'is…", "the idea here is…", "notice that…". Add no opinion of your own (no "clean", "simple", "nice"). ' +
       'Vary your sentence length so it sounds like a person talking, not a list. THE ONE ' +
       'RULE YOU CANNOT BREAK: add NO chess content that is not in the facts — no move, ' +
       'square, piece, eval number, name, opening, threat, or claim of your own; if a fact ' +
@@ -3436,8 +3435,7 @@ export async function voiceReviewLines(
     'can touch", a pawn that "just keeps marching") — but ONLY a piece/square the fact itself ' +
     'names, and only the trait the fact supports.\n' +
     '- CONVERSION register: a line tagged [converting] is from a WON/technical phase. Here the ' +
-    'register turns calm and disciplined — a quiet mantra of restraint fits ("nothing fancy now", ' +
-    '"keep it simple", "no adventures — just bring it home", "trade down and squeeze"). It is a ' +
+    'register turns calm: say what the fact says and no mantra of your own (no "keep it simple"). It is a ' +
     'tone, NOT new content: add no square, move, or claim beyond the fact.\n' +
     '- Dry, warm humor is welcome WHEN it rides on a fact already stated — an aside at the ' +
     'POSITION, never at the student ("two things attacked, and they don\'t both walk away from ' +

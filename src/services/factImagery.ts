@@ -33,7 +33,7 @@ export const IMAGERY: Record<ImageryKey, readonly string[]> = {
   'maintenance-trade': ['', 'Not a win, just paying the bill before it comes due.'],
   'prepare-recapture': ['', 'Set the table before the guests arrive.'],
   'threat-cost': [''],
-  'simplest-win': ['', 'Win the plain way; the fancy way only adds chances to slip.'],
+  'simplest-win': [''],
   'safe-because': [''],
   'wing-for-centre': ['', 'A side street for the main road.'],
   'material-arithmetic': ['', 'Count the wood, not the names on it.'],

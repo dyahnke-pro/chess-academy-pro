@@ -198,7 +198,7 @@ export function gradeReasonLead(reason: string, mode: 'chip' | 'typed' | 'hint')
   if (/win material|trade pieces/.test(r)) return 'Going for material — ';
   if (/attack the king/.test(r)) return 'Going for the king — ';
   if (/king safe|keep my king/.test(r)) return 'Playing it safe — ';
-  if (/develop/.test(r)) return 'Natural development — ';
+  if (/develop/.test(r)) return 'Development — ';
   if (/space|open a line/.test(r)) return 'Fair bid for space — ';
   if (/to safety|to defend/.test(r)) return 'Trying to shore it up — ';
   return 'Fair idea — ';

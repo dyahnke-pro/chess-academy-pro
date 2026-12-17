@@ -130,5 +130,5 @@ function playedWords(games: number): string {
 export function formatTrapForPrompt(trap: TrapSignal): string {
   const severity = trap.severity === 'severe' ? 'SEVERE TRAP' : 'TRAP';
   const refutation = trap.refutationSan ? ` — refute with ${trap.refutationSan}` : '';
-  return `[${severity} AVAILABLE] The natural-looking move ${trap.trapMove} is one real players on Lichess reach for ${playedWords(trap.gamesPlayed)}, but it loses ${costWords(Math.abs(trap.evalCpForMover))}${refutation}. Real players walk into it — tell the student what to watch for, in words: no counts, no numbers.`;
+  return `[${severity} AVAILABLE] The move ${trap.trapMove} is one real players on Lichess reach for ${playedWords(trap.gamesPlayed)}, but it loses ${costWords(Math.abs(trap.evalCpForMover))}${refutation}. Real players walk into it — tell the student what to watch for, in words: no counts, no numbers.`;
 }

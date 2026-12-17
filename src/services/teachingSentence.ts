@@ -2645,7 +2645,7 @@ export function answeringMoveWords(
   mine: boolean, names: boolean, key: number,
 ): string {
   const piece = `${mine ? 'your' : 'their'} ${THREAT_PIECE[a.target.piece]} on ${a.target.square}`;
-  const others = a.failed === 1 ? 'The other natural answer loses it.' : `The other ${countWord(a.failed)} natural answers all lose it.`;
+  const others = a.failed === 1 ? 'The other candidate answer loses it.' : `The other ${countWord(a.failed)} candidate answers all lose it.`;
   return names
     ? rotateStem([`Only ${a.san} saves ${piece}. ${others}`, `${a.san} is the one answer for ${piece}. ${others}`], key)
     : rotateStem([`Only one move saves ${piece}. ${others}`, `${openSentence(piece)} has one answer. ${others}`], key);
@@ -5034,7 +5034,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'reply-findable': {
       const pc = (p: number): string => `about ${Math.max(1, Math.round(p * 100))}%`;
       return m.band === 'natural'
-        ? `Their best answer is ${m.best}, and it is a natural move to find: the model of real players gives it ${pc(m.p1400)} at 1400 and ${pc(m.p2000)} at 2000 — one of the ${m.rank === 1 ? 'most likely moves' : 'likeliest few'} at club level.`
+        ? `Their best answer is ${m.best}, and players find it: the model of real players gives it ${pc(m.p1400)} at 1400 and ${pc(m.p2000)} at 2000 — one of the ${m.rank === 1 ? 'most likely moves' : 'likeliest few'} at club level.`
         : `Their best answer is ${m.best}, and few club players find it: the model of real players gives it ${pc(m.p1400)} at 1400 and ${pc(m.p2000)} at 2000.`;
     }
     case 'club-practice': {
@@ -5281,7 +5281,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const badWords = `blocking with ${m.bad.san} costs ${habitCpWords(m.bad.gapCp)}`;
       if (!m.given && m.played) {
         return rotateStem([
-          `${m.played} is one of the answers that hold${holds.length ? `, with ${andList(holds)}` : ''}, while ${badWords}. Weigh every answer to a check: a king move is right when the natural block loses material.`,
+          `${m.played} is one of the answers that hold${holds.length ? `, with ${andList(holds)}` : ''}, while ${badWords}. Weigh every answer to a check: a king move is right when the block loses material.`,
           `Weigh every answer to a check before you pick one: ${badWords}, but ${m.played} holds${holds.length ? ` as well as ${andList(holds)}` : ''}.`,
         ], stemKeyOf(key));
       }
@@ -5459,7 +5459,7 @@ export function renderPracticalRead(v: { shape: 'hard-to-convert' | 'hard-to-hol
   const holds = v.holding === 1 ? 'holds' : 'hold';
   const misses = `${v.holding === 1 ? `misses ${v.bestSan}` : 'misses both'} about ${100 - v.findPct}% of the time`;
   const cost = v.naturalCostCp === null ? '' : `${v.atLeast ? 'at least ' : ''}${habitCpWords(v.naturalCostCp)}`;
-  const natural = !v.naturalSan || !cost ? '' : v.naturalCostCp !== null && v.naturalCostCp >= 900 ? ` The natural ${v.naturalSan} throws the game away.` : ` The natural ${v.naturalSan} gives up ${cost}.`;
+  const natural = !v.naturalSan || !cost ? '' : v.naturalCostCp !== null && v.naturalCostCp >= 900 ? ` The likeliest slip at ${v.rating}, ${v.naturalSan}, throws the game away.` : ` The likeliest slip at ${v.rating}, ${v.naturalSan}, gives up ${cost}.`;
   const key = `${v.bestSan}|${v.shape}`;
   switch (v.shape) {
     case 'hard-to-convert':
@@ -5806,7 +5806,7 @@ export function renderNoMateYet(v: { mine: boolean; king: string; checks: readon
   return v.mine
     ? `There is no mate yet against their king on ${v.king}: ${checks} all have answers. Bring another piece before going for it.`
     : rotateStem([
-      `It looks dangerous, but there is no immediate mate against your king on ${v.king}: their checks — ${checks} — all have answers.`,
+      `There is no immediate mate against your king on ${v.king}: their checks — ${checks} — all have answers.`,
       `No mate in one for them: ${checks} each leave your king on ${v.king} a way out.`,
     ], stemKeyOf(`${v.king}|${checks}`));
 }
@@ -6955,7 +6955,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const foe = l.owner === 'w' ? 'b' : 'w';
       const verb = l.event === 'played' ? `${Poss(l.owner)} h-pawn goes to ${l.push}` : `${l.push} is available to ${poss(l.owner)} h-pawn`;
       return rotateStem([
-        `${verb} against ${poss(foe)} fianchetto on ${l.bishop}: with ${poss(l.owner)} own king not castled on that wing, the h-pawn push is the natural plan, aiming to hit the pawn on ${l.gPawn} and open the h-file.`,
+        `${verb} against ${poss(foe)} fianchetto on ${l.bishop}: with ${poss(l.owner)} own king not castled on that wing, the h-pawn push is the plan, aiming to hit the pawn on ${l.gPawn} and open the h-file.`,
         `Against a fianchettoed bishop like the one on ${l.bishop}, think of the h-pawn first: ${verb}, and its next step hits the pawn on ${l.gPawn} to pry the h-file open.`,
       ], k);
     }
@@ -7678,7 +7678,7 @@ export function renderVerdictWord(v: import('./evalWords').VerdictWord, student:
   switch (v.kind) {
     case 'decided': {
       const up = v.lead ?? (v.edge === 1 ? 'a pawn' : v.edge >= 3 ? `${countWord(Math.round(v.edge))} pawns' worth` : `${countWord(Math.round(v.edge))} pawns`);
-      const rest = v.easy ? ` It is an easy conversion now: several moves keep it, so ${who(v.favours)} can pick the simple ones.` : ' The rest is technique.';
+      const rest = v.easy ? ` Several moves keep it now.` : ' The rest is technique.';
       return v.endgame
         ? `${are(v.favours)} ${up} up in an ending: the game is basically decided, though not over yet.${rest}`
         : `${are(v.favours)} ${up} up: the game is effectively decided.${rest}`;

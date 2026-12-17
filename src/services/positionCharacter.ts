@@ -94,7 +94,7 @@ const SWITCH: Record<Character, readonly string[]> = {
   // nothing about WHY, or what to do about it). The tactical stems name what
   // made it sharp — see TACTICAL_WHY — and every stem says what to do now.
   tactical: [
-    'The position has turned sharp — calculate before you move.',
+    'The position has turned tactical — calculate before you move.',
     'Things have got concrete — check every forcing move before anything quiet.',
   ],
   positional: [
@@ -123,11 +123,11 @@ type SharpReason = 'tactic' | 'gap';
 
 const TACTICAL_WHY: Record<SharpReason, readonly string[]> = {
   tactic: [
-    'The position has turned sharp — there is a tactic on the board, so check every capture and check before anything quiet.',
+    'The position has turned tactical — there is a tactic on the board, so check every capture and check before anything quiet.',
     'Things have got concrete — a tactic is live, so look at every forcing move first.',
   ],
   gap: [
-    'The position has turned sharp — one move here is far better than the rest, so calculate before you move.',
+    'The position has turned tactical — one move here is far better than the rest, so calculate before you move.',
     'Things have got concrete — only one move really works here; find it before anything else.',
   ],
 };

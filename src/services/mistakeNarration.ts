@@ -266,7 +266,7 @@ const INTRO_TEMPLATES: Record<MistakeClassification, string[]> = {
   ],
   inaccuracy: [
     '{playerMove} was okay, but there\'s a more precise option. Can you find it?',
-    'Slight slip with {playerMove}. What\'s the sharper move?',
+    'Slight slip with {playerMove}. What\'s the stronger move?',
     'Not a bad move with {playerMove}, but there was something better. What is it?',
   ],
   miss: [

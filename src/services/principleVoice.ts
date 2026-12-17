@@ -202,7 +202,7 @@ const VERDICT_WITHOUT_BETTER: Partial<Record<FundamentalId, (f: Facts) => string
   'early-edge-pawns': () => `An edge pawn this early does nothing for the centre.`,
   'passive-when-forcing-existed': (f) => (f.played ? `Checks, captures, threats — there was a forcing move here that wins, and ${f.played} is not it.` : `Checks, captures, threats — there was a forcing move here, and this quiet move lets it go.`),
   'wrong-trade-for-material': (f) => (f.situation === 'ahead'
-    ? `You're ahead in material — trade pieces and the win gets simpler.`
+    ? `You're ahead in material — trade pieces, not pawns.`
     : `You're behind in material — trading pieces takes your chances with them.`),
   'worst-piece-unimproved': (f) => `Improve your worst piece: the ${f.piece} on ${f.square} ${f.worstWhy ?? 'is doing the least'}.`,
   'rook-ignored-open-file': (f) => `Rooks belong on open files: the ${f.file}-file was open, and leaving it lets them get there first.`,
@@ -542,7 +542,7 @@ function fullVerdict(a: PrincipleAttribution, v: number): string {
     }
     case 'wrong-trade-for-material': {
       const s = f.situation === 'ahead' ? [
-        `You're ahead in material — trade pieces and the win gets simpler. ${openSentence(String(f.better))} does exactly that.`,
+        `You're ahead in material — trade pieces, not pawns. ${openSentence(String(f.better))} does exactly that.`,
         `When you're up, every piece off the board brings the win closer: ${f.better} was the trade to make.`,
         `Ahead means simplify — ${f.better} trades pieces and drains their counterplay.`,
       ] : [

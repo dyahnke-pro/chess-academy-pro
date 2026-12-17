@@ -71,7 +71,7 @@ describe('proSublineFact — V8, words not numbers', () => {
   it('a dubious line keeps the engine fix and still speaks no numbers', () => {
     const f = proSublineFact({ ...base, dubious: true, engineBest: 'Qb6' });
     expect(f.fix).toBe('Qb6');
-    expect(f.text).toMatch(/This practical line scores very well in real games/);
+    expect(f.text).toMatch(/This line scores very well in real games/);
     expect(f.text.replace('Qb6', '')).not.toMatch(/\d|%/);
   });
   it('a line rebuilt from a costly pro move names what was played and what you learn', () => {

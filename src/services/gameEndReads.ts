@@ -362,8 +362,8 @@ export function murkyRead(ply: GamePly, index: number, student: 'w' | 'b'): EndR
     squares: [mv.to],
   };
   const text = rotateStem([
-    'This is unexplored ground: even the engine\'s read of it would not hold still. In positions like this, keep it simple.',
-    'Nobody can tell you exactly who stands better here — the engine changed its mind as it looked deeper. Keep it simple and safe.',
+    'Even the engine\'s read of this position would not hold still.',
+    'The engine changed its mind about who stands better as it looked deeper.',
   ], stemKeyOf(ply.fenAfter));
   return { kind: 'murky', index, text, proof, squares: [mv.to], claim: `murky:${index}` };
 }
