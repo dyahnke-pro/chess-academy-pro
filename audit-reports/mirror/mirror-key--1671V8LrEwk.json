@@ -8,7 +8,7 @@
   "order": 34.1
  },
  {
-  "text": "After …Nf6, masters often answer Ng5, hitting your pawn on f7 twice — a sharp line to know by heart. …Bc5 gives them no forcing answer like that: fewer tricky lines to learn.",
+  "text": "After …Nf6, masters often answer Ng5, hitting your pawn on f7 twice. …Bc5 gives them no forcing answer like that.",
   "order": 22.0
  },
  {
@@ -84,7 +84,7 @@
   "order": 183.0
  },
  {
-  "text": "…O-O keeps it simple: …Nxd4 is just as good, but that pawn is still there to take after their reply, so there is nothing to work out yet.",
+  "text": "…O-O: …Nxd4 is just as good, but that pawn is still there to take after their reply.",
   "order": 196.2
  },
  {
@@ -220,7 +220,7 @@
   "order": 560.2
  },
  {
-  "text": "You are two pawns up, seven pawns against five, so there is no need for anything fancy. Trade toward the ending, where the extra pawn counts most. A pawn won is no time to relax: keep checking each move before playing it.",
+  "text": "You are two pawns up, seven pawns against five. Trade toward the ending, where the extra pawn counts most.",
   "order": 573.2
  },
  {
@@ -232,7 +232,7 @@
   "order": 609.8
  },
  {
-  "text": "…Qxc3 is not the engine's first choice, but it is the simplest: the capture keeps the game won.",
+  "text": "…Qxc3 is not the engine's first choice, but the capture keeps the game won.",
   "order": 618.8
  },
  {
@@ -240,7 +240,7 @@
   "order": 643.3
  },
  {
-  "text": "You go Rfe8, which takes the open e-file — a highway straight into their position.",
+  "text": "You go Rfe8, which takes the open e-file.",
   "order": 654.7
  },
  {
@@ -308,7 +308,7 @@
   "order": 133.2
  },
  {
-  "text": "With g6 your king has its breathing square, and you are the exchange and three pawns up: this is when players relax. Before you do, ask what is loose and what they threaten. Nothing of yours is loose right now, so the simple, sound move is enough.",
+  "text": "With g6 your king has its breathing square, and you are the exchange and three pawns up. Ask what is loose and what they threaten. Nothing of yours is loose right now.",
   "order": 705.7
  },
  {
@@ -340,7 +340,7 @@
   "order": 244.0
  },
  {
-  "text": "You go Re8, which takes the open e-file — a highway straight into their position.",
+  "text": "You go Re8, which takes the open e-file.",
   "order": 701.3
  }
 ]
