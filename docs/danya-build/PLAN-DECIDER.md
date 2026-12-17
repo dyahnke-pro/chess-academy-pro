@@ -156,3 +156,11 @@ every row of §2 that way. Changes:
    (the relation features were drafted Dec 4 and never run), `fit-composer-order.py`.
 6. **Depth caveat stated:** the 37 walks run on bench reads (mostly depth 12); the app reads Learn
    14 / Review 16. Step 1's numbers are for choosing the method; the final numbers come at app depth.
+
+## 9. His voice maps (found 2026-12-16 10:15 PM CT, after David: "we have also done many maps of his voice style")
+
+- `docs/danya-build/his-rates.json` — 61,418 spoken moments over 430 videos, how often he says each idea kind per moment / per ply. USE: the check on the trained decider (its per-kind say rates must match his) and the prior for how-many-to-say.
+- `docs/naroditsky-voice-register.md`, `docs/DNA-outline.md`, `src/services/dnaRules.ts`, `hisVoice.ts` — the two registers and the DNA rules. USE: the composer and flow joins (step 6), not the decider.
+- `docs/naroditsky-insight-catalogue.md` — insight types per speedrun with status. USE: the matcher's concept list next to `report-concepts.md`.
+- `data/danya-gold-r1-wordsfit.json` — gold ideas re-fitted to their boards (329 fit / 65 refit / 21 misfit of 415). USE: board-placement accuracy check for the join.
+- Drive `naroditsky-transcripts/` — 44 zip batches + `naroditsky_video_games.json` (Nov 26). The full transcript set; not yet pulled into this workspace. USE: the opening boards and the big set, in place of the bank's excerpts.
