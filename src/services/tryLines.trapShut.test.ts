@@ -17,9 +17,12 @@ const LINES: L[] = [
 ];
 
 describe('a trap shut by its own piece (#126)', () => {
-  it('Ncb5: the knight stands on b5, the bishop\'s square', () => {
+  // Merge v6b: the engine's line saves the bishop (…Qc6 Bc8, guarded by the d6
+  // knight), so no trap is claimed — a trap is said only when the line takes the
+  // piece (lineTakes, F0). #126 stays open.
+  it('Ncb5: the line saves the bishop on c8, so no trap is claimed', () => {
     const t = said(FEN, LINES, 'b');
-    expect(t.some((x) => /their bishop on a6 (is trapped|has no way out).* Their knight on b5 now stands where the bishop could have gone\.$/.test(x))).toBe(true);
+    expect(t.some((x) => /their bishop on a6 (is trapped|has no way out)/.test(x))).toBe(false);
   });
   it('a trap made by the other side names no own piece', () => {
     const t = said(FEN, LINES, 'b');
