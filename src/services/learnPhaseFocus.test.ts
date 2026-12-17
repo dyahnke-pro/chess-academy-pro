@@ -130,7 +130,9 @@ describe('a trade in progress is a now turn (Learn walk 2026-10-19, 12…Nxb3 / 
     const off = onLearnTurn((r) => rows.push(r as { heldWhy?: Record<string, string> }));
     try {
       decideTurn([plan], '', undefined, null, null, false, { kind: 'late', ply: 15, slipCp: 300, priceSettled: true, price: null, midExchange: null, decision: null });
-      expect(rows.at(-1)?.heldWhy?.planArc).toBe('verdict-turn');
+      // FIX A: a plan is no slot of a correction, so it is held as not-in-slot
+      // (it was held by the verdict rule when every fact could speak there).
+      expect(rows.at(-1)?.heldWhy?.planArc).toBe('not-in-slot');
     } finally { off(); }
   });
 });

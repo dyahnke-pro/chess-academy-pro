@@ -141,7 +141,9 @@ describe('decidePhaseWave — one door call per report, inside its turn', () => 
     // Across waves: the turn's late wave already said it — the phase copy drops.
     // The late wave on a turn Learn speaks on (a correction priced at zero).
     const late = coachTurn({ posture: 'learn', turn: { kind: 'late', ply: 71, slipCp: 0, priceSettled: true, price: null, midExchange: null, decision: null },
-      facts: laneFacts([{ lane: 'positionFacts', text: sheet!, fen, claims, proof: NO_PROOF.description, namesStudentMove: NAMES_NO_MOVE }]),
+      // FIX A: the balance sheet at the start of the endgame is the turn's
+      // turning point (the phase slot) — carried on the phase lane.
+      facts: laneFacts([{ lane: 'phase', text: sheet!, fen, claims, proof: NO_PROOF.description, namesStudentMove: NAMES_NO_MOVE }]),
       priorLead: null, green: null, beginner: false, turnHolds: new Set(), owner: 'open', chance: null });
     expect(late.pkg.spoken).toContain('endgame');
     const prior = new Set(spokenSentenceKeys(late.pkg));

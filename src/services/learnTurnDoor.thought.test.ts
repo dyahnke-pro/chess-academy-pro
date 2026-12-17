@@ -21,9 +21,10 @@ vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true, factSpeaksInLea
 
 
 const FEN = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3';
-// The thought's mechanics run on a turn Learn speaks on (the moment rule, David
-// 2026-11-18: a calm turn says nothing). A correction priced at zero isolates
-// them from the verdict's own holds, which `learnPhaseFocus.test` covers.
+// The thought's mechanics run with no moment (OPEN: the slots of fix A do not
+// apply — they are tested in learnMoment.test); a slip is still tested on a
+// correction turn (`{ ...LATE, slipCp }`).
+const OPEN = null;
 const LATE = { kind: 'late' as const, ply: 14, slipCp: 0, priceSettled: true, price: null, midExchange: null, decision: null };
 
 function fact(lane: LearnLane, text: string, squares: readonly string[], extra: Partial<LaneFixture> = {}): LaneFixture {
@@ -37,7 +38,7 @@ describe('the thought: one thread for the move to come', () => {
       fact('positionFacts', 'The capture can wait while it ties them up.', ['g4'], { factKind: 'not-yet' }),
       fact('positionFacts', 'A pawn break is ready now.', ['c5'], { factKind: 'speedrun-read' }),
       fact('structureJudgement', 'That pawn cannot come up to back up the center.', ['c3', 'c2', 'd4']),
-    ], undefined, undefined, null, null, false, LATE);
+    ], undefined, undefined, null, null, false, OPEN);
     // The most valuable is HIS (2026-11-05, `deciderWeights`): of these, the
     // live read of what the position wants now ("a pawn break is ready") is
     // what he says most often when the coach has it to say (measured on his
@@ -52,7 +53,7 @@ describe('the thought: one thread for the move to come', () => {
       fact('rejectedTempting', 'Taking right away fails: the knight is trapped there.', ['d4', 'b3']),
       fact('structureJudgement', 'That square is the weak point of their structure.', ['d4']),
       fact('openingIdea', 'The break masters go for is on the queenside.', ['b5']),
-    ], undefined, undefined, null, null, false, LATE);
+    ], undefined, undefined, null, null, false, OPEN);
     expect(d.spoke).toEqual(['rejectedTempting', 'structureJudgement']);
   });
 
@@ -61,7 +62,7 @@ describe('the thought: one thread for the move to come', () => {
       fact('tactic', 'There is a fork winning a rook.', ['c7', 'a8', 'e8'], { stakes: { points: 5, plies: 1 } }),
       fact('structureJudgement', 'That pawn cannot come up to back up the center.', ['c3', 'c2', 'd4']),
       fact('playedConcept', 'A second piece is hanging on the other wing.', ['h4'], { stakes: { points: 3, plies: 1 } }),
-    ], undefined, undefined, null, null, false, LATE);
+    ], undefined, undefined, null, null, false, OPEN);
     expect(d.spoke).toEqual(['tactic', 'playedConcept']);
   });
 
@@ -73,7 +74,7 @@ describe('the thought: one thread for the move to come', () => {
     const late = decideTurn([
       fact('planArc', 'The plan is to go after their weak pawns.', ['b2']),
       fact('structureJudgement', 'The pinned piece cannot be helped by a pawn.', ['c3']),
-    ], undefined, undefined, instant.lead, null, false, LATE);
+    ], undefined, undefined, instant.lead, null, false, OPEN);
     expect(late.spoke).toEqual(['structureJudgement']);
   });
 });
@@ -85,7 +86,7 @@ describe('the shared set: one computer, one voice a turn', () => {
     const d = decideTurn([
       fact('tactic', 'There is a fork winning a rook.', ['c7', 'a8', 'e8'], { computer: 'desperadoAt', stakes: { points: 5, plies: 1 } }),
       fact('thought', 'The knight can fork the king and rook on c7.', ['c7', 'a8', 'e8'], { computer: 'desperadoAt', stakes: { points: 5, plies: 1 } }),
-    ], undefined, undefined, null, null, false, LATE);
+    ], undefined, undefined, null, null, false, OPEN);
     off();
     expect(d.spoke).toEqual(['tactic']);
     expect(row!.heldWhy.thought).toBe('lane-said');
@@ -95,7 +96,7 @@ describe('the shared set: one computer, one voice a turn', () => {
     const off = onLearnTurn((r) => { row = r as unknown as { heldWhy: Record<string, string> }; });
     decideTurn([
       fact('thought', 'The knight can fork the king and rook on c7.', ['c7', 'a8', 'e8'], { computer: 'desperadoAt', stakes: { points: 5, plies: 1 } }),
-    ], undefined, undefined, null, null, false, LATE);
+    ], undefined, undefined, null, null, false, OPEN);
     off();
     expect(row!.heldWhy.thought).not.toBe('lane-said');
   });
@@ -107,7 +108,7 @@ describe('the thought: one reason for each move, whichever computer gave it', ()
       fact('movePoint', 'That took their last defender away.', ['g4']),
       fact('timing', 'It works now because their bishop has left.', ['f1']),
       fact('recapture', 'Taking back with the knight keeps the file closed.', ['d4']),
-    ], undefined, undefined, null, null, false, LATE);
+    ], undefined, undefined, null, null, false, OPEN);
     // One reason, the most valuable by his rates: he explains how a piece
     // takes back far more often than "it works now because…" (2026-11-05).
     expect(d.spoke).toEqual(['recapture']);
@@ -119,17 +120,19 @@ describe('the thought: one reason for each move, whichever computer gave it', ()
       fact('theirIntent', 'Their move prepares a jump to g5.', ['g5']),
       fact('theirMoveCost', 'Their move leaves a hole for your knight.', ['e4']),
       fact('gap', 'Their move left their pawn without a guard.', ['b2']),
-    ], undefined, undefined, null, null, false, LATE);
+    ], undefined, undefined, null, null, false, OPEN);
     expect(d.spoke).toEqual(['theirPurpose', 'theirMoveCost']);
   });
 
-  it('a slip keeps every reason it has (the verdict\'s reasons are one thought)', () => {
+  // FIX A (the slots, 2026-12-17): a correction says ONE cause — the verdict's
+  // other readings (the drawback, the fundamental) fill no slot and wait.
+  it('a slip says one cause: the verdict leads its slot, its other readings wait', () => {
     const d = decideTurn([
       fact('mistake', 'That was a mistake.', ['d6'], { stakes: costStakes(300) ?? undefined }),
       fact('drawback', 'It left the pawn behind it without a guard.', ['f6'], { stakes: costStakes(50) ?? undefined }),
       fact('fundamental', 'The same piece moved twice in the opening.', ['e7'], { stakes: costStakes(100) ?? undefined }),
     ], undefined, undefined, null, null, false, { ...LATE, slipCp: 300 });
-    expect(d.spoke).toEqual(expect.arrayContaining(['mistake', 'drawback', 'fundamental']));
+    expect(d.spoke).toEqual(['mistake']);
   });
 });
 
@@ -141,7 +144,7 @@ describe('the thought is said in his order', () => {
       fact('planArc', 'The plan is to go after their king.', ['e1'], { stakes: { points: 2, plies: 1 } }),
       fact('theirPurpose', 'Their move frees their bishop.', ['c1']),
       fact('movePoint', 'That took their last defender away.', ['g4']),
-    ], undefined, undefined, null, null, false, LATE);
+    ], undefined, undefined, null, null, false, OPEN);
     const order = d.pkg.kept.map((k) => k.text.split(' ').slice(0, 3).join(' '));
     expect(order).toEqual(['That took their', 'Their move frees', 'The plan is', 'The position is', 'Blunder check before']);
   });
@@ -150,7 +153,7 @@ describe('the thought is said in his order', () => {
     const d = decideTurn([
       fact('movePoint', 'That took their last defender away.', ['g4']),
       fact('threat', 'Your knight is attacked.', ['c6'], { stakes: { points: 3, plies: 1 } }),
-    ], undefined, undefined, null, null, false, LATE);
+    ], undefined, undefined, null, null, false, OPEN);
     expect(d.pkg.kept.map((k) => k.text.split(' ')[0])).toEqual(['Your', 'That']);
   });
 });
@@ -226,7 +229,7 @@ describe('the turn names its moment (WO-COACH-NEXT-TO-YOU-01 C1)', () => {
   const rowOf = (facts: LaneFixture[]): import('./coachDecisionEvents').LearnTurnRow => {
     let row: import('./coachDecisionEvents').LearnTurnRow | null = null;
     const off = onLearnTurn((r) => { row = r; });
-    try { decideTurn(facts, undefined, undefined, null, null, false, LATE); } finally { off(); }
+    try { decideTurn(facts, undefined, undefined, null, null, false, OPEN); } finally { off(); }
     if (!row) throw new Error('no learn-turn row');
     return row;
   };

@@ -136,3 +136,18 @@ describe('the Learn page names the decision from the grade, never on a recapture
   });
 });
 
+
+// FIX A + K (the slots, 2026-12-17): a decision turn fills its `why` slot with
+// one reason and says nothing outside a slot; the row names every slot.
+describe('the Learn slots', () => {
+  it('a decision fills its why slot; the row records every slot, filled or why empty', () => {
+    const rows: LearnTurnRow[] = [];
+    const off = onLearnTurn((r) => rows.push(r));
+    try { decideTurn([plan, read, threat, reason], '', undefined, null, null, false, turn(null, 'clear-best')); } finally { off(); }
+    const row = rows.at(-1)!;
+    expect(row.slots?.why).toBe('filled:movePoint');
+    expect(row.slots?.theirMove).toMatch(/^empty:/);
+    expect(row.words).toBeGreaterThan(0);
+    expect(row.heldWhy.planArc).toBe('not-in-slot');
+  });
+});

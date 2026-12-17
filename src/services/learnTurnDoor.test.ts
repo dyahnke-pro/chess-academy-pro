@@ -497,7 +497,8 @@ describe('ONE DOOR — Learn is a posture of coachTurn (one coach P1, 2026-10-07
     const { coachTurn } = await import('./coachDecider');
     for (const beginner of [false, true]) {
       const viaDoor = coachTurn({ posture: 'learn', turn: { kind: 'phase', ply: 1, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: null }, facts: laneFacts(facts()), priorLead: null, green: null, beginner, turnHolds: new Set(), owner: 'open', chance: null });
-      const direct = decideTurn(facts(), undefined, undefined, null, null, beginner);
+      // The same turn on both paths (fix A: the turn's moment decides its slots).
+      const direct = decideTurn(facts(), undefined, undefined, null, null, beginner, { kind: 'phase', ply: 1, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: null });
       expect(viaDoor).toEqual(direct);
     }
   });
@@ -663,16 +664,18 @@ describe('a good move always gets its own reason (David 2026-10-14)', () => {
     expect(said.match(/saves it from their knight on c3/g)?.length).toBe(1);
   });
 
+  // A good move's turn is a DECISION (fix A slots: the move's why, their move) —
+  // the fixture used to price a zero slip to make every fact speak.
   it('one reason for the move across BOTH waves (Learn tape 2026-10-19)', () => {
     const B = 'rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4';
     const first = decideTurn([
       { lane: 'strongChoice', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.description, claims: ['strong-choice:affirm'], text: "That's what strong players play here — it saves it from their knight on c3, and hits it back from a5.", fen: B, squares: [] },
-    ], undefined, undefined, null, null, false, { kind: 'late', ply: 6, slipCp: 0, priceSettled: true, price: null, midExchange: null, decision: null });
+    ], undefined, undefined, null, null, false, { kind: 'late', ply: 6, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: 'clear-best' });
     const prior = new Set(spokenSentenceKeys(first.pkg));
     const second = decideTurn([
       { lane: 'theirIntent', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, text: 'They play d4 first, to free their bishop on c1 for Bd2.', fen: B, squares: ['d4', 'd2'] },
       { lane: 'positionFacts', factKind: 'rule', role: 'teach', ownMoveReason: true, namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, text: 'Your queen to a5 saves it from their knight on c3, and hits it back from a5.', fen: B },
-    ], undefined, prior, null, null, false, { kind: 'instant', ply: 6, slipCp: 0, priceSettled: true, price: null, midExchange: null, decision: null });
+    ], undefined, prior, null, null, false, { kind: 'instant', ply: 6, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: 'clear-best' });
     expect(first.pkg.kept.map((f) => f.text).join(' ')).toMatch(/saves it from their knight on c3/);
     expect(second.pkg.kept.map((f) => f.text).join(' ')).not.toMatch(/saves it from/);
     expect(second.pkg.kept.map((f) => f.text).join(' ')).toMatch(/free their bishop/);

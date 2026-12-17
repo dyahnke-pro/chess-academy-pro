@@ -63,7 +63,7 @@ export type { VoicePackage, VoiceFactKind } from './voicePackage';
 export type { FactStakes } from './factStakes';
 
 /** Why the door held a lane on a turn. */
-type HoldReason = 'stale-board' | 'not-his-idea' | 'mission' | 'quiet-turn' | 'names-chance' | 'names-move' | 'held-this-turn' | 'lane-said' | 'mate-turn' | 'verdict-turn' | 'mid-exchange' | 'danger-waits' | 'subsumed' | 'restates' | 'off-topic' | 'same-step' | 'second-thought' | 'marginal' | 'contradicts' | 'out-of-phase' | 'price-unsettled' | 'one-method';
+type HoldReason = 'stale-board' | 'not-in-slot' | 'mission' | 'quiet-turn' | 'names-chance' | 'names-move' | 'held-this-turn' | 'lane-said' | 'mate-turn' | 'verdict-turn' | 'mid-exchange' | 'danger-waits' | 'subsumed' | 'restates' | 'off-topic' | 'same-step' | 'second-thought' | 'marginal' | 'contradicts' | 'out-of-phase' | 'price-unsettled' | 'one-method';
 
 /** WHO OWNS THE VOICE OF THIS TURN (WO-MISSIONS-01, WO-LEARN-FOCUS-01).
  *  - `open`: no focus, no mission — the door decides.
@@ -437,11 +437,38 @@ export const LEARN_MOMENT_LOCK = true;
  *  on to the verdict turn's own holds; on a decision the move's reason (its
  *  one slot) and the reinforcement lanes; on a quiet turn only what speaks at
  *  any moment. */
+/** THE LEARN SLOTS (fix A, `turnSlots.ts`, COACH-PERSONA §3): which slot of
+ *  this turn's shape a fact fills, or null (held as not-in-slot). One fact a
+ *  slot, ranked by its stakes INSIDE the slot only (fix B). The correction's
+ *  own words — their move, what your move allowed, the habit — are the
+ *  mistake ladder's (`mistakeLadder.correctionSlots`); here the door fills
+ *  the slots its lanes carry. */
+export type LearnSlot = 'frame' | 'turningPoint' | 'theirMove' | 'allowed' | 'danger' | 'habit' | 'why';
+export function learnSlotOf(f: LaneFact, moment: LearnMoment): LearnSlot | null {
+  if (f.lane === 'opening') return 'frame';
+  if (speaksAnyMoment(f)) return 'turningPoint';
+  if (moment === 'correction') {
+    if (f.step === 'habit' || f.lane === 'mistakeHabit') return 'habit';
+    // The verdict and its reasons — what the move cost or allowed (the 'but'
+    // beats): one cause speaks, the worth most by its own stakes.
+    if (CORRECTION_LANES.has(f.lane) || DNA_BEAT[f.lane] === 'but') return 'allowed';
+    // What is on the board NOW after their reply — a threat, their tactic, a
+    // mate — is the danger the correction must still answer.
+    if (DANGER_LANES.has(f.lane) || f.lane === 'tactic' || !!(isStaked(f.stakes) ? f.stakes.mate : undefined)?.forced) return 'danger';
+    if (f.step === 'theirs' || DNA_BEAT[f.lane] === 'their') return 'theirMove';
+    return null;
+  }
+  if (moment === 'decision') {
+    if (f.step === 'theirs' || DNA_BEAT[f.lane] === 'their') return 'theirMove';
+    if (DECISION_LANES.has(f.lane) || (f.step === 'yours' && DNA_BEAT[f.lane] !== 'but')) return 'why';
+    return null;
+  }
+  return null;
+}
+/** Does a fact speak on this turn's moment at all? Exactly when it fills one
+ *  of the moment's slots (fix A): the moment rule and the slots are one table. */
 export function speaksOnMoment(f: LaneFact, moment: LearnMoment): boolean {
-  if (speaksAnyMoment(f)) return true;
-  if (moment === 'correction') return true;
-  if (moment === 'decision') return DECISION_LANES.has(f.lane) || (f.step === 'yours' && DNA_BEAT[f.lane] !== 'but');
-  return false;
+  return learnSlotOf(f, moment) !== null;
 }
 
 /** WHICH LANE CARRIES EACH BEAT OF THE OPENING'S STORY — the lane is the beat's
@@ -1090,8 +1117,9 @@ export function decideTurn(
     // already played — the student's move or their reply to it; a forecast
     // read there ("their counterplay is …d5") was answered by the reply.
     if (boards && !onSpeakableBoard(f, boards)) { if (!staleHeld.includes(f.lane)) staleHeld.push(f.lane); continue; }
-    // HIS SHAPE IN LEARN (`learnDanyaShape.ts`, David 2026-12-06): their idea,
-    // how to meet it, danger, a real mistake, a tactic, the name — the rest is held.
+    // THE LANE MAY FILL A LEARN SLOT AT ALL (`learnDanyaShape.ts`, the lane
+    // table: their idea, how to meet it, danger, a real mistake, a tactic, the
+    // name); the rest is held as not-in-slot (fix A).
     if (!factSpeaksInLearn(f)) { if (!voiceHeld.includes(f.lane)) voiceHeld.push(f.lane); continue; }
     if (factOutOfPhase(f)) { if (!phaseHeld.includes(f.lane)) phaseHeld.push(f.lane); for (const c of f.claims) heldThisTurn?.add(c); continue; }
     if (heldThisTurn && f.claims.some((c) => heldThisTurn.has(c))) { if (!heldEarlier.includes(f.lane)) heldEarlier.push(f.lane); continue; }
@@ -1251,8 +1279,8 @@ export function decideTurn(
   const priceUnsettled = !!turn && !turn.priceSettled;
   // ONE ANSWER PER HELD FACT: why it waits (the hold and its reason used to be
   // two computations, and a costly-move hold was reported as 'mate-turn').
-  const holdWhy = (x: Survivor): HoldReason | null => {
-    if (LEARN_MOMENT_LOCK && moment !== null && !speaksOnMoment(x.src, moment)) return 'quiet-turn';
+  const baseHold = (x: Survivor): HoldReason | null => {
+    if (LEARN_MOMENT_LOCK && moment !== null && !speaksOnMoment(x.src, moment)) return moment === 'quiet' ? 'quiet-turn' : 'not-in-slot';
     // AN AFFIRM NEVER SPEAKS ON AN UNSETTLED PRICE: it can wait a turn; a
     // move praised at depth 14 and a mistake at 16 is the coach lying twice.
     if (priceUnsettled && DNA_BEAT[x.lane] === 'affirm') return 'price-unsettled';
@@ -1273,6 +1301,29 @@ export function decideTurn(
     // plan or a board read waits until the trade is finished; danger, the
     // verdict and a tactic still speak.
     if (midExchange && (DNA_BEAT[x.lane] === 'point' || STORY_LANES.has(x.lane)) && x.lane !== 'tactic' && !isMateFact(x)) return 'mid-exchange';
+    return null;
+  };
+  // THE SLOTS (fix A + B): on a Learn moment each fact fills one slot of the
+  // turn's shape or is held as not-in-slot; one fact a slot, the one worth most
+  // by its own stakes among those no other rule holds.
+  const slotWinner = new Map<LearnSlot, Survivor>();
+  const slotOfX = (x: Survivor): LearnSlot | null => (moment !== null ? learnSlotOf(x.src, moment) : null);
+  if (LEARN_MOMENT_LOCK && moment !== null) {
+    for (const x of survivors) {
+      const sl = slotOfX(x);
+      if (!sl || baseHold(x)) continue;
+      const w = slotWinner.get(sl);
+      // The habit slot: the mistake's own habit holds any other habit lane,
+      // whatever its value (one habit, the one this mistake needs).
+      const firstOf = (y: Survivor): number => (sl === 'habit' && y.lane === 'mistakeHabit' ? 1 : 0);
+      if (!w || firstOf(x) > firstOf(w) || (firstOf(x) === firstOf(w) && stakeOf(x) > stakeOf(w))) slotWinner.set(sl, x);
+    }
+  }
+  const holdWhy = (x: Survivor): HoldReason | null => {
+    const base = baseHold(x);
+    if (base || !LEARN_MOMENT_LOCK || moment === null) return base;
+    const sl = slotOfX(x);
+    if (!sl || slotWinner.get(sl) !== x) return 'not-in-slot';
     return null;
   };
   const turnHolds = (x: Survivor): boolean => holdWhy(x) !== null;
@@ -1396,7 +1447,7 @@ export function decideTurn(
   for (const l of chanceHeld) hold(l, 'names-chance');
   for (const l of heldEarlier) hold(l, 'held-this-turn');
   for (const l of laneSaid) hold(l, 'lane-said');
-  for (const l of voiceHeld) hold(l, 'not-his-idea');
+  for (const l of voiceHeld) hold(l, 'not-in-slot');
   for (const l of staleHeld) hold(l, 'stale-board');
   // "NOTHING HINGES ON YOUR NEXT MOVE" NEVER SITS BESIDE A STAKE (Alekhine
   // walk 2026-10-19: "Watch c2 — a knight forks there in 2…" then "Nothing
@@ -1619,7 +1670,19 @@ export function decideTurn(
   const pointersSaid = [...new Set(keep.flatMap((f) => (f.claims ?? []).filter((c) => c.startsWith('pointer:')).map((c) => c.slice('pointer:'.length))))];
   const pointers = pointersSaid.length || pointersHeld.length ? { pointers: { said: pointersSaid, heldByRecord: [...pointersHeld] } } : {};
   const spokeAnyMoment = [...new Set(keptSurvivors.filter((x) => speaksAnyMoment(x.src)).map((x) => x.lane))];
-  if (offered.length > 0) emitLearnTurn({ ...pointers, spokeKinds, spokeAnyMoment, worthFrom, offered: [...offered], spoke: [...spoke], lead: lead?.lane ?? null, moment: momentSaid, readTheirMove, turnMoment: moment, held: [...held], faded: [...faded], unproven: unprovenLanes.length, unprovenLanes: [...unprovenLanes], proofUnsaid: [...proofUnsaid], heldWithProof: [...heldWithProof], heldStaked: [...heldStaked], heldWhy: { ...heldWhy }, refusedWhy: { ...refusedWhy }, ownMove, ownLanes, ownProven, turn, decidedAt: Date.now(), decideMs: Date.now() - decideStart });
+  // FIX K — THE TURN'S SLOTS ON ITS ROW: each slot of the moment filled (by
+  // which lane) or empty, and the words the turn spoke.
+  const SLOTS_OF: Record<LearnMoment, readonly LearnSlot[]> = {
+    correction: ['theirMove', 'allowed', 'danger', 'habit', 'turningPoint', 'frame'],
+    decision: ['why', 'theirMove', 'turningPoint', 'frame'],
+    quiet: ['turningPoint', 'frame'],
+  };
+  const slotsRow: Record<string, string> | undefined = moment && LEARN_MOMENT_LOCK ? Object.fromEntries(SLOTS_OF[moment].map((sl) => {
+    const w = slotWinner.get(sl);
+    return [sl, w && spoke.includes(w.lane) ? `filled:${w.lane}` : w ? `empty:held:${heldWhy[w.lane] ?? 'later'}` : 'empty:no-candidate'];
+  })) : undefined;
+  const wordsSpoken = pkg.spoken.split(/\s+/).filter(Boolean).length;
+  if (offered.length > 0) emitLearnTurn({ ...(slotsRow ? { slots: slotsRow, words: wordsSpoken } : {}), ...pointers, spokeKinds, spokeAnyMoment, worthFrom, offered: [...offered], spoke: [...spoke], lead: lead?.lane ?? null, moment: momentSaid, readTheirMove, turnMoment: moment, held: [...held], faded: [...faded], unproven: unprovenLanes.length, unprovenLanes: [...unprovenLanes], proofUnsaid: [...proofUnsaid], heldWithProof: [...heldWithProof], heldStaked: [...heldStaked], heldWhy: { ...heldWhy }, refusedWhy: { ...refusedWhy }, ownMove, ownLanes, ownProven, turn, decidedAt: Date.now(), decideMs: Date.now() - decideStart });
   reportEverything(facts.map((x) => voicedAs.get(x.id) ?? x), turn, new Set(pkg.kept.flatMap((k) => (k.factId ? [k.factId] : []))), (f) =>
     pkg.dropped.find((d) => d.fact.factId === f.id)?.reason ?? heldWhy[f.lane] ?? refusedWhy[f.lane] ?? null);
   return { pkg, offered, spoke, lead, held, faded, proofOf, unproven: unprovenLanes.length, unprovenLanes, pointed: pointersSaid.length > 0 };
