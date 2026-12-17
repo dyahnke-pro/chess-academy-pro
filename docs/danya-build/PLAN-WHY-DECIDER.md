@@ -35,6 +35,20 @@ addressed, Review goes deep without burying the why, nothing false. Measured aga
 (1.7 / 2.4 / 1.2 by phase), his lead idea first, mistakes answered (keyed: 9/43 today), facts per Review board
 (15.5 today), false = 0, Learn reply < 1 s.
 
+### How the why is determined (research-checked 2026-12-17)
+- **Pick the contrast first** — the move the student had in mind: on a correction, the move they played; on a good
+  decision, the move a player at their rating most likely weighs (humanMove). (Hilton / Miller: the why answers
+  "why this rather than that", and the "that" is the asker's own foil.)
+- **The cause is the DIFFERENCE between the two lines** — what becomes true after one move and not the other, read
+  from both engine lines (the contrastive-motif method in "Explaining Chess and Go with Discovered Motifs").
+- **Among the differences, keep the one that changes the outcome most on the line** (stakes) and that the student
+  could have seen (on the board within the line's trust). Miller: people select causes, they don't list them.
+- **The proof is that line**; the concept is the difference's name in the fixed table.
+Evidence strength, honestly: contrast, proof-by-line, causes-not-numbers, selecting few causes, explanation helps
+transfer, fading — backed by studies. "Exactly one cause + one contrast", fixed concept names and the student's own
+move as the contrast — reasonable inferences from that research and from coaching practice (Chernev), not tested
+in chess. So the record measures it: after a why for a mistake kind, does that kind's hold rate rise in later games?
+
 ## Where it fits in the app (mapped from the code, 2026-12-17)
 Computers (positionFacts, tactics, weighedMoves, futures, conceptEngine, fundamentals, plan computers …) → the board
 bundle stamps each fact (board, relation, stakes, proof) → **the door** → the renderer → voiceFacts (`preferRaw`) →
