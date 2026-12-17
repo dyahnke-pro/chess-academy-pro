@@ -2644,6 +2644,12 @@ export function answeringMoveWords(
     : rotateStem([`Only one move saves ${piece}. ${others}`, `${openSentence(piece)} has one answer. ${others}`], key);
 }
 
+/** THEIR PASSER'S ROAD (`passerRoadClear`): nothing stands between their
+ *  passed pawn and its queening square. Squares nearest first. */
+export function renderPasserRoad(pawn: string, road: readonly string[]): string {
+  return `Nothing stands in the way of their pawn on ${pawn}: ${andList([...road])} are all empty, a clear road to queening.`;
+}
+
 /** What the student's move now threatens (`ownThreat`), with the move that
  *  carries it out. */
 export function ownThreatWords(

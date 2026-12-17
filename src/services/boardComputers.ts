@@ -127,7 +127,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderTradeCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderDropCutOff, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderTradeCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderDropCutOff, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece, renderPasserRoad } from './teachingSentence';
 import { boxedPiece } from './boxedPiece';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
@@ -287,7 +287,7 @@ import { buildOpponentIntent, opponentIntentFacts } from './opponentIntent';
 import { readCriticalMoment, criticalMomentStatement, criticalMomentSquares, opponentOnlyMoveStatement } from './criticalMoment';
 import type { LeansOn } from './perturbation';
 import { planHere, strategicWhyImperative, strategicReason, strategicPlanPointer, strategicClaims, strategicSquares } from './moveFundamentals';
-import { structurePlanFact } from './nextPlans';
+import { structurePlanFact, passerRoadClear } from './nextPlans';
 import { structurePlanEvent, planChangeSentence } from './planThread';
 import { readTrade, findTradeTarget } from './tradeQuality';
 import type { LastMove } from './material';
@@ -3987,6 +3987,10 @@ export const BOARD_COMPUTERS = {
           ...(held ? { heldForm: { text: held.text, proof: squaresProof(held.text, [...held.squares]) ?? NO_PROOF.description, squares: [...held.squares] } } : {}) }));
       };
       if (withTrump && pf.trump) say(pf.trump, pf.trumpSquares);
+      // THE REASON THEIR PASSER IS THE DANGER, its own fact: its road is empty.
+      const tf = withTrump ? structurePlanFact(fen, student) : null;
+      const road = tf?.id === 'passer-theirs' && tf.squares?.[0] ? passerRoadClear(fen, tf.squares[0]) : null;
+      if (road && tf?.squares?.[0]) say(renderPasserRoad(tf.squares[0], road), [tf.squares[0], ...road], [`passer-road:${tf.squares[0]}`]);
       for (const p of pf.plans) say(p.text, p.squares, [p.claim], p.held ? { text: p.held, squares: p.heldSquares ?? p.squares } : undefined);
       const levers = leverSentence(pf.levers);
       const leversHeld = leversNameAMove(pf.levers) ? leverSentence(pf.levers, true) : null;

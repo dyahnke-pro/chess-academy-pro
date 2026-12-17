@@ -1043,6 +1043,27 @@ export function passerTrumpSentence(fen: string, square: string, own: boolean): 
     : theirPasserDanger(square);
 }
 
+/** THE PASSER'S ROAD (the reason their passer is the danger): every square in
+ *  front of it to its queening square is empty — no piece of either side
+ *  stands in its way. Read only where the danger sentence is the plain one
+ *  (no blockade, no race, three or four pushes to go); null otherwise. The
+ *  squares, nearest first. */
+export function passerRoadClear(fen: string, square: string): string[] | null {
+  let chess: Chess;
+  try { chess = new Chess(fen); } catch { return null; }
+  const pawn = chess.get(square as Square);
+  if (!pawn || pawn.type !== 'p') return null;
+  if (passerTrumpSentence(fen, square, false) !== theirPasserDanger(square)) return null;
+  const dir = pawn.color === 'w' ? 1 : -1;
+  const out: string[] = [];
+  for (let r = Number(square[1]) + dir; r >= 1 && r <= 8; r += dir) {
+    const at = `${square[0]}${r}` as Square;
+    if (chess.get(at)) return null;
+    out.push(at);
+  }
+  return out.length >= 2 ? out : null;
+}
+
 const theirPasserDanger = (square: string): string =>
   `Their passed pawn on ${square} is the danger — get a piece in front of it and blockade before it runs.`;
 
