@@ -20,6 +20,7 @@ ap.add_argument('--labels', required=True)
 ap.add_argument('--write')
 ap.add_argument('--budget', type=int, default=2)
 ap.add_argument('--folds', type=int, default=5)
+ap.add_argument('--reads', help='bench reads dir: splits the scores on the student\'s mistake boards')
 ap.add_argument('dumps', nargs='+')
 A = ap.parse_args()
 L = json.load(open(A.labels))
@@ -30,6 +31,22 @@ for f in A.dumps:
             x = json.loads(line)
             if x['id'] in L: D[x['id']] = x
 vid = lambda i: i[3:].rsplit('-', 1)[0]
+LOSS = {}
+if A.reads:
+    import glob
+    for p in glob.glob(os.path.join(A.reads, 'reads-*.jsonl')):
+        for line in open(p):
+            try: r = json.loads(line)
+            except Exception: continue
+            if r.get('before'): LOSS[r['id']] = r['before']
+def loss_of(x):
+    # The played move's cost against the best, from the side to move (cp; a mate counts 1000).
+    lines = LOSS.get(x['id'])
+    if not lines: return None
+    sc = lambda l: l['cp'] if l.get('cp') is not None else (1000 if (l.get('mate') or 0) > 0 else -1000)
+    played = chess.Board(x['fenBefore']).parse_san(x['san']).uci()
+    best = sc(lines[0]); mine = next((sc(l) for l in lines if l['uci'] == played), None)
+    return 300 if mine is None else best - mine
 
 def his_targets(x):
     """His tagged moves (as UCI, on the board before or after the move) and squares."""
@@ -60,7 +77,7 @@ for x in D.values():
     kept = [(f['source'], f['text']) for f in x['composer']['kept']]
     for v, f, r in zip(views, facts, rk):
         key = (f['source'], f['text'])
-        rows.append(dict(v=vid(x['id']), id=x['id'], X=feats(v, b, r), y=on_his_tag(v, mv, sq), sv=v['sv'],
+        rows.append(dict(v=vid(x['id']), id=x['id'], mistake=bool(x['own'] and (loss_of(x) or 0) >= 100), X=feats(v, b, r), y=on_his_tag(v, mv, sq), sv=v['sv'],
                          kr=kept.index(key) if key in kept else None))
 
 vs = sorted({r['v'] for r in rows})
@@ -83,11 +100,12 @@ for k in range(A.folds):
             'by stakes': sorted(rs, key=lambda r: -r['sv'])[:A.budget],
         }
         for name, pick in picks.items():
-            t = res[name]; t['b'] += 1
+          for scope in (['all', 'mistake'] if rs[0]['mistake'] else ['all']):
+            t = res[(name, scope)]; t['b'] += 1
             t['hit'] += any(r['y'] for r in pick); t['said'] += len(pick); t['on'] += sum(r['y'] for r in pick)
             t['lead'] += pick[0]['y'] if pick else 0; t['ceil'] += any(r['y'] for r in rs)
-for n, t in res.items():
-    print(f"  {n:17s} boards where one of {A.budget} said is on his tag {t['hit']/t['b']:.0%} | of what it said, on his tag {t['on']/max(t['said'],1):.0%} | first said on his tag {t['lead']/t['b']:.0%}   (ceiling {t['ceil']/t['b']:.0%}, {t['b']} held-out boards)")
+for (n, scope), t in sorted(res.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+    print(f"  [{scope:7s}] {n:17s} boards where one of {A.budget} said is on his tag {t['hit']/t['b']:.0%} | of what it said, on his tag {t['on']/max(t['said'],1):.0%} | first said on his tag {t['lead']/t['b']:.0%}   (ceiling {t['ceil']/t['b']:.0%}, {t['b']} held-out boards)")
 
 if A.write:
     dv = DictVectorizer(); m = LogisticRegression(C=0.5, max_iter=3000, class_weight='balanced')

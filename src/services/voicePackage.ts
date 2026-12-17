@@ -672,7 +672,10 @@ export function describeVoicePackage(pkg: VoicePackage): string {
 /** The utterance for a list of kept facts: each a full sentence, capitalised
  *  unless it opens with a move name. Exported so a caller that SELECTS from
  *  `kept` (the Learn door's lead pick) renders exactly as the package does. */
-export function joinSpoken(kept: readonly VoiceFact[]): string {
+/** The word that opens a sentence because of its computed relation to the one
+ *  before it (`thoughtComposer.relationOpeners`): null = no opener. */
+export type SentenceOpener = string | null;
+export function joinSpoken(kept: readonly VoiceFact[], openers: readonly SentenceOpener[] = []): string {
   const sentence = (t: string): string => {
     // Every line ENDS as a sentence before the join — the 2026-09-24 Learn tape
     // ran "…against king on e1 Your king is still in the centre" together.
@@ -683,7 +686,14 @@ export function joinSpoken(kept: readonly VoiceFact[]): string {
     if (/^[a-h][1-8x]/.test(trimmed) || /^[KQRBN]x?[a-h][1-8]/.test(trimmed)) return trimmed;
     return openSentence(trimmed);
   };
-  return nameOnce(kept.map((f) => sentence(f.text)).join(' '));
+  return nameOnce(kept.map((f, i) => {
+    const t = sentence(f.text);
+    const o = openers[i];
+    if (!o || !t) return t;
+    // A move name stays as written; any other first word goes lower case behind the opener.
+    const rest = /^[a-h][1-8x]/.test(t) || /^[KQRBN]x?[a-h][1-8]/.test(t) || /^(I|O-O)/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+    return `${o} ${rest}`;
+  }).join(' '));
 }
 
 /** THE FULL NAME ONCE (human voice rule 3, David 2026-11-08: "the full name

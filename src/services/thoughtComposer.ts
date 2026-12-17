@@ -46,6 +46,8 @@ import { sameClaim } from './factSelector';
 import { buildVoicePackage, claimKey, joinSpoken, spokenSentenceKeys, type VoiceFact } from './voicePackage';
 import { TEACHING_MOVES } from './teachingMoves';
 import { buildPicture, isDetailOf } from './positionPicture';
+import { causeDirection } from './factRelations';
+import { rotateStem } from '../utils/rotateStem';
 import { inHisVoice as hisVoiceOf } from './hisVoice';
 
 /** THE STEPS OF ONE THOUGHT, in the order they are said (WO-THINK-01):
@@ -1119,7 +1121,26 @@ export function composeThought(
       ],
     });
   }
-  return { spoken: joinSpoken(keptVoice), kept, held };
+  return { spoken: joinSpoken(keptVoice, relationOpeners(kept)), kept, held };
+}
+
+/** HIS JOIN WORDS, BY COMPUTED RELATION (David 2026-12-17: "cant we code how to
+ *  put the sentences together to sound like him?"). Measured on 4,709 of his
+ *  chess sentences against 1,770 of ours: he says "because" 9.0 times per 100
+ *  sentences (ours 0.8) and "so" 13.0 (ours 10.4). A sentence whose fact the
+ *  one before it CAUSES (`causeDirection`: the first fact's line changes what
+ *  the second stands on) opens on a result word; one whose fact is the cause
+ *  of the one before opens on "That's because". Only a computed link earns a
+ *  word — two facts with no relation are never joined as cause and effect. */
+const RESULT_OPENERS = ['So', 'Which means', 'So now'] as const;
+export function relationOpeners(kept: readonly ThoughtFact[]): (string | null)[] {
+  return kept.map((f, i) => {
+    if (i === 0) return null;
+    const dir = causeDirection(kept[i - 1], f);
+    if (dir === 'first-causes') return rotateStem(RESULT_OPENERS, f.text.length + i);
+    if (dir === 'second-causes') return "That's because";
+    return null;
+  });
 }
 
 /** The picture's supports: what makes a plan or a verdict right. */
