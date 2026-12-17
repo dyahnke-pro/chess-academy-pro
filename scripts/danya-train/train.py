@@ -20,6 +20,7 @@ ap.add_argument('--labels', required=True)
 ap.add_argument('--write')
 ap.add_argument('--budget', type=int, default=2)
 ap.add_argument('--folds', type=int, default=5)
+ap.add_argument('--seed', type=int, default=0, help='shuffles which videos share a fold')
 ap.add_argument('--reads', help='bench reads dir: splits the scores on the student\'s mistake boards')
 ap.add_argument('dumps', nargs='+')
 A = ap.parse_args()
@@ -46,7 +47,7 @@ def loss_of(x):
     sc = lambda l: l['cp'] if l.get('cp') is not None else (1000 if (l.get('mate') or 0) > 0 else -1000)
     played = chess.Board(x['fenBefore']).parse_san(x['san']).uci()
     best = sc(lines[0]); mine = next((sc(l) for l in lines if l['uci'] == played), None)
-    return 300 if mine is None else best - mine
+    return None if mine is None else best - mine
 
 def his_targets(x):
     """His tagged moves (as UCI, on the board before or after the move) and squares."""
@@ -77,10 +78,12 @@ for x in D.values():
     kept = [(f['source'], f['text']) for f in x['composer']['kept']]
     for v, f, r in zip(views, facts, rk):
         key = (f['source'], f['text'])
-        rows.append(dict(v=vid(x['id']), id=x['id'], mistake=bool(x['own'] and (loss_of(x) or 0) >= 100), X=feats(v, b, r), y=on_his_tag(v, mv, sq), sv=v['sv'],
+        rows.append(dict(v=vid(x['id']), id=x['id'], mistake=bool((loss_of(x) or 0) >= 100), X=feats(v, b, r), y=on_his_tag(v, mv, sq), sv=v['sv'],
                          kr=kept.index(key) if key in kept else None))
 
 vs = sorted({r['v'] for r in rows})
+import random
+random.Random(A.seed).shuffle(vs)
 print(f"boards {len(D)}  videos {len(vs)}  facts {len(rows)}  facts on his tags {np.mean([r['y'] for r in rows]):.1%}")
 res = collections.defaultdict(collections.Counter)
 for k in range(A.folds):
