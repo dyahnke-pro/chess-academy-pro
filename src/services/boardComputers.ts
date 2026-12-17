@@ -2073,6 +2073,12 @@ const PURPOSE_WEIGHT: Record<PurposeIdea['kind'], number> = {
   room: 58, heads: 54, route: 52, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, wrongWing: 56, takesRetreat: 50, guardsRookFile: 50, tradesRouter: 52, closeButWeakens: 48, releasesTension: 50, backsGuard: 50,
 };
 
+// The read's best line is a forced mate for the side behind (mate > 0 is White's).
+function trailerMatesOnRead(trailer: 'w' | 'b', lines: ReadonlyArray<{ mate: number | null }> | null | undefined): boolean {
+  const m = lines?.[0]?.mate;
+  return m !== null && m !== undefined && m !== 0 && (m > 0) === (trailer === 'w');
+}
+
 export const BOARD_COMPUTERS = {
   pinBreakOwn: {
     // The student's own pinned piece that walks out with tempo: their resource.
@@ -9587,6 +9593,10 @@ export const BOARD_COMPUTERS = {
         // has no faster one: with the read winning decisively by a move that
         // develops nothing, the lesson is not said (6si ply 33, d5 +6.9).
         if (l.id === 'pawn-up-simple' && l.undeveloped.length && winsByAnotherPlan(after, l.leader, lines)) continue;
+        // Converting is no plan while the side behind has a forced mate on the
+        // read (v6b F30, the line board after …gxf5: White mates in five, too
+        // deep for the lesson's own three-move search).
+        if (l.id === 'far-ahead-convert' && trailerMatesOnRead(l.leader === 'w' ? 'b' : 'w', lines)) continue;
         const text = renderSituationLesson(l, student, after.split(' ').slice(0, 4).join(' '));
         const squares = lessonSquares(l);
         const key = `situation:${l.id}:${squares.join('')}`;

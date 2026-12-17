@@ -13,3 +13,17 @@ describe('convert advice waits while they mate', () => {
     expect(ls.some((l) => l.id === 'far-ahead-convert')).toBe(true);
   });
 });
+
+// v6b merge, F30 again (the line board after …gxf5): White mates in five on the
+// read — deeper than the lesson's own three-move search — so no convert advice.
+import { readBoardAll } from './boardComputers';
+describe('the read decides a deep mate for the side behind', () => {
+  const BEFORE = 'bnBr1rk1/5p1p/1pqb2pQ/4pN2/P3P3/7P/2P2PP1/R2R2K1 b - - 1 25';
+  const say = (mate: number | null): string[] => readBoardAll('situationLesson', { fenBefore: BEFORE, san: 'gxf5', student: 'b', history: [], lines: [{ evaluation: mate ? 0 : -400, mate, moves: ['c8f5', 'f8e8'] }] } as never).map((f) => f.text);
+  it('…gxf5 with White mating in five: no "convert by trading"', () => {
+    expect(say(5).some((t) => /convert by trading/.test(t))).toBe(false);
+  });
+  it('control: a plain read keeps the convert advice', () => {
+    expect(say(null).some((t) => /convert by trading/.test(t))).toBe(true);
+  });
+});
