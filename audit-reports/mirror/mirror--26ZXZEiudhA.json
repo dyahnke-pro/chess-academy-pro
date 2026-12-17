@@ -981,7 +981,7 @@
    "coach": {
     "ply": 35,
     "computer": "habitMoments",
-    "text": "Nd3 is the autopilot move: Nxa6 was about two pawns better. Unless time is short, always look for the strongest move.",
+    "text": "Nd3 is the autopilot move: Nxa6 was about two pawns better.",
     "where": "ply 35"
    },
    "note": "Same sentence in v2. On this board his practical advice is refuted by the engine: Nxa6 is the best move and a safe grab (d18 +0.85 against Nd3 then …Nc3 at -0.40), so it was not a messy pawn grab. Our true sentence says the stronger move and keeps the clock caveat. His general principle (do not take complications for one pawn in blitz) is not said as a principle anywhere; ply 47 habitMoments has the converse ('…not for a single pawn')."
@@ -1749,7 +1749,7 @@
    "coach": {
     "ply": 23,
     "computer": "moveOrder",
-    "text": "…b6 first — …Qd6 straight away would run into Qe3, and the engine rates it about half a pawn worse. Both moves belong in the plan; the order is what decides.",
+    "text": "…b6 first — …Qd6 straight away would run into Qe3, and the engine rates it about half a pawn worse.",
     "where": "ply 23"
    },
    "note": "Built (moveOrder now carries the principle): on the board after Qd3 the …Qd6 idea is right but its timing loses about half a pawn to Qe3 — 'both moves belong in the plan; the order is what decides'. Two boards after his (ply 20 line 2) but the same …Qd6 timing idea. Checked d18: …b6 +5.59 vs …Qd6 +5.29 for Black (about 0.3)."

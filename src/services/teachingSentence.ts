@@ -1279,7 +1279,7 @@ export function renderConvertHabit(stem: number): string {
   return rotateStem([
     'The habit for a won game: simplest wins. Take the material, bring every piece in, and let the flashy line go.',
     'With this much in hand, do not hunt for the brilliancy. Look for the material-winning move first — mate comes on its own once everything is in.',
-    'Routine for positions like this: pick the move that wins something and keeps it simple. The spectacular try is where won games get thrown away.',
+    'Routine for positions like this: pick the move that wins something and keeps it simple.',
   ], stem);
 }
 
@@ -2855,7 +2855,7 @@ export function renderMoveOrder(w: { played: string; first: string; cost: { move
   const what = raw.replace(/^the queen/, `${w.cost.whose} queen`);
   // His "timing decides: the idea can be right and the execution wrong": said
   // where the order has its price on the board.
-  return `${head} Played right away, after ${w.cost.moves.slice(0, 6).join(' ')} ${w.cost.who} ${/\bfor\b/.test(what) ? 'give up' : 'lose'} ${what}. The idea was right; the timing decides.`;
+  return `${head} Played right away, after ${w.cost.moves.slice(0, 6).join(' ')} ${w.cost.who} ${/\bfor\b/.test(what) ? 'give up' : 'lose'} ${what}.`;
 }
 
 // ── THEIR IDEA, ASKED THEN ANSWERED (David 2026-12-06, his Scandinavian
@@ -3250,7 +3250,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'plan-held':
       // The prepared break held back: a board fact (it was prepared, it is still there, another pawn moved), and
       // the habit it shows. No verdict on the choice: that is the engine's sentence, said beside it.
-      return `${Your} ${p.by} made ${p.held} possible, and ${mine ? 'you hold' : 'they hold'} it back: ${p.move} comes first. The break against ${their} pawn on ${p.hits} is still there for later. A move made with one plan in mind does not bind ${mine ? 'you' : 'them'} to it: the plan can change with the reply.`;
+      return `${Your} ${p.by} made ${p.held} possible, and ${mine ? 'you hold' : 'they hold'} it back: ${p.move} comes first. The break against ${their} pawn on ${p.hits} is still there for later.`;
     case 'pawn-freed':
       return `${Your} ${p.move} frees ${your} pawn on ${p.pawn}: ${orList(p.pushes)} can come now, and a push hits ${their} pawn on ${p.hits}.`;
     case 'base-choice': {
@@ -4186,7 +4186,9 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
   const st = tryStanding(t.claim.cp, t.claim.mate, student);
   const tail = st ? `, ${st}` : '';
   switch (t.claim.band) {
-    case 'best': return t.claim.tiedWith
+    case 'best': return t.claim.near
+      ? `${t.name} is about as good as ${t.claim.near}: the engine has the two within a quarter of a pawn${tail}.`
+      : t.claim.tiedWith
       ? `${t.name} is one of the engine's top moves here, with ${t.claim.tiedWith} just as good${tail}.`
       : `${t.name} is the engine's own choice here${t.claim.develops ? `: it develops ${tryUnit(t.claim.develops, student).replace(/ on [a-h][1-8]$/, '')} to ${t.claim.develops.square}` : ''}${tail}.`;
     case 'close': return `${t.name} is about as good as ${t.bestName}${tail}.`;
@@ -4926,7 +4928,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ? 'Nothing of yours is loose right now, so the simple, sound move is enough.'
         : `Your ${andList(m.loose.map(habitUnitWords))} ${m.loose.length === 1 ? 'is' : 'are'} loose, so deal with that before anything sharp.`;
       if (m.when === 'luft') return `With ${san} your king has its breathing square, and you are ${m.leadWords} up: this is when players relax. Before you do, ask what is loose and what they threaten. ${check}`;
-      return `${rotateStem(['You are', 'You\'re now', 'You sit'], stemKeyOf(key))} ${m.leadWords} up. The moves right after winning material are where most players slip, so before you relax, ask what is loose and what they threaten. ${check} With a lead like this you need sound moves, not brilliant calculation.`;
+      return `${rotateStem(['You are', 'You\'re now', 'You sit'], stemKeyOf(key))} ${m.leadWords} up. The moves right after winning material are where most players slip, so before you relax, ask what is loose and what they threaten. ${check}`;
     }
     case 'fork-scan': {
       if (m.forks.length === 0) return `Before grabbing with ${m.grab}, scan for forks: after it, no knight of theirs can land on a square that hits two of your pieces, so the grab is safe.`;
@@ -4989,8 +4991,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'plain-move': {
       const flash = m.how === 'check' ? `the check ${m.flashy}` : `the sacrifice ${m.flashy}`;
       return rotateStem([
-        `${san} is the plain move, and it does the job: ${flash} looks more spectacular, but the engine rates it ${habitCpWords(m.gapCp)} worse. When you are winning, the simple move is enough.`,
-        `No need for fireworks: ${flash} would give up ${habitCpWords(m.gapCp)} next to ${san}. A plain move that gets the job done beats a spectacular one.`,
+        `${san} is the plain move, and it does the job: ${flash} looks more spectacular, but the engine rates it ${habitCpWords(m.gapCp)} worse.`,
+        `No need for fireworks: ${flash} would give up ${habitCpWords(m.gapCp)} next to ${san}.`,
       ], stemKeyOf(key));
     }
     case 'looks-scary': {
@@ -5078,10 +5080,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'missed-lift':
       return `${m.mine ? 'Your' : 'Their'} ${san} passes over an attacking idea: ${m.best}. From ${m.from} the rook can lift to ${m.via} and swing across to ${m.to}, where it gives check to ${m.mine ? 'their' : 'your'} king on ${m.king}. The engine rates ${m.best} ${habitCpWords(m.costCp)} better.`;
     case 'break-too-soon':
-      return `${m.mine ? 'Your' : 'Their'} ${san} is the right break at the wrong moment: it does hit ${m.mine ? 'their' : 'your'} pawn on ${m.target}, but the engine plays ${andList(m.first)} first and only then the same push. Played at once it costs ${habitCpWords(m.costCp)}. A good idea still has to be timed.`;
+      return `${m.mine ? 'Your' : 'Their'} ${san} is the right break at the wrong moment: it does hit ${m.mine ? 'their' : 'your'} pawn on ${m.target}, but the engine plays ${andList(m.first)} first and only then the same push. Played at once it costs ${habitCpWords(m.costCp)}.`;
     case 'attacker-traded': {
       const piece = PIECE_NAMES[m.piece] ?? 'piece';
-      return `Their ${m.played} lets you trade off an attacker: after ${m.line.join(' ')} their ${piece} from ${m.from} is gone, and from there it was aimed at ${m.aim}, next to your king on ${m.king}. Each attacker traded makes the defence easier.`;
+      return `Their ${m.played} lets you trade off an attacker: after ${m.line.join(' ')} their ${piece} from ${m.from} is gone, and from there it was aimed at ${m.aim}, next to your king on ${m.king}.`;
     }
     case 'hurry-shield': {
       const nm = (u: { piece: string }): string => PIECE_NAMES[u.piece] ?? 'piece';
@@ -5089,7 +5091,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     }
     case 'won-not-simple': {
       const who = m.mine ? 'you' : 'they';
-      return `The engine calls this won for ${m.mine ? 'you' : 'them'}, but only ${m.only} keeps it there: after ${m.next} ${who} would be ${habitCpWords(m.bestCp - m.nextCp)} worse off and no longer clearly winning. Practically it is far from simple.`;
+      return `The engine calls this won for ${m.mine ? 'you' : 'them'}, but only ${m.only} keeps it there: after ${m.next} ${who} would be ${habitCpWords(m.bestCp - m.nextCp)} worse off and no longer clearly winning.`;
     }
     case 'dynamic':
       return `The position is dynamic: ${countWord(m.contacts.length)} captures are on the board for the two sides, so what was true a move ago can change with every move. Re-check the threats each turn.`;
@@ -5112,7 +5114,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'toothless':
       return `${san} is no blunder — it gives up only ${habitCpWords(m.costCp)} — but it is a stock move with no bite, and the small edge they had is gone. ${m.best} was the move with a point.`;
     case 'quiet':
-      return 'This is a quiet position: no capture wins anything for either side, so the game is about plans and where the pieces stand. Learn to play boards like this — the sharp ones build on them.';
+      return 'This is a quiet position: no capture wins anything for either side, so the game is about plans and where the pieces stand.';
     case 'squeeze':
       return `Put yourself in their shoes after ${san}: only ${m.only} keeps their score, and the next best, ${m.next}, gives up ${habitCpWords(m.gapCp)}. Patient play like this is not lame — it leaves them almost no good moves.`;
     case 'centre-piece':
@@ -5280,8 +5282,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       ], stemKeyOf(key));
     case 'autopilot':
       return rotateStem([
-        `${m.mine ? 'Your' : 'Their'} ${san} looks natural, but ${m.best} was stronger by ${habitCpWords(m.costCp)}. Look for the strongest move every time, not the first one that comes to mind — unless the clock is short.`,
-        `${san} is the autopilot move: ${m.best} was ${habitCpWords(m.costCp)} better. Unless time is short, always look for the strongest move.`,
+        `${m.mine ? 'Your' : 'Their'} ${san} looks natural, but ${m.best} was stronger by ${habitCpWords(m.costCp)}.`,
+        `${san} is the autopilot move: ${m.best} was ${habitCpWords(m.costCp)} better.`,
       ], stemKeyOf(key));
     case 'left-loose': {
       const u = habitUnitWords(m.unit);
@@ -5374,8 +5376,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : '';
       return (m.played
         ? rotateStem([
-          `${san} is the simple way: you are ${countWord(m.lead)} points of material up, and the pawn turns that lead into a new queen. Far ahead, use your pawns — players with a big lead often lose track of the simple win.`,
-          `Use your pawns: ${san} keeps it simple with a lead of ${countWord(m.lead)} points of material. A big lead is often hard to convert because players forget the simple way to win.`,
+          `${san} is the simple way: you are ${countWord(m.lead)} points of material up, and the pawn turns that lead into a new queen.`,
+          `Use your pawns: ${san} keeps it simple with a lead of ${countWord(m.lead)} points of material.`,
         ], stemKeyOf(key))
         : rotateStem([
           `You are ${countWord(m.lead)} points of material up, and ${m.pawn} keeps the win at least as well as ${san}. Don't forget your pawns — players with a big lead often try to win with the pieces alone and struggle to convert.`,
@@ -6416,7 +6418,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const won = l.pawns >= 3 ? ` ${pawns[0].toUpperCase()}${pawns.slice(1)} up, every ending is won, so there is no need to complicate it.` : '';
       const home = l.undeveloped.length ? ` Finish development first: ${named(l.leader, l.undeveloped)} still ${l.undeveloped.length === 1 ? 'sits' : 'sit'} at home.` : l.pawns >= 3 ? won : ' Trade toward the ending, where the extra pawn counts most.';
       // gaps-r7 (QVw8 #49/#186): winning a pawn is no reason to stop checking.
-      const relax = ' A pawn won is no time to relax: keep checking each move before playing it.';
+      const relax = ''; // no board fact rides with it (David 2026-12-17)
       return rotateStem([
         `${subjAre(l.leader)} ${pawns} up, ${tally}, so there is no need for anything fancy.${home}${relax}`,
         `With ${pawns} more (${tally}), ${poss(l.leader)} job is simple play: there is no need for anything fancy.${home}${relax}`,
@@ -6433,12 +6435,8 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         : '';
       // A won ENDING is won on paper only: converting it is a skill of its own,
       // and the place many players let the win slip (Danya gold r4, AtNl #231/#233).
-      const slip = l.ending
-        ? rotateStem([
-          ` On paper the rest is easy, but converting a won ending is a skill of its own: many players do not know how, and the win slips away one careless move at a time.`,
-          ` The rest looks easy, yet converting a won ending is a skill of its own, and it is exactly where many players let the win slip: check every move before you play it.`,
-        ], k)
-        : '';
+      // (the won-ending slip lines stay out: no board fact rides with them, David 2026-12-17)
+      const slip = '';
       return rotateStem([
         `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer and takes the risk out.${extra}${slip}`,
         `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} ${l.theirPieces.length === 1 ? 'is the piece' : 'are the pieces'} to trade off.${extra}${slip}`,
@@ -6648,7 +6646,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         : '';
       if (l.gambiteer === student) {
         return rotateStem([
-          `You are ${pawn} down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up.${home}${kings}`,
+          `You are ${pawn} down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp.${home}${kings}`,
           `${pawn[0].toUpperCase()}${pawn.slice(1)} is gone in exchange for development. That lead only lasts until they finish developing, so keep bringing pieces out with tempo and aim for sharp play.${home}${kings}`,
         ], k);
       }
@@ -6660,7 +6658,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     case 'queens-off-early': {
       // gaps-r6 (KAH #94/#95): an early queen trade takes the sharp play out of the game.
       return rotateStem([
-        `The queens are off by move ${l.move}, and with them most of the sharp, tactical play. A side that wanted an attack, a gambit player above all, is left in a quiet position it did not want.`,
+        `The queens are off by move ${l.move}, and with them most of the sharp, tactical play.`,
         `With the queens gone this early, the game turns quiet: good for a player who wanted calm, uncomfortable for one who chose the opening to attack.`,
       ], k);
     }

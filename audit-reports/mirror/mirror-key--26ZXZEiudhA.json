@@ -1185,7 +1185,7 @@
   "id": "86"
  },
  {
-  "text": "Nd3 is the autopilot move: Nxa6 was about two pawns better. Unless time is short, always look for the strongest move.",
+  "text": "Nd3 is the autopilot move: Nxa6 was about two pawns better.",
   "order": 660.7,
   "boards": [
    {
@@ -2128,7 +2128,7 @@
   "id": "152"
  },
  {
-  "text": "…b6 first — …Qd6 straight away would run into Qe3, and the engine rates it about half a pawn worse. Both moves belong in the plan; the order is what decides.",
+  "text": "…b6 first — …Qd6 straight away would run into Qe3, and the engine rates it about half a pawn worse.",
   "order": 1749.2,
   "boards": [
    {

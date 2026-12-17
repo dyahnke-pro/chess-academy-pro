@@ -874,7 +874,7 @@
    "coach": {
     "ply": 36,
     "computer": "situationLesson",
-    "text": "You are two pawns up, seven pawns against five, so there is no need for anything fancy. Trade toward the ending, where the extra pawn counts most. A pawn won is no time to relax: keep checking each move before playing it.",
+    "text": "You are two pawns up, seven pawns against five, so there is no need for anything fancy. Trade toward the ending, where the extra pawn counts most.",
     "where": "ply 36"
    },
    "note": "v2: unchanged — …Qxc3 still not in the ply-36 read (build 23 BLOCKED); the keep-it-simple lesson is not tied to …c6 over the grab. Build: the d12 read must contain the grab (d18 …Qxc3 -3.52, …c6 -3.23) and the pawn-can-wait/simple-move reading must fire when the sharper grab is equal. | v1: the reason (two pawns up, keep it simple) is said, but not tied to the choice: …c6 is enough, no need to calculate …Qxc3 (d18 …Qxc3 -3.52, …c6 -3.23, both winning). Build: the simple-play lesson should name the sound move and the sharper grab it lets you skip when both stay winning",

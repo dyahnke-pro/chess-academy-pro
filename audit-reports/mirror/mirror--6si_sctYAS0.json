@@ -166,7 +166,7 @@
    "coach": {
     "ply": null,
     "computer": "situationLesson",
-    "text": "You are a pawn down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
+    "text": "You are a pawn down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
     "where": "line board rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5 Bd3"
    }
   },
@@ -342,7 +342,7 @@
    "coach": {
     "ply": null,
     "computer": "situationLesson",
-    "text": "You are a pawn down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
+    "text": "You are a pawn down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
     "where": "line board rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5 Bd3"
    }
   },
@@ -1519,7 +1519,7 @@
    "coach": {
     "ply": 14,
     "computer": "habitMoments",
-    "text": "Qb6 is the autopilot move: Nge7 was about a pawn better. Unless time is short, always look for the strongest move.",
+    "text": "Qb6 is the autopilot move: Nge7 was about a pawn better.",
     "where": "ply 14"
    },
    "note": "…Qb6 named as the costly move, about a pawn (d18 +0.4 -> +1.4); the better move is now given as …Nge7 (reworded from v1's …Bd7) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"

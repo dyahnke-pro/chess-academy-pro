@@ -209,6 +209,10 @@ export type TryClaim =
      *  (mirror 6si #3: Qxd4 −9 beside Nxd4 −13 at depth 12; Nbd2 leads at 18).
      *  Null otherwise. */
     tiedWith: string | null;
+    /** The engine's best on this read, but its lead over `near` is under a quarter pawn on some read (or another
+     *  read puts a different move first): said "about as good as" `near`, never "the engine's own choice"
+     *  (mirror PmStO-m1Eu4 line boards: …Qc6 / …Qf6 / Bf4 first at depth 16, 21–45cp behind at 18). */
+    near?: string;
     /** The try takes a knight or bishop off its starting square without
      *  capturing: the job that makes a sound move sound (video 4, …Bf5 "the
      *  engine's choice" said with what it does). Null otherwise. */
@@ -3055,7 +3059,11 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
   const sig = (l: WeighRead): string => `${l.moves[0]}|${l.mate === null ? Math.round(l.evaluation) : `m${l.mate}`}`;
   const firstSigs = new Set((args.reads ?? []).map(sig));
   // a read whose every line is a line of the first read is that read again, not a second one
-  const seconds: readonly SecondRead[] = [...(args.confirm ?? []), ...secondReadsOf(args.fen)].filter((s) => s.lines !== args.reads && s.lines.length > 0 && !s.lines.every((l) => firstSigs.has(sig(l))));
+  const allSeconds: readonly SecondRead[] = [...(args.confirm ?? []), ...secondReadsOf(args.fen)].filter((s) => s.lines !== args.reads && s.lines.length > 0);
+  const isFirst = (s: SecondRead): boolean => s.lines.every((l) => firstSigs.has(sig(l)));
+  const seconds = allSeconds.filter((s) => !isFirst(s));
+  // The first read may itself be a deep read held by position (the cost read): its own depth then counts.
+  const firstDepth = Math.max(0, ...allSeconds.filter(isFirst).map((s) => s.depth));
   const ucisOfSan = (san: string): string | null => { const x = [...legal.values()].find((mv) => mv.san === san.replace(/^…/, '')); return x ? uciOf(x) : null; };
   const readIn = (s: SecondRead, u: string): WeighRead | undefined => s.lines.find((l) => l.moves[0] === u);
   const topIn = (s: SecondRead): WeighRead => [...s.lines].sort((x, y) => seatCp(y, mover) - seatCp(x, mover))[0];
@@ -3063,20 +3071,33 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
   const gapWord = (cp: number): string => (cp < 40 ? 'little' : cp < 75 ? 'half' : cp < 150 ? 'pawn' : `n${Math.round(cp / 100)}`);
   const badWord = (c: number): string => (c >= 900 ? 'force' : c >= 250 ? 'far' : c < 75 ? 'half' : c < 125 ? 'pawn' : c < 175 ? 'pawn-half' : 'two');
   const standOf = (r: WeighRead): string => { const x = tryStandingOf(r.mate === null ? r.evaluation : null, r.mate, mover); return x ? `${x.band}:${x.ahead}` : ''; };
-  /** Every second read holding the moves agrees, and at least one holds them. */
+  /** The deepest second read holding the moves agrees (every one of that depth), and at least one holds them:
+   *  a deeper read outranks a shallower one (6si #28: O-O against a4 is 24cp on the depth-16 reads, a band
+   *  edge, and 48cp at depth 20 — "playable, a little below" stands). */
   const agreed = (needs: readonly string[], same: (s: SecondRead) => boolean): boolean => {
     const holding = seconds.filter((s) => needs.every((u) => !!readIn(s, u)));
-    return holding.length > 0 && holding.every(same);
+    if (holding.length === 0) return firstDepth > 0;
+    const deepest = Math.max(...holding.map((s) => s.depth));
+    // a first read deeper than every second read is the deeper read itself (the cost read at COST_REASON_DEPTH)
+    if (firstDepth > deepest) return true;
+    return holding.filter((s) => s.depth === deepest).every(same);
   };
   const priceHolds = (m: Move, claim: TryClaim, read: WeighRead): boolean => {
     const u = uciOf(m);
     if (claim.kind === 'verdict') {
       const bu = best.moves[0];
       const rival = claim.tiedWith ? ucisOfSan(claim.tiedWith) : null;
-      return agreed([u, bu, ...(rival ? [rival] : [])], (s) => {
+      const nearU = claim.near ? ucisOfSan(claim.near) : null;
+      return agreed([u, bu, ...(rival ? [rival] : []), ...(nearU ? [nearU] : [])], (s) => {
         const t2 = readIn(s, u)!; const b2 = readIn(s, bu)!; const top2 = topIn(s);
         if (!sameMate(t2, read) || !sameMate(b2, best)) return false;
         if (standOf(t2) !== standOf(read)) return false;
+        if (claim.band === 'best' && claim.near) {
+          const n2 = readIn(s, ucisOfSan(claim.near) ?? '');
+          if (!n2 || n2.mate !== null) return false;
+          const hi = Math.max(seatCp(t2, mover), seatCp(n2, mover));
+          return Math.abs(seatCp(t2, mover) - seatCp(n2, mover)) < CLOSE_CP && seatCp(top2, mover) - hi < CLOSE_CP;
+        }
         if (claim.band === 'best') {
           if (seatCp(top2, mover) - seatCp(t2, mover) > (rival ? TRY_EQUAL_CP : 0)) return false;
           return !rival || Math.abs(seatCp(t2, mover) - seatCp(readIn(s, rival)!, mover)) <= TRY_EQUAL_CP;
@@ -3089,7 +3110,8 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
         const same2 = decided2 || (!!ts2 && !!bs2 && ts2.ahead && bs2.ahead && ts2.band === bs2.band && ts2.band !== 'level');
         if (verdictBand(cost2, false, same2, decided2) !== claim.band) return false;
         const cost1 = Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-        return claim.band !== 'bad' || badWord(cost1) === badWord(cost2);
+        // the 'bad' price words are said only with the answer (`reply`): without it the sentence names no price
+        return claim.band !== 'bad' || !claim.reply || badWord(cost1) === badWord(cost2);
       });
     }
     if (claim.kind === 'best-alone') {
@@ -3242,7 +3264,19 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       const rival = isBest && band === 'best' && ranked.length >= 2 && best.mate === null && ranked[1].mate === null
         && !best.ownBoard && !ranked[1].ownBoard
         && seatCp(best, mover) - seatCp(ranked[1], mover) <= TRY_EQUAL_CP ? legal.get(ranked[1].moves[0]) ?? null : null;
-      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), ...(!isBest && best.mate !== null && seatCp(best, mover) > 0 ? { bestMate: Math.abs(best.mate) } : {}), tiedWith: rival ? dotted(rival.san, mover) : null, develops: !m.captured && (m.piece === 'n' || m.piece === 'b') && isOnHomeSquare(m.piece, m.color, m.from) ? { piece: m.piece, color: m.color, square: m.to } : null }, null, 0, read);
+      // THE ENGINE'S OWN CHOICE needs a clear lead on every read that holds it (a quarter pawn or more over the
+      // next move, and first on each); otherwise it is about as good as the runner-up.
+      let near: Move | null = null;
+      if (isBest && band === 'best' && !rival && best.mate === null && ranked.length >= 2) {
+        const leadOn = (lines: readonly WeighRead[]): number | null => {
+          const srt = [...lines].sort((x, y) => seatCp(y, mover) - seatCp(x, mover));
+          if (srt[0]?.moves[0] !== uciOf(m)) return -1;
+          return srt.length > 1 && srt[1].mate === null ? seatCp(srt[0], mover) - seatCp(srt[1], mover) : null;
+        };
+        const leads = [leadOn(ranked), ...seconds.filter((x) => !!readIn(x, uciOf(m))).map((x) => leadOn(x.lines))];
+        if (leads.some((x) => x !== null && x < CLOSE_CP)) near = legal.get(ranked[1].moves[0]) ?? null;
+      }
+      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), ...(!isBest && best.mate !== null && seatCp(best, mover) > 0 ? { bestMate: Math.abs(best.mate) } : {}), tiedWith: rival ? dotted(rival.san, mover) : null, ...(near ? { near: dotted(near.san, mover) } : {}), develops: !m.captured && (m.piece === 'n' || m.piece === 'b') && isOnHomeSquare(m.piece, m.color, m.from) ? { piece: m.piece, color: m.color, square: m.to } : null }, null, 0, read);
       // A SOUND MOVE THAT ACCEPTS A WEAKNESS (6si_sctYAS0#110, "…f6 holds with exact play,
       // but e6 becomes a target"): the try's own target sentence carries its verdict.
       if (shift && shift.claim.kind === 'plan' && shift.claim.idea.kind === 'target-shift' && (band === 'best' || band === 'close' || band === 'playable' || band === 'viable')) shift.claim.idea.sound = true;

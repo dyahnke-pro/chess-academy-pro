@@ -3819,7 +3819,7 @@
    "section": "review",
    "coach": {
     "computer": "habitMoments",
-    "text": "Re1 is the autopilot move: Nd6 was about two pawns better. Unless time is short, always look for the strongest move.",
+    "text": "Re1 is the autopilot move: Nd6 was about two pawns better.",
     "where": "ply 55",
     "saidOnSurface": "carried over from v1"
    }

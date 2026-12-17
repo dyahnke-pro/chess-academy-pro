@@ -902,7 +902,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later."
    },
    "note": "with the f4 line sentence beside it (a trade, not a win) [v4]"
   },
@@ -913,7 +913,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later."
    }
   },
   "366": {
@@ -923,7 +923,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later."
    }
   },
   "72": {
@@ -1023,7 +1023,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later."
    },
    "note": "[v4]"
   },
@@ -1033,7 +1033,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later."
    },
    "note": "[v4]"
   },
@@ -1937,7 +1937,7 @@
    "coach": {
     "ply": 40,
     "computer": "habitMoments",
-    "text": "Their …f5 lets you trade off an attacker: after exf5 …Bxf5 Bxf5 their bishop from c8 is gone, and from there it was aimed at h3, next to your king on g2. Each attacker traded makes the defence easier.",
+    "text": "Their …f5 lets you trade off an attacker: after exf5 …Bxf5 Bxf5 their bishop from c8 is gone, and from there it was aimed at h3, next to your king on g2.",
     "where": "ply 40"
    },
    "note": "the sentence is muddled (it skips their …Rxf5 and reads as if bishops recapture twice); his point — …f5 lets the bishops come off — is not said cleanly. FIX the wording at whyNotMove. [build 6-7, confirmed firing in v5 recording 2026-12-15]",
@@ -1970,7 +1970,7 @@
    "coach": {
     "ply": 40,
     "computer": "habitMoments",
-    "text": "Their f5 is the right break at the wrong moment: it does hit your pawn on e4, but the engine plays …g5 first and only then the same push. Played at once it costs about two pawns. A good idea still has to be timed.",
+    "text": "Their f5 is the right break at the wrong moment: it does hit your pawn on e4, but the engine plays …g5 first and only then the same push. Played at once it costs about two pawns.",
     "where": "ply 40"
    },
    "note": "right idea said; 'wrong way to do it' not joined to it [build 6-7, confirmed firing in v5 recording 2026-12-15]",
