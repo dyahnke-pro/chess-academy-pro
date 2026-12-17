@@ -3,7 +3,7 @@
 // `san` read on `fen` as the benchmark reads it — the board before and after,
 // the pass board, the weighed candidates and the inner boards of the top
 // tries — in both registers. Used by the gold-fires gate.
-import { setMirrorKey, type MirrorKeyEntry } from '../services/mirrorKey';
+import { setMirrorKey, setMirrorBoard, type MirrorKeyEntry } from '../services/mirrorKey';
 import { existsSync, readFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { linesOf, moverCost, evalOf, type EngineRead } from './replayGame';
@@ -241,6 +241,8 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
   clockOf(fen, san, opts.video);
   const history = opts.history ?? (opts.video ? HISTORY.get(`${opts.video}|${key(fen)}|${san}`) ?? [] : []);
   const out: ThoughtFact[] = [];
+  // The key's board (`setMirrorBoard`): the lesson composes this move on its own boards.
+  setMirrorBoard({ fenBefore: fen, fenAfter });
   for (const reg of ['live', 'review'] as const) {
     const w = writerFor(reg === 'live' ? 'lesson' : 'review');
     const shown = { register: reg, namesPlayedMove: true, poolDepth: true, theory: true, story: true, namesOpening: true,
@@ -262,6 +264,7 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
       try { const t = composeThought(reg_, reg === 'live' ? 'lesson' : 'review', voice, NOT_LED, null, moveSquaresOf(fen, san)); opts.spoken[reg].push(...t.kept); opts.held?.[reg].push(...t.held); if (process.env.DANYA_HELD) for (const h of t.held) console.log('HELD', reg, h.why, h.fact.computer, '|', h.fact.text.slice(0, 90)); } catch { /* nothing kept */ }
     }
   }
+  setMirrorBoard(null);
   if (opts.video) out.push(...arcFacts(opts.video, fen, san, student));
   // WHAT REVIEW SAYS IS WHAT THE REVIEW WALK SAYS (coordinator 2026-12-10:
   // the check measures what Review actually speaks): the move run through the

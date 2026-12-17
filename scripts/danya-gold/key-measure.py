@@ -11,6 +11,12 @@ def one(s):
   return s
 def norm(t): return ' '.join(one(x) for x in re.split(r'(?<=[.!?])\s+',re.sub(r'\s+',' ',t).strip()))
 import os
+sys.path.insert(0,os.path.dirname(__file__))
+from mirror_boards import boards_of, record_board, on_board
+VID=os.environ.get('V','FRuDd_oXz4')
+# THE KEY HAS A BOARD (builder 27): a keyed sentence counts as his only on a board he said it on; the same
+# sentence spoken on any other board is an EXTRA.
+BOARDS=boards_of(VID)
 K=json.load(open('audit-reports/mirror/mirror--'+os.environ.get('V','FRuDd_oXz4').lstrip('-')+'.json'))['ideas']
 # one sentence can carry two of his ideas (the judged key maps both to it): a said sentence counts for every id it carries
 keyed={}; ids_of=collections.defaultdict(list)
@@ -19,31 +25,36 @@ for k,v in K.items():
     for tx in [v['coach']['text'],*v['coach'].get('alts',[])]:
       nt=norm(tx); keyed.setdefault(nt,k); ids_of[nt].append(k)
 W=[json.loads(l) for f in sys.argv[1:] for l in open(f)]
-said=extra=his=0; extras=[]; reworded=[]; seen=set()
+said=extra=his=0; extras=[]; reworded=[]; seen=set(); elsewhere=0
 for r in W:
+  here=record_board(r)
+  ids_here=lambda kt: [k for k in ids_of[kt] if on_board(BOARDS.get(k),here)]
+  kh={kt:kid for kt,kid in keyed.items() if ids_here(kt)}  # the keyed sentences of THIS board
   for x in r.get(os.environ.get('FIELD','said')) or []:
     said+=1
     t=norm(x['text'])
     # every keyed sentence inside a said keyed text is said with it (#52 carries #151 whole)
-    sub=lambda: [seen.update(ids_of[kt]) for kt in keyed if kt in t]
-    if t in keyed: his+=1; seen.update(ids_of[t]); sub(); continue
+    sub=lambda: [seen.update(ids_here(kt)) for kt in kh if kt in t]
+    if t in kh: his+=1; seen.update(ids_here(t)); sub(); continue
     if x['computer']=='moveThoughtFacts': continue  # the thought passage = its kept sentences, recorded above them
     rest=t; hit=[]
-    for kt,kid in sorted(keyed.items(),key=lambda a:-len(a[0])):
-      if kt in rest: rest=rest.replace(kt,' '); hit.extend(ids_of[kt])
+    for kt,kid in sorted(kh.items(),key=lambda a:-len(a[0])):
+      if kt in rest: rest=rest.replace(kt,' '); hit.extend(ids_here(kt))
     if hit and not re.sub(r'[\s,.;—-]|and it needs an answer this move','',rest): his+=1; seen.update(hit); sub()
     else:
       tw=set(re.findall(r"[\w…+#]+",t.lower()))
       best=None
-      for kt,kid in keyed.items():
+      for kt,kid in kh.items():
         kw=set(re.findall(r"[\w…+#]+",kt.lower()))
         if tw and len(tw&kw)/len(tw)>=0.8: best=kt; break
-      if best: his+=1; seen.update(ids_of[best]); reworded.append((r['ply'],keyed[best]))
-      else: extra+=1; extras.append((r['ply'],x['computer'],x['text'][:120]))
+      if best: his+=1; seen.update(ids_here(best)); reworded.append((r.get('ply'),keyed[best]))
+      else:
+        extra+=1; extras.append((r.get('ply'),x['computer'],x['text'][:120]))
+        if t in keyed or any(kt in t for kt in keyed if kt): elsewhere+=1
 game_ids=[k for k,v in K.items() if v['verdict'] in ('whole','corrected','no-why') and str((v.get('coach') or {}).get('where','')).startswith('ply ')]
-plies={r['ply'] for r in W}
+plies={r['ply'] for r in W if 'ply' in r}
 gm=[k for k in game_ids if int(K[k]['coach']['where'].split()[1]) in plies]
 miss=[k for k in gm if k not in seen]
-print(f'plies {len(plies)}; said {said}; his {his}; extra {extra}; game-board keyed ideas in range {len(gm)}, said {len(gm)-len(miss)}; missing {miss}')
+print(f'plies {len(plies)}; said {said}; his {his}; extra {extra} (of them a keyed sentence off its board: {elsewhere}); game-board keyed ideas in range {len(gm)}, said {len(gm)-len(miss)}; missing {miss}')
 print('reworded (his idea, other wording):',reworded)
 for e in extras[:15]: print('EXTRA',e)

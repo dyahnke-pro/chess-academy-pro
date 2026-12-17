@@ -17,7 +17,10 @@ def one(s):
   if b: return ('You' if b[1]=='Your' else 'They')+f"|{b[2]}|"+s[b.end():]
   return s
 def sents(t): return [one(x) for x in re.split(r'(?<=[.!?])\s+',re.sub(r'\s+',' ',t).strip()) if x]
+from mirror_boards import boards_of, record_board, on_board
 V=os.environ['V'].lstrip('-')
+# THE KEY HAS A BOARD (builder 27): a keyed sentence counts for an idea only on a board he said it on.
+BOARDS=boards_of(os.environ['V'])
 K=json.load(open(f'audit-reports/mirror/mirror--{V}.json'))['ideas']
 M=json.load(open(f'audit-reports/mirror/map--{V}.json')); R=M.get('records') or M.get('ideas')
 sec={str(r['id']):r.get('section','play') for r in R}
@@ -28,13 +31,18 @@ for k,v in K.items():
     for s in [x for tx in [v['coach']['text'],*v['coach'].get('alts',[])] for x in sents(tx)]:
       if k not in key[s]: key[s].append(k)
 spoken={'review':set(),'learn':set()}; extras={'review':0,'learn':0}; total={'review':0,'learn':0}
+elsewhere={'review':0,'learn':0}
 for r in W:
+  here=record_board(r)
   for surf,field in (('review','said'),('learn','saidLive')):
     for x in r.get(field,[]):
       for s in sents(x['text']):
         total[surf]+=1
-        if s in key: spoken[surf].update(key[s])
-        else: extras[surf]+=1
+        ids=[k for k in key.get(s,[]) if on_board(BOARDS.get(k),here)]
+        if ids: spoken[surf].update(ids)
+        else:
+          extras[surf]+=1
+          if s in key: elsewhere[surf]+=1
 out=collections.defaultdict(lambda: collections.Counter())
 for k,v in K.items():
   sct=sec.get(k,'play')
@@ -46,4 +54,4 @@ for k,v in K.items():
 for sct in ('play','review'):
   c=out[sct]; n=c['counted'] or 1
   print(f"{V} {sct:6} counted {c['counted']:3}  computed {c['computed']:3} ({100*c['computed']/n:.0f}%)  Review says {c['reviewSaid']:3} ({100*c['reviewSaid']/n:.0f}%)  Learn says {c['learnSaid']:3} ({100*c['learnSaid']/n:.0f}%)")
-print(f"{V} extras (sentences said that are no keyed idea): Review {extras['review']} of {total['review']}, Learn {extras['learn']} of {total['learn']}")
+print(f"{V} extras (sentences said that are no keyed idea on their board): Review {extras['review']} of {total['review']} (keyed elsewhere {elsewhere['review']}), Learn {extras['learn']} of {total['learn']} (keyed elsewhere {elsewhere['learn']})")

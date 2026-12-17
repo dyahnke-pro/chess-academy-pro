@@ -23,7 +23,7 @@ describe('pressure is answered by the side under attack', () => {
 // V7 (Learn 2026-10-29): "Their queen hits your knight on g4." / "Their bishop
 // hits your rook on d8." / "Their rook hits your pawn on c4." — the bare stem
 // carried no why and, rotating with one other, came back three times a game.
-import { newPhraseMemory } from '../utils/phraseMemory';
+import { newPhraseMemory, phrasesSpoken } from '../utils/phraseMemory';
 // @ts-expect-error — plain .mjs audit helper, no types.
 import { isWhy as isWhyAny, formulaRepeats as formulaRepeatsAny } from '../../scripts/audit-lib/why-count.mjs';
 
@@ -39,7 +39,8 @@ describe('every pressure saying carries its stake', () => {
   for (const [name, fen, san] of [['loose', LOOSE, 'Nh5'], ['exchange', EXCHANGE, 'Ne3']] as const) {
     it(`${name}: seven sayings in one game each give a why, and no formula repeats more than twice`, () => {
       const mem = newPhraseMemory();
-      const lines = Array.from({ length: 7 }, () => buildReviewMoveTeaching(fen, san, false, mem) ?? '');
+      // each saying is SAID before the next (the memory counts what was spoken — builder 27)
+      const lines = Array.from({ length: 7 }, () => { const l = buildReviewMoveTeaching(fen, san, false, mem) ?? ''; phrasesSpoken(mem, [l]); return l; });
       for (const l of lines) expect(l).toMatch(name === 'loose' ? /nothing guards|has no guard|hangs/ : /worth more than|wins material/);
       expect(lines.filter((l) => !isWhy(l))).toEqual([]);
       expect(formulaRepeats(lines)).toEqual([]);
