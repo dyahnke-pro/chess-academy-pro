@@ -24,12 +24,12 @@ function flipped(fen: string): string | null {
 
 /** THEIR THREATS on a board where the student is to move: a mate in one, or
  *  a capture that wins material (the pin-aware exchange count). By squares. */
-function threatsOn(fen: string): Array<{ from: string; to: string; mate: boolean }> {
+export function threatsOn(fen: string): Array<{ from: string; to: string; mate: boolean }> {
   const f = flipped(fen);
   return f ? threatsFor(f) : [];
 }
 /** The same, on a board where they are already to move. */
-function threatsFor(f: string): Array<{ from: string; to: string; mate: boolean }> {
+export function threatsFor(f: string): Array<{ from: string; to: string; mate: boolean }> {
   const c = new Chess(f);
   const out: Array<{ from: string; to: string; mate: boolean }> = [];
   for (const m of c.moves({ verbose: true })) {
