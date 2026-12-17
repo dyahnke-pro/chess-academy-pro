@@ -412,3 +412,13 @@ export function namedShapeLine(s: NamedShape, student: Color): string {
   }).join('');
   return `${whose(s.owner) === 'your' ? 'Your' : 'Their'} pawns on ${andList(s.pawns)} make the shape of ${s.title}, but ${whose(other)} ${s.missing[0]}-pawn stands on ${s.stands}, not ${s.missing}. With that pawn on ${s.missing}, it would be ${own.title} itself${extra}.`;
 }
+
+/** The names of the structures standing on a board, and the shapes (with how
+ *  each is incomplete): the population count (`structureStats`) reads the
+ *  same rules the namer does, so a count and a name can never disagree. */
+export function structureNamesOn(fen: string): StructureName[] {
+  return structuresOn(fen).map((s) => s.name);
+}
+export function shapeNamesOn(fen: string): Array<{ name: StructureName; kind: NamedShape['kind']; stands: string }> {
+  return shapesOn(fen).map((s) => ({ name: s.name, kind: s.kind, stands: s.stands }));
+}
