@@ -1,3 +1,6 @@
+12 ALL kickWaits | …Be7 comes first and …a6 can wait: their bishop on b5 is still there to hit after the reply, and the engine rates both orders about the same.
+12 held not-his-idea kickWaits | …Be7 comes first and …a6 can wait: their bishop on b5 is still there to hit after the repl
+12 heldLive not-his-idea kickWaits | …Be7 comes first and …a6 can wait: their bishop on b5 is still there to hit after the repl
 18 ALL kickWaits | …Qc7 comes first and …a6 can wait: their bishop on b5 is still there to hit after the reply, and the engine rates both orders about the same.
 18 held not-his-idea kickWaits | …Qc7 comes first and …a6 can wait: their bishop on b5 is still there to hit after the repl
 18 heldLive not-his-idea kickWaits | …Qc7 comes first and …a6 can wait: their bishop on b5 is still there to hit after the repl
@@ -16,7 +19,7 @@
 60 heldLive same-idea routePileOn | …Nd7 is on its way to f6, where your knight joins your bishop against their pawn on e4.
 64 ALL fileKeptOpen | …Nd7 keeps the h-file open: …Nh7, which the engine rates about the same, would stand in the way of …Rh8 against their pawn on h3.
 64 heldLive not-his-idea fileKeptOpen | …Nd7 keeps the h-file open: …Nh7, which the engine rates about the same, would stand in th
-9 ALL cPawnShut | They go Nc3, which rules out the c3-and-d4 pawn centre: with their knight on c3, their c-pawn can no longer come to c3 to back up d4 against your pawn on c5.
-9 ALL cPawnShut | They played Nc3 — it rules out the c3-and-d4 pawn centre: with their knight on c3, their c-pawn can no longer come to c3 to back up d4 against your pawn on c5.
-9 held refused cPawnShut | They played Nc3 — it rules out the c3-and-d4 pawn centre: with their knight on c3, their c
-9 heldLive refused cPawnShut | They go Nc3, which rules out the c3-and-d4 pawn centre: with their knight on c3, their c-p
+9 ALL cPawnShut | They go Nc3, which rules out the set-up with c3 and d4: with their knight on c3, their pawn on c2 can no longer come to c3 to back up d4 against your pawn on c5.
+9 ALL cPawnShut | They played Nc3 — it rules out the set-up with c3 and d4: with their knight on c3, their pawn on c2 can no longer come to c3 to back up d4 against your pawn on c5.
+9 said  cPawnShut | They played Nc3 — it rules out the set-up with c3 and d4: with their knight on c3, their p
+9 saidLive  cPawnShut | They go Nc3, which rules out the set-up with c3 and d4: with their knight on c3, their paw
