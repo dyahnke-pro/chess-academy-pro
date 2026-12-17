@@ -70,6 +70,54 @@ backed by a coach or study; no source is quoted. Danya stays the content model
 - **Users of engine-based coaches name the missing why as the failure:** a move marked a
   mistake with no reason; the engine's best move with no idea behind it.
 
+### The why of a CHESS move — what makes the reason good (research, 2026-12-17)
+1. **A why is contrastive: why this move and not that one.** People ask "why P" meaning
+   "why P rather than Q" (Miller 2019; Hilton 1990). The chess-explanation work on engine moves
+   frames it the same way: what becomes true after one move and not the other (Explaining Chess
+   and Go with Discovered Motifs, 2026). So our why names the move the student would weigh —
+   the tempting capture, the natural move, what they played — and the difference.
+2. **The why lives in the line, not the board.** A move's value depends on what it enables or
+   prevents; a material lead can still lose to a forced mate, so motifs are judged on the
+   continuations (same paper). DecodeChess counts a concept as relevant only if it provably
+   changes the course of the game. So the reason is proven by the line it rests on, and a
+   standing feature with no consequence is not a reason.
+3. **Causes, not statistics.** A statistical explanation is unsatisfying without a cause (Miller).
+   An eval number ("+0.8"), a percentage or a count is never the why; it can follow the cause.
+4. **Selected, not complete.** People pick one or two causes, and a contrast lands better than
+   the whole chain of causes (Miller). This is why the long explanation backfires: one cause,
+   one contrast, the line on the board.
+5. **Name the concept so it transfers.** Masters see positions as large meaningful chunks and
+   templates (de Groot; Chase & Simon; Gobet & Simon), and their moves are steered by
+   higher-order plans. Silman: break the position down by its imbalances and the right move
+   often becomes obvious; a good plan plays to your positive imbalances. So the why ties the
+   move to a named concept (the weak square, the open file, the bad bishop, the loose piece,
+   the fork) and, when there is one, to the plan.
+6. **Say the same concept the same way.** Chernev explains the purpose of every move of 33
+   games and repeats the purposes on purpose, so the basic concepts stick (the knight belongs
+   on f3, rooks want open files). So each concept has one fixed name; only the sentence around
+   it rotates.
+7. **Every move has a purpose — both sides'.** Readers of move-by-move books report they start
+   asking "what is the purpose of this move?" of their own moves and their opponent's. So the
+   coach models the purpose of THEIR move too (what it changed, what it aims at).
+8. **Relevant to the question asked.** A good explanation answers the focus of the question
+   (Hilton's conversational model). In Learn the question is "what was wrong with my move" or
+   "why was that good"; the why answers that and nothing beside it.
+
+### THE WHY, as one shape
+**[the move] [does its job] because [one cause on the board], while [the move you'd weigh]
+[fails because …] — [the line that proves it, on the board].**
+- One cause, one contrast. The concept is named in its fixed words.
+- The proof is the line, drawn; the voice says only its point.
+- No numbers as the reason. A deeper why waits behind a tap or in Review.
+
+### Sources for the chess why
+- Miller, "Explanation in Artificial Intelligence: Insights from the Social Sciences" (2019); Hilton 1990
+- "Explaining Chess and Go with Discovered Motifs" (arXiv 2610.23166) — contrastive motifs judged
+  on continuations; titled masters preferred the higher-scoring explanations
+- McGrath et al. 2022 (PNAS, AlphaZero concepts); DecodeChess (concepts that provably change the course)
+- de Groot 1946/1978; Chase & Simon 1973; Gobet & Simon 1996/1998 (chunks, templates)
+- Silman, How to Reassess Your Chess (imbalances); Chernev, Logical Chess: Move by Move
+
 ### What this means for our why
 1. Every correction carries the MECHANISM (what the move allowed, with the line), never only
    the better move.
