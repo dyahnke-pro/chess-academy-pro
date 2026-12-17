@@ -39,6 +39,8 @@ const key = (c: Color, p: PieceSymbol, sq: string): string => `${c}${p.toUpperCa
 export function rarePieces(fen: string): RarePiece[] {
   let b: Chess;
   try { b = new Chess(fen); } catch { return []; }
+  // the counts are of the boards just after the structure forms: read in the opening only
+  if (Number(fen.split(' ')[5] ?? '99') > 15) return [];
   const out: RarePiece[] = [];
   for (const name of structureNamesOn(fen)) {
     const row = S.structures[name];
@@ -51,7 +53,7 @@ export function rarePieces(fen: string): RarePiece[] {
       // who usually stands there
       let usual: RarePiece['usual'] = null;
       for (const p of ['n', 'b', 'r', 'q'] as const) {
-        if (p === x.type) continue;
+        if (p === x.type || HOME[`${x.color}${p}`]?.includes(x.square)) continue;
         const n = row.pieces[key(x.color, p, x.square)] ?? 0;
         if (n / row.games >= 0.4 && (!usual || n > usual.count)) usual = { piece: p, count: n };
       }
@@ -61,7 +63,8 @@ export function rarePieces(fen: string): RarePiece[] {
       let cover: RarePiece['cover'] = null;
       for (const df of [-1, 1]) {
         const sq = `${String.fromCharCode(f + df)}${r}`;
-        if (!/^[a-h][1-8]$/.test(sq)) continue;
+        // a pawn still on its first square covers by standing still: not a reason
+        if (!/^[a-h][1-8]$/.test(sq) || sq[1] === (them === 'w' ? '2' : '7')) continue;
         const n = row.pawns[`${them}P@${sq}`] ?? 0;
         const here = b.get(sq as Square);
         if (here && here.type === 'p' && here.color === them) continue;

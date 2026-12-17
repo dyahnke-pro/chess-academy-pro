@@ -33,6 +33,8 @@ describe('structureStats (counts from the master-game sample)', () => {
   });
   it('is silent where nothing is rare or the structure is not there', () => {
     expect(rarePieces('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1')).toEqual([]);
+    // past the opening the formation counts are not read
+    expect(rarePieces(AFTER_OO.replace(/ 9$/, " 30"))).toEqual([]);
     expect(d5Sacrifice(AFTER_OO.replace(' w ', ' b '))).toBeNull();
     expect(openSicilianTrade(PLY4, 'd4', 'd4')).toBeNull();
     // an ordinary line ending level
