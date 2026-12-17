@@ -127,7 +127,13 @@ the three held-out videos (KNwKz9Ssi8c, Y-a6cV08zDM, lLkqjBOGgek) touched for th
 - **Small clean test.** Six videos is thin for a final verdict; the three held-out videos are the last word.
 - **Register mix.** Training Learn on review talk would make Learn chatty; fit them apart.
 
-## 7. Decisions for David
+## 7. Decisions (David 2026-12-16 ~10 PM CT)
+
+- The measure: my call, and it stays: coverage / choice / extras, plus lead, with **false sentences = 0 as a gate**, not a number.
+- Step 1 starts now.
+- The big walk (step 4) waits until the mirroring is done: 95% on NEW videos with no new builds (coverage proven), so the walk records every computer we will ship.
+
+## 7a. Old questions (answered above)
 
 1. Approve the three-number report (coverage / choice / extras + lead) as THE measure.
 2. Approve step 1 starting while games 5–6 finish (no new data, no sessions).
