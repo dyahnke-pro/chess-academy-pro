@@ -3,3 +3,4 @@
 6:36 PM CT Dec 16 — engine: r8 done (14/16 reads + tries), r3 review done, r3 learn running; baseline walks (old reads) running, FRuDd 43/85 plies (~25 min a video)
 6:47 PM CT Dec 16 — container restarted mid-run; jobs resumed from their shard files (r8 14/16 done, r3 14/16 done, r3 tries running). Baseline walk: FRuDd done (85 plies; key-measure his 139, Review says 60+46 keyed ideas), 6si running.
 8:05 PM CT Dec 16 — r8/r3/r4 surface reads done; r1 depth-16 reads ~55%; baseline walks: FRuDd, 6si, 1671 done and scored (audit-reports/mirror/depth/score-old.txt), 26ZX running.
+9:26 PM CT Dec 16 — STOPPED by David. Reads 14/16 done for r8/r3/r4/r1 (r1 try-learn shard 1 partial); cost reads not run; baseline walks done for FRuDd, 6si, 1671, 26ZX, 358; PmStO cut off; no new-depth walks.
