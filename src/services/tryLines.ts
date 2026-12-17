@@ -102,6 +102,9 @@ export type TryClaim =
    *  with check: with the guard in place the count would have won it (v6b
    *  #184: …Ne6 leaves d7, and Rd7+ comes in behind the doubled rooks). */
   | { kind: 'leaves-entry'; square: Square; reply: string }
+  /** The try's piece steps off a line between a bishop, rook or queen of theirs and a unit of the mover's, and the
+   *  line itself has that piece take the unit (v6b #49: Nb5 leaves the c-file, …Qxc2). */
+  | { kind: 'opens-onto'; slider: TryUnit; target: TryUnit; take: string }
   /** The try takes a unit and the reply takes one of the same worth on ANOTHER square, safely: nothing is won. `pinned`: a guard of that square that cannot take back because it is pinned to its king. */
   | { kind: 'reply-regains'; reply: string; taken: TryUnit; pinned: TryUnit | null }
   /** The try clears a line for the mover's queen toward their king. */
@@ -2229,6 +2232,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'reply-hits': return [c.target.square];
     case 'reply-grab-hits': return [c.grabbed.square, c.target.square];
     case 'leaves-entry': return [c.square];
+    case 'opens-onto': return [c.slider.square, c.target.square];
     case 'reply-regains': return [c.taken.square, ...(c.pinned ? [c.pinned.square] : [])];
     case 'bad-bishop': return [c.bishop.square, ...c.pawns];
     case 'plan': return planIdeaSquares(c.idea);
@@ -2605,7 +2609,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyGrabHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), leavesEntryRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyGrabHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), leavesEntryRead(w), !isBest && cost >= 100 ? opensOntoRead(w) : null, cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     // MATERIAL THE ENGINE DOES NOT BEAR OUT IS NOT WON (mirror 1671V8LrEwk #70/#71, ply 14): two pawns' worth or
@@ -2830,6 +2834,39 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
 
 /** `leaves-guard`: see the claim. Counted by the legal exchange on the square (`legalSeeGainFor`), so a piece
  *  lined up behind another counts (Bh6 behind the queen on g7). */
+function opensOntoRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0];
+  if (!t || t.captured || t.piece === 'k') return null;
+  const mover = t.color; const them = other(mover);
+  const b0 = w.boards[0]; const b1 = w.boards[1];
+  const from = t.from as Square;
+  const fi = (q: string): number => FILES.indexOf(q[0]); const ri = (q: string): number => +q[1];
+  // within the line's first six moves, a slider of theirs takes a unit of the mover's along a line through the
+  // try's own starting square, from the square it stood on before the try
+  for (let i = 1; i < Math.min(w.moves.length, 7); i += 2) {
+    const x = w.moves[i];
+    if (!x.captured || x.color !== them || (x.piece !== 'b' && x.piece !== 'r' && x.piece !== 'q')) continue;
+    const s0 = b0.get(x.from as Square);
+    if (!s0 || s0.color !== them || s0.type !== x.piece) continue;
+    if (w.moves.slice(1, i).some((y) => y.from === x.from || y.to === x.from || y.to === x.to || y.from === x.to)) continue;
+    const df = Math.sign(fi(x.to) - fi(x.from)); const dr = Math.sign(ri(x.to) - ri(x.from));
+    const steps = Math.max(Math.abs(fi(x.to) - fi(x.from)), Math.abs(ri(x.to) - ri(x.from)));
+    let through = false; let blocked = false;
+    for (let k = 1; k < steps; k += 1) {
+      const q = `${FILES[fi(x.from) + df * k]}${ri(x.from) + dr * k}` as Square;
+      if (q === from) { through = true; continue; }
+      if (b0.get(q)) blocked = true;
+    }
+    if (!through || blocked) continue;
+    const tgt = b0.get(x.to as Square);
+    if (!tgt || tgt.color !== mover || x.to === t.to) continue;
+    // the unit was safe from that piece before the try and is open to it after
+    if (!b1.attackers(x.to as Square, them).includes(x.from as Square)) continue;
+    return { claim: { kind: 'opens-onto', slider: { piece: x.piece, square: x.from as Square, color: them }, target: { piece: tgt.type, square: x.to as Square, color: mover }, take: dotted(x.san, x.color) }, at: i };
+  }
+  return null;
+}
+
 function leavesEntryRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0]; const r = w.moves[1];
   if (!t || !r || t.piece === 'p' || t.piece === 'k' || t.captured || r.captured || !r.san.includes('+') || r.piece === 'k' || r.piece === 'p') return null;
