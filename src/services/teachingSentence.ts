@@ -7044,6 +7044,13 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
           `${first} comes first for a reason: ${then} straight away lets ${guard} take back with ${answer}, which ${gain}. Take the guard first, then ${then}.`,
         ], k);
       }
+      // The imperative is the student's own order; theirs is said as theirs (v6b F14).
+      if (l.owner !== student) {
+        return rotateStem([
+          `Their move order: ${first} takes ${guard} first, then ${then}. ${then} at once would run into ${answer}, which ${gain}.`,
+          `For them it is ${first} before ${then}: the other way round, ${guard} takes back with ${answer} and ${gain}.`,
+        ], k);
+      }
       return rotateStem([
         `Mind the move order: take ${guard} first with ${first}, then ${then}. ${then} at once runs into ${answer}, which ${gain}.`,
         `${first} before ${then}: the other way round, ${guard} takes back with ${answer} and ${gain}.`,
