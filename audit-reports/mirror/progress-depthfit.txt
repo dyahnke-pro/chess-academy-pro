@@ -1,0 +1,1 @@
+6:22 PM CT Dec 16: step 1 — 390 distinct boards (747 candidate claims, 6 videos) queued; Stockfish 16 MultiPV5 to depth 24, 2 workers, ~80 min. Next: hand-written tests per claim.
