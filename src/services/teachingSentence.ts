@@ -3892,11 +3892,13 @@ export function renderPawnClamp(d: { mine: boolean; pawn: string; taken: Array<{
 /** A knight one hop from an outpost its pawn backs and no enemy pawn can
  *  ever hit; `watcher` covers the square now, and a trade there brings the
  *  backing pawn onto it. */
-export function renderOutpostWatch(d: { mine: boolean; knight: string; square: string; pawn: string; watcher: { square: string; piece: string } | null }, key: string): string {
+export function renderOutpostWatch(d: { mine: boolean; knight: string; square: string; pawn: string; watcher: { square: string; piece: string } | null; alsoWatch: Array<{ square: string; piece: string }> }, key: string): string {
   const own = d.mine ? 'your' : 'their';
   const foe = d.mine ? 'their' : 'your';
+  const pn = (x: { square: string; piece: string }): string => `${PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${x.square}`;
+  const watchers = d.watcher ? [d.watcher, ...d.alsoWatch] : [];
   const tail = d.watcher
-    ? ` ${foe === 'your' ? 'Your' : 'Their'} ${PIECE_NAMES[d.watcher.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${d.watcher.square} keeps watch on ${d.square}, but a trade there brings ${own} pawn from ${d.pawn} to ${d.square} instead.`
+    ? ` ${foe === 'your' ? 'Your' : 'Their'} ${andList(watchers.map(pn))} ${watchers.length === 1 ? 'keeps' : 'keep'} watch on ${d.square}, but a trade there brings ${own} pawn from ${d.pawn} to ${d.square} instead.`
     : ` Nothing of ${d.mine ? 'theirs' : 'yours'} covers ${d.square} yet.`;
   return rotateStem([
     `${d.mine ? 'Your' : 'Their'} knight on ${d.knight} can jump to ${d.square}, an outpost: ${own} pawn on ${d.pawn} backs it up, and no pawn of ${d.mine ? 'theirs' : 'yours'} can ever kick it.${tail}`,

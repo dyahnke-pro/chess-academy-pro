@@ -1113,6 +1113,70 @@ export function computeMoveFundamentals(
     } catch { /* no read */ }
   }
 
+  // ── THE OPEN FILE'S ENTRY SQUARES (mirror PmStO-m1Eu4 #163 …Ke7, #199
+  //    …Bc6): with the queens off, a king or minor newly guards empty squares
+  //    of an open file on the mover's own first two ranks, and a rook of
+  //    theirs stands on that file (nothing but its own pieces between) or can
+  //    reach it in one move: the squares a rook would come in by.
+  if ((mv.piece === 'k' || mv.piece === 'n' || mv.piece === 'b') && !out.some((f) => f.id === 'prophylaxis')) {
+    try {
+      const pre = new Chess(fenBefore);
+      const queens = after.board().flat().some((c) => c?.type === 'q');
+      const p2 = after.fen().split(' '); p2[1] = enemy; p2[3] = '-';
+      const asThem = new Chess(p2.join(' '));
+      const ownRanks = mover === 'w' ? ['1', '2'] : ['8', '7'];
+      const pawnOnFile = (f: string): boolean => after.board().flat().some((c) => c?.type === 'p' && c.square[0] === f);
+      // A rook of theirs comes down the file to `target`: it stands on the
+      // file, or reaches it in one move, at a square farther from the mover's
+      // side than `target`, with nothing of the mover's and no pawn between.
+      const rookComes = (f: string, target: string): number => {
+        const tr = Number(target[1]);
+        const beyond = (r: number): boolean => (mover === 'w' ? r > tr : r < tr);
+        const clearTo = (from: string): boolean => {
+          const dir = tr > Number(from[1]) ? 1 : -1;
+          for (let r = Number(from[1]) + dir; r !== tr; r += dir) {
+            const x = after.get(`${f}${r}` as Square);
+            if (x && (x.color === mover || x.type === 'p')) return false;
+          }
+          return true;
+        };
+        let n = 0;
+        for (const c of after.board().flat()) {
+          if (!c || c.color !== enemy || c.type !== 'r') continue;
+          const arrivals = c.square[0] === f ? [c.square] : asThem.moves({ square: c.square, verbose: true }).filter((m) => m.to[0] === f && !m.captured).map((m) => m.to);
+          if (arrivals.some((a) => beyond(Number(a[1])) && clearTo(a))) n += 1;
+        }
+        return n;
+      };
+      if (!queens) {
+        const byFile = new Map<string, string[]>();
+        for (const f of 'abcdefgh') for (const r of ownRanks) {
+          const sq = `${f}${r}` as Square;
+          if (after.get(sq) || pawnOnFile(f)) continue;
+          if (!after.attackers(sq, mover).includes(mv.to as Square)) continue;
+          if (sq === mv.from || pre.attackers(sq, mover).includes(mv.from as Square)) continue;
+          byFile.set(f, [...(byFile.get(f) ?? []), sq]);
+        }
+        for (const [f, sqs] of byFile) {
+          const rooks = rookComes(f, sqs[0]);
+          if (rooks === 0) continue;
+          const sorted = [...sqs].sort();
+          const list = andList(sorted);
+          out.push({
+            id: 'prophylaxis',
+            weight: 50,
+            led: `guards ${list}, the ${sorted.length === 1 ? 'square' : 'squares'} where their ${rooks === 1 ? 'rook' : 'rooks'} would come in down the open ${f}-file`,
+            selfContained: `brings the ${PIECE_NAME[mv.piece]} to guard ${list}, the way in for their ${rooks === 1 ? 'rook' : 'rooks'} down the open ${f}-file`,
+            imperative: `guard ${list}, where their ${rooks === 1 ? 'rook' : 'rooks'} would come in down the open ${f}-file`,
+            pointer: `cover ${list} against their ${rooks === 1 ? 'rook' : 'rooks'} on the open ${f}-file`,
+            squares: [mv.to, ...sorted],
+          });
+          break;
+        }
+      }
+    } catch { /* no read */ }
+  }
+
   // ── ONE MOVE, TWO GUARDS (his "Qe7 guards both f7 and c5: a defensive
   //    fork"). Two units of the mover's that the opponent could win before
   //    the move (read as if they were to move), guarded by the moved piece
