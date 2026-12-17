@@ -1,0 +1,2 @@
+6:05 PM CT Dec 16 — step 1 started: depth-14/16 reads (Learn/Review) + try reads running in 2 shards over r8,r3,r4,r1 (~7,500 boards; est. ~2.5 h), then depth-20 cost reads. Script: scripts/danya-gold/surface-reads.py
+6:16 PM CT Dec 16 — step 2 code in: src/test/danyaFactsOn.ts reads per surface under DANYA_SURFACE_READS=1 (Learn: reads-learn/try-reads-learn; Review: reads-review + reads-cost/try-reads-review; off = the old base reads). r1 seats.json gains 26ZXZEiudhA=w (as on danya-v4). Engine reads: r8 done at 14/16, tries running.

@@ -34,10 +34,45 @@ const passKey = (fen: string): string => { const p = fen.split(' '); return [p[0
 type Raw = { uci: string[]; cp: number | null; mate: number | null };
 const toRead = (x: Raw): EngineRead => ({ uci: x.uci[0], cp: x.cp, mate: x.mate, pv: x.uci });
 
+type TryRead = { wide: EngineRead[]; fan: EngineRead[] };
+// The reads the walk reads NOW (`useSurface` points them at one surface's reads).
 let READS: Map<string, EngineRead[]> | null = null;
-let TRIES: Map<string, { wide: EngineRead[]; fan: EngineRead[] }> | null = null;
+let TRIES: Map<string, TryRead> | null = null;
+// DANYA_SURFACE_READS=1: EACH SURFACE READS AT THE APP'S DEPTH (David 2026-12-16:
+// the test walks read exactly what the app reads, per surface). Learn reads at
+// COACH_TURN_DEPTH (14) on every move; Review at REVIEW_READ_DEPTH (16) on every
+// position, plus the COST_REASON_DEPTH (20) read of the boards of a move that cost
+// a pawn or more. Made by `scripts/danya-gold/surface-reads.py` into the bench dir:
+// reads-learn.jsonl / try-reads-learn.jsonl (14), reads-review.jsonl /
+// try-reads-review.jsonl (16), reads-cost.jsonl (20, Review only). Each surface's
+// map is the bench's base reads overlaid with its own. Off by default, so old
+// recordings still reproduce (both surfaces then read the base maps, as before).
+const SURFACE_READS = !!process.env.DANYA_SURFACE_READS;
+type Surface = 'learn' | 'review';
+let BASE: { reads: Map<string, EngineRead[]>; tries: Map<string, TryRead> } | null = null;
+let BY_SURFACE: Record<Surface, { reads: Map<string, EngineRead[]>; tries: Map<string, TryRead> }> | null = null;
+function readLines(name: string, into: Map<string, EngineRead[]>): void {
+  if (!existsSync(`${DIR}/${name}`)) return;
+  for (const l of readFileSync(`${DIR}/${name}`, 'utf8').split('\n')) {
+    if (!l) continue;
+    try { const r = JSON.parse(l) as { fen: string; lines: Raw[] }; into.set(key(r.fen), r.lines.filter((x) => x.uci.length).map(toRead)); } catch { /* */ }
+  }
+}
+function readTries(name: string, into: Map<string, TryRead>): void {
+  if (!existsSync(`${DIR}/${name}`)) return;
+  for (const l of readFileSync(`${DIR}/${name}`, 'utf8').split('\n')) {
+    if (!l) continue;
+    try { const r = JSON.parse(l) as { fen: string; wide: Raw[]; fan: Raw[] }; into.set(key(r.fen), { wide: r.wide.filter((x) => x.uci.length).map(toRead), fan: r.fan.filter((x) => x.uci.length).map(toRead) }); } catch { /* */ }
+  }
+}
+/** Point READS/TRIES at one surface's reads (no-op unless DANYA_SURFACE_READS). */
+function useSurface(s: Surface): void {
+  load();
+  const r = BY_SURFACE ? BY_SURFACE[s] : BASE!;
+  READS = r.reads; TRIES = r.tries;
+}
 function load(): void {
-  if (READS) return;
+  if (BASE) return;
   READS = new Map();
   TRIES = new Map();
   // reads-extra.jsonl / try-reads-extra.jsonl (`scripts/danya-gold/extra-reads.py`):
@@ -56,6 +91,15 @@ function load(): void {
       if (!l) continue;
       try { const r = JSON.parse(l) as { fen: string; wide: Raw[]; fan: Raw[] }; TRIES.set(key(r.fen), { wide: r.wide.filter((x) => x.uci.length).map(toRead), fan: r.fan.filter((x) => x.uci.length).map(toRead) }); } catch { /* */ }
     }
+  }
+  BASE = { reads: READS, tries: TRIES };
+  if (SURFACE_READS) {
+    const surface = (reads: string[], tries: string): { reads: Map<string, EngineRead[]>; tries: Map<string, TryRead> } => {
+      const m = new Map(BASE!.reads); for (const n of reads) readLines(n, m);
+      const t = new Map(BASE!.tries); readTries(tries, t);
+      return { reads: m, tries: t };
+    };
+    BY_SURFACE = { learn: surface(['reads-learn.jsonl'], 'try-reads-learn.jsonl'), review: surface(['reads-review.jsonl', 'reads-cost.jsonl'], 'try-reads-review.jsonl') };
   }
 }
 
@@ -183,6 +227,10 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
   let fenAfter: string;
   try { const c = new Chess(fen); c.move(san); fenAfter = c.fen(); } catch { return []; }
   const mover = fen.split(' ')[1] as 'w' | 'b';
+  // One surface's reads of the move (Learn's for the live register, Review's for
+  // the review register; the same base reads for both when surface reads are off).
+  const readsOn = (surface: Surface): { reads: IntentReads | null; costCp: number | null; line: string[] | null } => {
+  useSurface(surface);
   const before = READS!.get(key(fen)) ?? [];
   const after = READS!.get(key(fenAfter)) ?? [];
   const weigh = candidates(fen, san);
@@ -236,12 +284,17 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
   } : null;
   const costCp = before.length && after.length ? moverCost(mover, before[0], after[0]) : null;
   const line = (after[0]?.pv ?? []).length ? ((): string[] => { const c = new Chess(fenAfter); const o: string[] = []; for (const u of after[0].pv) { try { o.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })().slice(0, BRIEFING_LINE_PLIES) : null;
+  return { reads, costCp, line };
+  };
+  const learnReads = readsOn('learn');
+  const bySurface = { live: learnReads, review: SURFACE_READS ? readsOn('review') : learnReads };
   // No history given: the video's own game supplies it, when the move is one
   // of its moves (an analysis board has none — read from the board alone).
   clockOf(fen, san, opts.video);
   const history = opts.history ?? (opts.video ? HISTORY.get(`${opts.video}|${key(fen)}|${san}`) ?? [] : []);
   const out: ThoughtFact[] = [];
   for (const reg of ['live', 'review'] as const) {
+    const { reads, costCp, line } = bySurface[reg];
     const w = writerFor(reg === 'live' ? 'lesson' : 'review');
     const shown = { register: reg, namesPlayedMove: true, poolDepth: true, theory: true, story: true, namesOpening: true,
       fenBefore: fen, san, clock: clockOf(fen, san, opts.video), prev: NO_PREV_CAPTURE, moverIsStudent: mover === student, line, history: [...history], theirLast: null, reads, costCp } as const;
@@ -307,11 +360,11 @@ function plyInput(ply: number, fen: string, san: string, first: boolean, video: 
     evaluation: evalAfter ?? evalBefore, preMoveEval: evalBefore,
     bestMove: top?.pv?.[0] ?? null, ...(evalBefore !== null ? { bestMoveEval: evalBefore } : {}),
     pv: {
-      afterBest: (top?.pv ?? []).slice(1), afterPlayed: after[0]?.pv ?? [], depth: 14,
+      afterBest: (top?.pv ?? []).slice(1), afterPlayed: after[0]?.pv ?? [], depth: SURFACE_READS ? 16 : 14,
       ...(top?.earlier?.length ? { earlierBest: [...top.earlier] } : {}),
       ...(after[0]?.earlier?.length ? { earlierPlayed: [...after[0].earlier] } : {}),
     },
-    ...(weigh ? { weighed: { depth: 14, reads: weigh.map((r) => ({ moves: [...r.moves], evaluation: r.evaluation, mate: r.mate })) } } : {}),
+    ...(weigh ? { weighed: { depth: SURFACE_READS ? 16 : 14, reads: weigh.map((r) => ({ moves: [...r.moves], evaluation: r.evaluation, mate: r.mate })) } } : {}),
     // THE SWAPPED ORDERS, as the record reads them (`gameAnalysisService.orderReadsFor`): each
     // follow-up played first on this board, its read the bench's read of that board.
     ...((): { orderReads?: ReviewMoveInput['orderReads'] } => {
@@ -324,12 +377,13 @@ function plyInput(ply: number, fen: string, san: string, first: boolean, video: 
         return r && r.pv.length ? [{ moves: [f.uci, ...r.pv], evaluation: evalOf(r), mate: r.mate }] : [];
       });
       const gameNext = follows.find((f) => f.role === 'game')?.uci ?? null;
-      return reads.length || gameNext ? { orderReads: { depth: 14, reads, gameNext } } : {};
+      return reads.length || gameNext ? { orderReads: { depth: SURFACE_READS ? 16 : 14, reads, gameNext } } : {};
     })(),
   };
 }
 /** The walk over a run of moves: each ply's said and held, by the board after it. */
 function walk(start: string, sans: readonly string[], student: 'w' | 'b', video: string | null = null): Map<string, WalkPly> {
+  useSurface('review');
   const inputs: ReviewMoveInput[] = [];
   const c = new Chess(start);
   const ply0 = plyOfFen(start);
