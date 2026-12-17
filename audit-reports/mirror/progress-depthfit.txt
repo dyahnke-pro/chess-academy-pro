@@ -1,1 +1,2 @@
 6:22 PM CT Dec 16: step 1 — 390 distinct boards (747 candidate claims, 6 videos) queued; Stockfish 16 MultiPV5 to depth 24, 2 workers, ~80 min. Next: hand-written tests per claim.
+6:26 PM CT Dec 16: step 2 — tests hand-written for 502 checkable claims (of 747 candidates; the rest are plans/descriptions an engine read cannot settle), all named moves legal on their boards; 362 named-move reads queued after the board reads.

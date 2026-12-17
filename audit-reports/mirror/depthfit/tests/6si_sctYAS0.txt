@@ -1,0 +1,58 @@
+5|best c5
+10|bad Bb5
+18|ok Be2 50
+21|ok b5 100
+28|best a4
+29|ev w 150 inf a4
+30|bad a6
+33|best a4;ev w 150 inf a4
+35|ev w 50 inf
+39|best bxc4
+47|ok O-O 50
+51|bad f6
+53|ev w 50 inf
+58|best Re1
+60|ev w -inf 299
+61|best Re1
+63|ev w 150 inf
+66|bad Kf7
+67|best Ng5+;ev w 150 inf Ng5+
+70|bad Ke7 200
+71|worse Nxe6
+72|best Rxe6+
+73|best d5
+74|best d5;ev w 300 inf d5
+75|ev w 300 inf
+76|best dxc6+;ev w 9000 inf dxc6+
+77|bad Qd7+
+78|best Bf4+;ev w 9000 inf Bf4+
+80|best Bf4+
+84|worse Nxd4
+85|ev w -inf 49
+88|worse Qxd4
+89|best Bd3
+93|ev w 50 inf
+97|bad O-O 200
+98|ok Bd7 50
+99|ok Ng6 50
+101|ev w 0 149 h3
+106|best Bb5
+110|ev w -inf 149
+111|ev w 150 inf Be2
+112|worse b5;ok b5 150
+113|bad Qb6
+114|ev w 300 inf a4
+115|ok Bd7 50
+118|worse g4
+119|bad b3
+126|ok exf6 100
+127|bad Kf7 200
+129|ok Qe2 50
+130|best Re1;ev w 300 inf Re1;worse Qc6+
+134|ok Bd7 50
+139|ev w -inf 99
+149|best Ne4
+152|ev w 300 inf Nbd2
+156|cmp Bd7 Bb7
+157|bad Qb6
+161|ev w 300 inf;best h5

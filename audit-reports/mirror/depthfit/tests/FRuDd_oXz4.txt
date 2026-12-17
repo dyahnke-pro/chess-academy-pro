@@ -1,0 +1,115 @@
+# id|tests (hand-written from each gist; ; = all must hold). Grammar: best M | bad M [n] | worse M | ok M [n] | ev S lo hi [M] | band S level|slight|clear|win [M] | cmp A B
+9|bad dxe5
+10|best d5
+12|bad Nxe5
+13|best Bd3
+18|ev b -inf 49 Bg4
+19|ev b -inf 49
+22|best Ng6
+33|worse Bg5
+34|best Be3
+39|best Kh2
+41|best g3
+42|bad f5
+43|best g4;ev w 150 inf g4
+45|best g4;ev w 150 inf g4
+51|worse Nh5
+52|best e4;ev b -inf -30 e4
+54|ev b -inf -50 exd3
+61|ev b -inf 49 Qd7
+67|bad Nd2
+72|bad f4
+80|bad Nxh4
+91|best Nf4;ev b -49 49 Nf4
+93|best Bxc5
+97|ev w -49 inf gxf4
+104|bad Bg4
+105|ev b -inf -100 Bh3+
+106|ev b -inf -50 Qg5+
+107|ev b -inf -300 Bg4
+110|best exf5
+111|bad Qh3
+113|best exf5
+116|best Bxf5
+118|best Nh3
+119|bad Rfe1
+130|worse Re4
+135|ev w 50 inf
+138|best Qe4;ev w 300 inf Qe4
+140|ev b -inf -150 g4
+143|best Qc8+;ev w 9000 inf Qc8+
+144|best Re6#;ev w 9000 inf Re6#
+148|ev w 300 inf
+162|ev w 300 inf
+172|best Nxe5;cmp Nxe5 d5
+173|best Qg4;ev w 150 inf Qg4
+175|best e5
+176|best Qxg7
+177|ev b -inf -50 Ne4+
+178|best a3
+181|worse b4
+183|ev b -inf -100 Bc7
+184|best Qxb4
+189|best Qg4
+192|ev w 50 inf
+194|ev w 50 inf
+199|ev b -149 -50 Bxc3
+200|best Nxe5
+212|best Ng5;ev w 50 inf Ng5
+214|best exf5;ev w 50 inf exf5
+215|ev w -inf 49 g4
+216|best Rxf3
+217|ev w -inf 49
+223|worse g4
+224|best Ng5;cmp Ng5 exf5
+227|worse Nxe5
+231|ev b 150 inf
+232|best Ng4+;ev b 150 inf Ng4+
+233|ev w -inf -300
+235|ev b 150 inf
+237|best Nd7
+240|best Nf4
+242|ok Nh8 100
+243|ev b -49 inf f5
+245|best f5
+247|ev w -inf 49
+251|ev w -inf 49
+255|best Bxc5;cmp Bxc5 gxf4
+257|ev w -49 49 Bxc5
+259|best Qg5+;ev b -49 49 Qg5+
+260|ev b -49 49 Qh4+
+262|best gxf4
+264|best Qf3
+267|bad f5
+268|bad f5 200
+270|bad Bg4
+271|ev b -inf -100 Bh3+
+273|ev b -inf -50 Qg5+
+274|ev b -inf 49 Bg4
+278|ev b -inf 49 Bg4
+284|bad Nh3
+286|bad Rfe1
+287|bad Ke2
+294|best Qxf4
+295|bad Qxf4
+297|best Be2+;ev b 300 inf Be2+
+299|best Be2+
+301|ev w -inf -9000 Nxe2
+304|ev w 50 inf Nxe2
+305|bad Qh1+
+311|ev b -inf -300 Rxg1+
+321|worse f5
+323|ev w -49 inf
+325|bad g5
+327|ev b -inf -300 Qxf4
+329|best Re6
+330|best Re6
+337|best Qe6;ev w 300 inf Qe6
+342|ev b -inf -300 Re5
+343|worse Qc8+
+344|best Rxg4;cmp Rxg4 Qc8+
+347|ev w 300 inf
+350|best Nxf4;ev w 300 inf Nxf4
+353|bad Ke7
+358|worse d5
+365|bad f4

@@ -1,0 +1,112 @@
+9|worse Bb5+
+17|worse Bxd7+
+19|ev b -49 inf c6
+21|best Be2
+23|best d4;ev w 50 149 d4
+29|ok c5 50
+38|ok dxc5 50
+46|best dxe6
+48|ev w 50 inf dxe6
+52|ev w 50 149
+54|bad fxe6
+73|ok Ne4 50
+77|ok Bg5 50
+80|ok Bh4 50
+91|ok g3 50
+95|ev w -inf 99
+97|best Nf4
+102|ok Re1 50
+110|ok Nh4 50
+113|best Nf6
+117|best Nd4
+118|ok Qc1 50
+124|best Nxd4
+125|worse Nd4
+126|bad Rxe6
+127|best Rxd5;ev b 300 inf Rxd5
+128|worse Nd5
+132|ev w -49 49
+134|ok Bc6 50
+135|ev w -inf -150
+137|best Qd2
+139|ev b 50 inf
+144|best Ne5
+147|best Ne5;ev b 50 299 Ne5
+150|best Qe1;ev w -299 inf Qe1
+152|best Kxg2
+153|best Rxe3
+155|best Rxe3
+156|ev w -49 inf
+157|best Qf6
+159|cmp Qe2 Rb1
+161|ev w -49 49
+163|best e5
+164|worse Rf1
+166|best fxe6
+170|ev b 150 inf Qe6+
+172|best e3;ev b 300 inf e3
+173|ev w -inf -50 Qg4
+174|ev b 300 inf e3
+176|ev w -299 -50
+177|ev w -49 49
+187|best Qf4
+192|best Qe6;ev b 300 inf Qe6
+196|best Rf4
+206|ev b -inf 49 Qd6
+207|ev w -49 49
+208|best c5
+210|best a5
+211|best a5
+212|ev w -inf -50
+219|best Rc2
+221|ev w -299 -50
+227|best Kd8
+230|ev w -49 49
+239|ev w -49 49
+241|ev w -49 49
+243|best Rb3;ev b -49 49 Rb3
+245|ev w -49 49
+246|bad Rc1
+250|best Kc7
+255|worse Rc1
+257|ev w -49 49
+278|ev w 0 49
+281|best c5
+282|best fxe6
+283|best e6
+290|ev b -inf -150 Bxe6
+294|best h6
+299|best Bd3;ev w -49 49 Bd3
+300|ev w -149 -50 Bxe7
+301|ok g3 50
+303|best Nf4
+305|best Nd4
+306|ok Bc6 50
+307|best Ne5;cmp Ne5 Bxe4
+308|best Qd2
+310|best Nf3+;ev b 70 inf Nf3+
+312|best Ne5
+313|best Nxc4
+316|best Rxe3
+317|ok Qf4 100;worse Qf4
+318|best c5;ev w -49 49 c5
+319|worse Rf5
+320|best b4;ev w -49 49 b4
+321|best Rf4+
+322|best c5
+323|best Rb4;ev w 50 inf Rb4
+326|best Rb4;ev w 50 inf Rb4
+327|worse Rb2;cmp Rc3 Rb2
+331|best b4
+333|ev w -49 49
+336|cmp Ke8 Ke7
+338|best Rxb7+
+339|best Rxb3+;ev b 300 inf Rxb3+
+340|ev b 300 inf Rxb3+
+341|best Rb6
+345|best fxe6
+346|cmp Ne5 Bxe4
+347|worse Bxe4
+349|cmp Ke7 Rb2
+350|worse Rb2
+357|best a5

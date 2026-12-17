@@ -1,0 +1,121 @@
+6|ok Bd7 50
+7|ok Nd7 50
+8|ok Nd7 50
+17|ok d3 50
+18|ok Be7 50
+21|ev w 0 149 d4
+31|ev w -inf 149
+34|ev w -inf 149
+36|bad Bf4 200
+42|best Rd1
+44|ok Qc7 50
+49|worse Nb5
+51|best a6
+64|ev w -49 49
+65|bad Bf4 200
+76|ev w -inf 49
+88|bad Nc5
+89|best e5
+90|best Bg5
+98|best Qe3
+102|bad Bc6
+103|bad b5
+104|best Nc5
+106|ok Ne5 50
+107|ev w 50 inf
+111|best b4;ev w 50 inf b4
+116|best Bxf6
+117|ev w 50 inf
+119|cmp e5 Rad8
+120|best Nb8
+124|bad Qd3
+125|best Ncb5
+131|worse Qxc2
+132|worse Qxc2
+138|best Nf5
+144|ev w -49 49 Na7
+150|ev b 150 inf Qg6
+153|best Bc5;worse Qxg3
+158|ev w -inf -150
+161|worse Rxd6
+178|ok g5 50
+184|worse Ne6
+188|ok g5 50
+194|best Ra8
+195|ev b 300 inf Ra8
+196|ev b 150 inf
+198|best Bc6;cmp Bc6 Bxd6
+201|best Bxd6;ev b 300 inf Bxd6
+212|best Ne2+
+242|ok e6 50
+255|ok Qc7 50
+256|ev w 0 49
+262|best a6
+264|worse Ne5
+267|worse e5;ev b -inf -50 e5
+270|best Bc6
+271|ev b -49 49 Bc6
+272|ev b -49 49 Bc6
+273|best b6
+274|ev b -49 49 Bb7
+275|bad Rad8
+276|ev w 50 inf Bg5
+277|bad e5
+278|ev w 150 inf e5
+279|cmp Nc5 e5
+281|ev b -49 49 Nc5
+283|ok Ne5 50
+284|best Nxc4
+286|ok Nd7 50
+288|cmp d5 Nxe4
+289|best d5
+290|ev b 50 149 d5
+299|bad f4
+301|best Rad8
+302|best e5
+303|worse e5
+304|ev w 200 inf e5;ev b -49 49 Nc5
+305|ok Nd5 50
+307|best b4
+309|best Nb8
+310|best Ncb5
+314|ev w 300 inf
+315|best a5;ev w 300 inf a5
+317|best Nf5
+318|worse Bf6
+319|ev b -inf -300 Rxc8
+320|best Rd6;ev w 300 inf Rd6
+321|ev b -inf -300 Qc7
+322|ev b -inf -300 Qxe4
+323|ev w -inf -50 Qg3
+324|best Nbd6;ev w 300 inf Nbd6
+325|best Qg5
+327|best Qh6;ev w 300 inf Qh6
+328|ev b -inf -9000 Rfe8
+329|best Nbd6
+330|cmp Qg5 Rxd6
+333|ev b -49 49 Qg6
+334|best Qb3;ev w -49 49 Qb3
+335|cmp Qf6 Qg6
+336|ev b 50 inf Bc5
+337|ev w -149 -50
+338|bad Re1 200
+343|best Nd6
+345|best Nc4;ev w -149 -50 Nc4
+346|best Bxd6
+347|best a5;ev w -49 49 a5
+351|best Nd6
+352|ok a5 50
+353|best a5
+363|bad Nd6
+367|cmp Rd2 Rdd1
+369|best Ne2+
+371|best a5
+372|best a5
+373|ok e6 50
+376|best Nxc4
+377|best Qxc4
+378|ev w -49 49 Qxc4
+382|ev b -149 inf Nc5
+384|ok Nc4 50
+388|best Bxa6
