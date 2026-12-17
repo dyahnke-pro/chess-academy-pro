@@ -1680,8 +1680,10 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
   const fault = c === 'inaccuracy' || c === 'mistake' || c === 'blunder' || c === 'miss';
   // THE BOOK IN THE WHY: a move that leaves the book is said against the book
   // move — a fault with its cause, a playable move with no correction.
+  // An inaccuracy off the book is playable, never a mistake: the correction
+  // floor for a departure is a real cost (mistake and worse).
   if (c !== 'book') {
-    const bw = bookDepartureWhy({ fenBefore, playedSan: m.san, book: theoryBookAt(history), worse: fault, replyLineUci: m.pv?.afterPlayed ?? [], bookLineUci: m.bestMove ? [m.bestMove, ...(m.pv?.afterBest ?? [])] : [], namesMoves: true, lesson });
+    const bw = bookDepartureWhy({ fenBefore, playedSan: m.san, book: theoryBookAt(history), worse: c === 'mistake' || c === 'blunder' || c === 'miss', replyLineUci: m.pv?.afterPlayed ?? [], bookLineUci: m.bestMove ? [m.bestMove, ...(m.pv?.afterBest ?? [])] : [], namesMoves: true, lesson });
     if (bw) return { text: bw.text, claims: bw.unit ? whyUnitClaims(bw.unit, fenBefore) : [], state: 'built' };
   }
   if (fault) {

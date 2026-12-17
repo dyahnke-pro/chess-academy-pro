@@ -154,3 +154,6 @@ maths, so a child's progress carries into the main coach when they move up. Two 
    data drop and cloud sync unless a parent consents; deleted with the profile. The legal check stays before a kids release.
 This replaces the earlier "separate kid record" proposal (rule 10 changes to: kid mode reads and writes the
 student record for its own profile only, and nothing else of the coach's state).
+
+## DECIDED — David 2026-12-17 17:15: process praise approved
+"praise is good." One plain process sentence when the child, unprompted, held a habit the board actually posed, on a skill not yet proven. Still banned: praise about the child, overblown praise, generic per-move praise. Milestone praise stays. Kids non-negotiable 5 is rewritten to this when the kids build lands.
