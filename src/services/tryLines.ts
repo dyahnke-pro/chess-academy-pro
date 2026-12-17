@@ -44,6 +44,9 @@ export type TryClaim =
     moverCp?: number;
     /** A win BACK that still leaves the gainer behind on the board: its material balance at the line's quiet end (pawns' worth, negative = behind), set when it is two or more behind although the gainer stood no further behind on the board than the unit is worth and a pawn — the win back looks as if it levels the game and does not (mirror -FRuDd_oXz4 #54). */
     stillBehind?: number;
+    /** A win BACK of a unit the other side had just taken in the line: the gainer's unit it took (same worth), said
+     *  so the loss is named beside the win back (v6b #161: …Rxd6 … Rxb6 …Bxe4 — the b6 pawn falls, e4 comes back). */
+    backFor?: TryUnit;
     /** The loser's queen is out of play right after the win (`queenOutOfPlay`): it hits nothing of the
      *  gainer's and no square it can safely reach does either (mirror -FRuDd_oXz4 #232). */
     offside?: TryUnit }
@@ -649,7 +652,15 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     const unitSq = (pick.x.flags.includes('e') ? `${pick.x.to[0]}${pick.x.from[1]}` : pick.x.to) as Square;
     const unit: TryUnit = { piece: pick.x.captured as PieceSymbol, square: unitSq, color: other(gainer) };
     const abs = material(w.boards[q + 1], gainer) - material(w.boards[q + 1], other(gainer));
-    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, ...(back && abs <= -2 && startFor >= -V[unit.piece] - 1.5 ? { stillBehind: abs } : {}) }, at };
+    const took = back ? [...caps].reverse().find(({ x, i }) => i < pick.i && x.color !== gainer) : undefined;
+    // …only a unit that stood there from the start, away from the win back's square: a piece the line itself moved
+    // in and gave (…Ng4+ hxg4) or a recapture on one square (…Bxc3+ bxc3) is the trade the line already shows.
+    const stood = !!took && !took.x.flags.includes('e') && took.x.to !== unitSq
+      && w.boards[0].get(took.x.to as Square)?.color === gainer && w.boards[0].get(took.x.to as Square)?.type === took.x.captured
+      && !w.moves.slice(0, took.i).some((x) => x.to === took.x.to);
+    const backFor: TryUnit | undefined = took && stood && V[took.x.captured as PieceSymbol] === V[unit.piece] && took.x.captured !== 'k'
+      ? { piece: took.x.captured as PieceSymbol, square: (took.x.flags.includes('e') ? `${took.x.to[0]}${took.x.from[1]}` : took.x.to) as Square, color: gainer } : undefined;
+    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back, ...(backFor ? { backFor } : {}), ...(back && abs <= -2 && startFor >= -V[unit.piece] - 1.5 ? { stillBehind: abs } : {}) }, at };
   }
   return null;
 }

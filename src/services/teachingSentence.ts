@@ -4125,6 +4125,7 @@ function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student
       // its compensation said — Nd2NeAbF3k8 c5 …Qxd4 … …Nxa1 "they come out
       // 2 pawns' worth up" with the knight on a1 trapped, the engine level.)
       if (c.back && c.stillBehind !== undefined) return `If ${line}, ${who} win back ${what}, but that does not level the material: when the line settles ${who} are still ${c.stillBehind === -1 ? 'a pawn' : `${-c.stillBehind} pawns' worth`} down.${verdict}`;
+      if (c.back && c.backFor) return `If ${line}, ${tryWho(c.gainer === 'w' ? 'b' : 'w', student)} take ${tryUnit(c.backFor, student)} and ${who} win back ${what}.${verdict}`;
       if (c.back) return `If ${line}, ${who} win back ${what}.${verdict}`;
       // MATERIAL INSIDE A LOSING LINE (6si probe …O-O: "they win your bishop
       // on h7 and come out 2 pawns' worth up", the engine +3.5 the other way):
