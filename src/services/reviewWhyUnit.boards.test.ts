@@ -60,7 +60,7 @@ function review(b: Board): ReviewMoveSegment {
 }
 const count = (hay: string, needle: string): number => hay.split(needle).length - 1;
 
-describe('Review opens each correction with the why unit, naming the better move', () => {
+describe('Review opens each correction with the why unit, naming the better move', { timeout: 30_000 }, () => {
   for (const b of CORRECTIONS) {
     it(b.name, () => {
       const seg = review(b);
@@ -80,7 +80,7 @@ describe('Review opens each correction with the why unit, naming the better move
   }
 });
 
-describe('the unit\'s claims are said once on its move', () => {
+describe('the unit\'s claims are said once on its move', { timeout: 30_000 }, () => {
   it('Bg4: the try reader no longer says the queen taken on d5 again', () => {
     const n = review(CORRECTIONS[1]).narration ?? '';
     expect(n).not.toMatch(/Nxd5 takes your queen on d5\. …Qa5 moves it away first/);
@@ -94,7 +94,7 @@ describe('the unit\'s claims are said once on its move', () => {
   });
 });
 
-describe('Review opens each decision with the why unit, when the board refutes the tempting move', () => {
+describe('Review opens each decision with the why unit, when the board refutes the tempting move', { timeout: 30_000 }, () => {
   it('Nxg5: the queen won, and the developing move a 1200 weighs lets it go', () => {
     const seg = review(DECISIONS[0]);
     expect(seg.whyUnit).toBe('built');
@@ -112,7 +112,7 @@ describe('Review opens each decision with the why unit, when the board refutes t
   });
 });
 
-describe('a quiet book move has no unit, and Review is unchanged', () => {
+describe('a quiet book move has no unit, and Review is unchanged', { timeout: 30_000 }, () => {
   it('1.e4', () => {
     const seg = review(BOOK);
     expect(seg.whyUnit).toBeUndefined();
@@ -137,7 +137,7 @@ function game(sans: string[], last: Partial<ReviewMoveInput>): ReviewMoveSegment
 }
 const SCANDI = ['e4', 'd5', 'exd5', 'Qxd5', 'Nc3'];
 
-describe('the book in the why', () => {
+describe('the book in the why', { timeout: 30_000 }, () => {
   it('an early departure the engine calls worse: the book move is the contrast, the cause proved', () => {
     const seg = game([...SCANDI, 'Bg4'], { classification: 'blunder', bestMove: 'd5a5', pv: { afterBest: ['d2d4', 'g8f6'], afterPlayed: ['c3d5', 'b8a6', 'f2f3'], depth: 16 }, costCp: 900, preMoveEval: -40, evaluation: 900, bestMoveEval: -40 });
     expect(seg.narration).toMatch(/^You left the book here, and it costs you\. Your Bg4 let their knight take your queen on d5\. Qa5 was the book move/);

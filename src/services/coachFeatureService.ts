@@ -1674,7 +1674,7 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
   history: readonly string[],
   /** REQUIRED: the student has a lesson for this game's opening. */
   lesson: boolean,
-): { text: string | null; claims: string[]; state: WhyUnitState } | null {
+): { text: string | null; claims: string[]; state: WhyUnitState; book?: true } | null {
   if (!studentMove) return null;
   const c = m.classification;
   const fault = c === 'inaccuracy' || c === 'mistake' || c === 'blunder' || c === 'miss';
@@ -1684,7 +1684,7 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
   // floor for a departure is a real cost (mistake and worse).
   if (c !== 'book') {
     const bw = bookDepartureWhy({ fenBefore, playedSan: m.san, book: theoryBookAt(history), worse: c === 'mistake' || c === 'blunder' || c === 'miss', replyLineUci: m.pv?.afterPlayed ?? [], bookLineUci: m.bestMove ? [m.bestMove, ...(m.pv?.afterBest ?? [])] : [], namesMoves: true, lesson });
-    if (bw) return { text: bw.text, claims: bw.unit ? whyUnitClaims(bw.unit, fenBefore) : [], state: 'built' };
+    if (bw) return { text: bw.text, claims: [`better-move:${bw.bookSan}`, ...(bw.unit ? whyUnitClaims(bw.unit, fenBefore) : [])], state: 'built', book: true };
   }
   if (fault) {
     const bestUci = m.bestMove ?? null;
@@ -2375,7 +2375,20 @@ function* reviewSegmentSteps(
     // SAME hole.
     const isStudentForAttr = playerColor ? moverColor === playerColor : !m.isCoachMove;
     const attrHere = attrByPly.get(m.ply);
+    // THE WHY UNIT (PLAN-WHY-DECIDER.md fix A, the Review line): every
+    // student move Review covers opens with the SAME unit Learn builds
+    // (`whyUnit` — the move, one cause, one contrast, its proof), worded in
+    // the past tense and naming the better move. Built first, so every
+    // computer below that would say its claims again steps aside (one
+    // producer per claim, `unitClaims`). A move with no unit records its
+    // reason on the segment and goes on as before. A mate is the whole beat.
+    const whyLead = !/#$/.test(m.san) ? reviewWhyUnit(m, fenPair.fenBefore, moverColor === playerColor && !m.isCoachMove, bestMoveSan, storedDecisionOf(m, fenPair.fenBefore) !== null, rating ?? DEFAULT_STUDENT_RATING, sansForRun.slice(0, i), studentNeed?.homeOpening === true) : null;
+    const unitClaims: ReadonlySet<string> = new Set(whyLead?.text ? whyLead.claims : []);
+    const saysUnit = (claims: readonly string[]): boolean => claims.length > 0 && claims.every((c) => unitClaims.has(c));
     const fundamentals: PrincipleAttribution[] = attrHere?.fundamentals ?? [];
+    // The book in the why says the departure: the fundamental that would say it
+    // again is its second producer (it still files and recaps).
+    const spokenFundamentals = whyLead?.book ? fundamentals.filter((f) => f.id !== 'left-book-early') : fundamentals;
     const fundamentalLed = fundamentals.length > 0;
     // 🔗 THE CROSS-MOVE CAUSAL CHAIN (David 2026-09-07: "fact A caused fact B
     // caused fact C. THIS IS CHESS! Moves do not exist in isolation."). When THIS
@@ -2441,16 +2454,6 @@ function* reviewSegmentSteps(
     // 2026-07-20: "turn off all narration caps"). Skips the one-beat cascade + the
     // one-shot flags entirely; the aggregator is the full data inventory.
     if (uncapped) {
-      // THE WHY UNIT (PLAN-WHY-DECIDER.md fix A, the Review line): every
-      // student move Review covers opens with the SAME unit Learn builds
-      // (`whyUnit` — the move, one cause, one contrast, its proof), worded in
-      // the past tense and naming the better move. Built first, so every
-      // computer below that would say its claims again steps aside (one
-      // producer per claim, `unitClaims`). A move with no unit records its
-      // reason on the segment and goes on as before. A mate is the whole beat.
-      const whyLead = !/#$/.test(m.san) ? reviewWhyUnit(m, fenPair.fenBefore, moverColor === playerColor && !m.isCoachMove, bestMoveSan, storedDecisionOf(m, fenPair.fenBefore) !== null, rating ?? DEFAULT_STUDENT_RATING, sansForRun.slice(0, i), studentNeed?.homeOpening === true) : null;
-      const unitClaims: ReadonlySet<string> = new Set(whyLead?.text ? whyLead.claims : []);
-      const saysUnit = (claims: readonly string[]): boolean => claims.length > 0 && claims.every((c) => unitClaims.has(c));
       // EVERY FACT OF THE MOVE IS THE ONE FACT (WO-STORY-MATRIX-01 P1-6d): its
       // squares, whose it is, what it is worth, its proof, its claims and its
       // say-once identity ride on it, made by the computer that found it.
@@ -2480,7 +2483,7 @@ function* reviewSegmentSteps(
       const followOf = new Map<ReviewFacet, { follow: string; leads: ReadonlySet<ReviewFacet> }>();
       const verdictReasonOut: { text: string | null; playedLine?: boolean; punishSan?: string; lostSquare?: string; guardLeft?: string } = { text: null };
       const facets = computeMoveFacets({
-        fundamentals,
+        fundamentals: spokenFundamentals,
         seenFundamentals,
         teaching: {
           refutedAlt: refutedByPly.get(m.ply) ?? null,

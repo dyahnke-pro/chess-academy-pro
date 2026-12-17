@@ -514,7 +514,9 @@ export function bookDepartureWhy(i: {
   if (b.moves.some((m) => clean(m) === clean(i.playedSan))) return null;
   let student: Color;
   try { student = new Chess(i.fenBefore).turn(); } catch { return null; }
-  const bookSan = b.moves[0];
+  // The book move the engine prefers when it read one; else the most played.
+  const engineBook = i.bookLineUci[0] ? b.moves.find((m) => uciOfSan(i.fenBefore, m) === i.bookLineUci[0]) : undefined;
+  const bookSan = engineBook ?? b.moves[0];
   const bookUci = uciOfSan(i.fenBefore, bookSan);
   if (!bookUci || !uciOfSan(i.fenBefore, i.playedSan)) return null;
   const job = bookMoveWhy(i.fenBefore, bookSan, i.playedSan, student)?.job?.replace(/^it /, '').replace(/\.$/, '') ?? null;
