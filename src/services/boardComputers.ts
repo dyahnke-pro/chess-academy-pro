@@ -388,6 +388,8 @@ import { boardJudgements } from './boardJudgements';
 import { renderLeverBeforeGuard } from './teachingSentence';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
+import { forkDetours, forkDetourSquares } from './forkDetour';
+import { renderForkDetour } from './teachingSentence';
 import { kickWaits, kickWaitsSquares } from './kickWaits';
 import { renderKickWaits } from './teachingSentence';
 import { cPawnShut, cPawnShutSquares } from './cPawnShut';
@@ -1413,6 +1415,8 @@ export interface BoardContexts {
    *  that came first. `lines`: what follows the move (SAN, the reply first);
    *  `reads`: the engine's reads around it, or null. Both seats. */
   purposeIdeas: { words: MoveWords; student: Color; lines: ReadonlyArray<readonly string[]>; reads: IntentReads | null };
+  /** THE WAY ROUND A FORK (`forkDetour`): the piece goes the long way because the direct square loses to a forking pawn push. */
+  forkDetour: { fen: string; student: Color; reads: readonly WeighRead[] | null };
   /** THE KICK THAT CAN WAIT (`kickWaits`): the move first, the pawn kick after, both orders about the same. */
   kickWaits: { words: MoveWords; reads: IntentReads | null };
   /** THE KNIGHT IN FRONT OF ITS C-PAWN (`cPawnShut`): the c3-and-d4 centre a knight on c3 rules out. */
@@ -8475,6 +8479,25 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'kickWaits',
     kind: 'move-order',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  forkDetour: {
+    // THE WAY ROUND A FORK (bot B, video 6 #66): Bg5–h4–g3 because Bf4 at
+    // once runs into …e5 hitting the bishop and the queen on d4.
+    read: ({ fen, student, reads }, fact) => safe(() => {
+      const all = forkDetours(fen, reads);
+      if (all.length === 0) return null;
+      return all.map((x) => {
+        const mine = x.mover === student;
+        const text = renderForkDetour(x, dotted(x.san, x.mover), dotted(x.direct.san, x.mover), dotted(x.push.san, x.mover === 'w' ? 'b' : 'w'), mine);
+        const squares = forkDetourSquares(x);
+        return fact({ key: `${x.uci}|${x.direct.square}|${x.push.square}`, claims: [`fork-detour:${x.uci}:${x.direct.square}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares,
+          stakes: costStakes(x.costCp), seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+      });
+    }),
+    computer: 'forkDetour',
+    kind: 'refuted',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

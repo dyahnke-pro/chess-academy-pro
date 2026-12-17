@@ -832,6 +832,12 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
       }
+      // THE WAY ROUND A FORK (`forkDetour`, bot B video 6): a near-best piece
+      // move whose line goes round to the line of a square that loses at once
+      // to a forking pawn push. Read on the weighing fan before the move.
+      for (const f of readBoardAll('forkDetour', { fen: i.fenBefore, student, reads: weighReads })) {
+        facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'route', weight: 50 });
+      }
       // WHAT A TRY LEADS TO (the Danya gold about = "try", 2026-12-06): the
       // same moves walked along their own engine line — what the try does and
       // what its line leads to, each said as "if …" on its own board.

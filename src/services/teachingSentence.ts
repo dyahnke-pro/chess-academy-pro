@@ -4715,6 +4715,17 @@ export function renderKickWaits(x: import('./kickWaits').KickWaits, moveSubject:
   return `${openSentence(moveSubject)} comes first and ${kickName} can wait: ${other} ${P(x.target.piece)} on ${x.target.square} is still there to hit after the reply, and the engine rates both orders about the same.`;
 }
 
+/** THE WAY ROUND A FORK (`forkDetour`): `name` / `directName` / `pushName`
+ *  are the moves as said (dotted for Black). `mine`: the mover is the student. */
+export function renderForkDetour(x: import('./forkDetour').ForkDetour, name: string, directName: string, pushName: string, mine: boolean): string {
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const own = mine ? 'your' : 'their';
+  const end = x.route[x.route.length - 1];
+  const via = x.route.slice(1, -1);
+  const way = via.length > 0 ? `to ${end} by way of ${andList(via)}` : `to ${end}`;
+  return `${openSentence(name)} takes ${own} ${P(x.piece)} the long way, ${way}: ${directName} at once runs into ${pushName}, which hits it and ${own} ${P(x.second.piece)} on ${x.second.square} together.`;
+}
+
 // ───────────── BOARD JUDGEMENTS (`boardJudgements`): development and time,
 // passivity, a healthy structure, a safe king, a threat the engine proves
 // decisive, pressure on a wing. Each computer read is data; these write it.

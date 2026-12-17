@@ -1,3 +1,4 @@
 10:46 AM CT start: bot B worktree set up (danya-botB from origin/danya-finish 5ceb3ee0)
 10:54 AM CT #11 cPawnShut (new): knight b1-c3 in front of its home c-pawn, d-pawn home, their c/e-pawn on d4's guard -> 'rules out the c3-and-d4 pawn centre' | built, walk pending
 10:54 AM CT #43 #253 kickWaits (new): follow-up pawn kick rated within 30cp played first, piece still there after the reply -> '…Qc7 comes first and …a6 can wait' | built, walk pending
+10:57 AM CT #66 forkDetour (new): near-best piece move whose line goes round (g5-h4-g3) to the line of a square (f4) that loses at once to a forking pawn push -> 'Bg5 takes their bishop the long way, to g3 by way of h4: Bf4 at once runs into …e5, which hits it and their queen on d4 together.' | built, walk pending
