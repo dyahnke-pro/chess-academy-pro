@@ -2079,6 +2079,9 @@ function noThreatRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const them = other(m.color);
   const replied = w.boards[2];
   if (replied && hits.some((u) => r.from !== u.square && replied.attackers(u.square, them).length > after.attackers(u.square, them).length)) return null;
+  // …nor when the reply gives the hit unit up: after it the mover wins it by the exchange count (v6b #294's board:
+  // …d5 Nb3 takes the d2 knight off e4 and …dxe4 wins the pawn — "it can be left where it is" was false).
+  if (replied && hits.some((u) => { const x = asTurn(replied, m.color); return !!x && x.get(u.square)?.color === them && legalSeeGainFor(x.fen(), u.square, m.color) > 0; })) return null;
   let held: { unit: TryUnit; guards: number; hitsOn: number } | null = null;
   if (hits.length === 1 && r.from !== hits[0].square && r.to !== hits[0].square) {
     const guards = after.attackers(hits[0].square, them).length; const hitsOn = after.attackers(hits[0].square, m.color).length;
