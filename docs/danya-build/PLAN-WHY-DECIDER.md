@@ -81,9 +81,45 @@ addressed, Review goes deep without burying the why, nothing false. Measured aga
 - **S. Ship safety** — merged branch typechecks and passes ship-check (never confirmed yet); main only when David says;
   one TTS clip-cache bill expected when the wording changes.
 
+## Review of the whole plan against the persona, the voice and the locked rules (2026-12-17 14:55)
+Gaps found and added:
+- **T. Two persona slots were missing.** (a) **Before the move:** the process cue (persona §3) is a slot the door
+  owns, gated by the threat-check record and the shared ask spacing. (b) **Turning point:** the only-move moment
+  ("slow down") belongs with plan / phase in the quiet-turn slot.
+- **U. The opponent's move keeps its required job** (locked rule) — on every turn kind, not only corrections.
+- **V. Best vs practical.** Persona §1: where the engine's best and the move a human can find differ, teach both.
+  humanMove gives the practical move at their rating; the why unit may carry it as the contrast.
+- **W. Think out loud.** The heart-of-app routine (what their move changed → the choices they'd weigh and why each
+  falls short → "not yet, first this" → the line → the habit) is the ORDER of the correction and decision slots;
+  the why unit's contrast IS the "choices you'd weigh" step.
+- **X. Wait time** (voice family 5): "take your time" is said only when the record shows fast moves cost them
+  (the move-time on the record), never by default.
+- **Y. The rest of memory §6b** — process praise only on skills not yet green; Review opens on the slip kind the
+  record shows most; the cue comes sooner on red concepts and unasked when that kind is red across games.
+- **Z. Say-once, arrows and the seat survive the slots** — a slot fact already said this game is held; every move a
+  spoken line names gets its arrow, every square its highlight (withNamedMarks); you/they from the student's seat.
+- **The focus and the Campaign.** The ladder is the focus's own pause at rungs 0–1 (Try again / Show me, unchanged);
+  at rungs 2–3 nothing pauses — rungs 0–1 are spoken after the move and the rest waits for the Hint tap. A Campaign
+  game still speaks only its mission lines. The focus clue and mission lines stay fixed words.
+- **Measures** — add his topic MIX per phase (the tags' axis) to the goal measures; held-out videos stay fenced from
+  every fit and every tuning.
+
+Locked rules this plan changes (each to be rewritten in CLAUDE.md, old wording deleted — the persona needs it, per
+David 2026-12-17 "any rule change that needs to be made to fit the persona can be changed"):
+1. **"Importance decides what is said first" (12-03)** → the turn's slots decide WHAT is said and the persona's order
+   on a correction (their move, what yours allowed, then the rest); importance orders candidates inside a slot and
+   orders decision / Review turns.
+2. **"Only the ideas he would say are handed over" / the fitted bar** → his ideas decide which candidates fill a slot
+   (O); a slot is never empty for want of "his" wording.
+3. **G4.5 no caps** — a slot is selection by the persona, not a count cap; Review's depth waits on David's answer.
+4. **LEARN SPEAKS ON A MOMENT / LEARN FOCUS** — updated for the process cue and the ladder (piece 5b already did
+   part of this).
+Also: the danya-build README updated with every step; one builder at a time (data costs).
+
 ## Order
-1. D (running) → 2. A + B (one door, slots) + K (measure from day one) → 3. C (why unit) → 4. E (renderer) →
-5. J (whole-position read) → 6. F (memory) → 7. H + I (questions) → 8. G (speed).
+1. D (running) → 2. A + B + T + U + Z (one door, all slots, say-once/arrows/seat kept) + K (measure from day one) → 3. C (why unit) → 4. E (renderer) →
+5. J (whole-position read) + M + L (cue and voice computers, N checked first) → 6. F + Y (memory) →
+7. H + I + X (questions, wait time) → 8. G (speed) → 9. P (every surface) → 10. S (ship-check, then David).
 Each step: test on real boards that fails before; then the keyed walk (mistakes answered, facts per board, his
 lead, false), and print the turns.
 

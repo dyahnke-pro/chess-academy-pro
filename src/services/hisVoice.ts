@@ -84,6 +84,17 @@ export const PERSONA_COMPUTERS: ReadonlySet<string> = new Set<string>([
   'processCue', 'focusRunner', 'learnAsked', 'reviewQuestion',
 ]);
 
+/** THE CORRECTION'S OWN COMPUTERS (COACH-PERSONA §4 rungs 0–1, on every
+ *  surface): what their move did or threatens, and what the student's move
+ *  allowed or let slip — the tactic standing, the mate, the loose piece, the
+ *  cost with its line. The ladder's first rungs are these facts; holding them
+ *  would leave a mistake uncorrected. */
+export const CORRECTION_COMPUTERS: ReadonlySet<string> = new Set<string>([
+  'errorWhy', 'computeMoveFacets', 'readTheirMove', 'detectTactics', 'detectNewThreat', 'detectHangingPieces',
+  'detectImmediateTactics', 'detectForcedMatingSequence', 'mateLine', 'blunderCheck', 'mistakeTurnLine', 'backwardLook',
+  'threatAnswer', 'provenThreatLine', 'learnFundamentalVerdict', 'renderFundamentalVerdict', 'liveMethodBeat',
+]);
+
 /** Is this one of his ideas (or the persona's own line), and so spoken?
  *  By the computer that made it. A line with no computer at all — one handed
  *  straight to the voice by a surface that names none (the puzzles, the
@@ -91,6 +102,6 @@ export const PERSONA_COMPUTERS: ReadonlySet<string> = new Set<string>([
  *  place the words are read (`isHisIdeaText`). */
 export function inHisVoice(f: { computer?: string | null; text?: string }): boolean {
   const c = f.computer;
-  if (c) return DOOR_DECIDED.has(c) || PERSONA_COMPUTERS.has(c) || BUILT_FROM_HIS_IDEAS.has(c) || HIS_COMPUTERS.has(c);
+  if (c) return DOOR_DECIDED.has(c) || PERSONA_COMPUTERS.has(c) || CORRECTION_COMPUTERS.has(c) || BUILT_FROM_HIS_IDEAS.has(c) || HIS_COMPUTERS.has(c);
   return isHisIdeaText(f.text ?? '');
 }
