@@ -151,8 +151,7 @@ every row of §2 that way. Changes:
 3. **A computer-gap report comes out of the same walk, for free.** Every gold idea no fired fact
    matches is a missing or wrong computer. Ranked by how often he says that kind across 37 videos,
    it is the mirroring's build list — so the mirroring stops being one video at a time.
-4. **The voiced corpus (7,583 notes, exact positions, 419 videos) is opening training data** for the
-   first ~20 plies, where gold is thin. Used in step 5, after the matcher is proven.
+4. ~~voiced corpus~~ **NOT used (David 10:05 PM: "i dont want you using the voice corpus notes. we have the actual narration transcripts. they are more precise").** Openings are covered from his transcripts instead: the video bank carries his narration tied to each ply's board. Transcripts stay reference only (gitignored, never shipped, never read by an app computer); the model learns from labels, never from his words.
 5. **Reuse, don't rebuild:** `build-idea-training.mjs` (join), `fit-danya-bar-relational.py`
    (the relation features were drafted Dec 4 and never run), `fit-composer-order.py`.
 6. **Depth caveat stated:** the 37 walks run on bench reads (mostly depth 12); the app reads Learn
