@@ -174,7 +174,7 @@ export type TryClaim =
   | { kind: 'plan'; idea: PlanIdea }
   /** The reply captures, and taking back the natural way (`recapture`)
    *  leaves `lost` to `punish`. */
-  | { kind: 'recapture-loses'; reply: string; recapture: string; punish: string; lost: TryUnit; discovered?: boolean; then?: { recapture: string; punish: string }; mate?: boolean; mateUci?: string[]; /** the piece that takes back on the very square the recapture took a piece of its side, where it stands guarding that square (mirror #311: the queen guards the rook's square); null for a discovery, a trapped grab, a mate, or a loss elsewhere */ guard: TryUnit | null }
+  | { kind: 'recapture-loses'; reply: string; recapture: string; punish: string; lost: TryUnit; discovered?: boolean; /** the punish is a safe check that forks the king and `lost` (v6b #322: …gxf6 Ne7+ and the c8 rook) */ fork?: boolean; then?: { recapture: string; punish: string }; mate?: boolean; mateUci?: string[]; /** the piece that takes back on the very square the recapture took a piece of its side, where it stands guarding that square (mirror #311: the queen guards the rook's square); null for a discovery, a trapped grab, a mate, or a loss elsewhere */ guard: TryUnit | null }
   /** The try gives an unguarded unit of the mover's a guard: the moved piece
    *  itself, or a piece whose line the try clears (`uncovered`). */
   | { kind: 'new-guard'; guard: TryUnit; guarded: TryUnit; uncovered: boolean;
@@ -1779,6 +1779,11 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
         if (gain >= 2 && (!best || gain > best.gain)) best = { san: y.san, gain, unit: { piece: y.captured as PieceSymbol, square: y.to, color: mover }, discovered: false, ...(y.to === x.to && y.piece !== 'k' ? { guard: { piece: y.piece, square: y.from, color: other(mover) } } : {}) };
       }
       if (!best) best = discoveryPunish(c, x.to, other(mover));
+      let fork = false;
+      if (!best) {
+        const f = forkCheckPunish(c, other(mover));
+        if (f && V[r.captured as PieceSymbol] - V[x.captured as PieceSymbol] + f.gain >= 2) { best = f; fork = true; }
+      }
       let then: { recapture: string; punish: string } | undefined;
       if (!best) {
         const g = trappedGrab(c, other(mover));
@@ -1789,11 +1794,35 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
       // and taking back with the queen on a6 takes that guard away again).
       if (best && (legalSeeGainFor(w.boards[0].fen(), best.unit.square, other(mover)) < 2 || legalSeeGainFor(w.boards[1].fen(), best.unit.square, other(mover)) < 2)) {
         const reply = w.moves.slice(1, i + 1).map((m) => dotted(m.san, m.color)).join(' ');
-        return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(best.san, other(mover)), lost: best.unit, discovered: best.discovered, ...(then ? { then } : {}), guard: best.guard ?? null }, at: i };
+        return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(best.san, other(mover)), lost: best.unit, discovered: best.discovered, ...(fork ? { fork } : {}), ...(then ? { then } : {}), guard: fork ? null : best.guard ?? null }, at: i };
       }
     }
   }
   return null;
+}
+
+/** A safe check of `by` that also hits a rook or queen, which the checking piece still wins by the exchange count
+ *  (two points or more) after every answer to the check: the fork that punishes a take-back (v6b #322: …gxf6 Ne7+,
+ *  the king and the rook on c8). */
+function forkCheckPunish(c: Chess, by: Color): { san: string; gain: number; unit: TryUnit; discovered: boolean } | null {
+  let best: { san: string; gain: number; unit: TryUnit; discovered: boolean } | null = null;
+  for (const y of c.moves({ verbose: true })) {
+    if (!y.san.includes('+') || y.piece === 'k') continue;
+    const d = new Chess(c.fen()); d.move(y.san);
+    if (legalSeeGainFor(d.fen(), y.to as Square, other(by)) > 0) continue;
+    for (const u of hitsFrom(d, y.to as Square)) {
+      if (u.color === by || (u.piece !== 'q' && u.piece !== 'r')) continue;
+      let worst = Infinity;
+      for (const z of d.moves({ verbose: true })) {
+        const e = new Chess(d.fen()); e.move(z.san);
+        const still = e.get(u.square);
+        if (!still || still.color === by || still.type !== u.piece || !e.attackers(u.square, by).includes(y.to as Square)) { worst = -Infinity; break; }
+        worst = Math.min(worst, legalSeeGainFor(e.fen(), u.square, by));
+      }
+      if (worst >= 2 && (!best || worst > best.gain)) best = { san: y.san, gain: worst, unit: u, discovered: false };
+    }
+  }
+  return best;
 }
 
 /** A pawn of the other side that `by` takes and that cannot be taken back:

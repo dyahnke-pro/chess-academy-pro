@@ -4387,6 +4387,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}: ${c.then.recapture} runs into ${c.then.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} lets ${c.punish} take ${tryUnit(c.lost, student)}, because ${c.then.recapture} walks into ${c.then.punish}, a discovered check.`], stem)
       : c.discovered
       ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} walks into ${c.punish}: the check uncovers an attack on ${tryUnit(c.lost, student)}.`], stem)
+      : c.fork
+      ? `If ${t.name} ${c.reply}, taking back with ${c.recapture} runs into ${c.punish}, which forks ${c.lost.color === student ? 'your' : 'their'} king and ${tryUnit(c.lost, student).replace(/^(your|their) /, 'the ')}.`
       : c.guard
       ? `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}. ${tryUnit(c.guard, student).replace(/^./, (x) => x.toUpperCase())} guards ${c.lost.square}.`
       : `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}.`;
