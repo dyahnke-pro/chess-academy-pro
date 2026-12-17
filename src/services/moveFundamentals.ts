@@ -1068,6 +1068,44 @@ export function computeMoveFundamentals(
     }
   }
 
+  // ── THE HEAD-TO-HEAD STOP (mirror PmStO-m1Eu4 #89 …e5, #177 …g5): the
+  //    pawn steps right in front of a pawn of theirs, which could have come
+  //    to that square a move ago and hit a piece of the mover's from there.
+  //    Now it cannot advance, and no pawn of theirs can take the blocker.
+  if (mv.piece === 'p' && !mv.captured && !out.some((f) => f.id === 'prophylaxis')) {
+    const dir = mover === 'w' ? 1 : -1;
+    const ahead = `${mv.to[0]}${Number(mv.to[1]) + dir}` as Square;
+    const theirPawn = after.get(ahead);
+    // …and no pawn of theirs can take the blocker away.
+    const blockerHit = after.attackers(mv.to as Square, enemy).some((sq) => after.get(sq)?.type === 'p');
+    if (theirPawn && theirPawn.type === 'p' && theirPawn.color === enemy && !blockerHit) {
+      try {
+        const pre = new Chess(fenBefore);
+        // from mv.to their pawn would hit these squares (it moves toward the mover's side)
+        const worth: Record<string, number> = { n: 3, b: 3, r: 5, q: 9 };
+        const hits: Array<{ sq: string; type: string }> = [];
+        for (const sq of pawnAttackSquares(mv.to, enemy)) {
+          const c = pre.get(sq as Square);
+          if (c && c.color === mover && c.type !== 'p' && c.type !== 'k') hits.push({ sq, type: c.type });
+        }
+        hits.sort((a, b) => (worth[b.type] ?? 0) - (worth[a.type] ?? 0));
+        if (hits.length > 0) {
+          const h = hits[0];
+          const nm = PIECE_NAME[h.type];
+          out.push({
+            id: 'prophylaxis',
+            weight: 50,
+            led: `stops their pawn on ${ahead}: it can no longer come to ${mv.to}, where it would hit your ${nm} on ${h.sq}`,
+            selfContained: `plays ${mv.to}, so their pawn on ${ahead} can never come to ${mv.to} and hit the ${nm} on ${h.sq}`,
+            imperative: `stop their pawn on ${ahead} before it comes to ${mv.to}`,
+            pointer: `block their pawn on ${ahead} before it hits your ${nm} on ${h.sq}`,
+            squares: [mv.to, ahead, h.sq],
+          });
+        }
+      } catch { /* no read */ }
+    }
+  }
+
   // ── PROPHYLAXIS BY A PIECE (Danya gold, 2026-12-07: "Qc2, stopping …Bf5";
   //    "…Qd6 stops Bf4"). The move's piece newly covers a square that a minor
   //    of theirs could develop to safely a move ago, and landing there now
