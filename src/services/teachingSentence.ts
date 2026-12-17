@@ -4191,7 +4191,8 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
       : `${t.name} is the engine's own choice here${t.claim.develops ? `: it develops ${tryUnit(t.claim.develops, student).replace(/ on [a-h][1-8]$/, '')} to ${t.claim.develops.square}` : ''}${tail}.`;
     case 'close': return `${t.name} is about as good as ${t.bestName}${tail}.`;
     case 'playable': return `${t.name} is playable, a little below ${t.bestName}${tail}.`;
-    case 'viable': return `${t.name} is a viable alternative to ${t.bestName}: a little less${tail}.`;
+    // A viable try costs 60–150cp: "a little less" understated a pawn (mirror PmStO-m1Eu4 #177: …g5 a pawn below …Bb7).
+    case 'viable': return `${t.name} is a viable alternative to ${t.bestName}, about ${t.costCp < 75 ? 'half a pawn' : 'a pawn'} less${tail}.`;
     case 'decides': return `${t.name} decides the game as surely as ${t.bestName}${tail}.`;
     case 'worse': return `${t.name} is a clear step down from ${t.bestName}${tail}.`;
     case 'bad': {

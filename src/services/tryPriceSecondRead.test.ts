@@ -3,7 +3,7 @@
 // boards and the bench's own reads (data/danya-build-benchmark-r8). The first
 // read is the one the recording handed the try computer (depth 12, or the
 // board's deep read on the line board); the second reads are the board's root
-// search at REVIEW_READ_DEPTH (reads-review-d16.jsonl) and its deep read
+// search and weighing fan at REVIEW_READ_DEPTH (reads-review-d16.jsonl, try-reads-review-d16.jsonl) and its deep read
 // (reads-extra.jsonl). Each case FAILS on the code before the rule.
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
@@ -28,9 +28,11 @@ function rows(name: string, field: 'lines' | 'fan'): Map<string, Raw[]> {
 const FAN = new Map([...rows('try-reads.jsonl', 'fan'), ...rows('try-reads-extra.jsonl', 'fan')]);
 const ROOT = new Map([...rows('reads.jsonl', 'lines'), ...rows('reads-extra.jsonl', 'lines')]);
 const D16 = rows('reads-review-d16.jsonl', 'lines');
+const F16 = rows('try-reads-review-d16.jsonl', 'fan');
 const D20 = rows('reads-extra.jsonl', 'lines');
 const seconds = (fen: string): SecondRead[] => [
   ...(D16.get(key(fen)) ? [{ depth: 16, lines: toLines(D16.get(key(fen))!) }] : []),
+  ...(F16.get(key(fen)) ? [{ depth: 16, lines: toLines(F16.get(key(fen))!) }] : []),
   ...(D20.get(key(fen)) ? [{ depth: 20, lines: toLines(D20.get(key(fen))!) }] : []),
 ];
 const ucOf = (fen: string, san: string): string => { const m = new Chess(fen).move(san.replace('…', '')); return m.from + m.to + (m.promotion ?? ''); };
@@ -64,8 +66,10 @@ describe('a try is priced only where a second read agrees (mirror PmStO-m1Eu4 fa
   it('#139/#318: …Bf6 is not the engine\'s own choice (…Qf6 leads the deep read)', () => {
     expect(probeSays(BF6, '…Bf6', 'w').join(' ')).not.toMatch(/Bf6 is the engine's own choice/);
   });
-  it('#177–#179: …g5 is no "viable alternative, a little less" (about a pawn below on the deep read)', () => {
-    expect(probeSays(G5, '…g5', 'w').join(' ')).not.toMatch(/viable alternative/);
+  it('#177–#179: …g5 is not "a little less" than …Bb7 (about a pawn below on every read)', () => {
+    const said = probeSays(G5, '…g5', 'b').join(' ');
+    expect(said).not.toMatch(/a little less/);
+    expect(said).toMatch(/about a pawn less/);
   });
   it('#184: …Ne6 is no "viable alternative" to …g5', () => {
     expect(probeSays(NE6, '…Ne6', 'w').join(' ')).not.toMatch(/viable alternative/);
