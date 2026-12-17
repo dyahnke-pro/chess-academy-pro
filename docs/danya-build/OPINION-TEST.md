@@ -40,3 +40,15 @@ Maps: split a mixed idea and set the opinion half aside (`setAsideBy: opinion`).
 
 Five judged videos re-scored: `python3 scripts/danya-gold/score-no-opinion.py`. Rows and
 reasons: `scripts/danya-gold/opinion-rows.py` (writes the opinion-<video>.json files).
+
+## Live impressions are opinion (David 2026-12-16 7:38 PM CT: "agreed")
+A mid-game impression or uncertainty about the position — "he feels he is getting crushed",
+"he is not convinced White can cash in", "he sees no good answer", "probably a draw",
+"he does not know where he went wrong" — is him reacting at speed, not teaching. It counts as
+OPINION and comes out of the count. A claim he states as a lesson stays a claim even when
+hedged: "White should have played a5", "…f6 was the decisive mistake", "f4 has a flaw".
+
+## The line in the coach's own voice (David 2026-12-16 9:18 PM CT: "Agreed")
+Opinion is OUT when it poses as a board claim or is the reason given for a move. A light human
+touch is IN ("nice", "that's annoying for them", an occasional "trust yourself"), ~1–2 a game,
+never in place of the why.

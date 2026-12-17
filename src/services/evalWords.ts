@@ -362,7 +362,10 @@ export type MoveGrade =
   // A lost game made lost faster: the best move would have held out longer.
   | 'hastens';
 
-export type MoveNature = 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | 'odd' | null;
+/** `centre-grab`: the capture takes a pawn of a two-pawn centre (their pawns
+ *  side by side on d4/e4 or d5/e5), so the centre is broken up (video 4,
+ *  …Nxe4 against e4+d4). */
+export type MoveNature = 'retreat' | 'again' | 'develop' | 'grab' | 'centre-grab' | 'castle' | 'odd' | null;
 
 export interface MoveVerdict {
   san: string;
@@ -407,7 +410,18 @@ function kickedByPawn(fen: string, sq: string, color: Side): boolean {
 }
 
 function natureOf(fen: string, m: { from: string; to: string; piece: string; color: Side; captured?: string }): MoveNature {
-  if (m.captured) return m.captured === 'p' ? 'grab' : null;
+  if (m.captured) {
+    if (m.captured !== 'p') return null;
+    const theirs = m.color === 'w' ? 'b' : 'w';
+    const centre = theirs === 'w' ? ['d4', 'e4'] : ['d5', 'e5'];
+    if (centre.includes(m.to)) {
+      try {
+        const b = new Chess(fen);
+        if (centre.every((sq) => { const p = b.get(sq as never); return !!p && p.type === 'p' && p.color === theirs; })) return 'centre-grab';
+      } catch { /* not a board */ }
+    }
+    return 'grab';
+  }
   // Castling: the king two files over — the natural move he names ("castling
   // is available here as a natural option").
   if (m.piece === 'k' && Math.abs(m.from.charCodeAt(0) - m.to.charCodeAt(0)) === 2) return 'castle';
@@ -526,14 +540,14 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
     const next = before[1];
     const gap = bestCp - seatCp(next, mover);
     const nextSan = sanAt(fenBefore, next.moves[0]);
-    if (expectedScore(bestCp) - expectedScore(seatCp(next, mover)) >= INACCURACY_ES && nextSan) return { ...base, grade: 'clear-best', nature: natureOf(fenBefore, move as never), runnerUp: { san: nextSan, gapCp: Math.round(gap) } };
+    if (expectedScore(bestCp) - expectedScore(seatCp(next, mover)) >= INACCURACY_ES && nextSan) { const nat = natureOf(fenBefore, move as never); return { ...base, grade: 'clear-best', nature: nat, square: nat === 'centre-grab' ? move.to : base.square, runnerUp: { san: nextSan, gapCp: Math.round(gap) } }; }
   }
   // A good move speaks only for what it is — the retreat that is still good,
   // the second move of a piece that costs nothing, the developing move that is
   // the best, the pawn grab that holds.
   const nature = cost <= 15 ? natureOf(fenBefore, move as never) ?? (oddLooking(fenBefore, move as never) ? 'odd' as const : null) : null;
   if (!nature) return null;
-  return { ...base, grade: 'good', nature };
+  return { ...base, grade: 'good', nature, square: nature === 'centre-grab' ? move.to : base.square };
 }
 
 /** A sound move a player might doubt (danya b3r6: "nothing is wrong with f3",

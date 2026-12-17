@@ -261,7 +261,7 @@ export function namedStructureLine(s: NamedStructure, student: Color, standing =
   };
   const heldSide: Color | null = s.freer ? (s.freer === 'w' ? 'b' : 'w') : null;
   const heldName = heldSide && s.held?.[heldSide] ? `${heldSide === 'b' ? '…' : ''}${s.held[heldSide]!.square}` : '';
-  const easier = s.freer ? `. ${s.freer === student ? `Your break can still be played and their ${heldName} cannot, so yours` : `Their break can still be played and your ${heldName} cannot, so theirs`} is the easier plan for now: what counts is whose plan can be carried out, not who has more space` : '';
+  const easier = s.freer ? `. ${s.freer === student ? `Your break can still be played and their ${heldName} cannot, ` : `Their break can still be played and your ${heldName} cannot`}` : '';
   return `${standing ? 'This is' : 'That makes it'} ${s.title}. ${part(student)}. ${part(them)}${easier}`;
 }
 

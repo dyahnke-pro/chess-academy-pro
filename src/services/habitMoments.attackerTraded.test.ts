@@ -17,7 +17,7 @@ describe('attacker-traded', () => {
     const m = habitMoments({ fenBefore: FEN, san: 'f5', history: [], student: 'w', before: [], after: after(LINE), every: null, clock: null }).find((x) => x.kind === 'attacker-traded');
     expect(m).toBeDefined();
     if (!m) return;
-    expect(renderHabitMoment(m, 'f5', 'k')).toBe('Their …f5 lets you trade off an attacker: after exf5 …Bxf5 Bxf5 their bishop from c8 is gone, and from there it was aimed at h3, next to your king on g2. Each attacker traded makes the defence easier.');
+    expect(renderHabitMoment(m, 'f5', 'k')).toBe('Their …f5 lets you trade off an attacker: after exf5 …Bxf5 Bxf5 their bishop from c8 is gone, and from there it was aimed at h3, next to your king on g2.');
   });
   it('control: the engine line makes no trade of pieces — not said', () => {
     expect(attackerTrade(FEN, 'f5', ['e4e5', 'd6e5', 'f3h3', 'h4g5'], 'w')).toBeNull();

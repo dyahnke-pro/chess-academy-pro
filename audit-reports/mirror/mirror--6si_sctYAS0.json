@@ -115,12 +115,15 @@
   "83": {
    "ply": 7,
    "verdict": "whole",
-   "note": "the line is named for Nimzowitsch on the move Nf3; why it carries his name is history and cannot be checked on a board [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
+   "note": "the line is named for Nimzowitsch on the move Nf3; why it carries his name is history and cannot be checked on a board [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] | b26 alt: Review's announcement names the full line on the same board.",
    "coach": {
     "ply": 7,
     "computer": "openingAnnouncementForGame",
     "text": "It's the Nimzowitsch System of the French Defense.",
-    "where": "ply 7"
+    "where": "ply 7",
+    "alts": [
+     "It's the Advance Variation, Nimzowitsch System of the French Defense."
+    ]
    }
   },
   "159": {
@@ -152,7 +155,7 @@
    "coach": {
     "ply": null,
     "computer": "evalWords",
-    "text": "…Nc6 brings out their knight, and it is the natural, best move here.",
+    "text": "…Nc6 brings out their knight, and it is the best move here.",
     "where": "line board rnbqkbnr/pp3ppp/4p3/3pP3/3N4/8/PPP2PPP/RNBQKB1R b KQkq - 0 5 Nc6"
    }
   },
@@ -163,7 +166,7 @@
    "coach": {
     "ply": null,
     "computer": "situationLesson",
-    "text": "You are a pawn down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
+    "text": "You are a pawn down for time: that is the gambit, and the point is to develop fast. The compensation lasts only until they finish developing. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
     "where": "line board rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5 Bd3"
    }
   },
@@ -339,7 +342,7 @@
    "coach": {
     "ply": null,
     "computer": "situationLesson",
-    "text": "You are a pawn down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
+    "text": "You are a pawn down for time: that is the gambit, and the point is to develop fast. The compensation lasts only until they finish developing. Their knight on b8, bishop on c8, bishop on f8 and knight on g8 are still at home.",
     "where": "line board rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5 Bd3"
    }
   },
@@ -1161,10 +1164,13 @@
    "coach": {
     "ply": 23,
     "computer": "tryLines",
-    "text": "The plan on this board, starting with c3 …Nge7: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker.",
-    "where": "ply 23"
+    "text": "After c3 …Nge7: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker.",
+    "where": "ply 23",
+    "alts": [
+     "The plan on this board, starting with c3 …Nge7: their pawn on c4 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: Nfd2, Na3 or Nbd2 brings a knight onto it, and Qa4, Qe2 or Ra4 adds another attacker."
+    ]
    },
-   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
+   "note": "[v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] | b26: key text updated word for word from the current recording (tryLines now opens 'After c3 …Nge7:'; same board, same idea). Alt: the same tryLines sentence as the line walk words it on the board inside the line."
   },
   "49": {
    "ply": 23,
@@ -1513,7 +1519,7 @@
    "coach": {
     "ply": 14,
     "computer": "habitMoments",
-    "text": "Qb6 is the autopilot move: Nge7 was about a pawn better. Unless time is short, always look for the strongest move.",
+    "text": "Qb6 gives up about a pawn: Nge7 was the stronger move.",
     "where": "ply 14"
    },
    "note": "…Qb6 named as the costly move, about a pawn (d18 +0.4 -> +1.4); the better move is now given as …Nge7 (reworded from v1's …Bd7) [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
@@ -1590,7 +1596,7 @@
    "coach": {
     "ply": 25,
     "computer": "evalWords",
-    "text": "exf6 is not the engine's first choice, but it is the simplest: the capture keeps the game won.",
+    "text": "exf6 is not the engine's first choice, but the capture keeps the game won.",
     "where": "ply 25"
    },
    "note": "engine d18 agrees exf6 not top three (Nbd2 +3.86) [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
@@ -1624,9 +1630,12 @@
     "ply": null,
     "computer": "tryLines(probe)",
     "text": "Qe2 is the engine's own choice here, and you stay winning.",
-    "where": "probe"
+    "where": "probe",
+    "alts": [
+     "Qe2 is one of the engine's top moves here, with Nbd2 just as good, and you stay clearly better."
+    ]
    },
-   "note": "probe id 129: Qe2 instead of Re1 is fine (d18 Qe2 +2.94, Nbd2 +3.00). The …Nxd4 complications are #60. [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]"
+   "note": "probe id 129: Qe2 instead of Re1 is fine (d18 Qe2 +2.94, Nbd2 +3.00). The …Nxd4 complications are #60. [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] | b26 alt: Review's record fan reads Nbd2 as tied with Qe2 on the same board; same idea (Qe2 is the engine's move)."
   },
   "130": {
    "ply": null,

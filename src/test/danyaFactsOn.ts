@@ -3,7 +3,7 @@
 // `san` read on `fen` as the benchmark reads it — the board before and after,
 // the pass board, the weighed candidates and the inner boards of the top
 // tries — in both registers. Used by the gold-fires gate.
-import { setMirrorKey, type MirrorKeyEntry } from '../services/mirrorKey';
+import { setMirrorKey, setMirrorBoard, type MirrorKeyEntry } from '../services/mirrorKey';
 import { existsSync, readFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { linesOf, moverCost, evalOf, type EngineRead } from './replayGame';
@@ -241,6 +241,8 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
   clockOf(fen, san, opts.video);
   const history = opts.history ?? (opts.video ? HISTORY.get(`${opts.video}|${key(fen)}|${san}`) ?? [] : []);
   const out: ThoughtFact[] = [];
+  // The key's board (`setMirrorBoard`): the lesson composes this move on its own boards.
+  setMirrorBoard({ fenBefore: fen, fenAfter });
   for (const reg of ['live', 'review'] as const) {
     const w = writerFor(reg === 'live' ? 'lesson' : 'review');
     const shown = { register: reg, namesPlayedMove: true, poolDepth: true, theory: true, story: true, namesOpening: true,
@@ -262,6 +264,7 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
       try { const t = composeThought(reg_, reg === 'live' ? 'lesson' : 'review', voice, NOT_LED, null, moveSquaresOf(fen, san)); opts.spoken[reg].push(...t.kept); opts.held?.[reg].push(...t.held); if (process.env.DANYA_HELD) for (const h of t.held) console.log('HELD', reg, h.why, h.fact.computer, '|', h.fact.text.slice(0, 90)); } catch { /* nothing kept */ }
     }
   }
+  setMirrorBoard(null);
   if (opts.video) out.push(...arcFacts(opts.video, fen, san, student));
   // WHAT REVIEW SAYS IS WHAT THE REVIEW WALK SAYS (coordinator 2026-12-10:
   // the check measures what Review actually speaks): the move run through the
@@ -294,7 +297,7 @@ function plyInput(ply: number, fen: string, san: string, first: boolean, video: 
   const top = before[0];
   const evalBefore = top ? evalOf(top) : null;
   const evalAfter = after[0] ? evalOf(after[0]) : null;
-  const weigh = candidates(fen, san) ?? (!inBook && before.length >= 2 ? linesOf(before).map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) : undefined);
+  const weigh = candidates(fen, san) ?? (before.length >= 2 ? linesOf(before).map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) : undefined);
   // The grade the record carries (`gameAnalysisService` through the one classifier).
   const q = evalBefore !== null && evalAfter !== null
     ? classifyMove({ wasBest: top?.pv?.[0] === uci, cpLoss: Math.max(0, mover === 'w' ? evalBefore - evalAfter : evalAfter - evalBefore), missedMate: null, allowedMate: null, evalBefore, evalAfter, isWhiteMove: mover === 'w' })
@@ -390,7 +393,11 @@ function reviewWalkOn(fen: string, san: string, student: 'w' | 'b', fenAfter: st
     if (!WALKS.has(id)) WALKS.set(id, walk(game[0].fen, game.map((p) => p.san), student, video));
     return WALKS.get(id)!.get(key(fenAfter)) ?? { said: [], held: [] };
   }
-  return walk(fen, [san], student, video).get(key(fenAfter)) ?? { said: [], held: [] };
+  // A board off the game (a board inside his line): the record's next move is the engine's reply, so
+  // the move's record reads the other side's choices on the board after it (`storedIntentReads`'s
+  // next fan), as a game move's does — with one move walked, the tries there were never read.
+  const reply = ((): string | null => { const u = READS!.get(key(fenAfter))?.[0]?.pv?.[0]; if (!u) return null; try { return new Chess(fenAfter).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san; } catch { return null; } })();
+  return walk(fen, reply ? [san, reply] : [san], student, video).get(key(fenAfter)) ?? { said: [], held: [] };
 }
 
 /** What the composers actually SAY on this board: the facts the lesson (live)

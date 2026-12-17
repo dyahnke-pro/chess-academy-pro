@@ -405,7 +405,7 @@ export interface SacrificeVerdict {
 export function renderSacrificeVerdict(v: SacrificeVerdict): string {
   if (v.judged === 'mates') return `${v.cand} is a sound sacrifice — it forces mate in ${v.mateIn ?? ''}.`;
   if (v.judged === 'sound') return `${v.cand} is sound — you give up ${v.give}, but the compensation is real${v.after ? `: after the best defence ${v.after}` : ''}.`;
-  if (v.judged === 'speculative') return `${v.cand} is speculative — after the best defence the attack doesn't quite cover ${v.give}${v.bestSan ? `. ${openSentence(v.bestSan)} keeps it simpler` : ''}.`;
+  if (v.judged === 'speculative') return `${v.cand} is speculative — after the best defence the attack doesn't quite cover ${v.give}${v.bestSan ? `. The engine prefers ${v.bestSan}` : ''}.`;
   return `${v.cand} is unsound — the attack doesn't work: after the best defence you're just down ${v.give}${v.after ? ` (${v.after})` : ''}${v.bestSan ? `. Play ${v.bestSan} instead` : ''}.`;
 }
 
@@ -430,6 +430,9 @@ export interface AllowedData {
   /** The line ends in a mark that already says mate ("#"). */
   saysMate: boolean;
   trusted: boolean;
+  /** REQUIRED: the method of a mating line its moves show (`mateMethod`), or
+   *  null — the queen and rook taking turns to check, the ladder. */
+  method: 'ladder' | null;
 }
 
 /** The move's predicate: ONE sentence with the move as its subject — the
@@ -439,7 +442,11 @@ export interface AllowedData {
 export function renderAllowedClause(a: AllowedData): string | null {
   if (a.sans.length === 0) return null;
   if (!a.trusted) return /x|\+|#/.test(a.sans[0]) ? `lets ${a.whom} play ${a.sans[0]}` : null;
-  if (a.mate) return `walks into mate: ${a.lineWords}${a.saysMate ? '' : ", and it's mate"}`;
+  if (a.mate) {
+    const mine = a.whom === 'you' ? 'your' : 'their';
+    const how = a.method === 'ladder' ? `, with ${mine} queen and rook taking turns to check: the ladder mate, each check taking another line from the king` : '';
+    return `walks into mate: ${a.lineWords}${a.saysMate ? '' : ", and it's mate"}${how}`;
+  }
   return a.won ? `lets ${a.whom} play ${a.sans[0]}, winning ${a.won}` : null;
 }
 
@@ -682,7 +689,7 @@ export function renderDeflection(t: {
     if (t.mine) {
       return rotateStem([
         `Your move threatens ${t.move}: if their ${D} takes back, the ${T} on ${t.square} loses its guard, and ${t.follow} comes next.`,
-        `Next you threaten ${t.move}, pulling their ${D} off ${t.square}. That leaves the ${T} there for ${t.follow}.`,
+        `Next you threaten ${t.move}, pulling their ${D} on ${t.from} away from guarding ${t.square}. That leaves the ${T} there for ${t.follow}.`,
       ], t.stem);
     }
     return rotateStem([
@@ -698,12 +705,12 @@ export function renderDeflection(t: {
       ], t.stem);
     }
     return rotateStem([
-      `${t.move} pulls their ${D} off ${t.square}: once it takes back, the ${T} there has lost its guard, and ${t.follow} follows. Every answer loses material.`,
+      `${t.move} pulls their ${D} on ${t.from} away from guarding ${t.square}: once it takes back, the ${T} there has lost its guard, and ${t.follow} follows. Every answer loses material.`,
       `Their ${D} on ${t.from} guards the ${T} on ${t.square}. ${t.move} drags it away, and ${t.follow} follows. Every answer loses material.`,
     ], t.stem);
   }
   return rotateStem([
-    `Their ${t.move} pulls your ${D} off ${t.square}: if it takes back, your ${T} there loses its guard, and ${t.follow} follows. Every answer loses material.`,
+    `Their ${t.move} pulls your ${D} on ${t.from} away from guarding ${t.square}: if it takes back, your ${T} there loses its guard, and ${t.follow} follows. Every answer loses material.`,
     `Your ${D} on ${t.from} is guarding the ${T} on ${t.square}. Their ${t.move} pulls it away, and ${t.follow} follows. Every answer loses material.`,
   ], t.stem);
 }
@@ -1270,9 +1277,9 @@ export function renderLineEnd(r: {
  *  chooses WHEN it is said, this chooses the words. `stem` rotates them. */
 export function renderConvertHabit(stem: number): string {
   return rotateStem([
-    'The habit for a won game: simplest wins. Take the material, bring every piece in, and let the flashy line go.',
-    'With this much in hand, do not hunt for the brilliancy. Look for the material-winning move first — mate comes on its own once everything is in.',
-    'Routine for positions like this: pick the move that wins something and keeps it simple. The spectacular try is where won games get thrown away.',
+    'The habit for a won game: look for the move that wins material first, and bring every piece in.',
+    'With this much in hand, look for the material-winning move first, then bring the rest of the pieces in.',
+    'Routine for positions like this: find the move that wins something first.',
   ], stem);
 }
 
@@ -2815,6 +2822,20 @@ export function renderLineCompare(w: { played: string; best: string; moves: read
   return `After ${w.moves.slice(0, 7).join(' ')}, ${w.who} ${verb} ${what}. ${w.best} keeps it.${why}`;
 }
 
+/** WHY A FROZEN PAWN CANNOT HELP ITSELF (`frozenTarget`): a man in front of
+ *  it, or a step forward that only drops it to the pawn on `by`. */
+export function renderFrozenStuck(stuck: { how: 'blocked' } | { how: 'covered'; by: string }, pieceOwn: string, key: number): string {
+  return stuck.how === 'blocked'
+    ? rotateStem([
+      'It cannot move, and no pawn can come to its aid.',
+      'It is frozen in place, and no pawn can step up to guard it.',
+    ], key)
+    : rotateStem([
+      `It cannot step forward without ${pieceOwn} pawn on ${stuck.by} taking it, and no pawn can come to its aid.`,
+      `A step forward only drops it to ${pieceOwn} pawn on ${stuck.by}, and no pawn can step up to guard it.`,
+    ], key);
+}
+
 /** THE TRADE THE BETTER MOVE AVOIDS (`choiceTurn.tradeCompare`): the move, the
  *  pieces that come off along its line, what that does to the attack, and the
  *  move that keeps them. `mine`: the mover is the student. */
@@ -2832,6 +2853,8 @@ export function renderMoveOrder(w: { played: string; first: string; cost: { move
   const raw = tradeWords(w.cost.lost, w.cost.took);
   if (!raw) return head;
   const what = raw.replace(/^the queen/, `${w.cost.whose} queen`);
+  // His "timing decides: the idea can be right and the execution wrong": said
+  // where the order has its price on the board.
   return `${head} Played right away, after ${w.cost.moves.slice(0, 6).join(' ')} ${w.cost.who} ${/\bfor\b/.test(what) ? 'give up' : 'lose'} ${what}.`;
 }
 
@@ -2952,14 +2975,14 @@ export function renderStandingColour(d: { tier: 'crushing' | 'driver' | 'pleasan
       return d.over ? `${lead} The game is as good as over.` : lead;
     }
     case 'driver': return `${S} are firmly in the driver's seat${d.attack ? ', with the attack still coming' : ''}.`;
-    case 'pleasant': return d.calm ? `${S} have a very pleasant position, and nothing of ${owns} is under fire.` : `${S} have a very pleasant position.`;
+    case 'pleasant': return d.calm ? `${S} are clearly better, and nothing of ${owns} is under fire.` : `${S} are clearly better.`;
     case 'edge': return `${S} have a solid position, a little better, and under no immediate duress.`;
   }
 }
 
 /** The move's grade. `subject` names the move ("Nc6", "Your move"), `owner`
  *  says whose pieces ("your" / "their"). */
-export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | 'castle' | 'odd' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean; turning?: { before: 'level' | 'better'; now: 'level' | 'slightly' | 'clearly' | 'decisive' } | null }, subject: string, owner: 'your' | 'their', key: string): string {
+export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | 'centre-grab' | 'castle' | 'odd' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean; turning?: { before: 'level' | 'better'; now: 'level' | 'slightly' | 'clearly' | 'decisive' } | null }, subject: string, owner: 'your' | 'their', key: string): string {
   const k = stemKeyOf(key);
   const piece = PIECE_WORD[v.piece] ?? 'piece';
   // WHERE THE GAME TURNED: the error that took a level (or better) board to a
@@ -2980,25 +3003,26 @@ export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest'
   }
   switch (v.grade) {
     case 'practical': return rotateStem([
-      `${subject} is a good practical move: the game stays where it was. The engine prefers ${v.bestSan}, ${v.costWords} better.`,
-      `${subject} is a sound practical choice, though the engine prefers ${v.bestSan} by ${v.costWords}.`,
+      `${subject} keeps the game where it was. The engine prefers ${v.bestSan}, ${v.costWords} better.`,
+      `${subject} holds the score, though the engine prefers ${v.bestSan} by ${v.costWords}.`,
     ], k);
     case 'hastens': return `${subject} makes it worse: ${v.bestSan} would have held out longer.`;
     case 'blunder': return `${subject} is a blunder: it gives away ${v.costWords}${v.bestSan ? `, where ${v.bestSan} held` : ''}.`;
     case 'mistake': return rotateStem([`${subject} is a mistake: it costs ${v.costWords}.`, `${subject} is a real mistake. It gives up ${v.costWords}.`], k);
     case 'inaccuracy': return rotateStem([`${subject} is a small inaccuracy: it gives up ${v.costWords}.`, `${subject} is a mild inaccuracy, ${v.costWords} worse than the best.`], k);
-    case 'simplest': return `${subject} is not the engine's first choice, but it is the simplest: the capture keeps the game won.`;
+    case 'simplest': return `${subject} is not the engine's first choice, but the capture keeps the game won.`;
     case 'better-recapture': return `Both ways of taking back on ${v.square} hold, but ${v.bestSan} was the slightly better recapture.`;
     case 'clear-best': {
       const next = v.runnerUp && v.gapWords ? ` The next best, ${v.runnerUp.san}, gives up ${v.gapWords}.` : '';
-      const what = v.nature === 'retreat' ? 'goes backwards' : v.nature === 'again' ? `moves ${owner} ${piece} again after the pawn kicked it` : v.nature === 'develop' ? `brings out ${owner} ${piece}` : v.nature === 'grab' ? 'takes the pawn' : v.nature === 'castle' ? 'castles, the natural move,' : null;
+      const what = v.nature === 'retreat' ? 'goes backwards' : v.nature === 'again' ? `moves ${owner} ${piece} again after the pawn kicked it` : v.nature === 'develop' ? `brings out ${owner} ${piece}` : v.nature === 'grab' ? 'takes the pawn' : v.nature === 'centre-grab' ? `takes ${owner === 'your' ? 'their' : 'your'} pawn on ${v.square ?? ''} and breaks up ${owner === 'your' ? 'their' : 'your'} pawn centre` : v.nature === 'castle' ? 'castles' : null;
       return what ? `${subject} ${what}, and it is clearly the best move here.${next}` : `${subject} is clearly the best move here.${next}`;
     }
     case 'good':
       if (v.nature === 'retreat') return rotateStem([`${subject} goes backwards, and it is still a good move. A retreat is not a bad move by itself.`, `${subject} retreats ${owner} ${piece}, and that is fine: backwards moves can be the best ones.`], k);
       if (v.nature === 'again') return `${subject} moves ${owner} ${piece} again after the pawn kicked it, and here that costs nothing: a lost move matters little when nothing can punish it.`;
-      if (v.nature === 'develop') return `${subject} brings out ${owner} ${piece}, and it is the natural, best move here.`;
-      if (v.nature === 'castle') return `Castling is the natural move here: ${subject} gets ${owner} king safe.`;
+      if (v.nature === 'develop') return `${subject} brings out ${owner} ${piece}, and it is the best move here.`;
+      if (v.nature === 'castle') return `${subject} castles and gets ${owner} king safe.`;
+      if (v.nature === 'centre-grab') return `${subject} takes ${owner === 'your' ? 'their' : 'your'} pawn on ${v.square ?? ''} and breaks up ${owner === 'your' ? 'their' : 'your'} two-pawn centre, and it costs nothing.`;
       if (v.nature === 'grab') return rotateStem([`${subject} takes the pawn, and the grab is sound: it costs nothing.`, `${subject} grabs a pawn, and it holds.`], k);
       if (v.nature === 'odd') return rotateStem([`${subject} may look odd, but nothing is wrong with it: it is as good as the engine's best here.`, `${subject} is a perfectly good move here, whatever it looks like: it costs nothing.`], k);
       return `${subject} is a good move.`;
@@ -3122,6 +3146,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'cannot-stop': return { ...p, move: own(p.move) };
     case 'ending-plan': return { ...p, king: ownN(p.king), rooks: p.rooks.map((r) => ({ ...r, move: own(r.move) })) };
     case 'clear-queening': return { ...p, move: own(p.move), promote: own(p.promote) };
+    case 'rook-road': return { ...p, push: own(p.push) };
     case 'practical-move': return { ...p, move: own(p.move), best: own(p.best), then: p.then ? { ...p.then, move: own(p.then.move) } : null };
     case 'best-retreat': return { ...p, move: own(p.move), next: ownN(p.next) };
     case 'recapture-choice': return { ...p, pawn: own(p.pawn), piece: own(p.piece) };
@@ -3225,7 +3250,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'plan-held':
       // The prepared break held back: a board fact (it was prepared, it is still there, another pawn moved), and
       // the habit it shows. No verdict on the choice: that is the engine's sentence, said beside it.
-      return `${Your} ${p.by} made ${p.held} possible, and ${mine ? 'you hold' : 'they hold'} it back: ${p.move} comes first. The break against ${their} pawn on ${p.hits} is still there for later. A move made with one plan in mind does not bind ${mine ? 'you' : 'them'} to it: the plan can change with the reply.`;
+      return `${Your} ${p.by} made ${p.held} possible, and ${mine ? 'you hold' : 'they hold'} it back: ${p.move} comes first. The break against ${their} pawn on ${p.hits} is still there for later.`;
     case 'pawn-freed':
       return `${Your} ${p.move} frees ${your} pawn on ${p.pawn}: ${orList(p.pushes)} can come now, and a push hits ${their} pawn on ${p.hits}.`;
     case 'base-choice': {
@@ -3315,14 +3340,16 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       }
       return `With the queens off, the plan is activity: ${andList(out)}.`;
     }
+    case 'rook-road':
+      return `${openSentence(your)} rook on ${p.rook} has a road into the game: after ${p.push} it comes to ${p.via} and swings to ${p.to}, where it hits ${their} ${PIECE[p.target.piece] ?? 'piece'} on ${p.target.square}.`;
     case 'clear-queening':
       return `${Your} ${PIECE[p.piece] ?? 'piece'} on ${p.square} stands on the queening square of ${your} pawn on ${p.pawn}: ${p.move} clears it, and the pawn comes through with ${p.promote}.`;
     case 'practical-move': {
       const w = (ds: StepDoes[]): string[] => ds.map((d) => stepDoesWords(d, your, their)).filter((x): x is string => !!x);
       const what = [...(w(p.does).length ? [`${p.move} ${andList(w(p.does))}`] : [p.move]), ...(p.then && w(p.then.does).length ? [`then ${p.then.move} ${andList(w(p.then.does))}`] : [])].join(', ');
-      if (p.costCp < 15) return `${openSentence(what)}: as good as the engine's ${p.best}.`;
+      if (p.costCp < 15) return `${openSentence(what)}: as good as the engine's ${p.best}${p.loosens ? `, and worth the small loosening in front of ${your} king on ${p.loosens}` : ''}.`;
       const price = p.costCp < 30 ? 'a little better' : 'about half a pawn better';
-      return `${openSentence(what)}: a fair plan. The engine prefers ${p.best}, ${price}.`;
+      return `${openSentence(what)}${p.loosens ? `, with a small loosening in front of ${your} king on ${p.loosens}` : ''}. The engine prefers ${p.best}, ${price}.`;
     }
     case 'keep-pressure':
       return mine
@@ -3356,6 +3383,15 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'target-shift':
       return `${openSentence(their)} ${p.move} ${p.sound ? 'is a sound move, but it ' : ''}changes the plan: ${their} pawn on ${p.pawn} has no pawn left that can guard it, so it is a new target${p.was.length ? `, next to ${andList(p.was)}` : ''}.${p.shieldsKing ? ` It is also the pawn in front of ${their} king on ${p.shieldsKing}.` : ''}`;
   }
+}
+
+/** THE PIECE THAT STOOD WAITING (`longBackers`): the capture a long-placed
+ *  bishop makes work, said on the capture. */
+export function renderLongBacker(l: { side: 'w' | 'b'; capture: string; square: string; bishop: string; placed: string; placedAt: number; at: number }, student: 'w' | 'b'): string {
+  const mine = l.side === student;
+  const dot = (san: string): string => `${l.side === 'b' ? '…' : ''}${san}`;
+  const moves = countWord(Math.round((l.at - l.placedAt) / 2));
+  return `${dot(l.capture)} works because of ${mine ? 'your' : 'their'} bishop on ${l.bishop}: it has stood there since ${dot(l.placed)}, ${moves} moves ago, and it covers ${l.square}.`;
 }
 
 // ── THE TACTIC IN A LINE (`lineTactics`, transcript gold 2026-12-06) ──────
@@ -3392,8 +3428,12 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const behind = s.behind ? s.behind : null;
       return `hits ${t[0]}, pinned to ${behind ? unitWords(behind, student) : 'what stands behind it'}: it cannot move without losing the ${behind ? STRIKE_PIECE[behind.piece] : 'piece behind it'}`;
     }
-    case 'discovered':
+    case 'discovered': {
+      // A discovery that comes with check: the king has to answer first, and
+      // the unit the uncovered piece hits falls (the line proves it, `wins`).
+      if (s.check && s.wins && s.wins.square === s.targets[0]?.square && s.targets[0]?.piece !== 'k') return `is a discovered attack: it gives check and uncovers ${s.uncovered ? unitWords(s.uncovered, student) : 'a piece'} onto ${t[0]}, so the ${STRIKE_PIECE[s.wins.piece]} on ${s.wins.square} falls`;
       return `uncovers ${s.uncovered ? unitWords(s.uncovered, student) : 'a piece'} onto ${t[0]}`;
+    }
     case 'greek-gift':
       return 'is the Greek gift: the bishop takes on h7 with check and the knight follows with check';
     case 'f7-shot':
@@ -3415,6 +3455,11 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
     case 'self-pin': {
       const pile = s.pileOn ? `, and ${s.seat === 'b' ? '…' : ''}${s.pileOn} piles on the pinned ${STRIKE_PIECE[s.targets[0].piece]}` : '';
       return `walks into a pin: ${unitWords(s.striker, student)} pins ${t[0]} to ${s.behind ? unitWords(s.behind, student) : 'what stands behind it'}${pile}`;
+    }
+    case 'decoy': {
+      const d = s.decoy;
+      const king = unitWords(s.targets[0], student).replace(/ on .*/, '');
+      return d ? `starts the trades that draw ${king} to ${s.targets[0].square}: after ${d.take}, ${d.check} comes with check, and that gains the move for ${d.promotes}` : `draws ${king} to ${s.targets[0].square}`;
     }
     case 'two-for-rook':
       return `gives up the rook, and the trades that follow win ${andList(s.targets.map((u) => `the ${STRIKE_PIECE[u.piece]}`))} for it: two pieces for a rook`;
@@ -3621,12 +3666,12 @@ export function renderWhyNot(d: WhyNotData): string {
       first = r.pinBlock
         ? `${d.name} pins ${opp} ${r.target} on ${r.targetSq} to ${opp} king, but that is no threat: the ${r.guard} on ${r.guardSq} guards it, and ${r.pinBlock} can step in to block the pin`
         : d.played
-        ? `${d.name} hits ${opp} ${r.target} on ${r.targetSq}, but it is guarded: the ${r.guard} on ${r.guardSq} covers it`
+        ? `${d.name} hits ${opp} ${r.target} on ${r.targetSq}, but it is guarded: the ${r.guard} on ${r.guardSq} covers it${r.forward.length ? `. ${opp === 'your' ? 'Your' : 'Their'} ${r.target} can also step to ${orList(r.forward)} and stay just as far up the board` : ''}`
         : `${d.name} lines up on ${opp} ${r.target} on ${r.targetSq}, but that is no threat: the ${r.guard} on ${r.guardSq} guards it`;
       break;
     case 'can-wait': {
       const hits = [`${opp} ${r.piece} on ${r.from}`, ...r.also.map((a) => `${opp} ${a.piece} on ${a.square}`)];
-      first = `${d.name} hits ${andList(hits)}, but ${r.reply} just steps back to ${r.to} and nothing is won: ${d.name} does not run away, so there is no need to rush it`;
+      first = `${d.name} hits ${andList(hits)}, but ${r.reply} just ${r.back ? 'steps back to' : 'moves on to'} ${r.to} and nothing is won: ${d.name} does not run away, so there is no need to rush it`;
       break;
     }
     case 'met': {
@@ -3713,6 +3758,14 @@ export function renderWhyNot(d: WhyNotData): string {
         `${d.name} gives up the ${r.square} square for good: no pawn of ${d.mine ? 'yours' : 'theirs'} can cover it again, and ${opp} ${r.by.piece} on ${r.by.square} can get there`,
         `After ${d.name}, no pawn of ${d.mine ? 'yours' : 'theirs'} can ever cover ${r.square} again, a hole for ${opp} ${r.by.piece} on ${r.by.square}`,
       ], d.stem);
+      // The other side of the ledger: the mover's pieces still cover the
+      // square, and a pawn behind it can step onto it later and fill it.
+      if (r.cover.length > 0 || r.fill) {
+        const covers = r.cover.length > 0 ? `${own} ${andList(r.cover.map((c) => `${c.piece} on ${c.square}`))} still ${r.cover.length === 1 ? 'covers' : 'cover'} ${r.square}, though` : '';
+        const fills = r.fill ? `${own} pawn on ${r.fill} can still step up to ${r.square} later to fill it${covers ? '' : ', though'}` : '';
+        const both = `${covers}${covers && fills ? ', and ' : ''}${fills}`;
+        first += `. ${both.charAt(0).toUpperCase()}${both.slice(1)}`;
+      }
       break;
     case 'hands-square':
       first = rotateStem([
@@ -3757,7 +3810,7 @@ export function renderWhyNot(d: WhyNotData): string {
       break;
     }
     case 'check-taken':
-      first = rotateStem([`${d.name} looks dangerous, but ${r.taker} just takes the ${r.piece}`, `${d.name} is a check at the king, yet ${r.taker} simply removes the ${r.piece}`], d.stem);
+      first = rotateStem([`${d.name} is a check, but ${r.taker} just takes the ${r.piece}`, `${d.name} is a check at the king, yet ${r.taker} simply removes the ${r.piece}`], d.stem);
       break;
     case 'king-steps':
       first = `${d.name} uncovers a check, but ${r.reply} steps the king out${r.hits ? `, and the king hits ${own} ${r.hits.piece} on ${r.hits.square}` : ''}`;
@@ -4030,6 +4083,13 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${Sub} adds ${x.attackers === 2 ? 'a second' : x.attackers === 3 ? 'a third' : 'another'} attacker on ${other} ${P(x.target.piece)} on ${x.target.square}. Now it is hit as often as it is guarded, so no guard can leave it.`;
     case 'twoThreats':
       return `${Sub} makes two threats at once: ${x.threats[0]} and ${x.threats[1]}. One move cannot meet both.`;
+    case 'savesLeavesTwo': {
+      const same = x.loose.every((l) => l.piece === x.loose[0].piece);
+      const theirs = same
+        ? `${other} ${P(x.loose[0].piece)}s on ${andList(x.loose.map((l) => l.square))}`
+        : andList(x.loose.map((l) => `${other} ${P(l.piece)} on ${l.square}`));
+      return `${Sub} takes ${own} ${P(x.piece)} off ${x.from}, where it hung, and ${theirs} still hang. They cannot save them all.`;
+    }
     case 'kickSafe': {
       const k = x.kicks[0];
       return `On ${x.square} ${own} ${P(x.piece)} is safe from ${k.san}: ${own} pawn on ${k.cover} covers ${k.to}.`;
@@ -4089,6 +4149,9 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
 // 2026-12-06). Relation `try`: always "if …" / "after …", the path from the
 // board on screen. ─────────────
 
+/** A try this far below the engine's best (cp) that drives their piece to a
+ *  better square is said to help them. */
+const TRY_HELPS_CP = 40;
 const TRY_PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 function tryUnit(u: TryUnit, student: 'w' | 'b'): string {
   return `${u.color === student ? 'your' : 'their'} ${TRY_PIECE[u.piece]} on ${u.square}`;
@@ -4107,6 +4170,16 @@ function tryStanding(cp: number | null, mate: number | null, student: 'w' | 'b')
   return `and ${who} stay winning`;
 }
 
+/** Where a mistake leaves the game, from the student's seat (White's cp). */
+function tryStandingAfter(cp: number | null, mate: number | null, student: 'w' | 'b'): string {
+  if (mate !== null) return (mate > 0) === (student === 'w') ? 'After it, you have a forced mate.' : 'After it, they have a forced mate.';
+  if (cp === null) return '';
+  const mine = student === 'w' ? cp : -cp;
+  if (Math.abs(mine) < 40) return 'After it, the game is about level.';
+  const who = mine > 0 ? 'you are' : 'they are';
+  return `After it, ${who} ${Math.abs(mine) < 120 ? 'a little better' : Math.abs(mine) < 300 ? 'clearly better' : 'winning'}.`;
+}
+
 /** The verdict clause ("…h6 is about as good as …Qc7, and the game stays level."). */
 function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
   if (t.claim.kind !== 'verdict') return null;
@@ -4115,7 +4188,7 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
   switch (t.claim.band) {
     case 'best': return t.claim.tiedWith
       ? `${t.name} is one of the engine's top moves here, with ${t.claim.tiedWith} just as good${tail}.`
-      : `${t.name} is the engine's own choice here${tail}.`;
+      : `${t.name} is the engine's own choice here${t.claim.develops ? `: it develops ${tryUnit(t.claim.develops, student).replace(/ on [a-h][1-8]$/, '')} to ${t.claim.develops.square}` : ''}${tail}.`;
     case 'close': return `${t.name} is about as good as ${t.bestName}${tail}.`;
     case 'playable': return `${t.name} is playable, a little below ${t.bestName}${tail}.`;
     case 'viable': return `${t.name} is a viable alternative to ${t.bestName}: a little less${tail}.`;
@@ -4127,7 +4200,10 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
       const c = t.costCp;
       const price = c >= 900 ? `${t.name} loses by force` : c >= 250 ? `the engine rates ${t.name} far worse` : `the engine rates ${t.name} ${c < 75 ? 'about half a pawn' : c < 125 ? 'about a pawn' : c < 175 ? 'about a pawn and a half' : 'about two pawns'} worse`;
       const why = t.claim.reply ? ` The answer is ${t.claim.reply}, and ${price}.` : '';
-      return `${t.name} is a real mistake: the engine prefers ${t.bestName}.${why}`;
+      // WHERE THE MISTAKE LEAVES THE GAME (Danya v4 …c5 c4: "still miserable"):
+      // the standing after it, said as it is, never "stay".
+      const after = tryStandingAfter(t.claim.cp, t.claim.mate, student);
+      return `${t.name} is a real mistake: the engine prefers ${t.bestName}.${why}${after ? ` ${after}` : ''}`;
     }
   }
   return null;
@@ -4137,6 +4213,13 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
 /** A read this far below level (mover's cp) leaves the mover clearly worse: material the mover wins in it is not the result. */
 const LOSING_LINE_CP = 120;
 /** The win of a try line, worded (the `wins` claim; the offside queen is added by the caller). */
+/** Pieces counted in words: "two knights", "a rook and a bishop". */
+function piecesWords(ps: readonly string[]): string {
+  const NUM = ['', 'a', 'two', 'three', 'four'];
+  const order = ['q', 'r', 'b', 'n'];
+  const parts = order.filter((p) => ps.includes(p)).map((p) => { const k = ps.filter((x) => x === p).length; return k === 1 ? `a ${TRY_PIECE[p]}` : `${NUM[k] ?? k} ${TRY_PIECE[p]}s`; });
+  return andList(parts);
+}
 function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student: 'w' | 'b', line: string, stem: number): string {
       const who = tryWho(c.gainer, student);
       const what = tryUnit(c.unit, student);
@@ -4164,9 +4247,20 @@ function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student
         return `If ${line}, ${who} win ${what}, but the line is not over: the engine has ${other} ${c.moverCp <= -300 ? 'winning' : 'clearly better'} after ${t.name}, and prefers ${t.bestName}.`;
       }
       const up = c.net === 1 ? 'a pawn' : `${c.net} pawns' worth`;
-      if (!c.named) return `If ${line}, ${who} come out ${up} up.${verdict}`;
-      if (c.net < worth) return `If ${line}, ${who} win ${what} and come out ${up} up.${verdict}`;
-      return `${rotateStem([`If ${line}, ${who} win ${what}.`, `${line} wins ${what} for ${c.gainer === student ? 'you' : 'them'}.`], stem)}${verdict}`;
+      // Two minors against a rook: the count is not the whole story (his "six
+      // against five"); the phase says which way it usually goes.
+      const imb = c.imbalance;
+      const minorsWho = imb ? tryWho(imb.minorsTo, student) : '';
+      const rookWho = imb ? tryWho(imb.minorsTo === 'w' ? 'b' : 'w', student) : '';
+      const imbalanceWords = !imb ? ''
+        : imb.phase === 'middlegame'
+          ? ` That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so ${minorsWho} stand better than a point says. Trade down to an ending, though, and the rook often catches up, picking off pawns.`
+          : ` That is two minor pieces for a rook, and with little else left a rook often holds its own or better, picking off pawns: ${rookWho} have more play than the count says.`;
+      if (!c.named) return `If ${line}, ${who} come out ${up} up.${imbalanceWords}${verdict}`;
+      // What was paid for it, in pieces ("for two knights"), when the line took any.
+      const paid = c.paid.length > 0 ? ` for ${piecesWords(c.paid)}` : '';
+      if (c.net < worth) return `If ${line}, ${who} win ${what}${paid} and come out ${up} up.${imbalanceWords}${verdict}`;
+      return `${rotateStem([`If ${line}, ${who} win ${what}.`, `${line} wins ${what} for ${c.gainer === student ? 'you' : 'them'}.`], stem)}${imbalanceWords}${verdict}`;
     }
 
 export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): string {
@@ -4200,7 +4294,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const targets = c.targets.map((u) => `${u.square}`).join(' and ');
       const owner = c.targets[0].color === student ? 'your' : 'their';
       const first = t.path.length > 1 ? `If ${t.path.slice(0, -1).join(' ')}, ${c.by} hits ${owner} units on ${targets} at once` : `${c.by} would hit ${owner} units on ${targets} at once`;
-      return c.guard ? `${first}. ${c.guard} guards both.` : `${first}.`;
+      // THE FORK TRICK, named as the pattern to look for next time.
+      const trick = c.trick && !c.guard
+        ? ` That is the fork trick to look for: when one push of ${owner === 'their' ? 'your' : 'their'} pawn would hit both ${owner} ${TRY_PIECE[c.trick.other.piece]} on ${c.trick.other.square} and the ${c.trick.square} square, a capture on ${c.trick.square} can be met by that fork.`
+        : '';
+      return c.guard ? `${first}. ${c.guard} guards both.` : `${first}.${trick}`;
     }
     case 'unpin': return c.threat
       ? `${t.name} takes the ${TRY_PIECE[t.piece]} off the line, so ${c.threat} would no longer pin ${tryUnit(c.pinned, student)}.`
@@ -4215,6 +4313,14 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'route': {
       const what = [c.hits.length ? `hits ${andList(c.hits.map((h) => tryUnit(h, student)))}` : '', c.atKing ? `stands next to ${t.mover === student ? 'their' : 'your'} king's file` : '', c.eyes.length ? `eyes ${andList(c.eyes)}, ${c.eyes.length > 1 ? 'holes' : 'a hole'} no pawn can cover` : ''].filter(Boolean).join(' and ');
       const free = c.frees ? ` Moving it also frees ${tryUnit(c.frees, student)}.` : '';
+      // THE TRY DROVE IT THERE: a pawn kick whose answer lands the piece on a
+      // better-placed square; said as help when the engine rates the try a
+      // real step below its best.
+      if (c.driven && t.path.length === 2) {
+        const whose = t.mover === student ? 'their' : 'your';
+        const helps = t.costCp >= TRY_HELPS_CP ? ` helps ${t.mover === student ? 'them' : 'you'}: it` : '';
+        return `${t.name}${helps} drives ${whose} ${TRY_PIECE[c.piece]} to ${c.to}, where it ${what}.${free}`;
+      }
       return `${lead}, the ${TRY_PIECE[c.piece]} is on ${c.to}, where it ${what}.${free}`;
     }
     case 'hits': {
@@ -4277,10 +4383,24 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     ], stem);
     case 'open-file': return `${t.name} puts the rook on the ${c.open ? 'open' : 'half-open'} ${c.file}-file.`;
     case 'break-reply': return `If ${t.name}, ${c.reply} strikes in the centre and hits ${tryUnit(c.target, student)}.`;
+    case 'lets-escape': return `If ${t.name}, ${tryUnit(c.unit, student)} gets away with ${c.reply}. ${c.best} takes it first.`;
+    case 'hit-escapes':
+      return `If ${t.name} hits ${tryUnit(c.unit, student)}, it has no safe square, but ${c.line.join(' ')} gets it out.`;
+    case 'trades-poor': {
+      const own = t.mover === student ? 'your' : 'their';
+      const where = c.squares.length === 0 ? 'with no safe square at all' : `with only ${andList([...c.squares])} to go to`;
+      return `${t.name} trades ${own} ${TRY_PIECE[c.by]} for ${tryUnit(c.taken, student)}, a piece ${where}: it rids ${t.mover === student ? 'them' : 'you'} of a piece doing little.`;
+    }
+    case 'rooks-double': {
+      const whose = t.mover === student ? 'their' : 'your';
+      return `If ${t.name} ${c.reply}, ${whose} other rook can join on ${c.join}: two rooks on the ${c.open ? 'open' : 'half-open'} ${c.file}-file.`;
+    }
+    case 'leaves-taken': return `If ${t.name}, ${c.reply} takes ${tryUnit(c.unit, student)}. ${c.best} moves it away first.`;
     case 'safe-grab': {
       const pg = c.pinnedGuard;
       const why = pg ? ` ${openSentence(tryUnit(pg.guard, student))} guards ${c.unit.square} but is pinned to ${pg.guard.color === student ? 'your' : 'their'} king by ${tryUnit(pg.pinner, student)}, so it cannot take.` : '';
-      return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.${why}`;
+      const small = c.smallEdge ? ` In the middlegame one pawn counts for little: after it the engine has ${t.mover === student ? 'you' : 'them'} only a little better.` : '';
+      return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.${why}${small}`;
     }
     case 'level-ending': return `${lead}, the queens are off and the engine has the ending about level.`;
     case 'pinned-pressure': {
@@ -4506,7 +4626,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const up = c.lead === 1 ? 'a pawn' : `${c.lead} pawns' worth`;
       const who = c.side === student ? 'you are' : 'they are';
       const tail = c.side !== t.mover ? ` ${t.name} wins nothing back.` : '';
-      return `After ${line}, every capture has been answered, and ${who} still ${up} up, exactly as before.${tail}`;
+      const opened = c.opens ? ` And ${c.opens.san} opens the ${c.opens.file}-file onto ${c.side === student ? 'their' : 'your'} pawn on ${c.opens.target}.` : '';
+      return `After ${line}, every capture has been answered, and ${who} still ${up} up, exactly as before.${tail}${opened}`;
     }
     case 'backs-hole': {
       const mine = t.mover === student;
@@ -4547,6 +4668,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const nm = TRY_PIECE[c.unit.piece];
       const n = (k: number): string => (k === 0 ? 'no square' : k === 1 ? 'one square' : `${k} squares`);
       return `${t.name} puts the ${nm} on ${c.to}, a passive post: from there it can step to ${n(c.after)}, against ${c.before} from ${c.unit.square}.`;
+    }
+    case 'guard-gone': {
+      const mine = t.mover === student;
+      return `${t.name} takes the last pawn guard off ${tryUnit(c.unit, student)}, and no pawn of ${mine ? 'yours' : 'theirs'} can ever cover ${c.square} again: a weakness for good.`;
     }
     case 'harmless-hole': return rotateStem([
       `${t.name} gives up ${c.hole} for good, and ${tryUnit(c.by, student)} can land there, but that does not matter here: the engine plays it anyway, and ${tryWho(t.mover, student)} stay winning.`,
@@ -4790,10 +4915,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
   switch (m.kind) {
     case 'ahead-check': {
       const check = m.loose.length === 0
-        ? 'Nothing of yours is loose right now, so the simple, sound move is enough.'
-        : `Your ${andList(m.loose.map(habitUnitWords))} ${m.loose.length === 1 ? 'is' : 'are'} loose, so deal with that before anything sharp.`;
-      if (m.when === 'luft') return `With ${san} your king has its breathing square, and you are ${m.leadWords} up: this is when players relax. Before you do, ask what is loose and what they threaten. ${check}`;
-      return `${rotateStem(['You are', 'You\'re now', 'You sit'], stemKeyOf(key))} ${m.leadWords} up. The moves right after winning material are where most players slip, so before you relax, ask what is loose and what they threaten. ${check} With a lead like this you need sound moves, not brilliant calculation.`;
+        ? 'Nothing of yours is loose right now.'
+        : `Your ${andList(m.loose.map(habitUnitWords))} ${m.loose.length === 1 ? 'is' : 'are'} loose: deal with that first.`;
+      if (m.when === 'luft') return `With ${san} your king has its breathing square, and you are ${m.leadWords} up. Ask what is loose and what they threaten. ${check}`;
+      return `${rotateStem(['You are', 'You\'re now', 'You sit'], stemKeyOf(key))} ${m.leadWords} up. Ask what is loose and what they threaten. ${check}`;
     }
     case 'fork-scan': {
       if (m.forks.length === 0) return `Before grabbing with ${m.grab}, scan for forks: after it, no knight of theirs can land on a square that hits two of your pieces, so the grab is safe.`;
@@ -4851,21 +4976,21 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES];
       const where = m.rim ? `on the rim on ${m.square}, under attack` : `under attack on ${m.square}`;
       const engine = m.best ? 'and the engine rates it best' : 'and the engine rates it about level with the best';
-      return `${san} wins a pawn, ${engine}, but your ${piece} stands ${where} and the play gets sharp. ${m.alt} keeps it simple for ${m.gapCp < 15 ? 'almost nothing' : habitCpWords(m.gapCp)} less — in a fast game, one pawn is not always worth the complications.`;
+      return `${san} wins a pawn, ${engine}, but your ${piece} stands ${where}. ${m.alt} gives up ${m.gapCp < 15 ? 'almost nothing' : habitCpWords(m.gapCp)} next to it.`;
     }
     case 'plain-move': {
       const flash = m.how === 'check' ? `the check ${m.flashy}` : `the sacrifice ${m.flashy}`;
       return rotateStem([
-        `${san} is the plain move, and it does the job: ${flash} looks more spectacular, but the engine rates it ${habitCpWords(m.gapCp)} worse. When you are winning, the simple move is enough.`,
-        `No need for fireworks: ${flash} would give up ${habitCpWords(m.gapCp)} next to ${san}. A plain move that gets the job done beats a spectacular one.`,
+        `${san} does the job: the engine rates ${flash} ${habitCpWords(m.gapCp)} worse.`,
+        `${flash[0].toUpperCase()}${flash.slice(1)} would give up ${habitCpWords(m.gapCp)} next to ${san}.`,
       ], stemKeyOf(key));
     }
     case 'looks-scary': {
       const who = andList(m.attackers.map(habitUnitWords));
       const verdict = m.winning ? 'the engine still has you winning' : 'the engine still has you clearly better';
       return rotateStem([
-        `Your king on ${m.king} looks under fire: their ${who} all bear on the squares around it. Judge the danger by the concrete threats, not by how it looks — ${verdict}.`,
-        `Their ${who} gather around your king on ${m.king}, and it looks scary. Count the real threats before you panic: ${verdict}.`,
+        `Their ${who} all bear on the squares around your king on ${m.king}. Count the concrete threats: ${verdict}.`,
+        `Their ${who} gather around your king on ${m.king}. Count the real threats: ${verdict}.`,
       ], stemKeyOf(key));
     }
     case 'not-the-recapture':
@@ -4874,7 +4999,9 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         `${m.took} invites ${m.recapture}, but before you take back on ${m.square}, see what else is on offer: ${m.best} wins their ${habitUnitWords(m.wins)}, which is worth more.`,
       ], stemKeyOf(key));
     case 'win-most':
-      return `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
+      return m.bestWins && m.nextWins
+        ? `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} nets ${m.bestWins}, ${m.next} only ${m.nextWins}.`
+        : `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
     case 'two-jobs': {
       const job = (j: HabitJob): string => j.job === 'blocks-check' ? 'blocks the check'
         : j.job === 'defends' ? `guards ${yours(m.mine)} ${habitUnitWords(j.unit)}`
@@ -4897,13 +5024,28 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `You stepped off the main road with ${m.yours} (${m.yourPct === 0 ? 'no master game here plays it' : `only ${m.yourPct}% of master games`}), but ${san} is the sharpest answer, the engine's first choice. Dodging the main line does not always dodge the theory.`;
     case 'rim-for-centre':
       return `${san} leaves your ${habitUnitWords(m.rim)} for them to take, but it backs your ${andList(m.guards.map(habitUnitWords))}. A pawn on the rim is a fair price for holding the centre.`;
+    case 'hypermodern':
+      return `${san} is a hypermodern start: let them build the centre with their pawn on ${andList(m.pawns)}, then strike at it from a distance — your bishop from ${m.bishop}, and a pawn break later.`;
+    case 'prophylaxis':
+      return `${san} takes ${m.square} away from their ${habitUnitWords(m.piece)}: after ${m.plan}, ${m.reply} was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.`;
+    case 'looks-impossible':
+      return `${san} seems to drop your ${habitUnitWords(m.piece)} to ${m.take}, yet ${m.take} runs into ${m.refute}. Look twice at a move that seems impossible: the plain capture is often the trap.`;
     case 'think-budget':
-      if (m.band === 'won-many') return `You are well ahead, and ${andList(m.moves)} all keep it: pick the safest, simplest one rather than calculating the sharpest.`;
-      if (m.band === 'complex') return `${andList(m.moves)} all score about the same, but ${countWord(m.captures ?? 0)} captures are on the board for the two sides: a complicated position, worth a long think before you commit.`;
+      if (m.band === 'won-many') return `You are well ahead, and ${andList(m.moves)} all keep it.`;
+      if (m.band === 'captures') return `${openSentence(countWord(m.captures ?? 0))} captures are on the board for the two sides: go through each one for its tactics before you choose. ${m.moves[0]} is one that works.`;
+      if (m.band === 'complex') return `${andList(m.moves)} all score about the same, but ${countWord(m.captures ?? 0)} captures are on the board for the two sides.`;
       return `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
     case 'clock': return renderClockRead(m.read);
     case 'grab-lets-attack':
       return `Their ${m.played} takes a pawn, but the engine prefers ${m.best}${m.gapCp >= 500 ? ', by a wide margin' : ` by ${habitCpWords(m.gapCp)}`}: your reply ${m.reply} ${m.mate ? 'is mate' : 'comes with check, so your attack moves first'}. A pawn is not worth a move when the king is under fire.`;
+    case 'opening-recap': {
+      const past = m.stops.filter((x) => !x.now).map((x) => `${x.san} took ${x.stops} away`);
+      const now = m.stops.find((x) => x.now);
+      const next = m.guard
+        ? ` Next, your pawn on ${m.guard.pawn} wants a pawn guard: ${m.guard.blocker ? `once your ${PIECE_NAMES[m.guard.blocker.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${m.guard.blocker.square} moves, ` : ''}${m.guard.move} secures it.`
+        : '';
+      return `With development done, look back at the opening: ${andList(past)}${now ? `, and ${san} takes ${now.stops} away now` : ''}. Quiet moves that take their ideas away are a plan too.${next}`;
+    }
     case 'development-done': {
       const head = 'Your development is done: every minor piece is out and your king is castled.';
       if (!m.brk) return `${head} From here each move should serve a plan, not development.`;
@@ -4918,7 +5060,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'colour-gone':
       return `${san} hits their pawn on ${m.pawn}, and their ${m.colour}-squared bishop is gone: the engine's defence, ${m.push}, leaves ${andList(m.holes)} with no pawn and no bishop of theirs to cover ${m.holes.length === 1 ? 'it' : 'them'}, and your ${m.colour}-squared bishop has no rival there.`;
     case 'punish-many':
-      return `Their ${san} can be punished in more than one way: ${andList(m.answers)} ${m.answers.length === 2 ? 'both' : 'all'} leave you a pawn or more ahead by the engine's count. ${m.answers[0]} is the strongest; choose the one you can calculate to the end.`;
+      return `Their ${san} can be punished in more than one way: ${andList(m.answers)} ${m.answers.length === 2 ? 'both' : 'all'} leave you a pawn or more ahead by the engine's count. ${m.answers[0]} is the strongest.`;
     case 'push-fails-mate':
       return `After ${san}, their ${m.push} hits your ${habitUnitWords(m.hits)}, but it fails: ${m.take} takes their ${habitUnitWords(m.took)} and threatens mate on ${m.mateOn}. The engine rates ${m.push} ${habitCpWords(m.costCp)} worse than ${m.best}.`;
     case 'liquidation':
@@ -4928,10 +5070,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'missed-lift':
       return `${m.mine ? 'Your' : 'Their'} ${san} passes over an attacking idea: ${m.best}. From ${m.from} the rook can lift to ${m.via} and swing across to ${m.to}, where it gives check to ${m.mine ? 'their' : 'your'} king on ${m.king}. The engine rates ${m.best} ${habitCpWords(m.costCp)} better.`;
     case 'break-too-soon':
-      return `${m.mine ? 'Your' : 'Their'} ${san} is the right break at the wrong moment: it does hit ${m.mine ? 'their' : 'your'} pawn on ${m.target}, but the engine plays ${andList(m.first)} first and only then the same push. Played at once it costs ${habitCpWords(m.costCp)}. A good idea still has to be timed.`;
+      return `${m.mine ? 'Your' : 'Their'} ${san} is the right break at the wrong moment: it does hit ${m.mine ? 'their' : 'your'} pawn on ${m.target}, but the engine plays ${andList(m.first)} first and only then the same push. Played at once it costs ${habitCpWords(m.costCp)}.`;
     case 'attacker-traded': {
       const piece = PIECE_NAMES[m.piece] ?? 'piece';
-      return `Their ${m.played} lets you trade off an attacker: after ${m.line.join(' ')} their ${piece} from ${m.from} is gone, and from there it was aimed at ${m.aim}, next to your king on ${m.king}. Each attacker traded makes the defence easier.`;
+      return `Their ${m.played} lets you trade off an attacker: after ${m.line.join(' ')} their ${piece} from ${m.from} is gone, and from there it was aimed at ${m.aim}, next to your king on ${m.king}.`;
     }
     case 'hurry-shield': {
       const nm = (u: { piece: string }): string => PIECE_NAMES[u.piece] ?? 'piece';
@@ -4939,7 +5081,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     }
     case 'won-not-simple': {
       const who = m.mine ? 'you' : 'they';
-      return `The engine calls this won for ${m.mine ? 'you' : 'them'}, but only ${m.only} keeps it there: after ${m.next} ${who} would be ${habitCpWords(m.bestCp - m.nextCp)} worse off and no longer clearly winning. Practically it is far from simple.`;
+      return `The engine calls this won for ${m.mine ? 'you' : 'them'}, but only ${m.only} keeps it there: after ${m.next} ${who} would be ${habitCpWords(m.bestCp - m.nextCp)} worse off and no longer clearly winning.`;
     }
     case 'dynamic':
       return `The position is dynamic: ${countWord(m.contacts.length)} captures are on the board for the two sides, so what was true a move ago can change with every move. Re-check the threats each turn.`;
@@ -4962,7 +5104,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'toothless':
       return `${san} is no blunder — it gives up only ${habitCpWords(m.costCp)} — but it is a stock move with no bite, and the small edge they had is gone. ${m.best} was the move with a point.`;
     case 'quiet':
-      return 'This is a quiet position: no capture wins anything for either side, so the game is about plans and where the pieces stand. Learn to play boards like this — the sharp ones build on them.';
+      return 'This is a quiet position: no capture wins anything for either side, so the game is about plans and where the pieces stand.';
     case 'squeeze':
       return `Put yourself in their shoes after ${san}: only ${m.only} keeps their score, and the next best, ${m.next}, gives up ${habitCpWords(m.gapCp)}. Patient play like this is not lame — it leaves them almost no good moves.`;
     case 'centre-piece':
@@ -5037,10 +5179,16 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
           : ` The same goes for your ${habitUnitWords(x.unit)}.`;
       }).join('');
       const gave = m.gaveUp ? ' even with one guard fewer after your move' : '';
-      return rotateStem([
+      // One move ahead: still check what they can hit next.
+      const ahead = m.next.length === 0 ? ''
+        : m.next.length === 1
+        ? ` Still check what they can hit next: ${orList(m.next[0].moves)} would hit your ${habitUnitWords(m.next[0].unit)}, and it simply takes ${m.next[0].moves.length === 1 ? 'it' : m.next[0].moves.length === 2 ? 'either' : 'any of them'}.`
+        : ` Still check what they can hit next: ${m.next.map((n, k) => `${orList(n.moves)} ${k === 0 ? 'would hit ' : ''}your ${habitUnitWords(n.unit)}`).join(', ')}, and each time your piece simply takes the one that hits it.`;
+      const said = rotateStem([
         `Their ${by} ${h.by.length === 1 ? 'hits' : 'hit'} your ${habitUnitWords(h.unit)}, but it stays guarded well enough${gave}: they cannot win it.${more} Ask whether a capture is really a threat before you react.`,
         `Before reacting, ask whether it is really a threat: their ${by} ${h.by.length === 1 ? 'eyes' : 'eye'} your ${habitUnitWords(h.unit)}, yet taking it wins them nothing${gave}.${more}`,
       ], stemKeyOf(key));
+      return `${said}${ahead}`;
     }
     case 'king-xray-flight': {
       const whose = m.mine ? 'your' : 'their';
@@ -5088,9 +5236,16 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
           `A pawn can be given up when the enemy king is really in danger: ${kingOwner} king on ${m.exposedKing} has lost castling, so ${m.best} ignores the hit on ${unitOwner} ${habitUnitWords(m.unit)}.${playedNote}`,
         ], stemKeyOf(key));
       }
+      // What the threat costs the side that made it, when the line settles it.
+      // The seat: the student ignoring their threat asks what it costs them;
+      // their side ignoring the student's threat is what it gains them (mirror
+      // v4 game 0 ply 48 read "what your threat costs you" of their move).
+      const costs = !m.nets ? ''
+        : m.mine ? ` Ask what their threat costs them: the engine's line from ${m.best} nets you ${m.nets}.`
+          : ` Ignoring your threat pays them: the engine's line from ${m.best} nets them ${m.nets}.`;
       return rotateStem([
-        `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}. The first question is whether to react at all: the engine's best, ${m.best}, leaves it there${counter}.${playedNote}`,
-        `Don't get scared of a threat automatically. ${unitOwner[0].toUpperCase()}${unitOwner.slice(1)} ${habitUnitWords(m.unit)} is attacked by ${byOwner} ${habitUnitWords(m.by)}, yet ${m.best} ignores it${counter} — first ask whether to react at all.${playedNote}`,
+        `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}. The first question is whether to react at all: the engine's best, ${m.best}, leaves it there${counter}.${costs}${playedNote}`,
+        `Don't get scared of a threat automatically. ${unitOwner[0].toUpperCase()}${unitOwner.slice(1)} ${habitUnitWords(m.unit)} is attacked by ${byOwner} ${habitUnitWords(m.by)}, yet ${m.best} ignores it${counter} — first ask whether to react at all.${costs}${playedNote}`,
       ], stemKeyOf(key));
     }
     case 'pawn-storm-calm':
@@ -5105,10 +5260,20 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         `${m.auto} is the move that comes first to mind, yet ${san} gains ${habitCpWords(m.gapCp)} more. Question each move instead of playing it automatically.`,
       ], stemKeyOf(key));
     }
+    case 'prophylaxis-thread':
+      return rotateStem([
+        `Your ${san} stops ${m.stops}, which ${m.would}. Earlier your ${m.earlierSan} stopped ${m.earlierStops}: this game you keep taking their ideas away before they come.`,
+        `Again you stop their idea before it comes: ${san} takes ${m.stops} away, which ${m.would}, as ${m.earlierSan} took ${m.earlierStops} away earlier.`,
+      ], stemKeyOf(key));
+    case 'practical-stop':
+      return rotateStem([
+        `${m.mine ? 'Your' : 'Their'} ${san} stops ${m.stops}, which ${m.would}. The engine prefers ${m.best}, by ${habitCpWords(m.costCp)}.`,
+        `${m.mine ? 'Your' : 'Their'} ${san} takes ${m.stops} away, which ${m.would}, though the engine rates ${m.best} ${habitCpWords(m.costCp)} better.`,
+      ], stemKeyOf(key));
     case 'autopilot':
       return rotateStem([
-        `${m.mine ? 'Your' : 'Their'} ${san} looks natural, but ${m.best} was stronger by ${habitCpWords(m.costCp)}. Look for the strongest move every time, not the first one that comes to mind — unless the clock is short.`,
-        `${san} is the autopilot move: ${m.best} was ${habitCpWords(m.costCp)} better. Unless time is short, always look for the strongest move.`,
+        `${m.mine ? 'Your' : 'Their'} ${san} is not the strongest: ${m.best} was better by ${habitCpWords(m.costCp)}.`,
+        `${san} gives up ${habitCpWords(m.costCp)}: ${m.best} was the stronger move.`,
       ], stemKeyOf(key));
     case 'left-loose': {
       const u = habitUnitWords(m.unit);
@@ -5123,6 +5288,15 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ? `${san} gives up your ${u} — their ${habitUnitWords(m.by)} can take it — and the engine still rates the move ${m.costCp != null && m.costCp <= 10 ? 'best' : 'about level with the best'}. Judge a sacrifice by the board, not because the move looks good.`
         : `${san} leaves your ${u} for their ${habitUnitWords(m.by)} to take, and the engine says it costs ${habitCpWords(m.costCp ?? 0)}. Don't give material away just because the move looks good — judge a sacrifice by the board.`;
     }
+    case 'pawn-runs': {
+      const clear = m.clear.length === 0 ? '' : `, plus ${countWord(m.clear.length)} more to clear your own ${andList(m.clear.map(habitUnitWords))} out of its road`;
+      return `${san} sets your passed pawn running: ${countWord(m.steps)} steps to ${m.promo}${clear}, and their king on ${m.king} is ${countWord(m.kingMoves)} moves from ${m.promo}, too far to catch it. Count the king's moves before you react to their threats.`;
+    }
+    case 'square-first':
+      return rotateStem([
+        `${san} takes ${m.square} before their knight on ${m.knight} can jump there. Before each move, ask where their pieces want to go, and take that square first.`,
+        `Their knight on ${m.knight} had its eye on ${m.square}, and ${san} takes it away first. Ask where their pieces want to go, then get there before them.`,
+      ], stemKeyOf(key));
     case 'knight-not-rim': {
       // gaps-r6 (KwbA #61): with the usual square taken, the knight still heads for the centre.
       return rotateStem([
@@ -5133,9 +5307,14 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'threat-after-check': {
       // gaps-r7 (QVw8 #51): the check is over, the old threat is not.
       const u = habitUnitWords(m.unit); const b = habitUnitWords(m.by);
+      // The second fact to collect: how few squares it has to go to
+      // (mirror 26ZXZEiudhA #133), said when two or fewer are safe.
+      const few = m.safe && m.safe.length <= 2
+        ? m.safe.length === 0 ? ' It has no safe square to go to.' : ` It has only ${m.safe.length === 1 ? `one safe square, ${m.safe[0]}` : `two safe squares, ${andList(m.safe)}`}.`
+        : '';
       return rotateStem([
-        `${m.answer} meets the check, but your ${u} is still hit by their ${b}. Once the checks stop, look back at what was hanging before them: save it first.`,
-        `The check is answered, and the old threat is back: their ${b} still attacks your ${u}. Don't let the checks make you forget a piece that was already loose.`,
+        `${m.answer} meets the check, but your ${u} is still hit by their ${b}.${few} Once the checks stop, look back at what was hanging before them: save it first.`,
+        `The check is answered, and the old threat is back: their ${b} still attacks your ${u}.${few} Don't let the checks make you forget a piece that was already loose.`,
       ], stemKeyOf(key));
     }
     case 'calm-threat': {
@@ -5187,8 +5366,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : '';
       return (m.played
         ? rotateStem([
-          `${san} is the simple way: you are ${countWord(m.lead)} points of material up, and the pawn turns that lead into a new queen. Far ahead, use your pawns — players with a big lead often lose track of the simple win.`,
-          `Use your pawns: ${san} keeps it simple with a lead of ${countWord(m.lead)} points of material. A big lead is often hard to convert because players forget the simple way to win.`,
+          `${san}: you are ${countWord(m.lead)} points of material up, and the pawn turns that lead into a new queen.`,
+          `Use your pawns: with a lead of ${countWord(m.lead)} points of material, ${san} heads for a new queen.`,
         ], stemKeyOf(key))
         : rotateStem([
           `You are ${countWord(m.lead)} points of material up, and ${m.pawn} keeps the win at least as well as ${san}. Don't forget your pawns — players with a big lead often try to win with the pieces alone and struggle to convert.`,
@@ -5263,7 +5442,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ], stemKeyOf(`${key}|run`))
         : '';
       // The habit: a piece that is hit does not have to go back.
-      const fwd = m.forward ? ` Never take it for granted that a ${piece} that is hit has to go back: ${m.forward} moves it forward and holds as well.` : '';
+      const fwd = m.forward ? ` ${m.forward} moves the ${piece} forward and holds as well.` : '';
       return rotateStem([
         `${san} hits ${who} ${habitUnitWords(m.target)}, so the next move needs care: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, while ${m.bad} gives up ${habitCpWords(m.gapCp)}.${run}${fwd}`,
         `After ${san} the next move needs care, since ${who} ${habitUnitWords(m.target)} is under attack: ${m.bad} would cost ${habitCpWords(m.gapCp)}, ${andList(m.hold)} ${m.hold.length === 1 ? 'does' : 'do'} not.${run}${fwd}`,
@@ -5357,7 +5536,7 @@ export function renderFewerTrickyLines(t: { chosen: string; alt: string; reply: 
   const your = t.mine ? 'your' : 'their';
   const them = t.mine ? 'them' : 'you';
   const hitWord = t.hits === 2 ? 'twice' : `${countWord(t.hits)} times`;
-  return `After ${t.alt}, masters often answer ${t.reply}, hitting ${your} ${t.targetPiece} on ${t.target} ${hitWord} — a sharp line to know by heart. ${t.chosen} gives ${them} no forcing answer like that: fewer tricky lines to learn.`;
+  return `After ${t.alt}, masters often answer ${t.reply}, hitting ${your} ${t.targetPiece} on ${t.target} ${hitWord}. ${t.chosen} gives ${them} no forcing answer like that.`;
 }
 
 /** A move masters play beside the main move — too often to be a sideline,
@@ -5408,18 +5587,18 @@ export function renderPracticalRead(v: { shape: 'hard-to-convert' | 'hard-to-hol
   switch (v.shape) {
     case 'hard-to-convert':
       return rotateStem([
-        `On the engine's count ${who} are winning, but in practice it is far from simple: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the win, and ${level} ${misses}.${natural}`,
-        `The win is real but not easy: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} it, and ${level} ${misses}.${natural}`,
+        `On the engine's count ${who} are winning, but ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the win, and ${level} ${misses}.${natural}`,
+        `The win is real, but ${only} ${v.holding === 1 ? 'keeps' : 'keep'} it, and ${level} ${misses}.${natural}`,
       ], stemKeyOf(key));
     case 'hard-to-hold':
       return rotateStem([
-        `In practice this is dangerous for ${whom}: ${only} ${holds}, and ${level} ${misses}.${natural}`,
-        `A hard position to play at the board: ${only} ${holds}, and ${level} ${misses}.${natural}`,
+        `For ${whom}, ${only} ${holds} here, and ${level} ${misses}.${natural}`,
+        `${only[0].toUpperCase()}${only.slice(1)} ${holds} for ${whom}, and ${level} ${misses}.${natural}`,
       ], stemKeyOf(key));
     case 'hard-to-find':
       return rotateStem([
-        `${v.bestSan} is easy to miss: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the edge, and ${level} ${misses}.${natural}`,
-        `The right move here is hard to find: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the edge, and ${level} ${misses}.${natural}`,
+        `${only[0].toUpperCase()}${only.slice(1)} ${v.holding === 1 ? 'keeps' : 'keep'} the edge, and ${level} ${misses}.${natural}`,
+        `Here ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the edge, and ${level} ${misses}.${natural}`,
       ], stemKeyOf(key));
   }
 }
@@ -5482,8 +5661,8 @@ export function renderHarmlessCheck(v: { mine: boolean; checkSan: string; blocks
   }
   return v.mine
     ? rotateStem([
-      `Their ${v.checkSan} looks scary but is a paper tiger: ${blocks} blocks it safely${dev}.`,
-      `No need to fear ${v.checkSan}: a block with ${blocks} answers it and nothing is left loose${dev}.`,
+      `Their ${v.checkSan} is a check, but ${blocks} blocks it safely${dev}.`,
+      `A block with ${blocks} answers ${v.checkSan}, and nothing is left loose${dev}.`,
     ], stemKeyOf(`${v.checkSan}|${blocks}`))
     : `Your ${v.checkSan} gains little: they block it safely with ${blocks}${dev}.`;
 }
@@ -5579,7 +5758,7 @@ export function renderSimplifyAhead(v: { mine: boolean; lead: number; leadWords:
   return v.mine
     ? rotateStem([
       `You are ${up} up: trade pieces. ${t} swaps a pair evenly, and every trade brings the won ending closer and takes away their counterplay.`,
-      `${up[0].toUpperCase()}${up.slice(1)} ahead, simplify rather than risk it: ${t} is an even trade${v.queenTrade ? ', and with the queens off their chances are gone' : ''}.`,
+      `${up[0].toUpperCase()}${up.slice(1)} ahead: ${t} is an even trade${v.queenTrade ? ', and with the queens off their chances are gone' : ''}.`,
     ], stemKeyOf(`${t}|${v.lead}`))
     : `They are ${up} up and can trade pieces with ${t}: every even trade brings their won ending closer.`;
 }
@@ -5591,8 +5770,8 @@ export function renderDevelopOverGrab(v: { played: 'develop' | 'grab' | 'first';
   const k = stemKeyOf(`${v.develop}|${v.grab}`);
   if (v.played === 'first') {
     return rotateStem([
-      `${v.subject} keeps it simple: ${v.grab} is just as good, but that pawn is still there to take after their reply, so there is nothing to work out yet.`,
-      `The pawn can wait: ${v.grab} is just as good, but it is still on offer after their reply, so there is nothing to calculate yet.`,
+      `${v.subject}: ${v.grab} is just as good, but that pawn is still there to take after their reply.`,
+      `The pawn can wait: ${v.grab} is just as good, but it is still on offer after their reply.`,
     ], k);
   }
   if (v.played === 'develop') {
@@ -6226,13 +6405,12 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const pawns = l.pawns === 1 ? 'a pawn' : `${countWord(l.pawns)} pawns`;
       const tally = `${countWord(l.ownPawns)} pawns against ${countWord(l.theirPawns)}`;
       // gaps-r4 (25w0mYsx_Lk#104): three or more pawns up, the ending itself is won.
-      const won = l.pawns >= 3 ? ` ${pawns[0].toUpperCase()}${pawns.slice(1)} up, every ending is won, so there is no need to complicate it.` : '';
+      const won = l.pawns >= 3 ? ` ${pawns[0].toUpperCase()}${pawns.slice(1)} up, every ending is won.` : '';
       const home = l.undeveloped.length ? ` Finish development first: ${named(l.leader, l.undeveloped)} still ${l.undeveloped.length === 1 ? 'sits' : 'sit'} at home.` : l.pawns >= 3 ? won : ' Trade toward the ending, where the extra pawn counts most.';
       // gaps-r7 (QVw8 #49/#186): winning a pawn is no reason to stop checking.
-      const relax = ' A pawn won is no time to relax: keep checking each move before playing it.';
       return rotateStem([
-        `${subjAre(l.leader)} ${pawns} up, ${tally}, so there is no need for anything fancy.${home}${relax}`,
-        `With ${pawns} more (${tally}), ${poss(l.leader)} job is simple play: there is no need for anything fancy.${home}${relax}`,
+        `${subjAre(l.leader)} ${pawns} up, ${tally}.${home}`,
+        `${subjAre(l.leader)} ${pawns} ahead: ${tally}.${home}`,
       ], k);
     }
     case 'far-ahead-convert': {
@@ -6246,16 +6424,11 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         : '';
       // A won ENDING is won on paper only: converting it is a skill of its own,
       // and the place many players let the win slip (Danya gold r4, AtNl #231/#233).
-      const slip = l.ending
-        ? rotateStem([
-          ` On paper the rest is easy, but converting a won ending is a skill of its own: many players do not know how, and the win slips away one careless move at a time.`,
-          ` The rest looks easy, yet converting a won ending is a skill of its own, and it is exactly where many players let the win slip: check every move before you play it.`,
-        ], k)
-        : '';
+      const slip = '';
       return rotateStem([
-        `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer and takes the risk out.${extra}${slip}`,
+        `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer.${extra}${slip}`,
         `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} ${l.theirPieces.length === 1 ? 'is the piece' : 'are the pieces'} to trade off.${extra}${slip}`,
-        `With ${l.lead} more, ${poss(l.leader)} way to win is to convert by trading pieces or by attack. Trading ${pieces} is easier than taking new risks.${extra}${slip}`,
+        `With ${l.lead} more, ${poss(l.leader)} way to win is to convert by trading pieces or by attack. Trading ${pieces} is the way.${extra}${slip}`,
       ], k);
     }
     case 'far-ahead-give-back': {
@@ -6461,20 +6634,20 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         : '';
       if (l.gambiteer === student) {
         return rotateStem([
-          `You are ${pawn} down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up.${home}${kings}`,
-          `${pawn[0].toUpperCase()}${pawn.slice(1)} is gone in exchange for development. That lead only lasts until they finish developing, so keep bringing pieces out with tempo and aim for sharp play.${home}${kings}`,
+          `You are ${pawn} down for time: that is the gambit, and the point is to develop fast. The compensation lasts only until they finish developing.${home}${kings}`,
+          `${pawn[0].toUpperCase()}${pawn.slice(1)} is gone in exchange for development. That lead only lasts until they finish developing, so keep bringing pieces out with tempo.${home}${kings}`,
         ], k);
       }
       return rotateStem([
         `They gave ${pawn} for time: a gambit. Its compensation ${lasts}; giving material back in the centre to get your pieces out is the classic way to take the sting out of it.${home}${kings}`,
-        `A gambit trades ${pawn} for development, and that has a shelf life: once your pieces are out, the extra material simply counts. Handing a pawn back in the centre to finish developing disarms it.${home}${kings}`,
+        `A gambit trades ${pawn} for development: once your pieces are out, the extra material simply counts. Handing a pawn back in the centre to finish developing disarms it.${home}${kings}`,
       ], k);
     }
     case 'queens-off-early': {
       // gaps-r6 (KAH #94/#95): an early queen trade takes the sharp play out of the game.
       return rotateStem([
-        `The queens are off by move ${l.move}, and with them most of the sharp, tactical play. A side that wanted an attack, a gambit player above all, is left in a quiet position it did not want.`,
-        `With the queens gone this early, the game turns quiet: good for a player who wanted calm, uncomfortable for one who chose the opening to attack.`,
+        `The queens are off by move ${l.move}.`,
+        `The queens are gone by move ${l.move}.`,
       ], k);
     }
     case 'slow-setup': {
@@ -6482,8 +6655,8 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const foe = l.owner === 'w' ? 'b' : 'w';
       const idle = l.idle.length ? ` ${Poss(l.owner)} ${andList(l.idle.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`))} still ${l.idle.length === 1 ? 'needs' : 'need'} a square.` : '';
       return rotateStem([
-        `${Poss(foe)} pawns have not crossed their third rank and nothing is in contact, so development is not a race here: no quick win is on offer, and patience pays. Bring the pieces out to good squares behind ${poss(l.owner)} pawns on ${andList([...l.centre])}.${idle}`,
-        `Nothing is in contact yet: ${poss(foe)} setup sits back while ${poss(l.owner)} pawns hold ${andList([...l.centre])}. With no pawn able to take anything, there is no hurry; develop calmly rather than look for a win in a few moves.${idle}`,
+        `${Poss(foe)} pawns have not crossed their third rank and nothing is in contact, so development is not a race here: no quick win is on offer. Bring the pieces out to good squares behind ${poss(l.owner)} pawns on ${andList([...l.centre])}.${idle}`,
+        `Nothing is in contact yet: ${poss(foe)} setup sits back while ${poss(l.owner)} pawns hold ${andList([...l.centre])}. No pawn can take anything yet.${idle}`,
       ], k);
     }
     case 'queen-vs-pawn': {
@@ -7655,7 +7828,7 @@ export function renderVerdictWord(v: import('./evalWords').VerdictWord, student:
         ? `Both recaptures win: ${v.played} and ${v.other} on ${v.square} are within a hair of each other, and neither gives the win away.`
         : `The difference between the two recaptures on ${v.square} is marginal: ${v.other} is about as good as ${v.played}.`;
     case 'empty-threat':
-      return `${v.san} threatens to take on ${v.target}, but it is not a scary threat: ${v.answer} meets it, and the score stays where it was.`;
+      return `${v.san} threatens to take on ${v.target}, but ${v.answer} meets it, and the score stays where it was.`;
   }
 }
 
@@ -7733,6 +7906,30 @@ export function renderSiegeBalance(v: { mine: boolean; ahead: readonly string[];
       `The attacks are not equal: ${count(n)} of your pieces are at their king or one move away (${andList(v.ahead.slice())}), ${vs}.`,
     ], stemKeyOf(`${v.ahead.join(',')}|${m}`))
     : `Their attacking chances are greater than yours: ${count(n)} of their pieces bear on your king or are a move from it (${andList(v.ahead.slice())}), ${vs}.`;
+}
+
+/** WHO COVERS THE NETTED QUEEN'S SQUARES (`queenNet` cover), one piece a
+ *  sentence — two lists of squares in one sentence read as one. `piece` is
+ *  already worded from the seat; `also` marks the moved piece, the lead's
+ *  subject. Empty when there is nothing to add. */
+export function renderQueenCover(groups: ReadonlyArray<{ piece: string; also: boolean; squares: readonly string[] }>): string {
+  return groups.map((g) => ` ${openSentence(g.piece)} ${g.also ? 'also covers' : 'covers'} ${andList([...g.squares])}.`).join('');
+}
+/** A CROWDED QUEEN IS THE SIGN TO COUNT (`queenNet` crowd): two rotated
+ *  habit lines, from the seat of the side whose pieces crowd it. */
+export function renderCrowdHabit(count: string, moverIsStudent: boolean): [string, string] {
+  return moverIsStudent
+    ? [`${openSentence(count)} of your pieces bear on the queen's squares: a crowded queen is short of air, so count its squares.`, `With ${count} of your pieces bearing on its squares, the queen is short of air: count its squares.`]
+    : [`${openSentence(count)} of their pieces bear on your queen's squares: a crowded queen is short of air, so count its squares.`, `With ${count} of their pieces bearing on its squares, your queen is short of air: count its squares.`];
+}
+
+/** THE KING STAYS THE TARGET IN AN ENDING (Danya v4 Ng5: queens off, and
+ *  still the knight goes at the king, with so many pieces there). The move
+ *  `moveSan` brings `piece` into the attack; `n` against `m` at the kings. */
+export function renderSiegeJoin(v: { mine: boolean; moveSan: string; piece: string; n: number; m: number }): string {
+  const own = v.mine ? 'your' : 'their';
+  const other = v.mine ? 'their' : 'your';
+  return `${v.moveSan} brings ${own} ${v.piece} to ${other} king too. The queens are off, but ${countWord(v.n)} of ${own} pieces are at ${other} king or a move from it, against ${v.m === 0 ? 'none' : countWord(v.m)} at ${v.mine ? 'yours' : 'theirs'}: the king is still the target, even in an ending.`;
 }
 
 /** THE FORK SQUARE TAKEN AWAY (`latentFork.forkDefused`). `mine`: the student

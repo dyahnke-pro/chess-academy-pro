@@ -217,7 +217,7 @@
    "coach": {
     "ply": 9,
     "computer": "planIdeas",
-    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better."
+    "text": "d5 hits their knight on c6. The engine prefers Nxe5, about half a pawn better."
    },
    "note": "the engine's preference for Nxe5 over d5 is said [v4]"
   },
@@ -269,7 +269,7 @@
    "coach": {
     "ply": 13,
     "computer": "evalWords",
-    "text": "Castling is the natural move here: O-O gets your king safe."
+    "text": "O-O castles and gets your king safe."
    }
   },
   "17": {
@@ -480,7 +480,7 @@
    "coach": {
     "ply": 21,
     "computer": "evalWords",
-    "text": "Be3 brings out your bishop, and it is the natural, best move here."
+    "text": "Be3 brings out your bishop, and it is the best move here."
    }
   },
   "35": {
@@ -501,7 +501,7 @@
    "coach": {
     "ply": 22,
     "computer": "namedStructureFormed",
-    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space."
+    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot."
    },
    "note": "that more of your pieces stand on the kingside is not said [re-marked from the v3 recording]"
   },
@@ -516,7 +516,7 @@
    "coach": {
     "ply": 9,
     "computer": "planIdeas",
-    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better."
+    "text": "d5 hits their knight on c6. The engine prefers Nxe5, about half a pawn better."
    },
    "note": "he calls d5 possibly a serious inaccuracy; the engine has it about half a pawn below Nxe5: a fair plan [v4]"
   },
@@ -532,7 +532,7 @@
    "coach": {
     "ply": 22,
     "computer": "namedStructureFormed",
-    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space."
+    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot."
    }
   },
   "363": {
@@ -832,7 +832,7 @@
    "coach": {
     "ply": 25,
     "computer": "habitMoments",
-    "text": "Their f5 can be punished in more than one way: Ng5 and exf5 both leave you a pawn or more ahead by the engine's count. Ng5 is the strongest; choose the one you can calculate to the end.",
+    "text": "Their f5 can be punished in more than one way: Ng5 and exf5 both leave you a pawn or more ahead by the engine's count. Ng5 is the strongest.",
     "where": "line/probe"
    },
    "note": "'several options against …f5' — one answer said [build 6-7, confirmed firing in v5 recording 2026-12-15]",
@@ -853,7 +853,7 @@
    "coach": {
     "ply": 25,
     "computer": "namedStructureFormed",
-    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space."
+    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot."
    },
    "note": "[v4]"
   },
@@ -902,7 +902,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later."
    },
    "note": "with the f4 line sentence beside it (a trade, not a win) [v4]"
   },
@@ -913,7 +913,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later."
    }
   },
   "366": {
@@ -923,7 +923,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later."
    }
   },
   "72": {
@@ -1014,7 +1014,7 @@
    "coach": {
     "ply": 28,
     "computer": "namedStructureFormed",
-    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space."
+    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot."
    }
   },
   "78": {
@@ -1023,7 +1023,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later."
    },
    "note": "[v4]"
   },
@@ -1033,7 +1033,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply."
+    "text": "Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later."
    },
    "note": "[v4]"
   },
@@ -1065,7 +1065,7 @@
    "coach": {
     "ply": 29,
     "computer": "whyNotMove",
-    "text": "…Qh3+ looks dangerous, but Nxh3 just takes the queen. The engine prefers …f5.",
+    "text": "…Qh3+ is a check, but Nxh3 just takes the queen. The engine prefers …f5.",
     "where": "line/probe"
    },
    "note": "the knight's guard of h3 is used, not explained [build 8, reported firing by builder; coordinator re-check owed]",
@@ -1077,7 +1077,7 @@
    "coach": {
     "ply": 29,
     "computer": "planIdeas",
-    "text": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan. The engine prefers Rb1, a little better.",
+    "text": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6. The engine prefers Rb1, a little better.",
     "was": "h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan. The engine prefers Qh5, about half a pawn better."
    }
   },
@@ -1128,7 +1128,7 @@
    "coach": {
     "ply": 31,
     "computer": "habitMoments",
-    "text": "h5 hits their knight on g6, so the next move needs care: Nf4, Nh8 and Nxd3 hold, while Nh4 gives up about a pawn. Never take it for granted that a knight that is hit has to go back: Nf4 moves it forward and holds as well.",
+    "text": "h5 hits their knight on g6, so the next move needs care: Nf4, Nh8 and Nxd3 hold, while Nh4 gives up about a pawn. Nf4 moves the knight forward and holds as well.",
     "was": "h5 hits their knight on g6, so the next move needs care: Nf4 and Nh8 hold, while Nh4 gives up about a pawn. Never take it for granted that a knight that is hit has to go back: Nf4 moves it forward and holds as well."
    },
    "note": "[re-marked from the v3 recording]"
@@ -1239,7 +1239,7 @@
    "coach": {
     "ply": 31,
     "computer": "namedStructureFormed",
-    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space."
+    "text": "This is the King's Indian pawn chain. Your plan would be to open the queenside with c5 against the base on d6, but c5 is held for now: their pawns on b6 and d6 cover it and no pawn of yours can back the push. So your break is on the other wing: f4, against their pawn on e5. Theirs is to attack on the kingside with …f5 and a pawn storm. Their break can still be played and your c5 cannot."
    }
   },
   "253": {
@@ -1377,7 +1377,7 @@
    "coach": {
     "ply": 33,
     "computer": "whyNotMove",
-    "text": "…Qh4+ looks dangerous, but gxh4 just takes the queen."
+    "text": "…Qh4+ is a check, but gxh4 just takes the queen."
    }
   },
   "96": {
@@ -1937,7 +1937,7 @@
    "coach": {
     "ply": 40,
     "computer": "habitMoments",
-    "text": "Their …f5 lets you trade off an attacker: after exf5 …Bxf5 Bxf5 their bishop from c8 is gone, and from there it was aimed at h3, next to your king on g2. Each attacker traded makes the defence easier.",
+    "text": "Their …f5 lets you trade off an attacker: after exf5 …Bxf5 Bxf5 their bishop from c8 is gone, and from there it was aimed at h3, next to your king on g2.",
     "where": "ply 40"
    },
    "note": "the sentence is muddled (it skips their …Rxf5 and reads as if bishops recapture twice); his point — …f5 lets the bishops come off — is not said cleanly. FIX the wording at whyNotMove. [build 6-7, confirmed firing in v5 recording 2026-12-15]",
@@ -1970,7 +1970,7 @@
    "coach": {
     "ply": 40,
     "computer": "habitMoments",
-    "text": "Their f5 is the right break at the wrong moment: it does hit your pawn on e4, but the engine plays …g5 first and only then the same push. Played at once it costs about two pawns. A good idea still has to be timed.",
+    "text": "Their f5 is the right break at the wrong moment: it does hit your pawn on e4, but the engine plays …g5 first and only then the same push. Played at once it costs about two pawns.",
     "where": "ply 40"
    },
    "note": "right idea said; 'wrong way to do it' not joined to it [build 6-7, confirmed firing in v5 recording 2026-12-15]",
@@ -2412,7 +2412,7 @@
    "coach": {
     "ply": 59,
     "computer": "readCriticalMoment",
-    "text": "On the engine's count you are winning, but in practice it is far from simple: only Qe6 keeps the win, and a 400 player misses Qe6 about 81% of the time. The natural Nxf4 gives up at least about five pawns."
+    "text": "On the engine's count you are winning, but only Qe6 keeps the win, and a 400 player misses Qe6 about 81% of the time. The natural Nxf4 gives up at least about five pawns."
    },
    "note": "[v4]"
   },
@@ -2491,7 +2491,7 @@
    "coach": {
     "ply": 44,
     "computer": "situationLesson",
-    "text": "You are a piece (for a pawn) up: convert by trading pieces or by attack. Every trade of their queen on h4, rook on a8 and rook on f5 brings the win closer and takes the risk out. Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice."
+    "text": "You are a piece (for a pawn) up: convert by trading pieces or by attack. Every trade of their queen on h4, rook on a8 and rook on f5 brings the win closer. Trading is not the only way, though: the extra piece can also join the attack on their king. And traded down to that piece and pawns, it has the pawns for target practice."
    },
    "note": "said at move 22, not repeated here"
   },
@@ -3135,7 +3135,7 @@
    "coach": {
     "ply": 9,
     "computer": "planIdeas",
-    "text": "d5 hits their knight on c6: a fair plan. The engine prefers Nxe5, about half a pawn better."
+    "text": "d5 hits their knight on c6. The engine prefers Nxe5, about half a pawn better."
    },
    "note": "he calls d5 possibly a serious inaccuracy; the engine has it about half a pawn below Nxe5: a fair plan [v4]"
   },

@@ -26,6 +26,7 @@ import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { openSentence } from '../utils/openSentence';
 import { piecesSaid } from './pieceRef';
 import { evalBand, evalBandWords } from './evalBand';
+import { renderFrozenStuck } from './teachingSentence';
 
 /** The engine's read of the board: its best line (UCI) and its score from the
  *  student's seat. With it, a pawn of the student's that falls IN that line
@@ -121,29 +122,36 @@ function reachers(fen: string, target: Square, color: Color): Reacher[] {
 }
 
 /** Is `color`'s pawn on `sq` stuck where it stands, with no pawn behind it on a
- *  neighbouring file to come to its aid? */
-function frozen(c: Chess, sq: Square, color: Color): boolean {
+ *  neighbouring file to come to its aid? How it is stuck: `blocked` (a man stands in front), `covered` (the step
+ *  forward lands where an enemy pawn takes it, and nothing of its own takes
+ *  back — `by` that pawn), or null when it is not frozen. */
+export type Frozen = { how: 'blocked' } | { how: 'covered'; by: Square };
+function frozen(c: Chess, sq: Square, color: Color): Frozen | null {
   const f = sq.charCodeAt(0) - 97;
   const r = Number(sq[1]);
   const up = color === 'w' ? 1 : -1;
   const enemy: Color = color === 'w' ? 'b' : 'w';
   const ahead = `${sq[0]}${r + up}` as Square;
-  if (r + up < 1 || r + up > 8) return false;
-  // Blocked, or the step forward walks onto an enemy pawn's square.
-  const blocked = !!c.get(ahead) || [-1, 1].some((df) => {
+  if (r + up < 1 || r + up > 8) return null;
+  // Blocked, or the step forward walks onto an enemy pawn's square with
+  // nothing of its own to take back there.
+  const coverer = [-1, 1].map((df) => {
     const ff = f + df;
     const rr = r + 2 * up;
-    if (ff < 0 || ff > 7 || rr < 1 || rr > 8) return false;
-    const p = c.get(`${String.fromCharCode(97 + ff)}${rr}` as Square);
-    return !!p && p.type === 'p' && p.color === enemy;
-  });
-  if (!blocked) return false;
+    if (ff < 0 || ff > 7 || rr < 1 || rr > 8) return null;
+    const at = `${String.fromCharCode(97 + ff)}${rr}` as Square;
+    const p = c.get(at);
+    return p && p.type === 'p' && p.color === enemy ? at : null;
+  }).find((x): x is Square => !!x) ?? null;
+  const how: Frozen | null = c.get(ahead) ? { how: 'blocked' }
+    : coverer && c.attackers(ahead, color).length === 0 ? { how: 'covered', by: coverer } : null;
+  if (!how) return null;
   // It cannot trade itself off: nothing of theirs on its capture squares.
   for (const df of [-1, 1]) {
     const ff = f + df;
     if (ff < 0 || ff > 7) continue;
     const p = c.get(`${String.fromCharCode(97 + ff)}${r + up}` as Square);
-    if (p && p.color === enemy) return false;
+    if (p && p.color === enemy) return null;
   }
   // No pawn of its own on a neighbouring file, level with it or behind it,
   // that could step up to guard it.
@@ -152,9 +160,9 @@ function frozen(c: Chess, sq: Square, color: Color): boolean {
     const cf = cell.square.charCodeAt(0) - 97;
     const cr = Number(cell.square[1]);
     if (Math.abs(cf - f) !== 1) continue;
-    if (color === 'w' ? cr < r : cr > r) return false;
+    if (color === 'w' ? cr < r : cr > r) return null;
   }
-  return true;
+  return how;
 }
 
 /** The weak pawn that falls on the board, either side's, from the student's
@@ -175,7 +183,8 @@ export function frozenTarget(fen: string, student: Color, read?: FrozenTargetRea
     const weak = findWeakPawns(fen, victim);
     const pawns = [...new Set([...weak.isolated, ...weak.backward, ...weak.doubled])].sort();
     for (const pawn of pawns) {
-      if (!frozen(c, pawn, victim)) continue;
+      const stuck = frozen(c, pawn, victim);
+      if (!stuck) continue;
       const attackers = reachers(fen, pawn, side);
       if (attackers.length === 0) continue;
       const defenders = reachers(fen, pawn, victim);
@@ -196,10 +205,7 @@ export function frozenTarget(fen: string, student: Color, read?: FrozenTargetRea
         `${openSentence(pawnOwn)} pawn on ${pawn} cannot be held.`,
       ], key);
       const count = `${openSentence(countWord(attackers.length))} of ${pieceOwn} pieces can reach it, ${named}, and ${guard}.`;
-      const freeze = rotateStem([
-        'It cannot move, and no pawn can come to its aid.',
-        'It is frozen in place, and no pawn can step up to guard it.',
-      ], key + 1);
+      const freeze = renderFrozenStuck(stuck, pieceOwn, key + 1);
       // The student's own pawn, and the engine's best line lets it go while
       // the score stays clearly theirs: the loss is affordable, said with the
       // capture and the standing after it (the line's own score).

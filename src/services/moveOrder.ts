@@ -486,7 +486,7 @@ export function moveOrder(
     ? (seat === 'student'
       ? `${X} first: it pins their ${NAME[r.piece] ?? 'piece'} on ${r.from} to their king, so after it ${Y} can no longer be met by ${R}. ${Y} straight away would have run into ${R}, ${cost}.`
       : `Their ${X} comes first: it pins your ${NAME[r.piece] ?? 'piece'} on ${r.from} to your king, so after it ${Y} can no longer be met by your ${R}. ${Y} straight away would have run into your ${R}, ${cost}.`)
-    : text;
+    : `${text}`;
   const tensed = ahead
     ? said.replace(/would have been/g, 'would be').replace(/would simply have dropped/g, 'would simply drop').replace(/would have met/g, 'would meet').replace(/would have walked into/g, 'would walk into').replace(/would have /g, 'would ').replace(/^Their (\S+) comes first for a reason/, 'For them, $1 comes first')
       // the order is ahead of them, not one they played: not "they get it right"

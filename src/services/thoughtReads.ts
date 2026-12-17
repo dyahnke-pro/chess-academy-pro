@@ -14,7 +14,7 @@ import type { SpokenLine } from './voicePackage';
 import type { FactStakes } from './factStakes';
 import { planAimKey } from './nextPlans';
 import { threadKey } from './gameStory';
-import type { PhraseMemory } from '../utils/phraseMemory';
+import { notePhrase, type PhraseMemory } from '../utils/phraseMemory';
 import type { AnalysisLine } from '../types';
 import { criticalityThresholds } from './criticalityScan';
 import { moverCp, type LineScore } from './winChance';
@@ -175,14 +175,17 @@ export const castlePrepClaim = (from: string, to: string): string => `move:${fro
 
 /** A FIXED PHRASE AT MOST TWICE (the WHY rule's measure 3): the long horizon
  *  of an aspect is said with its first two changes of that kind in a lesson
- *  or a game. With no phrase memory (a one-off read) it is always said. */
+ *  or a game (said, not computed: `horizon` is the words it is said in). With no phrase memory
+ *  (a one-off read) it is always said. */
 const HORIZON_TIMES = 2;
-export function horizonSaid(phrases: PhraseMemory | null, kind: string): boolean {
+export function horizonSaid(phrases: PhraseMemory | null, kind: string, horizon: string): boolean {
   if (!phrases) return true;
   const key = `horizon:${kind}`;
   const n = phrases.get(key) ?? 0;
-  phrases.set(key, n + 1);
-  return n < HORIZON_TIMES;
+  if (n >= HORIZON_TIMES) return false;
+  // counted once it is SAID (`phrasesSpoken`), never when it is computed (builder 27)
+  notePhrase(phrases, key, horizon);
+  return true;
 }
 
 const sideOf = (fen: string): 'w' | 'b' => (fen.split(' ')[1] === 'b' ? 'b' : 'w');

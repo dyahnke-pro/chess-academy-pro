@@ -12,9 +12,22 @@
  *
  * Set only by a bench script or the mirror recorder (`setMirrorKey`); never by the app.
  */
-export interface MirrorKeyEntry { text: string; order: number }
+/** WHERE HE SAID IT (David 2026-12-16, builder 26's find: a keyed sentence was spoken on plies he never
+ *  said it on, and the measures counted it as his). A board is a position key (pieces, side, castling —
+ *  never a ply number, so a transposition into his board counts): `after` is the board a move lands on
+ *  (a game move, the last move of a line he walks), `at` a board he reads with no move of its own (a probe:
+ *  the move under discussion is played from it, or the line arrives at it). */
+export interface MirrorBoard { after?: string; at?: string }
+/** One keyed sentence: his order (the second of the video), and the boards he said it on. `boards: null`
+ *  — the idea has no board (it is said wherever its computer says it). */
+export interface MirrorKeyEntry { text: string; order: number; boards: readonly MirrorBoard[] | null }
 
-let key: Map<string, number> | null = null;
+/** A board's position key: pieces, side to move, castling (the en-passant field differs by generator). */
+export const mirrorBoardKey = (fen: string): string => fen.split(' ').slice(0, 3).join(' ');
+
+let key: Map<string, Array<{ order: number; boards: readonly MirrorBoard[] | null }>> | null = null;
+/** The move the surface is speaking about now (`setMirrorBoard`). */
+let here: { before: string; after: string } | null = null;
 
 // One fact, said in either register: the lesson says "You play d5 — it …" / "Your d5 …" / "You go
 // d5, which …", Review says "You played d5 — it …". The key matches the fact, not the register, so the
@@ -41,16 +54,35 @@ const normOne = (raw: string): string => {
 };
 const norm = (t: string): string => t.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/).map(normOne).join(' ');
 
-/** Load a key: every keyed sentence with his order (seconds into the video). `null` clears it. */
+/** Load a key: every keyed sentence with his order (seconds into the video) and its boards. `null` clears it. */
 export function setMirrorKey(entries: readonly MirrorKeyEntry[] | null): void {
   if (!entries) { key = null; return; }
   key = new Map();
   for (const e of entries) {
     const k = norm(e.text);
-    const prev = key.get(k);
-    if (prev === undefined || e.order < prev) key.set(k, e.order);
+    key.set(k, [...(key.get(k) ?? []), { order: e.order, boards: e.boards ?? null }]);
   }
 }
+
+/** THE BOARD ON SCREEN for the key: the move the surface is about to say things about (its board before and
+ *  after), set by the walk before it composes or decides that move; `null` when no move is under
+ *  discussion. A keyed sentence passes only on one of its own boards. Does nothing to any decision while
+ *  no key is loaded (the app). */
+export function setMirrorBoard(board: { fenBefore: string; fenAfter: string } | null): void {
+  here = board ? { before: mirrorBoardKey(board.fenBefore), after: mirrorBoardKey(board.fenAfter) } : null;
+}
+
+const onBoard = (boards: readonly MirrorBoard[] | null): boolean => {
+  if (boards === null) return true;
+  if (!here) return false;
+  return boards.some((b) => b.after === here!.after || (b.at !== undefined && (b.at === here!.before || b.at === here!.after)));
+};
+/** His order for a normalized sentence on the board on screen, or undefined. */
+const keyed = (k: string): number | undefined => {
+  let best: number | undefined;
+  for (const e of key?.get(k) ?? []) if (onBoard(e.boards) && (best === undefined || e.order < best)) best = e.order;
+  return best;
+};
 
 /** Whether a key is loaded. */
 export function mirrorKeyOn(): boolean {
@@ -60,7 +92,7 @@ export function mirrorKeyOn(): boolean {
 /** His order for a keyed sentence, or null when the sentence is not one of his ideas. */
 export function mirrorOrder(text: string): number | null {
   if (!key) return null;
-  return key.get(norm(text)) ?? null;
+  return keyed(norm(text)) ?? null;
 }
 
 /** His order for a passage that CARRIES keyed sentences — the moment door's facets hand a whole
@@ -69,10 +101,10 @@ export function mirrorOrder(text: string): number | null {
 export function mirrorOrderWithin(text: string): number | null {
   if (!key) return null;
   const t = norm(text);
-  const exact = key.get(t);
+  const exact = keyed(t);
   if (exact !== undefined) return exact;
   let best: number | null = null;
-  for (const [k, o] of key) if (k.length > 0 && t.includes(k) && (best === null || o < best)) best = o;
+  for (const k of key.keys()) { if (k.length === 0 || !t.includes(k)) continue; const o = keyed(k); if (o !== undefined && (best === null || o < best)) best = o; }
   return best;
 }
 
@@ -82,7 +114,7 @@ export function mirrorOrderWithin(text: string): number | null {
  *  earliest order among them. The whole text when the whole fact is keyed; null when nothing is. */
 export function mirrorKeyedText(text: string): { text: string; order: number } | null {
   if (!key) return null;
-  const whole = key.get(norm(text));
+  const whole = keyed(norm(text));
   if (whole !== undefined) return { text, order: whole };
   const ss = text.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/);
   const kept: string[] = [];
@@ -91,7 +123,7 @@ export function mirrorKeyedText(text: string): { text: string; order: number } |
     let hit = -1;
     // the longest keyed run starting here
     for (let j = ss.length; j > i; j -= 1) {
-      const o = key.get(norm(ss.slice(i, j).join(' ')));
+      const o = keyed(norm(ss.slice(i, j).join(' ')));
       if (o !== undefined) { hit = j; if (order === null || o < order) order = o; break; }
     }
     if (hit < 0) { i += 1; continue; }

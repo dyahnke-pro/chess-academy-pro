@@ -18,7 +18,7 @@ describe('a pawn push backed by its neighbour', () => {
     const ideas = planIdeas({ fen: after.fen(), prior: { fenBefore: FEN, san: 'h4' },
       lines: [{ moves: ['d7c5', 'h4h5', 'g6h8'], cp: -15, mate: null }], priorLines: [{ moves: ['d1h5', 'd7f6'], cp: 10, mate: null }] });
     const t = ideas.filter((p) => p.kind === 'practical-move').map((p) => renderPlanIdea(p, 'w', 'k'));
-    expect(t).toEqual(['h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6: a fair plan. The engine prefers Qh5, a little better.']);
+    expect(t).toEqual(['h4 is backed by your pawn on g3 against their queen on e7, then h5 hits their knight on g6. The engine prefers Qh5, a little better.']);
   });
   it('not said when nothing of theirs attacks the square', () => {
     // their queen on e8 instead: h4 is not attacked and their knight on h8: nothing hits h4

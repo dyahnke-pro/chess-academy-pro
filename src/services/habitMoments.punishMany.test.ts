@@ -17,7 +17,7 @@ describe('punish-many', () => {
     const m = run(AFTER);
     expect(m).toBeDefined();
     if (!m) return;
-    expect(renderHabitMoment(m, 'f5', 'k')).toBe("Their f5 can be punished in more than one way: Ng5 and exf5 both leave you a pawn or more ahead by the engine's count. Ng5 is the strongest; choose the one you can calculate to the end.");
+    expect(renderHabitMoment(m, 'f5', 'k')).toBe("Their f5 can be punished in more than one way: Ng5 and exf5 both leave you a pawn or more ahead by the engine's count. Ng5 is the strongest.");
   });
   it('control: only one reply keeps a pawn — not said', () => {
     expect(run([AFTER[0], { ...AFTER[1], evaluation: 40 }, AFTER[2]])).toBeUndefined();

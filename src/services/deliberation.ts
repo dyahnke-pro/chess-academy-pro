@@ -352,7 +352,11 @@ export function buildDeliberation(input: {
   const played = moverLineProof(fenBefore, bestLine.moves, moverColor, input.priorMove);
   const playedSans = played?.line?.sans ?? [];
   const bestLineText = played && playedSans.length >= 3 ? played.short : null;
-  const bestLineAfter = bestLineText && played ? `After ${bestSan}, ${lineShape(playedSans.slice(1), 'they', fenAfterSans(played.line?.fen ?? null, playedSans.slice(0, 1)), 'second')} — ${played.short.slice(played.short.indexOf(' — ') + 3)}` : null;
+  // THE LINE'S LAST MOVE KEEPS WORKING (Danya v4 Rd7: "…Rxd7, and Bxd5 wins
+  // the knight" — and the bishop on d5 then hits the rook on a8): said after
+  // what the line wins, on the board the line reaches.
+  const lastHits = played?.line ? lastMoveHits(played.line.fen, playedSans) : null;
+  const bestLineAfter = bestLineText && played ? `After ${bestSan}, ${lineShape(playedSans.slice(1), 'they', fenAfterSans(played.line?.fen ?? null, playedSans.slice(0, 1)), 'second')} — ${played.short.slice(played.short.indexOf(' — ') + 3)}${lastHits ? `, and ${lastHits}` : ''}` : null;
   // A MOVE THAT STARTS A FORCED MATE IS BEST FOR THAT REASON (hard walk
   // 2026-10-10: "Nh6+ is best — it lands on the h6 outpost", then the mate in
   // four). The mate is the why; a square's geometry beside it teaches nothing.
@@ -367,6 +371,27 @@ export function buildDeliberation(input: {
   return { best, alternatives, isRealChoice: alternatives.length > 0, bestWhy, bestLine: bestLineText, bestLineSans: bestLineText ? playedSans : null, bestLineProof: bestLineText ? played : null, bestLineAfter, bestReply, ...(namedCandidate ? { named: namedCandidate, namedWhy } : {}) };
 }
 
+
+/** What the mover's last move of a line hits on the board the line reaches:
+ *  a rook or queen of the other side, worth more than the piece that moved
+ *  (or nothing guarding it), "the bishop on d5 hits their rook on a8".
+ *  Null when the line ends on the other side's move or hits nothing new. */
+function lastMoveHits(fen: string, sans: readonly string[]): string | null {
+  if (sans.length === 0 || sans.length % 2 === 0) return null;
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return null; }
+  let played: ReturnType<Chess['move']> | null = null;
+  try { for (const s of sans) played = b.move(s); } catch { return null; }
+  if (!played || b.inCheck()) return null;
+  const last = played;
+  const them = b.turn();
+  const mover = last.color;
+  const hit = b.board().flat().filter((c): c is NonNullable<typeof c> => !!c && c.color === them && (c.type === 'r' || c.type === 'q'))
+    .filter((c) => b.attackers(c.square, mover).includes(last.to))
+    .filter((c) => CAPTURE_VALUE[c.type] > CAPTURE_VALUE[last.piece] || b.attackers(c.square, them).length === 0)[0];
+  if (!hit) return null;
+  return `the ${PNAME[last.piece] ?? 'piece'} on ${last.to} hits their ${PNAME[hit.type] ?? 'piece'} on ${hit.square}`;
+}
 
 /** One alternative's shortfall, board-true and terse. Concrete where the drop is
  *  computed; honest-terse ("isn't as strong here") where only the eval says so —

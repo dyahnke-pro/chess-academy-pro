@@ -1,0 +1,445 @@
+[
+ {
+  "id": 105,
+  "game": 1,
+  "ply": 2,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "move": "g6",
+   "line": []
+  },
+  "gist": "In the Modern, Black hands White the centre and then hits it with pieces and pawns.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 3,
+   "computer": "pawnCentre",
+   "text": "Their d- and e-pawns hold the centre. You have no centre pawn to challenge them, and they take the four squares from c5 to f5 away from your pieces.",
+   "where": "ply 3"
+  },
+  "note": "the fact (White gets the full centre, Black has no centre pawn) is computed; the Modern's point, that Black concedes it on purpose and then attacks it with pieces (Bg7 on d4) and pawn breaks (c5/e5), is not said. openingAnnouncementForGame/openingStory should carry the set-up's strategy.",
+  "engine": "d18 on g2 board 11: …Nxe4 +0.10, Black's best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 191,
+  "game": 1,
+  "ply": null,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2NB1N1P/PPP2PP1/R1BQK2R b KQ - 4 6",
+   "move": null,
+   "line": [
+    "Bd3"
+   ]
+  },
+  "gist": "The Pirc move order often transposes into this set-up with Bd3.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 9,
+   "computer": "openingEquivalence",
+   "text": "They play Nc3 — it transposes into the Pirc Defense: Classical Variation, Schlechter Variation.",
+   "where": "ply 9"
+  },
+  "note": "partial: the transposition into the Pirc is computed, but nothing links the Pirc move order to the Bd3 set-up he names (the Bd3 line board only calls Bd3 a sideline). openingEquivalence/openingTheoryFacts on the Bd3 board should say that Bd3 here is the Pirc's usual set-up.",
+  "engine": "d18 after Bd3 (g2 board 10 + Bd3): +0.48 (…c5 or …Nc6)",
+  "checkerFlag": null
+ },
+ {
+  "id": 144,
+  "game": 1,
+  "ply": 12,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2BPP3/2N2N1P/PPP2PP1/R1BQK2R b KQ - 4 6",
+   "move": "Nxe4",
+   "line": []
+  },
+  "gist": "With White's bishop on c4 and knight on c3, …Nxe4 breaks up his centre.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 12,
+   "computer": "evalWords",
+   "text": "…Nxe4 takes the pawn, and the grab is sound: it costs nothing.",
+   "where": "ply 12"
+  },
+  "note": "…Nxe4 is computed as sound and the fork geometry (Bc4 + Nc3 make …d5 a fork) is computed by tryLines, but no sentence says the point: it dissolves White's e4/d4 centre. purposeIdeas / moveJob should name 'removes their centre pawn on e4 (their centre breaks up)'.",
+  "engine": "d18 on g2 board 11: …Nxe4 +0.10, Black's best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 168,
+  "game": 1,
+  "ply": 12,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2BPP3/2N2N1P/PPP2PP1/R1BQK2R b KQ - 4 6",
+   "move": "Nxe4",
+   "line": []
+  },
+  "gist": "Habit: when you see Bc4 with Nc3, think of the …Nxe4 and …d5 fork trick.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 12,
+   "computer": "tryLines",
+   "text": "If Nxe4, …d5 hits their units on c4 and e4 at once.",
+   "where": "ply 12"
+  },
+  "note": "the fork trick itself is computed, but not the habit: recognise the pattern (bishop on c4 + knight on c3 in front of an e4 pawn) and think of …Nxe4/…d5. habitMoments should state this pattern cue (spotCue for the centre-fork trick).",
+  "engine": "d18 on g2 board 11: …Nxe4 +0.10, Black's best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 179,
+  "game": 1,
+  "ply": 12,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2BPP3/2N2N1P/PPP2PP1/R1BQK2R b KQ - 4 6",
+   "move": "Nxe4",
+   "line": []
+  },
+  "gist": "The trick clears away White's centre and Black is fine; that is the point of …Nxe4.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 12,
+   "computer": "tryLines",
+   "text": "Nxe4 is about as good as Bxf7+, and the game stays about level.",
+   "where": "ply 12"
+  },
+  "note": "the outcome (level, Black fine) is computed; the reason he gives, that the trick wipes out White's pawn centre, is not said. Same gap as #144 (purposeIdeas: the centre pawn removed).",
+  "engine": "d18 on g2 board 11: …Nxe4 +0.10, Black's best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 110,
+  "game": 1,
+  "ply": 15,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8",
+   "move": null,
+   "line": []
+  },
+  "gist": "White's knight eyes g5 and from there the weak e6 square.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 16,
+   "computer": "moveStops",
+   "text": "You play h6 — it stops Neg5, which would hit your rook on f7.",
+   "where": "ply 16"
+  },
+  "note": "the knight's jump to g5 is computed (hitting the f7 rook); his follow-up, Ng5 then into the weak e6 square, is not linked (pictureLedger names the e6 hole on the next board, separately). pieceRoute / moveStops should carry the route e4-g5-e6 into the hole.",
+  "engine": "d18 on g2 board 15: …d5 +0.09, …h6 +0.16: both fine",
+  "checkerFlag": null
+ },
+ {
+  "id": 111,
+  "game": 1,
+  "ply": 16,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8",
+   "move": "h6",
+   "line": []
+  },
+  "gist": "…h6 weakens the king a bit, but stopping Ng5 comes first.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 16,
+   "computer": "moveStops",
+   "text": "You play h6 — it stops Neg5, which would hit your rook on f7.",
+   "where": "ply 16"
+  },
+  "note": "both halves are computed but in separate sentences (moveStops: stops Ng5; situationLesson: a pawn in front of the king is no danger by itself), and no sentence weighs them: the small weakening is worth it because Ng5 must be stopped first. choiceWeight / purposeIdeas should say the trade-off in one line.",
+  "engine": "d18 on g2 board 15: …d5 +0.09, …h6 +0.16: both fine",
+  "checkerFlag": null
+ },
+ {
+  "id": 170,
+  "game": 1,
+  "ply": 16,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8",
+   "move": "h6",
+   "line": []
+  },
+  "gist": "Keeping the knight out of g5 matters more than a small weakening of the king.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 16,
+   "computer": "moveStops",
+   "text": "You play h6 — it stops Neg5, which would hit your rook on f7.",
+   "where": "ply 16"
+  },
+  "note": "same as #111: the fact (keeps the knight off g5) is said, the weighing against the small king weakening is not in one sentence (situationLesson has the 'not danger by itself' half).",
+  "engine": "d18 on g2 board 15: …d5 +0.09, …h6 +0.16: both fine",
+  "checkerFlag": null
+ },
+ {
+  "id": 147,
+  "game": 1,
+  "ply": 16,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8",
+   "move": "h6",
+   "line": []
+  },
+  "gist": "A grandmaster might simply develop here; …h6 was played to show prophylaxis.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 16,
+   "computer": "planIdeas",
+   "text": "…h6 takes g5 from their knight: a fair plan. The engine prefers …d5, a little better.",
+   "where": "ply 16"
+  },
+  "note": "partial: we say …h6 is a fair prophylactic choice and a slightly better move existed (…d5); his point that a strong player could simply develop instead, and that …h6 is a prophylaxis lesson, is not said. choiceWeight could name it as prophylaxis vs development.",
+  "engine": "d18 on g2 board 15: …d5 +0.09, …h6 +0.16: both fine",
+  "checkerFlag": null
+ },
+ {
+  "id": 112,
+  "game": 1,
+  "ply": 18,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "rnbq2k1/ppp1prb1/3p2pp/8/3PN3/2P2N1P/PP3PP1/R1BQK2R b KQ - 0 9",
+   "move": "d5",
+   "line": []
+  },
+  "gist": "…d5 takes the centre and drives the knight off e4 for good.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 18,
+   "computer": "computeMoveFundamentals",
+   "text": "Your d5 kicks their knight off e4, gaining time.",
+   "where": "ply 18"
+  },
+  "note": "centre grab and the kick are computed (also 'stakes out the center'), but not his 'for good': the d5 pawn now covers e4 so the knight can never come back. moveStops / squareReads should say d5 takes e4 away from their knights for good.",
+  "engine": "d18 on g2 board 17: …b6 0.00, …Nd7 +0.03; …d5 (game) not in the top 3, all about equal",
+  "checkerFlag": null
+ },
+ {
+  "id": 148,
+  "game": 1,
+  "ply": 18,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "rnbq2k1/ppp1prb1/3p2pp/8/3PN3/2P2N1P/PP3PP1/R1BQK2R b KQ - 0 9",
+   "move": "d5",
+   "line": []
+  },
+  "gist": "After c3, …d5 sends the knight to a worse square.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 18,
+   "computer": "computeMoveFundamentals",
+   "text": "Your d5 kicks their knight off e4, gaining time.",
+   "where": "ply 18"
+  },
+  "note": "the kick is computed, but not that the knight's new squares are worse than e4. Note our situationLesson on this board says the opposite (the kick helps it reach c5, eyeing e6); engine has all moves about equal. A pieceQuality/route comparison (e4 vs c5/d2/g3) would decide which is true before either is said.",
+  "engine": "d18 on g2 board 17: …b6 0.00, …Nd7 +0.03; …d5 (game) not in the top 3, all about equal",
+  "checkerFlag": null
+ },
+ {
+  "id": 113,
+  "game": 1,
+  "ply": 18,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "rnbq2k1/ppp1prb1/6pp/3p4/3PN3/2P2N1P/PP3PP1/R1BQK2R w KQ - 0 10",
+   "move": null,
+   "line": []
+  },
+  "gist": "…d5 leaves e5 weak, but Black's pieces cover it and …e5 can come later.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 18,
+   "computer": "openingStoryAt",
+   "text": "That's the price of …d5: no pawn of yours can cover e5 again. Their knight on f3 is one move from it. From there it would hit your rook on f7 and pawn on g6. Keeping that square guarded is part of this structure from here.",
+   "where": "ply 18"
+  },
+  "note": "the e5 weakness is computed (and that it must be kept guarded); his reassurance, that Black's pieces cover e5 (bishop g7, later …Nc6/…Qd6) and that …e5 can be played later to remove the weakness, is not in one sentence (pictureCounterplay has '…Nc6 stops it', situationLesson on the next board names the e5 break).",
+  "engine": "d18 on g2 board 17: …b6 0.00, …Nd7 +0.03; …d5 (game) not in the top 3, all about equal",
+  "checkerFlag": null
+ },
+ {
+  "id": 172,
+  "game": 1,
+  "ply": 19,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "rnbq2k1/ppp1prb1/6pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R b KQ - 1 10",
+   "move": "b6",
+   "line": []
+  },
+  "gist": "…b6 now would help White; just develop with …Nc6.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 19,
+   "computer": "planIdeas",
+   "text": "Your plan in the best line: …Nc6 develops, …Bf5 develops, then …g5 takes f4 from their knight and is backed by your pawn on h6 against their knight on f3.",
+   "where": "ply 19"
+  },
+  "note": "'just develop with …Nc6' is computed as the best line; that …b6 now would help White is said only by the try probe (#114), not with it. moveOrder / whyNotMove on this board should pair them: '…b6 drives the knight to d3, where it eyes e5; develop …Nc6 instead'.",
+  "engine": "d18 on g2 board 19: …Nc6 +0.51 best; after …b6, Nd3 +0.74: agrees …b6 helps White a little",
+  "checkerFlag": null
+ },
+ {
+  "id": 115,
+  "game": 1,
+  "ply": 20,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "rnbq2k1/ppp1prb1/6pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R b KQ - 1 10",
+   "move": "Nc6",
+   "line": []
+  },
+  "gist": "Develop …Nc6 and bring the queen over to add cover to e5.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 20,
+   "computer": "breakPrep",
+   "text": "This gets the …e5 break ready. Now your knight guards e5, the square the break needs.",
+   "where": "ply 20"
+  },
+  "note": "…Nc6 covering e5 is said with its reason; the second half of his plan, bringing the queen over (…Qd6) to add a further guard on e5, is not on this board (it is computed only on the Qd6 line board). planIdeas / breakPrep should give the whole plan: …Nc6 then …Qd6, two guards on e5.",
+  "engine": "d18 on g2 board 19: …Nc6 +0.51 best; after …b6, Nd3 +0.74: agrees …b6 helps White a little",
+  "checkerFlag": null
+ },
+ {
+  "id": 151,
+  "game": 1,
+  "ply": null,
+  "seat": "b",
+  "board": {
+   "kind": "line",
+   "fen": "r1bq2k1/ppp1prb1/2n3pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R b KQ - 3 11",
+   "move": "Qd6",
+   "line": [
+    "Nd3"
+   ]
+  },
+  "gist": "…Qd6 covers e5 and stops Bf4, which would give Black two pieces for the rook.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 20,
+   "computer": "buildReviewMoveTeachingFact",
+   "text": "You go Qd6, which bears down on e5, backing your e-pawn's push there. It is also keeping their knight off f4 and c5.",
+   "where": "line board r1bq2k1/ppp1prb1/2n3pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R b KQ - 3 11 Qd6"
+  },
+  "note": "…Qd6 covering e5 is said; that it also stops Bf4 is not (we say it keeps the knight off f4). The Bf4 reason lives only in the try probe ('If Bf4 …Rxf4 Nxf4 …Qxf4, you come out a pawn up'). moveStops should add: with the queen on d6, Bf4 is met by …Rxf4 and …Qxf4, two pieces for the rook.",
+  "engine": "d18 after Nd3 …Qd6: +0.62 for White (O-O); after Nd3 …g5, +0.56; after Bf4 …Rxf4 Nxf4 …Qxf4, -2.85",
+  "checkerFlag": null
+ },
+ {
+  "id": 152,
+  "game": 1,
+  "ply": null,
+  "seat": "b",
+  "board": {
+   "kind": "line",
+   "fen": "r1bq2k1/ppp1prb1/2n3pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R b KQ - 3 11",
+   "move": "Qd6",
+   "line": [
+    "Nd3"
+   ]
+  },
+  "gist": "…Qd6 also prepares …e5, getting rid of the weakness.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 20,
+   "computer": "moveJob",
+   "text": "You go Qd6, which prepares e5: after it, your pawn can come to e5 and hold there.",
+   "where": "line board r1bq2k1/ppp1prb1/2n3pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R b KQ - 3 11 Qd6"
+  },
+  "note": "…Qd6 preparing …e5 is said; his reason, that …e5 gets rid of Black's weakness (the e5 hole created by …d5, which pictureLedger names as the worst weak spot) is not tied to it. breakPrep should say the break removes the hole.",
+  "engine": "d18 after Nd3 …Qd6: +0.62 for White (O-O); after Nd3 …g5, +0.56; after Bf4 …Rxf4 Nxf4 …Qxf4, -2.85",
+  "checkerFlag": null
+ },
+ {
+  "id": 117,
+  "game": 1,
+  "ply": 26,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "r1b3k1/ppp1p1b1/2nq2pp/2Np4/3P1r2/2PQ1N1P/PP3PP1/2KR3R b - - 3 13",
+   "move": "b6",
+   "line": []
+  },
+  "gist": "After …Qd6, …b6 kicks the knight, and it cannot use d3 because the queen stands there.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 26,
+   "computer": "computeMoveFundamentals",
+   "text": "Your b6 kicks their knight off c5, gaining time.",
+   "where": "ply 26"
+  },
+  "note": "the kick is said, but not his reason why it works now: the knight's natural retreat d3 is taken by their own queen. kingSiege even lists the knight's safe squares (a6, b3, a4) without saying why d3 is not one. squareChoice / kicked (the probe's 'kicked' reader) should name the blocked retreat square and who blocks it.",
+  "engine": "d18 on g2 board 25: …b6 -5.65, the best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 186,
+  "game": 1,
+  "ply": 28,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "r1b3k1/p1p1p1b1/1pnq2pp/3p4/3P1r2/1NPQ1N1P/PP3PP1/2KR3R b - - 1 14",
+   "move": "Bf5",
+   "line": []
+  },
+  "gist": "…Bf5 is a perfectly sound developing move here.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 28,
+   "computer": "tryLines",
+   "text": "…Bf5 is the engine's own choice here, and you stay winning.",
+   "where": "ply 28"
+  },
+  "note": "second pass: the soundness is said, and that …Bf5 completes development is said in a separate sentence (computeMoveFundamentals), but no one sentence says 'sound because it develops'. The evalWords/choice line for a best move should carry its job.",
+  "engine": "d18 on g2 board 27: …Bf5 -5.37, the best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 119,
+  "game": 1,
+  "ply": 28,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/p1p1p1b1/1pnq2pp/3p1b2/3P1r2/1NPQ1N1P/PP3PP1/2KR3R w - - 2 15",
+   "move": null,
+   "line": []
+  },
+  "gist": "Watch the far-advanced f4 rook: it has e4 to go to and it is defended.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 29,
+   "computer": "whyNotMove",
+   "text": "Qd2 hits your rook on f4, but it is guarded: the queen on d6 covers it.",
+   "where": "ply 29"
+  },
+  "note": "half of it: the far-advanced f4 rook is defended (queen d6). The other half, that it also has e4 to go to when hit, is only in separate tryLines ('If Qe3, …Re4 …'). A piece-safety read should say both: watch the advanced rook, it is guarded and has e4.",
+  "engine": "d18 on g2 board 28: Qe2 -5.52 best for White; Black clearly winning",
+  "checkerFlag": null
+ }
+]

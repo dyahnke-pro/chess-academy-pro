@@ -59,6 +59,8 @@ await ctx.addInitScript(() => {
   } catch { /* no long-task timing in this browser */ }
 });
 const page = await ctx.newPage();
+// HAND_CPU=4 slows the page's CPU (phone-like timing, David 2026-12-16 "the length of time it takes from move to narration").
+if (Number(process.env.HAND_CPU ?? 0) > 1) { const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.HAND_CPU) }); }
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 page.on('crash', () => { errors.push('PAGE CRASHED'); console.log('PAGE CRASHED'); });

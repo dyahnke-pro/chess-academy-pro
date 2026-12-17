@@ -15,7 +15,7 @@ import { plyOfFen } from '../utils/plyOfFen';
 import { type IntroTense } from '../utils/moveIntro';
 import { Chess, type Color, type Square } from 'chess.js';
 import { type PrevCaptureContext } from './captureRun';
-import { type PhraseMemory } from '../utils/phraseMemory';
+import { phrasesSpoken, type PhraseMemory } from '../utils/phraseMemory';
 import { NO_PROOF, squaresProof, lineProof } from './proof';
 import type { DecisiveReason } from './decisiveReason';
 import { knownSlipIndexNow, knownSlipsAt, type KnownSlipIndex } from './knownSlips';
@@ -1647,7 +1647,10 @@ export function lessonThought(shown: Omit<MoveThoughtInput, 'phrases' | 'tense' 
   const facts = moveThoughtFacts({ ...input, phrases: voice.phrases });
   const alt = refuted ? refutedFact(refuted, input.fenBefore, input.moverIsStudent !== false ? 'student' : 'opponent') : null;
   const purpose = purposeFact(input, voice);
-  return composeThought([...facts, ...(alt ? [alt] : []), ...(purpose ? [purpose] : []), ...studentMoveFacts(input), ...lessonBoardFacts(input)], 'lesson', voice, NOT_LED, null, moveSquaresOf(input.fenBefore, input.san)).spoken;
+  const spoken = composeThought([...facts, ...(alt ? [alt] : []), ...(purpose ? [purpose] : []), ...studentMoveFacts(input), ...lessonBoardFacts(input)], 'lesson', voice, NOT_LED, null, moveSquaresOf(input.fenBefore, input.san)).spoken;
+  // The lesson's wording memory learns what this move SAID (`phrasesSpoken`), never what it computed.
+  phrasesSpoken(voice.phrases, [spoken]);
+  return spoken;
 }
 
 /** The story's lines that are about the move itself (its price, what their

@@ -1,0 +1,217 @@
+[
+ {
+  "id": 167,
+  "game": 1,
+  "ply": 2,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "move": "g6",
+   "line": []
+  },
+  "gist": "Hypermodern idea: let White build the centre, then strike at it from a distance.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "no sentence states the hypermodern principle (allow the pawn centre, strike it from a distance with the fianchettoed bishop and breaks). Closest: openingAnnouncementForGame (names the Modern only) and pawnCentre; the opening-story computer should add the set-up's idea.",
+  "engine": "d18 on g2 board 11: …Nxe4 +0.10, Black's best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 153,
+  "game": 1,
+  "ply": null,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r1b3k1/ppp1prb1/2nq2pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R w KQ - 4 12",
+   "move": null,
+   "line": [
+    "Nd3",
+    "Qd6"
+   ]
+  },
+  "gist": "At this level timing and concrete moves decide: the idea can be right and the execution wrong.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "no sentence says that at this level the timing and the concrete move order decide, so a right idea can be executed wrongly. Closest: habitMoments ('five captures are on the board … worth a long think') and moveOrder. Would need a habit line triggered when the plan's idea is right but the move played in its service is worse than another order (e.g. …Qd6 before …Nc6 vs after).",
+  "engine": "d18 after Nd3 …Qd6: +0.62 for White (O-O); after Nd3 …g5, +0.56; after Bf4 …Rxf4 Nxf4 …Qxf4, -2.85",
+  "checkerFlag": null
+ },
+ {
+  "id": 155,
+  "game": 1,
+  "ply": null,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r1b3k1/ppp1p1b1/2n3pp/3p4/3P1q2/2P2N1P/PP3PP1/R2QK2R w KQ - 0 14",
+   "move": null,
+   "line": [
+    "Nd3",
+    "Qd6",
+    "Bf4",
+    "Rxf4",
+    "Nxf4",
+    "Qxf4"
+   ]
+  },
+  "gist": "Counting points (six against five) misses that two pieces usually beat a rook in the middlegame.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "after Bf4 …Rxf4 Nxf4 …Qxf4 our probe only counts material ('you come out a pawn up') — the very count he warns about. Missing: an imbalance reading that two minor pieces usually outweigh a rook (+pawn) in the middlegame. exchangeLedger / evalWords should name the imbalance (2 minors vs rook) and its middlegame value, backed by the engine's -2.85.",
+  "engine": "d18 after Nd3 …Qd6: +0.62 for White (O-O); after Nd3 …g5, +0.56; after Bf4 …Rxf4 Nxf4 …Qxf4, -2.85",
+  "checkerFlag": null
+ },
+ {
+  "id": 156,
+  "game": 1,
+  "ply": null,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r1b3k1/ppp1p1b1/2n3pp/3p4/3P1q2/2P2N1P/PP3PP1/R2QK2R w KQ - 0 14",
+   "move": null,
+   "line": [
+    "Nd3",
+    "Qd6",
+    "Bf4",
+    "Rxf4",
+    "Nxf4",
+    "Qxf4"
+   ]
+  },
+  "gist": "With nothing else left a rook often beats two minor pieces, picking off pawns.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "the endgame half of the imbalance rule (with little else left a rook often beats two minors by picking off pawns) is not computed anywhere. Same computer as #155 (exchangeLedger imbalance reading, phase-dependent).",
+  "engine": "d18 after Nd3 …Qd6: +0.62 for White (O-O); after Nd3 …g5, +0.56; after Bf4 …Rxf4 Nxf4 …Qxf4, -2.85",
+  "checkerFlag": null
+ },
+ {
+  "id": 174,
+  "game": 1,
+  "ply": 30,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r5k1/2p1p1b1/1pnq2pp/p2p1b2/3P1r2/1NP2N1P/PP1Q1PP1/2KR3R w - - 0 16",
+   "move": null,
+   "line": []
+  },
+  "gist": "The rook can come into play via a5 and b5.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "no sentence says the a8 rook can enter play via a5 and b5 (a rook lift along the fifth rank once the a-pawn has advanced). planIdeas / rook-activity reader (rook lift route) would need it.",
+  "engine": "d18 on g2 board 29: …Rxf3 -5.83, …a5 -5.73: agrees …a5 is good",
+  "checkerFlag": null
+ },
+ {
+  "id": 123,
+  "game": 1,
+  "ply": 31,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r5k1/2p1p1b1/1pnq2pp/p2pNb2/3P1r2/1NP4P/PP1Q1PP1/2KR3R b - - 1 16",
+   "move": null,
+   "line": []
+  },
+  "gist": "With several captures available, check the tactics carefully.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "no sentence on this board tells the student to go through the captures one by one when several are on the board (…Nxe5, …Bxe5, …Rxf3, Qxf4 …). habitMoments has the template ('N captures are on the board … worth a long think') — it fired on the Qd6 line board but not here; it should fire on ply 31/32.",
+  "engine": "d18 on g2 board 31: …Nxe5 -5.52, the best move; after Qxf4 …Nd3+, -7.98",
+  "checkerFlag": null
+ },
+ {
+  "id": 175,
+  "game": 1,
+  "ply": 31,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r5k1/2p1p1b1/1pnq2pp/p2pNb2/3P1r2/1NP4P/PP1Q1PP1/2KR3R b - - 1 16",
+   "move": null,
+   "line": []
+  },
+  "gist": "When there are several ways to capture, go through each one for tactics.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "same habit as #123 (check each capture for tactics); habitMoments' captures-count template did not fire on this board.",
+  "engine": "d18 on g2 board 31: …Nxe5 -5.52, the best move; after Qxf4 …Nd3+, -7.98",
+  "checkerFlag": null
+ },
+ {
+  "id": 125,
+  "game": 1,
+  "ply": 31,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r5k1/2p1p1b1/1pnq2pp/p2pNb2/3P1r2/1NP4P/PP1Q1PP1/2KR3R b - - 1 16",
+   "move": null,
+   "line": []
+  },
+  "gist": "Always look at the move that seems impossible; give it ten or fifteen seconds.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "the habit of giving 10-15 seconds to the move that looks impossible (here …Nxe5, which seems to drop the f4 rook to Qxf4) is not said. Closest: whyNotMove/tryLines prove …Nd3+ refutes Qxf4, and temptingRefuted. A habit line keyed on 'the refutation of the obvious capture is a move that looked illegal/hanging' would be needed (habitMoments).",
+  "engine": "d18 on g2 board 31: …Nxe5 -5.52, the best move; after Qxf4 …Nd3+, -7.98",
+  "checkerFlag": null
+ },
+ {
+  "id": 158,
+  "game": 1,
+  "ply": 38,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r5k1/2p1p3/1p4pp/p2Rbb2/5r2/1NP4P/PP3PP1/2K4R b - - 0 19",
+   "move": "Bf6",
+   "line": []
+  },
+  "gist": "Before trading, compare the quality of your piece with his.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "no sentence compares the quality of the pieces before a trade (here keeping the strong dark bishop rather than trading it, e.g. for the knight). tradeJudgement exists (fired on …Nxe5) but not here; it should weigh piece quality (bishop's scope vs the knight) when a trade of the bishop is on offer.",
+  "engine": "d18 on g2 board 37: …a4 -5.65, …Bf6 -5.54, …Bd6 -5.47: agrees, both bishop moves fine",
+  "checkerFlag": null
+ },
+ {
+  "id": 130,
+  "game": 1,
+  "ply": 40,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r5k1/2p1p3/1p3bpp/p2R1b2/5r2/1NP2P1P/PP4P1/2K4R b - - 0 20",
+   "move": "c5",
+   "line": []
+  },
+  "gist": "Prophylactic moves keep the whole plan running.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "principle (prophylactic moves keep the whole plan running) not computed. Closest: moveOrder / planIdeas. Would need a prophylaxis read: this move takes the square the opponent needed to stop the plan (d4 vs …a4).",
+  "engine": "d18 on g2 board 39: …Ra4 -5.58, …Be6 -5.52 (…c5 not in the top 3); after …a4, Nd4 -5.26",
+  "checkerFlag": null
+ },
+ {
+  "id": 177,
+  "game": 1,
+  "ply": 40,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r5k1/2p1p3/1p3bpp/p2R1b2/5r2/1NP2P1P/PP4P1/2K4R b - - 0 20",
+   "move": "c5",
+   "line": []
+  },
+  "gist": "Prophylaxis keeps the plan running smoothly.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "same principle as #130; not computed.",
+  "engine": "d18 on g2 board 39: …Ra4 -5.58, …Be6 -5.52 (…c5 not in the top 3); after …a4, Nd4 -5.26",
+  "checkerFlag": null
+ }
+]

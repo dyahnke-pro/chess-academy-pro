@@ -10,7 +10,7 @@ it('only the quiet …Rh8 keeps Black winning: practically far from simple', () 
   const ms = habitMoments({ fenBefore: fen, san: 'Nc5', history: [], student: 'w', before, after: L([[3, 'h7h3 c8c7']]) });
   const m = ms.find((x) => x.kind === 'won-not-simple');
   expect(m).toMatchObject({ mine: false, only: 'Rh8', next: 'Nc5' });
-  expect(renderHabitMoment(m!, 'Nc5', 'k')).toMatch(/won for them, but only Rh8 keeps it there.*far from simple/);
+  expect(renderHabitMoment(m!, 'Nc5', 'k')).toMatch(/won for them, but only Rh8 keeps it there.*no longer clearly winning\.$/);
 });
 it('not when two moves keep the win', () => {
   const ms = habitMoments({ fenBefore: fen, san: 'Nc5', history: [], student: 'w', before: L([[-307, 'f8h8 f3h3'], [-302, 'd7c5 h7h3']]), after: L([[3, 'h7h3 c8c7']]) });

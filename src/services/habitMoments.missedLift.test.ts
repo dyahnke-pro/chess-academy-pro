@@ -41,7 +41,7 @@ describe('break-too-soon', () => {
     const m = run(BEFORE).find((x) => x.kind === 'break-too-soon');
     expect(m).toBeDefined();
     if (!m) return;
-    expect(renderHabitMoment(m, 'f5', 'k')).toBe('Their f5 is the right break at the wrong moment: it does hit your pawn on e4, but the engine plays …g5 first and only then the same push. Played at once it costs about two pawns. A good idea still has to be timed.');
+    expect(renderHabitMoment(m, 'f5', 'k')).toBe('Their f5 is the right break at the wrong moment: it does hit your pawn on e4, but the engine plays …g5 first and only then the same push. Played at once it costs about two pawns.');
   });
   it('control: no kept line plays the push later — not said', () => {
     expect(run([BEFORE[0], BEFORE[2]]).some((x) => x.kind === 'break-too-soon')).toBe(false);

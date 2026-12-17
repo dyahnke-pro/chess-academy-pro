@@ -161,3 +161,29 @@ describe('the object of a past capture is not a present claim (Black walk 2026-1
     expect(stripDisprovenSentences('The pawn on a5 is weak.', '6k1/5ppp/1p6/R7/8/8/5PPP/6K1 b - - 0 22').dropped).toHaveLength(1);
   });
 });
+
+describe('a square opening its own "X from Y" clause is not one more square of a list (6si_sctYAS0#90)', () => {
+  // the board after Bd3 in the Advance French: e5 pawn, bishop f8, knight g8, f6 and d6 empty
+  const FEN = 'rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5';
+  it('"takes d6 from their bishop on f8 and f6 from their knight on g8" claims no bishop on f6', async () => {
+    const { stripDisprovenSentences } = await import('./boardClaimValidator');
+    expect(stripDisprovenSentences('Your pawn on e5 takes d6 from their bishop on f8 and f6 from their knight on g8: it clamps their development.', FEN).dropped).toEqual([]);
+  });
+  it('a real list still claims every square: no bishops on f8 and f6 here', async () => {
+    const { stripDisprovenSentences } = await import('./boardClaimValidator');
+    expect(stripDisprovenSentences('Their bishops on f8 and f6 cover the dark squares.', FEN).dropped.length).toBe(1);
+  });
+});
+
+describe('a piece never pins itself: "it" before "pins X" is an earlier piece (1671V8LrEwk#46)', () => {
+  // Bb5 played: bishop b5, knight c6, king e8 on one diagonal
+  const FEN = 'r3kr2/p1p2ppp/1pn1bq2/1B1p4/8/P1P2N2/5PPP/1R1QR1K1 b - - 1 17';
+  it('"Bb5 hits your knight on c6, and it pins your knight on c6 to the king" is not refused', async () => {
+    const { stripDisprovenSentences } = await import('./boardClaimValidator');
+    expect(stripDisprovenSentences('Bb5 hits your knight on c6, and it pins your knight on c6 to the king.', FEN).dropped).toEqual([]);
+  });
+  it('a knight said to pin is still refused', async () => {
+    const { stripDisprovenSentences } = await import('./boardClaimValidator');
+    expect(stripDisprovenSentences('Your knight on c6 pins their bishop on b5 to the queen on d1.', FEN).dropped.length).toBe(1);
+  });
+});

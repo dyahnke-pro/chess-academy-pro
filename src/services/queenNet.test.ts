@@ -42,3 +42,30 @@ describe('queenNet: a hit on a queen with nowhere to go', () => {
     expect(queenNet(BOXED, 'Nbd7')).toBeNull();
   });
 });
+
+// Danya 26ZXZEiudhA game 0, 23.g3 (his White): the rook on e6 and the knights
+// cover every square of the queen on f4, with many of his pieces round it.
+const G3 = 'r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 w - - 0 23';
+describe('queenNet: who covers each of the queen\'s squares', () => {
+  it('g3 leaves the queen on f4 nothing, and names who covers its squares and the crowd', () => {
+    const n = queenNet(G3, 'g3');
+    expect(n).toMatchObject({ queen: 'f4', left: [], hits: true });
+    expect(n!.cover[0]).toEqual({ by: 'e6', squares: ['e5', 'd6', 'h6', 'e3', 'e4'] });
+    expect(n!.crowd).toBeGreaterThanOrEqual(4);
+    const line = queenNetLine(n!, true, after(G3, 'g3'));
+    expect(line).toMatch(/It has no safe square left\. Your rook on e6 covers e5, d6, h6, e3 and e4\. Your knight on f3 covers g5 and d2\./);
+  });
+  it('a queen left a safe square gets no cover list (control)', () => {
+    const n = queenNet(RAID, 'Nd4');
+    expect(n?.cover).toEqual([]);
+    expect(queenNetLine(n!, true, after(RAID, 'Nd4'))).not.toMatch(/covers .* and .*, /);
+  });
+});
+
+describe('queenNet: the moved piece\'s other squares are "also"', () => {
+  it('Bg5 hits the queen on d8, covers e7 and h4, and also covers f6', () => {
+    const F = 'r1bqk2r/pppp1pQp/2n5/b3N3/3P4/2n5/PPP2PPP/R1B1KB1R w KQkq - 1 8';
+    const n = queenNet(F, 'Bg5');
+    expect(queenNetLine(n!, true, after(F, 'Bg5'))).toMatch(/It has no safe square left\. Your dark-squared bishop also covers f6\./);
+  });
+});

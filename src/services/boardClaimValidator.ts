@@ -311,8 +311,23 @@ export function validateBoardClaims(
     if (!pinner) continue;
     // Pinner must be a slider; if not (e.g. "the knight pins"), that's
     // checkable too — a knight/pawn/king cannot pin along a ray.
-    const pinnerSq = resolvePresentSquare(chess, pinner);
+    let pinnerSq = resolvePresentSquare(chess, pinner);
     if (!pinnerSq) continue; // can't confirm a present pinner → skip
+    // A piece never pins itself: when the piece named right after the verb is the one the last
+    // reference before it resolves to ("Bb5 hits your knight on c6, and it pins your knight on c6 to
+    // the king" — "it" is the bishop), the pinner is an EARLIER piece; with none named, the claim
+    // has no pinner this check can confirm (1671V8LrEwk#46 was refused as "a knight cannot pin").
+    {
+      const named = firstPieceRef(pinnedPhrase);
+      const namedSq = named ? resolvePresentSquare(chess, named) : null;
+      if (namedSq && namedSq === pinnerSq) {
+        const refs = allPieceRefs(pre);
+        let other: string | null = null;
+        for (let i = refs.length - 1; i >= 0; i--) { const sq = resolvePresentSquare(chess, refs[i]); if (sq && sq !== namedSq) { other = sq; break; } }
+        if (!other) continue;
+        pinnerSq = other;
+      }
+    }
 
     // Resolve the pinned piece. Direct reference first; then a BOUNDED
     // pronoun fallback ("pins it / this / that") → the nearest OTHER
@@ -402,7 +417,9 @@ export function validateBoardClaims(
     // "the knight IS on d7" / "sits on" / "still on" count too — the
     // 2026-07-31 Stoltz bake claimed "knight is on d7" (it was on b6) and
     // the bare on/at pattern missed the linking verb.
-    const fwd = /\b(white|black)?(?:'s)?\s*(pawn|knight|bishop|rook|queen|king)s?\s+(?:(?:is|are|sits|stands|now|still)\s+)*(?:on|at)\s+([a-h][1-8])((?:\s*(?:,|and)\s*[a-h][1-8])*)\b/gi;
+    // …but a square that opens its own "X from Y" clause is not one more square of the list ("takes d6
+    // from their bishop on f8 and f6 from their knight on g8" claims no bishop on f6 — 6si_sctYAS0#90).
+    const fwd = /\b(white|black)?(?:'s)?\s*(pawn|knight|bishop|rook|queen|king)s?\s+(?:(?:is|are|sits|stands|now|still)\s+)*(?:on|at)\s+([a-h][1-8])((?:\s*(?:,|and)\s*[a-h][1-8]\b(?!\s+from\b))*)\b/gi;
     // hyphen OR space form — "the e4-pawn" and "the e4 pawn" both claim
     // occupancy (the 2026-07-30 Bird bake said "d4 pawn" on a d3 board and
     // the hyphen-only pattern missed it).

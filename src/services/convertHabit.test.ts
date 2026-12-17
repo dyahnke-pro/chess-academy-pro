@@ -22,7 +22,7 @@ describe('the conversion habit', () => {
   it('fires on a won board that is tempting a stray', () => {
     const b = beat({ aheadCp: 650, strayTempting: true });
     expect(b?.habit).toBe('convert');
-    expect(b?.text).toMatch(/simplest wins|brilliancy|keeps it simple/);
+    expect(b?.text).toMatch(/material first|wins something first/);
   });
 
   it('stays quiet when nothing on the board tempts a stray', () => {

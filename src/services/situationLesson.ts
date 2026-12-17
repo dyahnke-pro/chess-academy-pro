@@ -340,6 +340,20 @@ export function leadWords(c: Chess, leader: Color, points: number): string {
 
 /** The material balance (White minus Black, in pawns) once a trade the move
  *  started completes (`midTradeSquare`): the piece that took is counted lost. */
+/** The board once a trade the move started completes (`midTradeSquare`): the
+ *  piece that took is off it. The board itself when no trade is under way. */
+function settledBoard(fenBefore: string, san: string, c: Chess): Chess {
+  try {
+    const b = new Chess(fenBefore); const m = b.move(san);
+    if (m && midTradeSquare(c.fen(), m.color, { fenBefore, san })) {
+      const s = new Chess(c.fen());
+      s.remove(m.to);
+      return s;
+    }
+  } catch { /* the board itself */ }
+  return c;
+}
+
 function settledBalance(fenBefore: string, san: string, after: string): number {
   let bal = materialBalance(after);
   try {
@@ -401,7 +415,11 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
   if (bal === 0) return [];
   const leader: Color = bal > 0 ? 'w' : 'b';
   const pts = Math.abs(bal);
-  const a = count(c, leader); const b = count(c, other(leader));
+  // The counts (and the lead in words) are the SETTLED ones: a piece in the
+  // middle of a trade it started is already counted gone (mirror 26ZXZEiudhA
+  // g1 p32: …Nxe5 with dxe5 to come is one piece up, not two).
+  const settled = settledBoard(fenBefore, san, c);
+  const a = count(settled, leader); const b = count(settled, other(leader));
   const out: SituationLesson[] = [];
   const onlyPawns = a.q === b.q && a.r === b.r && a.n + a.b === b.n + b.b && a.p > b.p;
   // "Nothing fancy, finish development first" is false while the leader mates
@@ -416,7 +434,7 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
   // (two points on the count) is still the extra piece the conversion lessons are about.
   const pieceForPawn = pts === 2 && a.q === b.q && a.r === b.r && a.n + a.b === b.n + b.b + 1 && b.p === a.p + 1;
   const extraPiece = a.q === b.q && a.r === b.r && a.n + a.b > b.n + b.b;
-  const lead = pieceForPawn ? 'a piece (for a pawn)' : leadWords(c, leader, pts);
+  const lead = pieceForPawn ? 'a piece (for a pawn)' : leadWords(settled, leader, pts);
   if (pts >= 3 || pieceForPawn) {
     const theirPieces = pieces(c, other(leader)).filter((p) => p.piece !== 'p' && p.piece !== 'k')
       .sort((x, y) => MATERIAL_VALUE[y.piece] - MATERIAL_VALUE[x.piece]);
