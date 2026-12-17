@@ -138,3 +138,22 @@ the three held-out videos (KNwKz9Ssi8c, Y-a6cV08zDM, lLkqjBOGgek) touched for th
 1. Approve the three-number report (coverage / choice / extras + lead) as THE measure.
 2. Approve step 1 starting while games 5–6 finish (no new data, no sessions).
 3. When to run the big walk (step 4) — it costs cloud time; it is the step that makes it learn.
+
+## 8. Second pass against the inventory (2026-12-16 10:05 PM CT, after David: "i no longer trust that you have the best plan")
+
+Why the first draft missed gold: it was built around the cleanest labels (the six keys) and treated
+everything else as "later", instead of asking, asset by asset, what each could do NOW. Re-checked
+every row of §2 that way. Changes:
+
+1. **Step 1 uses all 37 gold videos** (above).
+2. **The composer trains in step 1 too, not step 6.** Gold ideas carry their time `t`, so his ORDER
+   on every board of 37 videos is already there. Order and selection are fitted together.
+3. **A computer-gap report comes out of the same walk, for free.** Every gold idea no fired fact
+   matches is a missing or wrong computer. Ranked by how often he says that kind across 37 videos,
+   it is the mirroring's build list — so the mirroring stops being one video at a time.
+4. **The voiced corpus (7,583 notes, exact positions, 419 videos) is opening training data** for the
+   first ~20 plies, where gold is thin. Used in step 5, after the matcher is proven.
+5. **Reuse, don't rebuild:** `build-idea-training.mjs` (join), `fit-danya-bar-relational.py`
+   (the relation features were drafted Dec 4 and never run), `fit-composer-order.py`.
+6. **Depth caveat stated:** the 37 walks run on bench reads (mostly depth 12); the app reads Learn
+   14 / Review 16. Step 1's numbers are for choosing the method; the final numbers come at app depth.
