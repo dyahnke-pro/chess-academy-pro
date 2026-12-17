@@ -116,7 +116,7 @@ export type TryClaim =
    *  QVw89_6fh2Y#68–69: …a5 hands b5 to the bishop on d3, "pedantic"). */
   | { kind: 'harmless-hole'; hole: Square; by: TryUnit }
   /** A PASSIVE POST (mirror PmStO-m1Eu4 #80, …Ne8 guarding d6): a knight or bishop steps back toward its own side
-   *  and can step to two squares or fewer from there, half or less of what it had; said only for a try the engine rates lower. */
+   *  and can step to two squares or fewer from there, half or less of the three or more it had; said only for a try the engine rates lower. */
   | { kind: 'passive-post'; unit: TryUnit; to: Square; before: number; after: number }
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
@@ -1120,7 +1120,7 @@ function passiveRead(fen: string, m: Move): TryClaim | null {
   const was = reach(fen, m.from);
   const now = reach(after.fen(), m.to);
   if (was === null || now === null) return null;
-  if (now > 2 || now * 2 > was) return null;
+  if (was < 3 || now > 2 || now * 2 > was) return null;
   return { kind: 'passive-post', unit: { piece: m.piece, square: m.from, color: m.color }, to: m.to as Square, before: was, after: now };
 }
 
