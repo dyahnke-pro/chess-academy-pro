@@ -20,3 +20,15 @@ describe('a reply that gives the hit unit up is no free move', () => {
     expect(s.some((x) => /…d5 Nb3 …dxe4.*(win their pawn on e4|wins their pawn on e4)/.test(x))).toBe(true);
   });
 });
+
+// v6b merge control (PmStO #70): Nc4 hits b6 and d6, the exchange count calls one
+// winnable, but the engine's line never takes either — "nothing serious" stands.
+describe('a hit the line leaves alone is still nothing serious', () => {
+  const FEN70 = 'r4rk1/1bqnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w - - 2 13';
+  const NC4: [number, string[]] = [21, ['d2c4', 'f8d8', 'c1g5', 'd7c5', 'e4e5', 'd6e5', 'd4e5', 'c7e5', 'c4e5', 'd8d1', 'a1d1', 'h7h6']];
+  const QE1: [number, string[]] = [-21, ['d1e1', 'f8e8', 'd2c4', 'c7c6', 'b2b4', 'd6d5', 'b4b5', 'a6b5', 'a4b5', 'c6c8', 'a1a8', 'b7a8']];
+  it('If Nc4, it threatens nothing serious', () => {
+    const s = said(FEN70, [NC4, QE1], 'b');
+    expect(s.some((x) => /^If Nc4, it hits .* threatens nothing serious/.test(x))).toBe(true);
+  });
+});

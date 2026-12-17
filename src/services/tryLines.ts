@@ -2111,7 +2111,9 @@ function noThreatRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   if (replied && hits.some((u) => r.from !== u.square && replied.attackers(u.square, them).length > after.attackers(u.square, them).length)) return null;
   // …nor when the reply gives the hit unit up: after it the mover wins it by the exchange count (v6b #294's board:
   // …d5 Nb3 takes the d2 knight off e4 and …dxe4 wins the pawn — "it can be left where it is" was false).
-  if (replied && hits.some((u) => { const x = asTurn(replied, m.color); return !!x && x.get(u.square)?.color === them && legalSeeGainFor(x.fen(), u.square, m.color) > 0; })) return null;
+  // The LINE decides, never a static count: a hit unit the line goes on to take is not "nothing serious"; one the
+  // exchange count calls winnable but the engine's line leaves alone is (v6b merge: Nc4 on b6/d6, PmStO #70).
+  if (replied && hits.some((u) => replied.get(u.square)?.color === them && lineTakesInPlace(w, 2, u))) return null;
   let held: { unit: TryUnit; guards: number; hitsOn: number } | null = null;
   if (hits.length === 1 && r.from !== hits[0].square && r.to !== hits[0].square) {
     const guards = after.attackers(hits[0].square, them).length; const hitsOn = after.attackers(hits[0].square, m.color).length;
@@ -2456,6 +2458,16 @@ export function trappedOn(b: Chess): Array<{ unit: TryUnit; win: string }> {
  *  side takes the unit, wherever it went (v6b F28: "…Rxc8 wins it" when the
  *  line plays …Qf6 and …Rxc8 runs into Na7, forking rook and queen). A piece
  *  the read calls trapped that the best play never wins is not said trapped. */
+/** The line takes the unit on the square it stands on, before it ever moves (a hit that lands, not a trade
+ *  after the unit has gone on to capture something itself). */
+function lineTakesInPlace(w: LineWalk, i: number, unit: TryUnit): boolean {
+  for (const x of w.moves.slice(i)) {
+    if (x.color === unit.color && x.from === unit.square) return false;
+    if (x.color !== unit.color && x.captured && x.to === unit.square) return true;
+  }
+  return false;
+}
+
 function lineTakes(w: LineWalk, i: number, unit: TryUnit): boolean {
   let at: string = unit.square;
   for (const x of w.moves.slice(i)) {
