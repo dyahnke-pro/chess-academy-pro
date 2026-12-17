@@ -869,6 +869,9 @@ const gambitBase = (name: string): string | null => {
   return /\bGambit\b/.test(base) ? base : null;
 };
 
+/** The gambit's own name, up to its word "Gambit": "Evans Gambit Accepted" → "Evans Gambit". */
+const gambitRoot = (base: string): string => base.slice(0, base.indexOf('Gambit') + 'Gambit'.length);
+
 export function gambitSidestepped(history: readonly string[], fenBefore: string, san: string): GambitSidesteppedRead | null {
   const p = played(fenBefore, san);
   if (!p) return null;
@@ -884,7 +887,8 @@ export function gambitSidestepped(history: readonly string[], fenBefore: string,
   const own = gambitBase(main.name);
   for (const r of branchesAt([...h, main.san])) {
     const name = gambitBase(r.name);
-    if (!name || name === own || reachable.has(name)) continue;
+    // "Evans Gambit Accepted" under the main road "Evans Gambit" is the same gambit, the mover's own
+    if (!name || reachable.has(name) || (own !== null && gambitRoot(name) === gambitRoot(own))) continue;
     // the gambit move is the other side's reply, and after the move played it is not legal
     const after = new Chess(p.after.fen());
     let legal = true;

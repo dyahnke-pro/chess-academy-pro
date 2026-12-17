@@ -63,4 +63,9 @@ describe('gambitSidestepped', () => {
     const c = new Chess(); for (const s of vh) c.move(s);
     expect(gambitSidestepped(vh, c.fen(), 'Nf3')).toBeNull();
   });
+  it("not the mover's own gambit under a longer name: c3 instead of the Evans Gambit's b4 (control, 1671V8LrEwk ply 7)", () => {
+    const eh = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5'];
+    const c = new Chess(); for (const s of eh) c.move(s);
+    expect(gambitSidestepped(eh, c.fen(), 'c3')).toBeNull();
+  });
 });
