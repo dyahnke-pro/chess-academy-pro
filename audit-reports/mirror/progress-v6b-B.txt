@@ -32,3 +32,27 @@
 6:40 PM #229 cause: rarity of the d5 sacrifice by c-pawn position needs game statistics | BLOCKED | - | -
 6:50 PM #53 cause: no reader for a piece that blocks a slider's line to a unit it would then win (the knight "tied" to c3) | FIXED (computed in all, plies 19-20; held not-his-idea) | lineBlocker (new, read in guardRemovalConcept) | Their knight on c3 is tied there: it stands between your queen on c7 and their pawn on c2, which can be won once it moves.
 6:50 PM #379 cause: the precision claim is not borne out at d18: …Rad8 +0.45, …d5 +0.53 and …Rfd8 +0.56 all hold after Nc4 | BLOCKED (true version: several moves hold, which alsoGood already says for two of them) | alsoGood | -
+6:51 PM #91 cause: d18 does not have Bh4 as the answer to …h6 (Be3/Bxf6 +0.33, Bh4 +0.07); the checkable half (…h6 about as good as …Nc5, White a little better) is already the probe's verdict | CORRECTED (already said) | tryLines verdict | …h6 is about as good as …Nc5, and they stay a little better.
+6:51 PM #44 cause: development is minors-only in computeMoveFundamentals on purpose (a queen's first step is never called development app-wide); widening it would change every queen move on every video | BLOCKED | moveFundamentals | -
+6:51 PM #11 cause: the c-pawn-block reader (exchangeIdeas.cPawnBlock) is student-only and d-pawn-opening only; this is the opponent's Nc3 in an e-pawn opening, and "the c3-d4 set-up of the Moscow" is opening-plan knowledge | BLOCKED | exchangeIdeas | -
+6:51 PM #18 #19 cause: the d3 try is not among the board's read tries (top three + played), so no line for d3 …d5 exists to compute from | BLOCKED | tryLines | -
+6:51 PM #40 cause: advice against forcing …d5 on a board where White is to move; no …d5 read on this board | BLOCKED | - | -
+6:51 PM #43 #253 cause: move-order reasons (hold …a6 for …Qc7; …Be7 to put off …a6): the engine rates the orders equal, the "why this order" is not computable from one board | BLOCKED | - | -
+6:51 PM #55 cause: the a5 half is said by kingSiege two plies later; "…b5 builds a sturdy chain" is an impression with no board check | BLOCKED | - | -
+6:51 PM #63 cause: "makes White's queenside progress harder" needs a plan-versus-plan read we do not have; the e4 pressure half is computed | BLOCKED | - | -
+6:51 PM #66 cause: a multi-move retreat route chosen to dodge a fork two moves on; no route-with-fork-avoidance reader | BLOCKED | - | -
+6:51 PM #73 cause: the trade's reason (the c4 knight is one of the attackers of d6) would sit in readTrade, which needs an engine read of the line board after …Ne5 Nc4, not in the bench | BLOCKED | tradeQuality.readTrade | -
+6:51 PM #98 cause: tying Qe3 to the later …h6 moment needs a cross-move link (the composer's), not a board fact | BLOCKED | - | -
+6:51 PM #140 cause: the instance is computed (entryGuard, lineBlocker); the general habit needs a habit fact attached to those readers | BLOCKED | - | -
+6:51 PM #162 cause: "could not be stopped" needs every-defence-fails over White's options (a forcing-line verdict) | BLOCKED | - | -
+6:51 PM #168 cause: "aims for a mating net" is a purpose no mating-pattern search on the route computes | BLOCKED | - | -
+6:51 PM #171 cause: d18 has Ra1 best and the d-file open with Rd1 on it; "rooks out of play" is not borne out by a board read (one king square e1 is taken by the rook, which alone is no teaching) | BLOCKED | coordinationGap | -
+6:51 PM #183 cause: "…Nh7 would shut the h-file for your rook" — no reader for a move blocking a file the mover's own rook could use later | BLOCKED | - | -
+6:51 PM #193 cause: habit over the computed weakness count; needs a habit fact | BLOCKED | - | -
+6:51 PM #257 cause: a turning-point tie from this board to a later slip is the composer's cross-move work | BLOCKED | - | -
+6:51 PM #306 cause: d5 cannot be "driven away" by a pawn; a returning knight trades, it does not drive | BLOCKED | squareReads | -
+6:51 PM #326 cause: Qg5 cuts the queen off f6 only along a path that is itself blocked by …Bd6; no line-cut read holds | BLOCKED | lineCut | -
+6:51 PM #331 cause: a piece's history route needs a game-history computer (none registered) | BLOCKED | - | -
+6:51 PM #339 #340 #341 #342 #343 #350 cause: activity/urgency judgements (no activity left, key squares, only chance to get active) with no single board read; #343's reasons sit in other sentences and tying them is the composer's | BLOCKED | - | -
+6:51 PM #364 cause: what falls after the line's end (c3, a4) needs a follow-on line read | BLOCKED | - | -
+6:51 PM #381 cause: holding d6/b6 is the hedgehog plan; the shape is now named (#59) but its plan is only proven for the true Hedgehog (c4 on the board) | BLOCKED | namedStructure | -
