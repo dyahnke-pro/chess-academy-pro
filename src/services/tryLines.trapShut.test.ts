@@ -36,7 +36,7 @@ describe('a passive post (#80)', () => {
   ];
   it('…Ne8: the knight keeps few squares on e8', () => {
     const t = said(FEN80, L80, 'b');
-    expect(t.some((x) => /^…Ne8 puts the knight on e8, a passive post: from there it has (no safe square|one safe square|2 safe squares) to go to, against \d+ on f6\.$/.test(x))).toBe(true);
+    expect(t.some((x) => /^…Ne8 puts the knight on e8, a passive post: from there it can step to one square, against 4 from f6\.$/.test(x))).toBe(true);
   });
   it('not said for the engine\'s own move', () => {
     const t = said(FEN80, [{ moves: ['f6e8', 'c1e3'], cp: 40 }, { moves: ['a8d8', 'c1g5'], cp: 45 }], 'b');
