@@ -56,6 +56,7 @@ import { inaccuracySpeaks, loadInaccuracyVoice } from './inaccuracyVoice';
 import { foldStandingRefrains, emptyRefrainLedger } from './standingRefrains';
 import { renderStructureAtoms } from './structureProse';
 import { coachTurn, habitNeedFrom } from './coachDecider';
+import { setMirrorBoard } from './mirrorKey';
 import { advantageWasMissed } from './reviewWithholding';
 import { PLAN_THREAD_HOLD_PLIES, PLAN_THREAD_KINDS, tellPictureFacts } from './planThread';
 import { createStoryStore, switchesSaid, storyLedger, storyThrough, threadKey, threadStated, threadVariant, PLAN_GOAL, phaseCrossed, openingAt, openingsNamed, noteOpening, lastVerdict, modelGameCited, storyTurn, type ThreadKey, type StoryStore, type StorySeed, type SaidSet } from './gameStory';
@@ -115,7 +116,7 @@ import { FACET_ROLE, type FacetTag } from './reviewFacetRank';
 import { stepOf, FACT_GROUP, type ComputerName, type CoachFact } from './coachFact';
 import { reviewFacet, reworded, type ReviewFacet, type ReviewFacetParts } from './reviewFacet';
 import { type Proof } from './proof';
-import { newPhraseMemory } from '../utils/phraseMemory';
+import { newPhraseMemory, phrasesSpoken } from '../utils/phraseMemory';
 import type { GamePly } from './gameEndReads';
 import { positionOf } from '../utils/samePosition';
 import { yieldToScreen } from '../utils/yieldToScreen';
@@ -2262,6 +2263,11 @@ function* reviewSegmentSteps(
       && !inaccuracySpeaks({ fenBefore: fenChain[i].fenBefore, playedSan: m0.san, bestSan: betterMoveSan(m0.bestMove, m0.san, fenChain[i].fenBefore), ply: m0.ply - 1 });
     const m = quietSlip ? { ...m0, classification: null } : m0;
     const fenPair = fenChain[i];
+    // THE MIRROR KEY'S BOARD (bench only; nothing reads it with no key loaded): what is composed and
+    // decided from here to the end of this move is about this move's boards.
+    setMirrorBoard(fenPair);
+    // A wording picked on an earlier move and never said is forgotten: this move's words start clean.
+    phrasesSpoken(reviewPhrases, []);
     const forcedRunFact = readBoard('forcedRun', { fenBefore: fenPair.fenBefore, san: m.san, student: playerColor === 'black' ? 'b' : 'w', history: sansForRun.slice(0, i), line: sansForRun.slice(i + 1), evalsAfter: gameEvals });
     if (forcedRunFact) forcedRunStart = m.ply;
     const fullMove = Math.ceil(m.ply / 2);
@@ -2974,6 +2980,9 @@ function* reviewSegmentSteps(
           facets.push(raw);
           facetCommits.set(raw, () => {
             for (const k of memoryHere.keys) { thoughtKeys.add(k); if (!nearKeys.has(k)) thoughtLastSaid.set(k, m.ply); }
+            // The wording memory learns what the thought SAID, never what its facts computed
+            // (builder 27: a held luft made the next one "the same back-rank insurance").
+            phrasesSpoken(phrasesHere, thought.kept.map((f) => f.text));
             for (const [k, n] of phrasesHere) thoughtPhrases.set(k, n);
             // A kept fact on a plan thread (a passer made, an outpost
             // planted) is a step the story follows.
@@ -3580,6 +3589,8 @@ function* reviewSegmentSteps(
         // What SPOKE is what survived the turn's length too, not the door's
         // list — an evicted fact is not said and must stay free to speak later.
         const spokenSet = new Set(uncappedParts);
+        // The facets' wording memory advances on what this move SAID (`phrasesSpoken`).
+        phrasesSpoken(reviewPhrases, uncappedParts);
         keptRaw.forEach((raw, i) => {
           if (!spokenSet.has(kept[i].text)) return;
           commitByRaw.get(raw)?.();
@@ -4631,6 +4642,7 @@ function* reviewSegmentSteps(
       prevCap = NO_PREV_CAPTURE;
     }
   }
+  setMirrorBoard(null);
   // THE GAME'S TURNING POINT, read once and kept in its story (P1-8c): the
   // walk's closing line states it from the story when the walk reaches the end
   // (CoachGameReview), on the last segment's checkpoint.
