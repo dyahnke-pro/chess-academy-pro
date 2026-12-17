@@ -8,7 +8,7 @@ Mirrors `src/services/mirrorKey.ts` (`MirrorBoard`, `mirrorBoardKey`, `onBoard`)
 import json, os, re
 import chess
 
-BENCH = {'FRuDd_oXz4': 'r3', '6si_sctYAS0': 'r1', '1671V8LrEwk': 'r1'}
+BENCH = {'FRuDd_oXz4': 'r3', '6si_sctYAS0': 'r1', '1671V8LrEwk': 'r1', '26ZXZEiudhA': 'r1', '358seoKegqA': 'r4', 'PmStO-m1Eu4': 'r8'}
 
 def bkey(fen):
   return ' '.join(fen.split(' ')[:3])
@@ -19,21 +19,25 @@ def after_of(fen, san):
   except Exception:
     return None
 
-def game_moves(V, bench=None):
+def game_moves(V, bench=None, game=0):
   b = bench or os.environ.get('BENCH') or f"data/danya-build-benchmark-{BENCH.get(V.lstrip('-'), 'r1')}"
   c = json.load(open(f'{b}/clocks.json'))
   g = c.get(V) or c.get('-' + V.lstrip('-')) or c.get(V.lstrip('-')) or []
-  return g[0]['moves'] if g else []
+  return g[game]['moves'] if len(g) > game else []
 
 def boards_of(V, bench=None):
   """{idea id: [ {after|at: key}, … ] or None} for every keyed idea of video V."""
   v = V.lstrip('-'); R = 'audit-reports/mirror/'
   K = json.load(open(f'{R}mirror--{v}.json'))['ideas']
   M = {str(r['id']): r for r in json.load(open(f'{R}map--{v}.json'))['records']}
-  mv = game_moves(V, bench)
+  games = {}
   out = {}
   for k, x in K.items():
     co = x.get('coach') or {}
+    # a video with two games: the idea's own game (26ZXZEiudhA)
+    gi = co.get('game', x.get('game', 0)) or 0
+    if gi not in games: games[gi] = game_moves(V, bench, gi)
+    mv = games[gi]
     bs = []
     w = str(co.get('where') or '')
     ply = co.get('ply')

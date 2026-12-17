@@ -1,0 +1,3737 @@
+[
+ {
+  "text": "d4 is the usual move here (81% of master games); Bb5+ is played in 12%, acceptable but less common.",
+  "order": 69.2,
+  "boards": [
+   {
+    "at": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq"
+   }
+  ],
+  "id": "2"
+ },
+ {
+  "text": "It's the Moscow Variation of the Sicilian Defense.",
+  "order": 87.4,
+  "boards": [
+   {
+    "after": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq"
+   },
+   {
+    "at": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq"
+   }
+  ],
+  "id": "4"
+ },
+ {
+  "text": "…Nc6 is playable, a little below …Bd7, and they stay a little better.",
+  "order": 87.4,
+  "boards": [
+   {
+    "at": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq"
+   },
+   {
+    "after": "r1bqkbnr/pp2pppp/2np4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq"
+   }
+  ],
+  "id": "5"
+ },
+ {
+  "text": "…Bd7 is one of the engine's top moves here, with …Nd7 just as good, and the game stays about level.",
+  "order": 87.4,
+  "boards": [
+   {
+    "at": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq"
+   },
+   {
+    "after": "rn1qkbnr/pp1bpppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq"
+   }
+  ],
+  "id": "6"
+ },
+ {
+  "text": "…Nd7 is about as good as …Bd7, and the game stays about level.",
+  "order": 106.1,
+  "boards": [
+   {
+    "after": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq"
+   },
+   {
+    "at": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq"
+   }
+  ],
+  "id": "7"
+ },
+ {
+  "text": "Nd7 is a fully respected master line: 43% of master games here choose it, the other road beside the main move Bd7 (46%).",
+  "order": 117.2,
+  "boards": [
+   {
+    "after": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq"
+   },
+   {
+    "at": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq"
+   }
+  ],
+  "id": "8"
+ },
+ {
+  "text": "You play Nf6 — it develops into the game, fighting for the center on d5, backing the d-pawn's push there, and e4, attacking the pawn there.",
+  "order": 174.0,
+  "boards": [
+   {
+    "after": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R w KQkq"
+   },
+   {
+    "at": "r1bqkbnr/pp1npppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq"
+   }
+  ],
+  "id": "10"
+ },
+ {
+  "text": "They played Nc3 — it adds one guard to their pawn on e4, which your knight on f6 attacks.",
+  "order": 174.0,
+  "boards": [
+   {
+    "at": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R w KQkq"
+   },
+   {
+    "after": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq"
+   }
+  ],
+  "id": "11"
+ },
+ {
+  "text": "After d4 …cxd4 Qxd4 …a6: a balanced structure: they have the queenside majority (three against two), you have the central one (five against four).",
+  "order": 195.2,
+  "boards": [
+   {
+    "at": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq"
+   }
+  ],
+  "id": "12"
+ },
+ {
+  "text": "…e5 gives up d5 for good: no pawn of yours can ever cover it again, and their knight on c3 can land there.",
+  "order": 195.2,
+  "boards": [
+   {
+    "at": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq"
+   },
+   {
+    "after": "r1bqkb1r/pp1n1ppp/3p1n2/1Bp1p3/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq"
+   }
+  ],
+  "id": "13"
+ },
+ {
+  "text": "Your pawns on d6 and e6 set up the Scheveningen centre: once your c-pawn and their d-pawn are traded, it stands.",
+  "order": 234.5,
+  "boards": [
+   {
+    "at": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq"
+   },
+   {
+    "after": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq"
+   }
+  ],
+  "id": "15"
+ },
+ {
+  "text": "d4 is about as good as a5, and the game stays about level.",
+  "order": 254.5,
+  "boards": [
+   {
+    "at": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq"
+   }
+  ],
+  "id": "16"
+ },
+ {
+  "text": "d3 is playable, a little below d4, and the game stays about level.",
+  "order": 265.5,
+  "boards": [
+   {
+    "at": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 w kq"
+   },
+   {
+    "after": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P3P3/2NP1N2/1PP2PPP/R1BQ1RK1 b kq"
+   }
+  ],
+  "id": "17"
+ },
+ {
+  "text": "d3 is playable, a little below d4, and the game stays about level.",
+  "order": 283.2,
+  "boards": [
+   {
+    "at": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 b kq"
+   },
+   {
+    "after": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 w kq"
+   }
+  ],
+  "id": "18"
+ },
+ {
+  "text": "That makes it the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+  "order": 283.2,
+  "boards": [
+   {
+    "after": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2pP3/2N2N2/1PP2PPP/R1BQ1RK1 w kq"
+   },
+   {
+    "at": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P2PP3/2N2N2/1PP2PPP/R1BQ1RK1 b kq"
+   },
+   {
+    "at": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 w kq"
+   },
+   {
+    "after": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P2PP3/2N2N2/1PP2PPP/R1BQ1RK1 b kq"
+   }
+  ],
+  "id": "21"
+ },
+ {
+  "text": "…a6 is playable, a little below …cxd4, and they stay a little better.",
+  "order": 310.2,
+  "boards": [
+   {
+    "at": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P2PP3/2N2N2/1PP2PPP/R1BQ1RK1 b kq"
+   },
+   {
+    "after": "r1bqk2r/1p1nbppp/p2ppn2/1Bp5/P2PP3/2N2N2/1PP2PPP/R1BQ1RK1 w kq"
+   }
+  ],
+  "id": "22"
+ },
+ {
+  "text": "Bxd7+ cannot take your knight on d7 for free, because it is defended 4 times.",
+  "order": 310.2,
+  "boards": [
+   {
+    "after": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2pP3/2N2N2/1PP2PPP/R1BQ1RK1 w kq"
+   },
+   {
+    "at": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P2PP3/2N2N2/1PP2PPP/R1BQ1RK1 b kq"
+   }
+  ],
+  "id": "23"
+ },
+ {
+  "text": "After Nxd4, …a6 hits their bishop on b5, and you gain a tempo.",
+  "order": 331.5,
+  "boards": [
+   {
+    "after": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2pP3/2N2N2/1PP2PPP/R1BQ1RK1 w kq"
+   },
+   {
+    "at": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P2PP3/2N2N2/1PP2PPP/R1BQ1RK1 b kq"
+   },
+   {
+    "at": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2pP3/2N2N2/1PP2PPP/R1BQ1RK1 w kq"
+   }
+  ],
+  "id": "25"
+ },
+ {
+  "text": "A good plan for them: Nb5 hits your queen on c7, then Be3 develops.",
+  "order": 350.1,
+  "boards": [
+   {
+    "after": "r1b1k2r/ppqnbppp/3ppn2/8/P2QP3/2N2N2/1PP1BPPP/R1B2RK1 b kq"
+   },
+   {
+    "at": "r1b1k2r/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w kq"
+   },
+   {
+    "at": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b kq"
+   },
+   {
+    "after": "r1b1k2r/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w kq"
+   }
+  ],
+  "id": "27"
+ },
+ {
+  "text": "Your plan in the best line: …a6 takes b5 from their knight, …Ne5 brings more force toward their king, offers the trade of knights on f3 and centralises on e5, then …Bd7 develops.",
+  "order": 350.1,
+  "boards": [
+   {
+    "at": "r1b1k2r/ppqnbppp/3ppn2/8/P2QP3/2N2N2/1PP1BPPP/R1B2RK1 b kq"
+   },
+   {
+    "after": "r1b1k2r/1pqnbppp/p2ppn2/8/P2QP3/2N2N2/1PP1BPPP/R1B2RK1 w kq"
+   }
+  ],
+  "id": "28"
+ },
+ {
+  "text": "…a6 is one of the engine's top moves here, with …Qc7 just as good, and the game stays about level.",
+  "order": 350.1,
+  "boards": [
+   {
+    "at": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b kq"
+   },
+   {
+    "after": "r1bqk2r/1p1nbppp/p2ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w kq"
+   }
+  ],
+  "id": "29"
+ },
+ {
+  "text": "This is the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+  "order": 387.6,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   }
+  ],
+  "id": "30"
+ },
+ {
+  "text": "Neither side is under any immediate duress: both positions are solid.",
+  "order": 387.6,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   }
+  ],
+  "id": "31"
+ },
+ {
+  "text": "Their bishop on b5 hits your knight on d7, but it stays guarded well enough even with one guard fewer after your move: they cannot win it. Your knight on f6 is safe too: their queen on d4 hits it, but your pawn on g7, knight on d7 and bishop on e7 guard it. Your pawn on a7 is safe too: their queen on d4 hits it, but your rook on a8 guards it. Your pawn on d6 is safe too: their queen on d4 hits it, but your bishop on e7 guards it. Ask whether a capture is really a threat before you react.",
+  "order": 417.0,
+  "boards": [
+   {
+    "after": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   },
+   {
+    "at": "r1bqk2r/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b kq"
+   },
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   }
+  ],
+  "id": "34"
+ },
+ {
+  "text": "Neither side is under any immediate duress: both positions are solid.",
+  "order": 417.0,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   }
+  ],
+  "id": "35"
+ },
+ {
+  "text": "If Bf4, …e5 hits their units on d4 and f4 at once.",
+  "order": 446.2,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   },
+   {
+    "after": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QPB2/2N2N2/1PP2PPP/R4RK1 b -"
+   }
+  ],
+  "id": "36"
+ },
+ {
+  "text": "Their bishop on b5 hits your knight on d7, but it stays guarded well enough even with one guard fewer after your move: they cannot win it. Your knight on f6 is safe too: their queen on d4 hits it, but your pawn on g7, knight on d7 and bishop on e7 guard it. Your pawn on a7 is safe too: their queen on d4 hits it, but your rook on a8 guards it. Your pawn on d6 is safe too: their queen on d4 hits it, but your bishop on e7 guards it. Ask whether a capture is really a threat before you react.",
+  "order": 446.2,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   }
+  ],
+  "id": "37"
+ },
+ {
+  "text": "It also adds a second guard to your pawn on d6, which their queen attacks.",
+  "order": 475.5,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   }
+  ],
+  "id": "38"
+ },
+ {
+  "text": "Bxd7 is playable, a little below a5, and the game stays about level.",
+  "order": 475.5,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   },
+   {
+    "after": "r1bq1rk1/pp1Bbppp/3ppn2/8/P2QP3/2N2N2/1PP2PPP/R1B2RK1 b -"
+   }
+  ],
+  "id": "39"
+ },
+ {
+  "text": "This is the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+  "order": 504.9,
+  "boards": [
+   {
+    "after": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 b -"
+   },
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   }
+  ],
+  "id": "41"
+ },
+ {
+  "text": "Rd1 puts a rook on the half-open d-file and adds pressure on your pawn on d6: as good as the engine's a5.",
+  "order": 532.2,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   },
+   {
+    "after": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 b -"
+   }
+  ],
+  "id": "42"
+ },
+ {
+  "text": "…a6 is one of the engine's top moves here, with …Qc7 just as good, and the game stays about level.",
+  "order": 532.2,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 b -"
+   },
+   {
+    "after": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w -"
+   }
+  ],
+  "id": "43"
+ },
+ {
+  "text": "You go Qc7, which takes the half-open c-file.",
+  "order": 557.5,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 b -"
+   },
+   {
+    "after": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w -"
+   }
+  ],
+  "id": "44"
+ },
+ {
+  "text": "You go Qc7, which presses down the half-open c-file at their knight on c3. Behind it, their pawn on c2 has no guard: if the knight leaves c3, the pawn hangs.",
+  "order": 557.5,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 b -"
+   },
+   {
+    "after": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w -"
+   }
+  ],
+  "id": "45"
+ },
+ {
+  "text": "You play Qc7 — it adds a second guard to your pawn on d6, which their queen attacks.",
+  "order": 557.5,
+  "boards": [
+   {
+    "after": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w -"
+   },
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 b -"
+   }
+  ],
+  "id": "46"
+ },
+ {
+  "text": "…Qc5 is a clear step down from …b6, and they stay a little better.",
+  "order": 557.5,
+  "boards": [
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P3P3/2N1QN2/1PP2PPP/R1BR2K1 b -"
+   },
+   {
+    "after": "r1b2rk1/pp1nbppp/3ppn2/1Bq5/P3P3/2N1QN2/1PP2PPP/R1BR2K1 w -"
+   }
+  ],
+  "id": "47"
+ },
+ {
+  "text": "This is the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+  "order": 579.2,
+  "boards": [
+   {
+    "after": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b -"
+   },
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w -"
+   }
+  ],
+  "id": "48"
+ },
+ {
+  "text": "Nb5 moves their knight out of the way of your queen on c7, which then reaches their pawn on c2: …Qxc2 comes in the line.",
+  "order": 579.2,
+  "boards": [
+   {
+    "at": "r4rk1/ppqbbppp/3ppn2/8/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w -"
+   },
+   {
+    "after": "r4rk1/ppqbbppp/3ppn2/1N6/P2QP3/5N2/1PP2PPP/R1BR2K1 b -"
+   }
+  ],
+  "id": "49"
+ },
+ {
+  "text": "Here's the plan: bring your light-squared bishop into the game, since development comes first. Then put a rook on the c file to hit their pawn on c2.",
+  "order": 579.2,
+  "boards": [
+   {
+    "after": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b -"
+   },
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w -"
+   }
+  ],
+  "id": "50"
+ },
+ {
+  "text": "Your …a6 hits their bishop on b5, but it is no real threat: it steps away with Bc4, Bd3, Be2 or Bf1 to a safe square. Or they trade it off with Bxd7, giving up their bishop pair.",
+  "order": 622.6,
+  "boards": [
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b -"
+   },
+   {
+    "after": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   }
+  ],
+  "id": "51"
+ },
+ {
+  "text": "A good plan for you: …b6 opens b7 for your bishop on c8, …Bb7 develops, then …Rac8 puts a rook on the half-open c-file and adds pressure on their knight on c3.",
+  "order": 622.6,
+  "boards": [
+   {
+    "after": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   },
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b -"
+   }
+  ],
+  "id": "52"
+ },
+ {
+  "text": "Their knight on c3 is tied there: it stands between your queen on c7 and their pawn on c2, which can be won once it moves.",
+  "order": 622.6,
+  "boards": [
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b -"
+   }
+  ],
+  "id": "53"
+ },
+ {
+  "text": "…b6 takes a5 away from them: now a pawn pushed to a5 is simply taken.",
+  "order": 654.1,
+  "boards": [
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b -"
+   },
+   {
+    "after": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   }
+  ],
+  "id": "55"
+ },
+ {
+  "text": "Here's the plan: bring your light-squared bishop into the game, since development comes first. Then put a rook on the c file to hit their pawn on c2.",
+  "order": 681.8,
+  "boards": [
+   {
+    "after": "r1b2rk1/1pqnbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "at": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   },
+   {
+    "at": "r1b2rk1/1pqnbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "58"
+ },
+ {
+  "text": "Your pawns on a6, b6, d6 and e6 make the shape of the Hedgehog, but their c-pawn stands on c2, not c4.",
+  "order": 703.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/1pqnbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "59"
+ },
+ {
+  "text": "Your pawns on a6, b6, d6 and e6 make the shape of the Hedgehog, but their c-pawn stands on c2, not c4.",
+  "order": 722.9,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "61"
+ },
+ {
+  "text": "You go Bb7, which takes aim along the long diagonal at their pawn on e4.",
+  "order": 747.9,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r4rk1/1bqnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "63"
+ },
+ {
+  "text": "Their pieces keep stepping back: Bf1 and Nd2. Now their bishop on c1, knight on d2 and bishop on f1 stand on the back two ranks, so their position is getting more passive.",
+  "order": 747.9,
+  "boards": [
+   {
+    "after": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "64"
+ },
+ {
+  "text": "If Bf4, …e5 hits their units on d4 and f4 at once.",
+  "order": 778.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "after": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "65"
+ },
+ {
+  "text": "After Bg5 …Bb7: the best move is a retreat: Bh4 drops their bishop back from g5.",
+  "order": 778.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "after": "r1b2rk1/2qnbppp/pp1ppn2/6B1/P2QP3/2N2N1P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "66"
+ },
+ {
+  "text": "If Bf4, it hits your pawn on d6 but threatens nothing serious, so you have time for …e5.",
+  "order": 778.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "68"
+ },
+ {
+  "text": "Their resource is the knight: from c4 it hits your pawn on d6. Nothing stops it in the best line.",
+  "order": 807.2,
+  "boards": [
+   {
+    "after": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "69"
+ },
+ {
+  "text": "If Nc4, it hits your pawn on b6 and your pawn on d6 but threatens nothing serious, so you have time for …Rfd8.",
+  "order": 807.2,
+  "boards": [
+   {
+    "after": "r4rk1/1bqnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "70"
+ },
+ {
+  "text": "Their resource is the knight: from c4 it hits your pawn on d6. Nothing stops it in the best line.",
+  "order": 807.2,
+  "boards": [
+   {
+    "after": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "71"
+ },
+ {
+  "text": "…d5 exd5 wins your pawn on d5 for them. The engine still rates …d5 fine: you get enough for it.",
+  "order": 834.2,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r1b2rk1/2qnbppp/pp2pn2/3p4/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "72"
+ },
+ {
+  "text": "After …Ne5 Nc4 …Nxc4 Qxc4 …Qxc4 Bxc4 …Bb7, the queens are off and the engine has the ending about level.",
+  "order": 834.2,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "73"
+ },
+ {
+  "text": "…d5 is playable, a little below …Ne5, and they stay a little better.",
+  "order": 834.2,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "74"
+ },
+ {
+  "text": "Both sides are solid here: nothing is under fire.",
+  "order": 861.2,
+  "boards": [
+   {
+    "after": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "76"
+ },
+ {
+  "text": "…Rad8 and …d5 both hold here, and what separates them is that …d5 steps your pawn off d6, and …Rad8 leaves it hanging.",
+  "order": 913.6,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "at": "r4rk1/1bqnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "79"
+ },
+ {
+  "text": "…Ne8 puts the knight on e8, a passive post: from there it can step to one square, against 4 from f6.",
+  "order": 913.6,
+  "boards": [
+   {
+    "at": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r3nrk1/1bqnbppp/pp1pp3/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "80"
+ },
+ {
+  "text": "After …d5 exd5: their plan in the best line: Bf4 develops and hits your queen on c7, after …Qc5, Qxc5 takes your queen on c5, then Bd6 hits your rook on f8 and offers the trade of bishops on c5.",
+  "order": 937.4,
+  "boards": [
+   {
+    "at": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r4rk1/1bqnbppp/pp2pn2/3p4/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "83"
+ },
+ {
+  "text": "Your Rad8 lines up on their queen on d4 through d7 and d6: when those pieces move, the queen is hit — a line through pieces is still a line: when they move, it opens.",
+  "order": 962.2,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "84"
+ },
+ {
+  "text": "You go Rad8, which lines up on their queen on d4 through d7 and d6: when those pieces move, the queen is hit.",
+  "order": 962.2,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "85"
+ },
+ {
+  "text": "Nxd6 runs into …e5, which hits their queen on d4, so you gain a tempo.",
+  "order": 988.1,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1Npn2/8/P2QP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1Npn2/8/P2QP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "87"
+ },
+ {
+  "text": "…Nc5 is a real mistake: the engine prefers …e5. The answer is Bf4, and the engine rates …Nc5 far worse.",
+  "order": 1014.0,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1Npn2/8/P2QP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bq1bppp/pp1Npn2/2n5/P2QP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "88"
+ },
+ {
+  "text": "…e5 blocks their pawn on e4, so e5 can no longer kick your knight on f6.",
+  "order": 1014.0,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1Npn2/8/P2QP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bqnbppp/pp1N1n2/4p3/P2QP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "89"
+ },
+ {
+  "text": "Bg5 is about as good as Be3, and the game stays about level.",
+  "order": 1046.2,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "after": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "90"
+ },
+ {
+  "text": "…h6 is one of the engine's top moves here, with …Nc5 just as good, and they stay a little better.",
+  "order": 1046.2,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bqnbpp1/pp1ppn1p/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "91"
+ },
+ {
+  "text": "Your …e5 hits their queen on d4, but it is no real threat: it steps away with Qe3 or Qd3 to a safe square.",
+  "order": 1046.2,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "92"
+ },
+ {
+  "text": "That's the price of …e5: no pawn of yours can cover d5 again. Their knight on c3 is one move from it. From there it would hit your bishop on e7, knight on f6 and queen on c7. Keeping that square guarded is part of this structure from here.",
+  "order": 1075.2,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "93"
+ },
+ {
+  "text": "d5 is an outpost for their knight on c3, one jump away: no pawn of yours can ever kick it, and their pawn on e4 backs it up. Your bishop on b7 and knight on f6 keep watch on d5, but a trade there brings their pawn from e4 to d5 instead.",
+  "order": 1095.1,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "95"
+ },
+ {
+  "text": "Two of your weak spots are in their reach. The worst is the hole on d5. Their weak spot you can reach is the pawn on c2.",
+  "order": 1116.6,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "96"
+ },
+ {
+  "text": "…h6 Bxf6 …Bxf6 Nxd6 wins your pawn on d6 for them. …h6 is still about the best you have: the engine rates no other move clearly better.",
+  "order": 1116.6,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bqnbpp1/pp1p1n1p/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "97"
+ },
+ {
+  "text": "They play Qe3 — it unmasks their rook on d1, which now looks straight down the d-file, bearing on your d-pawn.",
+  "order": 1116.6,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "98"
+ },
+ {
+  "text": "After …h6 Bxf6 …Nxf6 Qxb6 …Qb8 Re1 …Nd7, the knight is on d7, where it hits their queen on b6. Moving it also frees your bishop on e7.",
+  "order": 1139.8,
+  "boards": [
+   {
+    "at": "3r1rk1/1bq1bpp1/pp1p1n1p/4p3/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "99"
+ },
+ {
+  "text": "They can get at three of your weak spots. The worst is the pawn on b6, held only by the queen on c7, already hit by their knight on c4. If it falls, they have three queenside pawns against one. You can get at two of their weak spots. The worst is the pawn on e4, already hit by your bishop on b7, knight on f6 and knight on c5.",
+  "order": 1139.8,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "101"
+ },
+ {
+  "text": "…Bc6 is about as good as …Ba8, and they stay clearly better.",
+  "order": 1163.1,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/2qnbppp/ppbp1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "102"
+ },
+ {
+  "text": "…b5 is a real mistake: the engine prefers …Ba8. The answer is axb5, and the engine rates …b5 far worse.",
+  "order": 1163.1,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bqnbppp/p2p1n2/1p2p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "103"
+ },
+ {
+  "text": "…Nc5 gets more active and centralises on c5: a fair plan. The engine prefers …Rb8, about half a pawn better.",
+  "order": 1188.8,
+  "boards": [
+   {
+    "after": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "104"
+ },
+ {
+  "text": "Your plan in the best line: …Ne5 brings more force toward their king, gets more active and centralises on e5, then after Nc4, …Nxc4 takes their knight on c4.",
+  "order": 1188.8,
+  "boards": [
+   {
+    "after": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "106"
+ },
+ {
+  "text": "…Nc5 is playable, a little below …Rb8, and they stay clearly better.",
+  "order": 1188.8,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "107"
+ },
+ {
+  "text": "Your knight adds a third attacker on their pawn on e4. That's three attackers, and the knight on c3 and the queen on e3 guard it. Taking on e4 now wins a pawn.",
+  "order": 1217.1,
+  "boards": [
+   {
+    "after": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "at": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "108"
+ },
+ {
+  "text": "Their Bxf6 comes first for a reason — b4 straight away would have run into your …Ncxe4, and the engine rates it about 2 pawns worse.",
+  "order": 1217.1,
+  "boards": [
+   {
+    "after": "3r1rk1/1bq1bppp/pp1p1B2/2n1p3/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "at": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "109"
+ },
+ {
+  "text": "They are clearly better.",
+  "order": 1217.1,
+  "boards": [
+   {
+    "after": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "at": "3r1rk1/1bq1bppp/pp1p1n2/2n1p1B1/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "110"
+ },
+ {
+  "text": "They play b4 — it kicks your knight off c5, gaining time.",
+  "order": 1244.8,
+  "boards": [
+   {
+    "after": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b -"
+   },
+   {
+    "at": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "111"
+ },
+ {
+  "text": "If …Nd7 Nxd6, they win your pawn on d6. …Nd7 is still about the best you have: the engine rates no other move clearly better.",
+  "order": 1271.9,
+  "boards": [
+   {
+    "at": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bqn1ppp/pp1p1b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "113"
+ },
+ {
+  "text": "You played Bxf6 — it takes with the bishop, not the pawn: taking with the pawn on g7 would double your pawns on the f-file.",
+  "order": 1296.5,
+  "boards": [
+   {
+    "at": "3r1rk1/1bq1bppp/pp1p1B2/2n1p3/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "116"
+ },
+ {
+  "text": "They are clearly better — they are a pawn up.",
+  "order": 1296.5,
+  "boards": [
+   {
+    "after": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "117"
+ },
+ {
+  "text": "keep an eye on the opponent's Nc4 — that's their strongest try here.",
+  "order": 1316.2,
+  "boards": [
+   {
+    "after": "r4rk1/1bqnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "at": "r4rk1/1bqnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   },
+   {
+    "after": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "118"
+ },
+ {
+  "text": "The order matters: …Rad8 before …e5. …e5 at once would have met Qe3, and the engine rates it a little worse.",
+  "order": 1335.2,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r4rk1/1bqnbppp/pp1p1n2/4p3/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "119"
+ },
+ {
+  "text": "…Nb8 hits their bishop on a6, and it opens the line for your rook on d8 to hit their knight on d6.",
+  "order": 1335.2,
+  "boards": [
+   {
+    "after": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "b2r1rk1/2qn1ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "120"
+ },
+ {
+  "text": "Bf1 does nothing against the threat: their knight on d6 was already hanging, and …Rxd6 takes it.",
+  "order": 1353.6,
+  "boards": [
+   {
+    "after": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "b2r1rk1/2qn1ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "121"
+ },
+ {
+  "text": "Nb8 hits their bishop on a6, so the next move needs care: Ncb5 holds, while Bf1 gives up about a pawn.",
+  "order": 1353.6,
+  "boards": [
+   {
+    "at": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "122"
+ },
+ {
+  "text": "If Qd3 …Nxa6, taking back with Qxa6 drops their knight on d6 to …Rxd6.",
+  "order": 1370.5,
+  "boards": [
+   {
+    "at": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2NQ3P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "124"
+ },
+ {
+  "text": "They left their bishop on a6 and hit your queen on c7 instead — the bigger threat comes first. Answer a threat with a threat to something worth more. Nxa6 wins a bishop, but Nxc7 costs you your queen.",
+  "order": 1370.5,
+  "boards": [
+   {
+    "after": "bn1r1rk1/2q2ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "125"
+ },
+ {
+  "text": "…Qc6 is clearly the best move here. The next best, …Qxc2, gives up about half a pawn.",
+  "order": 1410.9,
+  "boards": [
+   {
+    "at": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bn1r1rk1/2q2ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "127"
+ },
+ {
+  "text": "…Qb7 leaves your queen on b7 to be taken: Bxb7 wins it.",
+  "order": 1410.9,
+  "boards": [
+   {
+    "after": "bn1r1rk1/1q3ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bn1r1rk1/2q2ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bn1r1rk1/1q3ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bn1r1rk1/1q3ppp/BQ1N1b2/1N2p3/PP2P3/7P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "128"
+ },
+ {
+  "text": "…Qc6 is clearly the best move here. The next best, …Qxc2, gives up about half a pawn.",
+  "order": 1431.6,
+  "boards": [
+   {
+    "at": "bn1r1rk1/2q2ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bn1r1rk1/5ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2q2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "129"
+ },
+ {
+  "text": "After …Qxc2 Rdc1, your queen on c2 is nearly trapped: only b2 is open.",
+  "order": 1448.2,
+  "boards": [
+   {
+    "at": "bn1r1rk1/2q2ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bn1r1rk1/5ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2q2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "131"
+ },
+ {
+  "text": "…Qxc2 is playable, a little below …Qc6, and they stay clearly better.",
+  "order": 1470.0,
+  "boards": [
+   {
+    "at": "bn1r1rk1/2q2ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bn1r1rk1/5ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2q2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "132"
+ },
+ {
+  "text": "…Qc6 is clearly the best move here. The next best, …Qxc2, gives up about half a pawn.",
+  "order": 1470.0,
+  "boards": [
+   {
+    "at": "bn1r1rk1/2q2ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bn1r1rk1/5ppp/BpqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "133"
+ },
+ {
+  "text": "You play Be7 — it goes after their knight on d6, the only guard of their bishop on c8.",
+  "order": 1531.8,
+  "boards": [
+   {
+    "after": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "135"
+ },
+ {
+  "text": "The order matters: …Be7 before …Rxc8. …Rxc8 at once would have met Na7, which hits your rook on c8 and your queen on c6 at once.",
+  "order": 1531.8,
+  "boards": [
+   {
+    "after": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnr2rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "136"
+ },
+ {
+  "text": "They go Nf5, which attacks your bishop on e7.",
+  "order": 1593.6,
+  "boards": [
+   {
+    "after": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "138"
+ },
+ {
+  "text": "Their knight on b5 is all that keeps your queen off c7: once it moves, …Qc7 hits their bishop on c8.",
+  "order": 1624.5,
+  "boards": [
+   {
+    "at": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "140"
+ },
+ {
+  "text": "Your bishop on e7 is all that keeps their queen off g5: if it moves, Qg5 hits your pawn on e5.",
+  "order": 1624.5,
+  "boards": [
+   {
+    "after": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "141"
+ },
+ {
+  "text": "If Rxd8 …Rxd8, Qg5 hits your units on d8 and g7 at once. …Qf6 guards both.",
+  "order": 1644.4,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "142"
+ },
+ {
+  "text": "On the engine's count they are winning, but in practice it is far from simple: only Nbd6 keeps the win, and a 400 player misses Nbd6 about 74% of the time. The natural Rxd8 gives up about two pawns.",
+  "order": 1655.8,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "143"
+ },
+ {
+  "text": "Na7 is about as good as Bc8, and they stay clearly better.",
+  "order": 1655.8,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bn1r1rk1/5ppp/BpqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bn1r1rk1/N4ppp/BpqN1b2/4p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "144"
+ },
+ {
+  "text": "Nothing guards their bishop on c8, and it is attacked: loose pieces drop off.",
+  "order": 1692.2,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "146"
+ },
+ {
+  "text": "…g6 gives up h6 for good: no pawn of yours can ever cover it again, and their knight on f5 can land there.",
+  "order": 1692.2,
+  "boards": [
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnBr1rk1/5p1p/1pq3p1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "147"
+ },
+ {
+  "text": "They go Qg3, which threatens Qxg7# — delivers checkmate.",
+  "order": 1692.2,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "148"
+ },
+ {
+  "text": "You play Qg6 — it challenges their queen on g3, offering to trade queens.",
+  "order": 1718.0,
+  "boards": [
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "149"
+ },
+ {
+  "text": "Qb3 is the engine's own choice here, and the game stays about level.",
+  "order": 1718.0,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "150"
+ },
+ {
+  "text": "Their c3 hits your bishop on b4, but it can drop back to c5, aimed at their king on g1.",
+  "order": 1743.7,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "152"
+ },
+ {
+  "text": "After …Qxg3 Nxg3 …Rxd1+ Rxd1, every capture has been answered, and they are still a pawn up, exactly as before. …Qxg3 wins nothing back.",
+  "order": 1767.8,
+  "boards": [
+   {
+    "at": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "153"
+ },
+ {
+  "text": "After …Qxg3 Nxg3 …Rxd1+ Rxd1 …Bc5: the best move is a retreat: Bg4 drops their bishop back from c8.",
+  "order": 1767.8,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1p6/1N2pN2/Pb2P3/2P3qP/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "154"
+ },
+ {
+  "text": "If Qxg6, …hxg6 takes back and hits their knight on f5 as it does.",
+  "order": 1767.8,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1p4Q1/1Nb1pN2/P3P3/2P4P/5PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "155"
+ },
+ {
+  "text": "Qxg6 is the engine's own choice here, and you stay a little better.",
+  "order": 1790.5,
+  "boards": [
+   {
+    "at": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1p4Q1/1Nb1pN2/P3P3/2P4P/5PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "156"
+ },
+ {
+  "text": "…Rxc8 gives up the rook, and the trades that follow win the bishop and the knight for it: two pieces for a rook.",
+  "order": 1790.5,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5pp1/1p1N2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5pp1/1p4p1/1Nb1pN2/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5pp1/1p1N2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "157"
+ },
+ {
+  "text": "You go Rxc8, which wins a bishop and a knight for a rook back — if Nxc8, …Rxc8.",
+  "order": 1790.5,
+  "boards": [
+   {
+    "after": "bnr2rk1/5pp1/1p1N2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5pp1/1p1N2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5pp1/1p4p1/1Nb1pN2/P3P3/2P4P/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "158"
+ },
+ {
+  "text": "You go Rxc8, which wins a bishop and a knight for a rook back — if Nxc8, …Rxc8.",
+  "order": 1813.1,
+  "boards": [
+   {
+    "after": "bnr2rk1/5pp1/1p1N2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5pp1/1p1N2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "159"
+ },
+ {
+  "text": "With two pieces against a rook, keep the other pair of rooks on: your rook holds your minor pieces together and meets their rook when it swings from side to side.",
+  "order": 1832.2,
+  "boards": [
+   {
+    "after": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnN2rk1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "160"
+ },
+ {
+  "text": "If …Rxd6 Nxd6 …Bxd6 Rxd6 …Rxc8 Rxb6 …Bxe4, they take your pawn on b6 and you win back their pawn on e4. Even so, the engine prefers …Rxc8.",
+  "order": 1832.2,
+  "boards": [
+   {
+    "at": "bnBr1rk1/5pp1/1p1N2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnB2rk1/5pp1/1p1r2p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "161"
+ },
+ {
+  "text": "The endgame is level.",
+  "order": 1868.2,
+  "boards": [
+   {
+    "at": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "162"
+ },
+ {
+  "text": "You went for Ke7, which guards d7 and d8, the squares where their rooks would come in down the open d-file.",
+  "order": 1868.2,
+  "boards": [
+   {
+    "at": "bnr2k2/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3RK2 b -"
+   },
+   {
+    "after": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3RK2 w -"
+   }
+  ],
+  "id": "163"
+ },
+ {
+  "text": "The plan from here is to win their weak pawn on c3. Here's how: plant your bishop on c4, in front of it, so it can never advance. Then put your rook on its file and trade off the piece that guards it. Count it: you don't hit it yet and they guard it once — bring attackers until yours outnumber the guards.",
+  "order": 1868.2,
+  "boards": [
+   {
+    "after": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3RK2 w -"
+   },
+   {
+    "at": "bnr2k2/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3RK2 b -"
+   },
+   {
+    "at": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3RK2 w -"
+   }
+  ],
+  "id": "164"
+ },
+ {
+  "text": "The plan from here: break with f5 to hit their pawn on e4. Then put a rook on the a or h file to hit their pawns on a4 and h3. And bring your knight to a5, an outpost no pawn can chase it from, and the b-pawn backs it up.",
+  "order": 1893.4,
+  "boards": [
+   {
+    "after": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b -"
+   },
+   {
+    "at": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3RK2 w -"
+   },
+   {
+    "at": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b -"
+   }
+  ],
+  "id": "165"
+ },
+ {
+  "text": "f3 gives up the e3 square for good: no pawn of theirs can cover it again, and your bishop on c5 can get there. The engine prefers a5.",
+  "order": 1893.4,
+  "boards": [
+   {
+    "after": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b -"
+   },
+   {
+    "at": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3RK2 w -"
+   },
+   {
+    "at": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b -"
+   }
+  ],
+  "id": "166"
+ },
+ {
+  "text": "The plan from here is to win their weak pawn on c3. Here's how: plant your bishop on c4, in front of it, so it can never advance. Then put your rook on its file and trade off the piece that guards it. Count it: you don't hit it yet and they guard it once — bring attackers until yours outnumber the guards.",
+  "order": 1893.4,
+  "boards": [
+   {
+    "after": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b -"
+   },
+   {
+    "at": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3RK2 w -"
+   },
+   {
+    "at": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b -"
+   }
+  ],
+  "id": "167"
+ },
+ {
+  "text": "…Nd7 develops, then …Nf6 gets more active: as good as the engine's …Nc6.",
+  "order": 1916.0,
+  "boards": [
+   {
+    "at": "bnr5/4kpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 b -"
+   },
+   {
+    "after": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/3RRK2 w -"
+   }
+  ],
+  "id": "168"
+ },
+ {
+  "text": "If …Nf6, it hits their pawn on e4 but threatens nothing serious, so they have time for Ra1. Their pawn on e4 is guarded twice and hit twice, so it can be left where it is.",
+  "order": 1916.0,
+  "boards": [
+   {
+    "after": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w -"
+   },
+   {
+    "at": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 b -"
+   }
+  ],
+  "id": "169"
+ },
+ {
+  "text": "…Nf8 is a clear step down from …Bb7, and you stay clearly better.",
+  "order": 1934.7,
+  "boards": [
+   {
+    "at": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 b -"
+   },
+   {
+    "after": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w -"
+   }
+  ],
+  "id": "170"
+ },
+ {
+  "text": "Their g4 loosens their own king's cover, and a pawn never moves back: f4 and h4 are left with no pawn to guard them.",
+  "order": 1934.7,
+  "boards": [
+   {
+    "after": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   },
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w -"
+   }
+  ],
+  "id": "172"
+ },
+ {
+  "text": "If g4, their pawn on h3 has no pawn left to guard it, but nothing wins it at once: …Bb7 comes instead.",
+  "order": 1951.7,
+  "boards": [
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   },
+   {
+    "after": "b6r/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w -"
+   }
+  ],
+  "id": "174"
+ },
+ {
+  "text": "Their g4 loosens their own king's cover, and a pawn never moves back: f4 and h4 are left with no pawn to guard them.",
+  "order": 1951.7,
+  "boards": [
+   {
+    "after": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   },
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w -"
+   },
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   }
+  ],
+  "id": "175"
+ },
+ {
+  "text": "g4 has a cost for them: no pawn of theirs can cover f4 again. Your knight is two moves from it. From there it would hit their pawn on h3.",
+  "order": 1951.7,
+  "boards": [
+   {
+    "after": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   },
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P3/2P2P1P/6P1/3RRK2 w -"
+   },
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   }
+  ],
+  "id": "176"
+ },
+ {
+  "text": "…g5 blocks their pawn on g4, so g5 can no longer kick your knight on f6.",
+  "order": 1951.7,
+  "boards": [
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   },
+   {
+    "after": "b1r5/4kpp1/1p3n2/1Nb1p1p1/P3P1P1/2P2P1P/8/3RRK2 w -"
+   }
+  ],
+  "id": "177"
+ },
+ {
+  "text": "…g5 blocks their pawn on g4, so g5 can no longer kick your knight on f6.",
+  "order": 1968.3,
+  "boards": [
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   },
+   {
+    "after": "b1r5/4kpp1/1p3n2/1Nb1p1p1/P3P1P1/2P2P1P/8/3RRK2 w -"
+   }
+  ],
+  "id": "178"
+ },
+ {
+  "text": "After …g5 Ra1: your plan in the best line: …Bb7 heads for a6, …Ba6 hits their knight on b5, then …Ra8 puts a rook on the half-open a-file.",
+  "order": 1977.7,
+  "boards": [
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   },
+   {
+    "after": "b1r5/4kpp1/1p3n2/1Nb1p1p1/P3P1P1/2P2P1P/8/3RRK2 w -"
+   }
+  ],
+  "id": "179"
+ },
+ {
+  "text": "After …Nh7 Re2: With the queens off, the plan is activity: Kg2 brings their king toward the centre and Red2 puts a rook on the open d-file.",
+  "order": 1979.4,
+  "boards": [
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   },
+   {
+    "after": "b1r5/4kppn/1p4p1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w -"
+   }
+  ],
+  "id": "180"
+ },
+ {
+  "text": "After …Rh8 Nc7 …Bc6 Nd5+ …Bxd5 Rxd5 …Nf8: …Ne6 and then …Nf4, the route for your knight.",
+  "order": 1988.9,
+  "boards": [
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   },
+   {
+    "after": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w -"
+   }
+  ],
+  "id": "181"
+ },
+ {
+  "text": "The plan: put a rook on the a or h file to hit their pawns on a4 and h3.",
+  "order": 1988.9,
+  "boards": [
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   }
+  ],
+  "id": "183"
+ },
+ {
+  "text": "…Ne6 takes your knight off the guard of d7: Rd7+ comes in there with check, a move that loses material while the knight still guards d7.",
+  "order": 2006.0,
+  "boards": [
+   {
+    "at": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b -"
+   },
+   {
+    "after": "b1r5/4kpp1/1p2n1p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w -"
+   }
+  ],
+  "id": "184"
+ },
+ {
+  "text": "After …Kf6, their knight on b5 can come to d6, where it would hit your rook on c8. The engine prefers …Kf8.",
+  "order": 2024.8,
+  "boards": [
+   {
+    "after": "b1r5/3Rkpp1/1p2n1p1/1Nb1p3/P3P1P1/2P2P1P/8/3R1K2 b -"
+   },
+   {
+    "at": "b1r5/4kpp1/1p2n1p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w -"
+   },
+   {
+    "at": "b1r5/3Rkpp1/1p2n1p1/1Nb1p3/P3P1P1/2P2P1P/8/3R1K2 b -"
+   },
+   {
+    "after": "b1r5/3R1pp1/1p2nkp1/1Nb1p3/P3P1P1/2P2P1P/8/3R1K2 w -"
+   }
+  ],
+  "id": "186"
+ },
+ {
+  "text": "There are many good moves in this position: Bb7, g5, Rb8 and Bc6 all keep you clearly ahead.",
+  "order": 2024.8,
+  "boards": [
+   {
+    "at": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b -"
+   }
+  ],
+  "id": "187"
+ },
+ {
+  "text": "There are many good moves in this position: Bb7, g5, Rb8 and Bc6 all keep you clearly ahead.",
+  "order": 2024.8,
+  "boards": [
+   {
+    "at": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b -"
+   },
+   {
+    "after": "b1r2n2/4kpp1/1p6/1Nb1p1p1/P3P1P1/2PR1P1P/8/3R1K2 w -"
+   }
+  ],
+  "id": "188"
+ },
+ {
+  "text": "After …Bc6 Na7: your plan in the best line: …Rc7 hits their knight on a7, then after Nxc6+, …Rxc6 takes their knight on c6 and lifts the rook.",
+  "order": 2024.8,
+  "boards": [
+   {
+    "at": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b -"
+   },
+   {
+    "after": "2r2n2/4kpp1/1pb3p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w -"
+   }
+  ],
+  "id": "189"
+ },
+ {
+  "text": "You go Bb7, which brings your bishop out.",
+  "order": 2043.8,
+  "boards": [
+   {
+    "after": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w -"
+   },
+   {
+    "at": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b -"
+   }
+  ],
+  "id": "190"
+ },
+ {
+  "text": "Rd7+ is a check at the king, yet …Nxd7 simply removes the rook. The engine prefers h4.",
+  "order": 2043.8,
+  "boards": [
+   {
+    "after": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w -"
+   },
+   {
+    "at": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b -"
+   }
+  ],
+  "id": "191"
+ },
+ {
+  "text": "You go Bb7, making room for your rook on a8, where it hits their pawn on a4.",
+  "order": 2056.9,
+  "boards": [
+   {
+    "after": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w -"
+   },
+   {
+    "at": "b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b -"
+   }
+  ],
+  "id": "192"
+ },
+ {
+  "text": "On your side of the ledger: the rook on c8, on a file free of its own pawns. They can get at four of your weak spots. The worst is the doubled pawn on g7. On their side: the knight on b5, on an outpost no pawn can kick, the rook on d1, on a file free of its own pawns and the rook on d3, on a file free of its own pawns. You can get at nine of their weak spots. The worst is the pawn on h3.",
+  "order": 2056.9,
+  "boards": [
+   {
+    "at": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b -"
+   }
+  ],
+  "id": "193"
+ },
+ {
+  "text": "…Ra8 is the engine's own choice here, and you stay winning.",
+  "order": 2056.9,
+  "boards": [
+   {
+    "at": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b -"
+   },
+   {
+    "after": "r4n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 w -"
+   }
+  ],
+  "id": "194"
+ },
+ {
+  "text": "You go Ra8, which hits their pawn on a4, and nothing guards it.",
+  "order": 2056.9,
+  "boards": [
+   {
+    "after": "r4n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 w -"
+   },
+   {
+    "at": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b -"
+   }
+  ],
+  "id": "195"
+ },
+ {
+  "text": "You're winning — their isolated pawn on a4 is attacked once and nothing guards it, you win a pawn in the best line.",
+  "order": 2056.9,
+  "boards": [
+   {
+    "at": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b -"
+   }
+  ],
+  "id": "196"
+ },
+ {
+  "text": "Their Nd6 hits your bishop on b7, but it is no real threat: the bishop steps away with …Bc8, …Bc6 or …Ba6, safe there, and nothing else is left loose.",
+  "order": 2077.1,
+  "boards": [
+   {
+    "after": "r4n2/1b2kpp1/1p1N2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 b -"
+   },
+   {
+    "at": "r4n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 w -"
+   }
+  ],
+  "id": "197"
+ },
+ {
+  "text": "…Bc6 is the engine's own choice here, and you stay winning.",
+  "order": 2091.3,
+  "boards": [
+   {
+    "at": "r4n2/1b2kpp1/1p1N2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 b -"
+   },
+   {
+    "after": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 w -"
+   }
+  ],
+  "id": "198"
+ },
+ {
+  "text": "You went for Bc6, which guards d7, the square where their rooks would come in down the open d-file.",
+  "order": 2098.1,
+  "boards": [
+   {
+    "at": "r4n2/1b2kpp1/1p1N2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 b -"
+   },
+   {
+    "after": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 w -"
+   }
+  ],
+  "id": "199"
+ },
+ {
+  "text": "Your knight on e6 can jump to f4, an outpost: your pawn on e5 backs it up, and no pawn of theirs can ever kick it. Nothing of theirs covers f4 yet.",
+  "order": 2111.3,
+  "boards": [
+   {
+    "after": "r7/4kpp1/1pbNn1p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 w -"
+   },
+   {
+    "at": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 b -"
+   }
+  ],
+  "id": "200"
+ },
+ {
+  "text": "Count the attackers and defenders on their knight on d6: two attack it and only one guards it — more attackers than defenders, so it falls.",
+  "order": 2111.3,
+  "boards": [
+   {
+    "after": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 b -"
+   },
+   {
+    "at": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/3R4 w -"
+   },
+   {
+    "at": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 b -"
+   }
+  ],
+  "id": "201"
+ },
+ {
+  "text": "If …Bxd6 Rxb6, the capture on b6 also hits your bishop on c6, and …Rc8 covers it.",
+  "order": 2111.3,
+  "boards": [
+   {
+    "at": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 b -"
+   },
+   {
+    "after": "r4n2/4kpp1/1pbb2p1/4p3/P3P1P1/2PR1P1P/6K1/1R6 w -"
+   }
+  ],
+  "id": "202"
+ },
+ {
+  "text": "…Ne6 or …Bxd6 — both keep the win, so take your pick.",
+  "order": 2111.3,
+  "boards": [
+   {
+    "after": "r7/4kpp1/1pbNn1p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 w -"
+   },
+   {
+    "at": "r4n2/4kpp1/1pbN2p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 b -"
+   }
+  ],
+  "id": "203"
+ },
+ {
+  "text": "They go Kg3, which covers f4, where your knight would fork their king and rook.",
+  "order": 2133.6,
+  "boards": [
+   {
+    "after": "r7/4kpp1/1pbNn1p1/2b1p3/P3P1P1/2PR1PKP/8/1R6 b -"
+   },
+   {
+    "at": "r7/4kpp1/1pbNn1p1/2b1p3/P3P1P1/2PR1P1P/6K1/1R6 w -"
+   }
+  ],
+  "id": "204"
+ },
+ {
+  "text": "After …f5 Nc4: In the best line, …Nf4 swings your knight to the kingside, toward their king.",
+  "order": 2133.6,
+  "boards": [
+   {
+    "at": "r7/4kpp1/1pbNn1p1/2b1p3/P3P1P1/2PR1PKP/8/1R6 b -"
+   }
+  ],
+  "id": "205"
+ },
+ {
+  "text": "…Nf4 or …Bxd6 — both keep the win, so take your pick.",
+  "order": 2133.6,
+  "boards": [
+   {
+    "after": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2PR1PKP/8/1R6 w -"
+   },
+   {
+    "at": "r7/4kpp1/1pbNn1p1/2b1p3/P3P1P1/2PR1PKP/8/1R6 b -"
+   }
+  ],
+  "id": "206"
+ },
+ {
+  "text": "…Rh8 sets up a mate: …Rxh3#. h4 is the answer that stops it.",
+  "order": 2133.6,
+  "boards": [
+   {
+    "after": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b -"
+   },
+   {
+    "at": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2PR1PKP/8/1R6 w -"
+   }
+  ],
+  "id": "207"
+ },
+ {
+  "text": "Everything is under control for you: it is winning, and no queen is left on the other side to cause trouble.",
+  "order": 2133.6,
+  "boards": [
+   {
+    "after": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b -"
+   },
+   {
+    "at": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2PR1PKP/8/1R6 w -"
+   },
+   {
+    "at": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b -"
+   }
+  ],
+  "id": "208"
+ },
+ {
+  "text": "You are well ahead, and Bxa4, Ne2+, Bxd6, Rh8 and f6 all keep it: pick the safest, simplest one rather than calculating the sharpest.",
+  "order": 2157.1,
+  "boards": [
+   {
+    "at": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b -"
+   }
+  ],
+  "id": "209"
+ },
+ {
+  "text": "After …Ne2+ Kh2, …Nxc3 forks their rook on b1, their rook on d1 and their pawn on a4, and the rook on b1 falls.",
+  "order": 2174.9,
+  "boards": [
+   {
+    "after": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w -"
+   },
+   {
+    "at": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b -"
+   }
+  ],
+  "id": "212"
+ },
+ {
+  "text": "The Scheveningen centre is your pawns on d6 and e6 against their pawn on e4, with your c-pawn and their d-pawn gone, as in the open Sicilian.",
+  "order": 2246.7,
+  "boards": [
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   }
+  ],
+  "id": "218"
+ },
+ {
+  "text": "Your pawns on a6, b6, d6 and e6 make the shape of the Hedgehog, but their c-pawn stands on c2, not c4. With that pawn on c4, it would be the Hedgehog itself, and their pawns on c4 and e4 would make the Maróczy bind.",
+  "order": 2289.1,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P1PQP3/2N2N1P/1P3PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "227"
+ },
+ {
+  "text": "If Nd5 …exd5, you win their knight on d5 and come out 2 pawns' worth up.",
+  "order": 2302.5,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P1PQP3/2N2N1P/1P3PP1/R1BR1BK1 w -"
+   },
+   {
+    "after": "r1b2rk1/2qnbppp/pp1ppn2/3N4/P1PQP3/5N1P/1P3PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "228"
+ },
+ {
+  "text": "Nd7 is a fully respected master line: 43% of master games here choose it, the other road beside the main move Bd7 (46%).",
+  "order": 2314.2,
+  "boards": [
+   {
+    "after": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq"
+   },
+   {
+    "at": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq"
+   }
+  ],
+  "id": "230"
+ },
+ {
+  "text": "They go a4, which grabs space on the queenside.",
+  "order": 2382.1,
+  "boards": [
+   {
+    "after": "r1bqkbnr/pp1npppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq"
+   },
+   {
+    "at": "r1bqkbnr/pp1npppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq"
+   }
+  ],
+  "id": "241"
+ },
+ {
+  "text": "…e6 is the engine's own choice here, and the game stays about level.",
+  "order": 2414.8,
+  "boards": [
+   {
+    "after": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq"
+   },
+   {
+    "at": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq"
+   }
+  ],
+  "id": "242"
+ },
+ {
+  "text": "After …g6, the pawn has left g7, so your bishop on f8 can use that square.",
+  "order": 2414.8,
+  "boards": [
+   {
+    "at": "r1bqkb1r/pp1npppp/3p1n2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R b KQkq"
+   },
+   {
+    "after": "r1bqkb1r/pp1npp1p/3p1np1/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq"
+   }
+  ],
+  "id": "247"
+ },
+ {
+  "text": "…a6 is the engine's own choice here, and the game stays about level.",
+  "order": 2480.1,
+  "boards": [
+   {
+    "after": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 b kq"
+   },
+   {
+    "at": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq"
+   },
+   {
+    "at": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 b kq"
+   },
+   {
+    "after": "r1bqkb1r/1p1n1ppp/p2ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 w kq"
+   }
+  ],
+  "id": "252"
+ },
+ {
+  "text": "…Be7 develops: as good as the engine's …a6.",
+  "order": 2512.8,
+  "boards": [
+   {
+    "at": "r1bqkb1r/pp1n1ppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 b kq"
+   },
+   {
+    "after": "r1bqk2r/pp1nbppp/3ppn2/1Bp5/P3P3/2N2N2/1PPP1PPP/R1BQ1RK1 w kq"
+   }
+  ],
+  "id": "253"
+ },
+ {
+  "text": "…a6 is one of the engine's top moves here, with …Qc7 just as good, and the game stays about level.",
+  "order": 2512.8,
+  "boards": [
+   {
+    "after": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 b -"
+   },
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w -"
+   },
+   {
+    "at": "r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 b -"
+   },
+   {
+    "after": "r1bq1rk1/1p1nbppp/p2ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w -"
+   }
+  ],
+  "id": "255"
+ },
+ {
+  "text": "Bxd7 is about as good as a5, and the game stays about level.",
+  "order": 2512.8,
+  "boards": [
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w -"
+   }
+  ],
+  "id": "256"
+ },
+ {
+  "text": "Bxd7 is about as good as a5, and the game stays about level.",
+  "order": 2512.8,
+  "boards": [
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w -"
+   }
+  ],
+  "id": "257"
+ },
+ {
+  "text": "h3 takes g4 from your knight: a fair plan. The engine prefers a5, a little better.",
+  "order": 2545.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 w -"
+   },
+   {
+    "after": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b -"
+   }
+  ],
+  "id": "260"
+ },
+ {
+  "text": "…a6 hits their bishop on b5: as good as the engine's …Rd8.",
+  "order": 2545.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b -"
+   },
+   {
+    "after": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   }
+  ],
+  "id": "262"
+ },
+ {
+  "text": "Bf1 drops back: a fair plan. The engine prefers Bxd7, a little better.",
+  "order": 2545.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/1pqnbppp/p2ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   },
+   {
+    "after": "r1b2rk1/1pqnbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "263"
+ },
+ {
+  "text": "…Ne5 is about as good as …b6, and the game stays about level.",
+  "order": 2545.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/ppqnbppp/3ppn2/1B6/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 b -"
+   },
+   {
+    "after": "r1b2rk1/ppq1bppp/3ppn2/1B2n3/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   }
+  ],
+  "id": "264"
+ },
+ {
+  "text": "Bf4 is the engine's own choice here, and the game stays about level.",
+  "order": 2578.1,
+  "boards": [
+   {
+    "after": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "265"
+ },
+ {
+  "text": "If …e5 Nxe5 …dxe5 Bxe5, taking back with …Qxe5 drops your queen on e5 to Qxe5. Their queen on d4 guards e5.",
+  "order": 2578.1,
+  "boards": [
+   {
+    "after": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "r4rk1/1pqbbppp/p2p1n2/4p3/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "266"
+ },
+ {
+  "text": "If …e5 Nxe5 …dxe5 Bxe5, taking back with …Qxe5 drops your queen on e5 to Qxe5. Their queen on d4 guards e5.",
+  "order": 2578.1,
+  "boards": [
+   {
+    "after": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2p1n2/4p3/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "268"
+ },
+ {
+  "text": "If Bf4, it hits your pawn on d6 but threatens nothing serious, so you have time for …Bc6.",
+  "order": 2610.8,
+  "boards": [
+   {
+    "after": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "r4rk1/1pq1bppp/p1bppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "270"
+ },
+ {
+  "text": "After Bf4 …Bc6 Bxd6 …Bxd6 Qxd6 …Qxd6 Rxd6 …Bxe4 Nxe4 …Nxe4 Rd4, the queens are off and the engine has the ending about level.",
+  "order": 2610.8,
+  "boards": [
+   {
+    "after": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "r4rk1/1pq1bppp/p1bppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "271"
+ },
+ {
+  "text": "After Bf4 …Bc6 Bxd6 …Bxd6 Qxd6 …Qxd6 Rxd6 …Bxe4 Nxe4 …Nxe4 Rd4, the queens are off and the engine has the ending about level.",
+  "order": 2610.8,
+  "boards": [
+   {
+    "after": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w -"
+   },
+   {
+    "at": "r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "r4rk1/1pq1bppp/p1bppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "272"
+ },
+ {
+  "text": "…b6 is one of the engine's top moves here, with …Ne5 just as good, and the game stays about level.",
+  "order": 2610.8,
+  "boards": [
+   {
+    "at": "r1b2rk1/1pqnbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "273"
+ },
+ {
+  "text": "…Bb7 develops: a fair plan. The engine prefers …Ne5, a little better.",
+  "order": 2643.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r4rk1/1bqnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "274"
+ },
+ {
+  "text": "…Rad8 and …d5 both hold here, and what separates them is that …d5 steps your pawn off d6, and …Rad8 leaves it hanging.",
+  "order": 2643.4,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "275"
+ },
+ {
+  "text": "…h6 is playable, a little below …Nc5, and they stay a little better.",
+  "order": 2643.4,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "after": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "276"
+ },
+ {
+  "text": "…e5 is your main mistake of the game so far: it gives up about a pawn, where …Nc5 was the move.",
+  "order": 2643.4,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "277"
+ },
+ {
+  "text": "…e5 is your main mistake of the game so far: it gives up about a pawn, where …Nc5 was the move.",
+  "order": 2643.4,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "278"
+ },
+ {
+  "text": "…e5 is your main mistake of the game so far: it gives up about a pawn, where …Nc5 was the move.",
+  "order": 2676.1,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bq1bppp/pp1ppn2/2n3B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "279"
+ },
+ {
+  "text": "After …Nc5 b4: After …Ncxe4 Nxe4 …Bxe4, Qxb6 wins the pawn back.",
+  "order": 2676.1,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bq1bppp/pp1ppn2/2n3B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "280"
+ },
+ {
+  "text": "After …Nc5 e5 …dxe5 Qxe5 …Qxe5 Nxe5 …Rxd1 Rxd1 …Rd8, the queens are off and the engine has the ending about level.",
+  "order": 2676.1,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bq1bppp/pp1ppn2/2n3B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "281"
+ },
+ {
+  "text": "…Bb7 develops: a fair plan. The engine prefers …Ne5, a little better.",
+  "order": 2708.8,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "283"
+ },
+ {
+  "text": "…d5 forks their bishop on c4 and their knight on e4, and the bishop on c4 falls.",
+  "order": 2708.8,
+  "boards": [
+   {
+    "after": "r4rk1/2q1bppp/pp1ppn2/8/P1BQN3/4B2P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "r4rk1/2q1bppp/pp1ppn2/8/P1BQb3/2N1B2P/1PP2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/pp1ppn2/8/P1nQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "284"
+ },
+ {
+  "text": "…Nd7 is a real mistake: the engine prefers …d5. The answer is Bf1, and the engine rates …Nd7 far worse.",
+  "order": 2741.4,
+  "boards": [
+   {
+    "after": "r4rk1/2q1bppp/pp1ppn2/8/P1BQN3/4B2P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "r4rk1/2q1bppp/pp1ppn2/8/P1BQb3/2N1B2P/1PP2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "r4rk1/2q1bppp/pp1ppn2/8/P1BQN3/4B2P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "r4rk1/2qnbppp/pp1pp3/8/P1BQN3/4B2P/1PP2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "286"
+ },
+ {
+  "text": "If …Nxe4 Qxe4 …d5 Bxd5 …exd5, you win back their bishop on d5. Even so, the engine prefers …d5.",
+  "order": 2741.4,
+  "boards": [
+   {
+    "at": "r4rk1/2q1bppp/pp1ppn2/8/P1BQN3/4B2P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "r4rk1/2q1bppp/pp1pp3/8/P1BQn3/4B2P/1PP2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "288"
+ },
+ {
+  "text": "…d5 forks their bishop on c4 and their knight on e4, and the bishop on c4 falls.",
+  "order": 2741.4,
+  "boards": [
+   {
+    "at": "r4rk1/2q1bppp/pp1ppn2/8/P1BQN3/4B2P/1PP2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "r4rk1/2q1bppp/pp2pn2/3p4/P1BQN3/4B2P/1PP2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "289"
+ },
+ {
+  "text": "f4 is a clear step down from Nc4, and you stay a little better.",
+  "order": 2774.1,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "291"
+ },
+ {
+  "text": "After f4: their f4 changes the plan: their pawn on e4 has no pawn left that can guard it, so it is a new target.",
+  "order": 2774.1,
+  "boards": [
+   {
+    "at": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QPP2/2N4P/1PPN2P1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "292"
+ },
+ {
+  "text": "Their queen on f2 does you a favour: before it, the pawn to d5 dropped material, and now it works.",
+  "order": 2806.8,
+  "boards": [
+   {
+    "at": "r1b2rk1/2q1bppp/ppnppn2/8/P3PP2/2N4P/1PPN1QP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/ppn1pn2/3p4/P3PP2/2N4P/1PPN1QP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "294"
+ },
+ {
+  "text": "Your plan in the best line: …d5 strikes at their pawn on e4 and takes c4 from their knight, …Bc5 hits their queen on f2 and centralises on c5, then …d4 hits their knight on c3.",
+  "order": 2806.8,
+  "boards": [
+   {
+    "after": "r1b2rk1/2q1bppp/ppnppn2/8/P3PP2/2N4P/1PPN1QP1/R1BR1BK1 b -"
+   },
+   {
+    "at": "r1b2rk1/2q1bppp/ppnppn2/8/P2QPP2/2N4P/1PPN2P1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r1b2rk1/2q1bppp/ppn1pn2/3p4/P3PP2/2N4P/1PPN1QP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "295"
+ },
+ {
+  "text": "f4 is a clear step down from Nc4, and you stay a little better.",
+  "order": 2839.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QPP2/2N4P/1PPN2P1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "299"
+ },
+ {
+  "text": "You go Rad8, which lines up on their queen on d4 through d7 and d6: when those pieces move, the queen is hit.",
+  "order": 2872.1,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "301"
+ },
+ {
+  "text": "After Nxd6 e5 Qb4 Nb8 Be3 Rxd6 Rxd6, they give up a knight for two pawns. Be3 keeps it.",
+  "order": 2872.1,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1Npn2/8/P2QP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1Npn2/8/P2QP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bqnbppp/pp1N1n2/4p3/P2QP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "302"
+ },
+ {
+  "text": "Your e5 was a mistake, costing about a point. It let them play Qe3, which unmasks their rook on d1, which now looks straight down the d-file, bearing on your d-pawn, and steps out of the pawn's reach, keeping the queen rather than letting the pawn win it. Nc5 was the better move: it would guard a4, where their knight takes in that line.",
+  "order": 2904.7,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "303"
+ },
+ {
+  "text": "…e5 is your main mistake of the game so far: it gives up about a pawn, where …Nc5 was the move.",
+  "order": 2904.7,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "304"
+ },
+ {
+  "text": "Nd5 is a real mistake: the engine prefers Qe3. The answer is …Bxd5, and the engine rates Nd5 far worse.",
+  "order": 2937.4,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/3Np1B1/P1NQP3/7P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "305"
+ },
+ {
+  "text": "You're clearly worse — your backward pawn on d6 is attacked twice and guarded only once, they win a pawn in the best line.",
+  "order": 2937.4,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqn1ppp/pp1p1b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b -"
+   },
+   {
+    "at": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/P1N1P3/2N1Q2P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "after": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "307"
+ },
+ {
+  "text": "If …Nd7 Nxd6, they win your pawn on d6. …Nd7 is still about the best you have: the engine rates no other move clearly better.",
+  "order": 2937.4,
+  "boards": [
+   {
+    "at": "3r1rk1/1bq2ppp/pp1p1b2/2n1p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bqn1ppp/pp1p1b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "308"
+ },
+ {
+  "text": "…Nb8 is the engine's own choice here, and they stay clearly better.",
+  "order": 2937.4,
+  "boards": [
+   {
+    "at": "b2r1rk1/2qn1ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "309"
+ },
+ {
+  "text": "c3 does nothing against the threat: their bishop on a6 was already hanging, and …Nxa6 takes it. The engine prefers Bc8.",
+  "order": 2970.1,
+  "boards": [
+   {
+    "at": "bn1r1rk1/2q2ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bn1r1rk1/2q2ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "310"
+ },
+ {
+  "text": "The order matters: …Be7 before …Rxc8. …Rxc8 at once would have met Na7, which hits your rook on c8 and your queen on c6 at once.",
+  "order": 2970.1,
+  "boards": [
+   {
+    "after": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnr2rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "311"
+ },
+ {
+  "text": "Their counterplay is the push a5, against your pawn on b6. Nothing stops it in the best line.",
+  "order": 3002.7,
+  "boards": [
+   {
+    "after": "bnq3k1/5ppp/1p3b2/4p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnN3k1/5ppp/1p3b2/4p3/PP2P3/2q1Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnq3k1/5ppp/1p3b2/4p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "314"
+ },
+ {
+  "text": "Qxb6 is about as good as a5, and they stay winning.",
+  "order": 3002.7,
+  "boards": [
+   {
+    "at": "bnq3k1/5ppp/1p3b2/4p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnq3k1/5ppp/1p3b2/P3p3/1P2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "315"
+ },
+ {
+  "text": "You play Be7 — it goes after their knight on d6, the only piece guarding the bishop on c8.",
+  "order": 3002.7,
+  "boards": [
+   {
+    "after": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqN1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "316"
+ },
+ {
+  "text": "Nf5 is the engine's own choice here, and they stay clearly better.",
+  "order": 3002.7,
+  "boards": [
+   {
+    "after": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "317"
+ },
+ {
+  "text": "…Bf6 lets Nbd6 in, and no pawn of yours can ever kick the knight from d6.",
+  "order": 3035.4,
+  "boards": [
+   {
+    "at": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1pq2b2/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "318"
+ },
+ {
+  "text": "Your position is dire whatever you play: even the best try, …Rxc8, leaves you clearly worse.",
+  "order": 3035.4,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1pqN1b2/4pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pq2b2/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqN1b2/4pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnr2rk1/5ppp/1pqN1b2/4pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "319"
+ },
+ {
+  "text": "If …Rxc8, Rd6 hits your units on c6 and f6 at once.",
+  "order": 3035.4,
+  "boards": [
+   {
+    "after": "bnr3k1/5ppp/1pq2b2/4pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnN2rk1/5ppp/1pq2b2/4pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnr3k1/5ppp/1pq2b2/4pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnr3k1/5ppp/1pqR1b2/4pN2/PP2P3/4Q2P/2P2PP1/R5K1 b -"
+   }
+  ],
+  "id": "320"
+ },
+ {
+  "text": "If …Qxe4 Qxe4 …Bxe4 Rxf6, taking back with …gxf6 runs into Ne7+, which forks your king and the rook on c8.",
+  "order": 3068.1,
+  "boards": [
+   {
+    "at": "after Rd6 (ids"
+   },
+   {
+    "at": "bnr3k1/5ppp/1pqR1b2/4pN2/PP2P3/4Q2P/2P2PP1/R5K1 b -"
+   },
+   {
+    "after": "bnr3k1/5ppp/1p1R1b2/4pN2/PP2q3/4Q2P/2P2PP1/R5K1 w -"
+   }
+  ],
+  "id": "322"
+ },
+ {
+  "text": "Their Qg3 was a blunder, costing five points or more. It let you play …Qf6, which guards two pieces at once: your g-pawn and your e-pawn, and it also protects your g-pawn and lines up an x-ray at their rook on a1. Nbd6 was stronger: it would remove the guard.",
+  "order": 3068.1,
+  "boards": [
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "323"
+ },
+ {
+  "text": "Their queen can come to g5 and hit your pawn and your king with mate. It is coming: the best line plays it.",
+  "order": 3100.7,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1pqb4/4pN2/P3P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqN4/4pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1pqN4/4pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "324"
+ },
+ {
+  "text": "Their plan in the best line: Qg5 aims at your pawn on g7 in front of your king, brings more force toward your king and adds pressure on your pawn on g7, Qh6 aims at your pawn on h7 in front of your king and brings more force toward your king, then after …gxf5, Bxf5 takes your pawn on f5.",
+  "order": 3100.7,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1pqb4/4pN2/P3P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqN4/4pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqb4/4pN2/P3P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1pqb4/4pNQ1/P3P3/7P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "325"
+ },
+ {
+  "text": "Their plan in the best line: Qh6 aims at your pawn on h7 in front of your king and brings more force toward your king, then after …gxf5, Bxf5 takes your pawn on f5.",
+  "order": 3133.4,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5p1p/1pqb2p1/4pNQ1/P3P3/7P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqb4/4pNQ1/P3P3/7P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5p1p/1pqb2p1/4pNQ1/P3P3/7P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnBr1rk1/5p1p/1pqb2pQ/4pN2/P3P3/7P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "327"
+ },
+ {
+  "text": "After …Rfe8, Bxh7+ …Kh8 Bg6+ …Kg8 Qh7+ …Kf8 Qxf7# is mate in 4.",
+  "order": 3133.4,
+  "boards": [
+   {
+    "after": "bn1r1rk1/5p1p/1pqb3Q/4pB2/P3P3/7P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5p1p/1pqb3Q/4pp2/P3P3/7P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bn1r1rk1/5p1p/1pqb3Q/4pB2/P3P3/7P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bn1rr1k1/5p1p/1pqb3Q/4pB2/P3P3/7P/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "328"
+ },
+ {
+  "text": "Nbd6 cuts your bishop on b4 off e7, so Ne7+ next would fork your king and the queen on c6.",
+  "order": 3166.1,
+  "boards": [
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1pqN4/4pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "329"
+ },
+ {
+  "text": "Rxd6 is a real mistake: the engine prefers Qg5. The answer is …Qc7, and the engine rates Rxd6 far worse.",
+  "order": 3166.1,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1pqb4/4pN2/P3P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqN4/4pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pqb4/4pN2/P3P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1pqR4/4pN2/P3P3/4Q2P/2P2PP1/R5K1 b -"
+   }
+  ],
+  "id": "330"
+ },
+ {
+  "text": "Your Qg6 was an inaccuracy. It let them play Qb3, which attacks your dark-squared bishop. Qf6 was the better move: it would win a pawn.",
+  "order": 3231.4,
+  "boards": [
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "333"
+ },
+ {
+  "text": "Qb3 is the engine's own choice here, and the game stays about level.",
+  "order": 3231.4,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/1Q5P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "334"
+ },
+ {
+  "text": "…Qg6 is a clear step down from …Qf6, and the game stays about level.",
+  "order": 3231.4,
+  "boards": [
+   {
+    "after": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1p3q2/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "335"
+ },
+ {
+  "text": "Qxg6 is the engine's own choice here, and you stay a little better.",
+  "order": 3231.4,
+  "boards": [
+   {
+    "at": "bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/2P3QP/5PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1p4q1/1Nb1pN2/P3P3/2P3QP/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "336"
+ },
+ {
+  "text": "Re1 is the turning point: before it the game was level; after it they are clearly worse. It gives up about two pawns.",
+  "order": 3264.0,
+  "boards": [
+   {
+    "after": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3R1K1 b -"
+   },
+   {
+    "at": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "337"
+ },
+ {
+  "text": "Their Re1 was a mistake, costing about two points. Nd6 was the better move: it would attack your rook.",
+  "order": 3264.0,
+  "boards": [
+   {
+    "after": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3R1K1 b -"
+   },
+   {
+    "at": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "338"
+ },
+ {
+  "text": "Counting points, their rook against your two minor pieces looks close, but in the middlegame two pieces usually beat a rook: they work together and make threats the rook cannot meet alone.",
+  "order": 3264.0,
+  "boards": [
+   {
+    "at": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3R1K1 b -"
+   }
+  ],
+  "id": "340"
+ },
+ {
+  "text": "Nd6 guards their pawn on e4, which nothing guarded before.",
+  "order": 3296.7,
+  "boards": [
+   {
+    "at": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnr3k1/5pp1/1p1N2p1/2b1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "343"
+ },
+ {
+  "text": "If …Bxd6, Rxd6 takes back and hits your pawn on b6 as it does.",
+  "order": 3296.7,
+  "boards": [
+   {
+    "at": "after Nd6 (ids"
+   },
+   {
+    "at": "bnr3k1/5pp1/1p1N2p1/2b1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnr3k1/5pp1/1p1b2p1/4p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "344"
+ },
+ {
+  "text": "Nc4 would hit your units on b6 and e5 at once. …Nd7 guards both.",
+  "order": 3296.7,
+  "boards": [
+   {
+    "after": "bn4k1/2r2pp1/1p1N2p1/2b1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnr3k1/5pp1/1p1N2p1/2b1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bn4k1/2r2pp1/1p1N2p1/2b1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bn4k1/2r2pp1/1p4p1/2b1p3/P1N1P3/2P4P/5PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "345"
+ },
+ {
+  "text": "Your plan on this board, starting with …Bxd6 Rxd6: …Bc6 gets more active, then after a5, …bxa5 takes their pawn on a5 and pushes the passed pawn.",
+  "order": 3296.7,
+  "boards": [
+   {
+    "after": "bnr3k1/5pp1/1p1N2p1/2b1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnr3k1/5pp1/1p1N2p1/2b1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   },
+   {
+    "after": "bnr3k1/5pp1/1p1b2p1/4p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "346"
+ },
+ {
+  "text": "Rad1 is one of the engine's top moves here, with a5 just as good, and the game stays about level.",
+  "order": 3296.7,
+  "boards": [
+   {
+    "at": "1nr3k1/5pp1/1pbR2p1/4p3/P3P3/2P4P/5PP1/R5K1 w -"
+   },
+   {
+    "after": "1nr3k1/5pp1/1pbR2p1/P3p3/4P3/2P4P/5PP1/R5K1 b -"
+   }
+  ],
+  "id": "347"
+ },
+ {
+  "text": "Their Re1 was a mistake, costing about two points. Nd6 was the better move: it would attack your rook.",
+  "order": 3329.4,
+  "boards": [
+   {
+    "after": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3R1K1 b -"
+   },
+   {
+    "at": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnr3k1/5pp1/1p1N2p1/2b1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "351"
+ },
+ {
+  "text": "a5 is a clear step down from Nd6, and you stay clearly better.",
+  "order": 3362.0,
+  "boards": [
+   {
+    "after": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnN2rk1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnr3k1/5pp1/1p4p1/PNb1p3/4P3/2P4P/5PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "352"
+ },
+ {
+  "text": "Their position is dire whatever they play: even the best try, a5, leaves them clearly worse.",
+  "order": 3362.0,
+  "boards": [
+   {
+    "after": "bnr2k2/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3R1K1 w -"
+   },
+   {
+    "at": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3R1K1 b -"
+   },
+   {
+    "at": "bnr2k2/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R3R1K1 w -"
+   },
+   {
+    "after": "bnr2k2/5pp1/1p4p1/PNb1p3/4P3/2P4P/5PP1/R3R1K1 b -"
+   }
+  ],
+  "id": "353"
+ },
+ {
+  "text": "After Ra1 …Nh5, the knight is on h5, where it eyes g3, a hole no pawn can cover.",
+  "order": 3362.0,
+  "boards": [
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   }
+  ],
+  "id": "354"
+ },
+ {
+  "text": "After …Rh8 Nc7 …Bc6 Nd5+ …Bxd5 Rxd5 …Nf8: …Ne6 and then …Nf4, the route for your knight.",
+  "order": 3460.0,
+  "boards": [
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   },
+   {
+    "after": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w -"
+   }
+  ],
+  "id": "362"
+ },
+ {
+  "text": "Nd6 is a real mistake: the engine prefers Rd2. The answer is …Bxd6, and the engine rates Nd6 far worse.",
+  "order": 3460.0,
+  "boards": [
+   {
+    "at": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w -"
+   },
+   {
+    "after": "b1r5/3nkpp1/1p1N2p1/2b1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   }
+  ],
+  "id": "363"
+ },
+ {
+  "text": "The plan from here is to win their weak pawn on c3. Here's how: plant your knight on c4, in front of it, so it can never advance. Then put your rook on its file and trade off the piece that guards it. Count it: you don't hit it yet and they guard it once — bring attackers until yours outnumber the guards.",
+  "order": 3492.7,
+  "boards": [
+   {
+    "after": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w -"
+   },
+   {
+    "at": "b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b -"
+   },
+   {
+    "at": "b1r5/3nkpp1/1p4p1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 w -"
+   }
+  ],
+  "id": "366"
+ },
+ {
+  "text": "Rdd1 is playable, a little below Rd2, and you stay winning.",
+  "order": 3492.7,
+  "boards": [
+   {
+    "at": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2PR1PKP/8/1R6 w -"
+   },
+   {
+    "after": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/3R4/1R6 b -"
+   }
+  ],
+  "id": "367"
+ },
+ {
+  "text": "If Rd2 …Bxd6, you win their knight on d6 and come out 2 pawns' worth up. Rd2 is still the best they have: the engine rates no other move better.",
+  "order": 3492.7,
+  "boards": [
+   {
+    "at": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2PR1PKP/8/1R6 w -"
+   }
+  ],
+  "id": "368"
+ },
+ {
+  "text": "After …Ne2+ Kh2, …Nxc3 forks their rook on b1, their rook on d1 and their pawn on a4, and the rook on b1 falls.",
+  "order": 3492.7,
+  "boards": [
+   {
+    "after": "r7/4kpp1/1pbN2p1/2b1p3/P3P1P1/2P2PKP/4n3/1R1R4 w -"
+   },
+   {
+    "at": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b -"
+   }
+  ],
+  "id": "369"
+ },
+ {
+  "text": "a5 is a clear step down from g5, and you stay winning.",
+  "order": 3492.7,
+  "boards": [
+   {
+    "at": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w -"
+   },
+   {
+    "after": "2r2n2/1b2kpp1/1p4p1/PNb1p3/4P1P1/2PR1P1P/8/3R1K2 b -"
+   }
+  ],
+  "id": "371"
+ },
+ {
+  "text": "a5 is a clear step down from g5, and you stay winning.",
+  "order": 3525.4,
+  "boards": [
+   {
+    "at": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w -"
+   },
+   {
+    "after": "2r2n2/1b2kpp1/1p4p1/PNb1p3/4P1P1/2PR1P1P/8/3R1K2 b -"
+   }
+  ],
+  "id": "372"
+ },
+ {
+  "text": "…e6 is about as good as …a6, and the game stays about level.",
+  "order": 3525.4,
+  "boards": [
+   {
+    "at": "r1bqkbnr/pp1npppp/3p4/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R b KQkq"
+   },
+   {
+    "after": "r1bqkbnr/pp1n1ppp/3pp3/1Bp5/P3P3/5N2/1PPP1PPP/RNBQK2R w KQkq"
+   }
+  ],
+  "id": "373"
+ },
+ {
+  "text": "…Ne5 is the engine's own choice here, and the game stays about level.",
+  "order": 3525.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/2qnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "374"
+ },
+ {
+  "text": "…Nxc4 is the engine's own choice here, and the game stays about level.",
+  "order": 3525.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/2q1bppp/pp1ppn2/4n3/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/pp1ppn2/8/P1nQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   }
+  ],
+  "id": "376"
+ },
+ {
+  "text": "Qxc4 is one of the engine's top moves here, with Bxc4 just as good, and the game stays about level.",
+  "order": 3525.4,
+  "boards": [
+   {
+    "at": "r1b2rk1/2q1bppp/pp1ppn2/8/P1nQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/pp1ppn2/8/P1Q1P3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "377"
+ },
+ {
+  "text": "After Qxc4 …Qxc4 Bxc4 …Bb7, the queens are off and the engine has the ending about level.",
+  "order": 3558.0,
+  "boards": [
+   {
+    "at": "r1b2rk1/2q1bppp/pp1ppn2/8/P1nQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "after": "r1b2rk1/2q1bppp/pp1ppn2/8/P1Q1P3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "378"
+ },
+ {
+  "text": "…Rad8 and …d5 both hold here, and what separates them is that …d5 steps your pawn off d6, and …Rad8 leaves it hanging.",
+  "order": 3558.0,
+  "boards": [
+   {
+    "at": "r4rk1/1bqnbppp/pp1ppn2/8/P2QP3/2N4P/1PPN1PP1/R1BR1BK1 w -"
+   },
+   {
+    "after": "r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b -"
+   }
+  ],
+  "id": "379"
+ },
+ {
+  "text": "…e5 is a clear step down from …Nc5, and they stay clearly better.",
+  "order": 3558.0,
+  "boards": [
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "380"
+ },
+ {
+  "text": "…Nc5 is the engine's own choice here, and the game stays about level.",
+  "order": 3558.0,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "after": "3r1rk1/1bq1bppp/pp1ppn2/2n3B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "382"
+ },
+ {
+  "text": "Qg5 is the engine's own choice here, and they have a forced mate.",
+  "order": 3590.7,
+  "boards": [
+   {
+    "at": "bnBr1rk1/5ppp/1pqb4/4pN2/P3P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
+   {
+    "after": "bnBr1rk1/5ppp/1pqb4/4pNQ1/P3P3/7P/2P2PP1/R2R2K1 b -"
+   }
+  ],
+  "id": "383"
+ },
+ {
+  "text": "Nc4 is playable, a little below Bxa6, and they stay clearly better.",
+  "order": 3590.7,
+  "boards": [
+   {
+    "after": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 b -"
+   },
+   {
+    "at": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w -"
+   },
+   {
+    "after": "b2r1rk1/2qn1ppp/pp3b2/4p3/PPN1P3/2N1Q2P/2P2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "384"
+ },
+ {
+  "text": "Bxa6 takes the pawn, and the grab is sound: it costs nothing.",
+  "order": 3590.7,
+  "boards": [
+   {
+    "after": "b2r1rk1/2qn1ppp/Bp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "b2r1rk1/2qn1ppp/pp1N1b2/4p3/PP2P3/2N1Q2P/2P2PP1/R2R1BK1 w -"
+   }
+  ],
+  "id": "388"
+ }
+]
