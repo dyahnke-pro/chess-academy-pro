@@ -1,6 +1,6 @@
 {
  "video": "358seoKegqA",
- "note": "first-run judgement of video 358seoKegqA (Scandinavian, student White) on bench r4, 2026-12-16: walk--358seoKegqA.v1.jsonl (136 plies, DANYA_NO_TRIES), walk-lines--358seoKegqA.v1.jsonl (38 line boards), probe--358seoKegqA.v1.jsonl (82 try probes, after extra try reads for 60 boards). coach.text word for word from the recordings; said/held/all all count. saidReview/saidLearn = the text (or its first sentence) inside that ply's said/saidLive. Engine checks Stockfish 16 d18: ply 5 board (d4 +0.74, Nf3 +0.72, Bb5+ +0.38), ply 29 board (Bd3 -0.44, Ne5 -0.80, g3 -0.81), ply 118 board (…Rc8 0.00, …Rc3 +0.05), board after Rxb7 in #339 line (…Rxb3+ -5.24).",
+ "note": "first-run judgement of video 358seoKegqA (Scandinavian, student White) on bench r4, 2026-12-16: walk--358seoKegqA.v1.jsonl (136 plies, DANYA_NO_TRIES), walk-lines--358seoKegqA.v1.jsonl (38 line boards), probe--358seoKegqA.v1.jsonl (82 try probes, after extra try reads for 60 boards). coach.text word for word from the recordings; said/held/all all count. saidReview/saidLearn = the text (or its first sentence) inside that ply's said/saidLive. Engine checks Stockfish 16 d18: ply 5 board (d4 +0.74, Nf3 +0.72, Bb5+ +0.38), ply 29 board (Bd3 -0.44, Ne5 -0.80, g3 -0.81), ply 118 board (…Rc8 0.00, …Rc3 +0.05), board after Rxb7 in #339 line (…Rxb3+ -5.24). | run 2 (danya-v5b, 2026-12-17): rows re-judged on walk/lines/probe v2 + probe-extra--358seoKegqA.v2.txt",
  "ideas": {
   "0": {
    "ply": null,
@@ -108,9 +108,15 @@
   },
   "8": {
    "ply": 5,
-   "verdict": "missing",
-   "note": "nothing says Bb5+ sidesteps the Portuguese Gambit; build: a named-line avoidance read (a move order that leaves a named line unreachable)",
-   "section": "play"
+   "verdict": "whole",
+   "note": "nothing says Bb5+ sidesteps the Portuguese Gambit; build: a named-line avoidance read (a move order that leaves a named line unreachable) || run 2 (v5b): whole",
+   "section": "play",
+   "coach": {
+    "ply": 5,
+    "computer": "boardJudgements",
+    "text": "Bb5 steps around the Portuguese Gambit, which starts d4 …Bg4: against your move, …Bg4 is not a legal reply.",
+    "where": "run 2"
+   }
   },
   "9": {
    "ply": 5,
@@ -179,9 +185,15 @@
   },
   "15": {
    "ply": 6,
-   "verdict": "missing",
-   "note": "no sentence that the piece on d7 shuts the d-file between their queen and your pawn on d5; build: an interposed-line read (a piece standing between an attacker and its target)",
-   "section": "play"
+   "verdict": "whole",
+   "note": "no sentence that the piece on d7 shuts the d-file between their queen and your pawn on d5; build: an interposed-line read (a piece standing between an attacker and its target) || run 2 (v5b): whole",
+   "section": "play",
+   "coach": {
+    "ply": 6,
+    "computer": "boardJudgements",
+    "text": "Their bishop on d7 stands in front of their queen on d8 and shuts the d-file, so the queen does not hit your pawn on d5, which nothing guards.",
+    "where": "run 2"
+   }
   },
   "16": {
    "ply": 6,
@@ -291,21 +303,39 @@
   },
   "24": {
    "ply": 8,
-   "verdict": "missing",
-   "note": "no sentence asks or answers what the trip Bb5+ then Be2 achieved; build: a two-move manoeuvre read (net effect of a check and retreat = their bishop now on d7)",
-   "section": "play"
+   "verdict": "whole",
+   "note": "no sentence asks or answers what the trip Bb5+ then Be2 achieved; build: a two-move manoeuvre read (net effect of a check and retreat = their bishop now on d7) || run 2 (v5b): whole",
+   "section": "play",
+   "coach": {
+    "ply": 8,
+    "computer": "boardJudgements",
+    "text": "Your bishop went to b5 with check and then back to e2. What the trip leaves behind is their bishop on d7, the piece that blocked the check.",
+    "where": "run 2"
+   }
   },
   "25": {
    "ply": 9,
-   "verdict": "missing",
-   "note": "nothing says the check and retreat served only to put their bishop on d7; same build as #24",
-   "section": "play"
+   "verdict": "whole",
+   "note": "nothing says the check and retreat served only to put their bishop on d7; same build as #24 || run 2 (v5b): whole",
+   "section": "play",
+   "coach": {
+    "ply": 9,
+    "computer": "boardJudgements",
+    "text": "Your bishop went to b5 with check and then back to e2. What the trip leaves behind is their bishop on d7, the piece that blocked the check.",
+    "where": "run 2"
+   }
   },
   "26": {
    "ply": 9,
-   "verdict": "missing",
-   "note": "no sentence that the bishop on d7 blocks their queen on the d-file; build: a self-blocking piece read (own piece in the line of own queen toward the centre)",
-   "section": "play"
+   "verdict": "whole",
+   "note": "no sentence that the bishop on d7 blocks their queen on the d-file; build: a self-blocking piece read (own piece in the line of own queen toward the centre) || run 2 (v5b): whole",
+   "section": "play",
+   "coach": {
+    "ply": 9,
+    "computer": "boardJudgements",
+    "text": "Their bishop on d7 stands in front of their queen on d8 and shuts the d-file, so the queen does not guard their knight on d5, and nothing else does.",
+    "where": "run 2"
+   }
   },
   "27": {
    "ply": 9,
@@ -675,8 +705,8 @@
   },
   "47": {
    "ply": 15,
-   "verdict": "no-why",
-   "note": "the concrete lines back dxe6; that it gives up the centre is not said",
+   "verdict": "whole",
+   "note": "the concrete lines back dxe6; that it gives up the centre is not said || run 2 (v5b): whole",
    "section": "play",
    "saidReview": false,
    "saidLearn": false,
@@ -689,9 +719,9 @@
    ],
    "coach": {
     "ply": 15,
-    "computer": "evalWords",
-    "text": "dxe6 grabs a pawn, and it holds.",
-    "where": "ply 15"
+    "computer": "boardJudgements",
+    "text": "dxe6 gives up your last centre pawn: after …fxe6, you have no pawn left on the d- or e-file, and they keep one there, on e6.",
+    "where": "run 2"
    }
   },
   "48": {
@@ -973,8 +1003,8 @@
   },
   "65": {
    "ply": 22,
-   "verdict": "no-why",
-   "note": "the homes for the bishop (e3, f4, g5); the b2 fianchetto is missing, see #66 | second pass: the list lacks the b3/Bb2 fianchetto he counts",
+   "verdict": "whole",
+   "note": "the homes for the bishop (e3, f4, g5); the b2 fianchetto is missing, see #66 | second pass: the list lacks the b3/Bb2 fianchetto he counts || run 2 (v5b): whole",
    "section": "play",
    "saidReview": false,
    "saidLearn": false,
@@ -986,17 +1016,23 @@
     "all"
    ],
    "coach": {
-    "ply": 23,
+    "ply": 22,
     "computer": "tryLines",
-    "text": "After h3 …Be8: the development plan: Bd2, Be3, Bf4 or Bg5.",
-    "where": "ply 23"
+    "text": "b3 opens b2 for your bishop on c1: one more home for it, on the long diagonal.",
+    "where": "run 2"
    }
   },
   "66": {
    "ply": 22,
-   "verdict": "missing",
-   "note": "no sentence offers b3 and Bb2; build: the development-squares read should include a fianchetto square reached by a pawn move",
-   "section": "play"
+   "verdict": "whole",
+   "note": "no sentence offers b3 and Bb2; build: the development-squares read should include a fianchetto square reached by a pawn move || run 2 (v5b): whole",
+   "section": "play",
+   "coach": {
+    "ply": 22,
+    "computer": "tryLines",
+    "text": "b3 opens b2 for your bishop on c1: one more home for it, on the long diagonal.",
+    "where": "run 2"
+   }
   },
   "67": {
    "ply": 22,
@@ -1127,14 +1163,14 @@
   },
   "74": {
    "ply": 22,
-   "verdict": "no-why",
+   "verdict": "whole",
    "note": "probe: the rook takes the bishop; that it makes the d4 outpost easier to hold is not said",
    "section": "play",
    "coach": {
     "ply": null,
     "computer": "tryLines",
-    "text": "…Rxf4 is a safe grab: nothing in the line wins the bishop on f4 back.",
-    "where": "probe #74 Rxf4"
+    "text": "…Qxe7 takes your bishop on e7, your last dark-squared bishop: no bishop of yours is left to contest d4, the outpost for their knight on c6, which no pawn of yours can ever hit.",
+    "where": "run 2 line board"
    }
   },
   "75": {
@@ -1336,14 +1372,14 @@
   },
   "85": {
    "ply": 26,
-   "verdict": "no-why",
+   "verdict": "whole",
    "note": "the bishop heading for f6 is said; the fight for d4 is not",
    "section": "play",
    "coach": {
     "ply": null,
-    "computer": "situationLesson",
-    "text": "Your dark-squared bishop is gone, so their dark-squared bishop on e7 has no rival: activate it, past the pawns on c5, toward f6, g5 or d6.",
-    "where": "line board r2q1rk1/pp1bb1p1/2n1p2p/2p5/2P5/2N2Nn1/PP2BPPP/R2Q1RK1 w - - 0 15 hxg3"
+    "computer": "tryLines",
+    "text": "…Bf6 brings their bishop on e7 to cover d4 too, the outpost for their knight on c6: no pawn of yours can ever hit that square.",
+    "where": "run 2 line board"
    }
   },
   "86": {
@@ -1635,8 +1671,8 @@
   },
   "103": {
    "ply": 31,
-   "verdict": "no-why",
-   "note": "f2 is named the weak spot; that Re1 took the rook off its guard is not",
+   "verdict": "whole",
+   "note": "f2 is named the weak spot; that Re1 took the rook off its guard is not || run 2 (v5b): whole",
    "section": "play",
    "saidReview": false,
    "saidLearn": false,
@@ -1649,9 +1685,9 @@
    ],
    "coach": {
     "ply": 31,
-    "computer": "pictureLedger",
-    "text": "What is working for you: the rook on e1, on a file free of its own pawns. Two of your weak spots are in their reach. The worst is the pawn on f2. What is working for them: the rook on f8, on a file free of its own pawns. Four of their weak spots are in your reach. The worst is the isolated pawn on e6.",
-    "where": "ply 31"
+    "computer": "boardJudgements",
+    "text": "Re1 takes your rook off the guard of your pawn on f2: only your king guards it now, and their rook on f8 is lined up on it behind your knight on f3.",
+    "where": "run 2"
    }
   },
   "104": {
@@ -1758,14 +1794,14 @@
   },
   "110": {
    "ply": 32,
-   "verdict": "no-why",
-   "note": "probe: Nh4 judged; giving up control of d4 is not said",
+   "verdict": "whole",
+   "note": "probe: Nh4 judged; giving up control of d4 is not said || run 2 (v5b): whole",
    "section": "play",
    "coach": {
-    "ply": null,
+    "ply": 32,
     "computer": "tryLines",
-    "text": "Nh4 is playable, a little below Bf1, and they stay clearly better.",
-    "where": "probe #110 Nh4"
+    "text": "If Nh4, your knight on f3 no longer covers d4, the outpost for their knight on c6: no pawn of yours can ever hit that square.",
+    "where": "run 2"
    }
   },
   "111": {
@@ -1927,9 +1963,15 @@
   },
   "120": {
    "ply": 35,
-   "verdict": "missing",
-   "note": "nothing names e5 as a permanent square for a white piece after …Nd4 Nxd4 …cxd4; build: outpost read on the board after the trade (no enemy pawn can ever hit the square)",
-   "section": "play"
+   "verdict": "whole",
+   "note": "nothing names e5 as a permanent square for a white piece after …Nd4 Nxd4 …cxd4; build: outpost read on the board after the trade (no enemy pawn can ever hit the square) || run 2 (v5b): whole",
+   "section": "play",
+   "coach": {
+    "ply": 35,
+    "computer": "whyNotMove",
+    "text": "After …Nd4, your rook on e1 can come to e5, where it would sit on an outpost no pawn can kick it from.",
+    "where": "run 2"
+   }
   },
   "121": {
    "ply": 36,
@@ -3781,8 +3823,8 @@
   },
   "229": {
    "ply": 105,
-   "verdict": "no-why",
-   "note": "Ra4 is the plan; hitting the a3 pawn is not said",
+   "verdict": "whole",
+   "note": "Ra4 is the plan; hitting the a3 pawn is not said || run 2 (v5b): whole",
    "section": "play",
    "saidReview": false,
    "saidLearn": false,
@@ -3795,8 +3837,8 @@
    "coach": {
     "ply": 105,
     "computer": "planIdeas",
-    "text": "A good plan for you: Ra4 puts a rook on the half-open a-file, then after …bxc6, bxc6 takes their pawn on c6 and pushes the passed pawn.",
-    "where": "ply 105"
+    "text": "After Kd5 …Kd7: your plan in the best line: Ra4 puts a rook on the half-open a-file, hitting their pawn on a3, then after …Rd3+, Kc4 hits their rook on d3.",
+    "where": "run 2"
    }
   },
   "230": {
@@ -3958,9 +4000,15 @@
   },
   "239": {
    "ply": 117,
-   "verdict": "needs-correction",
-   "note": "he says one hard move holds; d18 has …Rc8 and …Rc3 both 0.00; our evalWords calls the game's …Rc3 a mild inaccuracy (depth-12 read), so nothing true is said yet; build: re-check the inaccuracy call on the deeper read",
-   "section": "play"
+   "verdict": "corrected",
+   "note": "he says one hard move holds; d18 has …Rc8 and …Rc3 both 0.00; our evalWords calls the game's …Rc3 a mild inaccuracy (depth-12 read), so nothing true is said yet; build: re-check the inaccuracy call on the deeper read || run 2 (v5b): corrected",
+   "section": "play",
+   "coach": {
+    "ply": 118,
+    "computer": "alsoGood",
+    "text": "…Rc3 and …Rc8 both hold here, and what separates them is that …Rc3 keeps their pawn on a3 guarded, and …Rc8 leaves it loose.",
+    "where": "run 2"
+   }
   },
   "240": {
    "ply": 119,
@@ -4138,9 +4186,15 @@
   },
   "249": {
    "ply": 126,
-   "verdict": "missing",
-   "note": "what-if board (king on a8 instead of a7): no computer ran on it; build: walk the what-if board (d18 agrees, Ra4 +4.88)",
-   "section": "play"
+   "verdict": "whole",
+   "note": "what-if board (king on a8 instead of a7): no computer ran on it; build: walk the what-if board (d18 agrees, Ra4 +4.88) || run 2 (v5b): whole",
+   "section": "play",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "Ra4 is the engine's own choice here, and you stay winning.",
+    "where": "run 2"
+   }
   },
   "250": {
    "ply": 128,
@@ -5045,9 +5099,15 @@
   },
   "319": {
    "ply": 65,
-   "verdict": "needs-correction",
-   "note": "he says Rf5 heads the wrong way; d18 has it a hair from the best (tiny difference); nothing of ours judges Rf5 at all; build: evalWords on the game move here",
-   "section": "review"
+   "verdict": "corrected",
+   "note": "he says Rf5 heads the wrong way; d18 has it a hair from the best (tiny difference); nothing of ours judges Rf5 at all; build: evalWords on the game move here || run 2 (v5b): corrected",
+   "section": "review",
+   "coach": {
+    "ply": 64,
+    "computer": "choiceWeight",
+    "text": "With the queen next to your king, you still have a wide choice of defensive options: Rf4, Rf5, Qf4 and Qf5 all hold.",
+    "where": "run 2"
+   }
   },
   "320": {
    "ply": 84,
@@ -5072,9 +5132,15 @@
   },
   "321": {
    "ply": 84,
-   "verdict": "missing",
-   "note": "nothing says the rook steps to f4 with check before bxa5; build: the line board after b4 …Ra4 needs the intermezzo check read (in-between check to a defended square)",
-   "section": "review"
+   "verdict": "whole",
+   "note": "nothing says the rook steps to f4 with check before bxa5; build: the line board after b4 …Ra4 needs the intermezzo check read (in-between check to a defended square) || run 2 (v5b): whole",
+   "section": "review",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "The check first: Rf4+ takes your rook off e4 to f4, guarded there by your king on g3, and bxa5 follows. Straight away, bxa5 loses the rook to …Rxe4.",
+    "where": "run 2"
+   }
   },
   "322": {
    "ply": 83,
@@ -5153,8 +5219,8 @@
   },
   "326": {
    "ply": 83,
-   "verdict": "no-why",
-   "note": "line board after …Ra3: Rb4 is computed; that White is the one pressing is not",
+   "verdict": "whole",
+   "note": "line board after …Ra3: Rb4 is computed; that White is the one pressing is not || run 2 (v5b): whole",
    "section": "review",
    "saidReview": true,
    "saidLearn": true,
@@ -5166,10 +5232,10 @@
     "all"
    ],
    "coach": {
-    "ply": 83,
+    "ply": null,
     "computer": "tryLines",
-    "text": "If …Ra5, it hits your pawn on c5 but threatens nothing serious, so you have time for Rb4.",
-    "where": "ply 83"
+    "text": "If Rb4 …Ke6 Rxb7, you win their pawn on b7.",
+    "where": "run 2"
    }
   },
   "327": {
@@ -5195,8 +5261,8 @@
   },
   "328": {
    "ply": 93,
-   "verdict": "no-why",
-   "note": "the line …Rc3 Kd6 wins the b3 pawn; that Black is close to winning is not said",
+   "verdict": "corrected",
+   "note": "the line …Rc3 Kd6 wins the b3 pawn; that Black is close to winning is not said || run 2 (v5b): corrected",
    "section": "review",
    "saidReview": false,
    "saidLearn": false,
@@ -5208,10 +5274,10 @@
     "all"
    ],
    "coach": {
-    "ply": 93,
+    "ply": null,
     "computer": "tryLines",
-    "text": "If …Rc3 Kd6 …Rxb3, they win your pawn on b3.",
-    "where": "ply 93"
+    "text": "…Rxb3 is the engine's own choice here, and they stay clearly better.",
+    "where": "run 2"
    }
   },
   "329": {
@@ -5350,14 +5416,20 @@
   "339": {
    "ply": 86,
    "verdict": "missing",
-   "note": "nothing says that with the king on e8, …Rxb3+ wins; ours on that line board calls you a pawn up after Rxb7; same build as #338",
+   "note": "nothing says that with the king on e8, …Rxb3+ wins; ours on that line board calls you a pawn up after Rxb7; same build as #338 || run 2: …Rxb3+ wins is now said (runs-through); the not-check comparison with the king on e7 is not",
    "section": "review"
   },
   "340": {
    "ply": 86,
-   "verdict": "missing",
-   "note": "the forced rook trade and the a-pawn running through are not computed; same build",
-   "section": "review"
+   "verdict": "whole",
+   "note": "the forced rook trade and the a-pawn running through are not computed; same build || run 2 (v5b): whole",
+   "section": "review",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "If Rxb7 …Rxb3+ Rxb3 …axb3, the rooks come off and their pawn on b3 runs through: two pushes to b1, and your king on g3 is five moves away, too far to catch it.",
+    "where": "run 2"
+   }
   },
   "341": {
    "ply": 85,

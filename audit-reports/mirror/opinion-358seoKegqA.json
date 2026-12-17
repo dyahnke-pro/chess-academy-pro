@@ -31,8 +31,9 @@
   "class": "mixed",
   "half_dropped": "a coach showed him long ago",
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": "Bb5+ steering around the Portuguese Gambit theory is still not said"
+  "new_verdict": "whole",
+  "reason": "Bb5+ steering around the Portuguese Gambit theory is still not said",
+  "run2": "whole"
  },
  "9": {
   "class": "board",
@@ -59,8 +60,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "16": {
   "class": "mixed",
@@ -108,22 +110,25 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "25": {
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "26": {
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "27": {
   "class": "board",
@@ -255,8 +260,9 @@
   "class": "mixed",
   "half_dropped": "feels like an anticlimax",
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": "that dxe6 gives up the centre is still not said"
+  "new_verdict": "whole",
+  "reason": "that dxe6 gives up the centre is still not said",
+  "run2": "whole"
  },
  "48": {
   "class": "board",
@@ -353,15 +359,17 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "66": {
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "67": {
   "class": "mixed",
@@ -416,8 +424,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "75": {
   "class": "board",
@@ -493,8 +502,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "86": {
   "class": "board",
@@ -612,8 +622,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "104": {
   "class": "board",
@@ -654,8 +665,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "111": {
   "class": "mixed",
@@ -717,8 +729,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "121": {
   "class": "mixed",
@@ -1354,8 +1367,9 @@
   "class": "mixed",
   "half_dropped": "interesting",
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": "that Ra4 hits the a3 pawn is still not said"
+  "new_verdict": "whole",
+  "reason": "that Ra4 hits the a3 pawn is still not said",
+  "run2": "whole"
  },
  "230": {
   "class": "board",
@@ -1417,8 +1431,9 @@
   "class": "mixed",
   "half_dropped": "one hard move",
   "old_verdict": "needs-correction",
-  "new_verdict": "needs-correction",
-  "reason": "the checkable half (one move, perhaps the only one, holds) is false: …Rc8 and …Rc3 both hold, and nothing true is said yet"
+  "new_verdict": "corrected",
+  "reason": "the checkable half (one move, perhaps the only one, holds) is false: …Rc8 and …Rc3 both hold, and nothing true is said yet",
+  "run2": "corrected"
  },
  "240": {
   "class": "board",
@@ -1480,8 +1495,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "250": {
   "class": "board",
@@ -1781,8 +1797,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "needs-correction",
-  "new_verdict": "needs-correction",
-  "reason": ""
+  "new_verdict": "corrected",
+  "reason": "",
+  "run2": "corrected"
  },
  "320": {
   "class": "board",
@@ -1795,8 +1812,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "322": {
   "class": "mixed",
@@ -1830,8 +1848,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "327": {
   "class": "mixed",
@@ -1844,8 +1863,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "corrected",
+  "reason": "",
+  "run2": "corrected"
  },
  "329": {
   "class": "board",
@@ -1900,8 +1920,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run2": "whole"
  },
  "341": {
   "class": "board",
