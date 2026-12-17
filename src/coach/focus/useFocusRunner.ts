@@ -16,6 +16,7 @@ import { fileTakenBack } from '../../services/takenBackPuzzles';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { Color } from 'chess.js';
 import { logAppAudit } from '../../services/appAuditor';
+import { emitLearnTurn } from '../../services/coachDecisionEvents';
 import { FOCUS_IDLE, focusAttackAsk, focusOwnsGame, focusPlantAsk, stepFocus, type FocusEffect, type FocusEvent, type FocusResult, type FocusRunState, type PlantedSeat, type SayLine } from './focusRunner';
 import type { FocusPlantAsk } from './focusPlant';
 import type { CastleProbe } from './castlingWatch';
@@ -141,6 +142,15 @@ export function useFocusRunner(hands: FocusRunnerHands): FocusRunner {
     for (const e of effects) {
       switch (e.kind) {
         case 'say': h.say(e.text, e.line); break;
+        case 'process-cue':
+          // On the learn-turn row, so a turn's decisions read in one place.
+          emitLearnTurn({
+            processCue: { text: e.text, gapCp: e.gapCp, threatState: e.threatState, ply: e.ply },
+            offered: ['processCue'], spoke: ['processCue'], lead: 'processCue', held: [], faded: [], unproven: 0, unprovenLanes: [],
+            proofUnsaid: [], heldWithProof: [], heldStaked: [], heldWhy: {}, worthFrom: {}, ownMove: null, turn: null,
+            decidedAt: Date.now(), decideMs: 0,
+          });
+          break;
         case 'prompt': h.prompt(e.ply); break;
         case 'steered': h.steered(e.ply); break;
         case 'record':

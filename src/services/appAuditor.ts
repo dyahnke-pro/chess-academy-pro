@@ -360,6 +360,8 @@ export type AuditKind =
    *  miss; the coach steering into a defend question. */
   | 'learn-focus-chosen'
   | 'learn-focus-turn'
+  // THE MISTAKE LADDER (COACH-PERSONA §4): one row per rung climbed on Hint.
+  | 'mistake-ladder'
   /** The question before the student's move, decided by the record of the
    *  chance's skill (WO-COACH-NEXT-TO-YOU-01 C2/C3). */
   | 'learn-focus-question'

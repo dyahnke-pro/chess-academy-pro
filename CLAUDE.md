@@ -231,7 +231,8 @@ chance for the user to find the focus."
   "your move stops X" is said only when X was a real threat (`moveIntent`); no
   counts are spoken ("has less room", never "9 fewer squares"); a second move of
   the same worth is not volunteered on the student's own move (`alsoGood` has no
-  held form); the focus asks before a move at most once every three moves
+  held form); the focus — its own asks and the process cue (§ LEARN SPEAKS ON A
+  MOMENT) together — asks before a move at most once every three moves
   (`ASK_SPACING_PLIES`). A line the voice holds draws nothing; every move a spoken
   line names gets an arrow and every square it names a highlight
   (`withNamedMarks`). Gates: `learnVoice.test.ts`, `heldLineNoMarks.gate.test.ts`.
@@ -5930,15 +5931,26 @@ Every Learn turn has ONE moment (`learnTurnDoor.learnMoment`, on the row as
 `turnMoment`), and the door holds every fact that does not belong to it
 (`speaksOnMoment`, hold reason `quiet-turn`):
 - **CORRECTION** — the grade fired at the student's bar (`saidSlipCp`, or the
-  verdict / blunder-check fact). The one error computer (`errorWhy`) says what
-  the move allowed, with its line on the board, why the tempting move fails,
-  the better move once it is past and what it does; the habit closes it
-  (`methodBeat.correctionHabit`, total — fixed words, said on every correction:
-  repetition builds the habit).
+  verdict / blunder-check fact). THE MISTAKE LADDER (`mistakeLadder.ts`,
+  docs/danya-build/COACH-PERSONA.md §4, David 2026-12-17): with the move the
+  coach says rung 0 (what THEIR last move did, `theirMoveChanged`), rung 1 (what
+  your move allowed or let slip, the one error computer `errorWhy`, with its
+  line), the KIND of mistake in fixed words (`mistakeKind`: didn't check /
+  didn't know / miscalculated / right idea wrong order or square), the lesson's
+  repair, and the habit chosen by the kind last (fixed words, said on every
+  correction). Each Hint tap climbs one rung: the better move's job and why
+  (never its name), then where to look (`whereToLook`: one board fact that names
+  neither the move nor its square), then Show me — the answer and its line. A
+  second miss at the same decision (Try again = a different move on the
+  looked-back board) is answered with the answer and its line; after two
+  corrections of one kind in a row, the third says the cue unasked
+  (`cueUnasked`). Rows: `mistake-ladder`.
 - **DECISION** — a right move at a real decision (`LearnTurnTag.decision`: the
   grade's `only-move` / `clear-best`, never a fault, never a recapture). The
-  move's one reason speaks, and the found / held / punished-slip lanes. A
-  proven skill fades as always.
+  move's one reason speaks, and the found / held / punished-slip lanes. Earned
+  praise names the PROCESS when a computer proves it (`processPraise`: checked
+  their threat first, punished the slip, compared the candidates) — never the
+  person. A proven skill fades as always.
 - **QUIET** — everything else. Only what speaks at any moment: the phase change
   and the character, their new plan once it emerges (`plan:<their seat>:…:emerge`),
   the only-move moment ("slow down", `key-moment`), a stalemate a winning
@@ -5947,7 +5959,14 @@ Every Learn turn has ONE moment (`learnTurnDoor.learnMoment`, on the row as
 THE ERROR BAR IS THE STUDENT'S LEVEL (`slipDetector.learnErrorBarCp`): under
 1000 a pawn and a half, 1000–2000 a pawn, above 2000 inaccuracies (a smaller
 slip speaks only on a mechanism the board shows, `errorWhy.failed`). Their
-threats are never said before the move (explain at the miss); THE TACTIC ALERT
+threats are never said before the move (explain at the miss). THE PROCESS CUE
+is the one thing said before a move (`focus/processCue.ts`, COACH-PERSONA §3,
+David 2026-12-17): at a critical board (`criticalityFromCandidates`), for a
+student whose threat check (the focus's defend seat) is red or grey, one of two
+fixed questions — "Before you move: what did their last move change?" / "Before
+you move: what can they do to you next?" — naming no threat, piece or square;
+it shares the focus's spacing, never comes on a board the focus asked on, and is
+silent at amber and green; logged on the learn-turn row (`processCue`). THE TACTIC ALERT
 fires after a missed shot, engine-proven, with the take-back offer — including
 a move that WALKS INTO their tactic (`focusChances.walkedInto`, kind `allow`).
 The focus's own rules stand unchanged: own Takeback weighs a miss half (full

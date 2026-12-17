@@ -16,7 +16,7 @@ const yours = (over: Partial<LearnMistakeInput> = {}): LearnMistakeInput => ({
   before: read(30, ['g5c1', 'f6d7', 'c1b2', 'e7f6', 'f3f4', 'e8g8']),
   after: read(-42, ['e7f6', 'c2c3', 'c6e7', 'd1d3', 'e8g8', 'b1d2']),
   costCp: 72, bestSan: 'Bc1', priorMove: null, theirReplySan: null, studentReplySan: null,
-  holdOf: () => undefined, memory: NEW_GAME_MEMORY, ply: 17, seatLed: false, ...over,
+  holdOf: () => undefined, memory: NEW_GAME_MEMORY, ply: 17, seatLed: false, habitNeed: {}, ...over,
 });
 
 describe('the Learn mistake turn', () => {
@@ -40,7 +40,7 @@ describe('the Learn mistake turn', () => {
     before: read(-40, ['d5a5', 'd2d4', 'g8f6']),
     after: read(900, ['c3d5', 'b8a6', 'f2f3']),
     costCp: 900, bestSan: 'Qa5', priorMove: null, theirReplySan: null, studentReplySan,
-    holdOf: () => RED, memory: NEW_GAME_MEMORY, ply: 6, seatLed: false,
+    holdOf: () => RED, memory: NEW_GAME_MEMORY, ply: 6, seatLed: false, habitNeed: {},
   });
   it('their mistake is said after your reply, naming the piece that took', () => {
     const out = learnMistakeTurn(theirs('Nxd5'));

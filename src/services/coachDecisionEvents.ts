@@ -177,6 +177,9 @@ export function resetCoachDecisionListeners(): void {
  *  (2026-09-30: every deciding computer emits; the Learn door was the one that
  *  only logged when it held everything). Lane names only, never prose. */
 export interface LearnTurnRow {
+  /** THE PROCESS CUE asked before the move (COACH-PERSONA §3): its words, the
+   *  board's decision gap and the threat-check standing that earned it. */
+  processCue?: { text: string; gapCp: number; threatState: string; ply: number } | null;
   offered: string[];
   spoke: string[];
   lead: string | null;
