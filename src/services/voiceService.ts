@@ -15,7 +15,8 @@ import { useAppStore } from '../stores/appStore';
 import { resolveCoachNarration, applyBriefVoiceCap } from '../utils/coachNarration';
 import { localizeSpokenText, spokenLanguageName } from './spokenLanguage';
 import { dnaPass } from './dnaRules';
-import { isHisIdeaText, voiceExemptRoute } from './danyaIdeas';
+import { voiceExemptRoute } from './danyaIdeas';
+import { inHisVoice } from './hisVoice';
 import { SAN_MOVE_RE, PAWN_CAPTURE_RE, PROMOTION_RE, CASTLE_KING_RE, CASTLE_QUEEN_RE, SAN_SUFFIX_RE, spokenMark } from '../utils/spokenWords';
 import { openSentence } from '../utils/openSentence';
 import { withArticle } from '../utils/andList';
@@ -1217,9 +1218,10 @@ class VoiceService {
    *  so nothing has it cached) speaks its first sentence while the rest load.
    *  Opt-in: authored lines repeat across students and come back cached whole
    *  in ~0.3s, so they stay whole (David 2026-10-02: "Keep whole"). */
-  async speak(text: string, opts?: { sentenceFirst?: boolean }): Promise<void> {
+  async speak(text: string, opts?: { sentenceFirst?: boolean; computer?: string }): Promise<void> {
     this.logSpeakInvoked('speak', text);
-    return this.speakInternal(sanitizeForTTS(text), false, opts?.sentenceFirst ? { sentenceFirst: true } : undefined);
+    const o = { ...(opts?.sentenceFirst ? { sentenceFirst: true } : {}), ...(opts?.computer ? { computer: opts.computer } : {}) };
+    return this.speakInternal(sanitizeForTTS(text), false, Object.keys(o).length > 0 ? o : undefined);
   }
 
   /** Speak only when nothing is currently playing — DROPS the request
@@ -1272,11 +1274,11 @@ class VoiceService {
    *  responses, and any callsite where the user has explicitly opted
    *  into the voice flow. Honors the Coach Narration = "silent" gate
    *  via speakInternal — silent always wins over force. */
-  async speakForced(text: string, opts?: { prosodySpike?: boolean; prosodyCritical?: boolean; repeatOnPurpose?: boolean }): Promise<void> {
+  async speakForced(text: string, opts?: { prosodySpike?: boolean; prosodyCritical?: boolean; repeatOnPurpose?: boolean; computer?: string }): Promise<void> {
     this.logSpeakInvoked('speakForced', text);
     const prosody = opts?.prosodySpike ? { prosodySpike: true } : opts?.prosodyCritical ? { prosodyCritical: true } : {};
     const repeat = opts?.repeatOnPurpose ? { repeatOnPurpose: true } : {};
-    const merged = { ...prosody, ...repeat };
+    const merged = { ...prosody, ...repeat, ...(opts?.computer ? { computer: opts.computer } : {}) };
     return this.speakInternal(sanitizeForTTS(text), true, Object.keys(merged).length > 0 ? merged : undefined);
   }
 
@@ -1478,7 +1480,7 @@ class VoiceService {
   private async speakInternal(
     rawText: string,
     force: boolean,
-    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean; answer?: boolean },
+    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean; answer?: boolean; computer?: string },
   ): Promise<void> {
     this.utterancesInFlight += 1;
     try {
@@ -1491,7 +1493,7 @@ class VoiceService {
   private async speakInternalTracked(
     rawText: string,
     force: boolean,
-    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean; answer?: boolean },
+    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean; answer?: boolean; computer?: string },
   ): Promise<void> {
     // A real stop() while this line waits (below) cancels it — see cancelEpoch.
     const epochAtEntry = this.cancelEpoch;
@@ -1531,7 +1533,10 @@ class VoiceService {
     if (!opts?.answer && !opts?.bypassVerbosity && !opts?.verbatim
       && !voiceExemptRoute(typeof window !== 'undefined' ? window.location?.pathname : null)) {
       const parts = text.split(/(?<=[.!?])\s+/).filter((x) => x.trim());
-      const kept = parts.filter((x) => isHisIdeaText(x));
+      // BY STRUCTURE: a line that names its computer is decided by it, whole
+      // (`hisVoice.inHisVoice`); only a line with no computer is read by its words.
+      const byComputer = opts?.computer ? inHisVoice({ computer: opts.computer }) : null;
+      const kept = byComputer === null ? parts.filter((x) => inHisVoice({ text: x })) : byComputer ? parts : [];
       if (kept.length < parts.length) {
         const held = parts.filter((x) => !kept.includes(x));
         void import('./appAuditor').then(({ logAppAudit }) => {

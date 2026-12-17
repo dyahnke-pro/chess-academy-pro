@@ -51,6 +51,42 @@ backed by a coach or study; no source is quoted. Danya stays the content model
 - The engine already gives the what. Every correction and every praise carries the reason.
 - Basis: Kabadayi — the coach's role is epistemic feedback, the why; Stockfish answers the what.
 
+### What the research says about the why (2026-12-17)
+- **The why is what transfers to a NEW board.** Butler, Godbole & Marsh 2013: explanation
+  feedback and correct-answer feedback tied on repeated questions; explanation won on NEW
+  inference questions. Chess is all new boards, so a correction that only names the better
+  move teaches that board; the reason teaches the next one.
+- **Elaborated beats right/wrong and beats the bare answer.** Van der Kleij et al. 2015
+  (40 studies): explanations had a clearly larger effect than correctness or answer-only
+  feedback. Heckler & Mikula 2016: the gain is biggest for learners with less prior knowledge.
+- **But a long why costs time to process** (Jaehnig & Miller 2007), and some studies find no
+  gain — so: ONE reason, short, on the board.
+- **Explaining to yourself works** (Chi et al. 1989; VanLehn, Jones & Chi 1992) — but asking a
+  learner to justify their OWN choice can reduce learning in some conditions
+  (Rittle-Johnson et al. 2017 review). So the coach asks "why does THIS move work?" about the
+  right answer, not "defend your move".
+- **The why fades as skill grows** (expertise reversal; faded worked examples). Matches the
+  record: grey/red full reason, amber the point, green silent.
+- **Users of engine-based coaches name the missing why as the failure:** a move marked a
+  mistake with no reason; the engine's best move with no idea behind it.
+
+### What this means for our why
+1. Every correction carries the MECHANISM (what the move allowed, with the line), never only
+   the better move.
+2. The why names the IDEA or PATTERN (fork, loose piece, the square their move gave up), so it
+   carries to the next board.
+3. One reason per move, short — the deep version waits in Review or behind a tap.
+4. Full why for skills the record hasn't proven; fade it as the record turns green.
+5. Self-explanation prompts ask about the right move, not the student's wrong one.
+
+### Sources for this section
+- Butler, Godbole & Marsh 2013, J. Educational Psychology — explanation vs correct-answer feedback
+- Van der Kleij, Feskens & Eggen 2015, Review of Educational Research — feedback meta-analysis
+- Heckler & Mikula 2016; Jaehnig & Miller 2007
+- Chi et al. 1989, Cognitive Science; VanLehn, Jones & Chi 1992, J. Learning Sciences
+- Rittle-Johnson, Loehr & Durkin 2017 (self-explanation review, Psychonomic Bulletin & Review)
+- Worked-example / expertise-reversal literature (Renkl; Kalyuga)
+
 ## Rules for wording
 - One idea a sentence, short (his median is ~12 words). Questions are allowed (he asks ~11%).
 - Rotate two or three wordings per family by the board (`rotateStem`); the habit line stays

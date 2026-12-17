@@ -28,22 +28,15 @@ export function ideaShape(text: string): string {
 
 const SHAPES: Readonly<Record<string, readonly string[]>> = TYPES as Record<string, string[]>;
 
-/** Is this computer's fact one of his idea types: a built fire row of the
- *  same computer whose claim shape the fact's words carry. */
-export function isHisIdea(computer: string, text: string): boolean {
-  const shapes = SHAPES[computer];
-  if (!shapes || shapes.length === 0) return false;
-  const t = ` ${ideaShape(text)} `;
-  return shapes.some((s) => t.includes(` ${s}`));
-}
-
 /** The computers that carry at least one of his idea types. */
 export const HIS_COMPUTERS: ReadonlySet<string> = new Set(Object.keys(SHAPES));
 
 const ALL_SHAPES: readonly string[] = [...new Set(Object.values(SHAPES).flat())];
 
-/** A sentence with no computer behind it (a line handed straight to the
- *  voice): is it one of his idea types, whichever computer says it. */
+/** A sentence with NO COMPUTER behind it (a line handed straight to the
+ *  voice by a surface that names none — `voiceService.speakInternal` without
+ *  `computer`): is it one of his idea types by its words. Every line whose
+ *  computer is known is decided by the computer (`hisVoice.inHisVoice`). */
 export function isHisIdeaText(sentence: string): boolean {
   const t = ` ${ideaShape(sentence)} `;
   return ALL_SHAPES.some((s) => t.includes(` ${s}`));

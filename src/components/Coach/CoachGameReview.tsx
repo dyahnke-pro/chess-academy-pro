@@ -323,7 +323,8 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
   reviewVoiceRef.current = settings.coachReviewVoice;
   const reviewSay = useCallback(
     (text: string, opts?: Parameters<typeof voiceService.speakForced>[1]): Promise<void> =>
-      (reviewVoiceRef.current ? voiceService.speakForced(text, opts) : Promise.resolve()),
+      // Review's own questions and reveals (it asks first) are the persona's job.
+      (reviewVoiceRef.current ? voiceService.speakForced(text, { computer: 'reviewQuestion', ...opts }) : Promise.resolve()),
     [],
   );
 

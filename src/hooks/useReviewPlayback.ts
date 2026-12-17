@@ -512,7 +512,8 @@ export function useReviewPlayback(args: UseReviewPlaybackArgs): UseReviewPlaybac
       summary: `ply ${ply}: ${text.slice(0, 40)}`,
       details: JSON.stringify({ ply, length: text.length }),
     });
-    voiceService.speakForced(text).then(
+    // Review's walk lines were decided by the one door (`coachDecider`).
+    voiceService.speakForced(text, { computer: 'coachDecider' }).then(
       () => {
         if (token !== activeTokenRef.current) return;
         setNarrationState('idle');

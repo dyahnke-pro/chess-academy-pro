@@ -43,31 +43,54 @@
 // What the student ASKED — a chat question, a tapped read — is answered in
 // full and does not read this table.
 
-// 🔴 ONLY HIS IDEAS ARE SPOKEN (David 2026-12-09 22:48: "I only want Danya's
-// ideas spoken. The other facts/computers are only there to help compute what
-// he would say") — this REPLACES the noise table that stood here
-// (`NOT_HIS_VOICE`: three computers held, everything else spoken) and its
-// exemptions (the opening's name, the danger step), deleted rather than
-// annotated: a fact speaks only when its computer and claim shape are one of
-// his built ideas (`danyaIdeas.isHisIdea`, the one table built from the fire
-// rows). Every door reads this one function — the composer's lessons and
-// Review's thought, Review's own lines and the live reads (`coachDecider`) and
-// Learn's turn (`learnTurnDoor`) — so a new narrating surface is gated by
-// default. What the student ASKED (a chat question, a tapped read) is answered
-// in full and does not read it (David 22:50); the Openings tab keeps its own
-// narration (22:52) and never reaches these doors.
-import { isHisIdeaText } from './danyaIdeas';
+// 🔴 HIS IDEAS ARE DECIDED BY STRUCTURE, NEVER BY WORDS (David 2026-12-17:
+// "fix the not Danya gate"). This REPLACES the claim-shape gate that stood
+// here (a fact spoke only when its WORDS carried one of the shapes in
+// `danya-idea-types.json`), deleted rather than annotated: any reworded
+// sentence and every new computer went silent at every door — 83 door tests
+// held their own positive controls as `not-his-idea`, and the persona's
+// ladder, praise and process cue were held the same way. A fact now speaks
+// when the COMPUTER that made it is one of his idea types (the computers the
+// built fire rows carry, `danyaIdeas.HIS_COMPUTERS`, plus the computers built
+// since from his tagged ideas, `BUILT_FROM_HIS_IDEAS`), when it is the
+// persona's own job (`PERSONA_COMPUTERS`), or when a door upstream already
+// decided it by this table (`DOOR_DECIDED`). Every door reads this one
+// function — the composer's lessons and Review's thought, Review's own lines
+// and the live reads (`coachDecider`), Learn's turn (`learnTurnDoor`) and the
+// one voice door (`voiceService.speakInternal`, by the line's `computer`).
+// What the student ASKED (a chat question, a tapped read) is answered in full
+// and does not read it; the Openings tab keeps its own narration.
+import { HIS_COMPUTERS, isHisIdeaText } from './danyaIdeas';
 
-/** The composed thought, handed on as one line (Review's `moveThoughtFacts`
- *  facet), was gated fact by fact before it was composed. */
-const ALREADY_GATED = new Set<string>(['moveThoughtFacts']);
+/** A line a door upstream already decided by this table, handed on whole
+ *  (Review's composed thought, Learn's turn, the decider's walk). */
+const DOOR_DECIDED: ReadonlySet<string> = new Set<string>(['moveThoughtFacts', 'learnTurnDoor', 'coachDecider', 'thoughtComposer']);
 
-/** Is this one of his ideas, and so spoken? */
-export function inHisVoice(f: { computer: string; text: string }): boolean {
-  // HIS IDEA IS ITS CLAIM SHAPE, WHICHEVER COMPUTER VOICES IT: two computers
-  // can word one idea (readTrade and tradeJudgement both say "trades pieces
-  // while you're ahead"); the say-once keeps one of them, and the gate must
-  // not then hold the survivor for not being the computer the row named
-  // (OE2pJpVVzYw#72, b3).
-  return ALREADY_GATED.has(f.computer) || isHisIdeaText(f.text);
+/** THE COMPUTERS BUILT FROM HIS TAGGED IDEAS SINCE THE FIRE-ROW TABLE WAS
+ *  BUILT (bots B and C, 2026-12-17: each one is a note of his, by number).
+ *  One row each; the next fire-row rebuild folds them into the table. */
+export const BUILT_FROM_HIS_IDEAS: ReadonlySet<string> = new Set<string>([
+  'actNow', 'onlyActiveMove', 'backingGone', 'altMoveRoads', 'cPawnShut', 'fileKeptOpen', 'forkDetour', 'forkDetours',
+  'habitCues', 'kickWaits', 'lineTradeOff', 'noRookEntry', 'queenFirstStep', 'routePileOn', 'structureStats',
+]);
+
+/** THE PERSONA'S OWN LINES (docs/danya-build/COACH-PERSONA.md, David
+ *  2026-12-17: "build it") — the coach's job on every surface, so they always
+ *  speak: the mistake ladder and its rungs, the kind of mistake, the habit,
+ *  the process praise, the process cue before the move, the focus's own lines,
+ *  what the student tapped for, and Review asking first. */
+export const PERSONA_COMPUTERS: ReadonlySet<string> = new Set<string>([
+  'mistakeLadder', 'mistakeLesson', 'correctionHabit', 'methodBeat', 'processPraise', 'earnedPraise',
+  'processCue', 'focusRunner', 'learnAsked', 'reviewQuestion',
+]);
+
+/** Is this one of his ideas (or the persona's own line), and so spoken?
+ *  By the computer that made it. A line with no computer at all — one handed
+ *  straight to the voice by a surface that names none (the puzzles, the
+ *  trainers, `voiceService.speakInternal` without `computer`) — is the one
+ *  place the words are read (`isHisIdeaText`). */
+export function inHisVoice(f: { computer?: string | null; text?: string }): boolean {
+  const c = f.computer;
+  if (c) return DOOR_DECIDED.has(c) || PERSONA_COMPUTERS.has(c) || BUILT_FROM_HIS_IDEAS.has(c) || HIS_COMPUTERS.has(c);
+  return isHisIdeaText(f.text ?? '');
 }
