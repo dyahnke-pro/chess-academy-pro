@@ -21,6 +21,7 @@ import type { MasterPlayResult, MasterPlayMove, MasterPlayTopGame } from './mast
 import { lookupMasterPlay } from './masterPlayLookup';
 import { walkBookLine } from './theoryDeparture';
 import { detectOpeningTranspositional } from './openingDetectionService';
+import { bookDepartureWhy } from './whyUnit';
 import { lineWins } from './lineCalc';
 import { costWords } from './engineConstants';
 import { openingIdentityLine, warmOpeningIdentity } from './openingIdentity';
@@ -115,6 +116,8 @@ interface TheoryBranch {
    *  walked to its last capture (`lineCalc`), and what it wins said after
    *  that line — null when the line's own moves named it (a promotion). */
   refutation: { sans: string[]; what: string | null; fen: string } | null;
+  /** The engine's reply line after the game's move (UCI), from the same read. */
+  replyUci: readonly string[];
 }
 
 /** The review's own engine read of one game ply (0-based index = ply − 1). */
@@ -276,8 +279,8 @@ export function warmLectureSources(): void {
  *  and — when the reply line wins material — that line to its last capture. */
 function gameReadFor(
   fenBefore: string, san: string, mover: 'white' | 'black', read: LectureGameRead | null,
-): { playedCost: number | null; refutation: { sans: string[]; what: string | null; fen: string } | null } {
-  if (!read) return { playedCost: null, refutation: null };
+): { playedCost: number | null; refutation: { sans: string[]; what: string | null; fen: string } | null; replyUci: readonly string[] } {
+  if (!read) return { playedCost: null, refutation: null, replyUci: [] };
   let refutation: { sans: string[]; what: string | null; fen: string } | null = null;
   if (read.replyLineUci.length >= 2) {
     try {
@@ -287,7 +290,7 @@ function gameReadFor(
       if (w) refutation = { sans: w.sans, what: w.afterLine, fen: c.fen() };
     } catch { /* no line — the cost stands alone */ }
   }
-  return { playedCost: read.cpLoss, refutation };
+  return { playedCost: read.cpLoss, refutation, replyUci: read.replyLineUci };
 }
 
 /**
@@ -998,7 +1001,27 @@ export function buildTheoryLectureBeats(
       ? bookMoveWhy(b.fenBefore, b.mainline.san, b.gameSan, studentColor === 'white' ? 'w' : 'b')
       : null;
     const share = `${openSentence(topMoveShare(b.mainline.pct * 100))}${scoreClause(b.mainline, b.moverColor, studentColor)}.`;
-    if (b.leftBook && bookWhy) {
+    // THE SAME BOOK WHY AS THE WALK (`whyUnit.bookDepartureWhy`): past a real
+    // cost the book move is the contrast and the cause is proved on the engine's
+    // reply line; under it the move is playable and said so. It replaces the
+    // job sentence and the cost clause (one claim, one producer); the masters'
+    // statistics follow as support, never as the reason.
+    const depWhy = own && b.leftBook && b.playedCost != null
+      ? bookDepartureWhy({ fenBefore: b.fenBefore, playedSan: b.gameSan, book: { source: 'theory', moves: [b.mainline.san], lines: [[b.mainline.san]] }, worse: b.playedCost >= 100, replyLineUci: b.replyUci ?? [], bookLineUci: [], namesMoves: true, lesson: false })
+      : null;
+    if (depWhy) {
+      beats.push({
+        fenBefore: b.fenBefore,
+        showUci: uciFor(b.fenBefore, b.mainline.san),
+        showSan: b.mainline.san,
+        moveNumber: b.moveNumber,
+        moverColor: b.moverColor,
+        kind: 'departure',
+        fact: `Here's where you stepped out of book, with ${b.gameSan}. ${depWhy.text.replace(/^You left the book here, and it costs you\. /, '').replace(/^\S+ leaves the book, and it is playable\. /, 'It is playable. ')}${depWhy.kind === 'playable' && !/: it /.test(depWhy.text) ? whySentence : ''} ${share}${sidelineClause(b, lecture.openingName)}${b.mainlineDive.length >= 2 ? ' Let me show you how the book line runs.' : ''}`,
+        diveFromFen: b.diveFromFen ?? undefined,
+        dive: b.mainlineDive.length >= 2 ? diveWithNotes(b) : undefined,
+      });
+    } else if (b.leftBook && bookWhy) {
       beats.push({
         fenBefore: b.fenBefore,
         showUci: uciFor(b.fenBefore, b.mainline.san),

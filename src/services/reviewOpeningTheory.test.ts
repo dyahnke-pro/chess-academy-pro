@@ -524,3 +524,40 @@ describe('the theory lecture names every real move and dives every sideline', ()
     expect(resolveCuratedOpeningIdeas('Sicilian: Najdorf', 'black')?.length).toBe(4);
   });
 });
+
+// THE LECTURE AND THE WALK AGREE (one coach, PLAN-WHY-DECIDER.md): the
+// student's own departure is said by the same book why the walk uses —
+// worse past a real cost (the cause proved on the engine's reply), playable
+// under it — with the masters' statistics after it as support.
+describe('the student\'s departure through the one book why', () => {
+  const { fens, sans } = chain(['e4', 'e5', 'Nf3', 'f6']);
+  const qh4 = chain(['e4', 'e5', 'Nf3', 'Qh4']);
+  const lookup = async (fen: string): Promise<MasterPlayResult> => {
+    if (fen.startsWith('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w')) return res(fen, [mv('e4', 600), mv('d4', 400)]);
+    if (fen.startsWith('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b')) return res(fen, [mv('e5', 500), mv('c5', 500)]);
+    if (fen.startsWith('rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w')) return res(fen, [mv('Nf3', 700), mv('Nc3', 200)]);
+    if (fen.startsWith('rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b')) return res(fen, [mv('Nc6', 700), mv('d6', 200)]);
+    return res(fen, []);
+  };
+  const DAMIANO = ['f3e5', 'f6e5', 'd1h5', 'g7g6', 'h5e5', 'd8e7', 'e5h8'];
+  const fact = async (read: { cpLoss: number; replyLineUci: string[]; replyEarlier: string[] | null }, game = { fens, sans }): Promise<string> => {
+    const lec = await buildOpeningTheoryLecture(game.fens, game.sans, 'Damiano Defense', { lookup, gameReads: [null, null, null, read], studentColor: 'black' });
+    return buildTheoryLectureBeats(lec!, [], 'black').find((b) => b.kind === 'departure')?.fact ?? '';
+  };
+  it('worse: the book move named, the cause proved, the statistics after', async () => {
+    const f = await fact({ cpLoss: 900, replyLineUci: ['f3h4'], replyEarlier: ['f3h4'] }, qh4);
+    if (process.env.WHY_PRINT) (await import('node:fs')).appendFileSync('audit-reports/persona-why-print.txt', `## THEORY LECTURE — 2…Qh4?? , worse\nAFTER:  ${f}\n\n`);
+    expect(f).toMatch(/^Here's where you stepped out of book, with Qh4\. Your Qh4 let their knight take your queen on h4\. Nc6 was the book move/);
+    expect(f.indexOf('Nc6 was the book move')).toBeLessThan(f.indexOf('Masters'));
+  });
+  it('worse, but the punishing line too long to prove on one read: the lecture keeps its own departure beat', async () => {
+    const f = await fact({ cpLoss: 300, replyLineUci: DAMIANO, replyEarlier: null });
+    expect(f).toMatch(/^Here's where the game steps out of book/);
+  });
+  it('playable: no correction', async () => {
+    const f = await fact({ cpLoss: 40, replyLineUci: ['b1c3'], replyEarlier: null });
+    if (process.env.WHY_PRINT) (await import('node:fs')).appendFileSync('audit-reports/persona-why-print.txt', `## THEORY LECTURE — 2…f6 (Damiano), playable read\nAFTER:  ${f}\n\n`);
+    expect(f).toMatch(/^Here's where you stepped out of book, with f6\. It is playable\./);
+    expect(f).not.toMatch(/costs|punishes/);
+  });
+});
