@@ -304,6 +304,7 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   kingBoxMove: 'calculate',
   promotionWithCheck: 'calculate',
   inaccessibleHole: 'assess',
+  habitCues: 'assess',
   wingWithoutPieces: 'assess',
   pinStrain: 'assess',
   pinComing: 'assess',

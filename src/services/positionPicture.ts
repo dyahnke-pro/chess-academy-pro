@@ -360,6 +360,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   kingBoxMove: 'plan',
   promotionWithCheck: 'plan',
   inaccessibleHole: 'weakness',
+  habitCues: 'move',
   wingWithoutPieces: 'move',
   pinStrain: 'threat',
   pinComing: 'threat',

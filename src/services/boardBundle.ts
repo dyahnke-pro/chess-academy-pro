@@ -564,6 +564,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   kingRace: (b) => ({ fen: b.fen, student: b.student }),
   kingBox: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student, namesPlayedMove: true } : null; },
   promotionWithCheck: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, reply: replySan(b), student: b.student, namesPlayedMove: true } : null; },
+  habitCues: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student, costCp: cpLossOf(b), bestSan: null, afterBest: b.lines[0] ? { mate: b.lines[0].mate, moves: b.lines[0].moves } : null } : null; },
   inaccessibleHole: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student } : null; },
   wingWithoutPieces: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student } : null; },
   pinStrain: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student } : null; },

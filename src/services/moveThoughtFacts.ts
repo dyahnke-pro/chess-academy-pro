@@ -1168,6 +1168,9 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
           ...readBoardAll('noSafeChecks', { fen: after, student, best: top ? { cp: top.evaluation, mate: top.mate ?? null } : null }).map((f) => ({ f, idea: 'check' as IdeaKind, weight: 58 })),
           ...readBoardAll('kingRace', { fen: after, student }).map((f) => ({ f, idea: 'king-activity' as IdeaKind, weight: 62 })),
           ...readBoardAll('inaccessibleHole', { fenBefore: i.fenBefore, san: i.san, student }).map((f) => ({ f, idea: 'weakness' as IdeaKind, weight: 50 })),
+          ...readBoardAll('habitCues', { fenBefore: i.fenBefore, san: i.san, student, costCp: i.costCp ?? null,
+            bestSan: ((): string | null => { const u = i.reads?.before[0]?.moves[0]; if (!u) return null; try { return new Chess(i.fenBefore).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san; } catch { return null; } })(),
+            afterBest: top ? { mate: top.mate ?? null, moves: top.moves } : null }).map((f) => ({ f, idea: 'principle' as IdeaKind, weight: 50 })),
         ];
         // Both seats (each worded from the student's seat): the box shrunk,
         // the check that makes the promotion come with check, the lever with

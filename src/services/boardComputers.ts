@@ -120,6 +120,7 @@ import { queenKnightNet } from './queenKnightNet';
 import { selfBlock } from './selfBlock';
 import { mateThreatLever } from './mateThreatLever';
 import { queenlessMate } from './queenlessMate';
+import { habitCues } from './habitCues';
 import { inaccessibleHole } from './inaccessibleHole';
 import { harmlessWeakPawns, crippledWing, spaceWithoutPlay } from './harmlessWeakPawns';
 import { wingWithoutPieces } from './wingWithoutPieces';
@@ -237,7 +238,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderSiegeJoin, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderLineBlocker, renderKingHeldOff, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderSiegeJoin, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderLineBlocker, renderKingHeldOff, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab, renderHabitCue } from './teachingSentence';
 import { pinnedCaptures, guardOnPaper } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderQueenLineShut, renderGuardPulled, renderCheckTrip, renderCentreGivenUp, renderGambitSidestepped, renderSituationLesson } from './teachingSentence';
@@ -1561,6 +1562,7 @@ export interface BoardContexts {
   promotionWithCheck: { fenBefore: string; san: string; reply: string | null; student: Color; namesPlayedMove: boolean };
   /** A hole the pawn move leaves that no enemy piece can reach soon. */
   inaccessibleHole: { fenBefore: string; san: string; student: Color };
+  habitCues: { fenBefore: string; san: string; student: Color; costCp: number | null; bestSan: string | null; afterBest: { mate: number | null; moves: readonly string[] } | null };
   /** A wing pawn lever with none of the pusher's pieces near it. */
   wingWithoutPieces: { fenBefore: string; san: string; student: Color };
   /** Builder 5 (Danya gold): the pin `san` created and the jobs it strains. */
@@ -9565,6 +9567,31 @@ export const BOARD_COMPUTERS = {
       learn: LEARN_VIA_THOUGHT,
       tactics: TACTICS_READ,
       weaknesses: { not: 'a judgement that a weakness does not matter: the move made it on purpose, no question posed' },
+    },
+  },
+  habitCues: {
+    // HIS HABIT LINES (mirror PmStO-m1Eu4 #140 #193 #94 #381 #349 #209 #380, David 2026-12-17): each in fixed
+    // words, said only where its own board check is true, with that check in the same sentence.
+    read: ({ fenBefore, san, student, costCp, bestSan, afterBest }, fact) => safe(() => {
+      const cues = habitCues({ fenBefore, san, student, costCp, bestSan, afterBest });
+      if (cues.length === 0) return null;
+      const fen = boardAfter(fenBefore, san) ?? fenBefore;
+      return cues.map((c) => {
+        const text = renderHabitCue(c);
+        const sqs = [...new Set((text.match(/\b[a-h][1-8]\b/g) ?? []) as string[])];
+        const key = `habit-cue:${c.kind}:${sqs.join(',')}`;
+        return fact({ key, claims: [key, `habit-cue:${c.kind}`], text, proof: squaresProof(text, sqs) ?? NO_PROOF.description, squares: sqs, stakes: null,
+          seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+      });
+    }),
+    computer: 'habitCues',
+    kind: 'structure',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { not: 'a habit said on a board where its check holds: no move answers it' },
     },
   },
   wingWithoutPieces: {

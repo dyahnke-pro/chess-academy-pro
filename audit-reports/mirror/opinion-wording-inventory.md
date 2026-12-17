@@ -122,7 +122,25 @@ original rotations (`rotateStem`, keyed on the board, where the source had two o
 | renderMoveOrder "The idea was right; the timing decides." | the line played right away and what it loses |
 | practical-stop "a plain move, but an unpleasant one to face" / "looks modest… annoying to meet" | what it stops and the engine price |
 
-Kept removed: none. No restored wording stands alone as a move's reason; none is a board claim.
+Re-removed after the coordinator's check (10:30 AM CT: restore only where the opinion rides beside its checkable
+reason IN THE SAME SENTENCE). These are whole sentences with no board fact of their own, so they stay out:
+- "A move made with one plan in mind does not bind you to it: the plan can change with the reply." (plan-held)
+- "Learn to play boards like this — the sharp ones build on them." (quiet)
+- "A good idea still has to be timed." (break-too-soon)
+- "Each attacker traded makes the defence easier." (attacker-traded)
+- "Practically it is far from simple." (won-not-simple)
+- "With a lead like this you need sound moves, not brilliant calculation." (ahead-check)
+- "When you are winning, the simple move is enough." / "A plain move that gets the job done beats a spectacular one." (plain-move)
+- "Look for the strongest move every time, not the first one that comes to mind — unless the clock is short." / "Unless time is short, always look for the strongest move." (autopilot; the "looks natural" / "the autopilot move" lead-ins stay)
+- "Far ahead, use your pawns — players with a big lead often lose track of the simple win." / "A big lead is often hard to convert because players forget the simple way to win." (promote; "the simple way" / "keeps it simple" lead-ins stay)
+- "Both moves belong in the plan; the order is what decides." / "The idea is sound; the timing is what decides." (moveOrder) and "The idea was right; the timing decides." (renderMoveOrder)
+- "The compensation has a shelf life, so use it before they catch up." (gambit, stem 1; stem 2's "that has a shelf life: once your pieces are out, the extra material simply counts" stays — the fact rides with it)
+- "A side that wanted an attack, a gambit player above all, is left in a quiet position it did not want." (queens off early, stem 1)
+- the won-ending slip lines ("On paper the rest is easy… skill of its own…", "The rest looks easy, yet…") (far ahead convert)
+- "A pawn won is no time to relax: keep checking each move before playing it." (ahead by pawns)
+- "The spectacular try is where won games get thrown away." (convert habit, stem 3)
+- "Open files belong to rooks. This is how they get into the game." (reviewConcepts)
+The same sentences are stripped from the key texts of all six videos (mirror--<video>.json).
 Keys of videos 1–3: the judged mirror files (`mirror--<video>.json`) take back the texts `fe66814a` changed
 (24 + 5 + 7 ideas, incl. the three opinion ideas #241 #334 of video 1 and #155 of video 2, keyed again; they
 still do not count), and the entries are regenerated (`mirror-key-entries.py`). Tests back to their opinion

@@ -13,11 +13,12 @@ import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { entryGuard } from './entryGuard';
 import { outpostWatch } from './squareReads';
 import { phaseOfFen } from './boardConcepts';
+import { legalSeeGainFor } from './positionReadingService';
 import { mateThreatsAgainst } from './threatOut';
 
 export type HabitCue =
   | { kind: 'leaves-open'; mine: boolean; guard: { piece: PieceSymbol; square: Square }; piece: PieceSymbol; to: Square; san: string; target: { piece: PieceSymbol; square: Square } }
-  | { kind: 'all-weaknesses'; pawns: Square[]; hit: Square }
+  | { kind: 'all-weaknesses'; pawns: Square[] }
   | { kind: 'watched-hole'; square: Square; watchers: Array<{ piece: PieceSymbol; square: Square }>; knight: Square }
   | { kind: 'hold-chain'; b: Square; d: Square; c: Square; e: Square }
   | { kind: 'phase-reset'; pieces: number }
@@ -63,11 +64,11 @@ export function habitCues(i: HabitCueInput): HabitCue[] {
     const eg = entryGuard(fenAfter, side);
     if (eg) { out.push({ kind: 'leaves-open', mine: side !== s, guard: eg.guard, piece: eg.piece, to: eg.to, san: side === 'b' ? `…${eg.san}` : eg.san, target: eg.target }); break; }
   }
-  // all-weaknesses: the student to move, two or more of their pawns with no pawn guard, one hit now.
-  if (after.turn() === s) {
+  // all-weaknesses: the queens off, the student to move, two or more of their pawns with no pawn guard.
+  const queensOff = !after.board().some((row) => row.some((p) => p?.type === 'q'));
+  if (after.turn() === s && queensOff) {
     const weak = unguardedPawns(after, them);
-    const hit = weak.find((p) => after.attackers(p, s).length > 0);
-    if (weak.length >= 2 && hit) out.push({ kind: 'all-weaknesses', pawns: weak, hit });
+    if (weak.length >= 2) out.push({ kind: 'all-weaknesses', pawns: weak });
   }
   // watched-hole: their knight eyes an outpost two or more of the student's pieces watch.
   const ow = outpostWatch(fenAfter, them);
@@ -82,10 +83,12 @@ export function habitCues(i: HabitCueInput): HabitCue[] {
       out.push({ kind: 'hold-chain', b: sq(1, r), d: sq(3, r), c: sq(2, ahead), e: sq(4, ahead) });
     }
   }
-  // phase-reset: the move turns the game into an endgame.
-  if (phaseOfFen(i.fenBefore) !== 'endgame' && phaseOfFen(fenAfter) === 'endgame') {
+  // phase-reset: the move ends a run of captures and leaves an ending (queens off, eight pieces or fewer) — the
+  // app's own ending (situationLesson: queens off): the plan of the fight before no longer applies.
+  {
     let n = 0; for (const row of after.board()) for (const p of row) if (p && p.type !== 'p' && p.type !== 'k') n += 1;
-    out.push({ kind: 'phase-reset', pieces: n });
+    const quiet = !after.moves({ verbose: true }).some((x) => x.captured && legalSeeGainFor(fenAfter, x.to as Square, after.turn()) > 0);
+    if (queensOff && n <= 8 && mv.captured && quiet && phaseOfFen(fenAfter) !== 'opening') out.push({ kind: 'phase-reset', pieces: n });
   }
   // flexible-mate: the student to move after the move, a move of theirs sets up a mate threat, the best line no forced mate.
   if (after.turn() === s && i.afterBest && i.afterBest.mate === null && !after.inCheck()) {

@@ -7983,13 +7983,13 @@ export function renderHabitCue(c: import('./habitCues').HabitCue): string {
       return `Whenever a piece moves, ask which squares it leaves open: ${g} ${P(c.guard.piece)} on ${c.guard.square} is all that keeps ${p} ${P(c.piece)} off ${c.to}, where ${c.san} would hit ${g} ${P(c.target.piece)} on ${c.target.square}.`;
     }
     case 'all-weaknesses':
-      return `Keep every weakness of theirs in sight and attack them all: their pawns on ${andList(c.pawns)} have no pawn guarding them, and the one on ${c.hit} is hit already.`;
+      return `Keep every weakness of theirs in sight and attack them all: their pawns on ${andList(c.pawns)} have no pawn guarding them: targets for your pieces.`;
     case 'watched-hole':
       return `A weak square matters less when several pieces watch it and it is hard to occupy: your ${andList(c.watchers.map((w) => `${P(w.piece)} on ${w.square}`))} ${c.watchers.length === 2 ? 'both' : 'all'} watch ${c.square}, the square their knight on ${c.knight} wants.`;
     case 'hold-chain':
       return `Hold your pawns on ${c.b} and ${c.d} where they are for as long as you can: together they take ${c.c} and ${c.e} away from their pieces.`;
     case 'phase-reset':
-      return `The game has turned into an endgame, ${c.pieces === 1 ? 'one piece' : `${c.pieces} pieces`} left beside the kings and pawns: when the phase changes, stop and reset your goals.`;
+      return `The queens are off and the captures are done, ${c.pieces === 1 ? 'one piece' : `${c.pieces} pieces`} left beside the kings and pawns: this is an endgame now, and when the phase changes, stop and reset your goals.`;
     case 'flexible-mate':
       return `${c.threat} would set up a mate threat, but there is no forced mate here and the engine's best is ${c.best}: do not lock onto a mating idea you have seen, stay flexible.`;
     case 'no-fixation':
