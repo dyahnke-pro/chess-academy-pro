@@ -20,7 +20,8 @@ export type SlotEmpty =
   | 'held-for-hint'    // computed, said only when the student taps Hint
   | 'faded'            // the record proves the skill (green): quiet by rule
   | 'names-answer'     // every candidate would hand over the answer
-  | 'no-why';          // every candidate states a job with no reason
+  | 'no-why'           // every candidate states a job with no reason
+  | 'said-with-cause'; // its fact was already said in another slot (the why unit's contrast)
 
 export interface SlotFill {
   text: string | null;

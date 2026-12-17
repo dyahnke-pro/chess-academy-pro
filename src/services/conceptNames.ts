@@ -63,25 +63,32 @@ export function conceptOfTactic(t: TacticType | null): ConceptId | null {
   return m ? `motif:${m}` : null;
 }
 
+/** A MATERIAL CAUSE'S CONCEPT IS NAMED BY ITS PIECE, which the cause kind does
+ *  not know: `material:loss` (a piece of yours taken), `material:gain` (one of
+ *  theirs there to win). The why reads the piece off the cause's own line
+ *  (`whyUnit.materialConceptOn`) — never "a free piece" for a queen. */
+export type MaterialMark = 'material:loss' | 'material:gain';
+export const isMaterialMark = (c: ConceptId | MaterialMark | null): c is MaterialMark => c === 'material:loss' || c === 'material:gain';
+
 /** THE CONCEPT OF A MISTAKE CAUSE. A `Record` over the cause union, so a new
  *  cause fails to compile until someone names its concept. `null` = the cause
  *  names no one idea (the why records `no-concept`, never a guessed name). */
-export const CAUSE_CONCEPT: Readonly<Record<MistakeCauseKind, ConceptId | null>> = {
+export const CAUSE_CONCEPT: Readonly<Record<MistakeCauseKind, ConceptId | MaterialMark | null>> = {
   'allowed-mate': 'motif:mate',
   'missed-mate': 'motif:mate',
   'took-guarded': 'board:counting',
   'eyed-guarded': 'board:counting',
   'answered-by-check': 'board:king-safety',
-  'left-hanging': 'motif:free-piece',
+  'left-hanging': 'material:loss',
   'abandoned-defender': 'motif:removing-the-guard',
   'abandoned-fork-square': 'motif:fork',
   'walks-into-fork': 'motif:fork',
   'allowed-tactic': null,
-  'allowed-capture': 'motif:free-piece',
+  'allowed-capture': 'material:loss',
   'allowed-threat': 'board:their-threat',
   'king-hunt': 'board:king-safety',
   'ignored-threat': 'board:their-threat',
-  'missed-win': 'motif:free-piece',
+  'missed-win': 'material:gain',
   stalemate: 'board:stalemate',
   'technique-broken': null,
   'passer-handed': 'board:passed-pawn',
@@ -99,4 +106,18 @@ export function conceptPhrase(id: ConceptId): string {
   const name = conceptName(id);
   if (!id.startsWith('motif:') || id === 'motif:mate' || id === 'motif:removing-the-guard') return name;
   return `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
+}
+
+/** A MATERIAL CONCEPT RESTATES ITS CAUSE: the cause already names the piece and
+ *  who takes it ("your move wins their queen"), so "a free queen" after it says
+ *  nothing new. The concept is kept on the unit (the record files it). */
+export const isMaterialConcept = (id: ConceptId): boolean => /^board:(hanging|free|winning)-/.test(id);
+
+/** IS THE CONCEPT SAID AFTER THE CAUSE? Only when it adds a NAME the cause does
+ *  not already say ("losing the exchange", "the bishop pair"): never a material
+ *  concept (the cause's own words), never a name already in the cause. */
+export function conceptAddsName(id: ConceptId, cause: string): boolean {
+  if (isMaterialConcept(id)) return false;
+  const name = conceptName(id).replace(/^the /, '');
+  return !new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(cause);
 }

@@ -50,7 +50,7 @@ describe('the decision\'s why unit, on two real boards', () => {
     expect(u.cause).toMatchObject({ kind: 'material', direction: 'gain', piece: 'q', square: 'g5' });
     // Named by what was there to win (was 'motif:free-piece', "a free piece").
     expect(u.concept).toBe('board:free-queen');
-    expect(t.yours).toContain('a free queen');
+    expect(t.yours).not.toContain('a free queen');   // the concept restates the cause: kept on the unit, not said
     expect(u.contrast.role).toBe('human');
     expect(u.contrast.san).not.toBe('Nxg5');
     expect(u.proof.sans).toEqual(['Nxg5']);
@@ -119,7 +119,7 @@ describe('a decision whose why unit is missing still says its why', () => {
 it('prints the whys for reading', () => {
   if (!process.env.WHY_PRINT) return;
   const out: string[] = ['# Fix C — the why unit, printed for reading (before → after, engine line under each why)', '',
-    'BEFORE = fix C step 2 (79de3893). AFTER = a decision with no unit speaks the door\'s own why; the contrast adds new information or is not said; concepts named by the piece.', ''];
+    'BEFORE = fix C step 4 (a7bc23fa). AFTER = the concept is said only when it adds a name (a material concept restates its cause); rung 2 is skipped when the contrast already said the better move\'s job; a computed material cause is named by the piece its line shows.', ''];
   const read = (e: number, ls: string[][]): TurnRead => ({ isMate: false, mateIn: null, evaluation: e, topLines: ls.map((moves) => ({ evaluation: e, mate: null, moves })) });
   const base = { theirReplySan: null, studentReplySan: null, holdOf: () => undefined, memory: NEW_GAME_MEMORY, seatLed: false, habitNeed: {} } as const;
   const corr: Array<[string, LearnMistakeInput, string]> = [
@@ -136,7 +136,7 @@ it('prints the whys for reading', () => {
     const t = learnMistakeTurn(c);
     const w = t.ladder!.why;
     out.push(`## CORRECTION — ${name}`, `BEFORE: ${before}`, `AFTER:  ${t.text}`);
-    if (w.unit) out.push(`  why: ${w.text}  [${whyWords(w.text)} words · concept ${w.unit.concept} · contrast ${w.unit.contrast.san}]`, `  engine line (proof, ${w.unit.proof.trust}): ${w.unit.proof.sans.join(' ')}`, `  rung 2: ${t.ladder!.rungs.find((r) => r.rung === 2)?.text}`);
+    if (w.unit) out.push(`  why: ${w.text}  [${whyWords(w.text)} words · concept ${w.unit.concept} · contrast ${w.unit.contrast.san}]`, `  engine line (proof, ${w.unit.proof.trust}): ${w.unit.proof.sans.join(' ')}`, `  rung 2: ${t.ladder!.rungs.find((r) => r.rung === 2)?.text ?? '(skipped — the contrast already said the better move\'s job)'}`);
     else out.push(`  why: none — ${w.missing}`);
     out.push('');
   }

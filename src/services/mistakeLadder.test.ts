@@ -4,6 +4,7 @@ vi.mock('./appAuditor', () => ({ logAppAudit: () => Promise.resolve() }));
 
 import { learnMistakeTurn, type LearnMistakeInput, type TurnRead } from './learnMistakeTurn';
 import { NEW_GAME_MEMORY } from './mistakeLesson';
+const GREY = { tagState: 'grey' as const, tagSeenThisGame: false };
 import { cueUnasked, mistakeKind, namesAnswer, nextRung, rungOf, whereToLook } from './mistakeLadder';
 
 const read = (evaluation: number, lines: string[][]): TurnRead => ({
@@ -39,10 +40,11 @@ describe('the mistake ladder', () => {
     expect(rungOf(l, 0)?.text).toMatch(/Ng5|knight/i);
     expect(out.text).not.toMatch(/\bg6\b/);
     expect(rungOf(l, 6)?.text).toBeTruthy();
-    // The taps climb 2 → 3 → the answer, and only the answer names it.
-    const r2 = nextRung(l, 1); const r3 = nextRung(l, 2); const r5 = nextRung(l, 3);
-    expect(r2?.rung).toBe(2); expect(r3?.rung).toBe(3); expect(r5?.rung).toBe(5);
-    expect(namesAnswer(r2!.text, 'g6', AFTER_NG5)).toBe(false);
+    // Rung 1's contrast already said the better move's job (the flight
+    // square), so rung 2 is skipped (it adds or is skipped, 2026-12-17): the
+    // taps climb 3 → the answer, and only the answer names it.
+    const r3 = nextRung(l, 1); const r5 = nextRung(l, 3);
+    expect(rungOf(l, 2)).toBeNull(); expect(r3?.rung).toBe(3); expect(r5?.rung).toBe(5);
     expect(namesAnswer(r3!.text, 'g6', AFTER_NG5)).toBe(false);
     expect(r5!.text).toMatch(/g6/);
   });
@@ -59,9 +61,9 @@ describe('the mistake ladder', () => {
   });
 
   it('after two corrections of one kind in a row, the third says the cue unasked', () => {
-    expect(cueUnasked(['didnt-check'], 'didnt-check')).toBe(false);
-    expect(cueUnasked(['didnt-check', 'didnt-check'], 'didnt-check')).toBe(true);
-    expect(cueUnasked(['didnt-check', 'didnt-know'], 'didnt-check')).toBe(false);
-    expect(cueUnasked(['didnt-know', 'didnt-know'], 'didnt-check')).toBe(false);
+    expect(cueUnasked(['didnt-check'], 'didnt-check', GREY)).toBe(false);
+    expect(cueUnasked(['didnt-check', 'didnt-check'], 'didnt-check', GREY)).toBe(true);
+    expect(cueUnasked(['didnt-check', 'didnt-know'], 'didnt-check', GREY)).toBe(false);
+    expect(cueUnasked(['didnt-know', 'didnt-know'], 'didnt-check', GREY)).toBe(false);
   });
 });

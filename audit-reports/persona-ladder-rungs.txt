@@ -1,0 +1,35 @@
+## worked example …Re4 (video 3) [missing-slot ]
+kind: didnt-check · direction: their-threat
+SAID WITH THE MOVE: Their knight move made a threat: their knight on g5 now hits your pawn on h7. Your move let their knight take your rook on e4: losing the exchange. A pawn move would give your king a flight square. Blunder check before you let go of a piece: run CCT for them — what checks, captures and threats do they have once it lands?
+  rung 0: Their knight move made a threat: their knight on g5 now hits your pawn on h7.
+  rung 1: Your move let their knight take your rook on e4: losing the exchange. A pawn move would give your king a flight square.
+  rung 3: Look back at the board before your move: trace the line from their queen on b1 to h7. One of your pawns could step onto it.
+  rung 5: g6 was the move — it would give your king luft, a flight square off the back rank.
+  rung 6: Blunder check before you let go of a piece: run CCT for them — what checks, captures and threats do they have once it lands?
+
+## Scandinavian …Bg4?? (queen left on d5) [ ]
+kind: didnt-check · direction: their-threat
+SAID WITH THE MOVE: Their knight move made a threat: their knight on c3 now hits your queen on d5. Your move let their knight take your queen. Blunder check before you let go of a piece: run CCT for them — what checks, captures and threats do they have once it lands?
+  rung 0: Their knight move made a threat: their knight on c3 now hits your queen on d5.
+  rung 1: Your move let their knight take your queen.
+  rung 2: Move the attacked queen to safety first.
+  rung 5: Qa5 was the move — it would move the queen out of danger — off d5, where their knight takes it in that line.
+  rung 6: Blunder check before you let go of a piece: run CCT for them — what checks, captures and threats do they have once it lands?
+
+## …Qg5?? walked past: d4 instead of Nxg5 [decided-game ]
+kind: didnt-check · direction: own-chance
+SAID WITH THE MOVE: Your move let their queen get away. The move you wanted was a forcing one. Start with checks, captures and threats before anything quiet.
+  rung 1: Your move let their queen get away.
+  rung 2: There was a better move here: it would win a queen, and nothing can take back.
+  rung 3: Which of their pieces is loose?
+  rung 5: Nxg5 was the move — it would win a queen, and nothing can take back.
+  rung 6: The move you wanted was a forcing one. Start with checks, captures and threats before anything quiet.
+
+## 9.Bxf6 (chesscom-1001055178, approved reference) [ ]
+kind: didnt-know · direction: their-threat
+SAID WITH THE MOVE: Your last dark-squared bishop held d4. Now nothing guards it. The habit that catches this: name two or three candidate moves before you pick one, then compare them.
+  rung 1: Your last dark-squared bishop held d4. Now nothing guards it.
+  rung 2: There was a calm move that met it and kept everything you had.
+  rung 3: Before your move, which of your pieces needed a safe square?
+  rung 5: Bc1 was the move — it would head on to b2.
+  rung 6: The habit that catches this: name two or three candidate moves before you pick one, then compare them.

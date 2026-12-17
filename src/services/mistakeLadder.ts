@@ -27,6 +27,9 @@ import { legalSeeGain } from './positionReadingService';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { correctionWhy, type WhyResult } from './whyUnit';
 import { CAUSE_CONCEPT, conceptOfTactic } from './conceptNames';
+import type { HeatState } from './holdRate';
+import { classifyMisconceptionNow } from './misconceptionClassifier';
+import type { MisconceptionTagId } from '../data/misconceptionTags';
 import { bareDestination, emptySlot, filled, spokenText, type CorrectionSlots, type SlotEmpty, type SlotFill } from './turnSlots';
 
 /** The four kinds of mistake (COACH-PERSONA §4), each fixed differently. */
@@ -82,6 +85,12 @@ export interface MistakeLadder {
    *  contrast, proof, concept — or the named reason there is none. When it
    *  holds, it IS rung 1 (the allowed slot), its line the line drawn. */
   why: WhyResult;
+  /** Rung 1's contrast said the better move's job, so rung 2 was skipped. */
+  betterJobSaid: boolean;
+  /** THE CONCEPT ON THE RECORD (COACH-PERSONA §6b): the tag the board files
+   *  the move under (`mistakeCause.tag`) — what the ladder's outcome is written
+   *  to and whose hold rate the ladder reads. Null: the move files under none. */
+  tag: MisconceptionTagId | null;
 }
 
 export type ErrorArgs = Omit<Parameters<typeof errorWhy>[0], 'namesBetterMove'>;
@@ -318,7 +327,7 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
   const why = correctionWhy({ fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, replyLineUci: a.replyLineUci ?? [], bestLineUci: a.bestLineUci ?? [], namedSquares: rungs.find((r) => r.rung === 0)?.squares ?? [],
     // The cause the positional reader or the error computer proved, priced at
     // the move's cost (CAUSE_CONCEPT names it, or the line's own difference).
-    computedCause: fallback1 || i.lesson.slots.lesson ? { text: fallback1 ? yourMove(fallback1) : i.lesson.slots.lesson!, stakesCp: a.costCp ?? 0, concept: CAUSE_CONCEPT[causeKind] ?? conceptOfTactic(i.ew.cause.motif) } : null });
+    computedCause: fallback1 || i.lesson.slots.lesson ? { text: fallback1 ? yourMove(fallback1) : i.lesson.slots.lesson!, stakesCp: a.costCp ?? 0, concept: CAUSE_CONCEPT[causeKind] ?? conceptOfTactic(i.ew.cause.motif), line: i.ew.allowedReasonLine ?? i.ew.missedReasonLine ?? i.ew.line ?? null } : null });
   const whyOk = why.unit && !namesAnswer(why.text, a.bestSan, a.fenBefore) ? why : null;
   if (whyOk && whyOk.unit) {
     const u = whyOk.unit;
@@ -331,8 +340,12 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
       rungs.push({ rung: 1, text, board: pastBoard, squares: i.ew.failedSquares, ...(line ? { line: { fen: line.fen, uci: [...line.uci] } } : {}) });
     }
   }
-  // 2 — WHAT THE BETTER MOVE WOULD DO, never its name.
-  {
+  // 2 — WHAT THE BETTER MOVE WOULD DO, never its name. A RUNG ADDS OR IS
+  // SKIPPED (the rule rung 3 follows): when rung 1's contrast already said the
+  // better move's job (a flight square, taking the attacker), the Hint has
+  // nothing new to add here and goes on to where to look.
+  const jobSaid = !!(whyOk?.contrast?.betterJob && rungs.some((r) => r.rung === 1 && r.text === whyOk.text));
+  if (!jobSaid) {
     const job = i.lesson.slots.better;
     const named = errorWhy({ ...a, namesBetterMove: true });
     const reason = named.reason ? `There was a better move here: ${named.reason.replace(/^it\b/, 'it').replace(/\.?$/, '.')}` : null;
@@ -368,9 +381,22 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
     });
     if (h) rungs.push({ rung: 6, text: h.text, board: pastBoard, squares: [] });
   }
-  const out: MistakeLadder = { kind, kindLine: MISTAKE_KIND_LINE[kind], direction, fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, repair: i.lesson.slots.repair ?? null, rungs, slots: null as unknown as CorrectionSlots, why };
+  const out: MistakeLadder = { kind, kindLine: MISTAKE_KIND_LINE[kind], direction, fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, repair: i.lesson.slots.repair ?? null, rungs, slots: null as unknown as CorrectionSlots, why, betterJobSaid: jobSaid, tag: recordTag(a.fenBefore, a.playedSan, a.bestSan, a.bestLineUci ?? [], i.ew.cause.tag) };
   out.slots = correctionSlots(out);
   return out;
+}
+
+/** THE TAG THE RECORD FILES THIS MISS UNDER: the record's own classifier
+ *  (`classifyMisconceptionNow`, the one the slip capture and the hold rate
+ *  use), so the ladder writes to and reads the same row; the cause's own tag
+ *  where the classifier files none. */
+function recordTag(fen: string, playedSan: string, bestSan: string, bestLineUci: readonly string[], causeTag: MisconceptionTagId | null): MisconceptionTagId | null {
+  try {
+    const after = lineSans(fen, bestLineUci).slice(1);
+    const t = classifyMisconceptionNow({ fen, playedSan, bestSan, ...(after.length ? { pvAfterBest: after } : {}) })?.tag;
+    if (t && t !== 'other') return t as MisconceptionTagId;
+  } catch { /* the cause's tag */ }
+  return causeTag;
 }
 
 export function rungOf(l: MistakeLadder, id: LadderRungId): LadderRung | null {
@@ -390,7 +416,7 @@ export function correctionSlots(l: MistakeLadder): CorrectionSlots {
   return {
     theirMove: rungOf(l, 0) ? filled(rungOf(l, 0)!.text, 'theirMoveRead') : emptySlot('no-candidate'),
     allowed: slot(1, l.why.unit && rungOf(l, 1)?.text === (l.why as { text: string }).text ? 'whyUnit' : 'errorWhy', 'no-candidate'),
-    betterJob: better ? { text: null, empty: 'held-for-hint', computer: 'betterJob' } : emptySlot('no-why'),
+    betterJob: better ? { text: null, empty: 'held-for-hint', computer: 'betterJob' } : emptySlot(l.betterJobSaid ? 'said-with-cause' : 'no-why'),
     habit: slot(6, 'correctionHabit', 'faded'),
   };
 }
@@ -415,7 +441,27 @@ export function lineSans(fen: string, uci: readonly string[]): string[] {
  *  proactive help after repeated errors helps the students who would not
  *  ask): after two corrections in a row of the same kind this game, the next
  *  one of that kind says the where-to-look cue with the move, before any tap. */
-export function cueUnasked(previousKinds: readonly MistakeKind[], kind: MistakeKind): boolean {
+/** AND THE RECORD DECIDES TOO (COACH-PERSONA §6b): a concept whose hold rate is
+ *  RED across games gets the cue unasked on its first miss of a game — the
+ *  record steers, it is never read back. REQUIRED, so no caller forgets it. */
+export function cueUnasked(previousKinds: readonly MistakeKind[], kind: MistakeKind, record: {
+  /** The ladder's concept's heat state (`holdState` of its hold record). */
+  tagState: HeatState;
+  /** This game already had a miss of the same concept. */
+  tagSeenThisGame: boolean;
+}): boolean {
+  if (record.tagState === 'red' && !record.tagSeenThisGame) return true;
   const n = previousKinds.length;
   return n >= 2 && previousKinds[n - 1] === kind && previousKinds[n - 2] === kind;
+}
+
+/** HOW A CLIMB ENDED, as the record weighs it (COACH-PERSONA §6b, the existing
+ *  symmetric rule): found with no help = held; found after a Hint tap, the cue
+ *  unasked, or the coach's Try again = prompted (counts neither way); the
+ *  answer shown (Show me) or a second miss at the same decision = a miss. */
+export type LadderEnd = 'found' | 'shown' | 'second-miss';
+export interface LadderOutcome { outcome: 'held' | 'broken'; prompted: boolean }
+export function ladderOutcome(end: LadderEnd, climbed: number, tryAgain: boolean): LadderOutcome {
+  if (end !== 'found') return { outcome: 'broken', prompted: false };
+  return { outcome: 'held', prompted: climbed > 1 || tryAgain };
 }

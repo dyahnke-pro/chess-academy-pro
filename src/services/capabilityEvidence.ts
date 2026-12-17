@@ -69,6 +69,7 @@ import {
   type HoldRecord,
 } from './holdRate';
 import type { MisconceptionTagRecord } from '../types';
+import type { MistakeKind } from './mistakeLadder';
 
 /** How live the fundamental had to be on THIS board before answering it counts
  *  as evidence. `importance` is 0-100 and already rates the board, not the move,
@@ -205,6 +206,9 @@ export interface CapabilityEvidenceRecord {
    *  Takeback weighs a miss half, unless they then pressed Hint there. */
   ownTakeback?: true;
   hinted?: true;
+  /** THE KIND OF MISS (COACH-PERSONA §6b), on a broken row the mistake ladder
+   *  wrote: the kind that repeats across games chooses the habit. */
+  mistakeKind?: MistakeKind;
   /** The coach steered the game into this question (a Learn focus game). A
    *  steered HOLD counts half in the hold rate; a steered miss counts in full. */
   steered?: true;
@@ -838,7 +842,7 @@ export async function recordCapabilityEvidence(args: CapabilityMoveArgs & {
  *  question and the student's move answered it either way (OS-4). Learn audit
  *  2026-10-21: the contract said "held only" for every row and failed a
  *  correct broken threat answer. */
-type EvidenceLane = 'teaching' | 'threat-answer' | 'focus' | 'plan';
+type EvidenceLane = 'teaching' | 'threat-answer' | 'focus' | 'plan' | 'ladder';
 type LaneEvidenceArgs = {
   lane: EvidenceLane;
   /** REQUIRED — the seat the student played; a row for the other side's move
@@ -856,6 +860,9 @@ type LaneEvidenceArgs = {
   steered?: boolean;
   /** The move was taken back (a focus rewind): still the student's miss. */
   takenBack?: boolean;
+  /** A miss's KIND (COACH-PERSONA §6b): didn't check / didn't know /
+   *  miscalculated / wrong order — stored on the miss row. */
+  mistakeKind?: MistakeKind;
 };
 /** Lane writes run one at a time, so two lanes crediting the same move in one
  *  tick cannot both pass the duplicate check before either writes. */
@@ -893,6 +900,7 @@ async function writeLaneEvidence(raw: LaneEvidenceArgs): Promise<boolean> {
       ...(args.sourceGameId ? { sourceGameId: args.sourceGameId } : {}),
       ...(args.steered ? { steered: true as const } : {}),
       ...(args.takenBack ? { takenBack: true as const } : {}),
+      ...(args.mistakeKind && args.outcome === 'broken' ? { mistakeKind: args.mistakeKind } : {}),
     });
     // Green/red can move on a lane row exactly as on any other: every reader
     // of the student model refreshes now (it did not — a lane held row waited
@@ -903,13 +911,34 @@ async function writeLaneEvidence(raw: LaneEvidenceArgs): Promise<boolean> {
       category: 'subsystem',
       source: 'capabilityEvidence.recordLaneEvidence',
       summary: `${args.outcome} [${args.tag}] from ${args.origin}${args.prompted ? ' (prompted)' : ''}`,
-      details: JSON.stringify({ lane: args.lane, origin: args.origin, outcome: args.outcome, tags: [args.tag], prompted: args.prompted }),
+      details: JSON.stringify({ lane: args.lane, origin: args.origin, outcome: args.outcome, tags: [args.tag], prompted: args.prompted, ...(args.mistakeKind ? { mistakeKind: args.mistakeKind } : {}) }),
       fen: args.fen,
     });
     return true;
   } catch {
     return false;   // never break the caller's turn over telemetry
   }
+}
+
+/** THE LADDER'S OUTCOME, ON THE RECORD (COACH-PERSONA §6b). A climb ends one
+ *  of three ways and each lands as one lane row on the ladder's concept (its
+ *  tag), weighted by the existing symmetric rule (`mistakeLadder.ladderOutcome`):
+ *  found unaided = held; found after a Hint, the cue or a Try again = prompted
+ *  (neither way); Show me or a second miss = a miss, carrying its KIND. The
+ *  board posed the question by construction (a real mistake at the student's
+ *  own decision), so it clears the green bar the way an asked question does.
+ *  No new store: the row is a `capabilityEvidence` row, read by the hold rate. */
+export function ladderEvidenceArgs(i: {
+  tag: MisconceptionTagId | null; fenBefore: string; playedSan: string; studentSeat: StudentSeat;
+  outcome: CapabilityOutcome; prompted: boolean; mistakeKind: MistakeKind; sourceGameId: string | null;
+}): LaneEvidenceArgs | null {
+  if (!i.tag) return null;
+  return {
+    lane: 'ladder', studentSeat: i.studentSeat, tag: i.tag, outcome: i.outcome, fen: i.fenBefore, playedSan: i.playedSan,
+    posedImportance: ASKED_IMPORTANCE, origin: 'learn', prompted: i.prompted,
+    ...(i.sourceGameId ? { sourceGameId: i.sourceGameId } : {}),
+    ...(i.outcome === 'broken' ? { mistakeKind: i.mistakeKind } : {}),
+  };
 }
 
 /** How live a question is when the coach ASKED it on a board: the board posed

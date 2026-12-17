@@ -70,7 +70,9 @@ import { trapPlayPosition } from '../../services/trapPlayPosition';
 import { transferClause, recordMotif, withTransfer, studentMoveAfterReply } from '../../services/motifLedger';
 import { habitNeedFrom } from '../../services/coachDecider';
 import { weaknessSignalsNow } from '../../services/weaknessSignalLoader';
-import { cueUnasked, lineSans as ladderLineSans, nextRung, type MistakeKind, type MistakeLadder } from '../../services/mistakeLadder';
+import { cueUnasked, ladderOutcome, lineSans as ladderLineSans, nextRung, type LadderEnd, type MistakeKind, type MistakeLadder } from '../../services/mistakeLadder';
+import { ladderEvidenceArgs, recordLaneEvidence } from '../../services/capabilityEvidence';
+import { holdState, type HoldRecord } from '../../services/holdRate';
 import { processPraise } from '../../services/processPraise';
 import { type LearnDecision, learnErrorBarCp, FACT_ROLE, looseClaim, nextLooseSpells, plyOfFen, buildVoicePackage, coachTurn, decidePhaseWave, learnFact, type LaneFact, type LearnFactParts, DANGER_LANES, describeTurnDecision, describeVoicePackage, keptLines, markableSquares, spokenSentenceKeys, STORY_LANE, DNA_BEAT, VERDICT_TURN_CP, instantWaitsForVerdict, type FactStakes, type SpokenLine, type TurnDecision, type VoicePackage, type VoiceFactKind, type VoiceOwner, type ChanceHold, learnThoughtTurn, type LearnTurnMove } from '../../services/coachDecider';
 import { buildPositionalRead } from '../../services/positionalRead';
@@ -968,18 +970,42 @@ function logReasonSource(fenBefore: string, playedSan: string, said: string, bes
  *  the ladder the Hint button climbs. A second miss at the same decision (a
  *  retry from the looked-back board that is a mistake again) is answered with
  *  rung 5 — the answer and its line — said with the move. Returns that text. */
+type LadderHeld = { ladder: MistakeLadder; climbed: number; boards: string[]; tryAgain: boolean };
+type LadderGame = { gameId: string | null; kinds: MistakeKind[]; tags: string[] };
+
+/** A CLIMB'S END ON THE RECORD (COACH-PERSONA §6b): one lane row on the
+ *  ladder's concept, weighed by `ladderOutcome`. Never said to the student. */
+function recordLadderEnd(held: LadderHeld, end: LadderEnd, playedSan: string, gameId: string | null): void {
+  const w = ladderOutcome(end, held.climbed, held.tryAgain);
+  const seat = held.ladder.fenBefore.split(' ')[1] === 'b' ? 'black' as const : 'white' as const;
+  const args = ladderEvidenceArgs({ tag: held.ladder.tag, fenBefore: held.ladder.fenBefore, playedSan, studentSeat: seat, outcome: w.outcome, prompted: w.prompted, mistakeKind: held.ladder.kind, sourceGameId: gameId });
+  if (args) void recordLaneEvidence(args);
+}
+
 function holdLadder(
-  ref: { current: { ladder: MistakeLadder; climbed: number; boards: string[] } | null },
+  ref: { current: LadderHeld | null },
   setShowMe: (v: boolean) => void,
   ladder: MistakeLadder | null,
   boards: string[],
-  /** This game's corrections so far, by kind (piece 5: the cue unasked). */
-  kinds: { current: { gameId: string | null; kinds: MistakeKind[] } },
+  /** This game's corrections so far, by kind and concept (the cue unasked). */
+  kinds: { current: LadderGame },
   gameId: string | null,
+  /** The move just played, from this board: a retry at the held ladder's board
+   *  is its end (found, or a second miss). */
+  move: { fenBefore: string; san: string },
+  /** The record the ladder reads (its concept's hold rate). */
+  holdOf: (tag: string) => HoldRecord | undefined,
 ): string | null {
   const prev = ref.current;
   setShowMe(false);
-  if (!ladder) { ref.current = null; return null; }
+  // A RETRY AT THE HELD BOARD ENDS THE CLIMB: found (no ladder, the move is not
+  // a mistake), or a second miss (below). Show me was recorded at the tap.
+  const retry = !!prev && prev.climbed < 5 && samePosition(prev.ladder.fenBefore, move.fenBefore);
+  if (!ladder) {
+    if (retry && prev) recordLadderEnd(prev, 'found', move.san, gameId);
+    ref.current = null;
+    return null;
+  }
   // THE KIND OF MISTAKE IS RECORDED (COACH-PERSONA §4): one row per
   // correction, with the rungs that were said with the move.
   void logAppAudit({
@@ -988,16 +1014,24 @@ function holdLadder(
     details: JSON.stringify({ rung: 'correction', kind: ladder.kind, direction: ladder.direction, rungs: ladder.rungs.map((x) => x.rung), retry: !!prev && samePosition(prev.ladder.fenBefore, ladder.fenBefore) }),
     fen: ladder.fenBefore,
   });
-  if (prev && prev.climbed < 5 && samePosition(prev.ladder.fenBefore, ladder.fenBefore)) {
+  if (retry && prev) {
+    recordLadderEnd(prev, 'second-miss', move.san, gameId);
     const answer = prev.ladder.rungs.find((x) => x.rung === 5) ?? null;
-    ref.current = { ladder, climbed: 5, boards };
+    ref.current = { ladder, climbed: 5, boards, tryAgain: false };
     return answer?.text ?? null;
   }
-  if (kinds.current.gameId !== gameId) kinds.current = { gameId, kinds: [] };
-  const unasked = cueUnasked(kinds.current.kinds, ladder.kind);
+  if (kinds.current.gameId !== gameId) kinds.current = { gameId, kinds: [], tags: [] };
+  // THE RECORD STEERS THE CUE: a concept red across games gets it unasked on
+  // its first miss of the game (`cueUnasked`).
+  const tag = ladder.tag;
+  const unasked = cueUnasked(kinds.current.kinds, ladder.kind, {
+    tagState: tag ? holdState(holdOf(tag)) : 'grey',
+    tagSeenThisGame: !!tag && kinds.current.tags.includes(tag),
+  });
   kinds.current.kinds.push(ladder.kind);
+  if (tag) kinds.current.tags.push(tag);
   const cue = unasked ? ladder.rungs.find((x) => x.rung === 3) ?? null : null;
-  ref.current = { ladder, climbed: cue ? 3 : 1, boards };
+  ref.current = { ladder, climbed: cue ? 3 : 1, boards, tryAgain: false };
   if (cue) setShowMe(true);
   return cue?.text ?? null;
 }
@@ -2042,9 +2076,9 @@ export function CoachTeachPage({ mode }: {
    *  correction, the rung it has climbed to (1 = said with the move), and the
    *  boards a Hint tap climbs it from — the board after the mistake and its
    *  reply, or the board before it once looked back at (Try again). */
-  const ladderRef = useRef<{ ladder: MistakeLadder; climbed: number; boards: string[] } | null>(null);
+  const ladderRef = useRef<LadderHeld | null>(null);
   const [ladderShowMe, setLadderShowMe] = useState(false);
-  const ladderKindsRef = useRef<{ gameId: string | null; kinds: MistakeKind[] }>({ gameId: null, kinds: [] });
+  const ladderKindsRef = useRef<LadderGame>({ gameId: null, kinds: [], tags: [] });
   // THE REWARD LAYER'S GAME TALLY (David 2026-10-01): the decision streak, the
   // recap medals and the capabilities this game turned green.
   const [learnTally, setLearnTally] = useState<LearnTally>(EMPTY_TALLY);
@@ -12913,7 +12947,7 @@ export function CoachTeachPage({ mode }: {
                         habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []),
                         decisionWhy: turnWhy,
                       });
-                      const ladderSaid = holdLadder(ladderRef, setLadderShowMe, turn.ladder, [fenAfterReply, fenBefore], ladderKindsRef, learnMemRef.current.gameId ?? null);
+                      const ladderSaid = holdLadder(ladderRef, setLadderShowMe, turn.ladder, [fenAfterReply, fenBefore], ladderKindsRef, learnMemRef.current.gameId ?? null, { fenBefore, san: move.san }, holdOf);
                       const next = turn.memory;
                       const theirsText = turn.theirs;
                       const yoursText = turn.yours && ladderSaid ? `${turn.yours} ${ladderSaid}` : turn.yours;
@@ -13942,7 +13976,7 @@ export function CoachTeachPage({ mode }: {
               decisionWhy: turnWhy,
             });
             learnMemRef.current.noteMistakes(move.history.length, turn.memory);
-            const ladderSaid = holdLadder(ladderRef, setLadderShowMe, turn.ladder, [move.fen, fenBefore], ladderKindsRef, learnMemRef.current.gameId ?? null);
+            const ladderSaid = holdLadder(ladderRef, setLadderShowMe, turn.ladder, [move.fen, fenBefore], ladderKindsRef, learnMemRef.current.gameId ?? null, { fenBefore, san: move.san }, (tag: string) => studentRecordRef.current.capabilities?.get(tag as MisconceptionTagId)?.hold);
             for (const line of [turn.theirs, turn.yours && ladderSaid ? `${turn.yours} ${ladderSaid}` : turn.yours]) {
               if (line) speechChainRef.current = speechChainRef.current
                 .then(() => speakLearn(line, { channel: 'mistake', forced: true, intent: 'learn-live' }))
@@ -14675,6 +14709,8 @@ export function CoachTeachPage({ mode }: {
       const rung = nextRung(lad.ladder, lad.climbed);
       if (rung) {
         lad.climbed = rung.rung;
+        // SHOW ME ENDS THE CLIMB AS A MISS (COACH-PERSONA §6b).
+        if (rung.rung === 5) recordLadderEnd(lad, 'shown', lad.ladder.playedSan, learnMemRef.current.gameId ?? null);
         // A rung past 1 is a hint: the move played from the mistake's board is told.
         announcedBoardsRef.current.add(lad.ladder.fenBefore.split(' ').slice(0, 2).join(' '));
         setLadderShowMe(nextRung(lad.ladder, lad.climbed)?.rung === 5);
@@ -15475,7 +15511,7 @@ export function CoachTeachPage({ mode }: {
         {/* THE MISSION (WO-MISSIONS-01): its name and progress, and on a miss
             the rewind — Try again first, Play on beside it. */}
         {!walkthrough.isActive && (
-          !bossGameOn && <MissionBanner view={mission.view} onTryAgain={mission.tryAgain} onPlayOn={mission.playOn} />
+          !bossGameOn && <MissionBanner view={mission.view} onTryAgain={() => { if (ladderRef.current) ladderRef.current.tryAgain = true; mission.tryAgain(); }} onPlayOn={mission.playOn} />
         )}
         {/* THE CAMPAIGN UI (Lane C): this game's missions before it starts, a
             new idea's briefing, and the recap when it ends. */}
@@ -15543,7 +15579,7 @@ export function CoachTeachPage({ mode }: {
         <div className="relative px-2 pb-1">
           {/* THE FOCUS REWIND lies over this row on a miss (`FocusBanner`):
               a row of its own resized the board every time it came and went. */}
-          {!walkthrough.isActive && <FocusBanner view={focus.view} onTryAgain={focus.tryAgain} onPlayOn={focus.playOn} onShowMe={focus.showMe} />}
+          {!walkthrough.isActive && <FocusBanner view={focus.view} onTryAgain={() => { if (ladderRef.current) ladderRef.current.tryAgain = true; focus.tryAgain(); }} onPlayOn={focus.playOn} onShowMe={focus.showMe} />}
           <PlayerInfoBar
             name={activeProfile?.name ?? 'You'}
             rating={activeProfile?.currentRating ?? undefined}
