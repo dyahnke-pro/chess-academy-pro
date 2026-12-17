@@ -26,3 +26,20 @@ describe('a trap shut by its own piece (#126)', () => {
     expect(t.some((x) => /^After Bf1/.test(x) && /now stands where/.test(x))).toBe(false);
   });
 });
+
+// Mirror PmStO-m1Eu4 #80: …Ne8 is a passive post.
+describe('a passive post (#80)', () => {
+  const FEN80 = 'r4rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 b - - 3 13';
+  const L80: L[] = [
+    { moves: ['a8d8', 'c1g5', 'h7h6'], cp: 45 },
+    { moves: ['f6e8', 'c1e3', 'e7f6'], cp: 94 },
+  ];
+  it('…Ne8: the knight keeps few squares on e8', () => {
+    const t = said(FEN80, L80, 'b');
+    expect(t.some((x) => /^…Ne8 puts the knight on e8, a passive post: from there it has (no safe square|one safe square|2 safe squares) to go to, against \d+ on f6\.$/.test(x))).toBe(true);
+  });
+  it('not said for the engine\'s own move', () => {
+    const t = said(FEN80, [{ moves: ['f6e8', 'c1e3'], cp: 40 }, { moves: ['a8d8', 'c1g5'], cp: 45 }], 'b');
+    expect(t.some((x) => /passive post/.test(x))).toBe(false);
+  });
+});

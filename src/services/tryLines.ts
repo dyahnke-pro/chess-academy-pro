@@ -115,6 +115,9 @@ export type TryClaim =
    *  of theirs can step onto it at once — and it does not matter (bc8,
    *  QVw89_6fh2Y#68–69: …a5 hands b5 to the bishop on d3, "pedantic"). */
   | { kind: 'harmless-hole'; hole: Square; by: TryUnit }
+  /** A PASSIVE POST (mirror PmStO-m1Eu4 #80, …Ne8 guarding d6): a knight or bishop steps back toward its own side
+   *  and keeps two safe squares or fewer, half or less of what it had; said only for a try the engine rates lower. */
+  | { kind: 'passive-post'; unit: TryUnit; to: Square; before: number; after: number }
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
   | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null; reply?: string;
@@ -1102,6 +1105,19 @@ function freedBy(before: Chess, after: Chess, from: Square, to: Square, color: C
 
 /** What the try hits from its square (a pawn: a piece it hits), with a pin
  *  it makes, and a line it opens for a piece behind. */
+function passiveRead(fen: string, m: Move): TryClaim | null {
+  if ((m.piece !== 'n' && m.piece !== 'b') || m.captured) return null;
+  const rel = (sq: string): number => (m.color === 'w' ? Number(sq[1]) : 9 - Number(sq[1]));
+  if (rel(m.to) >= rel(m.from)) return null;
+  const after = boardOf(fen);
+  if (!after || !play(after, uciOf(m))) return null;
+  const was = sharedSafeSquares(fen, m.from, { quiet: true });
+  const now = sharedSafeSquares(after.fen(), m.to, { quiet: true });
+  if (!was || !now) return null;
+  if (now.length > 2 || now.length * 2 > was.length) return null;
+  return { kind: 'passive-post', unit: { piece: m.piece, square: m.from, color: m.color }, to: m.to as Square, before: was.length, after: now.length };
+}
+
 function hitsRead(fen: string, m: Move): TryClaim | null {
   const b = boardOf(fen); const after = boardOf(fen);
   if (!b || !after || !play(after, uciOf(m))) return null;
@@ -2162,6 +2178,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'safe-grab': return [c.unit.square];
     case 'outpost-if-falls': return [c.pawn.square, c.square];
     case 'harmless-hole': return [c.hole, c.by.square];
+    case 'passive-post': return [c.unit.square, c.to];
     case 'reply-pins': return [c.pinned.square, c.behind.square];
     case 'kicked': return [c.target.square, c.to, ...c.covered.map((x) => x.square)];
     case 'reply-hits': return [c.target.square];
@@ -2573,6 +2590,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     }
     const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
+    if (cost >= 30) { const pp = passiveRead(args.fen, m); if (pp) push(m, pp, null, 0, read); }
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (cost < 60) { const gb = gambitRead(args.fen, m, w, seatCp(read, mover), best, legal, uniq); if (gb) push(m, gb, null, 0, read); }
     if (cost < 60 && castleShot && m.piece !== 'k' && !m.flags.includes('k') && !m.flags.includes('q') && castleShotStands(args.fen, m, castleShot)) push(m, { kind: 'castle-waits', castle: castleShot.castle, shot: castleShot.shot }, null, 0, read);

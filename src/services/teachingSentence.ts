@@ -4477,6 +4477,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     ], stem);
     case 'setup-holds': return `If ${c.side === student ? 'you play' : 'they play'} ${andList(c.moves)}, ${c.side === student ? 'you hold' : 'they hold'}: none of the best lines wins anything.`;
     case 'outpost-if-falls': return `If ${tryUnit(c.pawn, student)} falls (${t.name}), no pawn can ever kick a knight from ${c.square}: a perfect square for ${c.pawn.color === student ? 'their' : 'your'} knight.`;
+    case 'passive-post': {
+      const nm = TRY_PIECE[c.unit.piece];
+      const n = (k: number): string => (k === 0 ? 'no safe square' : k === 1 ? 'one safe square' : `${k} safe squares`);
+      return `${t.name} puts the ${nm} on ${c.to}, a passive post: from there it has ${n(c.after)} to go to, against ${c.before} on ${c.unit.square}.`;
+    }
     case 'harmless-hole': return rotateStem([
       `${t.name} gives up ${c.hole} for good, and ${tryUnit(c.by, student)} can land there, but that does not matter here: the engine plays it anyway, and ${tryWho(t.mover, student)} stay winning.`,
       `Strictly, ${t.name} leaves a hole on ${c.hole} for ${tryUnit(c.by, student)}. In this position it is a detail: the engine still picks ${t.name}, and ${tryWho(t.mover, student)} stay winning.`,

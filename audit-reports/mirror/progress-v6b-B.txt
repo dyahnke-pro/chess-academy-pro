@@ -30,3 +30,5 @@
 6:40 PM #31 cause: our one space rule (territory behind the pawns, ownsMoreSpace) reads space as even on this board, so "White looks better for space" has no true board claim behind it; the "first sight" part is an impression | BLOCKED | positionReadingService.ownsMoreSpace | -
 6:40 PM #30 cause: "where a knight usually stands" is a frequency claim; the checkable half (their queen on d4) is a description with no teaching of its own | BLOCKED | namedStructure | -
 6:40 PM #229 cause: rarity of the d5 sacrifice by c-pawn position needs game statistics | BLOCKED | - | -
+6:50 PM #53 cause: no reader for a piece that blocks a slider's line to a unit it would then win (the knight "tied" to c3) | FIXED (computed in all, plies 19-20; held not-his-idea) | lineBlocker (new, read in guardRemovalConcept) | Their knight on c3 is tied there: it stands between your queen on c7 and their pawn on c2, which can be won once it moves.
+6:50 PM #379 cause: the precision claim is not borne out at d18: …Rad8 +0.45, …d5 +0.53 and …Rfd8 +0.56 all hold after Nc4 | BLOCKED (true version: several moves hold, which alsoGood already says for two of them) | alsoGood | -
