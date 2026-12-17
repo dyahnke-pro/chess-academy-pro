@@ -1,0 +1,4 @@
+10:43 AM bot C start: worktree danya-botC off origin/danya-finish 5ceb3ee0
+11:05 AM bot C: group C reads made (d3/…d5, Rd1 …d5 line, …Ne5 Nc4 line, Nd6 …Bxd6) into bench r8 reads-extra/try-reads-extra; master-game extraction running (54,816 games); queenFirstStep, altMoveRoads, structureStats computers written
+11:29 AM bot C: coordinator load rule — stopped the walk; ONE heavy process now (master-game extraction, ~20k/55k); walk follows it
+12:03 PM bot C: table built (54,816 master games, decisive only); 4 computers + tests green, app typecheck clean; walk of plies 4,5,13,16,17,18,22,23,24,42,65 running

@@ -601,6 +601,14 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // THE STRUCTURE BY NAME, WITH ITS PLANS (gap D1): said when the move
   // creates it, from the student's seat.
   push(readBoardAll('structureFormed', { words }), 'structureLines');
+  // THE STRUCTURE IN THE MASTERS' GAMES (mirror PmStO-m1Eu4 #33 #30 #59 #229 #2): counts, said with the count.
+  push(readBoardAll('structureStats', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', lines: [...(i.reads?.before ?? []), ...(i.reads?.weigh ?? [])] }), 'structureLines');
+  // THE ROADS ANOTHER MOVE ORDER OPENS (mirror PmStO-m1Eu4 #3, #0).
+  push(readBoardAll('altMoveRoads', { words, history: i.history }), 'openingTheory');
+  // THE ATTACKER TRADED OFF AS IT ARRIVES (mirror PmStO-m1Eu4 #73).
+  if (i.reads) push(readBoardAll('lineTradeOff', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', before: i.reads.before }), 'studentMove');
+  // THE QUEEN'S FIRST STEP (mirror PmStO-m1Eu4 #44).
+  push(readBoardAll('queenFirstStep', { words }), 'studentMove');
   // THE ORDER THAT PREPARED THE MOVE (danya b3r6): the bishop out before the
   // chain closed, the retreat square an own pawn made earlier.
   push(readBoardAll('orderPrepared', { words, history: i.history, after: i.reads?.after ?? [] }), 'moveOrder');

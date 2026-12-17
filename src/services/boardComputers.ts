@@ -89,7 +89,7 @@ import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
 import { planOf } from './planOf';
-import { masterMovesCachedSync } from './masterPlayLookup';
+import { masterMovesCachedSync, mastersMovesSync } from './masterPlayLookup';
 import { famousTrapRead } from './famousTraps';
 import { compensation } from './compensation';
 import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts, soundMasterRoads, soundRoadsText } from './openingTheory';
@@ -240,7 +240,7 @@ import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, ro
 import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderSiegeJoin, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderLineBlocker, renderKingHeldOff, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures, guardOnPaper } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
-import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderQueenLineShut, renderGuardPulled, renderCheckTrip, renderCentreGivenUp, renderGambitSidestepped, renderSituationLesson } from './teachingSentence';
+import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderQueenLineShut, renderGuardPulled, renderCheckTrip, renderCentreGivenUp, renderGambitSidestepped, renderSituationLesson, renderQueenFirstStep, renderAltMoveRoads, renderAltMoveRoadLater, renderRarePiece, renderStructureOrigin, renderD5Sacrifice, renderOpenSicilianTrade, renderLineTradeOff, renderRareBalance } from './teachingSentence';
 import { pinStrain, pinComingAfter, frozenPins } from './pinPressure';
 import { situationLessons, lessonSquares } from './situationLesson';
 import { deadWingAfter, quietWingAfter } from './wingWithoutPieces';
@@ -259,6 +259,10 @@ import { deepCombination, deepCombinationLine, deepCombinationSquares } from './
 import { lineTrust } from './lineTrust';
 import { everyMate, everyMateLine } from './everyMate';
 import { pieceCage } from './pieceCage';
+import { queenFirstStep } from './queenFirstStep';
+import { altMoveRoads } from './altMoveRoads';
+import { lineTradeOff } from './lineTradeOff';
+import { rarePieces, shapeOrigin, d5Sacrifice, openSicilianTrade, rareBalance } from './structureStats';
 import { opensCheck } from './opensCheck';
 import { captureOrder, type OrderRead } from './captureOrder';
 import { knightSquareTaken } from './knightSquareTaken';
@@ -1352,6 +1356,14 @@ export interface BoardContexts {
   transposition: { words: MoveWords; history: readonly string[]; /** The engine's lines on the board after the move (their replies), or none. */ after?: readonly AnalysisLine[] };
   mastersBreak: { words: MoveWords; history: readonly string[] };
   structureFormed: { words: MoveWords };
+  /** THE QUEEN'S FIRST STEP (`queenFirstStep`). */
+  queenFirstStep: { words: MoveWords };
+  /** THE ROADS ANOTHER MOVE ORDER OPENS (`altMoveRoads`): the game's moves to the board. */
+  altMoveRoads: { words: MoveWords; history: readonly string[] };
+  /** THE STRUCTURE IN THE MASTERS' GAMES (`structureStats`). */
+  structureStats: { words: MoveWords; student: Color; /** the engine's lines on the board before the move: its best line and the weighed tries */ lines: ReadonlyArray<{ moves: readonly string[] }> };
+  /** THE ATTACKER TRADED OFF AS IT ARRIVES (`lineTradeOff`): `before`, the engine's lines on the board before the move. */
+  lineTradeOff: { words: MoveWords; student: Color; before: readonly AnalysisLine[] };
   moveCut: { words: MoveWords };
   moveCage: { words: MoveWords };
   moveStopsBreak: { words: MoveWords; history: readonly string[] };
@@ -7940,6 +7952,122 @@ export const BOARD_COMPUTERS = {
       return out.length > 0 ? out : null;
     }),
     computer: 'lineCut',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  lineTradeOff: {
+    // THE ATTACKER TRADED OFF AS IT ARRIVES (mirror PmStO-m1Eu4 #73): the
+    // engine's best line meets the other side's piece the moment it lands on
+    // a square hitting the mover's pawn, and trades it off.
+    read: ({ words: w, student, before }, fact) => safe(() => {
+      const best = before[0];
+      if (!best) return null;
+      const t = lineTradeOff(w.fenBefore, best.moves);
+      if (!t) return null;
+      const them: Color = t.side === 'w' ? 'b' : 'w';
+      const played = (() => { try { return new Chess(w.fenBefore).move(w.san).san === t.first; } catch { return false; } })();
+      const subject = played ? (w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(t.first, t.side)) : `The engine's ${dotted(t.first, t.side)}`;
+      const text = renderLineTradeOff({ mine: t.side === student, subject, arrivesSaid: dotted(t.arrives, them), piece: t.piece, square: t.square, pawns: t.pawns, attackers: t.attackers.length });
+      return moveIdeaFact(fact, w, { kind: 'point', idea: 'trade', weight: 46, text, squares: [t.square, ...t.pawns, ...t.attackers.map((a) => a.square)], extraClaims: [`line-trade-off:${t.square}:${t.pawns.join(',')}`] });
+    }),
+    computer: 'lineTradeOff',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  structureStats: {
+    // THE STRUCTURE IN THE MASTERS' GAMES (mirror PmStO-m1Eu4 #33 #30 #59
+    // #229 #2): counts from the master-game sample, said with the count.
+    read: ({ words: w, student, lines }, fact) => safe(() => {
+      let fenAfter: string;
+      try { const c = new Chess(w.fenBefore); c.move(w.san); fenAfter = c.fen(); } catch { return null; }
+      const out: Array<ReturnType<typeof moveIdeaFact>> = [];
+      // a rare material balance at the quiet end of one of the board's lines (once a board)
+      for (const l of lines) {
+        const rb = rareBalance(w.fenBefore, l.moves);
+        if (!rb) continue;
+        const mover = sideToMove(w.fenBefore);
+        const lineSaid = rb.line.map((s, k) => dotted(s, k % 2 === 0 ? mover : (mover === 'w' ? 'b' : 'w'))).join(' ');
+        const other: Color = student === 'w' ? 'b' : 'w';
+        out.push(moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 36, text: renderRareBalance({ lineSaid, own: rb.surplus[student], their: rb.surplus[other], games: rb.games, sample: rb.sample }), squares: [], extraClaims: [`rare-balance:${rb.line.join(' ')}`] }));
+        break;
+      }
+      // the pieces the structure rarely sees: when the move forms it (or, read raw, while it stands)
+      if (namedStructureFormed(w.fenBefore, w.san) || rawFiring()) {
+        for (const r of rarePieces(fenAfter)) {
+          const text = renderRarePiece({ mine: r.color === student, piece: r.piece, square: r.square, title: r.title, games: r.games, count: r.count, usual: r.usual, cover: r.cover });
+          out.push(moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 40, text, squares: [r.square, ...(r.cover ? [r.cover.square] : [])], extraClaims: [`structure-rare:${r.structure}:${r.color}${r.piece}${r.square}`] }));
+        }
+      }
+      // where the shape's full structure comes from
+      if (namedShapeFormed(w.fenBefore, w.san) || rawFiring()) {
+        const o = shapeOrigin(fenAfter);
+        if (o) out.push(moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 36, text: renderStructureOrigin(o), squares: [], extraClaims: [`structure-origin:${o.structure}`] }));
+      }
+      // the d5 sacrifice, on the board White moves from
+      if (rawFiring() || /^Nc?d5/.test(w.san)) {
+        const d = d5Sacrifice(w.fenBefore);
+        if (d) out.push(moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 40, text: renderD5Sacrifice({ mine: student === 'w', ...d }), squares: ['d5', 'e6', d.cpawn], extraClaims: [`structure-d5-sac:${d.cpawn}`] }));
+      }
+      // a Sicilian sideline and the open trade it still reaches
+      const book = mastersMovesSync(w.fenBefore);
+      if (book && book.length > 0) {
+        const t = openSicilianTrade(w.fenBefore, w.san, book[0].san);
+        if (t) {
+          const mover = sideToMove(w.fenBefore);
+          out.push(moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 38, text: renderOpenSicilianTrade({ moveSaid: dotted(w.san, mover), mainSaid: dotted(t.main.san, mover), mine: mover === student, whiteIsStudent: student === 'w', games: t.games, opened: t.opened, main: t.main }), squares: [], extraClaims: [`open-sicilian-trade:${w.san}`] }));
+        }
+      }
+      const kept = out.filter((x): x is NonNullable<typeof x> => !!x);
+      return kept.length > 0 ? kept : null;
+    }),
+    computer: 'structureStats',
+    kind: 'structure-plan',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  altMoveRoads: {
+    // THE ROADS ANOTHER MOVE ORDER OPENS (mirror PmStO-m1Eu4 #3, #0): the
+    // student's other main move in master games, and the openings the masters'
+    // answers lead into, named by the opening table.
+    read: ({ words: w, history }, fact) => safe(() => {
+      if (w.moverIsStudent !== true) return null;
+      const me = sideToMove(w.fenBefore);
+      const them: Color = me === 'w' ? 'b' : 'w';
+      const out: Array<ReturnType<typeof moveIdeaFact>> = [];
+      for (const a of altMoveRoads(w.fenBefore, w.san, history)) {
+        const altSaid = dotted(a.alt, me);
+        const text = renderAltMoveRoads({ altSaid, altName: a.name, roads: a.roads.map((r) => ({ reply: dotted(r.reply, them), share: r.share, name: r.name })) });
+        out.push(moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 36, text, squares: [], extraClaims: [`opening-roads:${a.alt}`] }));
+        for (const r of a.roads) {
+          if (!r.later) continue;
+          const run = r.later.run.map((s, k) => dotted(s, k % 2 === 0 ? me : them));
+          const t2 = renderAltMoveRoadLater({ altSaid, reply: dotted(r.reply, them), run, choices: r.later.choices.map((c) => ({ saidSan: dotted(c.san, me), share: c.share, name: c.name })) });
+          out.push(moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 34, text: t2, squares: [], extraClaims: [`opening-road-later:${a.alt}:${r.reply}`] }));
+        }
+      }
+      const kept = out.filter((x): x is NonNullable<typeof x> => !!x);
+      return kept.length > 0 ? kept : null;
+    }),
+    computer: 'altMoveRoads',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  queenFirstStep: {
+    // THE QUEEN'S FIRST STEP (mirror PmStO-m1Eu4 #44): what the step does —
+    // the home square it clears for a rook, the file it leaves where an enemy
+    // rook stands — never called development.
+    read: ({ words: w }, fact) => safe(() => {
+      const q = queenFirstStep(w.fenBefore, w.san);
+      if (!q) return null;
+      const mine = w.moverIsStudent !== false;
+      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(w.san.replace(/[!?]+$/, ''), q.side);
+      const text = renderQueenFirstStep({ mine, subject, to: q.to, from: q.from, rook: q.rook, fileRook: q.fileRook });
+      return moveIdeaFact(fact, w, { kind: 'point', idea: 'set-up', weight: 44, text, squares: [q.from, ...(q.rook ? [q.rook] : []), ...(q.fileRook ? [q.fileRook] : [])], extraClaims: [`queen-first-step:${q.from}${q.to}`] });
+    }),
+    computer: 'queenFirstStep',
     kind: 'point',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,

@@ -7996,3 +7996,104 @@ export function renderHabitCue(c: import('./habitCues').HabitCue): string {
       return `Do not lock onto ${c.push}: it hits their ${P(c.hits.piece)} on ${c.hits.square}, but ${c.best} is better by ${cpW(c.costCp)}.`;
   }
 }
+
+/** THE QUEEN'S FIRST STEP (`queenFirstStep`): off the back rank to a safe
+ *  square, with what the step clears and what it steps away from. */
+export function renderQueenFirstStep(v: { mine: boolean; subject: string; to: string; from: string; rook: string | null; fileRook: string | null }): string {
+  const own = v.mine ? 'your' : 'their';
+  const other = v.mine ? 'their' : 'your';
+  const why = [
+    ...(v.rook ? [`it clears ${v.from} for ${own} rook on ${v.rook}`] : []),
+    ...(v.fileRook ? [`it steps off the ${v.from[0]}-file, where ${other} rook on ${v.fileRook} stands`] : []),
+  ];
+  return `${v.subject} brings ${own} queen off the back rank to ${v.to}, a square no piece of ${other}s hits: ${why.join(', and ')}.`;
+}
+
+/** An opening's name as said: the table's sub-name after the family's colon,
+ *  its own words ("the Nyezhmetdinov-Rossolimo Attack"); a one-word sub-name
+ *  takes the family's first word ("Open" → "the Open Sicilian"). */
+function openingNameSaid(name: string): string {
+  const [fam, sub0] = name.split(': ');
+  if (!sub0) return `the ${fam}`;
+  const sub = sub0.replace(/,.*$/, '');
+  const famWord = fam.split(' ')[0];
+  // a sub-name of generic words only ("Normal Variation") is said with its family
+  const generic = new Set(['Normal', 'Main', 'Line', 'Variation', 'Modern', 'Classical', 'Open', 'Closed', 'Exchange', 'Attack', 'Defense', 'Gambit', 'System', ...fam.split(' ')]);
+  if (sub.split(/[\s-]+/).every((x) => generic.has(x))) return sub.includes(' ') ? `the ${fam}, ${sub}` : `the ${sub} ${famWord}`;
+  return `the ${sub}`;
+}
+const pctSaid = (x: number): string => `${Math.round(x * 100)}%`;
+
+/** THE ROADS ANOTHER MOVE ORDER OPENS (`altMoveRoads`): what the other main
+ *  move would have had to meet, by the masters' answers. */
+export function renderAltMoveRoads(v: { altSaid: string; altName: string | null; roads: ReadonlyArray<{ reply: string; share: number; name: string }> }): string {
+  const named = v.altName ? `, ${openingNameSaid(v.altName)},` : '';
+  const roads = v.roads.map((r) => `${r.reply}, ${openingNameSaid(r.name)} (${pctSaid(r.share)} of master games)`);
+  return `With ${v.altSaid} instead${named} you would have to be ready for ${roads.length === 1 ? roads[0] : `${roads.slice(0, -1).join(', ')} or ${roads[roads.length - 1]}`}: the move order decides which openings you meet.`;
+}
+
+/** …and inside one road, the student's own later choice that names the system. */
+export function renderAltMoveRoadLater(v: { altSaid: string; reply: string; run: readonly string[]; choices: ReadonlyArray<{ saidSan: string; share: number; name: string }> }): string {
+  const after = [v.reply, ...v.run].join(' ');
+  const cs = v.choices.map((c) => `${c.saidSan} makes it ${openingNameSaid(c.name)} (${pctSaid(c.share)} of master games there)`);
+  return `${v.altSaid} alone does not decide the system: after ${after}, ${cs.length === 1 ? cs[0] : `${cs.slice(0, -1).join(', ')} and ${cs[cs.length - 1]}`}.`;
+}
+
+const countSaid = (n: number): string => n.toLocaleString('en-US');
+
+/** A PIECE THE STRUCTURE'S MASTER GAMES RARELY PUT THERE (`structureStats.rarePieces`). */
+export function renderRarePiece(v: { mine: boolean; piece: string; square: string; title: string; games: number; count: number; usual: { piece: string; count: number } | null; cover: { square: string; count: number } | null }): string {
+  const own = v.mine ? 'your' : 'their';
+  const other = v.mine ? 'their' : 'your';
+  const P = (p: string): string => PIECE_NAMES[p as keyof typeof PIECE_NAMES] ?? 'piece';
+  const ownCap = own[0].toUpperCase() + own.slice(1);
+  if (v.usual) {
+    return `${ownCap} ${P(v.piece)} on ${v.square} stands where a ${P(v.usual.piece)} usually stands in ${v.title}: a ${P(v.usual.piece)} is on ${v.square} in ${countSaid(v.usual.count)} of ${countSaid(v.games)} master games with it, a ${P(v.piece)} in only ${countSaid(v.count)}.`;
+  }
+  return `${ownCap} ${P(v.piece)} on ${v.square} is rare in ${v.title}: a ${P(v.piece)} stands there in only ${countSaid(v.count)} of ${countSaid(v.games)} master games with it, because ${other} pawn usually stands on ${v.cover!.square} by then (${countSaid(v.cover!.count)} of them), covering ${v.square}.`;
+}
+
+/** WHERE A STRUCTURE USUALLY COMES FROM (`structureStats.shapeOrigin`). */
+export function renderStructureOrigin(v: { title: string; games: number; e4: number; notE4: number }): string {
+  const t = v.title[0].toUpperCase() + v.title.slice(1);
+  const most = v.e4 >= v.notE4;
+  return `${t} itself comes from ${most ? 'e4 openings' : 'openings without e4'} more often than not: ${countSaid(most ? v.e4 : v.notE4)} of ${countSaid(v.games)} master games that reach it began with ${most ? 'e4' : 'another first move'}.`;
+}
+
+/** THE KNIGHT SACRIFICE ON d5, counted by the c-pawn (`structureStats.d5Sacrifice`). `mine`: White's side is the student's. */
+export function renderD5Sacrifice(v: { mine: boolean; cpawn: string; seen: number; played: number; other: { cpawn: string; seen: number; played: number } }): string {
+  const own = v.mine ? 'your' : 'their';
+  const rarer = v.played / v.seen < v.other.played / v.other.seen;
+  const backs = v.other.cpawn === 'c4' ? `, where the pawn backs d5` : '';
+  const backsHere = v.cpawn === 'c4' ? `, where the pawn backs d5` : '';
+  return rarer
+    ? `With ${own} c-pawn on ${v.cpawn}, the knight sacrifice on d5 against the pawn on e6 is rare: masters played Nd5 from this set-up in ${countSaid(v.played)} of ${countSaid(v.seen)} games, against ${countSaid(v.other.played)} of ${countSaid(v.other.seen)} with the pawn on ${v.other.cpawn}${backs}.`
+    : `With ${own} c-pawn on ${v.cpawn}${backsHere}, the knight sacrifice on d5 against the pawn on e6 is far more common: masters played Nd5 from this set-up in ${countSaid(v.played)} of ${countSaid(v.seen)} games, against ${countSaid(v.other.played)} of ${countSaid(v.other.seen)} with the pawn on ${v.other.cpawn}.`;
+}
+
+/** THE OPEN SICILIAN'S TRADE, counted after the move (`structureStats.openSicilianTrade`). `mine`: the mover is the student. */
+export function renderOpenSicilianTrade(v: { moveSaid: string; mainSaid: string; mine: boolean; whiteIsStudent: boolean; games: number; opened: number; main: { games: number; opened: number } }): string {
+  const w = v.whiteIsStudent ? 'your' : 'their';
+  const b = v.whiteIsStudent ? 'their' : 'your';
+  return `${v.moveSaid} sidesteps the open Sicilian's ${v.mainSaid}, but not for good: master games after it still reach the trade of ${w} d-pawn for ${b} c-pawn in ${countSaid(v.opened)} of ${countSaid(v.games)}, against ${countSaid(v.main.opened)} of ${countSaid(v.main.games)} after ${v.mainSaid}.`;
+}
+
+/** THE ATTACKER TRADED OFF AS IT ARRIVES (`lineTradeOff`). `subject`: the
+ *  line's first move as said ("The engine's …Ne5", or the move played). */
+export function renderLineTradeOff(v: { mine: boolean; subject: string; arrivesSaid: string; piece: string; square: string; pawns: readonly string[]; attackers: number }): string {
+  const own = v.mine ? 'your' : 'their';
+  const P = PIECE_NAMES[v.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+  const n = v.attackers === 2 ? 'two' : v.attackers === 3 ? 'three' : String(v.attackers);
+  const each = v.pawns.length > 1 ? `each of ${own} pawns on ${andList([...v.pawns])}` : `${own} pawn on ${v.pawns[0]}`;
+  return `${v.subject} answers ${v.arrivesSaid} by trading the ${P} off at once: on ${v.square} it is one of ${n} pieces hitting ${each}.`;
+}
+
+/** A RARE MATERIAL BALANCE AT A LINE'S QUIET END (`structureStats.rareBalance`). */
+export function renderRareBalance(v: { lineSaid: string; own: { q: number; r: number; m: number }; their: { q: number; r: number; m: number }; games: number; sample: number }): string {
+  const W = ['', 'a', 'two', 'three', 'four'];
+  const part = (n: number, one: string, many: string): string[] => (n === 0 ? [] : [n === 1 ? `a ${one}` : `${W[n] ?? n} ${many}`]);
+  const list = (x: { q: number; r: number; m: number }): string => andList([...part(x.q, 'queen', 'queens'), ...part(x.r, 'rook', 'rooks'), ...part(x.m, 'minor piece', 'minor pieces')]);
+  const mine = list(v.own); const theirs = list(v.their);
+  const words = (s: string, who: string): string => (s.startsWith('a ') ? `${who} ${s.slice(2)}` : `${who} ${s}`);
+  return `After ${v.lineSaid}, ${words(mine, 'your')} stand against ${words(theirs, 'their')}: a rare balance, held for two moves in only ${countSaid(v.games)} of ${countSaid(v.sample)} master games.`;
+}
