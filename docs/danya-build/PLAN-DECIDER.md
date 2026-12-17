@@ -126,3 +126,21 @@ addressed 24/43 -> 43/43. His own mix IS solid: gold-37 (built word by word from
 430-video estimate within 1-3 points.
 FIX (system change): every computer DECLARES which of his kinds a sentence teaches when it writes it (required
 field), checked against the hand keys before any mix number is reported again.
+
+## 13. His mix, measured in OUR vocabulary (2026-12-17 9 AM CT) — replaces the declared-kind plan
+His gold kinds cannot be read off our sentences: held out by video, mapping our claim types to his kinds is no
+better than always guessing the commonest kind, even with his kinds merged into 5 groups (37% vs 38%). The same
+try-line verdict carries his "evaluation", "plan" or "why-not". So a declared his-kind per computer would fail the
+same way. Instead his mix is measured in OUR vocabulary: for each of his keyed ideas, the role of the move the
+carrying sentence is about (played / other move / reply / none) x the claim type (move job, try verdict, try
+tactic, try plan, tempting, standing, plan, weakness, opening, line tactic). Held out by video (4 train, 1 test):
+
+| | today's coach | rule decider |
+|---|---|---|
+| amount a board | 15.5 | 1.5 (he 1.6) |
+| distance from HIS mix on the held-out video | 45% | 35% |
+| real mistakes (loss >= 1 pawn) answered with why the move failed | 9/43 | 41/43 |
+
+The floor: one of his videos differs from his other four by 34% on average, so 35% is about as close as his own
+videos are to each other. Still off: the move's job is said more than he says it (42% vs 22% on PmStO). 5 videos is
+small; the number firms up as keys 4-6 are built. Scripts: /home/claude/fit/two/decide5.py.
