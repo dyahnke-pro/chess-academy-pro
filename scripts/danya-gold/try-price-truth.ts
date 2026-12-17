@@ -23,7 +23,7 @@ function sf(fen: string, moves: string[] | null, multipv: number): Array<{ u: st
 }
 // side-to-move view
 const val = (x: { cp: number | null; mate: number | null }): number => (x.mate !== null ? (x.mate > 0 ? MATE - x.mate : -MATE - x.mate) : x.cp!);
-const ucOf = (fen: string, san: string): string | null => { try { const m = new Chess(fen).move(san.replace(/^…/, '')); return m.from + m.to + (m.promotion ?? ''); } catch { return null; } };
+const ucOf = (fen: string, san: string): string | null => { if ((fen.split(' ')[1] === 'b') !== san.startsWith('…')) return null; try { const m = new Chess(fen).move(san.replace(/^…/, '')); return m.from + m.to + (m.promotion ?? ''); } catch { return null; } };
 const band = (cost: number, isBest: boolean, same: boolean, decided: boolean): string => isBest ? 'best' : decided && cost >= 25 ? 'decides' : cost < 25 ? 'close' : cost < 60 ? 'playable' : cost < 150 ? (same ? 'viable' : 'worse') : 'bad';
 const tailBand = (s: string): string | null => { const m = /and (?:you|they) stay (a little better|clearly better|winning)|and the game stays about level|forced mate/.exec(s); if (!m) return null; return m[1] ?? (m[0].includes('level') ? 'level' : 'mate'); };
 type Row = { fen: string; text: string; src: string; where: string };
