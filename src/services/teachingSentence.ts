@@ -3048,7 +3048,7 @@ function stepDoesWords(d: StepDoes, your: string, their: string): string {
     case 'frees': return `opens ${d.square} for ${your} bishop on ${d.bishop}`;
     case 'develops': return 'develops';
     case 'castles': return `puts ${your} king in safety`;
-    case 'file': return `puts a rook on the ${d.open ? 'open' : 'half-open'} ${d.file}-file`;
+    case 'file': return `puts a rook on the ${d.open ? 'open' : 'half-open'} ${d.file}-file${d.target ? `, hitting ${their} pawn on ${d.target}` : ''}`;
     case 'lift': return 'lifts the rook';
     case 'toward-king': return `brings more force toward ${their} king`;
     case 'king-in': return `brings ${your} king toward the centre`;
@@ -4463,6 +4463,16 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'shield-mate': {
       const answer = c.answer ? ` The engine's answer is ${c.answer}${c.answerCaptures ? ', trading there instead' : ''}.` : '';
       return `${lead}, ${tryUnit(c.shield, student)} cannot move: wherever it goes, ${c.mate.replace('#', '')} is mate.${answer}`;
+    }
+    case 'runs-through': {
+      const mine = c.runner.color === student;
+      const off = c.traded.length ? `the ${andList(c.traded.map((p) => `${TRY_PIECE[p]}s`))} come off and ` : '';
+      const pushes = `${countWord(c.pushes)} push${c.pushes === 1 ? '' : 'es'}`;
+      const steps = `${countWord(c.kingMoves)} move${c.kingMoves === 1 ? '' : 's'}`;
+      return rotateStem([
+        `If ${line}, ${off}${tryUnit(c.runner, student)} runs through: ${pushes} to ${c.promo}, and ${mine ? 'their' : 'your'} king on ${c.king} is ${steps} away, too far to catch it.`,
+        `After ${line}, ${off}${tryUnit(c.runner, student)} cannot be stopped: ${mine ? 'their' : 'your'} king on ${c.king} needs ${steps} to reach ${c.promo}, and the pawn needs ${pushes}.`,
+      ], stem);
     }
     case 'trades-level': return rotateStem([
       `${t.name} leads to equal material: after ${line}, every capture has been answered and nobody is ahead.`,
