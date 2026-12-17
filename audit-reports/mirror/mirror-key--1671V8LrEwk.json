@@ -76,6 +76,10 @@
   "order": 163.3
  },
  {
+  "text": "…Nxd4 is about as good as …O-O, and you stay clearly better.",
+  "order": 163.3
+ },
+ {
   "text": "Before grabbing with Nxd4, scan for forks: after it, no knight of theirs can land on a square that hits two of your pieces, so the grab is safe.",
   "order": 183.0
  },
@@ -172,6 +176,10 @@
   "order": 427.0
  },
  {
+  "text": "You played b6 — it moves your pawn where your a-pawn covers it against their rook on b1.",
+  "order": 427.0
+ },
+ {
   "text": "b6 takes the pawn guard away from your knight on c6, and their queen can hit it from a4.",
   "order": 440.1
  },
@@ -228,7 +236,7 @@
   "order": 618.8
  },
  {
-  "text": "Ng5 sets up a mate: Qxh7#. …g6 is the answer that stops it.",
+  "text": "If Ng5, they threaten mate with Qxh7#. …g6 stops it.",
   "order": 643.3
  },
  {

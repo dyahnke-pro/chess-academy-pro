@@ -1,0 +1,27 @@
+diff --git a/src/test/danyaFactsOn.ts b/src/test/danyaFactsOn.ts
+index a8563541..72966a77 100644
+--- a/src/test/danyaFactsOn.ts
++++ b/src/test/danyaFactsOn.ts
+@@ -294,7 +294,7 @@ function plyInput(ply: number, fen: string, san: string, first: boolean, video:
+   const top = before[0];
+   const evalBefore = top ? evalOf(top) : null;
+   const evalAfter = after[0] ? evalOf(after[0]) : null;
+-  const weigh = candidates(fen, san) ?? (!inBook && before.length >= 2 ? linesOf(before).map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) : undefined);
++  const weigh = candidates(fen, san) ?? (before.length >= 2 ? linesOf(before).map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) : undefined);
+   // The grade the record carries (`gameAnalysisService` through the one classifier).
+   const q = evalBefore !== null && evalAfter !== null
+     ? classifyMove({ wasBest: top?.pv?.[0] === uci, cpLoss: Math.max(0, mover === 'w' ? evalBefore - evalAfter : evalAfter - evalBefore), missedMate: null, allowedMate: null, evalBefore, evalAfter, isWhiteMove: mover === 'w' })
+--- a/src/services/gameAnalysisService.ts	2026-12-16 15:55:58.283196422 -0600
++++ b/src/services/gameAnalysisService.ts	2026-12-16 16:53:01.578982314 -0600
+@@ -2439,7 +2439,10 @@
+       // review gets one read per candidate a player weighs there, so Review
+       // can say the natural move that fails, the move of the same worth and
+       // which square the piece should not go to — both seats alike.
+-      const weighed = opts.readsOnly && opts.weigh && !moveIsBook && evalBefore !== null
++      // …book moves too (mirror build 26, 1671V8LrEwk: 7 of his ideas on book moves — the natural
++      // retreat that runs into a tempo, the in-between check, the top moves that are equal — were
++      // computed for the lesson and never in Review, whose record carried no candidate read in book).
++      const weighed = opts.readsOnly && opts.weigh && evalBefore !== null
+         ? await weighedReads(fens[moveIdx], moves[moveIdx], ensureDeepWorker, deepBudgetMs)
+         : null;
+       // THE SWAPPED ORDERS (`orderReadsFor`): the follow-ups the weighing did

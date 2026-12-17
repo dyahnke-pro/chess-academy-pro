@@ -139,7 +139,9 @@ export function falseConfigurationClaim(text: string, fen: string): string | nul
  *  an open file". The review door refused both (measurement 2026-09-30), and
  *  the Learn plan line shares the checker. A match counts only when no
  *  aspiration word comes before it in its own sentence. */
-const ASPIRATION = /\b(?:toward|towards|build|builds|create|creates|make|makes|needs?|wants?|aims?|plan|taking shape|to get|would|could|if|will|once)\b/i;
+// …and a push FOR a structure is a push toward it ("…c5 and then …d4 push for a passed pawn" over a
+// majority with no passer yet — 1671V8LrEwk#51 was refused, "board lacks passed pawn").
+const ASPIRATION = /\b(?:toward|towards|build|builds|create|creates|make|makes|needs?|wants?|aims?|plan|taking shape|to get|would|could|if|will|once|push(?:es)? for|play(?:s)? for|go(?:es)? for)\b/i;
 const FUTURE_AFTER = /^\s*(?:will|would|could|is to come|is still to come|comes? from|to come)\b/i;
 function claimsThePresent(text: string, re: RegExp): boolean {
   const global = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);

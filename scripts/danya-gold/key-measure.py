@@ -16,11 +16,12 @@ K=json.load(open('audit-reports/mirror/mirror--'+os.environ.get('V','FRuDd_oXz4'
 keyed={}; ids_of=collections.defaultdict(list)
 for k,v in K.items():
   if v['verdict'] in ('whole','corrected','no-why') and (v.get('coach') or {}).get('text'):
-    nt=norm(v['coach']['text']); keyed.setdefault(nt,k); ids_of[nt].append(k)
+    for tx in [v['coach']['text'],*v['coach'].get('alts',[])]:
+      nt=norm(tx); keyed.setdefault(nt,k); ids_of[nt].append(k)
 W=[json.loads(l) for f in sys.argv[1:] for l in open(f)]
 said=extra=his=0; extras=[]; reworded=[]; seen=set()
 for r in W:
-  for x in r['said']:
+  for x in r.get(os.environ.get('FIELD','said')) or []:
     said+=1
     t=norm(x['text'])
     # every keyed sentence inside a said keyed text is said with it (#52 carries #151 whole)
