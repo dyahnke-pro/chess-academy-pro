@@ -880,9 +880,11 @@ export function gambitSidestepped(history: readonly string[], fenBefore: string,
   if (!main || roads[0] !== main) return null;
   // the named lines still reachable down the move played
   const reachable = new Set(branchesAt([...h, p.m.san]).map((b) => gambitBase(b.name)).filter((x): x is string => !!x));
+  // a gambit the main road itself starts is the mover's own, not theirs
+  const own = gambitBase(main.name);
   for (const r of branchesAt([...h, main.san])) {
     const name = gambitBase(r.name);
-    if (!name || reachable.has(name)) continue;
+    if (!name || name === own || reachable.has(name)) continue;
     // the gambit move is the other side's reply, and after the move played it is not legal
     const after = new Chess(p.after.fen());
     let legal = true;

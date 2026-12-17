@@ -58,4 +58,9 @@ describe('gambitSidestepped', () => {
   it('not on the main road itself (control)', () => {
     expect(gambitSidestepped(hist, before(), 'd4')).toBeNull();
   });
+  it("not the mover's own gambit: Nf3 instead of the Vienna Gambit's f4 (control)", () => {
+    const vh = ['e4', 'e5', 'Nc3', 'Nf6'];
+    const c = new Chess(); for (const s of vh) c.move(s);
+    expect(gambitSidestepped(vh, c.fen(), 'Nf3')).toBeNull();
+  });
 });
