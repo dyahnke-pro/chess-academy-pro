@@ -96,7 +96,7 @@ export function autopilotGuard(san: string, cpLoss: number, popularTopSan: strin
   if (!popularTopSan || cpLoss < AUTOPILOT_CP) return null;
   const bare = (s: string): string => s.replace(/[+#!?]+$/, '');
   if (bare(san) !== bare(popularTopSan)) return null;
-  return 'That is the move most players make here — and it costs. When a move feels automatic, that is exactly the moment to check it.';
+  return 'That is the move most players make here — and it costs. Check what their reply does before you play it.';
 }
 
 /** When they are collapsing, a slow move gives them the one thing they need —
@@ -110,7 +110,7 @@ export function keepPressing(fenBefore: string, san: string, bestSan: string | n
   const bare = (s: string): string => s.replace(/[+#!?]+$/, '');
   if (bare(san) === bare(bestSan) || forcing(san) || !forcing(bestSan)) return null;
   try { new Chess(fenBefore).move(san); } catch { return null; }
-  return 'When they are on the ropes, keep asking questions — a check or a capture first, so they never get a free move to untangle.';
+  return 'You are still winning: play a check or a capture first, so they get no free move.';
 }
 
 /** A STUDENT'S SLIP AS THE HABIT THAT CATCHES IT (WO-STORY-MATRIX-01 P1-9c) —

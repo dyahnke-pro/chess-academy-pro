@@ -397,7 +397,7 @@ export function liveMethodBeat(s: LiveMethodSignals, plyForVariety = 0, said?: R
   if (s.defenceFails && isDecidingMoment(s.tier) && !bestIsMate(s.bestSan) && owed('look-again')) {
     const t = s.defenceFails.target.words;
     return { ...beat('look-again', [
-      `Defending ${t} is the natural move — but look again before you play it: the plain defence here runs into something.`,
+      `You can defend ${t}, but look again before you play it: the plain defence here runs into something.`,
       `${cap(t)} needs help, and the first defence that comes to mind fails. Look again: check what their reply does to it.`,
       `Look again before you guard ${t}: the obvious defence loses to a line of theirs. Check the answer before you play it.`,
     ], plyForVariety), proof: s.defenceFails.proof, squares: [s.defenceFails.target.square] };

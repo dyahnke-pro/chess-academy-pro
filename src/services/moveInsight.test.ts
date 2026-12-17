@@ -156,7 +156,7 @@ describe('autopilotRecapture — the in-between move (catalogue §9)', () => {
     const lb2 = 'rnbqkbnr/pppp1ppp/8/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 3';
     const f2 = new Chess(lb2); f2.move('exd4');
     expect(autopilotRecapture(f2.fen(), 'Nxd4', 'Bxf7+', { fenBefore: lb2, san: 'exd4' }))
-      .toBe('Taking straight back is the autopilot move — there is a check to play first, and the recapture can wait.');
+      .toBe('Taking straight back can wait: there is a check to play first.');
   });
 });
 

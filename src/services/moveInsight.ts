@@ -692,7 +692,7 @@ export function autopilotRecapture(
   const forcing = best.move.san.includes('+') || best.move.san.includes('#') || (!!best.move.captured && best.move.to !== last.move.to);
   if (!forcing) return null;
   const kind = best.move.san.includes('#') ? 'a mate' : best.move.san.includes('+') ? 'a check' : 'a capture';
-  return `Taking straight back is the autopilot move — there is ${kind} to play first, and the recapture can wait.`;
+  return `Taking straight back can wait: there is ${kind} to play first.`;
 }
 
 /**

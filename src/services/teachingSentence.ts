@@ -1603,11 +1603,11 @@ export const REPAIRS: Record<RepairState, RepairRecipe> = {
   'down-piece-middlegame': {
     needs: [],
     stems: [
-      'Down material, keep the queens on and make it messy.',
+      'Down material, keep the queens on and look for checks.',
       'Behind in material, avoid trades and go after their king.',
       'Material down, every trade helps them, so keep pieces on.',
       'Behind on material, play for an attack, not for trades.',
-      'Short of material, keep it complicated and keep pieces on.',
+      'Short of material, avoid trades and keep pieces on.',
     ],
     sources: ['Library: Capablanca cf-31', 'https://www.chess.com/article/view/how-to-play-when-you-are-down-material'],
   },
@@ -1659,9 +1659,9 @@ export const REPAIRS: Record<RepairState, RepairRecipe> = {
     needs: [],
     stems: [
       'You\'re ahead now: trade pieces, not pawns.',
-      'Ahead in material, simplify: every trade brings the win closer.',
+      'Ahead in material, trade pieces and keep your pawns.',
       'With more material, swap pieces and keep your pawns.',
-      'You have the extra material: trade down and keep it simple.',
+      'You have the extra material: offer piece trades.',
       'Ahead, offer trades of pieces and stop their counterplay first.',
     ],
     sources: ['Library: Capablanca cf-14', 'https://www.chess.com/article/view/how-to-convert-a-winning-position'],
@@ -1682,7 +1682,7 @@ export const REPAIRS: Record<RepairState, RepairRecipe> = {
     stems: [
       'Answer their threats first, then bring your pieces back into play.',
       'Meet the threat, then improve a piece before you strike back.',
-      'They have the initiative: defend calmly, then hit back when it ends.',
+      'They have the initiative: meet each threat, then hit back when it ends.',
       'Stop their threat first, then make your own.',
       'Defend with moves that also improve a piece.',
     ],
@@ -1694,7 +1694,7 @@ export const REPAIRS: Record<RepairState, RepairRecipe> = {
       'A free move is best spent on a threat.',
       'You have the time now. Bring a piece into the attack.',
       'Use the tempo they handed you to improve your worst piece.',
-      'A free move is a gift: make it count with a threat.',
+      'Spend the free move on a threat.',
       'Take the initiative they gave away: keep asking questions.',
     ],
     sources: ['concept:pos-tempo', 'https://www.chess.com/article/view/the-initiative-in-chess'],
@@ -1739,7 +1739,7 @@ export const REPAIRS: Record<RepairState, RepairRecipe> = {
       'Behind with the queens gone, don\'t trade: every swap helps them.',
       'Down material without queens, keep the position tense and pieces on.',
       'With queens traded and material down, go after their pawns, not trades.',
-      'Short of material with no queens, make it messy and keep pieces.',
+      'Short of material with no queens, avoid trades and keep pieces.',
     ],
     sources: ['https://www.chess.com/blog/attilaturzo/6-strategies-to-save-bad-positions', 'https://www.dummies.com/article/home-auto-hobbies/games/board-games/chess/examining-the-material-element-in-chess-200397/'],
   },
@@ -2959,10 +2959,10 @@ export function renderStandingColour(d: { tier: 'crushing' | 'driver' | 'pleasan
   const S = d.favoursStudent ? 'You' : 'They'; const poss = d.favoursStudent ? 'your' : 'their'; const owns = d.favoursStudent ? 'yours' : 'theirs';
   switch (d.tier) {
     case 'crushing': {
-      const lead = d.attack ? `The attack is crushing: ${S.toLowerCase()} are winning, and there is really not much to discuss.` : `${S} are totally crushing here.`;
+      const lead = d.attack ? `${S} are winning, and the attack is still on.` : `${S} are winning here.`;
       return d.over ? `${lead} The game is as good as over.` : lead;
     }
-    case 'driver': return `${S} are firmly in the driver's seat${d.attack ? ', with the attack still coming' : ''}.`;
+    case 'driver': return `${S} are clearly better${d.attack ? ', with the attack still coming' : ''}.`;
     case 'pleasant': return d.calm ? `${S} are clearly better, and nothing of ${owns} is under fire.` : `${S} are clearly better.`;
     case 'edge': return `${S} have a solid position, a little better, and under no immediate duress.`;
   }
@@ -3006,8 +3006,8 @@ export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest'
       return what ? `${subject} ${what}, and it is clearly the best move here.${next}` : `${subject} is clearly the best move here.${next}`;
     }
     case 'good':
-      if (v.nature === 'retreat') return rotateStem([`${subject} goes backwards, and it is still a good move. A retreat is not a bad move by itself.`, `${subject} retreats ${owner} ${piece}, and that is fine: backwards moves can be the best ones.`], k);
-      if (v.nature === 'again') return `${subject} moves ${owner} ${piece} again after the pawn kicked it, and here that costs nothing: a lost move matters little when nothing can punish it.`;
+      if (v.nature === 'retreat') return rotateStem([`${subject} goes backwards, and it is still a good move: it costs nothing.`, `${subject} retreats ${owner} ${piece}, and it is as good as the engine's best here.`], k);
+      if (v.nature === 'again') return `${subject} moves ${owner} ${piece} again after the pawn kicked it, and here that costs nothing: nothing on the board punishes the lost move.`;
       if (v.nature === 'develop') return `${subject} brings out ${owner} ${piece}, and it is the best move here.`;
       if (v.nature === 'castle') return `${subject} castles and gets ${owner} king safe.`;
       if (v.nature === 'centre-grab') return `${subject} takes ${owner === 'your' ? 'their' : 'your'} pawn on ${v.square ?? ''} and breaks up ${owner === 'your' ? 'their' : 'your'} two-pawn centre, and it costs nothing.`;
@@ -4807,24 +4807,24 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'centre-locked':
       return `With the pawns on ${m.white} and ${m.black} blocking each other and no pawn left to take another, the centre is locked. In a closed centre nothing is decided by force: the game turns on small things, and the side that places its pieces better wins it.${m.early ? ' A line that locks the centre this early is a school for closed positions: the plans come from the pawn chain, not from tactics.' : ''}`;
     case 'second-move':
-      return `${m.home === 1 ? 'A minor piece is' : `${countWord(m.home)} minor pieces are`} still at home, yet moving ${yours(m.mine)} ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} again to ${m.to} is fine here: ${m.closed ? 'the centre is closed, so the lost time is not punished' : 'nothing on the board punishes the lost time, and the engine has it among the best moves'}. "Don't move a piece twice" is a rule to weigh against the position, not to obey blindly.`;
+      return `${m.home === 1 ? 'A minor piece is' : `${countWord(m.home)} minor pieces are`} still at home, yet moving ${yours(m.mine)} ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} again to ${m.to} is fine here: ${m.closed ? 'the centre is closed, so the lost time is not punished' : 'nothing on the board punishes the lost time, and the engine has it among the best moves'}.`;
     case 'chain-defence':
-      return `${san} props up ${yours(m.mine)} pawn on ${m.pawn}. A pawn chain is worth what its defence is worth, not the space it takes: ${m.lever} is coming to hit ${m.target}.`;
+      return `${san} props up ${yours(m.mine)} pawn on ${m.pawn}. ${m.lever} is coming to hit ${m.target}.`;
     case 'open-centre':
       // gaps-r5 (J4Wz #31): the reason to castle early, said where an uncastled king meets the opened centre.
       return rotateStem([
-        `${san} opens the centre while ${m.mine ? 'their' : 'your'} king is still on ${m.king} and ${m.mine ? 'you are' : 'they are'} further developed. Open lines favour the side with more pieces out, and this is why castling early matters: a king left in the middle gets caught when the centre opens.`,
-        `${san} opens the centre with ${m.mine ? 'their' : 'your'} king still on ${m.king}, and ${m.mine ? 'you have' : 'they have'} more pieces out to use the open lines. Castling early matters for exactly this moment: a king left in the middle gets caught when the centre opens.`,
+        `${san} opens the centre while ${m.mine ? 'their' : 'your'} king is still on ${m.king} and ${m.mine ? 'you are' : 'they are'} further developed.`,
+        `${san} opens the centre with ${m.mine ? 'their' : 'your'} king still on ${m.king}, and ${m.mine ? 'you have' : 'they have'} more pieces out to use the open lines.`,
       ], stemKeyOf(key));
     case 'king-walk':
-      return `${m.mine ? 'Your' : 'Their'} king walks out to ${m.king} with the queens still on. With a king this exposed every move needs calculating, so this is no time to play fast.`;
+      return `${m.mine ? 'Your' : 'Their'} king walks out to ${m.king} with the queens still on. With the king this exposed, count the checks against it before every move.`;
     case 'assets': {
       const extra = [m.material, ...(m.passers.length ? [`a passed pawn on ${andList(m.passers)}`] : []), ...(m.bishopPair ? ['the bishop pair'] : []), ...(m.kingHome ? [`their king stuck on ${m.kingHome}`] : [])];
-      return `You're winning now, so before you try to convert, list your assets: ${andList(extra)}. Knowing what you have tells you which way to win.`;
+      return `You're winning now, so before you try to convert, list your assets: ${andList(extra)}.`;
     }
     case 'won-ending': {
       const plan = m.wing ? `the passed pawn will come from your ${m.wing} majority, so bring your king and rooks in first and push the majority after` : m.passers.length ? `your passed pawn on ${andList(m.passers)} is the way through, so bring the king and rooks up behind it first` : 'activate your king and rooks first, then go after their pawns';
-      return `This ending is won, so name your priorities and chart their order before you play: ${plan}. With the plan set in advance you can play quickly, trusting judgement over calculation.`;
+      return `This ending is won, so name your priorities and chart their order before you play: ${plan}.`;
     }
     case 'ahead-trade':
       return `${m.coming ? `Once this line wins its material you are ${m.leadWords} up` : `You are ${m.leadWords} up`}, and ${san} trades like for like. When you are ahead, trade pieces: every trade leaves your extra material counting for more.`;
@@ -4898,15 +4898,15 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'sideline-answer':
       return `Their ${m.theirs} is a sideline: only ${m.theirPct}% of master games go that way. When you don't know a sideline's theory, fall back on the sound move you do know — ${san} is played in ${m.pct}% of master games here.`;
     case 'sideline-met':
-      return `You stepped off the main road with ${m.yours} (${m.yourPct === 0 ? 'no master game here plays it' : `only ${m.yourPct}% of master games`}), but ${san} is the sharpest answer, the engine's first choice. Dodging the main line does not always dodge the theory.`;
+      return `You stepped off the main road with ${m.yours} (${m.yourPct === 0 ? 'no master game here plays it' : `only ${m.yourPct}% of master games`}), but ${san} is the engine's first choice.`;
     case 'rim-for-centre':
-      return `${san} leaves your ${habitUnitWords(m.rim)} for them to take, but it backs your ${andList(m.guards.map(habitUnitWords))}. A pawn on the rim is a fair price for holding the centre.`;
+      return `${san} leaves your ${habitUnitWords(m.rim)} for them to take, but it backs your ${andList(m.guards.map(habitUnitWords))}..`;
     case 'hypermodern':
       return `${san} is a hypermodern start: let them build the centre with their pawn on ${andList(m.pawns)}, then strike at it from a distance — your bishop from ${m.bishop}, and a pawn break later.`;
     case 'prophylaxis':
       return `${san} takes ${m.square} away from their ${habitUnitWords(m.piece)}: after ${m.plan}, ${m.reply} was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.`;
     case 'looks-impossible':
-      return `${san} seems to drop your ${habitUnitWords(m.piece)} to ${m.take}, yet ${m.take} runs into ${m.refute}. Look twice at a move that seems impossible: the plain capture is often the trap.`;
+      return `${san} seems to drop your ${habitUnitWords(m.piece)} to ${m.take}, yet ${m.take} runs into ${m.refute}.`;
     case 'think-budget':
       if (m.band === 'won-many') return `You are well ahead, and ${andList(m.moves)} all keep it.`;
       if (m.band === 'captures') return `${openSentence(countWord(m.captures ?? 0))} captures are on the board for the two sides: go through each one for its tactics before you choose. ${m.moves[0]} is one that works.`;
@@ -4979,7 +4979,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'past-book':
       return `The master games stop at their ${m.theirs}: from here you are past the book. When you don't know the theory, fall back on a sound move you know — ${san} develops a piece and is among the engine's best.`;
     case 'toothless':
-      return `${san} is no blunder — it gives up only ${habitCpWords(m.costCp)} — but it is a stock move with no bite, and the small edge they had is gone. ${m.best} was the move with a point.`;
+      return `${san} is no blunder — it gives up only ${habitCpWords(m.costCp)} — but the small edge they had is gone: ${m.best} kept it.`;
     case 'quiet':
       return 'This is a quiet position: no capture wins anything for either side, so the game is about plans and where the pieces stand.';
     case 'squeeze':
@@ -4993,19 +4993,19 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       }
       return `${san} plants your ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} in the centre, where no pawn of theirs can ever chase it. Ask what each piece does${m.eyes.length ? ` — from ${m.square} it eyes ${andList(m.eyes)}` : ''} — but a centralised piece is worth something even before it has a target.`;
     case 'save-or-play':
-      return `${san} takes your pawn from ${m.pawn} out of reach so they get no counterplay against it. ${m.best} was a touch stronger but leaves that pawn unprotected: saving a pawn costs a move, and a move can give them time to regroup.`;
+      return `${san} takes your pawn from ${m.pawn} out of reach so they get no counterplay against it. ${m.best} was a touch stronger but leaves that pawn unprotected.`;
     case 'cash-in':
-      return `${san} cashes in: by the end of the line you are ${m.leadWords} up. Turning pressure into material is worth it when it wins this much — not for a single pawn.`;
+      return `${san} cashes in: by the end of the line you are ${m.leadWords} up.`;
     case 'castle-side':
       return `Castling ${m.wing === 'queenside' ? 'short' : 'long'} is right here: your ${m.wing} pawns are a fine structure, but with ${m.gap} empty they would make a poor shelter for the king.`;
     case 'opening-character': {
       const has = (c: OpeningClass): boolean => m.classes.includes(c);
       const what = andList(m.classes.map((c) => (c === 'solid' ? 'solid' : c === 'positional' ? 'positional' : c === 'attacking' ? 'attacking' : 'dynamic')));
       const gloss = has('attacking') ? (m.mine === false ? 'they play it for the initiative, so expect their pieces to come at your king and keep yours safe first' : 'it is played for the initiative, so play it in that spirit: develop fast and go after the king')
-        : has('positional') && has('solid') ? 'its games are won slowly, by structure and piece placement, which makes it a sound base to learn before sharper openings'
+        : has('positional') && has('solid') ? 'its games are won by structure and piece placement more than by early tactics'
         : has('positional') ? 'its games are won by structure and piece placement more than by early tactics'
-        : has('solid') ? 'its structure is sound and its risks are few — a good base to learn before sharper openings'
-        : 'its play is double-edged, with chances and risks for both sides';
+        : has('solid') ? 'its pawn structure has no early weaknesses'
+        : 'its play leads to tactics early, for both sides';
       // The style is the curated line's: White's system against a defence is
       // said as the line against it, never as the defence itself.
       const named = m.against ? `${m.mine === false ? 'their' : m.mine ? 'your' : 'White\'s'} line against ${openingInWords(m.name)}` : `${m.mine === false ? 'their ' : m.mine ? 'your ' : ''}${openingInWords(m.name).replace(/^the /, m.mine == null ? 'the ' : '')}`;
@@ -5039,7 +5039,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     }
     case 'club-practice': {
       const who = 'club players (1600–2000)';
-      if (m.band === 'scores-well') return `${m.motif === 'greek-gift' ? `${san}, the Greek gift, ` : `${san} `}scores ${m.score}% for ${who} here, over ${m.games} games: a pattern that wins a lot of games in practice.`;
+      if (m.band === 'scores-well') return `${m.motif === 'greek-gift' ? `${san}, the Greek gift, ` : `${san} `}scores ${m.score}% for ${who} here, over ${m.games} games.`;
       if (m.band === 'dubious-scores') return `${san} is the move ${who} play most here (${m.pct}% of their games), and it scores ${m.score}% for them, ${m.score >= m.others + 2 ? 'better than' : 'about as well as'} the other moves (${m.others}%), though the engine has it ${habitCpWords(m.costCp ?? 0)} behind ${m.best}: the practical result and the engine's verdict are not the same thing.`;
       if (m.band === 'met-in-practice') return `${san} comes up in practice: ${who} choose it in about 1 game in ${m.oneIn} here, while masters ${(m.masterPct ?? 0) === 0 ? 'almost never play it' : `play it in only ${m.masterPct}% of theirs`}. ${m.mine ? 'It is a club move, not a master\'s one.' : 'You will meet it, so it pays to know the answer.'}`;
       return `${san} is the most common move of ${who} here: ${m.pct}% of their games go this way, more than any other move.`;
@@ -5109,8 +5109,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         // gaps-r6 (KAH #158): a pawn is fair to give when the other king is in real danger.
         const kingOwner = m.mine ? 'their' : 'your';
         return rotateStem([
-          `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}, and ${m.best}, the engine's best, lets it go: with ${kingOwner} king stuck on ${m.exposedKing} and no castling left, a pawn is a fair price for keeping the attack going.${playedNote}`,
-          `A pawn can be given up when the enemy king is really in danger: ${kingOwner} king on ${m.exposedKing} has lost castling, so ${m.best} ignores the hit on ${unitOwner} ${habitUnitWords(m.unit)}.${playedNote}`,
+          `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}, and ${m.best}, the engine's best, lets it go: with ${kingOwner} king stuck on ${m.exposedKing} and no castling left, the engine keeps the attack rather than the pawn.${playedNote}`,
+          `The engine gives the pawn up here: ${kingOwner} king on ${m.exposedKing} has lost castling, so ${m.best} ignores the hit on ${unitOwner} ${habitUnitWords(m.unit)}.${playedNote}`,
         ], stemKeyOf(key));
       }
       // What the threat costs the side that made it, when the line settles it.
@@ -5267,8 +5267,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const how = m.how === 'check' ? 'comes with check' : `hits the ${habitUnitWords(m.target as Unit)}`;
       const pre = m.who === 'reply' ? `After ${san}, ` : '';
       return rotateStem([
-        `${pre}${m.tempo} ${how}, but ${m.best} is better by ${habitCpWords(m.gapCp)}. A move is not good just because it comes with tempo — check the specifics.`,
-        `${pre}the straightforward ${m.tempo} ${how}, yet it gives up ${habitCpWords(m.gapCp)} next to ${m.best}. Don't play a move only because it comes with tempo.`,
+        `${pre}${m.tempo} ${how}, but ${m.best} is better by ${habitCpWords(m.gapCp)}.`,
+        `${pre}the straightforward ${m.tempo} ${how}, yet it gives up ${habitCpWords(m.gapCp)} next to ${m.best}.`,
       ], stemKeyOf(key));
     }
     case 'check-answer': {
@@ -5746,46 +5746,46 @@ export function renderClockRead(r: ClockRead): string {
   switch (r.kind) {
     case 'clock-low': return r.mine
       ? rotateStem([
-        `You are low on the clock, ${t(r.leftSec)} left: pick the simplest safe move and play fast; once the idea is clear, commit.`,
-        `You are low on the clock, ${t(r.leftSec)} left against their ${t(r.otherSec)}: play quickly and keep it simple, so you don't lose on time.`,
+        `You are low on the clock, ${t(r.leftSec)} left.`,
+        `You are low on the clock, ${t(r.leftSec)} left against their ${t(r.otherSec)}.`,
       ], stemKeyOf(`clock-low|mine|${r.leftSec}`))
       : rotateStem([
-        `They are down to ${t(r.leftSec)} on their clock against your ${t(r.otherSec)}: keep the position complicated and make them find moves.`,
-        `They are down to ${t(r.leftSec)} on their clock, you have ${t(r.otherSec)}: set them problems and let the clock work for you.`,
+        `They are down to ${t(r.leftSec)} on their clock against your ${t(r.otherSec)}.`,
+        `They are down to ${t(r.leftSec)} on their clock, you have ${t(r.otherSec)}.`,
       ], stemKeyOf(`clock-low|theirs|${r.leftSec}`));
     case 'clock-they-fast': return rotateStem([
-      `They play fast: about ${t(r.theirAvgSec)} a move to your ${t(r.yourAvgSec)}, and you have ${t(r.yourLeftSec)} left to their ${t(r.theirLeftSec)}. Speed up so you don't fall behind on the clock.`,
-      `They play fast, about ${t(r.theirAvgSec)} a move against your ${t(r.yourAvgSec)}: you are down to ${t(r.yourLeftSec)} while they keep ${t(r.theirLeftSec)}. Speed up a little before the clock becomes the problem.`,
+      `They play fast: about ${t(r.theirAvgSec)} a move to your ${t(r.yourAvgSec)}, and you have ${t(r.yourLeftSec)} left to their ${t(r.theirLeftSec)}.`,
+      `They play fast, about ${t(r.theirAvgSec)} a move against your ${t(r.yourAvgSec)}: you are down to ${t(r.yourLeftSec)} while they keep ${t(r.theirLeftSec)}.`,
     ], stemKeyOf(`clock-fast|${r.yourLeftSec}|${r.theirLeftSec}`));
-    case 'clock-both-burning': return `Both of you are spending lots of time: by move ${r.move} White has ${t(r.whiteSec)} and Black ${t(r.blackSec)} of the ${t(r.baseSec)}. This may end in a time scramble: once the idea is clear, commit to the move.`;
+    case 'clock-both-burning': return `Both of you are spending lots of time: by move ${r.move} White has ${t(r.whiteSec)} and Black ${t(r.blackSec)} of the ${t(r.baseSec)}.`;
     case 'clock-they-burned': {
       const spent = r.over === 2 ? `They are burning their clock, ${t(r.spentSec)} over their last two moves,` : `They spent ${t(r.spentSec)} on that move,`;
       if (r.move <= OUT_OF_BOOK_MOVE) return rotateStem([
-        `${spent} and a long think this early usually means they are out of their preparation.`,
-        `${spent} ${t(r.theirLeftSec)} left: this early, that is a sign they are out of their preparation.`,
+        `${spent} and have ${t(r.theirLeftSec)} left.`,
+        `${spent} ${t(r.theirLeftSec)} left.`,
       ], stemKeyOf(`clock-burn|${r.move}|${r.spentSec}`));
       return rotateStem([
-        `${spent} and have ${t(r.theirLeftSec)} left to your ${t(r.yourLeftSec)}. Long thinks mean they are struggling to find moves, and making them burn the clock is a gain in itself.`,
-        `${spent} ${t(r.theirLeftSec)} left to your ${t(r.yourLeftSec)}: long thinks like that are a sign they are struggling, and making them burn the clock is a gain in itself.`,
+        `${spent} and have ${t(r.theirLeftSec)} left to your ${t(r.yourLeftSec)}.`,
+        `${spent} ${t(r.theirLeftSec)} left to your ${t(r.yourLeftSec)}.`,
       ], stemKeyOf(`clock-burn|${r.move}|${r.spentSec}`));
     }
     case 'clock-long-game': return rotateStem([
-      `You still have ${t(r.yourLeftSec)} of your ${t(r.baseSec)}: there is time to think the consequences through here, which a three-minute game would not give you.`,
-      `With ${t(r.yourLeftSec)} of your ${t(r.baseSec)} left, this game gives you time to think the consequences through; use it on a move like this, unlike in blitz.`,
+      `You still have ${t(r.yourLeftSec)} of your ${t(r.baseSec)}.`,
+      `${t(r.yourLeftSec)} of your ${t(r.baseSec)} are still left.`,
     ], stemKeyOf(`clock-long|${r.yourLeftSec}`));
     case 'clock-instant': return r.behindSec >= 60
-      ? `They answered at once, and you are ${t(r.behindSec)} behind on the clock: they play fast, so speed up so you don't fall behind.`
-      : `They answered at once, in ${t(r.spentSec)}: an instant reply here usually means they know the line.`;
-    case 'clock-fast-short': return `They are short of time, ${t(r.theirLeftSec)} left, and moving fast, their last moves taking about ${t(r.theirAvgSec)}: fast moves under time pressure are where slips come from. Keep asking questions.`;
-    case 'rating-gap': return `They are rated ${r.theirs - r.yours} points above you: against a much stronger opponent, play your real main repertoire, the lines you know, not a sideline.`;
+      ? `They answered at once, and you are ${t(r.behindSec)} behind on the clock.`
+      : `They answered at once, in ${t(r.spentSec)}.`;
+    case 'clock-fast-short': return `They are short of time, ${t(r.theirLeftSec)} left, and moving fast, their last moves taking about ${t(r.theirAvgSec)}.`;
+    case 'rating-gap': return `They are rated ${r.theirs - r.yours} points above you.`;
     // ── games 21–25 (gaps-r5-lessons) ──
     case 'clock-behind': return rotateStem([
-      `You have ${clk(r.yourLeftSec)} to their ${clk(r.theirLeftSec)}, well behind on the clock: from here keep the moves quick and simple, and keep some time in hand.`,
-      `Behind on the clock, ${clk(r.yourLeftSec)} against ${clk(r.theirLeftSec)}: decide fast here, keep the moves simple, and save time for later.`,
+      `You have ${clk(r.yourLeftSec)} to their ${clk(r.theirLeftSec)}, well behind on the clock.`,
+      `Behind on the clock, ${clk(r.yourLeftSec)} against ${clk(r.theirLeftSec)}.`,
     ], stemKeyOf(`behind|${r.yourLeftSec}|${r.theirLeftSec}`));
     case 'clock-they-short': return rotateStem([
-      `They are down to ${clk(r.theirLeftSec)} against your ${clk(r.yourLeftSec)}: at this rate they may run out of time, so keep giving them problems to solve.`,
-      `Their clock is getting short, ${clk(r.theirLeftSec)} to your ${clk(r.yourLeftSec)}: they could run out of time, and every hard question you set costs them more of it.`,
+      `They are down to ${clk(r.theirLeftSec)} against your ${clk(r.yourLeftSec)}.`,
+      `Their clock is getting short, ${clk(r.theirLeftSec)} to your ${clk(r.yourLeftSec)}.`,
     ], stemKeyOf(`short|${r.theirLeftSec}|${r.yourLeftSec}`));
     case 'game-frame': {
       const tc = `${Math.round(r.baseSec / 60)}+${r.incSec}`;
@@ -5793,7 +5793,7 @@ export function renderClockRead(r: ClockRead): string {
       const gap = r.theirs != null && r.yours != null ? r.theirs - r.yours : null;
       const who = r.theirs == null ? '' : gap != null && gap >= 150 ? ` against a player rated ${r.theirs}` : gap != null && Math.abs(gap) < 50 ? ` against a player rated ${r.theirs}, about your level` : gap != null ? ` against a player rated ${r.theirs}, ${Math.abs(gap)} points ${gap > 0 ? 'above' : 'below'} you` : ` against a player rated ${r.theirs}`;
       return rotateStem([
-        `A ${tc} game, ${each},${who}: know the clock and the opponent before the first move.`,
+        `A ${tc} game, ${each},${who}.`,
         `This one is ${tc}: ${each}.${who ? ` The opponent is${who.replace(/^ against/, '')}.` : ''}`,
       ], stemKeyOf(`frame|${tc}|${r.theirs}`));
     }

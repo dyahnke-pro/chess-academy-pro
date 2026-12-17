@@ -1570,13 +1570,13 @@ const CLEAR_DEFICIT = [
   "You're clearly worse.",
   'Clearly against you. This needs active defence.',
   'You are clearly the worse side — look for counterplay.',
-  'Clearly worse. Complicate before it simplifies.',
+  'Clearly worse on the engine\'s count.',
 ];
 const TRADE_DOWN = 'Decisive. Trade pieces, not pawns.';
 const WINNING = [
   "You're winning.",
   'This is won. Technique from here.',
-  'Well ahead — take the simplest road home.',
+  'Well ahead on the engine\'s count.',
   TRADE_DOWN,
 ];
 /** The winning stems that are TRUE on this board. "Trade pieces, not pawns"

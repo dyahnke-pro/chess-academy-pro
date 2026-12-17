@@ -580,7 +580,7 @@ export function simplestWin(fen: string, student: Side, lines: readonly LineIn[]
   const proof = lineProof({ fen, sans: pick.sans }, lineSeatAt(fen, student), pick.mate !== null);
   if (!proof) return null;
   const move = pick.sans[0];
-  const text = `More than one move wins here. ${openSentence(move)} is the simplest — ${why}.`;
+  const text = `More than one move wins here. ${openSentence(move)} is one — ${why}.`;
   const to = play(fen, move)?.m.to;
   return { ...idea('simplest-win', text, to ? [to] : [], proof, `simplest-win:${fen.split(' ')[0]}`), namesMove: true, stakes: pick.mate !== null ? mateStakes('you', 0, true) : { points: pick.net, plies: 0 } };
 }

@@ -112,7 +112,7 @@ describe('defence and conversion', () => {
     const fen = '6k1/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1';
     const lines = [{ moves: ['g2g3'], evaluation: 320, mate: null }, { moves: ['d1d5', 'g8f8'], evaluation: 900, mate: null }];
     const r = wellFormed(simplestWin(fen, 'w', lines));
-    expect(r.text).toMatch(/Rxd5 is the simplest — it wins material straight away/);
+    expect(r.text).toMatch(/Rxd5 is one — it wins material straight away/);
     expect(r.namesMove).toBe(true);
     // Only one winning move: nothing to choose between.
     expect(simplestWin(fen, 'w', [lines[1], { moves: ['g2g3'], evaluation: 40, mate: null }])).toBeNull();
