@@ -95,6 +95,8 @@ import { loadWeaknessSignals } from './weaknessSignalLoader';
 import { renderPvEvidence, renderFundamentalsRecap, isMethodSentence } from './principleVoice';
 import { fundamentalReply, sameReplyAsGrade } from './mistakeTurnLine';
 import { resolveCoachNarration } from '../utils/coachNarration';
+import { correctionWhy, decisionWhy, reviewCorrectionText, reviewDecisionText, whyUnitClaims } from './whyUnit';
+import type { WhyUnitState } from './coachDecisionEvents';
 import type { BadHabit, UserProfile, CoachNarration, OpeningKey, BoardArrow, HeardVerdict, StockfishAnalysis, TacticType, StoredLines, StoredWeighReads, StoredOrderReads } from '../types';
 import { admitArrow, admitArrows, type ArrowClaim } from './arrowDoor';
 import { lineArrows } from './lineCalc';
@@ -784,6 +786,9 @@ export interface ReviewMoveSegment {
   /** A silent student ply whose only lesson — this opening principle — was
    *  already taught earlier in the game (say-once). Read by need coverage. */
   principleTaughtEarlier?: string;
+  /** THE WHY UNIT ON THIS MOVE (student moves): 'built' when the move opened
+   *  with it, otherwise the named reason none was built (`WhyMissingReason`). */
+  whyUnit?: WhyUnitState;
   /** Sentences about the move NOT played (the better move's reason). The
    *  past-tense pass leaves these alone — a counterfactual is never history. */
   counterfactual?: string[];
@@ -1643,6 +1648,41 @@ function looseSquareOf(f: ReviewFacet): string | null {
   return f.claims?.find((c) => c.startsWith('loose:'))?.slice('loose:'.length) ?? null;
 }
 
+/** The record's stored candidates on a move's board: the best move and every
+ *  move a player weighs there, each with its read (White's view). */
+function storedCandidatesOf(m: Pick<ReviewMoveInput, 'bestMove' | 'bestMoveEval' | 'weighed'>): Array<{ uci: string; cp: number }> {
+  return [
+    ...(m.bestMove && typeof m.bestMoveEval === 'number' ? [{ uci: m.bestMove, cp: m.bestMoveEval }] : []),
+    ...(m.weighed?.reads ?? []).filter((r) => r.moves[0] && r.moves[0] !== m.bestMove).map((r) => ({ uci: r.moves[0], cp: r.evaluation })),
+  ];
+}
+/** Does the board pose a decision (the same read Learn's turn tag makes)? */
+function storedDecisionOf(m: Pick<ReviewMoveInput, 'bestMove' | 'bestMoveEval' | 'weighed'>, fenBefore: string): ReturnType<typeof criticalityFromCandidates> {
+  const c = storedCandidatesOf(m);
+  return c.length > 1 ? criticalityFromCandidates(fenBefore, c) : null;
+}
+
+/** THE WHY UNIT FOR A REVIEW MOVE — the same computer Learn runs
+ *  (`whyUnit.correctionWhy` / `decisionWhy`), fed the record's own lines: on a
+ *  graded fault the played line against the best one, on a decision (the
+ *  stored candidates pose one, `criticalityFromCandidates`) the move against
+ *  the one a player at this rating weighs. A book move, a non-decision and the
+ *  coach's moves have none. */
+export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' | 'bestMove' | 'pv' | 'weighed'>, fenBefore: string, studentMove: boolean, bestSan: string | null, decision: boolean, rating: number): { text: string | null; claims: string[]; state: WhyUnitState } | null {
+  if (!studentMove) return null;
+  const c = m.classification;
+  if (c === 'inaccuracy' || c === 'mistake' || c === 'blunder' || c === 'miss') {
+    const bestUci = m.bestMove ?? null;
+    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci: bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [], namedSquares: [], computedCause: null });
+    if (!r.unit) return { text: null, claims: [], state: r.missing };
+    return { text: reviewCorrectionText(r, c), claims: whyUnitClaims(r.unit, fenBefore), state: 'built' };
+  }
+  if (c === 'book' || !decision || !m.weighed?.reads.length) return null;
+  const r = decisionWhy({ fenBefore, playedSan: m.san, lines: m.weighed.reads, rating });
+  if (!r.unit) return { text: null, claims: [], state: r.missing };
+  return { text: reviewDecisionText(r.unit), claims: whyUnitClaims(r.unit, fenBefore), state: 'built' };
+}
+
 /** The review's per-move segments, built in one pass — the test seam. The
  *  app builds with `buildReviewSegmentsYielding`, which keeps the screen.
  *  Every move's turn is closed (its habit said last). */
@@ -2386,6 +2426,16 @@ function* reviewSegmentSteps(
     // 2026-07-20: "turn off all narration caps"). Skips the one-beat cascade + the
     // one-shot flags entirely; the aggregator is the full data inventory.
     if (uncapped) {
+      // THE WHY UNIT (PLAN-WHY-DECIDER.md fix A, the Review line): every
+      // student move Review covers opens with the SAME unit Learn builds
+      // (`whyUnit` — the move, one cause, one contrast, its proof), worded in
+      // the past tense and naming the better move. Built first, so every
+      // computer below that would say its claims again steps aside (one
+      // producer per claim, `unitClaims`). A move with no unit records its
+      // reason on the segment and goes on as before. A mate is the whole beat.
+      const whyLead = !/#$/.test(m.san) ? reviewWhyUnit(m, fenPair.fenBefore, moverColor === playerColor && !m.isCoachMove, bestMoveSan, storedDecisionOf(m, fenPair.fenBefore) !== null, rating ?? DEFAULT_STUDENT_RATING) : null;
+      const unitClaims: ReadonlySet<string> = new Set(whyLead?.text ? whyLead.claims : []);
+      const saysUnit = (claims: readonly string[]): boolean => claims.length > 0 && claims.every((c) => unitClaims.has(c));
       // EVERY FACT OF THE MOVE IS THE ONE FACT (WO-STORY-MATRIX-01 P1-6d): its
       // squares, whose it is, what it is worth, its proof, its claims and its
       // say-once identity ride on it, made by the computer that found it.
@@ -2893,7 +2943,9 @@ function* reviewSegmentSteps(
         // unchanged is not said again; a changed one is said as the change,
         // with its cause off the board (`planThread.tellPictureFacts`). The
         // kept ones are stated in the story by `commitFacts` below.
-        const toldFacts = studentColorWB ? tellPictureFacts(thoughtFacts, story.current(), studentColorWB) : thoughtFacts;
+        const toldAll = studentColorWB ? tellPictureFacts(thoughtFacts, story.current(), studentColorWB) : thoughtFacts;
+        // The why unit leads this move: a fact that says its claims again is its second producer.
+        const toldFacts = unitClaims.size > 0 ? toldAll.filter((f) => !saysUnit(ownClaims(f))) : toldAll;
         const thought = composeThought(toldFacts, 'review', memoryHere, led, thoughtRecord, moveSquaresOf(fenPair.fenBefore, m.san));
         if (thought.spoken && !hintsSaid.has(id)) {
           // ONE PRODUCER PER CLAIM: a facet whose own claims the thought now
@@ -3383,11 +3435,8 @@ function* reviewSegmentSteps(
       // review 2026-11-18): the best move with its eval and the candidates a
       // player weighs. It used to be null here, so a win only one move keeps
       // read the same as a quiet move.
-      const storedCandidates = [
-        ...(m.bestMove && typeof m.bestMoveEval === 'number' ? [{ uci: m.bestMove, cp: m.bestMoveEval }] : []),
-        ...(m.weighed?.reads ?? []).filter((r) => r.moves[0] && r.moves[0] !== m.bestMove).map((r) => ({ uci: r.moves[0], cp: r.evaluation })),
-      ];
-      const storedDecision = storedCandidates.length > 1 ? criticalityFromCandidates(fenPair.fenBefore, storedCandidates) : null;
+      const storedCandidates = storedCandidatesOf(m);
+      const storedDecision = storedDecisionOf(m, fenPair.fenBefore);
       // THE WORST MOVE A PLAYER WEIGHS HERE, in mover centipawns — what the
       // board is tempting them with (the conversion habit's second signal).
       const strayCostCp: number | null = ((): number | null => {
@@ -3636,6 +3685,18 @@ function* reviewSegmentSteps(
       // fade (`cutMarksWithWords`) and again by the package's trim — so the
       // board lights the squares of what is SAID, never of a fact the door
       // quieted (the key squares were the facets kept BEFORE the door).
+      // THE WHY UNIT LEADS THE MOVE (built at the top of the move, below): a
+      // facet whose own claims the unit says steps aside, and the unit is
+      // said first; the deep dive follows, ranked by its stakes as before.
+      if (whyLead?.text) {
+        for (let k = uncappedParts.length - 1; k >= 0; k -= 1) {
+          const at = kept.findIndex((f) => f.text === doorKeys[k]);
+          const own = at >= 0 ? (keptKey[at].claims ?? []) : [];
+          if (saysUnit(own)) { uncappedParts.splice(k, 1); doorKeys.splice(k, 1); }
+        }
+        uncappedParts.unshift(whyLead.text);
+        doorKeys.unshift(whyLead.text);
+      }
       const doorFacts = uncappedParts.map((text, k) => {
         const key = doorKeys[k] ?? '';
         const said = fadeText(text, decision.faded.get(key) ?? null);
@@ -3722,6 +3783,7 @@ function* reviewSegmentSteps(
         bestMoveUci: m.bestMove,
         narration: doorNarration,
         ...(habitTail ? { habitTail } : {}),
+        ...(whyLead ? { whyUnit: whyLead.state } : {}),
         narrationSource: doorNarration ? 'per-move' : null,
         ...(m.classification === 'mistake' || m.classification === 'blunder' ? recordLinesOf(m) : {}),
         ...(doorNarration ? { teaches: decision.teaches } : {}),

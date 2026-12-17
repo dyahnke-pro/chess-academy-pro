@@ -64,7 +64,15 @@ export type WhyMissing = WhyMissingReason;
 /** The contrast said with the cause, and whether it is the better move's JOB
  *  (what it does: a flight square, taking the attacker) — then the Hint's
  *  better-move rung has nothing left to add — or what the played move did wrong. */
-export interface ContrastSaid { text: string; betterJob: boolean }
+export interface ContrastSaid {
+  text: string; betterJob: boolean;
+  /** What the mechanism is, so another surface can word it in its own tense
+   *  and name the better move (Review): a flight square, the attacker taken,
+   *  the played piece the only guard, the piece put on the square it is hit on. */
+  kind: 'flight' | 'takes-attacker' | 'only-guard' | 'into-attack';
+  /** The piece the mechanism is about (the attacker taken, the guard, the piece put en prise). */
+  piece: PieceSymbol | null;
+}
 export type WhyResult =
   | { unit: WhyUnit; text: string; contrast: ContrastSaid | null }
   | { unit: null; missing: WhyMissing };
@@ -321,24 +329,24 @@ export function contrastMechanism(fen: string, playedUci: string, bestUci: strin
   const k = kingSq(before);
   // 1. A FLIGHT SQUARE: the better move is a pawn move from beside the king,
   //    and it gives the king a square to step to that it did not have.
-  if (bm.piece === 'p' && k && adjacent(bm.from, k) && flights(best, student) > flights(before, student)) return { text: 'A pawn move would give your king a flight square.', betterJob: true };
+  if (bm.piece === 'p' && k && adjacent(bm.from, k) && flights(best, student) > flights(before, student)) return { text: 'A pawn move would give your king a flight square.', betterJob: true, kind: 'flight', piece: 'p' };
   // 2. IT TAKES THE ATTACKER: the better move captures the piece that does the
   //    damage on the worse line (not the piece the cause says slipped).
   if (cause.direction === 'loss' && bm.captured) {
     const ev = lineCapturer(fen, worse, cause, student);
-    if (ev && ev.from === bm.to) return { text: `The better move takes the ${NAME[ev.piece]} that does it.`, betterJob: true };
+    if (ev && ev.from === bm.to) return { text: `The better move takes the ${NAME[ev.piece]} that does it.`, betterJob: true, kind: 'takes-attacker', piece: ev.piece };
   }
   // 3. THE GUARD IT LEFT: the played piece guarded the lost piece's square
   //    before it moved, and nothing guards it now.
   if (cause.direction === 'loss' && cause.square && pm.from !== cause.square) {
     const sq = cause.square as Square;
     const guardedBefore = before.attackers(sq, student).includes(pm.from as Square);
-    if (guardedBefore && played.get(sq)?.color === student && played.attackers(sq, student).length === 0) return { text: `Your ${NAME[pm.piece]} was its only guard.`, betterJob: false };
+    if (guardedBefore && played.get(sq)?.color === student && played.attackers(sq, student).length === 0) return { text: `Your ${NAME[pm.piece]} was its only guard.`, betterJob: false, kind: 'only-guard', piece: pm.piece };
   }
   // 4. INTO THE ATTACK: the played move put the lost piece on the square
   //    their piece takes it on (said once: the square is not named again).
   if (cause.direction === 'loss' && cause.square && pm.to === cause.square && cause.piece === pm.piece && cause.by) {
-    return { text: `You put your ${NAME[pm.piece]} on a square their ${NAME[cause.by]} hits.`, betterJob: false };
+    return { text: `You put your ${NAME[pm.piece]} on a square their ${NAME[cause.by]} hits.`, betterJob: false, kind: 'into-attack', piece: pm.piece };
   }
   return null;
 }
@@ -396,6 +404,72 @@ export function decisionWhy(i: {
     return { unit, text: cap(text), contrast: null };
   }
   return { unit: null, missing };
+}
+
+// ── REVIEW'S WORDING OF THE SAME UNIT (PLAN-WHY-DECIDER.md fix A, the Review
+// line): every covered move opens with the unit Learn builds — the move, one
+// cause, one contrast, its proof — in the PAST tense, and NAMING the better
+// move (Review names moves; the game is over). Only the wording differs; the
+// unit is the same object, built by the same computer.
+
+export type ReviewGrade = 'inaccuracy' | 'mistake' | 'blunder' | 'miss';
+const GRADE_WORDS: Record<ReviewGrade, string> = { inaccuracy: 'an inaccuracy', mistake: 'a mistake', blunder: 'a blunder', miss: 'a miss' };
+
+/** The contrast in Review: the better move named, with its mechanism when the
+ *  board shows one; never the cause turned round. */
+function reviewContrast(best: string, c: ContrastSaid | null): string {
+  if (!c) return `${best} was the better move.`;
+  if (c.kind === 'flight') return `${best} would have given your king a flight square.`;
+  if (c.kind === 'takes-attacker') return `${best} would have taken the ${NAME[c.piece ?? 'p']} that does it.`;
+  return `${c.text} ${best} was the better move.`;
+}
+
+/** THE CORRECTION'S WHY, AS REVIEW SAYS IT: "Your Bg4 was a blunder. It let
+ *  their knight take your queen on d5. Qa5 was the better move." */
+export function reviewCorrectionText(r: { unit: WhyUnit; contrast: ContrastSaid | null }, grade: ReviewGrade): string {
+  const u = r.unit;
+  // Review builds its unit off the board alone (no computed cause is handed
+  // in), so its cause is always one the line shows.
+  const cause = withConcept(`It ${causeWords(u.cause, 'past')}`, u.concept);
+  return `Your ${u.move} was ${GRADE_WORDS[grade]}. ${cause} ${reviewContrast(u.contrast.san, r.contrast)}`;
+}
+
+/** THE DECISION'S WHY, AS REVIEW SAYS IT: "Your Nxg5 won their queen. Nc3
+ *  would have let their queen get away." */
+export function reviewDecisionText(u: WhyUnit): string {
+  const job = keptWords(u.cause);
+  const would = causeWords(u.cause, 'past').replace(/^gave /, 'given ');
+  return `${withConcept(`Your ${u.move} ${job}`, u.concept)} ${u.contrast.san} would have ${would}.`;
+}
+
+/** THE UNIT'S CLAIMS, in the walk's claim vocabulary — the error computer's
+ *  `better-move:`, `lineCompare`'s `line-compare:` / `allows:`, the try
+ *  reader's `try:<move>:wins|leaves-taken|lets-escape:<square>` (and its
+ *  square-only form): a fact of the same move whose own claims are all among
+ *  these says the unit again, and steps aside (one producer per claim). */
+export function whyUnitClaims(u: WhyUnit, fenBefore: string): string[] {
+  const out = [`line-compare:${u.move}:${u.contrast.san}`];
+  if (u.contrast.role === 'better') out.push(`better-move:${u.contrast.san}`);
+  const sq = u.cause.square;
+  if (u.cause.kind !== 'material' || !sq) return out;
+  const played = uciOfSan(fenBefore, u.move);
+  const other = uciOfSan(fenBefore, u.contrast.san);
+  // Which line shows the difference: a loss on the student's own line (a
+  // correction), or a gain the other line lets slip (a decision's contrast,
+  // the correction's missed win).
+  const worse = u.contrast.role === 'better' ? played : other;
+  const better = u.contrast.role === 'better' ? other : played;
+  if (u.cause.direction === 'loss') {
+    if (worse) out.push(`try:${worse}:leaves-taken:${sq}`, `try:${worse}:wins:${sq}`);
+    out.push(`try:leaves-taken:${sq}`, `try:wins:${sq}`);
+    const capture = u.proof.uci.at(-1);
+    if (capture && u.proof.uci.length > 1) out.push(`allows:${capture}`);
+  } else {
+    if (worse) out.push(`try:${worse}:lets-escape:${sq}`);
+    if (better) out.push(`try:${better}:wins:${sq}`);
+    out.push(`try:lets-escape:${sq}`, `try:wins:${sq}`);
+  }
+  return out;
 }
 
 /** A square whose piece, taken on the line, stood with no guard on the board
