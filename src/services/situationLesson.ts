@@ -386,6 +386,16 @@ const centreDistance = (s: string): number => Math.abs(fileOf(s) - 3.5) + Math.a
 
 // ── the lessons ──────────────────────────────────────────────────────────────
 
+/** The side behind mates: a mate in one it threatens (its move handed to it),
+ *  or a forced mate from the board as it stands. */
+function trailerMates(c: Chess, trailer: Color): boolean {
+  if (forcedMateFor(c.fen(), trailer, 3)) return true;
+  const fen = c.turn() === trailer ? c.fen() : sideToMoveAs(c.fen(), trailer);
+  if (!fen) return false;
+  const t = new Chess(fen);
+  return t.moves({ verbose: true }).some((m) => { const b = new Chess(fen); b.move(m.san); return b.isCheckmate(); });
+}
+
 function materialLessons(fenBefore: string, san: string, c: Chess): SituationLesson[] {
   const bal = settledBalance(fenBefore, san, c.fen());
   if (bal === 0) return [];
@@ -413,7 +423,9 @@ function materialLessons(fenBefore: string, san: string, c: Chess): SituationLes
     // An ENDING (queens off): the win is on paper, and won endings are where wins
     // are thrown away (Danya gold r4, AtNl #231/#233).
     const ending = a.q === 0 && b.q === 0;
-    if (theirPieces.length) out.push({ id: 'far-ahead-convert', leader, lead, theirPieces, extraPiece, ending });
+    // Converting is no plan while the side behind mates (v6b F30: four points
+    // up, and Qxh7 is mate next move): their mate is the job, not the trades.
+    if (theirPieces.length && !trailerMates(c, other(leader))) out.push({ id: 'far-ahead-convert', leader, lead, theirPieces, extraPiece, ending });
   }
   if (pts >= 4 || (pts >= 3 && pieceUp) || pieceForPawn) {
     const pawnsAttacked = pieces(c, leader).filter((p) => p.piece === 'p' && c.attackers(p.square, other(leader)).length > 0).map((p) => p.square);

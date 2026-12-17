@@ -225,6 +225,7 @@ import { mutualTie } from './mutualTie';
 import { pushStopped } from './pushStopped';
 import { keepQueens, kingTakesBack } from './keepQueens';
 import { entryGuard } from './entryGuard';
+import { lineBlocker } from './lineBlocker';
 import { keepTheBishop } from './keepTheBishop';
 import { knightVsKnight } from './knightVsKnight';
 import { complexMoot } from './complexMoot';
@@ -235,7 +236,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKingHeldOff, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderLineBlocker, renderKingHeldOff, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures, guardOnPaper } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderQueenLineShut, renderGuardPulled, renderCheckTrip, renderCentreGivenUp, renderGambitSidestepped, renderSituationLesson } from './teachingSentence';
@@ -416,7 +417,7 @@ import { transposedOpening } from './openingPositions';
 import { openingEquivalence } from './openingEquivalence';
 import { preparesBreakClause } from './mastersPlanRead';
 import { storyPlanAfter } from './openingStory';
-import { namedStructureFormed, namedStructureLine, namedStructureStanding } from './namedStructure';
+import { namedStructureBasisLine, namedStructureFormed, namedStructureLine, namedStructureStanding, namedShapeFormed, namedShapeLine, namedShapeStanding } from './namedStructure';
 import { stopsBreak } from './moveStops';
 import { pieceRoute } from './pieceRoute';
 import { moveOrder } from './moveOrder';
@@ -2071,6 +2072,12 @@ const PURPOSE_IDEA: Record<PurposeIdea['kind'], IdeaKind> = {
 const PURPOSE_WEIGHT: Record<PurposeIdea['kind'], number> = {
   room: 58, heads: 54, route: 52, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, wrongWing: 56, takesRetreat: 50, guardsRookFile: 50, tradesRouter: 52, closeButWeakens: 48, releasesTension: 50, backsGuard: 50, seventh: 54, stopsPassers: 56,
 };
+
+// The read's best line is a forced mate for the side behind (mate > 0 is White's).
+function trailerMatesOnRead(trailer: 'w' | 'b', lines: ReadonlyArray<{ mate: number | null }> | null | undefined): boolean {
+  const m = lines?.[0]?.mate;
+  return m !== null && m !== undefined && m !== 0 && (m > 0) === (trailer === 'w');
+}
 
 export const BOARD_COMPUTERS = {
   pinBreakOwn: {
@@ -4077,6 +4084,18 @@ export const BOARD_COMPUTERS = {
           squares: [k.unit.square, k.guard.square, k.king], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
+      // The piece tied to a block (mirror PmStO-m1Eu4 #53): both seats.
+      for (const side of [student, student === 'w' ? 'b' : 'w'] as Color[]) {
+        const lb = lineBlocker(fen, side);
+        if (!lb || seen.has(lb.target.square)) continue;
+        seen.add(lb.target.square);
+        const mine = side === student;
+        const text = renderLineBlocker({ mine, blocker: PIECE_NAMES[lb.blocker.piece], blockerSq: lb.blocker.square, slider: PIECE_NAMES[lb.slider.piece], sliderSq: lb.slider.square, target: PIECE_NAMES[lb.target.piece], targetSq: lb.target.square });
+        const key = `line-blocker:${lb.blocker.square}:${lb.target.square}`;
+        out.push(fact({ key, claims: [key], text, proof: squaresProof(text, [lb.blocker.square, lb.slider.square, lb.target.square]) ?? NO_PROOF.description,
+          squares: [lb.slider.square, lb.blocker.square, lb.target.square], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
       // The guard of an entry square (his "if the knight moves away, Rg4
       // becomes possible"): both seats, the side to move first.
       const toMove = fen.split(' ')[1] as Color;
@@ -5194,7 +5213,7 @@ export const BOARD_COMPUTERS = {
         const mark = (x: string, c: Color): string => (c === 'b' ? `…${x}` : x);
         const NAMES: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
         const text = renderHarmlessAttack({ mine, moveSan: mark(moveSan, ha.defender === 'w' ? 'b' : 'w'), target: ha.target,
-          targetPiece: NAMES[ha.targetType] ?? 'piece', steps: ha.steps.map((x) => mark(x, ha.defender)) });
+          targetPiece: NAMES[ha.targetType] ?? 'piece', steps: ha.steps.map((x) => mark(x, ha.defender)), trade: ha.trades.length ? mark(ha.trades[0], ha.defender) : null, givesPair: ha.givesPair });
         const key = `harmless-attack:${ha.target}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [ha.attacker, ha.target, ...ha.steps.map((x) => x.match(/[a-h][1-8]/g)?.pop() ?? '').filter(Boolean)], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));
@@ -7861,11 +7880,25 @@ export const BOARD_COMPUTERS = {
     // THE STRUCTURE BY NAME, WITH ITS PLANS (gap D1): said when the move
     // creates it, from the student's seat.
     read: ({ words: w }, fact) => safe(() => {
+      const student: Color = (w.moverIsStudent !== false) === (sideToMove(w.fenBefore) === 'w') ? 'w' : 'b';
       const made = namedStructureFormed(w.fenBefore, w.san);
       const formed = made ?? (rawFiring() ? namedStructureStanding(w.fenBefore, w.san) : null);
-      if (!formed) return null;
-      const line = namedStructureLine(formed, (w.moverIsStudent !== false) === (sideToMove(w.fenBefore) === 'w') ? 'w' : 'b', !made);
-      return moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 58, text: line, alsoText: line, squares: formed.squares, extraClaims: [`structure:${formed.name}`] });
+      const out: Array<ReturnType<typeof moveIdeaFact>> = [];
+      if (formed) {
+        const line = namedStructureLine(formed, student, !made);
+        out.push(moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 58, text: line, alsoText: line, squares: formed.squares, extraClaims: [`structure:${formed.name}`] }));
+        // WHAT THE NAME MEANS (mirror PmStO-m1Eu4 #218): the pawns it is read from.
+        const basis = namedStructureBasisLine(formed, student);
+        out.push(moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 50, text: basis, alsoText: basis, squares: formed.squares, extraClaims: [`structure-basis:${formed.name}`] }));
+      }
+      // THE SHAPE WITH ONE PAWN ELSEWHERE (mirror PmStO-m1Eu4 #59, #61, #227).
+      const shape = namedShapeFormed(w.fenBefore, w.san) ?? (rawFiring() ? namedShapeStanding(w.fenBefore, w.san) : null);
+      if (shape) {
+        const t = namedShapeLine(shape, student);
+        out.push(moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 54, text: t, alsoText: t, squares: shape.kind === 'elsewhere' ? [...shape.pawns, shape.stands] : shape.pawns, extraClaims: [`structure-shape:${shape.name}:${shape.kind}`] }));
+      }
+      const kept = out.filter((x): x is NonNullable<typeof x> => !!x);
+      return kept.length > 0 ? kept : null;
     }),
     computer: 'namedStructureFormed',
     kind: 'structure-plan',
@@ -8243,7 +8276,7 @@ export const BOARD_COMPUTERS = {
       };
       for (const q of sr.board?.adrift ?? []) boardFact('judgement', 'pressure', 50, renderQueenAdrift({ mine: q.side === student, queen: q.queen, safe: q.safe, boxedRook: q.boxedRook }), [q.queen, ...q.safe, ...(q.boxedRook ? [q.boxedRook.square] : [])], `queen-adrift:${q.queen}`, q.side === student);
       for (const ks of sr.board?.stuck ?? []) boardFact('king', 'king-safety', 52, renderKingStuck({ mine: ks.side === student, king: ks.king, home: ks.home, pieces: ks.home.map(typeAt), blocksCastle: ks.blocksCastle }), [ks.king, ...ks.home], `king-stuck:${ks.king}:${ks.home.join(',')}`, ks.side === student);
-      for (const op of sr.board?.outpost ?? []) boardFact('judgement', 'outpost', 48, renderOutpostWatch({ mine: op.side === student, knight: op.knight, square: op.square, pawn: op.pawn, watcher: op.watcher }, `${key}|outpost:${op.square}`), [op.knight, op.square, op.pawn, ...(op.watcher ? [op.watcher.square] : [])], `outpost-watch:${op.knight}${op.square}`, op.side === student);
+      for (const op of sr.board?.outpost ?? []) boardFact('judgement', 'outpost', 48, renderOutpostWatch({ mine: op.side === student, knight: op.knight, square: op.square, pawn: op.pawn, watcher: op.watcher, alsoWatch: op.alsoWatch }, `${key}|outpost:${op.square}`), [op.knight, op.square, op.pawn, ...(op.watcher ? [op.watcher.square] : []), ...op.alsoWatch.map((x) => x.square)], `outpost-watch:${op.knight}${op.square}`, op.side === student);
       for (const cs of sr.board?.shorn ?? []) boardFact('king', 'king-safety', 46, renderCastleShorn({ mine: cs.side === student, king: cs.king, castleTo: cs.castleTo }, `${key}|shorn`), [cs.king, cs.castleTo, `f${cs.castleTo[1]}`], `castle-shorn:${cs.king}`, cs.side === student);
       // The home knight's square its own bishop sits on (his "that bishop stops
       // the knight from reaching a square"), unless the move itself did it
@@ -9583,6 +9616,10 @@ export const BOARD_COMPUTERS = {
         // has no faster one: with the read winning decisively by a move that
         // develops nothing, the lesson is not said (6si ply 33, d5 +6.9).
         if (l.id === 'pawn-up-simple' && l.undeveloped.length && winsByAnotherPlan(after, l.leader, lines)) continue;
+        // Converting is no plan while the side behind has a forced mate on the
+        // read (v6b F30, the line board after …gxf5: White mates in five, too
+        // deep for the lesson's own three-move search).
+        if (l.id === 'far-ahead-convert' && trailerMatesOnRead(l.leader === 'w' ? 'b' : 'w', lines)) continue;
         const text = renderSituationLesson(l, student, after.split(' ').slice(0, 4).join(' '));
         const squares = lessonSquares(l);
         const key = `situation:${l.id}:${squares.join('')}`;

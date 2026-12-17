@@ -1,0 +1,4295 @@
+{
+ "video": "PmStO-m1Eu4",
+ "note": "second-run judgement of PmStO-m1Eu4 (danya-v6b) from walk--PmStO-m1Eu4.v3.jsonl, walk-lines--PmStO-m1Eu4.v3.jsonl and probe--PmStO-m1Eu4.v2.jsonl, 2026-12-17. Judged 156 ids (115 open after the opinion test + 41 whose first-run coach text was no longer in the recordings); every other id is copied from v1 with the opinion file's new_verdict (set-aside rows keep set-aside). saidOnSurface: review = Review said, learn = Learn said, both, line = line-board recording, probe = probe recording, none = computed only (held). Doubtful chess checked with Stockfish 18 depth 18 (some depth 20-22).",
+ "ideas": {
+  "0": {
+   "ply": 3,
+   "verdict": "missing",
+   "note": "[v2] unchanged: …g6 alone is named the Hyperaccelerated Dragon at ply 3 (computed, held), not the …Nc6 Accelerated Dragon; builder BLOCKED: …Nc6 alone is the Old Sicilian (the namer is right); the Accelerated Dragon needs …g6 later, and the \"entry-level\" half is opinion",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "1": {
+   "ply": 4,
+   "verdict": "opinion",
+   "note": "habitMoments calls …d6 the main road taken by 46% of master games, the solid line to learn: the same fact as choosing the serious, well-prepared main line. His personal motive is not a reason in this idea (hasWhy false).",
+   "section": "play",
+   "coach": {
+    "computer": "habitMoments",
+    "text": "d6 is the main road: 46% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+    "where": "ply 4",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "2": {
+   "ply": 4,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: \"not heading for an open Sicilian\" is a prediction of move order; d4 stays legal and is the database main move after Bb5+ lines",
+   "section": "play",
+   "coach": {
+    "computer": "habitMoments",
+    "text": "d4 is the usual move here (81% of master games); Bb5+ is played in 12%, acceptable but less common.",
+    "where": "g5:all, g5:heldLive, g5:said",
+    "saidOnSurface": "review"
+   }
+  },
+  "3": {
+   "ply": 3,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the try's own read decides the named reply: the depth-12 try read answers …Nc6 with d4 (open Sicilian), only the depth-20 read answers Bb5",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "4": {
+   "ply": 5,
+   "verdict": "whole",
+   "note": "openingAnnouncementForGame names Bb5+ as the Moscow Variation; the Canal alias is extra.",
+   "section": "play",
+   "coach": {
+    "computer": "openingAnnouncementForGame",
+    "text": "It's the Moscow Variation of the Sicilian Defense.",
+    "where": "ply 5",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "5": {
+   "ply": 5,
+   "verdict": "whole",
+   "note": "The probe verdict carries the 'least sound block' half (below …Bd7, they stay a little better). The 'most reward / sharpest' half is not computed; would need a sharpness/imbalance reading of each block.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines(probe)",
+    "text": "…Nc6 is playable, a little below …Bd7, and they stay a little better.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "6": {
+   "ply": 5,
+   "verdict": "whole",
+   "note": "Probe verdict: …Bd7 is a top move and the game stays level (safe). The 'dry, drawish' character (bishop trade simplifies) is not stated; would need a simplification/trade-count reading.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines(probe)",
+    "text": "…Bd7 is one of the engine's top moves here, with …Nd7 just as good, and the game stays about level.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "7": {
+   "ply": 6,
+   "verdict": "whole",
+   "note": "Soundness half is computed (…Nd7 as good as …Bd7). The 'keeps sharp play / balance of risk' half is missing.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Nd7 is about as good as …Bd7, and the game stays about level.",
+    "where": "ply 6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "8": {
+   "ply": 6,
+   "verdict": "whole",
+   "note": "Says …Nd7 is fully respected (not dubious, 43% of master games). The 'choice of players who want to win' (keeps pieces, avoids the bishop trade) is missing.",
+   "section": "play",
+   "coach": {
+    "computer": "habitMoments",
+    "text": "Nd7 is a fully respected master line: 43% of master games here choose it, the other road beside the main move Bd7 (46%).",
+    "where": "ply 6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "9": {
+   "ply": 7,
+   "verdict": "opinion",
+   "note": "We only say a4 grabs space and is about as good as O-O; nothing carries his unimpressed, 'very positional' judgement of a4. Engine has a4 close to best, so it is an opinion of style, not a computed fact.",
+   "section": "play"
+  },
+  "10": {
+   "ply": 8,
+   "verdict": "whole",
+   "note": "…Nf6 develops and attacks e4; with tryLines listing Nc3/d3/Bd3/Qe2 as the guards, the point that White must choose how to guard e4 is carried by the attack-on-e4 clause.",
+   "section": "play",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "You play Nf6 — it develops into the game, fighting for the center on d5, backing the d-pawn's push there, and e4, attacking the pawn there.",
+    "where": "ply 8",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "11": {
+   "ply": 9,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: Nc3 guarding e4 is said; that it rules out the c3-d4 set-up is not (builder BLOCKED: opening-plan knowledge). New computed: \"Nc3 gets a5 ready to meet …Qc7\" (preparedOrder), not his reason.",
+   "section": "play",
+   "coach": {
+    "computer": "moveJob",
+    "text": "They played Nc3 — it adds one guard to their pawn on e4, which your knight on f6 attacks.",
+    "where": "ply 9 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "12": {
+   "ply": 9,
+   "verdict": "whole",
+   "note": "[v2] Same open-Sicilian structure read after d4, said in Review at ply 10 (held live as same-idea); the suits-Black half is opinion.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After d4 …cxd4 Qxd4 …a6: a balanced structure: they have the queenside majority (three against two), you have the central one (five against four).",
+    "where": "ply 10 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "13": {
+   "ply": 9,
+   "verdict": "whole",
+   "note": "[v2] New gives-hole read beside the verdict \"…e5 is playable, a little below …a6\" (d18 …e5 +0.58 vs …a6 +0.27): weakens d5 and is not needed. The stops-d4 half is not said (…c5 already covers d4).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…e5 gives up d5 for good: no pawn of yours can ever cover it again, and their knight on c3 can land there.",
+    "where": "probe …e5 (and computed at plies 17-18, 25)",
+    "saidOnSurface": "probe"
+   }
+  },
+  "14": {
+   "ply": 9,
+   "verdict": "opinion",
+   "note": "No sentence says Black wants d4; ours frames d4 as their strongest try ('keep an eye on the opponent's d4'). Needs a structure-preference computer: which side the d4 exchange's structure suits.",
+   "section": "play"
+  },
+  "15": {
+   "ply": 10,
+   "verdict": "whole",
+   "note": "[v2] The set-up is named at the move …e6.",
+   "section": "play",
+   "coach": {
+    "computer": "namedStructureFormed",
+    "text": "Your pawns on d6 and e6 set up the Scheveningen centre: once your c-pawn and their d-pawn are traded, it stands.",
+    "where": "ply 10 (review said), ply 11 (learn said)",
+    "saidOnSurface": "both"
+   }
+  },
+  "16": {
+   "ply": 10,
+   "verdict": "whole",
+   "note": "[v2] The choiceWeight line is gone; the tries now say d4, Be2 and O-O are all about as good as a5 (d18 a5 +0.34, d4 +0.20, Be2 +0.20, O-O +0.14), so White need not open the centre.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "d4 is about as good as a5, and the game stays about level.",
+    "where": "ply 10 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "17": {
+   "ply": 12,
+   "verdict": "whole",
+   "note": "Probe evaluates d3 (playable, below d4) and that it guards e4. The 'quieter set-up' character is not stated.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines(probe)",
+    "text": "d3 is playable, a little below d4, and the game stays about level.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "18": {
+   "ply": 12,
+   "verdict": "whole",
+   "note": "[v2] The checkable half of \"a d3 set-up would not worry Black\": d3 leaves the game level. Development of …Be7 is said too (\"…Be7 develops: as good as the engine's …a6\", ply 12 review).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "d3 is playable, a little below d4, and the game stays about level.",
+    "where": "probe d3 (ids 17, 19)",
+    "saidOnSurface": "probe"
+   }
+  },
+  "19": {
+   "ply": 12,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the d3 try is not among the board's read tries (top three + played), so no line for d3 …d5 exists to compute from",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "20": {
+   "ply": 13,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: club popularity of d4 and his own experience: no club statistics at this node in our data, personal history not computable",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "21": {
+   "ply": 13,
+   "verdict": "whole",
+   "note": "After d4 cxd4 we name the Scheveningen centre and Black's plans (c-file, …d5/…b5), and the engine read keeps d4 a top move. That Black is happy with this structure despite White's small plus is not said.",
+   "section": "play",
+   "coach": {
+    "computer": "namedStructureFormed",
+    "text": "That makes it the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+    "where": "ply 14",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "22": {
+   "ply": 13,
+   "verdict": "whole",
+   "note": "[v2] Reworded grade: …a6 is a playable move now (d18 …cxd4 +0.32, …a6 +0.77), the checkable half of \"…a6 can come at any time\"; reserve half is opinion.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…a6 is playable, a little below …cxd4, and they stay a little better.",
+    "where": "ply 13 (review said) + probe",
+    "saidOnSurface": "review"
+   }
+  },
+  "23": {
+   "ply": 13,
+   "verdict": "whole",
+   "note": "Bishop on b5 is no real nuisance because the d7 knight is guarded four times: fact and reason, on the board right after cxd4.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Bxd7+ cannot take your knight on d7 for free, because it is defended 4 times.",
+    "where": "ply 14",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "24": {
+   "ply": 13,
+   "verdict": "opinion",
+   "note": "No sentence states that the threat is stronger than its execution / keeping tension. 'Stay flexible' (situationLesson) is about choosing a pawn break, not this.",
+   "section": "play"
+  },
+  "25": {
+   "ply": 14,
+   "verdict": "whole",
+   "note": "The bishop on b5 is a target that loses time to …a6: a badly placed piece. hasWhy false, fact carried.",
+   "section": "play",
+   "coach": {
+    "computer": "whyNotMove",
+    "text": "After Nxd4, …a6 hits their bishop on b5, and you gain a tempo.",
+    "where": "ply 14",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "26": {
+   "ply": 15,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: a Sicilian-wide principle about b5 for White's knight, no board computer reads square-wants across an opening family",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "27": {
+   "ply": 15,
+   "verdict": "whole",
+   "note": "On the board in his line (…Qc7 Be2), planIdeas gives the knight to b5 hitting the queen on c7, and moveOrder says Be2 makes Nb5 possible: the knight, not the bishop, wants b5. One ply after the idea's own board.",
+   "section": "play",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "A good plan for them: Nb5 hits your queen on c7, then Be3 develops.",
+    "where": "line board r1b1k2r/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w kq - 1 9 Be2",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "28": {
+   "ply": 15,
+   "verdict": "whole",
+   "note": "[v2] Same idea, reworded plan on the same line board.",
+   "section": "play",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "Your plan in the best line: …a6 takes b5 from their knight, …Ne5 brings more force toward their king, offers the trade of knights on f3 and centralises on e5, then …Bd7 develops.",
+    "where": "line board after Be2 (ids 28)",
+    "saidOnSurface": "line"
+   }
+  },
+  "29": {
+   "ply": 15,
+   "verdict": "whole",
+   "note": "Probe: …a6 is a top move but …Qc7 is just as good, i.e. …a6 is not forced. 'Only when really wanted' framing missing.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines(probe)",
+    "text": "…a6 is one of the engine's top moves here, with …Qc7 just as good, and the game stays about level.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "30": {
+   "ply": 16,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: \"where a knight usually stands\" is a frequency claim; the checkable half (their queen on d4) is a description with no teaching of its own",
+   "section": "play",
+   "coach": {
+    "computer": "namedStructureFormed",
+    "text": "This is the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+    "where": "L:Be2, L:Bf4, L:Bxd7, L:Nc4, L:Ne5, L:Nxc4",
+    "saidOnSurface": "review"
+   }
+  },
+  "31": {
+   "ply": 16,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: our one space rule (territory behind the pawns, ownsMoreSpace) reads space as even on this board, so \"White looks better for space\" has no true board claim behind it; the \"first sight\" part is an impression",
+   "section": "play",
+   "coach": {
+    "computer": "standingColour",
+    "text": "Neither side is under any immediate duress: both positions are solid.",
+    "where": "L:Bxd7, L:Ne5, L:Qe3, g12:all, g12:held, g12:heldLive",
+    "saidOnSurface": "line"
+   }
+  },
+  "32": {
+   "ply": 16,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: needs an other-opening contrast computer (Najdorf …a6 at once)",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "33": {
+   "ply": 16,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: \"unusual for a Sicilian\" is a frequency claim for this structure, no table for it",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "34": {
+   "ply": 16,
+   "verdict": "whole",
+   "note": "habitMoments: d6 is attacked but held, and every hit unit is guarded: the d6 looks weak but the set-up is sturdy. pictureLedger also names d6 as their target.",
+   "section": "play",
+   "coach": {
+    "computer": "habitMoments",
+    "text": "Their bishop on b5 hits your knight on d7, but it stays guarded well enough even with one guard fewer after your move: they cannot win it. Your knight on f6 is safe too: their queen on d4 hits it, but your pawn on g7, knight on d7 and bishop on e7 guard it. Your pawn on a7 is safe too: their queen on d4 hits it, but your rook on a8 guards it. Your pawn on d6 is safe too: their queen on d4 hits it, but your bishop on e7 guards it. Ask whether a capture is really a threat before you react.",
+    "where": "ply 16",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "35": {
+   "ply": 16,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: cross-opening comparison (King's Indian) and \"cramped look\" impression",
+   "section": "play",
+   "coach": {
+    "computer": "standingColour",
+    "text": "Neither side is under any immediate duress: both positions are solid.",
+    "where": "L:Bxd7, L:Ne5, L:Qe3, g12:all, g12:held, g12:heldLive",
+    "saidOnSurface": "line"
+   }
+  },
+  "36": {
+   "ply": 16,
+   "verdict": "whole",
+   "note": "The fork of queen and bishop by …e5 is computed, and the probe verdict calls Bf4 a real mistake rated far worse (engine -4.11, a piece).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines(probe)",
+    "text": "If Bf4, …e5 hits their units on d4 and f4 at once.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "37": {
+   "ply": 16,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the checkable half (every Black unit guarded) is already computed; \"makes up for the space\" is a judgement no read isolates",
+   "section": "play",
+   "coach": {
+    "computer": "habitMoments",
+    "text": "Their bishop on b5 hits your knight on d7, but it stays guarded well enough even with one guard fewer after your move: they cannot win it. Your knight on f6 is safe too: their queen on d4 hits it, but your pawn on g7, knight on d7 and bishop on e7 guard it. Your pawn on a7 is safe too: their queen on d4 hits it, but your rook on a8 guards it. Your pawn on d6 is safe too: their queen on d4 hits it, but your bishop on e7 guards it. Ask whether a capture is really a threat before you react.",
+    "where": "g16:all, g16:held, g16:heldLive",
+    "saidOnSurface": "none"
+   }
+  },
+  "38": {
+   "ply": 16,
+   "verdict": "whole",
+   "note": "[v2] The first-run Bf4/…Ne5 sentence is now computed with …Qc7 (held not-his-idea); said instead at ply 18: …Qc7 adds the second guard on d6 against the queen, so d6 is harder to get at than it looks.",
+   "section": "play",
+   "coach": {
+    "computer": "moveJob",
+    "text": "It also adds a second guard to your pawn on d6, which their queen attacks.",
+    "where": "ply 18 (review and learn said)",
+    "saidOnSurface": "both"
+   }
+  },
+  "39": {
+   "ply": 16,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the Bxd7 line plays e5 …dxe5 into a level ending, and no reader says the d6 pawn holds (its guards against its attackers) once the knight is traded; the count reader speaks only of a capture try's own target",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines(probe)",
+    "text": "Bxd7 is playable, a little below a5, and the game stays about level.",
+    "where": "P39",
+    "saidOnSurface": "probe"
+   }
+  },
+  "40": {
+   "ply": 16,
+   "verdict": "missing",
+   "note": "[v2] The builder's \"…d5 is a real mistake… a pawn and a half worse\" probe sentence is not in any second-run recording; nothing advises against …d5 on this board.",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "41": {
+   "ply": 16,
+   "verdict": "whole",
+   "note": "…d5 named as a central break in Black's plan.",
+   "section": "play",
+   "coach": {
+    "computer": "namedStructureFormed",
+    "text": "This is the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+    "where": "ply 17",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "42": {
+   "ply": 17,
+   "verdict": "whole",
+   "note": "[v2] Same idea, reworded; d18 Rd1 +0.33, a5 +0.29 (Rd1 top).",
+   "section": "play",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "Rd1 puts a rook on the half-open d-file and adds pressure on your pawn on d6: as good as the engine's a5.",
+    "where": "ply 17 (review and learn said)",
+    "saidOnSurface": "both"
+   }
+  },
+  "43": {
+   "ply": 18,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: move-order reasons (hold …a6 for …Qc7; …Be7 to put off …a6): the engine rates the orders equal, the \"why this order\" is not computable from one board",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…a6 is one of the engine's top moves here, with …Qc7 just as good, and the game stays about level.",
+    "where": "P255, P29",
+    "saidOnSurface": "probe"
+   }
+  },
+  "44": {
+   "ply": 18,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: development is minors-only in computeMoveFundamentals on purpose (a queen's first step is never called development app-wide); widening it would change every queen move on every video",
+   "section": "play",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "You go Qc7, which takes the half-open c-file.",
+    "where": "g18:all, g18:heldLive",
+    "saidOnSurface": "none"
+   }
+  },
+  "45": {
+   "ply": 18,
+   "verdict": "whole",
+   "note": "[v2] The file read now sees c2 behind the knight; held on both surfaces (guardRemovalConcept computes the same).",
+   "section": "play",
+   "coach": {
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "You go Qc7, which presses down the half-open c-file at their knight on c3. Behind it, their pawn on c2 has no guard: if the knight leaves c3, the pawn hangs.",
+    "where": "ply 18 (computed, held not-his-idea)",
+    "saidOnSurface": "none"
+   }
+  },
+  "46": {
+   "ply": 18,
+   "verdict": "whole",
+   "note": "Exactly: …Qc7 adds a guard to d6.",
+   "section": "play",
+   "coach": {
+    "computer": "moveJob",
+    "text": "You play Qc7 — it adds a second guard to your pawn on d6, which their queen attacks.",
+    "where": "ply 18",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "47": {
+   "ply": 18,
+   "verdict": "corrected",
+   "note": "Engine d18: …Qc5 +0.53 vs …b6 -0.23 — the jump to c5 is a clear step down; our probe says so truly (and that it hits b5 and e3).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines(probe)",
+    "text": "…Qc5 is a clear step down from …b6, and they stay a little better.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "48": {
+   "ply": 18,
+   "verdict": "whole",
+   "note": "Scheveningen centre = the open-Sicilian structure the game has become.",
+   "section": "play",
+   "coach": {
+    "computer": "namedStructureFormed",
+    "text": "This is the Scheveningen centre. Your plan is to use the half-open c-file and break with …d5 or …b5. Theirs is to attack on the kingside with f4 and g4, and break with e5.",
+    "where": "ply 19",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "49": {
+   "ply": 18,
+   "verdict": "whole",
+   "note": "[v2] His reason now said beside \"Nb5 is a real mistake… about two pawns worse\"; d18 Nb5 …Bxb5 axb5 …Qxc2, -1.88 vs Bf4 +0.12.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Nb5 moves their knight out of the way of your queen on c7, which then reaches their pawn on c2: …Qxc2 comes in the line.",
+    "where": "probe Nb5 after Bxd7 …Bxd7",
+    "saidOnSurface": "probe"
+   }
+  },
+  "50": {
+   "ply": 18,
+   "verdict": "whole",
+   "note": "c2 named as the target of Black's plan; pictureLedger elsewhere calls it their weak spot.",
+   "section": "play",
+   "coach": {
+    "computer": "boardPlanFacts",
+    "text": "Here's the plan: bring your light-squared bishop into the game, since development comes first. Then put a rook on the c file to hit their pawn on c2.",
+    "where": "ply 19",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "51": {
+   "ply": 20,
+   "verdict": "whole",
+   "note": "[v2] Both halves now said: move the bishop or give up the pair.",
+   "section": "play",
+   "coach": {
+    "computer": "kingSiege",
+    "text": "Your …a6 hits their bishop on b5, but it is no real threat: it steps away with Bc4, Bd3, Be2 or Bf1 to a safe square. Or they trade it off with Bxd7, giving up their bishop pair.",
+    "where": "ply 20 (review and learn said)",
+    "saidOnSurface": "both"
+   }
+  },
+  "52": {
+   "ply": 20,
+   "verdict": "whole",
+   "note": "After …a6 the plan …b6 and …Bb7 is computed. The 'hedgehog' label is not used.",
+   "section": "play",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "A good plan for you: …b6 opens b7 for your bishop on c8, …Bb7 develops, then …Rac8 puts a rook on the half-open c-file and adds pressure on their knight on c3.",
+    "where": "ply 20",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "53": {
+   "ply": 19,
+   "verdict": "whole",
+   "note": "[v2] New lineBlocker read; computed only. True: c2 has no guard and Nb5-type moves lose it (probe #49).",
+   "section": "play",
+   "coach": {
+    "computer": "guardRemovalConcept",
+    "text": "Their knight on c3 is tied there: it stands between your queen on c7 and their pawn on c2, which can be won once it moves.",
+    "where": "plies 18-19 (computed, held not-his-idea)",
+    "saidOnSurface": "none"
+   }
+  },
+  "54": {
+   "ply": 19,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the engine's line answers …b6 with Nd2 (a5 is one of several replies within a tenth of a pawn, d16), so no try line plays the lever; no reader names a pawn lever the other side could make against the try's own pawn when ",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "55": {
+   "ply": 20,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the a5 half is said by kingSiege two plies later; \"…b5 builds a sturdy chain\" is an impression with no board check",
+   "section": "play",
+   "coach": {
+    "computer": "kingSiege",
+    "text": "…b6 takes a5 away from them: now a pawn pushed to a5 is simply taken.",
+    "where": "g22:all, g22:said, g22:saidLive",
+    "saidOnSurface": "both"
+   }
+  },
+  "56": {
+   "ply": 19,
+   "verdict": "opinion",
+   "note": "General principle about small details adding up: no computer states it.",
+   "section": "play"
+  },
+  "57": {
+   "ply": 21,
+   "verdict": "opinion",
+   "note": "No computed sentence states the principle that quiet positions are won by seeing more small details than the opponent; habitMoments says quiet positions are about plans and piece placement (p12-19) but not this. A habit/principle line on quiet boards would carry it.",
+   "section": "play"
+  },
+  "58": {
+   "ply": 21,
+   "verdict": "whole",
+   "note": "Plan sentence names bringing the light-squared (c8) bishop out because development comes first - fact and reason.",
+   "section": "play",
+   "coach": {
+    "computer": "boardPlanFacts",
+    "text": "Here's the plan: bring your light-squared bishop into the game, since development comes first. Then put a rook on the c file to hit their pawn on c2.",
+    "where": "ply 21",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "59": {
+   "ply": 21,
+   "verdict": "whole",
+   "note": "[v2] The hedgehog look is named; the clause that it usually comes from openings without e4 (a database-origin claim) is not said.",
+   "section": "play",
+   "coach": {
+    "computer": "namedStructureFormed",
+    "text": "Your pawns on a6, b6, d6 and e6 make the shape of the Hedgehog, but their c-pawn stands on c2, not c4.",
+    "where": "ply 22 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "60": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "play"
+  },
+  "61": {
+   "ply": 22,
+   "verdict": "whole",
+   "note": "[v2] The c2-not-c4 contrast is said; the computed form adds that with c4 it would be the Hedgehog and the Maróczy bind.",
+   "section": "play",
+   "coach": {
+    "computer": "namedStructureFormed",
+    "text": "Your pawns on a6, b6, d6 and e6 make the shape of the Hedgehog, but their c-pawn stands on c2, not c4.",
+    "where": "ply 22 (review said; the longer form computed)",
+    "saidOnSurface": "review"
+   }
+  },
+  "62": {
+   "ply": 22,
+   "verdict": "opinion",
+   "note": "No sentence explains how White's pawn on c2 (instead of c4) changes the position's character; would need a structure computer comparing this to the hedgehog.",
+   "section": "play"
+  },
+  "63": {
+   "ply": 24,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: \"makes White's queenside progress harder\" needs a plan-versus-plan read we do not have; the e4 pressure half is computed",
+   "section": "play",
+   "coach": {
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "You go Bb7, which takes aim along the long diagonal at their pawn on e4.",
+    "where": "g24:all, g68:all",
+    "saidOnSurface": "none"
+   }
+  },
+  "64": {
+   "ply": 22,
+   "verdict": "whole",
+   "note": "No reason expected. The judgement that their pieces keep retreating and their position grows passive carries 'White struggles for a plan'; the level evaluation is in evalWords/evalReading on the same board (It is level). Second pass: passivity is not the same as having no plan, and the level evaluation sits in a different sentence - partial, downgraded.",
+   "section": "play",
+   "coach": {
+    "computer": "boardJudgements",
+    "text": "Their pieces keep stepping back: Bf1 and Nd2. Now their bishop on c1, knight on d2 and bishop on f1 stand on the back two ranks, so their position is getting more passive.",
+    "where": "ply 23",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "65": {
+   "ply": 22,
+   "verdict": "whole",
+   "note": "Probe: …e5 hits both the queen on d4 and the bishop on f4 at once - the double hit he names, which is why Bf4 fails (engine -3.9).",
+   "section": "play",
+   "coach": {
+    "computer": "double-hit",
+    "text": "If Bf4, …e5 hits their units on d4 and f4 at once.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "66": {
+   "ply": 22,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: a multi-move retreat route chosen to dodge a fork two moves on; no route-with-fork-avoidance reader",
+   "section": "play",
+   "coach": {
+    "computer": "plan",
+    "text": "After Bg5 …Bb7: the best move is a retreat: Bh4 drops their bishop back from g5.",
+    "where": "P66, g22:all, g22:held, g22:heldLive, g23:all, g23:held",
+    "saidOnSurface": "probe"
+   }
+  },
+  "67": {
+   "ply": 23,
+   "verdict": "opinion",
+   "note": "Personal experience (he has seen Nd2 many times) - nothing computed; closest is moveOrder/planIdeas on Nd2. A frequency fact from the games database on Nd2 would be the computed equivalent.",
+   "section": "play"
+  },
+  "68": {
+   "ply": 22,
+   "verdict": "whole",
+   "note": "No reason needed. The probe on Bf4 says it hits your pawn on d6 and you have time for …e5 - Bf4 brings a piece against d6 and is met by …e5.",
+   "section": "play",
+   "coach": {
+    "computer": "no-threat",
+    "text": "If Bf4, it hits your pawn on d6 but threatens nothing serious, so you have time for …e5.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "69": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "The counterplay reader names the knight's resource: from c4 it hits d6 - the purpose he gives for Nc4.",
+   "section": "play",
+   "coach": {
+    "computer": "pictureCounterplay",
+    "text": "Their resource is the knight: from c4 it hits your pawn on d6. Nothing stops it in the best line.",
+    "where": "ply 23",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "70": {
+   "ply": 24,
+   "verdict": "whole",
+   "note": "After …Bb7, Nc4 hits b6 and d6 but threatens nothing serious, so Black has time for …Rfd8 - exactly why stopping Nc4 is unnecessary.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If Nc4, it hits your pawn on b6 and your pawn on d6 but threatens nothing serious, so you have time for …Rfd8.",
+    "where": "ply 24",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "71": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "No reason needed. The counterplay reader names the knight from c4 as the piece hitting d6 - the other minor piece he corrects himself to.",
+   "section": "play",
+   "coach": {
+    "computer": "pictureCounterplay",
+    "text": "Their resource is the knight: from c4 it hits your pawn on d6. Nothing stops it in the best line.",
+    "where": "ply 23",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "72": {
+   "ply": 23,
+   "verdict": "no-why",
+   "note": "[v2] Active play for the pawn is said; the isolated d-pawn is not found in any second-run recording (the builder's line-board sentence is not there).",
+   "section": "play",
+   "coach": {
+    "computer": "wins",
+    "text": "…d5 exd5 wins your pawn on d5 for them. The engine still rates …d5 fine: you get enough for it.",
+    "where": "probe …d5",
+    "saidOnSurface": "probe"
+   }
+  },
+  "73": {
+   "ply": 23,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the trade's reason (the c4 knight is one of the attackers of d6) would sit in readTrade, which needs an engine read of the line board after …Ne5 Nc4, not in the bench",
+   "section": "play",
+   "coach": {
+    "computer": "level-ending",
+    "text": "After …Ne5 Nc4 …Nxc4 Qxc4 …Qxc4 Bxc4 …Bb7, the queens are off and the engine has the ending about level.",
+    "where": "L:Ne5, P106, P283, P291, P374, P375",
+    "saidOnSurface": "probe"
+   }
+  },
+  "74": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "No reason needed. The probe verdict puts …d5 just a little below …Ne5 - the close call between the two.",
+   "section": "play",
+   "coach": {
+    "computer": "verdict",
+    "text": "…d5 is playable, a little below …Ne5, and they stay a little better.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "75": {
+   "ply": 24,
+   "verdict": "opinion",
+   "note": "No reason needed. Choosing …Bb7 for livelier play: breakPrep says …Bb7 readies the …d5 break that …d5 now could not afford - the play it keeps. Engine has it 0.35 below …Ne5 (planIdeas says so), still a fair choice.",
+   "section": "play",
+   "coach": {
+    "computer": "breakPrep",
+    "text": "This gets the …d5 break ready. Played now, …d5 would just drop the pawn on d5. After this move d5 is guarded, so the break works.",
+    "where": "ply 24",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "76": {
+   "ply": 23,
+   "verdict": "corrected",
+   "note": "He says White is in real danger; d18 has it level (+0.05) and the checker flags it. Our standing line on this board says both sides are solid with nothing under fire - true and about the same claim.",
+   "section": "play",
+   "coach": {
+    "computer": "standingColour",
+    "text": "Both sides are solid here: nothing is under fire.",
+    "where": "ply 23",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "77": {
+   "ply": 23,
+   "verdict": "opinion",
+   "note": "No principle that more space does not stop a side being overrun; computeMoveFundamentals only says moves grab space. A principle/habit line about space vs. activity would carry it.",
+   "section": "play"
+  },
+  "78": {
+   "ply": 24,
+   "verdict": "opinion",
+   "note": "Nothing says Black's initiative in such Sicilians arises suddenly; habitMoments calls the Moscow positional. A Sicilian-structure habit line on Black's latent counterplay would carry it.",
+   "section": "play"
+  },
+  "79": {
+   "ply": 24,
+   "verdict": "whole",
+   "note": "No reason needed. alsoGood on the next board: …Rad8 holds while leaving the d6 pawn hanging - the plan that lets White take on d6 (refuted on the Nxd6 line board by …e5).",
+   "section": "play",
+   "coach": {
+    "computer": "alsoGood",
+    "text": "…Rad8 and …d5 both hold here, and what separates them is that …d5 steps your pawn off d6, and …Rad8 leaves it hanging.",
+    "where": "ply 26",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "80": {
+   "ply": 25,
+   "verdict": "whole",
+   "note": "[v2] His reason (too passive) now computed beside \"…Ne8 is a clear step down from …Rad8\"; the square count is right on the board (only f6 free from e8).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Ne8 puts the knight on e8, a passive post: from there it can step to one square, against 4 from f6.",
+    "where": "probe …Ne8",
+    "saidOnSurface": "probe"
+   }
+  },
+  "81": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "play"
+  },
+  "82": {
+   "ply": 25,
+   "verdict": "opinion",
+   "note": "No reason needed. The probe verdict weighs …d5 a little below …Rad8 - the call against …d5 he makes; 'messy' itself is not worded.",
+   "section": "play",
+   "coach": {
+    "computer": "verdict",
+    "text": "…d5 is playable, a little below …Rad8, and they stay a little better.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "83": {
+   "ply": 25,
+   "verdict": "whole",
+   "note": "Probe on …d5: after exd5 their best plan is Bf4 then Bd6 - the c1 bishop going to f4 and on to the d6 square he says it aims at.",
+   "section": "play",
+   "coach": {
+    "computer": "plan",
+    "text": "After …d5 exd5: their plan in the best line: Bf4 develops and hits your queen on c7, after …Qc5, Qxc5 takes your queen on c5, then Bd6 hits your rook on f8 and offers the trade of bishops on c5.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "84": {
+   "ply": 26,
+   "verdict": "whole",
+   "note": "principleLine: …Rad8 lines up on the queen on d4 through d7 and d6, so when those pieces move (Nxd6 takes the pawn off) the queen is hit - the rook goes to d8 because the d-file opens onto their queen.",
+   "section": "play",
+   "coach": {
+    "computer": "principleLine",
+    "text": "Your Rad8 lines up on their queen on d4 through d7 and d6: when those pieces move, the queen is hit — a line through pieces is still a line: when they move, it opens.",
+    "where": "ply 26",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "85": {
+   "ply": 26,
+   "verdict": "whole",
+   "note": "No reason needed: the move Rad8 (the a8 rook) is named and taught on this board.",
+   "section": "play",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "You go Rad8, which lines up on their queen on d4 through d7 and d6: when those pieces move, the queen is hit.",
+    "where": "ply 26",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "86": {
+   "ply": 26,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "87": {
+   "ply": null,
+   "verdict": "whole",
+   "note": "No reason needed. On the Nxd6 line board whyNotMove names the hidden answer: Nxd6 runs into …e5 hitting the queen (engine: …e5 -2.3, nothing else close).",
+   "section": "play",
+   "coach": {
+    "computer": "whyNotMove",
+    "text": "Nxd6 runs into …e5, which hits their queen on d4, so you gain a tempo.",
+    "where": "line board 3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w - - 4 14 Nxd6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "88": {
+   "ply": null,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the read for …Nc5 holds one line, answered by Bf4 (d18 rates e5 as good); e5 is never read on the board after …Nc5, so the pawn that props the d6 knight cannot be priced or named",
+   "section": "play",
+   "coach": {
+    "computer": "verdict",
+    "text": "…Nc5 is a real mistake: the engine prefers …e5. The answer is Bf4, and the engine rates …Nc5 far worse.",
+    "where": "P88",
+    "saidOnSurface": "probe"
+   }
+  },
+  "89": {
+   "ply": null,
+   "verdict": "whole",
+   "note": "[v2] Both reasons on the line board: this one, and \"…e5 hits their queen on d4\" / \"Nxd6 runs into …e5, which hits their queen on d4, so you gain a tempo\".",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…e5 blocks their pawn on e4, so e5 can no longer kick your knight on f6.",
+    "where": "line board after Nxd6 (ids 88, 89, 302)",
+    "saidOnSurface": "line"
+   }
+  },
+  "90": {
+   "ply": 27,
+   "verdict": "whole",
+   "note": "[v2] d18 at ply 27: Be3 +0.43, Bg5 +0.28 (second best) — Bg5 is a good move, now said as about as good as the engine top, agreeing with him.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Bg5 is about as good as Be3, and the game stays about level.",
+    "where": "ply 22 review said, ply 26 learn said",
+    "saidOnSurface": "both"
+   }
+  },
+  "91": {
+   "ply": 27,
+   "verdict": "corrected",
+   "note": "[v2] True version: …h6 is a top move and White stays a little better (d18 at ply 28 board: …Nc5 +0.22, …h6 +0.42); the probe line meets it with Bxf6, not Bh4 (\"After …h6 Bxf6 …Nxf6 Qxb6 …Qb8 Re1 …Nd7…\").",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…h6 is one of the engine's top moves here, with …Nc5 just as good, and they stay a little better.",
+    "where": "probe …h6",
+    "saidOnSurface": "probe"
+   }
+  },
+  "92": {
+   "ply": 28,
+   "verdict": "whole",
+   "note": "kingSiege: …e5 hits the queen on d4 and it has to step away to e3 or d3 - the queen driven off, his reason. (d18 rates …e5 about a pawn below …Nc5, which habitMoments also says.)",
+   "section": "play",
+   "coach": {
+    "computer": "kingSiege",
+    "text": "Your …e5 hits their queen on d4, but it is no real threat: it steps away with Qe3 or Qd3 to a safe square.",
+    "where": "ply 28",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "93": {
+   "ply": 28,
+   "verdict": "whole",
+   "note": "openingStoryAt: the price of …e5 is that no pawn can cover d5 again - the hole and the concession, with why it matters (knight one move from it). The Najdorf comparison is not worded.",
+   "section": "play",
+   "coach": {
+    "computer": "openingStoryAt",
+    "text": "That's the price of …e5: no pawn of yours can cover d5 again. Their knight on c3 is one move from it. From there it would hit your bishop on e7, knight on f6 and queen on c7. Keeping that square guarded is part of this structure from here.",
+    "where": "ply 28",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "94": {
+   "ply": 27,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: a general principle (a weak square matters less when watched and hard to occupy); the checkable instance is #95's two watchers",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "95": {
+   "ply": 28,
+   "verdict": "whole",
+   "note": "[v2] Both watchers now named.",
+   "section": "play",
+   "coach": {
+    "computer": "squareReads",
+    "text": "d5 is an outpost for their knight on c3, one jump away: no pawn of yours can ever kick it, and their pawn on e4 backs it up. Your bishop on b7 and knight on f6 keep watch on d5, but a trade there brings their pawn from e4 to d5 instead.",
+    "where": "ply 28 (review and learn said)",
+    "saidOnSurface": "both"
+   }
+  },
+  "96": {
+   "ply": 28,
+   "verdict": "whole",
+   "note": "pictureLedger names the d5 hole as Black's worst weak spot (the hole is real). His point that White's grip on it decides many games but is not the whole picture is not computed.",
+   "section": "play",
+   "coach": {
+    "computer": "pictureLedger",
+    "text": "Two of your weak spots are in their reach. The worst is the hole on d5. Their weak spot you can reach is the pawn on c2.",
+    "where": "ply 28",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "97": {
+   "ply": 29,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: his line is the other take-back, …Nxf6, after which Qxb6 wins a pawn; the take-back reader prices only losses of two points or more, so a recapture that drops a pawn is never read (ours says the …Bxf6 branch: Nxd6 wins d",
+   "section": "play",
+   "coach": {
+    "computer": "wins",
+    "text": "…h6 Bxf6 …Bxf6 Nxd6 wins your pawn on d6 for them. …h6 is still about the best you have: the engine rates no other move clearly better.",
+    "where": "P97, g29:all, g29:held, g29:saidLive, g30:all, g30:held",
+    "saidOnSurface": "learn"
+   }
+  },
+  "98": {
+   "ply": 29,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: tying Qe3 to the later …h6 moment needs a cross-move link (the composer's), not a board fact",
+   "section": "play",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "They play Qe3 — it unmasks their rook on d1, which now looks straight down the d-file, bearing on your d-pawn.",
+    "where": "L:Qe3, g29:all, g29:heldLive",
+    "saidOnSurface": "line"
+   }
+  },
+  "99": {
+   "ply": null,
+   "verdict": "no-why",
+   "note": "[v2] unchanged in substance: the line shows Qxb6 taking the pawn after …Nxf6, but no sentence says b6 hangs there or why Black avoids it (builder BLOCKED: no engine read of that board). The first-run ledger line is gone.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines:route",
+    "text": "After …h6 Bxf6 …Nxf6 Qxb6 …Qb8 Re1 …Nd7, the knight is on d7, where it hits their queen on b6. Moving it also frees your bishop on e7.",
+    "where": "probe …h6 (id 91)",
+    "saidOnSurface": "probe"
+   }
+  },
+  "100": {
+   "ply": 29,
+   "verdict": "opinion",
+   "note": "Nothing says that conceding d5 sharpens the game; readCriticalMoment only says the position is sharp for White at the Qe3 moment. A structure/character computer would need to tie the d5 concession to sharper play.",
+   "section": "play"
+  },
+  "101": {
+   "ply": 29,
+   "verdict": "whole",
+   "note": "[v2] The wing count after b6 falls is said (a4, b2, c2 against a6: true).",
+   "section": "play",
+   "coach": {
+    "computer": "pictureLedger",
+    "text": "They can get at three of your weak spots. The worst is the pawn on b6, held only by the queen on c7, already hit by their knight on c4. If it falls, they have three queenside pawns against one. You can get at two of their weak spots. The worst is the pawn on e4, already hit by your bishop on b7, knight on f6 and knight on c5.",
+    "where": "ply 30 (review and learn said; learn from ply 22)",
+    "saidOnSurface": "both"
+   }
+  },
+  "102": {
+   "ply": 29,
+   "verdict": "corrected",
+   "note": "He rules out …Bc6 for Bxf6; d18 has …Bc6 +1.49, as good as the best moves (Rb8 +1.50). The probe's true verdict: …Bc6 is about as good as …Ba8.",
+   "section": "play",
+   "coach": {
+    "computer": "verdict",
+    "text": "…Bc6 is about as good as …Ba8, and they stay clearly better.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "103": {
+   "ply": 29,
+   "verdict": "whole",
+   "note": "No reason needed. Probe: …b5 is a real mistake, answered by axb5 (engine +3.9).",
+   "section": "play",
+   "coach": {
+    "computer": "verdict",
+    "text": "…b5 is a real mistake: the engine prefers …Ba8. The answer is axb5, and the engine rates …b5 far worse.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "104": {
+   "ply": 30,
+   "verdict": "corrected",
+   "note": "He sees no alternative to …Nc5; d18 prefers …Bc6 and others by ~0.4-0.5. planIdeas on this move says …Nc5 is a fair plan and the engine prefers …Rb8, about half a pawn better - true, and it shows there was an alternative.",
+   "section": "play",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "…Nc5 gets more active and centralises on c5: a fair plan. The engine prefers …Rb8, about half a pawn better.",
+    "where": "ply 30",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "105": {
+   "ply": 29,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "106": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "No reason needed. planIdeas on the Nd2 board gives …Ne5 as the best line, meeting Nc4 by …Nxc4 - the earlier way to deal with the knight he regrets missing (engine: …Ne5 best).",
+   "section": "play",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "Your plan in the best line: …Ne5 brings more force toward their king, gets more active and centralises on e5, then after Nc4, …Nxc4 takes their knight on c4.",
+    "where": "ply 23",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "107": {
+   "ply": 29,
+   "verdict": "whole",
+   "note": "[v2] White better is now said in the grade words (d18 after Qe3: White +1.4); the evalReading line was reworded.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Nc5 is playable, a little below …Rb8, and they stay clearly better.",
+    "where": "ply 29 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "108": {
+   "ply": 30,
+   "verdict": "whole",
+   "note": "secondAttacker: the c5 knight is a third attacker on e4, guarded only twice, so taking on e4 wins a pawn - loose pawn and why taking it looks good.",
+   "section": "play",
+   "coach": {
+    "computer": "secondAttacker",
+    "text": "Your knight adds a third attacker on their pawn on e4. That's three attackers, and the knight on c3 and the queen on e3 guard it. Taking on e4 now wins a pawn.",
+    "where": "ply 30",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "109": {
+   "ply": 31,
+   "verdict": "whole",
+   "note": "moveOrder on Bxf6: it comes first because b4 at once would run into …Ncxe4 - Bxf6 then b4 is their order (tryLines also gives Bxf6 …Bxf6 b4).",
+   "section": "play",
+   "coach": {
+    "computer": "moveOrder",
+    "text": "Their Bxf6 comes first for a reason — b4 straight away would have run into your …Ncxe4, and the engine rates it about 2 pawns worse.",
+    "where": "ply 31",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "110": {
+   "ply": 30,
+   "verdict": "corrected",
+   "note": "He calls his position solid; d18 has White +1.9 after Bxf6 (flag). Our true eval on this board: they are clearly better.",
+   "section": "play",
+   "coach": {
+    "computer": "evalWords",
+    "text": "They are clearly better.",
+    "where": "ply 30",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "111": {
+   "ply": 33,
+   "verdict": "whole",
+   "note": "b4 is computed as the best move that kicks the knight off c5 with tempo (evalWords: clearly the best, a5 half a pawn worse). 'Wins a pawn' only holds against …Nd7 (Nxd6); d18 shows …Nxa4 keeps material level, so our not claiming a forced pawn win is right.",
+   "section": "play",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "They play b4 — it kicks your knight off c5, gaining time.",
+    "where": "ply 33",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "112": {
+   "ply": 33,
+   "verdict": "opinion",
+   "note": "No principle that in Sicilians a worse side usually finds some trick; nothing near it on this board. A habit line tied to the record of Sicilian counterplay would carry it.",
+   "section": "play"
+  },
+  "113": {
+   "ply": 34,
+   "verdict": "whole",
+   "note": "[v2] Computed only: …Nd7 gives up d6 and is about the best (d18 Nd7 +1.80, Nxa4 +1.82); held as not-his-idea on both surfaces.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If …Nd7 Nxd6, they win your pawn on d6. …Nd7 is still about the best you have: the engine rates no other move clearly better.",
+    "where": "ply 33-34 (computed, held not-his-idea)",
+    "saidOnSurface": "none"
+   }
+  },
+  "114": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "play"
+  },
+  "115": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "play"
+  },
+  "116": {
+   "ply": 32,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the board after Bxf6 has no try read in the bench, so the two take-backs cannot be weighed there by the try computer (the b7 bishop's watch on d5 is said by squareReads, not tied to the recapture)",
+   "section": "play",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "You played Bxf6 — it takes with the bishop, not the pawn: taking with the pawn on g7 would double your pawns on the f-file.",
+    "where": "g32:all, g32:said",
+    "saidOnSurface": "review"
+   }
+  },
+  "117": {
+   "ply": 35,
+   "verdict": "whole",
+   "note": "No reason needed. evalWords: White clearly better, a pawn up (d18 +1.9).",
+   "section": "play",
+   "coach": {
+    "computer": "evalWords",
+    "text": "They are clearly better — they are a pawn up.",
+    "where": "ply 36",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "118": {
+   "ply": 25,
+   "verdict": "whole",
+   "note": "He blames letting Nc4 in. On the board before it (after …Bb7) the coach names Nc4 as their strongest try; the same row also grades …Bb7 a little below …Ne5. hasWhy false, so naming Nc4 as the move to fear is the fact. Engine agrees Nc4 is best (+0.41).",
+   "section": "play",
+   "coach": {
+    "computer": "buildOpponentIntent",
+    "text": "keep an eye on the opponent's Nc4 — that's their strongest try here.",
+    "where": "ply 24",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "119": {
+   "ply": 25,
+   "verdict": "corrected",
+   "note": "He says …e5 at once would have spared Black trouble; d18 has …e5 (+0.58) slightly worse than …Rfd8/…Rad8. The coach says exactly that about …e5 at once on the next board: it meets Qe3 and is a little worse.",
+   "section": "play",
+   "coach": {
+    "computer": "moveOrder",
+    "text": "The order matters: …Rad8 before …e5. …e5 at once would have met Qe3, and the engine rates it a little worse.",
+    "where": "ply 26",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "120": {
+   "ply": 38,
+   "verdict": "whole",
+   "note": "Same two targets and the reason: …Nb8 hits the loose a6 bishop and opens the d-file so the d8 rook hits the d6 knight. Engine: Nb8 is best.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Nb8 hits their bishop on a6, and it opens the line for your rook on d8 to hit their knight on d6.",
+    "where": "ply 38",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "121": {
+   "ply": 38,
+   "verdict": "whole",
+   "note": "hasWhy false. The coach shows that saving the bishop with Bf1 still drops the d6 knight to …Rxd6, i.e. one of the two goes; engine agrees Bf1 loses the knight (Ncb5 is the tricky counter-threat, said at ply 39).",
+   "section": "play",
+   "coach": {
+    "computer": "whyNotMove",
+    "text": "Bf1 does nothing against the threat: their knight on d6 was already hanging, and …Rxd6 takes it.",
+    "where": "ply 38",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "122": {
+   "ply": 38,
+   "verdict": "corrected",
+   "note": "[v2] d18 ply 39: Ncb5 +2.48, Bf1 +1.65, Ndb5 +1.25 — only Ncb5 keeps the full edge, but nothing turns the game; the true version is said.",
+   "section": "play",
+   "coach": {
+    "computer": "habitMoments",
+    "text": "Nb8 hits their bishop on a6, so the next move needs care: Ncb5 holds, while Bf1 gives up about a pawn.",
+    "where": "ply 38 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "123": {
+   "ply": 38,
+   "verdict": "opinion",
+   "note": "No computed sentence compares the Sicilian with a quiet opening like the QGD as always holding a trick. Worse, habitMoments calls this Moscow Sicilian a positional opening won by structure more than early tactics, the opposite flavour. Would need an opening-character computer that says how tactical an opening family stays into the middlegame.",
+   "section": "play"
+  },
+  "124": {
+   "ply": 38,
+   "verdict": "whole",
+   "note": "[v2] His line now refutes Qd3 (with \"Qd3 is a real mistake: the engine prefers Ncb5… far worse\").",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If Qd3 …Nxa6, taking back with Qxa6 drops their knight on d6 to …Rxd6.",
+    "where": "probe Qd3",
+    "saidOnSurface": "probe"
+   }
+  },
+  "125": {
+   "ply": 39,
+   "verdict": "whole",
+   "note": "hasWhy false. Ncb5 keeps the bishop alive by a bigger counter-threat on the queen; the coach says White left the a6 bishop and hit the queen instead. Engine: Ncb5 best.",
+   "section": "play",
+   "coach": {
+    "computer": "counterThreat",
+    "text": "They left their bishop on a6 and hit your queen on c7 instead — the bigger threat comes first. Answer a threat with a threat to something worth more. Nxa6 wins a bishop, but Nxc7 costs you your queen.",
+    "where": "ply 39",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "126": {
+   "ply": 39,
+   "verdict": "missing",
+   "note": "[v2] The shut-square reason is rendered only for the try Ndb5 (true there: d18 Ndb5 …Qc6 … …Nxa6). For the game move Ncb5 nothing says the knight now blocks the bishop's b5 route (the first-run \"after Ncb5 trapped\" line is gone, rightly — Bc8 escapes).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After Ndb5, their bishop on a6 is trapped: it has no safe square, and …Nxa6 wins it. Their knight on b5 now stands where the bishop could have gone.",
+    "where": "ply 38-39 (computed for Ndb5, held)",
+    "saidOnSurface": "none"
+   }
+  },
+  "127": {
+   "ply": 39,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: one good queen square is said (computed too: \"Qc6 holds, while Qd7 gives up about two pawns\"); that a queen move to the left lets the bishop out is not.",
+   "section": "play",
+   "coach": {
+    "computer": "evalWords",
+    "text": "…Qc6 is clearly the best move here. The next best, …Qxc2, gives up about half a pawn.",
+    "where": "ply 40 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "128": {
+   "ply": 38,
+   "verdict": "corrected",
+   "note": "His example square is wrong: after …Qb7 the queen simply hangs to Bxb7 (d18 +7.5; Qxb6 would be a blunder). The coach says the true thing about …Qb7 on that board.",
+   "section": "play",
+   "coach": {
+    "computer": "whyNotMove",
+    "text": "…Qb7 leaves your queen on b7 to be taken: Bxb7 wins it.",
+    "where": "line board bn1r1rk1/2q2ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 2 20 Qb7",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "129": {
+   "ply": 38,
+   "verdict": "whole",
+   "note": "[v2] …Qxc2 named as the other try with its price (d18: …Qc6 +2.40, …Qxc2 +2.93).",
+   "section": "play",
+   "coach": {
+    "computer": "evalWords",
+    "text": "…Qc6 is clearly the best move here. The next best, …Qxc2, gives up about half a pawn.",
+    "where": "ply 40 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "130": {
+   "ply": 39,
+   "verdict": "opinion",
+   "note": "hasWhy false. Engine agrees Black is in serious trouble; the coach says this is dangerous for Black, only one move holds.",
+   "section": "play",
+   "coach": {
+    "computer": "readCriticalMoment",
+    "text": "In practice this is dangerous for you: only Qc6 holds, and a 400 player misses Qc6 about 74% of the time. The natural Qxc2 gives up about a pawn.",
+    "where": "ply 40",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "131": {
+   "ply": 38,
+   "verdict": "whole",
+   "note": "[v2] Same idea, shorter line (the line now plays Rdc1 at once; d18 line …Qxc2 Rdc1 …Qb2).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After …Qxc2 Rdc1, your queen on c2 is nearly trapped: only b2 is open.",
+    "where": "ply 39 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "132": {
+   "ply": 38,
+   "verdict": "whole",
+   "note": "[v2] Grade reworded by the deep read (d18 gap ~0.55); with the queen-trap line beside it (#131) the checkable half holds; the risk/reward half is opinion.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Qxc2 is playable, a little below …Qc6, and they stay clearly better.",
+    "where": "ply 39 (review said) + probe",
+    "saidOnSurface": "review"
+   }
+  },
+  "133": {
+   "ply": 40,
+   "verdict": "whole",
+   "note": "[v2] …Qc6 the move after Ncb5 (d18 top, +2.40; …Qd7 +3.95, …Nxa6 +5.71).",
+   "section": "play",
+   "coach": {
+    "computer": "evalWords",
+    "text": "…Qc6 is clearly the best move here. The next best, …Qxc2, gives up about half a pawn.",
+    "where": "ply 40 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "134": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "play"
+  },
+  "135": {
+   "ply": 41,
+   "verdict": "whole",
+   "note": "Same fact and reason: …Be7 goes after the d6 knight, which is the only guard of the c8 bishop.",
+   "section": "play",
+   "coach": {
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "You play Be7 — it goes after their knight on d6, the only guard of their bishop on c8.",
+    "where": "ply 42",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "136": {
+   "ply": 41,
+   "verdict": "whole",
+   "note": "Engine: …Rxc8 at once is worse (+3.62 vs +2.7). The coach gives his reason, the other knight answers: …Rxc8 meets Na7, hitting the c8 rook (and the c6 queen), so …Be7 must come first. The rook-for-two-pieces count is implied by the trade, not said.",
+   "section": "play",
+   "coach": {
+    "computer": "moveOrder",
+    "text": "The order matters: …Be7 before …Rxc8. …Rxc8 at once would have met Na7, which hits your rook on c8 and your queen on c6 at once.",
+    "where": "ply 42",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "137": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "play"
+  },
+  "138": {
+   "ply": 43,
+   "verdict": "whole",
+   "note": "Nf5 attacks the e7 bishop, said on the move; the coach had already predicted it one move earlier (If …Be7, Nf5 answers it), matching his as-expected.",
+   "section": "play",
+   "coach": {
+    "computer": "moveJob",
+    "text": "They go Nf5, which attacks your bishop on e7.",
+    "where": "ply 43",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "139": {
+   "ply": 43,
+   "verdict": "missing",
+   "note": "[v2] His repetition idea is false (no line repeats), but the probe's stated correction is itself false: d18/d22 prefer …Qf6 (+2.69/+3.09) to …Bf6 (+3.34/+3.86). No true sentence states the correction.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Bf6 is the engine's own choice here, and they stay clearly better.",
+    "where": "probe …Bf6",
+    "saidOnSurface": "probe"
+   }
+  },
+  "140": {
+   "ply": 43,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the instance is computed (entryGuard, lineBlocker); the general habit needs a habit fact attached to those readers",
+   "section": "play",
+   "coach": {
+    "computer": "guardRemovalConcept",
+    "text": "Their knight on b5 is all that keeps your queen off c7: once it moves, …Qc7 hits their bishop on c8.",
+    "where": "g43:all, g43:held, g43:saidLive, g44:all, g44:held, g44:saidLive",
+    "saidOnSurface": "learn"
+   }
+  },
+  "141": {
+   "ply": 44,
+   "verdict": "whole",
+   "note": "Same fact and reason: the e7 bishop is all that keeps their queen off g5; once it moves, Qg5 comes. Said one ply earlier with the same pieces in place (still true on this board).",
+   "section": "play",
+   "coach": {
+    "computer": "guardRemovalConcept",
+    "text": "Your bishop on e7 is all that keeps their queen off g5: if it moves, Qg5 hits your pawn on e5.",
+    "where": "ply 42",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "142": {
+   "ply": 44,
+   "verdict": "whole",
+   "note": "Qg5 hits the d8 rook and g7 at once, and the line continues (…Qf6 guards both): his double attack and his the-line-goes-on.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If Rxd8 …Rxd8, Qg5 hits your units on d8 and g7 at once. …Qf6 guards both.",
+    "where": "ply 44",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "143": {
+   "ply": 44,
+   "verdict": "whole",
+   "note": "Engine agrees …Bxb4 is objectively worse (d18 Bxb4 +4.0 vs +2.5). The coach says White is winning on the engine count but in practice only Nbd6 keeps it and a low-rated player misses it most of the time: the hard-to-find refutation. (Row 44 also wrongly calls …Bxb4 sound; see _false.)",
+   "section": "play",
+   "coach": {
+    "computer": "readCriticalMoment",
+    "text": "On the engine's count they are winning, but in practice it is far from simple: only Nbd6 keeps the win, and a 400 player misses Nbd6 about 74% of the time. The natural Rxd8 gives up about two pawns.",
+    "where": "ply 45",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "144": {
+   "ply": 40,
+   "verdict": "corrected",
+   "note": "Flag: Na7 is no draw by d18 (+2.63, same as Bc8). The coach says Na7 is about as good as Bc8 and White stays clearly better.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Na7 is about as good as Bc8, and they stay clearly better.",
+    "where": "ply 41",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "145": {
+   "ply": 43,
+   "verdict": "needs-correction",
+   "note": "[v2] unchanged: …Qxc2 still not graded on this board; he calls a d18 blunder (+6.38) the other choice; builder BLOCKED: the try read after …Qxc2 Nxe7+ Kh8 Bg4 runs …Qxe4 Qxe4 (a shallow wide read giving the queen) and ends in captures, so the line has no quiet end and no 'wins' is read; a refutation needs a deeper read of …Qxc2 on this bo",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "146": {
+   "ply": 45,
+   "verdict": "whole",
+   "note": "hasWhy false. The coach says the c8 bishop has no guard and is attacked after Qg3 (and adds that it is poisoned: Rxc8 allows Qxg7 mate).",
+   "section": "play",
+   "coach": {
+    "computer": "situationLesson",
+    "text": "Nothing guards their bishop on c8, and it is attacked: loose pieces drop off.",
+    "where": "ply 45",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "147": {
+   "ply": 45,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: the h6 hole is computed; the Qxe5 tactics and the exposed king are not said.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…g6 gives up h6 for good: no pawn of yours can ever cover it again, and their knight on f5 can land there.",
+    "where": "ply 45 (computed, held)",
+    "saidOnSurface": "none"
+   }
+  },
+  "148": {
+   "ply": 45,
+   "verdict": "whole",
+   "note": "Qg3 with its one threat, mate on g7, is said on the move (and the coach adds it is a blunder: Nbd6 held). He calls it the quieter move; the coach also notes it hits e5.",
+   "section": "play",
+   "coach": {
+    "computer": "moveAspects",
+    "text": "They go Qg3, which threatens Qxg7# — delivers checkmate.",
+    "where": "ply 45",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "149": {
+   "ply": 46,
+   "verdict": "no-why",
+   "note": "[v2] The trade offer is computed; his reason (a trade suits the side a piece up) is still not (builder BLOCKED). The false …fxg6 sentence is gone.",
+   "section": "play",
+   "coach": {
+    "computer": "moveJob",
+    "text": "You play Qg6 — it challenges their queen on g3, offering to trade queens.",
+    "where": "ply 46 (computed, held same-idea)",
+    "saidOnSurface": "none"
+   }
+  },
+  "150": {
+   "ply": 46,
+   "verdict": "corrected",
+   "note": "He sees no good answer for White after …Qg6; d18 has Qg6 about -0.47 with Qb3 for White, near level. The coach names Qb3 as the engine answer with the game about level.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Qb3 is the engine's own choice here, and the game stays about level.",
+    "where": "ply 46",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "151": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "play"
+  },
+  "152": {
+   "ply": 47,
+   "verdict": "whole",
+   "note": "c3 hits the b4 bishop, and the coach says it just drops back to c5, aimed at the king: a one-move threat.",
+   "section": "play",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "Their c3 hits your bishop on b4, but it can drop back to c5, aimed at their king on g1.",
+    "where": "ply 47",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "153": {
+   "ply": 48,
+   "verdict": "whole",
+   "note": "[v2] Beside \"…Qxg3 is playable, a little below …Bc5, and the game stays about level.\" d18: …Bc5 -0.54, …Qxg3 0.00.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After …Qxg3 Nxg3 …Rxd1+ Rxd1, every capture has been answered, and they are still a pawn up, exactly as before. …Qxg3 wins nothing back.",
+    "where": "ply 47 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "154": {
+   "ply": 47,
+   "verdict": "whole",
+   "note": "After …Qxg3 Nxg3 the knight has left f5, and the coach shows the c8 bishop coming back with Bg4: the recapture and the bishop way home, in the played line.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After …Qxg3 Nxg3 …Rxd1+ Rxd1 …Bc5: the best move is a retreat: Bg4 drops their bishop back from c8.",
+    "where": "ply 47",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "155": {
+   "ply": 49,
+   "verdict": "whole",
+   "note": "If Qxg6, …hxg6 recaptures with a hit on the f5 knight, said word for word in substance; the later line shows the trade winning two pieces for a rook (engine: no clean piece win, Qxg6 -0.28).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If Qxg6, …hxg6 takes back and hits their knight on f5 as it does.",
+    "where": "ply 48",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "156": {
+   "ply": 49,
+   "verdict": "whole",
+   "note": "[v2] Qxg6 is the engine move (d18 after …Bc5, Black -0.54); the review also says only Qxg6 keeps their score.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Qxg6 is the engine's own choice here, and you stay a little better.",
+    "where": "ply 48 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "157": {
+   "ply": 51,
+   "verdict": "whole",
+   "note": "hasWhy false. Same count: …Rxc8 gives up the rook and the trades win bishop and knight, two pieces for a rook.",
+   "section": "play",
+   "coach": {
+    "computer": "lineTactics",
+    "text": "…Rxc8 gives up the rook, and the trades that follow win the bishop and the knight for it: two pieces for a rook.",
+    "where": "ply 51",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "158": {
+   "ply": 50,
+   "verdict": "whole",
+   "note": "hasWhy false. The coach shows White losing a minor in the exchange (two pieces for the rook) and, a move later, frames the conversion task. Engine: Black slightly better (-0.46), so converting is fair as a direction.",
+   "section": "play",
+   "coach": {
+    "computer": "moveAspects",
+    "text": "You go Rxc8, which wins a bishop and a knight for a rook back — if Nxc8, …Rxc8.",
+    "where": "ply 52",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "159": {
+   "ply": 52,
+   "verdict": "whole",
+   "note": "hasWhy false. The exact sequence: …Rxc8, and if Nxc8, …Rxc8. Engine: …Rxc8 is about equal-best with …Bxd6.",
+   "section": "play",
+   "coach": {
+    "computer": "moveAspects",
+    "text": "You go Rxc8, which wins a bishop and a knight for a rook back — if Nxc8, …Rxc8.",
+    "where": "ply 52",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "160": {
+   "ply": 54,
+   "verdict": "whole",
+   "note": "Same principle and reason: with two pieces against a rook, keep the other pair of rooks on, because the rook holds the minors together.",
+   "section": "play",
+   "coach": {
+    "computer": "structureRules",
+    "text": "With two pieces against a rook, keep the other pair of rooks on: your rook holds your minor pieces together and meets their rook when it swings from side to side.",
+    "where": "ply 54",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "161": {
+   "ply": 51,
+   "verdict": "whole",
+   "note": "[v2] The b6 loss is now named in the line, beside the engine preferring …Rxc8.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If …Rxd6 Nxd6 …Bxd6 Rxd6 …Rxc8 Rxb6 …Bxe4, they take your pawn on b6 and you win back their pawn on e4. Even so, the engine prefers …Rxc8.",
+    "where": "probe …Rxd6",
+    "saidOnSurface": "probe"
+   }
+  },
+  "162": {
+   "ply": 54,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: \"could not be stopped\" needs every-defence-fails over White's options (a forcing-line verdict)",
+   "section": "play",
+   "coach": {
+    "computer": "evalWords",
+    "text": "The endgame is level.",
+    "where": "L:Bc6, L:Nd6, g54:all, g54:held, g54:heldLive",
+    "saidOnSurface": "line"
+   }
+  },
+  "163": {
+   "ply": 58,
+   "verdict": "whole",
+   "note": "[v2] New entry-square read; said in Review (not found in Learn's said list).",
+   "section": "play",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "You went for Ke7, which guards d7 and d8, the squares where their rooks would come in down the open d-file.",
+    "where": "ply 58 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "164": {
+   "ply": 58,
+   "verdict": "whole",
+   "note": "Principle, hasWhy false: the coach states which weakness to aim at (c3) and where the pieces belong to win it (blockade on c4, rook on the file, trade its guard), and separately that every piece must be active. Close to his improve-belong-target questions.",
+   "section": "play",
+   "coach": {
+    "computer": "boardPlanFacts",
+    "text": "The plan from here is to win their weak pawn on c3. Here's how: plant your bishop on c4, in front of it, so it can never advance. Then put your rook on its file and trade off the piece that guards it. Count it: you don't hit it yet and they guard it once — bring attackers until yours outnumber the guards.",
+    "where": "ply 58",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "165": {
+   "ply": 59,
+   "verdict": "whole",
+   "note": "hasWhy false. The coach targets e4 in the plan: break with …f5 to hit their pawn on e4.",
+   "section": "play",
+   "coach": {
+    "computer": "boardPlanFacts",
+    "text": "The plan from here: break with f5 to hit their pawn on e4. Then put a rook on the a or h file to hit their pawns on a4 and h3. And bring your knight to a5, an outpost no pawn can chase it from, and the b-pawn backs it up.",
+    "where": "ply 59",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "166": {
+   "ply": 59,
+   "verdict": "whole",
+   "note": "hasWhy false. If White commits with f3, the coach says e3 becomes a dark-square hole for the c5 bishop; after f3 it names e3 and g3 as dark holes.",
+   "section": "play",
+   "coach": {
+    "computer": "whyNotMove",
+    "text": "f3 gives up the e3 square for good: no pawn of theirs can cover it again, and your bishop on c5 can get there. The engine prefers a5.",
+    "where": "ply 59",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "167": {
+   "ply": 59,
+   "verdict": "whole",
+   "note": "hasWhy false. The coach names c3 as the weak pawn to win (and a4 as the worst weak spot in the ledger on the same board).",
+   "section": "play",
+   "coach": {
+    "computer": "boardPlanFacts",
+    "text": "The plan from here is to win their weak pawn on c3. Here's how: plant your bishop on c4, in front of it, so it can never advance. Then put your rook on its file and trade off the piece that guards it. Count it: you don't hit it yet and they guard it once — bring attackers until yours outnumber the guards.",
+    "where": "ply 59",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "168": {
+   "ply": 60,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: the route is computed, the mating-net purpose is not.",
+   "section": "play",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "…Nd7 develops, then …Nf6 gets more active: as good as the engine's …Nc6.",
+    "where": "ply 60 (computed)",
+    "saidOnSurface": "none"
+   }
+  },
+  "169": {
+   "ply": 62,
+   "verdict": "corrected",
+   "note": "By d18 …Nf6 is not hard to meet: it is about 0.4 below the best (-2.57 vs -2.96). The coach says …Nf6 hits e4 but threatens nothing serious, so White has time for Ra1.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If …Nf6, it hits their pawn on e4 but threatens nothing serious, so they have time for Ra1. Their pawn on e4 is guarded twice and hit twice, so it can be left where it is.",
+    "where": "ply 62",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "170": {
+   "ply": 61,
+   "verdict": "corrected",
+   "note": "…Nf8 and …Ne6 is not an equal way: d18 has …Nf8 over a pawn worse (-1.73 vs -2.94). The probe says …Nf8 is a clear step down from …Bb7.",
+   "section": "play",
+   "coach": {
+    "computer": "tryProbe:verdict",
+    "text": "…Nf8 is a clear step down from …Bb7, and you stay clearly better.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "171": {
+   "ply": 62,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: d18 has Ra1 best and the d-file open with Rd1 on it; \"rooks out of play\" is not borne out by a board read (one king square e1 is taken by the rook, which alone is no teaching)",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "172": {
+   "ply": 63,
+   "verdict": "whole",
+   "note": "hasWhy false. The coach says g4 loosens the king cover for good, leaving f4 and h4 unguarded.",
+   "section": "play",
+   "coach": {
+    "computer": "moveAspects",
+    "text": "Their g4 loosens their own king's cover, and a pawn never moves back: f4 and h4 are left with no pawn to guard them.",
+    "where": "ply 63",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "173": {
+   "ply": 62,
+   "verdict": "opinion",
+   "note": "Nothing on this board weighs the many knight routes against playing to win. The coach lists routes on other boards and says on boards 60/64 that a winning plan is needed, but not here, and not tied to choosing the ambitious route.",
+   "section": "play"
+  },
+  "174": {
+   "ply": 63,
+   "verdict": "no-why",
+   "note": "[v2] The Kg2-guards-h3 sentence is gone; at the …Rh8 board (ply 64) nothing reads …Rh8 (d16 Rh8 -2.53, Bb7 -2.88). Only that h3 is not won at once is said, a move earlier and without the king reason.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If g4, their pawn on h3 has no pawn left to guard it, but nothing wins it at once: …Bb7 comes instead.",
+    "where": "ply 62 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "175": {
+   "ply": 63,
+   "verdict": "whole",
+   "note": "hasWhy true: g4 leaves f4 with no pawn to guard it, a lasting hole, because a pawn never moves back.",
+   "section": "play",
+   "coach": {
+    "computer": "moveAspects",
+    "text": "Their g4 loosens their own king's cover, and a pawn never moves back: f4 and h4 are left with no pawn to guard them.",
+    "where": "ply 63",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "176": {
+   "ply": 63,
+   "verdict": "whole",
+   "note": "Same idea and reason: no pawn can cover f4 again, the knight is two moves away, and from f4 it hits h3.",
+   "section": "play",
+   "coach": {
+    "computer": "openingStoryAt",
+    "text": "g4 has a cost for them: no pawn of theirs can cover f4 again. Your knight is two moves from it. From there it would hit their pawn on h3.",
+    "where": "ply 63",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "177": {
+   "ply": 63,
+   "verdict": "whole",
+   "note": "[v2] Fixing g4 is said. The probe verdict beside it (\"…g5 is a viable alternative to …Bb7: a little less\") understates the d18 gap (see _false).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…g5 blocks their pawn on g4, so g5 can no longer kick your knight on f6.",
+    "where": "probe …g5",
+    "saidOnSurface": "probe"
+   }
+  },
+  "178": {
+   "ply": 63,
+   "verdict": "whole",
+   "note": "[v2] What …g5 does (the tempo it saves: g4-g5 can no longer kick the f6 knight) is now said; its grade beside it is understated (see _false).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…g5 blocks their pawn on g4, so g5 can no longer kick your knight on f6.",
+    "where": "probe …g5",
+    "saidOnSurface": "probe"
+   }
+  },
+  "179": {
+   "ply": 63,
+   "verdict": "whole",
+   "note": "…g5 is weighed as a candidate here: the probe plays it out on this board. No reason was given by him, so the fact is enough.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines(probe)",
+    "text": "After …g5 Ra1: your plan in the best line: …Bb7 heads for a6, …Ba6 hits their knight on b5, then …Ra8 puts a rook on the half-open a-file.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "180": {
+   "ply": 63,
+   "verdict": "whole",
+   "note": "…Nh7 is weighed as a candidate on this board (probe line after …Nh7). Fact only.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines(probe)",
+    "text": "After …Nh7 Re2: With the queens off, the plan is activity: Kg2 brings their king toward the centre and Red2 puts a rook on the open d-file.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "181": {
+   "ply": 64,
+   "verdict": "whole",
+   "note": "[v2] The knight route through f8 to e6 is said after …Nd7 (the plain \"…Nf8 and then …Ne6\" is computed, held not-his-idea).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After …Rh8 Nc7 …Bc6 Nd5+ …Bxd5 Rxd5 …Nf8: …Ne6 and then …Nf4, the route for your knight.",
+    "where": "ply 65 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "182": {
+   "ply": 64,
+   "verdict": "opinion",
+   "note": "No sentence states the principle that a central route keeps the knight flexible for whatever job comes. squareReads gives …Nd7's defensive job (guards b6, e5) only. A route computer (pieceRoute) comparing the d7 route with the h7 route, by the squares each keeps in reach, would carry it.",
+   "section": "play"
+  },
+  "183": {
+   "ply": 63,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: the h-file use is said; keeping it open / the knight being needed there is not (builder BLOCKED).",
+   "section": "play",
+   "coach": {
+    "computer": "boardPlanFacts",
+    "text": "The plan: put a rook on the a or h file to hit their pawns on a4 and h3.",
+    "where": "plies 64-65 (learn said; review at 65)",
+    "saidOnSurface": "both"
+   }
+  },
+  "184": {
+   "ply": 67,
+   "verdict": "whole",
+   "note": "[v2] His reason is said. The probe verdict beside it, \"…Ne6 is a viable alternative to …g5: a little less\", is false (d18/d22 …Ne6 -1.2/-1.3 vs best -2.8; see _false).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Ne6 takes your knight off the guard of d7: Rd7+ comes in there with check, a move that loses material while the knight still guards d7.",
+    "where": "probe …Ne6",
+    "saidOnSurface": "probe"
+   }
+  },
+  "185": {
+   "ply": 67,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: practical habits / mindset cues (stop and think, reset goals, stay flexible, do not fixate) with no board check of their own",
+   "section": "play",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "186": {
+   "ply": null,
+   "verdict": "whole",
+   "note": "On the board after …Ne6 Rd7+, …Kf6 is weighed as the escape and set aside with a concrete reason (Nd6 hits c8), and …Kf8 is preferred: matches 'possible but messy, not needed'. d18: Kf8 -1.34, Kf6 -0.78.",
+   "section": "play",
+   "coach": {
+    "computer": "whyNotMove",
+    "text": "After …Kf6, their knight on b5 can come to d6, where it would hit your rook on c8. The engine prefers …Kf8.",
+    "where": "line board b1r5/4kpp1/1p2n1p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w - - 5 35 Rd7+",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "187": {
+   "ply": 67,
+   "verdict": "whole",
+   "note": "[v2] Reordered; d18: Bb7 -2.87, g5 -2.35, Rb8 -2.21 — all clearly ahead.",
+   "section": "play",
+   "coach": {
+    "computer": "choiceWeight",
+    "text": "There are many good moves in this position: Bb7, g5, Rb8 and Bc6 all keep you clearly ahead.",
+    "where": "ply 67-68 (learn said)",
+    "saidOnSurface": "learn"
+   }
+  },
+  "188": {
+   "ply": 67,
+   "verdict": "whole",
+   "note": "[v2] Probe: \"…g5 is one of the engine's top moves here, with …Rb8 just as good, and you stay clearly better.\" d18 g5 second (-2.35).",
+   "section": "play",
+   "coach": {
+    "computer": "choiceWeight",
+    "text": "There are many good moves in this position: Bb7, g5, Rb8 and Bc6 all keep you clearly ahead.",
+    "where": "ply 67-68 (learn said) + probe",
+    "saidOnSurface": "learn"
+   }
+  },
+  "189": {
+   "ply": 67,
+   "verdict": "whole",
+   "note": "[v2] Na7 and the trade on c6 that …Bc6 allows are said; Black stays clearly ahead (choiceWeight lists …Bc6 among moves keeping you clearly ahead; d18 …Bc6 -2.35).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After …Bc6 Na7: your plan in the best line: …Rc7 hits their knight on a7, then after Nxc6+, …Rxc6 takes their knight on c6 and lifts the rook.",
+    "where": "ply 67 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "190": {
+   "ply": 68,
+   "verdict": "whole",
+   "note": "He settles on …Bb7; the move and its job are said. Fact only.",
+   "section": "play",
+   "coach": {
+    "computer": "moveJob",
+    "text": "You go Bb7, which brings your bishop out.",
+    "where": "ply 68",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "191": {
+   "ply": 67,
+   "verdict": "whole",
+   "note": "The knight on f8 guarding d7 is the reason Rd7+ fails: …Nxd7 takes the rook.",
+   "section": "play",
+   "coach": {
+    "computer": "whyNotMove",
+    "text": "Rd7+ is a check at the king, yet …Nxd7 simply removes the rook. The engine prefers h4.",
+    "where": "ply 68",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "192": {
+   "ply": 68,
+   "verdict": "whole",
+   "note": "…Bb7 clears the way for the rook to a8 against the a4 pawn, with the reason.",
+   "section": "play",
+   "coach": {
+    "computer": "deepFact",
+    "text": "You go Bb7, making room for your rook on a8, where it hits their pawn on a4.",
+    "where": "ply 68",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "193": {
+   "ply": 69,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: habit over the computed weakness count; needs a habit fact",
+   "section": "play",
+   "coach": {
+    "computer": "pictureLedger",
+    "text": "On your side of the ledger: the rook on c8, on a file free of its own pawns. They can get at four of your weak spots. The worst is the doubled pawn on g7. On their side: the knight on b5, on an outpost no pawn can kick, the rook on d1, on a file free of its own pawns and the rook on d3, on a file free of its own pawns. You can get at nine of their weak spots. The worst is the pawn on h3.",
+    "where": "g69:all, g69:held, g69:heldLive",
+    "saidOnSurface": "none"
+   }
+  },
+  "194": {
+   "ply": 70,
+   "verdict": "no-why",
+   "note": "[v2] unchanged in substance: …Ra8 strong is said, and \"If …Ra8, Nc7 hits your rook on a8\"; that Nc7 achieves nothing is not said (the habitMoments line is gone).",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Ra8 is the engine's own choice here, and you stay winning.",
+    "where": "ply 69 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "195": {
+   "ply": 70,
+   "verdict": "whole",
+   "note": "The idea is the a4 pawn, which is loose.",
+   "section": "play",
+   "coach": {
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "You go Ra8, which hits their pawn on a4, and nothing guards it.",
+    "where": "ply 70",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "196": {
+   "ply": 69,
+   "verdict": "whole",
+   "note": "[v2] Same reading, now \"winning\"; held on both surfaces, so computed only.",
+   "section": "play",
+   "coach": {
+    "computer": "evalReading",
+    "text": "You're winning — their isolated pawn on a4 is attacked once and nothing guards it, you win a pawn in the best line.",
+    "where": "ply 70 (computed, held not-his-idea)",
+    "saidOnSurface": "none"
+   }
+  },
+  "197": {
+   "ply": 71,
+   "verdict": "whole",
+   "note": "Nd6 as a one-move hit on the loose b7 bishop is computed and weighed (the bishop steps away). His 'good try' is generous: d18 has Nc7/h4 ahead of Nd6 by about half a pawn, and habitMoments says so.",
+   "section": "play",
+   "coach": {
+    "computer": "kingSiege",
+    "text": "Their Nd6 hits your bishop on b7, but it is no real threat: the bishop steps away with …Bc8, …Bc6 or …Ba6, safe there, and nothing else is left loose.",
+    "where": "ply 71",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "198": {
+   "ply": 72,
+   "verdict": "no-why",
+   "note": "[v2] unchanged in substance: …Bc6 as the best move is said (d18 …Bc6 -3.32); not taking the knight (…Bxd6 -0.88) is not said on this board. The habitMoments line is gone.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Bc6 is the engine's own choice here, and you stay winning.",
+    "where": "ply 71 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "199": {
+   "ply": 72,
+   "verdict": "whole",
+   "note": "[v2] New entry-square read; computed only.",
+   "section": "play",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "You went for Bc6, which guards d7, the square where their rooks would come in down the open d-file.",
+    "where": "ply 72 (computed, held not-his-idea) and line board Bc6",
+    "saidOnSurface": "none"
+   }
+  },
+  "200": {
+   "ply": 74,
+   "verdict": "whole",
+   "note": "…Ne6 heading for f4, with the reason (an outpost no pawn can kick); kingSiege adds the pressure on their king.",
+   "section": "play",
+   "coach": {
+    "computer": "squareReads",
+    "text": "Your knight on e6 can jump to f4, an outpost: your pawn on e5 backs it up, and no pawn of theirs can ever kick it. Nothing of theirs covers f4 yet.",
+    "where": "ply 74",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "201": {
+   "ply": 73,
+   "verdict": "whole",
+   "note": "Exactly his count: attacked twice, guarded once, so the d6 knight falls; tryLines adds '…Bxd6 wins their knight'.",
+   "section": "play",
+   "coach": {
+    "computer": "attackerDefenderCount",
+    "text": "Count the attackers and defenders on their knight on d6: two attack it and only one guards it — more attackers than defenders, so it falls.",
+    "where": "ply 73",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "202": {
+   "ply": 73,
+   "verdict": "whole",
+   "note": "[v2] Rxb6 hitting the c6 bishop and the cover are said.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If …Bxd6 Rxb6, the capture on b6 also hits your bishop on c6, and …Rc8 covers it.",
+    "where": "ply 73 (review said) + probe",
+    "saidOnSurface": "review"
+   }
+  },
+  "203": {
+   "ply": 74,
+   "verdict": "corrected",
+   "note": "He wants the knight move first; d18 has …Bxd6 and …Ne6 level (map: Ne6 -5.53/-5.15, Bxd6 -5.52/-5.38), so the order does not matter. Our true sentence says both keep the win. Note: the moveOrder sentence 'Ne6 before Bxd6… pawn would drop' is false (see _false).",
+   "section": "play",
+   "coach": {
+    "computer": "alsoGood",
+    "text": "…Ne6 or …Bxd6 — both keep the win, so take your pick.",
+    "where": "ply 74",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "204": {
+   "ply": 74,
+   "verdict": "whole",
+   "note": "The knight fork threat from f4 (king and rook) is computed, said as the reason for their Kg3.",
+   "section": "play",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "They go Kg3, which covers f4, where your knight would fork their king and rook.",
+    "where": "ply 75",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "205": {
+   "ply": 75,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: the kingside swing is said; that the d6 knight is going nowhere, so mate can come first, is not.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After …f5 Nc4: In the best line, …Nf4 swings your knight to the kingside, toward their king.",
+    "where": "ply 75 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "206": {
+   "ply": 76,
+   "verdict": "whole",
+   "note": "…Nf4 first costs nothing that matters: both keep the win (d18 …Bxd6 is ~0.9 better, still winning either way).",
+   "section": "play",
+   "coach": {
+    "computer": "alsoGood",
+    "text": "…Nf4 or …Bxd6 — both keep the win, so take your pick.",
+    "where": "ply 76",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "207": {
+   "ply": 76,
+   "verdict": "whole",
+   "note": "A mating net around the g3 king is computed (…Rh8 threatening …Rxh3#); kingSiege adds the pieces bearing on the king.",
+   "section": "play",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Rh8 sets up a mate: …Rxh3#. h4 is the answer that stops it.",
+    "where": "ply 77",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "208": {
+   "ply": 77,
+   "verdict": "whole",
+   "note": "An easy win.",
+   "section": "play",
+   "coach": {
+    "computer": "engineJudgements",
+    "text": "Everything is under control for you: it is winning, and no queen is left on the other side to cause trouble.",
+    "where": "ply 77",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "209": {
+   "ply": 77,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: reworded list; the stay-flexible habit as he means it is not said.",
+   "section": "play",
+   "coach": {
+    "computer": "habitMoments",
+    "text": "You are well ahead, and Bxa4, Ne2+, Bxd6, Rh8 and f6 all keep it: pick the safest, simplest one rather than calculating the sharpest.",
+    "where": "ply 78 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "210": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "play"
+  },
+  "211": {
+   "ply": 77,
+   "verdict": "opinion",
+   "note": "No sentence states that you never know what job a piece will have to do (keep pieces flexible). Same gap as 182.",
+   "section": "play"
+  },
+  "212": {
+   "ply": 78,
+   "verdict": "whole",
+   "note": "…Ne2+ and …Nxc3 is computed with the fork, but not his reason: it is easy to overlook when fixed on mate. A habit line pairing the mate idea with the material shot would carry it.",
+   "section": "play",
+   "coach": {
+    "computer": "lineTactics",
+    "text": "After …Ne2+ Kh2, …Nxc3 forks their rook on b1, their rook on d1 and their pawn on a4, and the rook on b1 falls.",
+    "where": "ply 78",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "213": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "214": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "215": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "216": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "217": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "218": {
+   "ply": 16,
+   "verdict": "whole",
+   "note": "[v2] The definition is now said.",
+   "section": "review",
+   "coach": {
+    "computer": "namedStructureFormed",
+    "text": "The Scheveningen centre is your pawns on d6 and e6 against their pawn on e4, with your c-pawn and their d-pawn gone, as in the open Sicilian.",
+    "where": "plies 15 and 22 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "219": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "220": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "221": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "222": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "223": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "224": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "225": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "226": {
+   "ply": 22,
+   "verdict": "opinion",
+   "note": "Nothing compares where the c-pawn stands (c2 vs c4) or says it changes the character. A structure computer comparing the pawn on c2 with the Maroczy c4 set-up would carry it.",
+   "section": "review"
+  },
+  "227": {
+   "ply": null,
+   "verdict": "whole",
+   "note": "[v2] The c4 what-if names the Maróczy bind; computed only (the shorter form without it is what Review says).",
+   "section": "review",
+   "coach": {
+    "computer": "namedStructureFormed",
+    "text": "Your pawns on a6, b6, d6 and e6 make the shape of the Hedgehog, but their c-pawn stands on c2, not c4. With that pawn on c4, it would be the Hedgehog itself, and their pawns on c4 and e4 would make the Maróczy bind.",
+    "where": "plies 22-24 (computed, held)",
+    "saidOnSurface": "none"
+   }
+  },
+  "228": {
+   "ply": null,
+   "verdict": "corrected",
+   "note": "On this what-if board (c-pawn on c4) the d5 sacrifice fails at d18 (Nd5 -3.46): Black takes and keeps the knight. Our true sentence says so. His idea is a general hedgehog plan; on this board it does not work.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines(probe)",
+    "text": "If Nd5 …exd5, you win their knight on d5 and come out 2 pawns' worth up.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "229": {
+   "ply": 22,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: rarity of the d5 sacrifice by c-pawn position needs game statistics",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "230": {
+   "ply": 6,
+   "verdict": "whole",
+   "note": "…Nd7 named as the choice, a respected master line.",
+   "section": "review",
+   "coach": {
+    "computer": "habitMoments",
+    "text": "Nd7 is a fully respected master line: 43% of master games here choose it, the other road beside the main move Bd7 (46%).",
+    "where": "ply 6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "231": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "232": {
+   "ply": 6,
+   "verdict": "opinion",
+   "note": "Castling instead of a4 is weighed on this board; both level.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "O-O is one of the engine's top moves here, with a4 just as good, and the game stays about level.",
+    "where": "ply 6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "233": {
+   "ply": 6,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: \"gone out of fashion\" needs dated game data; the masters' table we hold has no dates and reads d4 as the usual move",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "234": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "235": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "236": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "237": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "238": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "239": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "240": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "241": {
+   "ply": 7,
+   "verdict": "whole",
+   "note": "Queenside expansion is computed; the 'stay flexible' half (not committing with d4) is missing.",
+   "section": "review",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "They go a4, which grabs space on the queenside.",
+    "where": "ply 7",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "242": {
+   "ply": 10,
+   "verdict": "whole",
+   "note": "…e6 as a logical, top move. (d18 has it within 0.1 of …a6.)",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…e6 is the engine's own choice here, and the game stays about level.",
+    "where": "ply 10",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "243": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "244": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "245": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "246": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "247": {
+   "ply": 9,
+   "verdict": "no-why",
+   "note": "[v2] The builder's Dragon set-up sentence does not appear in any second-run recording (no Dragon line on this board; probe verdict \"…g6 is about as good as …a6\"). Only the fianchetto is said.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After …g6, the pawn has left g7, so your bishop on f8 can use that square.",
+    "where": "probe …g6",
+    "saidOnSurface": "probe"
+   }
+  },
+  "248": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "249": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "250": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "251": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "252": {
+   "ply": 11,
+   "verdict": "corrected",
+   "note": "Checker: d18 rates …a6 as Black's best here; any danger lies later. Our true sentence says it is the engine's choice.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…a6 is the engine's own choice here, and the game stays about level.",
+    "where": "ply 11",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "253": {
+   "ply": 12,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: …Be7 develops is said, and a move-order line (\"…Be7 first — …Qc7 straight away would have run into a5\"), but not that it puts off …a6.",
+   "section": "review",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "…Be7 develops: as good as the engine's …a6.",
+    "where": "ply 12 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "254": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "255": {
+   "ply": 17,
+   "verdict": "whole",
+   "note": "…a6 preferred, …Qc7 fine too.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…a6 is one of the engine's top moves here, with …Qc7 just as good, and the game stays about level.",
+    "where": "ply 17",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "256": {
+   "ply": 18,
+   "verdict": "whole",
+   "note": "[v2] After …Qc7 the grades say the game stays about level (tiny edge); the linesStructure line still computed at ply 19.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Bxd7 is about as good as a5, and the game stays about level.",
+    "where": "ply 18 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "257": {
+   "ply": 18,
+   "verdict": "whole",
+   "note": "[v2] [both halves] after …Qc7 the game stays level (said at ply 18) and the mistake is named later: \"Your e5 was a mistake, costing about a point\" (ply 28). d18 after …Qc7 about +0.1.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Bxd7 is about as good as a5, and the game stays about level.",
+    "where": "ply 18 (review said) + ply 28 errorWhy",
+    "saidOnSurface": "review"
+   }
+  },
+  "258": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "259": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "260": {
+   "ply": 19,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: h3 graded as a fair move; the game-history half is not computable.",
+   "section": "review",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "h3 takes g4 from your knight: a fair plan. The engine prefers a5, a little better.",
+    "where": "ply 19 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "261": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "262": {
+   "ply": 20,
+   "verdict": "whole",
+   "note": "[v2] With \"…b6 is about as good as …Rd8\" said at ply 19; d18: b6 +0.10, Ne5 +0.14, Rd8 +0.17, a6 +0.18.",
+   "section": "review",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "…a6 hits their bishop on b5: as good as the engine's …Rd8.",
+    "where": "ply 20 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "263": {
+   "ply": 21,
+   "verdict": "whole",
+   "note": "[v2] Computed only now (held on both surfaces); d18 Bxd7 +0.15, Bf1 +0.11.",
+   "section": "review",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "Bf1 drops back: a fair plan. The engine prefers Bxd7, a little better.",
+    "where": "ply 21 (computed, held not-his-idea)",
+    "saidOnSurface": "none"
+   }
+  },
+  "264": {
+   "ply": 19,
+   "verdict": "corrected",
+   "note": "He calls …Ne5 not good (doubled pawns after Nxe5 …dxe5); d18 has it only ~0.2 below …b6, level. Our true verdict says so. The doubled-pawn point itself is not said.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines(probe)",
+    "text": "…Ne5 is about as good as …b6, and the game stays about level.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "265": {
+   "ply": null,
+   "verdict": "whole",
+   "note": "The engine idea Bxd7 then Bf4: ply 21 says the engine prefers Bxd7, and on the line board Bf4 is the engine's choice.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Bf4 is the engine's own choice here, and the game stays about level.",
+    "where": "line board r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 12 Bf4",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "266": {
+   "ply": null,
+   "verdict": "whole",
+   "note": "His line: …e5 Nxe5 …dxe5 Bxe5 and White regains the piece — …Qxe5 is impossible because Qd4 guards e5.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If …e5 Nxe5 …dxe5 Bxe5, taking back with …Qxe5 drops your queen on e5 to Qxe5. Their queen on d4 guards e5.",
+    "where": "line board r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 12 Bf4",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "267": {
+   "ply": null,
+   "verdict": "missing",
+   "note": "[v2] unchanged: the only …e5 verdict on this line board compares it with …Rad8, which d18 rates worse (…Bc6 +0.26, …e5 +0.72, …Rad8 +1.26), so it is false and cannot count (see _false); builder BLOCKED: the bench read for this board is depth 12 (no d20 read), where …Ne8 and …Rd8 rank above …e5; d18 has …Bc6 best and those two below …e5, so every comparison the verdict can make is with the depth-12 order",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "268": {
+   "ply": 20,
+   "verdict": "whole",
+   "note": "After …e5 (forking queen and bishop) the natural Nxe5 works because of the next move: …dxe5 Bxe5 and the queen on c7 cannot take back since the queen on d4 guards e5. That is his \"the point is one move deeper\" made concrete on the Bf4 board. The habit wording itself (look one move past the natural capture) is not said.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If …e5 Nxe5 …dxe5 Bxe5, taking back with …Qxe5 drops your queen on e5 to Qxe5. Their queen on d4 guards e5.",
+    "where": "line board r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 12 Bf4",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "269": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "270": {
+   "ply": 20,
+   "verdict": "whole",
+   "note": "Same board, same answer: against Bf4 the calm …Bc6 is enough.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If Bf4, it hits your pawn on d6 but threatens nothing serious, so you have time for …Bc6.",
+    "where": "line board r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 12 Bf4",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "271": {
+   "ply": 20,
+   "verdict": "whole",
+   "note": "White takes on d6 and it liquidates into a queenless ending the engine calls about level: his tiny-edge, should-draw verdict and its reason (liquidation).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After Bf4 …Bc6 Bxd6 …Bxd6 Qxd6 …Qxd6 Rxd6 …Bxe4 Nxe4 …Nxe4 Rd4, the queens are off and the engine has the ending about level.",
+    "where": "line board r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 12 Bf4",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "272": {
+   "ply": 20,
+   "verdict": "whole",
+   "note": "The same liquidation line, ending level: the bail-out into a draw.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After Bf4 …Bc6 Bxd6 …Bxd6 Qxd6 …Qxd6 Rxd6 …Bxe4 Nxe4 …Nxe4 Rd4, the queens are off and the engine has the ending about level.",
+    "where": "line board r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 12 Bf4",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "273": {
+   "ply": 22,
+   "verdict": "whole",
+   "note": "[v2] Computed only (held); d18 …b6 top +0.02, …Ne5 +0.20.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…b6 is one of the engine's top moves here, with …Ne5 just as good, and the game stays about level.",
+    "where": "ply 22 (computed, held not-his-idea)",
+    "saidOnSurface": "none"
+   }
+  },
+  "274": {
+   "ply": 24,
+   "verdict": "whole",
+   "note": "[v2] Still about level after …Bb7 (the practical half is opinion).",
+   "section": "review",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "…Bb7 develops: a fair plan. The engine prefers …Ne5, a little better.",
+    "where": "ply 24 (review and learn said)",
+    "saidOnSurface": "both"
+   }
+  },
+  "275": {
+   "ply": 26,
+   "verdict": "corrected",
+   "note": "He calls …Rad8 a serious mistake; d18 rates it the best move (and he praises it later, #301). Our true sentence says …Rad8 holds.",
+   "section": "review",
+   "coach": {
+    "computer": "alsoGood",
+    "text": "…Rad8 and …d5 both hold here, and what separates them is that …d5 steps your pawn off d6, and …Rad8 leaves it hanging.",
+    "where": "ply 26",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "276": {
+   "ply": 27,
+   "verdict": "whole",
+   "note": "[v2] After Bg5 White a little better (d18 …Nc5 +0.22, …h6 +0.42).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…h6 is playable, a little below …Nc5, and they stay a little better.",
+    "where": "ply 27 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "277": {
+   "ply": 28,
+   "verdict": "whole",
+   "note": "Names …e5 as the main mistake (about a pawn, …Nc5 was the move). \"In a panic\" is psychology, not computed.",
+   "section": "review",
+   "coach": {
+    "computer": "evalWords",
+    "text": "…e5 is your main mistake of the game so far: it gives up about a pawn, where …Nc5 was the move.",
+    "where": "ply 28",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "278": {
+   "ply": 28,
+   "verdict": "whole",
+   "note": "\"Main mistake of the game so far\" implies the earlier small slips; \"gives up about a pawn\" is the slight edge turning clear (d18: +0.19 → +1.36).",
+   "section": "review",
+   "coach": {
+    "computer": "evalWords",
+    "text": "…e5 is your main mistake of the game so far: it gives up about a pawn, where …Nc5 was the move.",
+    "where": "ply 28",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "279": {
+   "ply": 27,
+   "verdict": "whole",
+   "note": "\"…Nc5 was the move\" — the better move named on the same board. (Note: a habit line on ply 28 calls …e5 the natural-looking move, the opposite word to his.)",
+   "section": "review",
+   "coach": {
+    "computer": "evalWords",
+    "text": "…e5 is your main mistake of the game so far: it gives up about a pawn, where …Nc5 was the move.",
+    "where": "ply 28",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "280": {
+   "ply": 27,
+   "verdict": "corrected",
+   "note": "[v2] d18 after …Nc5 b4: …Ncxe4 ~0.00 and White regains on b6 — e4 falls but the pawn comes back; the probe line is legal and true.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines:plan",
+    "text": "After …Nc5 b4: After …Ncxe4 Nxe4 …Bxe4, Qxb6 wins the pawn back.",
+    "where": "probe …Nc5",
+    "saidOnSurface": "probe"
+   }
+  },
+  "281": {
+   "ply": 27,
+   "verdict": "whole",
+   "note": "After …Nc5 White goes e5 and it liquidates into a level queenless ending: his bail-out-to-a-draw idea with its reason (the liquidation).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After …Nc5 e5 …dxe5 Qxe5 …Qxe5 Nxe5 …Rxd1 Rxd1 …Rd8, the queens are off and the engine has the ending about level.",
+    "where": "ply 27",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "282": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "283": {
+   "ply": 23,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: …Ne5 preferred is said; that it takes the sting out of Nc4 is not.",
+   "section": "review",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "…Bb7 develops: a fair plan. The engine prefers …Ne5, a little better.",
+    "where": "ply 24 (review and learn said)",
+    "saidOnSurface": "both"
+   }
+  },
+  "284": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "Deeper in the same line (after Be3 …Bxe4 Nxe4) the neat tactic is computed: …d5 forks c4 and e4 and the bishop falls. The gist only says there are neat tactics for Black; this is one.",
+   "section": "review",
+   "coach": {
+    "computer": "lineTactics",
+    "text": "…d5 forks their bishop on c4 and their knight on e4, and the bishop on c4 falls.",
+    "where": "line board r4rk1/2q1bppp/pp1ppn2/8/P1BQb3/2N1B2P/1PP2PP1/R2R2K1 w - - 0 16 Nxe4",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "285": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "286": {
+   "ply": 23,
+   "verdict": "corrected",
+   "note": "He offers …Nd7 as also possible; d18 rates it about +4.8 for White against …d5 ~0.0. Our sentence says it is a real mistake and names …d5.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Nd7 is a real mistake: the engine prefers …d5. The answer is Bf1, and the engine rates …Nd7 far worse.",
+    "where": "line board r4rk1/2q1bppp/pp1ppn2/8/P1BQb3/2N1B2P/1PP2PP1/R2R2K1 w - - 0 16 Nxe4",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "287": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "288": {
+   "ply": 23,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the win back reads only a count left two or more behind as 'still down'; here …Nxe4's line leaves Black a pawn down, the same one-pawn shortfall as a plain recapture in a gambit (tryLines.test gxf3), and nothing on the l",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If …Nxe4 Qxe4 …d5 Bxd5 …exd5, you win back their bishop on d5. Even so, the engine prefers …d5.",
+    "where": "L:Nxe4, P288",
+    "saidOnSurface": "probe"
+   }
+  },
+  "289": {
+   "ply": 23,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the engine's line answers …d5 with Nd2, so the reply his reason rests on (Nxf6+ …Bxf6, or Bxd5 …Nxd5) is never played in a read of this board and no try line can carry it",
+   "section": "review",
+   "coach": {
+    "computer": "lineTactics",
+    "text": "…d5 forks their bishop on c4 and their knight on e4, and the bishop on c4 falls.",
+    "where": "L:Nxe4",
+    "saidOnSurface": "line"
+   }
+  },
+  "290": {
+   "ply": 23,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the engine's line answers …d5 with Nd2, so the reply his reason rests on (Nxf6+ …Bxf6, or Bxd5 …Nxd5) is never played in a read of this board and no try line can carry it",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "291": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "[v2] f4 against …Ne5 is now graded on the board after …Ne5 (v1 d18 f4 -0.75 vs Nc4 +0.03): f4 is no reason to reject …Ne5. The lower-rated-player half is opinion.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "f4 is a clear step down from Nc4, and you stay a little better.",
+    "where": "probe f4 after …Ne5",
+    "saidOnSurface": "probe"
+   }
+  },
+  "292": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "[v2] f4 now read: e4 loses its last pawn guard, and \"f4 is a clear step down from Nc4\" (v1 d18: f4 -0.75 vs Nc4 +0.03).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After f4: their f4 changes the plan: their pawn on e4 has no pawn left that can guard it, so it is a new target.",
+    "where": "probe f4 after …Ne5",
+    "saidOnSurface": "probe"
+   }
+  },
+  "293": {
+   "ply": 23,
+   "verdict": "opinion",
+   "note": "Same principle, said on the next board of this line (and on ply 23 for Nd2).",
+   "section": "review",
+   "coach": {
+    "computer": "evalWords",
+    "text": "Qf2 goes backwards, and it is still a good move. A retreat is not a bad move by itself.",
+    "where": "line board r1b2rk1/2q1bppp/ppnppn2/8/P2QPP2/2N4P/1PPN2P1/R1BR1BK1 w - - 1 14 Qf2",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "294": {
+   "ply": 23,
+   "verdict": "no-why",
+   "note": "[v2] Fact kept (probe adds \"If …d5 Nb3 …dxe4, you win their pawn on e4.\"); the queen-king diagonal reason is still not said (BLOCKED). The false \"threatens nothing serious\" line is gone.",
+   "section": "review",
+   "coach": {
+    "computer": "readTheirMove",
+    "text": "Their queen on f2 does you a favour: before it, the pawn to d5 dropped material, and now it works.",
+    "where": "line board after Qf2 (ids 294) + probe",
+    "saidOnSurface": "line"
+   }
+  },
+  "295": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "The further ideas for Black after …d5 (…Bc5 on the queen, …d4 on the knight) are spelled out; \"vicious\" is his colour.",
+   "section": "review",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "Your plan in the best line: …d5 strikes at their pawn on e4 and takes c4 from their knight, …Bc5 hits their queen on f2 and centralises on c5, then …d4 hits their knight on c3.",
+    "where": "line board r1b2rk1/2q1bppp/ppnppn2/8/P2QPP2/2N4P/1PPN2P1/R1BR1BK1 w - - 1 14 Qf2",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "296": {
+   "ply": 23,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the board after …d5 (White to move) has no read in the bench, so neither the …Nd4 jump nor Bd3 can be tried there",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "297": {
+   "ply": 23,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the board after …d5 (White to move) has no read in the bench, so neither the …Nd4 jump nor Bd3 can be tried there",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "298": {
+   "ply": 23,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the board after …d5 (White to move) has no read in the bench, so neither the …Nd4 jump nor Bd3 can be tried there",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "299": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "[v2] The checkable half (f4 is a bad move) is now graded; the \"no grandmaster\" half is opinion.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "f4 is a clear step down from Nc4, and you stay a little better.",
+    "where": "probe f4 after …Ne5",
+    "saidOnSurface": "probe"
+   }
+  },
+  "300": {
+   "ply": 23,
+   "verdict": "missing",
+   "note": "[v2] The weak e4 pawn is said, but not the holes f4 leaves (e3, d4) — builder BLOCKED (gives-hole needs a minor one step away).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After f4: their f4 changes the plan: their pawn on e4 has no pawn left that can guard it, so it is a new target.",
+    "where": "probe f4 after …Ne5",
+    "saidOnSurface": "probe"
+   }
+  },
+  "301": {
+   "ply": 26,
+   "verdict": "whole",
+   "note": "The sharp idea behind …Rad8 is the x-ray on the d4 queen (what makes Nxd6 …e5 work); \"best way\" is carried by the alsoGood line (\"…Rad8 and …d5 both hold here\"), although another planIdeas line says the engine prefers …Rfd8 by a little.",
+   "section": "review",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "You go Rad8, which lines up on their queen on d4 through d7 and d6: when those pieces move, the queen is hit.",
+    "where": "ply 26",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "302": {
+   "ply": 25,
+   "verdict": "whole",
+   "note": "If Nxd6, …e5 first (also \"Nxd6 runs into …e5\") and when the queen steps away the knight on d6 is lost. He names Qd2, our line the engine's Qb4; same idea.",
+   "section": "review",
+   "coach": {
+    "computer": "lineCompare",
+    "text": "After Nxd6 e5 Qb4 Nb8 Be3 Rxd6 Rxd6, they give up a knight for two pawns. Be3 keeps it.",
+    "where": "line board 3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w - - 4 14 Nxd6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "303": {
+   "ply": 28,
+   "verdict": "whole",
+   "note": "[v2] Same reasons (d18 Nc5 +0.22, e5 +1.50); the d5 hole is computed (openingStoryAt, held). The last clause changed from e4 to a4 and reads oddly (no knight capture on a4 is shown), but a knight on c5 does guard a4.",
+   "section": "review",
+   "coach": {
+    "computer": "errorWhy",
+    "text": "Your e5 was a mistake, costing about a point. It let them play Qe3, which unmasks their rook on d1, which now looks straight down the d-file, bearing on your d-pawn, and steps out of the pawn's reach, keeping the queen rather than letting the pawn win it. Nc5 was the better move: it would guard a4, where their knight takes in that line.",
+    "where": "ply 28 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "304": {
+   "ply": 28,
+   "verdict": "corrected",
+   "note": "He calls …e5 close to losing; d18 has it +1.36, clearly worse but not close to lost. Our sentence: …e5 gives up about a pawn where …Nc5 was the move (and ply 28 tryLines: \"…Nc5 is the engine's own choice here, and the game stays about level\").",
+   "section": "review",
+   "coach": {
+    "computer": "evalWords",
+    "text": "…e5 is your main mistake of the game so far: it gives up about a pawn, where …Nc5 was the move.",
+    "where": "ply 28",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "305": {
+   "ply": 28,
+   "verdict": "corrected",
+   "note": "He says grabbing d5 at once leaves White well; d18 shows Nd5 loses material (-5.28): …Bxd5 and the f6 knight guards d5. Our probe says so.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines:verdict",
+    "text": "Nd5 is a real mistake: the engine prefers Qe3. The answer is …Bxd5, and the engine rates Nd5 far worse.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "306": {
+   "ply": 28,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: d5 cannot be \"driven away\" by a pawn; a returning knight trades, it does not drive",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "307": {
+   "ply": 33,
+   "verdict": "whole",
+   "note": "After b4 the d6 pawn is attacked twice, guarded once, and they win a pawn in the best line — the important pawn he means.",
+   "section": "review",
+   "coach": {
+    "computer": "evalReading",
+    "text": "You're clearly worse — your backward pawn on d6 is attacked twice and guarded only once, they win a pawn in the best line.",
+    "where": "ply 34",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "308": {
+   "ply": 34,
+   "verdict": "whole",
+   "note": "[v2] The line is cut to …Nd7 Nxd6 (d18 line …Nd7 Nxd6 …Ba8 Nc4, not Bxa6); computed only, held on both surfaces.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If …Nd7 Nxd6, they win your pawn on d6. …Nd7 is still about the best you have: the engine rates no other move clearly better.",
+    "where": "ply 33-34 (computed, held not-his-idea)",
+    "saidOnSurface": "none"
+   }
+  },
+  "309": {
+   "ply": 38,
+   "verdict": "whole",
+   "note": "[v2] d18: …Nb8 +2.48 top, …Be7 +2.85.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Nb8 is the engine's own choice here, and they stay clearly better.",
+    "where": "ply 37 (review and learn said)",
+    "saidOnSurface": "both"
+   }
+  },
+  "310": {
+   "ply": 39,
+   "verdict": "whole",
+   "note": "[v2] The false \"only Bc8 saves\" is gone; the escape Ncb5 then Bc8 is said (with \"Na7 is about as good as Bc8\"); d18 line …Qc6 Bc8.",
+   "section": "review",
+   "coach": {
+    "computer": "whyNotMove",
+    "text": "c3 does nothing against the threat: their bishop on a6 was already hanging, and …Nxa6 takes it. The engine prefers Bc8.",
+    "where": "ply 40 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "311": {
+   "ply": 41,
+   "verdict": "whole",
+   "note": "…Rxc8 at once runs into Na7, hitting rook and queen: his idea with its reason.",
+   "section": "review",
+   "coach": {
+    "computer": "moveOrder",
+    "text": "The order matters: …Be7 before …Rxc8. …Rxc8 at once would have met Na7, which hits your rook on c8 and your queen on c6 at once.",
+    "where": "ply 42",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "312": {
+   "ply": 41,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: rarity of a material balance needs population data we do not hold",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "313": {
+   "ply": 41,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: his state of mind and a \"played perfectly\" stretch summary; per-move verdicts exist, the stretch summary does not, and \"had not seen\" is not computable",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "314": {
+   "ply": 41,
+   "verdict": "whole",
+   "note": "On the board after …Qxc8: the queenside push is what they play and \"nothing stops it in the best line\" — his unstoppable passers. On material we differ: our evalReading counts two rooks and two pawns against three pieces (3 points up), not \"about level\".",
+   "section": "review",
+   "coach": {
+    "computer": "pictureCounterplay",
+    "text": "Their counterplay is the push a5, against your pawn on b6. Nothing stops it in the best line.",
+    "where": "line board bnN3k1/5ppp/1p3b2/4p3/PP2P3/2q1Q2P/2P2PP1/R2R2K1 b - - 0 24 Qxc8",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "315": {
+   "ply": 41,
+   "verdict": "whole",
+   "note": "[v2] Same grade, order swapped; probe \"a5 is about as good as Qd3, and they stay winning.\"",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Qxb6 is about as good as a5, and they stay winning.",
+    "where": "line board after Qxc8 (ids 315) + probe",
+    "saidOnSurface": "line"
+   }
+  },
+  "316": {
+   "ply": 42,
+   "verdict": "whole",
+   "note": "Harass the d6 knight, and why: it is the only guard of the c8 bishop.",
+   "section": "review",
+   "coach": {
+    "computer": "computeMoveFundamentals",
+    "text": "You play Be7 — it goes after their knight on d6, the only piece guarding the bishop on c8.",
+    "where": "ply 42",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "317": {
+   "ply": 43,
+   "verdict": "whole",
+   "note": "Nf5 is the right move.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Nf5 is the engine's own choice here, and they stay clearly better.",
+    "where": "ply 43",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "318": {
+   "ply": 43,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: Nbd6 coming in is computed (the false \"engine prefers …Bxb4\" half is gone); that the bishop can no longer go back to e7 is not said.",
+   "section": "review",
+   "coach": {
+    "computer": "whyNotMove",
+    "text": "…Bf6 lets Nbd6 in, and no pawn of yours can ever kick the knight from d6.",
+    "where": "plies 43-44 (computed, held not-his-idea)",
+    "saidOnSurface": "none"
+   }
+  },
+  "319": {
+   "ply": 43,
+   "verdict": "whole",
+   "note": "After Nbd6, even the best try …Rxc8 leaves Black clearly worse: …Rxc8 Nxc8 winning for White.",
+   "section": "review",
+   "coach": {
+    "computer": "evalWords",
+    "text": "Your position is dire whatever you play: even the best try, …Rxc8, leaves you clearly worse.",
+    "where": "line board bnBr1rk1/5ppp/1pq2b2/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 7 23 Nbd6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "320": {
+   "ply": 43,
+   "verdict": "whole",
+   "note": "Rd6 is the blow after the trades on c8, and the same board has \"If …Qxc8, Rd6 hits your units on b6 and f6 at once\" — it works against either recapture.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If …Rxc8, Rd6 hits your units on c6 and f6 at once.",
+    "where": "line board bnN2rk1/5ppp/1pq2b2/4pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b - - 0 24 Rxc8",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "321": {
+   "ply": 43,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: …Qc7 is read (the line Rxf6 …Rf8), but the take-back …gxf6 is punished by Qh6 — a quiet move threatening Qg7# — and the take-back reader only knows a capture, a discovered check, a forking check or a mate in one; the che",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "322": {
+   "ply": 43,
+   "verdict": "whole",
+   "note": "[v2] The fork on e7 that makes Rxf6 work is now said.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If …Qxe4 Qxe4 …Bxe4 Rxf6, taking back with …gxf6 runs into Ne7+, which forks your king and the rook on c8.",
+    "where": "line board after Rd6 (ids 321, 322) + probe",
+    "saidOnSurface": "line"
+   }
+  },
+  "323": {
+   "ply": 45,
+   "verdict": "whole",
+   "note": "[v2] d18: Nbd6 +4.07, Qg3 -1.14 (…Qf6 best) — one winning move, then Black better.",
+   "section": "review",
+   "coach": {
+    "computer": "errorWhy",
+    "text": "Their Qg3 was a blunder, costing five points or more. It let you play …Qf6, which guards two pieces at once: your g-pawn and your e-pawn, and it also protects your g-pawn and lines up an x-ray at their rook on a1. Nbd6 was stronger: it would remove the guard.",
+    "where": "ply 45 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "324": {
+   "ply": 44,
+   "verdict": "whole",
+   "note": "After Nbd6 …Bxd6 the win is the mate with Qg5, and the same board says Rxd6 is a real mistake (the engine prefers Qg5).",
+   "section": "review",
+   "coach": {
+    "computer": "pictureCounterplay",
+    "text": "Their queen can come to g5 and hit your pawn and your king with mate. It is coming: the best line plays it.",
+    "where": "line board bnBr1rk1/5ppp/1pqN4/4pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 b - - 1 23 Bxd6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "325": {
+   "ply": 44,
+   "verdict": "whole",
+   "note": "After …Bxd6 the move is Qg5, with its purpose (g7 in front of the king, mate on g7); the same board also has \"Qg5 is the engine's own choice here, and they stay winning\".",
+   "section": "review",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "Their plan in the best line: Qg5 aims at your pawn on g7 in front of your king, brings more force toward your king and adds pressure on your pawn on g7, Qh6 aims at your pawn on h7 in front of your king and brings more force toward your king, then after …gxf5, Bxf5 takes your pawn on f5.",
+    "where": "line board bnBr1rk1/5ppp/1pqN4/4pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 b - - 1 23 Bxd6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "326": {
+   "ply": 44,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: Qg5 cuts the queen off f6 only along a path that is itself blocked by …Bd6; no line-cut read holds",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "327": {
+   "ply": 44,
+   "verdict": "whole",
+   "note": "Qh6 leaves the f5 knight to be taken, then Bxf5 brings the bishop back at h7; \"If Qh6 …gxf5 … …Qxg2, mate\" and the mate threat are on the same board.",
+   "section": "review",
+   "coach": {
+    "computer": "planIdeas",
+    "text": "Their plan in the best line: Qh6 aims at your pawn on h7 in front of your king and brings more force toward your king, then after …gxf5, Bxf5 takes your pawn on f5.",
+    "where": "line board bnBr1rk1/5ppp/1pqb4/4pNQ1/P3P3/7P/2P2PP1/R2R2K1 b - - 1 24 g6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "328": {
+   "ply": 44,
+   "verdict": "whole",
+   "note": "The mating sequence played out to Qxf7#. Not named as a classic pattern.",
+   "section": "review",
+   "coach": {
+    "computer": "lineTactics",
+    "text": "After …Rfe8, Bxh7+ …Kh8 Bg6+ …Kg8 Qh7+ …Kf8 Qxf7# is mate in 4.",
+    "where": "line board bnBr1rk1/5p1p/1pqb3Q/4pp2/P3P3/7P/2P2PP1/R2R2K1 w - - 0 26 Bxf5",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "329": {
+   "ply": 44,
+   "verdict": "whole",
+   "note": "[v2] The forcing threat is said; the Qg5-fails-to-…Qf6 half is computed (\"If Rxd8 …Rxd8, Qg5 hits your units on d8 and g7 at once. …Qf6 guards both.\") but the moveOrder sentence is gone.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Nbd6 cuts your bishop on b4 off e7, so Ne7+ next would fork your king and the queen on c6.",
+    "where": "probe Nbd6; plies 44-45 computed (held not-his-idea)",
+    "saidOnSurface": "probe"
+   }
+  },
+  "330": {
+   "ply": 44,
+   "verdict": "corrected",
+   "note": "He says Rxd6 lets Black hold with …Qc7; d18 gives White +2.04 after it, so Black does not simply hold. Our true sentence on the same line names …Qc7 as the answer to Rxd6 and Qg5 (mate) as the move instead, without claiming Black is okay.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Rxd6 is a real mistake: the engine prefers Qg5. The answer is …Qc7, and the engine rates Rxd6 far worse.",
+    "where": "line board bnBr1rk1/5ppp/1pqN4/4pN2/Pb2P3/4Q2P/2P2PP1/R2R2K1 b - - 1 23 Bxd6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "331": {
+   "ply": 44,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: a piece's history route needs a game-history computer (none registered)",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "332": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "333": {
+   "ply": 46,
+   "verdict": "whole",
+   "note": "[v2] d18: …Qf6 -1.14, …Qg6 +0.13 with Qb3 the answer — White equalises; the inhuman half is opinion.",
+   "section": "review",
+   "coach": {
+    "computer": "errorWhy",
+    "text": "Your Qg6 was an inaccuracy. It let them play Qb3, which attacks your dark-squared bishop. Qf6 was the better move: it would win a pawn.",
+    "where": "ply 46 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "334": {
+   "ply": 45,
+   "verdict": "whole",
+   "note": "Names Qb3 as the engine move after …Qg6 and that the game stays level: his fact exactly.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Qb3 is the engine's own choice here, and the game stays about level.",
+    "where": "line board bnBr1rk1/5ppp/1pq5/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 b - - 1 23 Qg6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "335": {
+   "ply": 45,
+   "verdict": "whole",
+   "note": "Says …Qf6 was best and …Qg6 a step down: his fact that …Qf6 keeps more. The 'nobody finds it in rapid' aside is colour (hasWhy false).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Qg6 is a clear step down from …Qf6, and the game stays about level.",
+    "where": "ply 45",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "336": {
+   "ply": 48,
+   "verdict": "whole",
+   "note": "[v2] After c3 …Bc5 Black a little better (d18 -0.54).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Qxg6 is the engine's own choice here, and you stay a little better.",
+    "where": "ply 48 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "337": {
+   "ply": 55,
+   "verdict": "whole",
+   "note": "evalWords marks Re1 as the turning point: close before, clearly worse for White after. That is his fact (the engine's edge for Black was modest until Re1).",
+   "section": "review",
+   "coach": {
+    "computer": "evalWords",
+    "text": "Re1 is the turning point: before it the game was level; after it they are clearly worse. It gives up about two pawns.",
+    "where": "ply 55",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "338": {
+   "ply": 55,
+   "verdict": "whole",
+   "note": "The mistake (about two points, Nd6 better) is said, and moveJob separately says Re1 guards e4. His point is the pairing: it looks like it only guards e4, which is why it is easy to play and decisive. No one sentence ties the decisive mistake to its innocent look; errorWhy could add the move's apparent job (adds a guard to e4) as what made it tempting.",
+   "section": "review",
+   "coach": {
+    "computer": "errorWhy",
+    "text": "Their Re1 was a mistake, costing about two points. Nd6 was the better move: it would attack your rook.",
+    "where": "ply 55",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "339": {
+   "ply": 55,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: activity/urgency judgements (no activity left, key squares, only chance to get active) with no single board read; #343's reasons sit in other sentences and tying them is the composer's",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "340": {
+   "ply": 55,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: activity/urgency judgements (no activity left, key squares, only chance to get active) with no single board read; #343's reasons sit in other sentences and tying them is the composer's",
+   "section": "review",
+   "coach": {
+    "computer": "detectCentralKingDanger",
+    "text": "Counting points, their rook against your two minor pieces looks close, but in the middlegame two pieces usually beat a rook: they work together and make threats the rook cannot meet alone.",
+    "where": "L:Nd6, L:Rc7, L:Rd6, L:Rd7+, L:Rxc8, g54:all",
+    "saidOnSurface": "line"
+   }
+  },
+  "341": {
+   "ply": 54,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: activity/urgency judgements (no activity left, key squares, only chance to get active) with no single board read; #343's reasons sit in other sentences and tying them is the composer's",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "342": {
+   "ply": 54,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: activity/urgency judgements (no activity left, key squares, only chance to get active) with no single board read; #343's reasons sit in other sentences and tying them is the composer's",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "343": {
+   "ply": 54,
+   "verdict": "whole",
+   "note": "[v2] Reasons now beside the only-move: Nd6 guards e4 (said) and hits c8 and f7 (computed: \"Nd6 would hit your units on c8 and f7 at once.\").",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Nd6 guards their pawn on e4, which nothing guarded before.",
+    "where": "ply 54 (review said) + probe",
+    "saidOnSurface": "review"
+   }
+  },
+  "344": {
+   "ply": 54,
+   "verdict": "whole",
+   "note": "[v2] The rook on d6 hitting b6 is said.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If …Bxd6, Rxd6 takes back and hits your pawn on b6 as it does.",
+    "where": "line board after Nd6 (ids 344, 346) + probe",
+    "saidOnSurface": "line"
+   }
+  },
+  "345": {
+   "ply": 54,
+   "verdict": "whole",
+   "note": "After the rook steps aside, Nc4 comes back hitting b6 (and e5): his fact and reason. The 'Black only a little better' part is said by the probe verdict (Nc4 step down, you stay a little better).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Nc4 would hit your units on b6 and e5 at once. …Nd7 guards both.",
+    "where": "line board bnr3k1/5pp1/1p1N2p1/2b1p3/P3P3/2P4P/5PP1/R2R2K1 b - - 1 28 Rc7",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "346": {
+   "ply": 54,
+   "verdict": "whole",
+   "note": "Our plan line after the knight lands on d6: take on d6, and after Rxd6 play …Bc6. His engine line exactly.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Your plan on this board, starting with …Bxd6 Rxd6: …Bc6 gets more active, then after a5, …bxa5 takes their pawn on a5 and pushes the passed pawn.",
+    "where": "line board bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w - - 0 28 Nd6",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "347": {
+   "ply": 54,
+   "verdict": "whole",
+   "note": "[v2] a5 still a top move that holds (now about level).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Rad1 is one of the engine's top moves here, with a5 just as good, and the game stays about level.",
+    "where": "line board Bc6 (ids 347)",
+    "saidOnSurface": "line"
+   }
+  },
+  "348": {
+   "ply": 54,
+   "verdict": "opinion",
+   "note": "habitMoments calls Re1 the autopilot move, but its reason is generic ('always look for the strongest move'). His reason, that mistakes come on the first move after the phase changes (queens just came off), is not said. The phase detector exists; habitMoments should name the phase change as the moment autopilot strikes.",
+   "section": "review",
+   "coach": {
+    "computer": "habitMoments",
+    "text": "Re1 is the autopilot move: Nd6 was about two pawns better. Unless time is short, always look for the strongest move.",
+    "where": "ply 55",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "349": {
+   "ply": 54,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: practical habits / mindset cues (stop and think, reset goals, stay flexible, do not fixate) with no board check of their own",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "350": {
+   "ply": 54,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: activity/urgency judgements (no activity left, key squares, only chance to get active) with no single board read; #343's reasons sit in other sentences and tying them is the composer's",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "351": {
+   "ply": 54,
+   "verdict": "whole",
+   "note": "errorWhy names Nd6 as the answer White needed, with its reason (it attacks the rook, i.e. activity with tempo).",
+   "section": "review",
+   "coach": {
+    "computer": "errorWhy",
+    "text": "Their Re1 was a mistake, costing about two points. Nd6 was the better move: it would attack your rook.",
+    "where": "ply 55",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "352": {
+   "ply": 54,
+   "verdict": "corrected",
+   "note": "He calls a5 also decent; d18 has it clearly behind Nd6 (-1.28 vs -0.47). Our true sentence on this board says a5 is a clear step down from Nd6.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "a5 is a clear step down from Nd6, and you stay clearly better.",
+    "where": "ply 54",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "353": {
+   "ply": 56,
+   "verdict": "whole",
+   "note": "evalWords on this later board names a5 as White's best try: his fact.",
+   "section": "review",
+   "coach": {
+    "computer": "evalWords",
+    "text": "Their position is dire whatever they play: even the best try, a5, leaves them clearly worse.",
+    "where": "ply 56",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "354": {
+   "ply": 63,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: the h5-g3 trip is computed; its mating pattern is not.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After Ra1 …Nh5, the knight is on h5, where it eyes g3, a hole no pawn can cover.",
+    "where": "ply 63 (computed)",
+    "saidOnSurface": "none"
+   }
+  },
+  "355": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "356": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "357": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "358": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "359": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "360": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "361": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "362": {
+   "ply": 64,
+   "verdict": "whole",
+   "note": "[v2] The knight reroute via f8 to e6 after g4/…Nd7 is said (the Na7 …Rb8 line is gone).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "After …Rh8 Nc7 …Bc6 Nd5+ …Bxd5 Rxd5 …Nf8: …Ne6 and then …Nf4, the route for your knight.",
+    "where": "ply 65 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "363": {
+   "ply": 64,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the try line after Nd6 …Bxd6 plays a5, not …Rxc3; the c3 pawn left loose is a one-pawn grab no try reader takes (also-hangs needs a wins line and a two-point grab), and the 'Black takes' half is said with its line",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines:verdict",
+    "text": "Nd6 is a real mistake: the engine prefers Rd2. The answer is …Bxd6, and the engine rates Nd6 far worse.",
+    "where": "P363, P364",
+    "saidOnSurface": "probe"
+   }
+  },
+  "364": {
+   "ply": 64,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: what falls after the line's end (c3, a4) needs a follow-on line read",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "365": {
+   "ply": 64,
+   "verdict": "opinion",
+   "note": "No principle line says that avoiding minor-piece trades is not a rule. Our nearby lines say the opposite kind of thing (keep both bishops, keep the other pair of rooks). A trade-judgement principle in the plan/structure rules would have to say when trading minors is fine.",
+   "section": "review"
+  },
+  "366": {
+   "ply": 64,
+   "verdict": "whole",
+   "note": "boardPlanFacts applies trading for a concrete gain on this board (trade off the guard of the weak c3 pawn to win it), but does not state the principle 'trade when you gain something concrete'.",
+   "section": "review",
+   "coach": {
+    "computer": "boardPlanFacts",
+    "text": "The plan from here is to win their weak pawn on c3. Here's how: plant your knight on c4, in front of it, so it can never advance. Then put your rook on its file and trade off the piece that guards it. Count it: you don't hit it yet and they guard it once — bring attackers until yours outnumber the guards.",
+    "where": "ply 64",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "367": {
+   "ply": 76,
+   "verdict": "whole",
+   "note": "[v2] d18 after …Nf4: Rd2 -4.92 best, Rdd1 -5.65, Nc8+ -6.20, Rbd1 -6.22 — the d-file rook moves resist best; also computed \"Rd2 holds, while Nc8+ gives up about a pawn\".",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Rdd1 is playable, a little below Rd2, and you stay winning.",
+    "where": "ply 76 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "368": {
+   "ply": 76,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "If Rd2 …Bxd6, you win their knight on d6 and come out 2 pawns' worth up. Rd2 is still the best they have: the engine rates no other move better.",
+    "where": "P367, g76:all, g76:held, g76:heldLive, g77:all, g77:held",
+    "saidOnSurface": "probe"
+   }
+  },
+  "369": {
+   "ply": 78,
+   "verdict": "whole",
+   "note": "After Rdd1, …Ne2+ then …Nxc3 forks the rooks and wins material: the clean win he means.",
+   "section": "review",
+   "coach": {
+    "computer": "lineTactics",
+    "text": "After …Ne2+ Kh2, …Nxc3 forks their rook on b1, their rook on d1 and their pawn on a4, and the rook on b1 falls.",
+    "where": "ply 78",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "370": {
+   "ply": 77,
+   "verdict": "opinion",
+   "note": "No sentence says that once Black holds the key squares, White's defence gets harder and harder. We name single outposts (f4) and weak spots but not the cumulative squeeze. A square-control trend read across moves would be needed.",
+   "section": "review"
+  },
+  "371": {
+   "ply": 68,
+   "verdict": "corrected",
+   "note": "He says White should have played a5 here; d18 rates a5 worse (-3.75 vs h4 -2.92), White being lost anyway. Our probe sentence says a5 is a step down from g5.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines:verdict",
+    "text": "a5 is a clear step down from g5, and you stay winning.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "372": {
+   "ply": 68,
+   "verdict": "corrected",
+   "note": "Same board as 371: he calls a5 automatic; d18 prefers h4/g5 and rates a5 worse. Our probe sentence on a5 is the true statement.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines:verdict",
+    "text": "a5 is a clear step down from g5, and you stay winning.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "373": {
+   "ply": 7,
+   "verdict": "whole",
+   "note": "Names …e6 as an equally good option here: his 'other good options such as …e6'.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines:verdict",
+    "text": "…e6 is about as good as …a6, and the game stays about level.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "374": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "After Nd2, …Ne5 is the engine move: his concrete rule for the line, said as the move on this board.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines:verdict",
+    "text": "…Ne5 is the engine's own choice here, and the game stays about level.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "375": {
+   "ply": 23,
+   "verdict": "opinion",
+   "note": "Nothing frames …Ne5 against Nd2 as a transferable rule for this structure. Our sentences give the move, not the lesson for the structure. A structure-keyed rule (the Moscow/hedgehog structure memory) would have to carry it.",
+   "section": "review"
+  },
+  "376": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "Against Nc4 the engine takes on c4: his fact.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines:verdict",
+    "text": "…Nxc4 is the engine's own choice here, and the game stays about level.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "377": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "Names Qxc4 as a top recapture: his 'White should take back with the queen' (Bxc4 equally good, which he does not deny).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines:verdict",
+    "text": "Qxc4 is one of the engine's top moves here, with Bxc4 just as good, and the game stays about level.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "378": {
+   "ply": 23,
+   "verdict": "whole",
+   "note": "After the queen recapture the queens come off into a level ending: his fact.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines:level-ending",
+    "text": "After Qxc4 …Qxc4 Bxc4 …Bb7, the queens are off and the engine has the ending about level.",
+    "where": "probe",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "379": {
+   "ply": 25,
+   "verdict": "no-why",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the precision claim is not borne out at d18: …Rad8 +0.45, …d5 +0.53 and …Rfd8 +0.56 all hold after Nc4",
+   "section": "review",
+   "coach": {
+    "computer": "alsoGood",
+    "text": "…Rad8 and …d5 both hold here, and what separates them is that …d5 steps your pawn off d6, and …Rad8 leaves it hanging.",
+    "where": "g26:all, g26:heldLive, g26:said",
+    "saidOnSurface": "review"
+   }
+  },
+  "380": {
+   "ply": 27,
+   "verdict": "no-why",
+   "note": "[v2] unchanged in substance (now \"clearly better\"; d18 …Nc5 +0.22, …e5 +1.50); the habit half is set aside.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…e5 is a clear step down from …Nc5, and they stay clearly better.",
+    "where": "ply 27 (review said)",
+    "saidOnSurface": "review"
+   }
+  },
+  "381": {
+   "ply": 27,
+   "verdict": "missing",
+   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: holding d6/b6 is the hedgehog plan; the shape is now named (#59) but its plan is only proven for the true Hedgehog (c4 on the board)",
+   "section": "review",
+   "coach": {
+    "computer": "-",
+    "text": "",
+    "where": "-",
+    "saidOnSurface": "none"
+   }
+  },
+  "382": {
+   "ply": 27,
+   "verdict": "whole",
+   "note": "…Nc5 is the engine move and keeps the game level: his 'very holdable'.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "…Nc5 is the engine's own choice here, and the game stays about level.",
+    "where": "ply 27",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "383": {
+   "ply": 44,
+   "verdict": "whole",
+   "note": "[v2] d18: Qg5 mate in 7. The probe still says Rxd6 is only about two pawns worse (false, see _false).",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Qg5 is the engine's own choice here, and they have a forced mate.",
+    "where": "line board after Bxd6 (ids 383)",
+    "saidOnSurface": "line"
+   }
+  },
+  "384": {
+   "ply": 36,
+   "verdict": "whole",
+   "note": "Names the knight retreat to c4 as a playable alternative to Bxa6: his fact. His reason, that it avoids the risk of Bxa6 and keeps things simple, is not said.",
+   "section": "review",
+   "coach": {
+    "computer": "tryLines",
+    "text": "Nc4 is playable, a little below Bxa6, and they stay clearly better.",
+    "where": "ply 36",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "385": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  },
+  "386": {
+   "ply": 36,
+   "verdict": "opinion",
+   "note": "No practical-ease judgement: nothing says Nc4 is easier to play in blitz. A practical-difficulty read (how many only-moves each choice demands) would have to compare Bxa6 and Nc4.",
+   "section": "review"
+  },
+  "387": {
+   "ply": 36,
+   "verdict": "opinion",
+   "note": "Nothing says White's play after Nc4 is simple and low-risk. situationLesson's 'simple play' line is about being a pawn up in general, not about the Nc4 choice.",
+   "section": "review"
+  },
+  "388": {
+   "ply": 37,
+   "verdict": "whole",
+   "note": "evalWords says Bxa6 is correct (a sound grab). The 'very risky' half is not tied to it: the trapped-bishop lines after …Nb8 exist but no sentence says Bxa6 is the right move yet dangerous.",
+   "section": "review",
+   "coach": {
+    "computer": "evalWords",
+    "text": "Bxa6 takes the pawn, and the grab is sound: it costs nothing.",
+    "where": "ply 37",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "389": {
+   "ply": 38,
+   "verdict": "opinion",
+   "note": "Names …Nb8 as the clearly best move and a backward one, the kind the opponent overlooked when he took on a6. What his opponent thought is not computable; the resource he says was missed is named.",
+   "section": "review",
+   "coach": {
+    "computer": "evalWords",
+    "text": "…Nb8 goes backwards, and it is clearly the best move here. The next best, …Be7, gives up about a pawn and a half.",
+    "where": "ply 38",
+    "saidOnSurface": "carried over from v1"
+   }
+  },
+  "390": {
+   "ply": null,
+   "verdict": "set-aside",
+   "note": null,
+   "section": "review"
+  }
+ },
+ "_false": [
+  {
+   "text": "Nothing else comes close to Qg5: Rxd6, the next best, is about two pawns worse for them.",
+   "where": "probe Qg5 (ids 325, 326, 383), board bnBr1rk1/5ppp/1pqb4/4pN2/P3P3/4Q2P/2P2PP1/R2R2K1 w",
+   "why": "d18: Qg5 is mate in 7, Rxd6 +1.64 — the gap is a forced mate, not two pawns (builder F31, still present)."
+  },
+  {
+   "text": "Rxd6 is a real mistake: the engine prefers Qg5. The answer is …Qc7, and Rxd6 loses by force.",
+   "where": "line board after Bxd6 (ids 325, 326, 330, 383)",
+   "why": "d18: Rxd6 …Qc7 leaves White +1.64 to +1.83; it misses the mate but White does not lose by force."
+  },
+  {
+   "text": "Qg3 is a real mistake: the engine prefers Qg5. The answer is …g6, and Qg3 loses by force.",
+   "where": "line board after Bxd6 (ids 325, 326, 330, 383)",
+   "why": "d18: Qg3 …g6 is +0.11 to +0.34 for White; nothing is lost by force."
+  },
+  {
+   "text": "…g5 is a viable alternative to …Bb7: a little less, and you stay clearly better.",
+   "where": "probe …g5 (ids 177, 178, 179), board b1r5/4kpp1/1p3np1/1Nb1p3/P3P1P1/2P2P1P/8/3RRK2 b",
+   "why": "d18: …Bb7 -2.81 (root -2.91), …g5 -1.85 — about a pawn worse, below four other moves; not 'a little less' nor a viable alternative (builder noted the try grade does not reach d18)."
+  },
+  {
+   "text": "…Ne6 is a viable alternative to …g5: a little less, and you stay clearly better.",
+   "where": "probe …Ne6 (id 184), board b1r2n2/4kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 b",
+   "why": "d18: …Bb7 -2.87, …g5 -2.35 (root -2.79), …Ne6 -1.34 (d22 -1.18): Ne6 is a pawn and more below the best, not a little less."
+  },
+  {
+   "text": "…Bf6 is the engine's own choice here, and they stay clearly better.",
+   "where": "probe …Bf6 (ids 139, 318), board bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b",
+   "why": "d18: …Qf6 +2.69 best, …Bf6 +3.34; d22: …Qf6 +3.09, …Bf6 +3.86 — …Bf6 is not the engine's choice (about 0.7 worse)."
+  },
+  {
+   "text": "…e5 is a clear step down from …Rad8, and they stay a little better.",
+   "where": "line board after Bxd7 …Bxd7 Bf4 (ids 265-272), r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b",
+   "why": "d18: …e5 +0.72, …Rad8 +1.26 — …e5 is the better of the two (…Bc6 +0.26 best); depth-12 read order (builder F19-21, still present)."
+  },
+  {
+   "text": "…Bc6 is about as good as …Rad8, and the game stays about level.",
+   "where": "line board after Bxd7 …Bxd7 Bf4 (ids 265-272), r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b",
+   "why": "d18: …Bc6 +0.26, …Rad8 +1.26 — a full pawn apart."
+  },
+  {
+   "text": "In theory …Rad8 and …Bc6 come to the same: the engine cannot tell them apart.",
+   "where": "line board after Bxd7 …Bxd7 Bf4 (ids 265-272), r4rk1/1pqbbppp/p2ppn2/8/P2QPB2/2N2N1P/1PP2PP1/R2R2K1 b",
+   "why": "d18: …Bc6 +0.26, …Rad8 +1.26."
+  }
+ ]
+}

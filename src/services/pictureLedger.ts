@@ -1052,10 +1052,27 @@ export function ledgerText(led: Ledger, student: Color): string | null {
       return {
         mine: c === student,
         working: led[c].assets.filter((e) => e.working).map(ledgerWords),
-        weak: weak.length === 0 ? null : { count: weak.length, worst: withHitBy(led.fen, ledgerWords(worstWeakness(led.fen, weak)), other(c)) },
+        weak: weak.length === 0 ? null : { count: weak.length, worst: withFalls(led.fen, withHitBy(led.fen, ledgerWords(worstWeakness(led.fen, weak)), other(c)), c) },
       };
     }),
   });
+}
+
+/** A weak wing pawn of `owner` (files a–c or f–h) whose loss leaves the other side two or more pawns up on that
+ *  wing where it was not before: the counts after it falls (v6b #101: b6, three queenside pawns against one). */
+function withFalls(fen: string, w: LedgerEntryWords, owner: Color): LedgerEntryWords {
+  if (w.piece !== 'pawn') return w;
+  const f = w.square[0];
+  const wing = 'abc'.includes(f) ? 'queenside' : 'fgh'.includes(f) ? 'kingside' : null;
+  if (!wing) return w;
+  try {
+    const c = new Chess(fen);
+    const files = wing === 'queenside' ? 'abc' : 'fgh';
+    const count = (side: Color): number => c.board().flat().filter((x) => x && x.type === 'p' && x.color === side && files.includes(x.square[0])).length;
+    const ours = count(owner); const theirs = count(other(owner));
+    if (theirs - (ours - 1) < 2 || theirs - ours >= 2) return w;
+    return { ...w, fallsTo: { wing, theirs, ours: ours - 1 } };
+  } catch { return w; }
 }
 
 /** The pieces (not pawns, not the king) of `by` already hitting a weak unit. */

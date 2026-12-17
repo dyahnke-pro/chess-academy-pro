@@ -1,0 +1,162 @@
+[
+ {
+  "text": "After Qc4, their bishop on b5 is trapped: it has no safe square, and \u2026a6 wins it.",
+  "where": "line board r1b1k2r/ppqnbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1B2RK1 w kq - 1 9 Be2",
+  "why": "After Qc4 \u2026a6 the bishop is not lost: Bxd7+ (check, king on e8) trades it for the knight. A capture of a guarded piece was not counted as an escape."
+ },
+ {
+  "text": "\u2026Nd7 is a real mistake. It gives up about a pawn and a half.",
+  "where": "ply 34 (evalWords)",
+  "why": "d18 on the board after b4: \u2026Nxa4 -1.72, \u2026Nd7 -1.87 for Black - only 0.15 apart, not a pawn and a half and not a real mistake."
+ },
+ {
+  "text": "Nothing else comes close to \u2026Nxa4: \u2026Nd7, the next best, is about a pawn worse for you.",
+  "where": "ply 33 (tryLines)",
+  "why": "d18: \u2026Nd7 is 0.15 behind \u2026Nxa4."
+ },
+ {
+  "text": "After b4 the next move needs care, since your knight on c5 is under attack: Nd7 would cost about a pawn, Nxa4 does not.",
+  "where": "ply 33 (habitMoments)",
+  "why": "d18: \u2026Nd7 costs about 0.15, not a pawn."
+ },
+ {
+  "text": "This board deserves your time: only Nxa4 keeps the score, and the next best, Nd7, gives up about a pawn.",
+  "where": "ply 34 (habitMoments)",
+  "why": "d18: \u2026Nd7 is nearly as good as \u2026Nxa4 (-1.87 vs -1.72)."
+ },
+ {
+  "text": "After Bg5 \u2026h6: the best move is a retreat: Bh4 drops their bishop back from g5.",
+  "where": "ply 27 (tryLines)",
+  "why": "d18 after \u2026h6: Be3 and Bxf6 +0.33, Bh4 only +0.07 - Bh4 is not the best move (also the 'best line: Bh4 drops back' sentence at ply 27)."
+ },
+ {
+  "text": "Qd3 is the one answer for their bishop on a6. The other ten natural answers all lose it.",
+  "where": "ply 38",
+  "why": "Qd3 keeps the bishop only to lose the d6 knight after \u2026Nxa6 Qxa6 \u2026Rxd6 (d18 -2.1), while Ncb5 (+2.4) saves both by counter-attacking the queen; presenting Qd3 as the answer misleads."
+ },
+ {
+  "text": "\u2026Bxb4 is the engine's own choice here, and they stay clearly better.",
+  "where": "ply 43",
+  "why": "d18 on the board after Nf5: \u2026Bf6/\u2026Qf6 about -2.5, \u2026Bxb4 about -4.0; \u2026Bxb4 is not the engine choice."
+ },
+ {
+  "text": "After \u2026Bxb4, their queen on e3 can come to g5, where it would hit your rook on d8. The engine still rates it best, a little ahead of \u2026Bf6.",
+  "where": "ply 43",
+  "why": "Same d18 read: \u2026Bxb4 is about 1.5 pawns worse than \u2026Bf6/\u2026Qf6, not best."
+ },
+ {
+  "text": "\u2026Bf6 lets Nbd6 in, and no pawn of yours can ever kick the knight from d6. The engine prefers \u2026Bxb4.",
+  "where": "ply 43",
+  "why": "d18 prefers \u2026Bf6 over \u2026Bxb4 by about 1.5 pawns."
+ },
+ {
+  "text": "\u2026Bxb4 takes the pawn, and the grab is sound: it costs nothing.",
+  "where": "ply 44",
+  "why": "d18: \u2026Bxb4 costs about 1.5 pawns against \u2026Qf6/\u2026Bf6 (Nbd6 refutes it, as the next row itself says)."
+ },
+ {
+  "text": "\u2026Bxb4 first \u2014 \u2026Qf6 straight away would have run into Rxd8, and the engine rates it about 2 pawns worse.",
+  "where": "ply 44",
+  "why": "d18 has \u2026Qf6 (-2.6) better than \u2026Bxb4 (-4.0), the reverse of the claim."
+ },
+ {
+  "text": "After hxg6, they play Nfd6 and, two moves later, you play Rxc8 \u2014 you win a queen, a bishop and a knight for a rook.",
+  "where": "ply 50",
+  "why": "The queens were traded on g6 (Qxg6 hxg6); no queen is won. The sequence wins bishop and knight for the rook."
+ },
+ {
+  "text": "If \u2026hxg6 Nfd6 \u2026Rxc8 Nxc8 \u2026Rxc8 Nd6 \u2026Bxd6, you win back their queen on g6.",
+  "where": "ply 50",
+  "why": "No queen of theirs is on g6 at the end of this line; the queens were already exchanged. Mislabelled material."
+ },
+ {
+  "text": "Mind the move order: take your queen on g6 first with Qxg6, then Nxg7. Nxg7 at once runs into \u2026Qxg7, which wins material.",
+  "where": "ply 46",
+  "why": "Seat inversion: it advises the student (Black) to take their own queen with White's Qxg6; the advice is White's."
+ },
+ {
+  "text": "You play Qg6 \u2014 it stops guarding the queen on g6: after a trade there, you take back with the f-pawn and open the f-file toward their king.",
+  "where": "ply 46",
+  "why": "Garbled: the queen cannot stop guarding itself, and the recapture after Qxg6 is with a pawn on f7 or h7 (the game took hxg6); the f-file claim is not established."
+ },
+ {
+  "text": "Their Rb1 was an inaccuracy. Nc4 was the better move: it would take the knight off d6, out of your bishop's reach.",
+  "where": "ply 73",
+  "why": "Rb1 cost about two and a half pawns (board before: Bc6 -3.09; after: Bxd6 -5.49 at d18); the same row says 'Rb1 is a real mistake \u2026 about two pawns worse'. 'Inaccuracy' is wrong."
+ },
+ {
+  "text": "The order matters: \u2026Ne6 before \u2026Bxd6. \u2026Bxd6 at once would meet Rxb6, and the pawn on b6 would simply drop.",
+  "where": "ply 73",
+  "why": "d18 rates \u2026Bxd6 and \u2026Ne6 level (Ne6 -5.53, Bxd6 -5.52); and the Ne6-first line also ends with Rxb6 (lineWins), so b6 drops either way. The order does not matter."
+ },
+ {
+  "text": "With your b-pawn off b7, a6 and c6 are holes; a fianchetto covers them: \u2026Bb7 bring your bishop from c6 to b7.",
+  "where": "ply 73",
+  "why": "c6 holds your own bishop, and \u2026Bb7 would put it back on a square their knight on d6 attacks: Nxb7. The advice is wrong on this board."
+ },
+ {
+  "text": "\u2026e5 is a clear step down from \u2026Rad8, and they stay a little better.",
+  "where": "line board r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 12 Bf4",
+  "why": "d18 on the board after Bf4: \u2026Bc6 -0.23, \u2026e5 -0.82, \u2026Rad8 -1.12 (Black's view): \u2026Rad8 is worse than \u2026e5, not better."
+ },
+ {
+  "text": "\u2026Rad8 is one of the engine's top moves here, with \u2026Bc6 just as good, and the game stays about level.",
+  "where": "line board r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 12 Bf4",
+  "why": "d18: \u2026Rad8 is third, about 0.9 below \u2026Bc6."
+ },
+ {
+  "text": "After Bf4, e5 hits the bishop on f4, but Rad8 is better by about a pawn. A move is not good just because it comes with tempo \u2014 check the specifics.",
+  "where": "line board r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 12 Bf4",
+  "why": "d18: \u2026Rad8 (-1.12) is worse than \u2026e5 (-0.82)."
+ },
+ {
+  "text": "\u2026e5 is playable, a little below \u2026Ne8, and they stay a little better.",
+  "where": "probe",
+  "why": "d18: \u2026Ne8 -1.21 is worse than \u2026e5 -0.82 on this board."
+ },
+ {
+  "text": "After \u2026e5 Nxe5: After \u2026dxe5, Bxf6 wins the material back.",
+  "where": "line board r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 12 Bf4",
+  "why": "After \u2026dxe5 the e5 pawn blocks f4-f6, so Bxf6 is not the next move; the line is Bxe5 \u2026Qa5 Bxf6. Said as written it names an illegal move."
+ },
+ {
+  "text": "After \u2026e5 Nxe5: After \u2026dxe5, Bxf6 wins the material back.",
+  "where": "line board r4rk1/1pqbbppp/p2ppn2/8/P2QP3/2N2N1P/1PP2PP1/R1BR2K1 w - - 0 12 Bf4",
+  "why": "After \u2026e5 Nxe5 \u2026dxe5 the bishop is on f4 and cannot reach f6; the line needs Bxe5 \u2026Qa5 first. Said as the next move, it is illegal."
+ },
+ {
+  "text": "\u2026Bb7 first \u2014 \u2026Ne5 straight away would have run into Nc4, hitting the knight with tempo, and it has to move again, to c4.",
+  "where": "ply 24",
+  "why": "\u2026Ne5 was the engine best (d18 +0.07 vs \u2026Bb7 +0.35); Nc4 is met by \u2026Nxc4, a trade, not a lost tempo."
+ },
+ {
+  "text": "Nxd6 is a safe grab: nothing in the line wins the pawn on d6 back.",
+  "where": "line board 3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w - - 4 14 Nxd6",
+  "why": "Same board says Nxd6 is a real mistake and \u2026e5 wins a knight for two pawns (d18 e5 -2.74 for White). \"Safe grab\" is false."
+ },
+ {
+  "text": "\u2026e5 is a clear step down from \u2026Nc5, and they stay a little better.",
+  "where": "ply 28",
+  "why": "d18 has \u2026e5 at +1.36 for White: clearly better, not a little."
+ },
+ {
+  "text": "After Nf5, their bishop on c8 is trapped: it has no safe square, and \u2026Rxc8 wins it.",
+  "where": "ply 42 / ply 43",
+  "why": "\u2026Rxc8 meets Na7 forking rook and queen (d18 at ply 43 has Qf6/Bf6/Rxd1+ on top; Danya #311). The bishop is not simply won."
+ },
+ {
+  "text": "The dark squares f6 and h6 are weaker after \u2026g6, and it does not matter yet: they have no dark-squared bishop.",
+  "where": "line board bnBr1rk1/5ppp/1pqb4/4pNQ1/P3P3/7P/2P2PP1/R2R2K1 b - - 1 24 g6",
+  "why": "It matters at once: Qh6 is a forced mate (same board: \"they have a forced mate\")."
+ },
+ {
+  "text": "You are 4 points of material up: convert by trading pieces or by attack. Every trade of their queen on h6, rook on a1, rook on d1 and bishop on f5 brings the win closer and takes the risk out. Trading is not the only way, though: an extra piece is one more attacker against their king. Traded down to that piece and pawns, it has the pawns for target practice.",
+  "where": "line board bnBr1rk1/5p1p/1pqb3Q/4pp2/P3P3/7P/2P2PP1/R2R2K1 w - - 0 26 Bxf5",
+  "why": "Advice to convert a material lead is said on a board where they mate in 5 \u2014 misleading."
+ },
+ {
+  "text": "Rxd6 is a real mistake: the engine prefers Qg5. The answer is \u2026Qc7, and the engine rates Rxd6 about a pawn and a half worse.",
+  "where": "probe (id 330)",
+  "why": "d18 has Qg5 as mate in 7 and Rxd6 +2.04: the gap is a forced mate against a two-pawn edge, not about a pawn and a half. The line-board version of the same sentence says 'far worse', which is right."
+ }
+]

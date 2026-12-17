@@ -389,14 +389,24 @@ function guardFirstOn(x: Chess, owner: Color, onlyFirst: string | null): { first
       if (lose <= 0) continue;
       const answer = a.moves({ verbose: true }).find((r) => r.from === guardSq && r.to === t);
       if (!answer) continue;
-      // This order: the guard taken first, then the capture is safe.
+      // This order: the guard taken first, then the capture is safe. They
+      // answer the capture first: every take-back on the guard's square is
+      // played before `then` is tested (v6b F14: Qxg6 …hxg6 leaves the king
+      // guarding g7 — the passed-move board kept White's queen on g6, guarding
+      // it); with no take-back, the owner simply moves again.
       const b = new Chess(x.fen()); b.move(f.san);
-      const bx = asSide(b.fen(), owner);
-      if (!bx) continue;
-      const again = bx.moves({ verbose: true }).find((r) => r.from === y.from && r.to === y.to);
-      if (!again) continue;
-      const c = new Chess(bx.fen()); c.move(again.san);
-      if (legalSeeGainFor(c.fen(), t, foe) > 0) continue;
+      const retakes = b.moves({ verbose: true }).filter((r) => r.to === guardSq);
+      const boards: Chess[] = [];
+      if (retakes.length) for (const r of retakes) { const rb = new Chess(b.fen()); rb.move(r.san); boards.push(rb); }
+      else { const bx = asSide(b.fen(), owner); if (bx) boards.push(bx); }
+      if (!boards.length) continue;
+      const safeAfter = boards.every((bx) => {
+        const again = bx.moves({ verbose: true }).find((r) => r.from === y.from && r.to === y.to);
+        if (!again) return false;
+        const c = new Chess(bx.fen()); c.move(again.san);
+        return legalSeeGainFor(c.fen(), t, foe) <= 0;
+      });
+      if (!safeAfter) continue;
       const g = at(x, guardSq);
       if (!g) continue;
       return { first: f.san, then: y.san, guard: g, square: t, answer: answer.san, wins: lose };

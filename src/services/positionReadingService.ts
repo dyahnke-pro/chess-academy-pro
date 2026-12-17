@@ -1151,13 +1151,24 @@ function fianchettoRoute(fen: string, side: Color, home: Square, complex: 'light
   try { c = new Chess(start); } catch { return null; }
   const b = c.board().flat().find((x) => x && x.color === side && x.type === 'b' && squareColor(x.square) === complex);
   if (!b) return null;
+  const enemy: Color = side === 'w' ? 'b' : 'w';
+  // The bishop must be able to STAND on its fianchetto square: advice to put
+  // it where a cheaper piece of theirs just takes it is no fix (v6b F18: …Bb7
+  // with their knight on d6 hitting b7).
+  const safeAt = (board: Chess, san: string): boolean => {
+    const g = new Chess(board.fen());
+    try { g.move(san); } catch { return false; }
+    return legalSeeGainFor(g.fen(), home, enemy) <= 0;
+  };
   const first = c.moves({ square: b.square, verbose: true }).filter((m) => !m.captured);
-  if (first.some((m) => m.to === home)) return { from: b.square, route: [home] };
+  const direct = first.find((m) => m.to === home);
+  if (direct && safeAt(c, direct.san)) return { from: b.square, route: [home] };
   for (const m of first) {
     const d = new Chess(c.fen()); d.move(m.san);
     let e: Chess;
     try { e = new Chess(forceTurn(d.fen(), side)); } catch { continue; }
-    if (e.moves({ square: m.to, verbose: true }).some((x) => x.to === home && !x.captured) && legalSeeGainFor(d.fen(), m.to, side === 'w' ? 'b' : 'w') <= 0) return { from: b.square, route: [m.to, home] };
+    const last = e.moves({ square: m.to, verbose: true }).find((x) => x.to === home && !x.captured);
+    if (last && legalSeeGainFor(d.fen(), m.to, enemy) <= 0 && safeAt(e, last.san)) return { from: b.square, route: [m.to, home] };
   }
   return null;
 }

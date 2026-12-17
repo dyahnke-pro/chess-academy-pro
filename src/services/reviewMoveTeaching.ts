@@ -379,6 +379,9 @@ function recaptureShiftPoint(fenBefore: string, after: Chess, mv: Move, moverIsS
   const enemy: 'w' | 'b' = mv.color === 'w' ? 'b' : 'w';
   for (const c of after.board().flat()) {
     if (!c || c.color !== mv.color || c.type === 'k' || c.type === 'p') continue;
+    // The queen that moved is not a piece it stopped guarding (v6b F15: …Qg6
+    // read as "stops guarding the queen on g6" — its old square saw g6).
+    if (c.square === mv.to) continue;
     if (!before.attackers(c.square, mv.color).includes(mv.from)) continue;
     if (after.attackers(c.square, mv.color).includes(mv.to)) continue;
     if (after.attackers(c.square, enemy).length === 0) continue;
@@ -860,7 +863,14 @@ export function buildReviewMoveTeachingFact(
       // its own bishop on e2 in the way; "Qc2 … the c-file" behind its knight
       // on c3). The line that named nothing is gone with the cases it hid.
       const at = firstEnemyUpFile(chess, mv.to, mv.color);
-      if (at) return out('file', `${moverIsStudent ? 'Your' : 'Their'} ${PIECE_NOUN[mv.piece]} presses down the half-open ${file}-file at ${moverIsStudent ? 'their' : 'your'} ${PIECE_NOUN[at.type]} on ${at.sq}.`, [at.sq]);
+      // WHAT STANDS BEHIND IT (v6b #45/#49: on c7 the queen looks through
+      // the knight on c3 at the c2 pawn, which nothing guards — so the knight
+      // cannot leave). Said only when the unit behind is theirs and unguarded.
+      const behind = at ? firstEnemyUpFile(chess, at.sq, mv.color) : null;
+      const loose = behind && behind.type !== 'k' && chess.attackers(behind.sq as Sq, mv.color === 'w' ? 'b' : 'w').length === 0 ? behind : null;
+      const whose = moverIsStudent ? 'their' : 'your';
+      const tail = at && loose ? ` Behind it, ${whose} ${PIECE_NOUN[loose.type]} on ${loose.sq} has no guard: if the ${PIECE_NOUN[at.type]} leaves ${at.sq}, the ${PIECE_NOUN[loose.type]} hangs.` : '';
+      if (at) return out('file', `${moverIsStudent ? 'Your' : 'Their'} ${PIECE_NOUN[mv.piece]} presses down the half-open ${file}-file at ${whose} ${PIECE_NOUN[at.type]} on ${at.sq}.${tail}`, loose ? [at.sq, loose.sq] : [at.sq]);
     }
   }
   // (d) Controls central squares, or reaches into the opponent's half.

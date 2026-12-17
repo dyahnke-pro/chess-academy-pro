@@ -705,7 +705,12 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // follow-up of each other top line after the move.
   for (const more of i.reads?.followFirstMore ?? []) {
     if (i.moverIsStudent === undefined || (ff && more.uci === ff.uci && more.line !== more.xLine)) continue;
-    for (const f of readBoardAll('followUpFirst', { words, followFirst: { uci: more.uci, line: more.line }, line: more.xLine })) facts.push({ ...f, source: 'moveOrder', idea: 'order', weight: 66 });
+    // The move is worth what its BEST line says, not what another line —
+    // one where they answer weakly — says (v6b F11: after …Bxb4 the third
+    // line, Rxd8, made …Bxb4 look two pawns better than …Qf6, the engine's
+    // best). The other line's moves stay; its value is the best line's.
+    const xl = xLine ? { ...more.xLine, evaluation: xLine.evaluation, mate: xLine.mate } : more.xLine;
+    for (const f of readBoardAll('followUpFirst', { words, followFirst: { uci: more.uci, line: more.line }, line: xl })) facts.push({ ...f, source: 'moveOrder', idea: 'order', weight: 66 });
   }
   // THE ORDER ON THE BOARD AHEAD (work-b29, David 2026-12-09: "X before Y, and
   // why the other order fails"): the side to move's best move before its

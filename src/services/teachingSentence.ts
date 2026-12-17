@@ -875,6 +875,9 @@ export interface LedgerEntryWords {
   tiedTo: ReadonlyArray<{ piece: string; square: string }> | null;
   /** The other side's pieces (not pawns) already hitting this weak unit (work-b29, OMpu #64). */
   hitBy?: ReadonlyArray<{ piece: string; square: string }>;
+  /** A wing pawn whose loss leaves the other side two or more pawns up on that wing (v6b #101: b6 falls and White
+   *  has three queenside pawns against one): the wing and the two counts after it falls. */
+  fallsTo?: { wing: 'queenside' | 'kingside'; theirs: number; ours: number };
 }
 
 function assetWords(e: LedgerEntryWords): string {
@@ -922,6 +925,8 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
         ? `, already hit by ${sd.mine ? 'their' : 'your'} ${andList(by.map((x) => `${x.piece} on ${x.square}`))}`
         : '';
       const worst = `${weakWords(sd.weak.worst)}${hit}`;
+      const fl = sd.weak.worst.fallsTo;
+      const falls = fl ? ` If it falls, ${sd.mine ? 'they have' : 'you have'} ${countOf(fl.theirs)} ${fl.wing} pawns against ${countOf(fl.ours) === 'zero' ? 'none' : countOf(fl.ours)}.` : '';
       if (sd.weak.count === 1) {
         out.push(sd.mine
           ? rotateStem([`They can get at your weak spot: ${worst}.`, `Your weak spot they can reach is ${worst}.`], l.key)
@@ -932,6 +937,7 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
           ? rotateStem([`They can get at ${n} of your weak spots. The worst is ${worst}.`, `${n} of your weak spots are in their reach. The worst is ${worst}.`], l.key)
           : rotateStem([`You can get at ${n} of their weak spots. The worst is ${worst}.`, `${n} of their weak spots are in your reach. The worst is ${worst}.`], l.key));
       }
+      if (falls) out[out.length - 1] += falls;
     }
   }
   return out.length === 0 ? null : out.map(openSentence).join(' ');
@@ -3101,7 +3107,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'swing': case 'castle-signal': case 'pawn-freed': case 'plan-held': case 'material-open': case 'rook-behind': case 'outpost-trade':
       return p.kind === 'pawn-freed' ? { ...p, move: own(p.move), pushes: p.pushes.map(own) } : p.kind === 'plan-held' ? { ...p, move: own(p.move), held: own(p.held), by: own(p.by) } : { ...p, move: own(p.move) };
     case 'base-choice': return { ...p, hold: own(p.hold), develop: own(p.develop), capture: opp(p.capture) };
-    case 'line-regain': return { ...p, after: opp(p.after), regain: own(p.regain) };
+    case 'line-regain': return { ...p, after: opp(p.after), between: p.between.map((x, k) => (k % 2 === 0 ? own(x) : opp(x))), regain: own(p.regain) };
     case 'route': return { ...p, moves: p.moves.map(own) };
     case 'minority-attack': return { ...p, pawns: p.pawns.map(own), rook: ownN(p.rook) };
     case 'king-in': return { ...p, moves: p.moves.map(own) };
@@ -3235,7 +3241,8 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'material-open':
       return `${mine ? 'You are' : 'They are'} ${p.ahead >= 2 ? `${NUM[Math.floor(p.ahead)] ?? Math.floor(p.ahead)} pawns` : 'a pawn'} up, so opening lines with ${p.move} suits ${mine ? 'you' : 'them'}: the ${p.file}-file has no pawn of ${mine ? 'yours' : 'theirs'} on it now.`;
     case 'line-regain':
-      return `After ${p.after}, ${p.regain} wins the ${p.pawns >= 3 ? 'material' : p.pawns >= 2 ? 'two pawns' : 'pawn'} back.`;
+      // The line is said move by move up to the regain (v6b F23: "After …dxe5, Bxf6" skipped Bxe5 …Qa5).
+      return `After ${[p.after, ...p.between].join(' ')}, ${p.regain} wins the ${p.pawns >= 3 ? 'material' : p.pawns >= 2 ? 'two pawns' : 'pawn'} back.`;
     case 'pawn-offer': {
       const pawns = (cp: number): string => (cp < 25 ? 'about the same' : cp < 60 ? 'about half a pawn worse' : cp < 120 ? 'about a pawn worse' : 'more than a pawn worse');
       const opts = [`${p.best} ignores it and is the engine's choice`, `taking with ${p.take} is ${pawns(p.takeCost)}`];
@@ -3898,11 +3905,13 @@ export function renderPawnClamp(d: { mine: boolean; pawn: string; taken: Array<{
 /** A knight one hop from an outpost its pawn backs and no enemy pawn can
  *  ever hit; `watcher` covers the square now, and a trade there brings the
  *  backing pawn onto it. */
-export function renderOutpostWatch(d: { mine: boolean; knight: string; square: string; pawn: string; watcher: { square: string; piece: string } | null }, key: string): string {
+export function renderOutpostWatch(d: { mine: boolean; knight: string; square: string; pawn: string; watcher: { square: string; piece: string } | null; alsoWatch: Array<{ square: string; piece: string }> }, key: string): string {
   const own = d.mine ? 'your' : 'their';
   const foe = d.mine ? 'their' : 'your';
+  const pn = (x: { square: string; piece: string }): string => `${PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${x.square}`;
+  const watchers = d.watcher ? [d.watcher, ...d.alsoWatch] : [];
   const tail = d.watcher
-    ? ` ${foe === 'your' ? 'Your' : 'Their'} ${PIECE_NAMES[d.watcher.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${d.watcher.square} keeps watch on ${d.square}, but a trade there brings ${own} pawn from ${d.pawn} to ${d.square} instead.`
+    ? ` ${foe === 'your' ? 'Your' : 'Their'} ${andList(watchers.map(pn))} ${watchers.length === 1 ? 'keeps' : 'keep'} watch on ${d.square}, but a trade there brings ${own} pawn from ${d.pawn} to ${d.square} instead.`
     : ` Nothing of ${d.mine ? 'theirs' : 'yours'} covers ${d.square} yet.`;
   return rotateStem([
     `${d.mine ? 'Your' : 'Their'} knight on ${d.knight} can jump to ${d.square}, an outpost: ${own} pawn on ${d.pawn} backs it up, and no pawn of ${d.mine ? 'theirs' : 'yours'} can ever kick it.${tail}`,
@@ -4144,6 +4153,7 @@ function tryWinsText(c: Extract<TryClaim, { kind: 'wins' }>, t: TryLine, student
       // its compensation said — Nd2NeAbF3k8 c5 …Qxd4 … …Nxa1 "they come out
       // 2 pawns' worth up" with the knight on a1 trapped, the engine level.)
       if (c.back && c.stillBehind !== undefined) return `If ${line}, ${who} win back ${what}, but that does not level the material: when the line settles ${who} are still ${c.stillBehind === -1 ? 'a pawn' : `${-c.stillBehind} pawns' worth`} down.${verdict}`;
+      if (c.back && c.backFor) return `If ${line}, ${tryWho(c.gainer === 'w' ? 'b' : 'w', student)} take ${tryUnit(c.backFor, student)} and ${who} win back ${what}.${verdict}`;
       if (c.back) return `If ${line}, ${who} win back ${what}.${verdict}`;
       // MATERIAL INSIDE A LOSING LINE (6si probe …O-O: "they win your bishop
       // on h7 and come out 2 pawns' worth up", the engine +3.5 the other way):
@@ -4236,10 +4246,15 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       `${t.name} does not quite work, because ${tryUnit(c.guard, student)} guards ${c.square}: ${c.take} takes it at once.`,
       `The trouble with ${t.name} is that ${tryUnit(c.guard, student)} guards ${c.square}, so ${c.take} comes at once and the idea does not quite work.`,
     ], stem);
-    case 'trapped': return rotateStem([
-      `${lead}, ${tryUnit(c.unit, student)} is trapped: it has no safe square, and ${c.win} wins it.`,
-      `${lead}, ${tryUnit(c.unit, student)} has no way out: every square it can go to loses it, and ${c.win} comes to take it.`,
-    ], stem);
+    case 'trapped': {
+      const said = rotateStem([
+        `${lead}, ${tryUnit(c.unit, student)} is trapped: it has no safe square, and ${c.win} wins it.`,
+        `${lead}, ${tryUnit(c.unit, student)} has no way out: every square it can go to loses it, and ${c.win} comes to take it.`,
+      ], stem);
+      // The piece that shut the door is its own (mirror PmStO-m1Eu4 #126).
+      const shut = c.shutBy ? ` ${tryUnit(c.shutBy, student).replace(/^./, (x) => x.toUpperCase())} now stands where the ${TRY_PIECE[c.unit.piece]} could have gone.` : '';
+      return `${said}${shut}`;
+    }
     case 'run-ends-up': {
       const lead = c.words;
       return rotateStem([
@@ -4278,6 +4293,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const why = c.pinned ? `: ${tryUnit(c.pinned, student)}, the guard of ${c.taken.square}, is pinned to ${c.pinned.color === student ? 'your' : 'their'} king and cannot take back` : `, and nothing can punish it on ${c.taken.square}`;
       return `If ${t.name}, ${c.reply} takes ${what} straight back${why}. So ${t.name} wins nothing.`;
     }
+    case 'reply-grab-hits': return `If ${t.name} ${c.reply}, the capture on ${c.grabbed.square} also hits ${tryUnit(c.target, student)}, and ${c.cover} covers it.`;
     case 'reply-hits': return c.takesBack ? `If ${t.name}, ${c.reply} takes back and hits ${tryUnit(c.target, student)} as it does.` : `If ${t.name}, ${c.reply} hits ${tryUnit(c.target, student)}.`;
     case 'kicked': return c.covered.length
       ? `${t.name} hits ${tryUnit(c.target, student)} and ${(c.target.color === 'b') === (+c.to[1] > +c.target.square[1]) ? 'drives it back' : 'sends it'} to ${c.to} (${c.reply}): ${andList(c.covered.map((x) => `${andList(x.by.map((u) => tryUnit(u, student)))} ${x.by.length > 1 ? 'cover' : 'covers'} ${x.square}`))}, so the ${TRY_PIECE[c.target.piece]} cannot use ${c.covered.length > 1 ? 'those squares' : 'it'}.`
@@ -4332,6 +4348,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       return `${t.name} puts ${tryUnit(c.piece, student)} in front of ${tryUnit(c.behind, student)} on ${where}, and ${tryUnit(c.slider, student)} looks down it through only ${tryUnit(c.blocker, student)}: once that ${TRY_PIECE[c.blocker.piece]} moves, the ${TRY_PIECE[c.slider.piece]} hits ${own} ${TRY_PIECE[c.piece.piece]} with the ${TRY_PIECE[c.behind.piece]} behind it.`;
     }
     case 'outpost-watch-off': return `If ${t.name}, ${tryUnit(c.piece, student)} no longer covers ${c.square}, the outpost for ${tryUnit(c.knight, student)}: no pawn of ${c.piece.color === student ? 'yours' : 'theirs'} can ever hit that square.`;
+    case 'stops-kick': return `${t.name} blocks ${tryUnit(c.pawn, student)}, so ${c.push} can no longer kick ${tryUnit(c.piece, student)}.`;
+    case 'cuts-guard': return `${t.name} cuts ${tryUnit(c.slider, student)} off ${c.square}, so ${c.fork} next would fork ${c.target.color === student ? 'your' : 'their'} king and ${tryUnit(c.target, student).replace(/^(your|their) /, 'the ')}.`;
+    case 'opens-onto': return `${t.name} moves ${t.mover === student ? 'your' : 'their'} ${TRY_PIECE[t.piece]} out of the way of ${tryUnit(c.slider, student)}, which then reaches ${tryUnit(c.target, student)}: ${c.take} comes in the line.`;
+    case 'leaves-entry': return `${t.name} takes ${t.mover === student ? 'your' : 'their'} ${TRY_PIECE[t.piece]} off the guard of ${c.square}: ${c.reply} comes in there with check, a move that loses material while the ${TRY_PIECE[t.piece]} still guards ${c.square}.`;
     case 'leaves-guard': {
       const whose = t.mover === student ? 'your' : 'their';
       const cover = c.cover ? `, and ${c.cover} has to cover it` : '';
@@ -4413,6 +4433,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}: ${c.then.recapture} runs into ${c.then.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} lets ${c.punish} take ${tryUnit(c.lost, student)}, because ${c.then.recapture} walks into ${c.then.punish}, a discovered check.`], stem)
       : c.discovered
       ? rotateStem([`If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}, a discovered check.`, `If ${t.name} ${c.reply}, ${c.recapture} walks into ${c.punish}: the check uncovers an attack on ${tryUnit(c.lost, student)}.`], stem)
+      : c.fork
+      ? `If ${t.name} ${c.reply}, taking back with ${c.recapture} runs into ${c.punish}, which forks ${c.lost.color === student ? 'your' : 'their'} king and ${tryUnit(c.lost, student).replace(/^(your|their) /, 'the ')}.`
       : c.guard
       ? `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}. ${tryUnit(c.guard, student).replace(/^./, (x) => x.toUpperCase())} guards ${c.lost.square}.`
       : `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}.`;
@@ -4520,6 +4542,12 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     ], stem);
     case 'setup-holds': return `If ${c.side === student ? 'you play' : 'they play'} ${andList(c.moves)}, ${c.side === student ? 'you hold' : 'they hold'}: none of the best lines wins anything.`;
     case 'outpost-if-falls': return `If ${tryUnit(c.pawn, student)} falls (${t.name}), no pawn can ever kick a knight from ${c.square}: a perfect square for ${c.pawn.color === student ? 'their' : 'your'} knight.`;
+    case 'gives-hole': return `${t.name} gives up ${c.hole} for good: no pawn of ${t.mover === student ? 'yours' : 'theirs'} can ever cover it again, and ${tryUnit(c.by, student)} can land there.`;
+    case 'passive-post': {
+      const nm = TRY_PIECE[c.unit.piece];
+      const n = (k: number): string => (k === 0 ? 'no square' : k === 1 ? 'one square' : `${k} squares`);
+      return `${t.name} puts the ${nm} on ${c.to}, a passive post: from there it can step to ${n(c.after)}, against ${c.before} from ${c.unit.square}.`;
+    }
     case 'harmless-hole': return rotateStem([
       `${t.name} gives up ${c.hole} for good, and ${tryUnit(c.by, student)} can land there, but that does not matter here: the engine plays it anyway, and ${tryWho(t.mover, student)} stay winning.`,
       `Strictly, ${t.name} leaves a hole on ${c.hole} for ${tryUnit(c.by, student)}. In this position it is a detail: the engine still picks ${t.name}, and ${tryWho(t.mover, student)} stay winning.`,
@@ -5952,6 +5980,14 @@ export function renderEntryGuard(v: { mine: boolean; guard: string; guardSq: str
     ], stemKeyOf(`entry-guard|${v.guardSq}|${v.to}|theirs`));
 }
 
+/** THE PIECE TIED TO A BLOCK (`lineBlocker`, mirror PmStO-m1Eu4 #53).
+ *  `mine`: the slider looking through is the student's. */
+export function renderLineBlocker(v: { mine: boolean; blocker: string; blockerSq: string; slider: string; sliderSq: string; target: string; targetSq: string }): string {
+  return v.mine
+    ? `Their ${v.blocker} on ${v.blockerSq} is tied there: it stands between your ${v.slider} on ${v.sliderSq} and their ${v.target} on ${v.targetSq}, which can be won once it moves.`
+    : `Your ${v.blocker} on ${v.blockerSq} is tied there: it stands between their ${v.slider} on ${v.sliderSq} and your ${v.target} on ${v.targetSq}, which they can win once it moves.`;
+}
+
 /** THE GUARD THAT HOLDS A KING OFF (`kingHeldOff`). `mine`: the piece held is
  *  the student's. */
 export function renderKingHeldOff(v: { mine: boolean; unit: string; unitSq: string; guard: string; guardSq: string; king: string }): string {
@@ -7139,6 +7175,13 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
           `${first} comes first for a reason: ${then} straight away lets ${guard} take back with ${answer}, which ${gain}. Take the guard first, then ${then}.`,
         ], k);
       }
+      // The imperative is the student's own order; theirs is said as theirs (v6b F14).
+      if (l.owner !== student) {
+        return rotateStem([
+          `Their move order: ${first} takes ${guard} first, then ${then}. ${then} at once would run into ${answer}, which ${gain}.`,
+          `For them it is ${first} before ${then}: the other way round, ${guard} takes back with ${answer} and ${gain}.`,
+        ], k);
+      }
       return rotateStem([
         `Mind the move order: take ${guard} first with ${first}, then ${then}. ${then} at once runs into ${answer}, which ${gain}.`,
         `${first} before ${then}: the other way round, ${guard} takes back with ${answer} and ${gain}.`,
@@ -7661,14 +7704,17 @@ export function renderCheckFirst(x: import('./inBetweenMove').CheckFirst, studen
 
 /** THE HARMLESS ATTACK (`harmlessAttack`). `mine`: the hit piece is the
  *  student's. Moves come marked (Black's with the ellipsis). */
-export function renderHarmlessAttack(v: { mine: boolean; moveSan: string; target: string; targetPiece: string; steps: readonly string[] }): string {
+export function renderHarmlessAttack(v: { mine: boolean; moveSan: string; target: string; targetPiece: string; steps: readonly string[]; trade: string | null; givesPair: boolean }): string {
   const steps = orList(v.steps.slice());
-  return v.mine
+  // The other way out: the piece trades itself off — with the bishop pair
+  // named when that is what the trade gives up (v6b #51).
+  const trade = v.trade ? ` ${v.mine ? 'Or you' : 'Or they'} trade it off with ${v.trade}${v.givesPair ? `, giving up ${v.mine ? 'your' : 'their'} bishop pair` : ''}.` : '';
+  return (v.mine
     ? rotateStem([
       `Their ${v.moveSan} hits your ${v.targetPiece} on ${v.target}, but it is no real threat: the ${v.targetPiece} steps away with ${steps}, safe there, and nothing else is left loose.`,
       `${v.moveSan} attacks your ${v.targetPiece} on ${v.target}, and that is all: ${steps} puts it on a safe square and nothing of yours hangs.`,
     ], stemKeyOf(`${v.moveSan}|${v.target}`))
-    : `Your ${v.moveSan} hits their ${v.targetPiece} on ${v.target}, but it is no real threat: it steps away with ${steps} to a safe square.`;
+    : `Your ${v.moveSan} hits their ${v.targetPiece} on ${v.target}, but it is no real threat: it steps away with ${steps} to a safe square.`) + trade;
 }
 
 /** THE TWO ATTACKS WEIGHED (`siegeBalance`). `mine`: the student's side is the

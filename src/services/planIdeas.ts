@@ -80,7 +80,7 @@ export type PlanIdea =
   | { kind: 'plan-held'; side: Color; move: string; held: string; by: string; pawn: string; hits: string }
   | { kind: 'base-choice'; side: Color; base: string; hold: string; develop: string; capture: string; costCp: number; played: boolean }
   | { kind: 'material-open'; side: Color; move: string; ahead: number; file: string }
-  | { kind: 'line-regain'; side: Color; after: string; regain: string; pawns: number }
+  | { kind: 'line-regain'; side: Color; after: string; between: string[]; regain: string; pawns: number }
   | { kind: 'route'; side: Color; piece: string; moves: string[]; first: boolean; from: string }
   | { kind: 'minority-attack'; side: Color; pawns: string[]; target: string; rook: string | null }
   | { kind: 'king-in'; side: Color; moves: string[] }
@@ -1443,7 +1443,7 @@ function lineRegain(fen: string, lines: readonly EngineLine[]): PlanIdea | null 
     if (!m || !m.captured) continue;
     // Taking straight back on the same square is a recapture, not a plan.
     if (i === 1 && m.to === moves[0].to) continue;
-    if (mat(boards[i + 1]) >= 0 && mat(boards[i + 1]) > down) return { kind: 'line-regain', side, after: moves[0].san, regain: m.san, pawns: mat(boards[i + 1]) - down };
+    if (mat(boards[i + 1]) >= 0 && mat(boards[i + 1]) > down) return { kind: 'line-regain', side, after: moves[0].san, between: moves.slice(1, i).map((x) => x.san), regain: m.san, pawns: mat(boards[i + 1]) - down };
   }
   return null;
 }

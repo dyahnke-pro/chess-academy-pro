@@ -82,6 +82,9 @@ export function answeringMove(fen: string): AnsweringMove | null {
     else if (!refuted && w.win) refuted = { san: m.san, win: w.win };
   }
   if (holds.length !== 1) return null;
+  // What the mover could already win, before any answer: a threat that was
+  // there all along is not one the move made.
+  const base = immediateWin(fen);
   // No quiet move elsewhere holds either: a counter-threat or a check would be
   // another answer, and then this one is no only move.
   for (const m of all) {
@@ -90,6 +93,13 @@ export function answeringMove(fen: string): AnsweringMove | null {
     b.move(m.san);
     if (b.inCheck()) return null;
     if (netLoss(fen, m).loss < ANSWER_THREAT_MIN) return null;
+    // A COUNTER-THREAT IS AN ANSWER TOO (v6b F6: after …Nb8, Ncb5 hits the
+    // queen on c7 — …Nxa6 then loses the queen to Nxc7 — and the engine
+    // prefers it to Qd3): a move that threatens at least the target's worth
+    // in return means the "one answer" is not the only one.
+    const back = flipSideToMove(b.fen());
+    const counter = back ? immediateWin(back) : null;
+    if (counter && (counter.mate || (counter.gain >= (MATERIAL_VALUE[target.type] ?? 0) && counter.gain > base.gain))) return null;
   }
   const one = holds[0];
   return { san: one.san, from: one.from, to: one.to, side: me, target: { square: at, piece: target.type }, threat: { san: threat.san, from: threat.from }, failed: natural.length - 1, refuted };

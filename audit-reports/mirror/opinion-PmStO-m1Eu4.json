@@ -94,8 +94,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "14": {
   "class": "opinion",
@@ -108,8 +109,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "missing"
  },
  "16": {
   "class": "mixed",
@@ -129,8 +131,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "19": {
   "class": "board",
@@ -318,8 +321,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "46": {
   "class": "board",
@@ -346,8 +350,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "50": {
   "class": "board",
@@ -360,8 +365,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "52": {
   "class": "board",
@@ -374,8 +380,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "missing"
  },
  "54": {
   "class": "board",
@@ -416,15 +423,17 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "missing"
  },
  "61": {
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "missing"
  },
  "62": {
   "class": "opinion",
@@ -556,8 +565,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "82": {
   "class": "opinion",
@@ -612,22 +622,25 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "90": {
   "class": "board",
   "half_dropped": null,
   "old_verdict": "corrected",
-  "new_verdict": "corrected",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "corrected"
  },
  "91": {
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "corrected",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "92": {
   "class": "board",
@@ -654,8 +667,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "96": {
   "class": "mixed",
@@ -696,8 +710,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "102": {
   "class": "board",
@@ -843,8 +858,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "missing"
  },
  "125": {
   "class": "board",
@@ -857,8 +873,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "missing",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "127": {
   "class": "board",
@@ -1081,8 +1098,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "162": {
   "class": "board",
@@ -1095,8 +1113,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "missing"
  },
  "164": {
   "class": "board",
@@ -1172,8 +1191,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "whole",
-  "new_verdict": "whole",
-  "reason": ""
+  "new_verdict": "no-why",
+  "reason": "",
+  "v1_new_verdict": "whole"
  },
  "175": {
   "class": "board",
@@ -1193,15 +1213,17 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "missing"
  },
  "178": {
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "179": {
   "class": "board",
@@ -1242,8 +1264,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "185": {
   "class": "board",
@@ -1347,8 +1370,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "missing"
  },
  "200": {
   "class": "board",
@@ -1368,8 +1392,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "203": {
   "class": "board",
@@ -1438,8 +1463,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "226": {
   "class": "opinion",
@@ -1452,8 +1478,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "missing"
  },
  "228": {
   "class": "board",
@@ -1543,8 +1570,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "260": {
   "class": "board",
@@ -1732,15 +1760,17 @@
   "class": "mixed",
   "half_dropped": "a lower-rated player might reject it",
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": "that f4 does not refute …Ne5 is still not said"
+  "new_verdict": "whole",
+  "reason": "that f4 does not refute …Ne5 is still not said",
+  "v1_new_verdict": "missing"
  },
  "292": {
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "missing"
  },
  "293": {
   "class": "opinion",
@@ -1788,8 +1818,9 @@
   "class": "mixed",
   "half_dropped": "no grandmaster would play it, even in blitz",
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": "f4 is still not graded"
+  "new_verdict": "whole",
+  "reason": "f4 is still not graded",
+  "v1_new_verdict": "missing"
  },
  "300": {
   "class": "board",
@@ -1949,8 +1980,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "323": {
   "class": "board",
@@ -1998,8 +2030,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "330": {
   "class": "board",
@@ -2089,15 +2122,17 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "344": {
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "v1_new_verdict": "no-why"
  },
  "345": {
   "class": "board",
