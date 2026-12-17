@@ -1,3 +1,4 @@
 6:22 PM CT Dec 16: step 1 — 390 distinct boards (747 candidate claims, 6 videos) queued; Stockfish 16 MultiPV5 to depth 24, 2 workers, ~80 min. Next: hand-written tests per claim.
 6:26 PM CT Dec 16: step 2 — tests hand-written for 502 checkable claims (of 747 candidates; the rest are plans/descriptions an engine read cannot settle), all named moves legal on their boards; 362 named-move reads queued after the board reads.
 6:47 PM CT Dec 16: step 3 — board reads 160/390 (~35 min left), then 362 named-move reads; scorer written (tools/score.mjs).
+7:28 PM CT Dec 16: step 4 — DONE. 502 claims scored at depths 8–24. Agree at 24: 74.9%; of those, median stable depth 8, mean 11; settled by 14: 80%, by 16: 87%, by 20: 93%. Over all claims right-and-stable at 14/16/20: 60/65/70%. 126 never agree by 24. Only 17 claims truly need 18+. Files: depth-fit.json, depth-fit.md.
