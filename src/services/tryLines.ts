@@ -123,6 +123,10 @@ export type TryClaim =
    *  of theirs can step onto it at once — and it does not matter (bc8,
    *  QVw89_6fh2Y#68–69: …a5 hands b5 to the bishop on d3, "pedantic"). */
   | { kind: 'harmless-hole'; hole: Square; by: TryUnit }
+  /** A pawn try that costs (a quarter pawn or more against the best, the
+   *  mover not winning) and gives up a square for good that a minor of theirs
+   *  can step onto now (v6b #13: …e5 hands d5 to the knight on c3). */
+  | { kind: 'gives-hole'; hole: Square; by: TryUnit }
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
   | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null; reply?: string;
@@ -2199,6 +2203,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'safe-grab': return [c.unit.square];
     case 'outpost-if-falls': return [c.pawn.square, c.square];
     case 'harmless-hole': return [c.hole, c.by.square];
+    case 'gives-hole': return [c.hole, c.by.square];
     case 'reply-pins': return [c.pinned.square, c.behind.square];
     case 'kicked': return [c.target.square, c.to, ...c.covered.map((x) => x.square)];
     case 'reply-hits': return [c.target.square];
@@ -2680,6 +2685,11 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (m.piece === 'p' && !m.captured && (isBest || cost <= 20) && ts?.ahead && ts.band === 'winning') {
       const hh = harmlessHole(args.fen, m);
       if (hh) push(m, hh, null, 0, read);
+    }
+    // THE HOLE THAT DOES MATTER: the same square given up, on a try that costs.
+    if (m.piece === 'p' && !m.captured && !isBest && cost >= 25 && !(ts?.ahead && ts.band === 'winning')) {
+      const hh = harmlessHole(args.fen, m);
+      if (hh && hh.kind === 'harmless-hole') push(m, { kind: 'gives-hole', hole: hh.hole, by: hh.by }, null, 0, read);
     }
   }
   for (const tl of takesAllLose(args.fen, uniq, legal, mover)) push(tl.move, tl.claim, null, 0, tl.read);
