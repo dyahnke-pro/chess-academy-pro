@@ -1,6 +1,6 @@
 {
  "video": "PmStO-m1Eu4",
- "note": "video 6 judged key = judge v2 (second run, 2026-12-16); v1 kept as judge-PmStO-m1Eu4-v1.json",
+ "note": "video 6 judged key = judge v3 (v2 + the seven habit rows, 12-17)",
  "ideas": {
   "0": {
    "ply": 3,
@@ -1066,14 +1066,14 @@
   },
   "94": {
    "ply": 27,
-   "verdict": "missing",
-   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: a general principle (a weak square matters less when watched and hard to occupy); the checkable instance is #95's two watchers",
+   "verdict": "whole",
+   "note": "[v3 finish] habitCues (David 10:36: keep this habit): fixed wording with the board check in the same sentence; computed at ply 28 (no-key walk /tmp/fw/v6hab), held without the key. Checked on the board: outpostWatch: d5 a hole for the c3 knight, the b7 bishop and f6 knight both cover d5",
    "section": "play",
    "coach": {
-    "computer": "-",
-    "text": "",
-    "where": "-",
-    "saidOnSurface": "none"
+    "ply": 28,
+    "computer": "habitCues",
+    "text": "A weak square matters less when several pieces watch it and it is hard to occupy: your bishop on b7 and knight on f6 both watch d5, the square their knight on c3 wants.",
+    "where": "ply 28"
    }
   },
   "95": {
@@ -1576,14 +1576,14 @@
   },
   "140": {
    "ply": 43,
-   "verdict": "no-why",
-   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: the instance is computed (entryGuard, lineBlocker); the general habit needs a habit fact attached to those readers",
+   "verdict": "whole",
+   "note": "[v3 finish] habitCues (David 10:36: keep this habit): fixed wording with the board check in the same sentence; computed at ply 43 (no-key walk /tmp/fw/v6hab), held without the key. Checked on the board: after Nf5 the b5 knight is the one guard of c7; …Qc7 would hit the loose c8 bishop",
    "section": "play",
    "coach": {
-    "computer": "guardRemovalConcept",
-    "text": "Their knight on b5 is all that keeps your queen off c7: once it moves, …Qc7 hits their bishop on c8.",
-    "where": "g43:all, g43:held, g43:saidLive, g44:all, g44:held, g44:saidLive",
-    "saidOnSurface": "learn"
+    "ply": 43,
+    "computer": "habitCues",
+    "text": "Whenever a piece moves, ask which squares it leaves open: their knight on b5 is all that keeps your queen off c7, where …Qc7 would hit their bishop on c8.",
+    "where": "ply 43"
    }
   },
   "141": {
@@ -2194,14 +2194,14 @@
   },
   "193": {
    "ply": 69,
-   "verdict": "no-why",
-   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: habit over the computed weakness count; needs a habit fact",
+   "verdict": "whole",
+   "note": "[v3 finish] habitCues (David 10:36: keep this habit): fixed wording with the board check in the same sentence; computed at ply 69 (no-key walk /tmp/fw/v6hab), held without the key. Checked on the board: queens off; a4, c3, f3, h3 have no pawn guard",
    "section": "play",
    "coach": {
-    "computer": "pictureLedger",
-    "text": "On your side of the ledger: the rook on c8, on a file free of its own pawns. They can get at four of your weak spots. The worst is the doubled pawn on g7. On their side: the knight on b5, on an outpost no pawn can kick, the rook on d1, on a file free of its own pawns and the rook on d3, on a file free of its own pawns. You can get at nine of their weak spots. The worst is the pawn on h3.",
-    "where": "g69:all, g69:held, g69:heldLive",
-    "saidOnSurface": "none"
+    "ply": 69,
+    "computer": "habitCues",
+    "text": "Keep every weakness of theirs in sight and attack them all: their pawns on a4, c3, f3 and h3 have no pawn guarding them: targets for your pieces.",
+    "where": "ply 69"
    }
   },
   "194": {
@@ -2386,14 +2386,14 @@
   },
   "209": {
    "ply": 77,
-   "verdict": "no-why",
-   "note": "[v2] unchanged: reworded list; the stay-flexible habit as he means it is not said.",
+   "verdict": "whole",
+   "note": "[v3 finish] habitCues (David 10:36: keep this habit): fixed wording with the board check in the same sentence; computed at ply 77 (no-key walk /tmp/fw/v6hab), held without the key. Checked on the board: …Rh8 threatens …Rxh3#; the best line has no forced mate (…Bxa4)",
    "section": "play",
    "coach": {
-    "computer": "habitMoments",
-    "text": "You are well ahead, and Bxa4, Ne2+, Bxd6, Rh8 and f6 all keep it: pick the safest, simplest one rather than calculating the sharpest.",
-    "where": "ply 78 (review said)",
-    "saidOnSurface": "review"
+    "ply": 77,
+    "computer": "habitCues",
+    "text": "…Rh8 would set up a mate threat, but there is no forced mate here and the engine's best is …Bxa4: do not lock onto a mating idea you have seen, stay flexible.",
+    "where": "ply 77"
    }
   },
   "210": {
@@ -3819,21 +3819,21 @@
    "section": "review",
    "coach": {
     "computer": "habitMoments",
-    "text": "Re1 is the autopilot move: Nd6 was about two pawns better.",
+    "text": "Re1 is the autopilot move: Nd6 was about two pawns better. Unless time is short, always look for the strongest move.",
     "where": "ply 55",
     "saidOnSurface": "carried over from v1"
    }
   },
   "349": {
    "ply": 54,
-   "verdict": "missing",
-   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: practical habits / mindset cues (stop and think, reset goals, stay flexible, do not fixate) with no board check of their own",
+   "verdict": "whole",
+   "note": "[v3 finish] habitCues (David 10:36: keep this habit): fixed wording with the board check in the same sentence; computed at ply 54 (no-key walk /tmp/fw/v6hab), held without the key. Checked on the board: Qxg6 hxg6 … Nxc8 Rxc8 ends the captures: queens off, seven pieces left",
    "section": "review",
    "coach": {
-    "computer": "-",
-    "text": "",
-    "where": "-",
-    "saidOnSurface": "none"
+    "ply": 54,
+    "computer": "habitCues",
+    "text": "The queens are off and the captures are done, 7 pieces left beside the kings and pawns: this is an endgame now, and when the phase changes, stop and reset your goals.",
+    "where": "ply 54"
    }
   },
   "350": {
@@ -4138,26 +4138,26 @@
   },
   "380": {
    "ply": 27,
-   "verdict": "no-why",
-   "note": "[v2] unchanged in substance (now \"clearly better\"; d18 …Nc5 +0.22, …e5 +1.50); the habit half is set aside.",
+   "verdict": "whole",
+   "note": "[v3 finish] habitCues (David 10:36: keep this habit): fixed wording with the board check in the same sentence; computed at ply 28 (no-key walk /tmp/fw/v6hab), held without the key. Checked on the board: …e5 hits the d4 queen; d18 …Nc5 +0.22, …e5 +1.50",
    "section": "review",
    "coach": {
-    "computer": "tryLines",
-    "text": "…e5 is a clear step down from …Nc5, and they stay clearly better.",
-    "where": "ply 27 (review said)",
-    "saidOnSurface": "review"
+    "ply": 28,
+    "computer": "habitCues",
+    "text": "Do not lock onto …e5: it hits their queen on d4, but …Nc5 is better by about a pawn.",
+    "where": "ply 28"
    }
   },
   "381": {
    "ply": 27,
-   "verdict": "missing",
-   "note": "[v2] unchanged: no new sentence at this board in the second-run recordings; builder BLOCKED: holding d6/b6 is the hedgehog plan; the shape is now named (#59) but its plan is only proven for the true Hedgehog (c4 on the board)",
+   "verdict": "whole",
+   "note": "[v3 finish] habitCues (David 10:36: keep this habit): fixed wording with the board check in the same sentence; computed at ply 27 (no-key walk /tmp/fw/v6hab), held without the key. Checked on the board: pawns on b6 and d6, c-pawn gone, a6/e6 the shape; b6 and d6 cover c5 and e5",
    "section": "review",
    "coach": {
-    "computer": "-",
-    "text": "",
-    "where": "-",
-    "saidOnSurface": "none"
+    "ply": 27,
+    "computer": "habitCues",
+    "text": "Hold your pawns on b6 and d6 where they are for as long as you can: together they take c5 and e5 away from their pieces.",
+    "where": "ply 27"
    }
   },
   "382": {

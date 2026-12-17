@@ -907,6 +907,19 @@
   "id": "93"
  },
  {
+  "text": "A weak square matters less when several pieces watch it and it is hard to occupy: your bishop on b7 and knight on f6 both watch d5, the square their knight on c3 wants.",
+  "order": 1075.2,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "94"
+ },
+ {
   "text": "d5 is an outpost for their knight on c3, one jump away: no pawn of yours can ever kick it, and their pawn on e4 backs it up. Your bishop on b7 and knight on f6 keep watch on d5, but a trade there brings their pawn from e4 to d5 instead.",
   "order": 1095.1,
   "boards": [
@@ -1370,9 +1383,15 @@
   "id": "138"
  },
  {
-  "text": "Their knight on b5 is all that keeps your queen off c7: once it moves, …Qc7 hits their bishop on c8.",
+  "text": "Whenever a piece moves, ask which squares it leaves open: their knight on b5 is all that keeps your queen off c7, where …Qc7 would hit their bishop on c8.",
   "order": 1624.5,
   "boards": [
+   {
+    "after": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnBr1rk1/4bppp/1pqN4/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w -"
+   },
    {
     "at": "bnBr1rk1/4bppp/1pq5/1N2pN2/PP2P3/4Q2P/2P2PP1/R2R2K1 b -"
    }
@@ -2032,9 +2051,15 @@
   "id": "192"
  },
  {
-  "text": "On your side of the ledger: the rook on c8, on a file free of its own pawns. They can get at four of your weak spots. The worst is the doubled pawn on g7. On their side: the knight on b5, on an outpost no pawn can kick, the rook on d1, on a file free of its own pawns and the rook on d3, on a file free of its own pawns. You can get at nine of their weak spots. The worst is the pawn on h3.",
+  "text": "Keep every weakness of theirs in sight and attack them all: their pawns on a4, c3, f3 and h3 have no pawn guarding them: targets for your pieces.",
   "order": 2056.9,
   "boards": [
+   {
+    "after": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b -"
+   },
+   {
+    "at": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/8/3R1K2 w -"
+   },
    {
     "at": "2r2n2/1b2kpp1/1p4p1/1Nb1p3/P3P1P1/2PR1P1P/6K1/3R4 b -"
    }
@@ -2237,9 +2262,15 @@
   "id": "208"
  },
  {
-  "text": "You are well ahead, and Bxa4, Ne2+, Bxd6, Rh8 and f6 all keep it: pick the safest, simplest one rather than calculating the sharpest.",
+  "text": "…Rh8 would set up a mate threat, but there is no forced mate here and the engine's best is …Bxa4: do not lock onto a mating idea you have seen, stay flexible.",
   "order": 2157.1,
   "boards": [
+   {
+    "after": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b -"
+   },
+   {
+    "at": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2PR1PKP/8/1R6 w -"
+   },
    {
     "at": "r7/4kpp1/1pbN2p1/2b1p3/P3PnP1/2P2PKP/8/1R1R4 b -"
    }
@@ -3415,6 +3446,22 @@
   "id": "347"
  },
  {
+  "text": "The queens are off and the captures are done, 7 pieces left beside the kings and pawns: this is an endgame now, and when the phase changes, stop and reset your goals.",
+  "order": 3329.4,
+  "boards": [
+   {
+    "after": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   },
+   {
+    "at": "bnN2rk1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 b -"
+   },
+   {
+    "at": "bnr3k1/5pp1/1p4p1/1Nb1p3/P3P3/2P4P/5PP1/R2R2K1 w -"
+   }
+  ],
+  "id": "349"
+ },
+ {
   "text": "Their Re1 was a mistake, costing about two points. Nd6 was the better move: it would attack your rook.",
   "order": 3329.4,
   "boards": [
@@ -3661,14 +3708,33 @@
   "id": "379"
  },
  {
-  "text": "…e5 is a clear step down from …Nc5, and they stay clearly better.",
+  "text": "Do not lock onto …e5: it hits their queen on d4, but …Nc5 is better by about a pawn.",
   "order": 3558.0,
   "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1p1n2/4p1B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 w -"
+   },
    {
     "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
    }
   ],
   "id": "380"
+ },
+ {
+  "text": "Hold your pawns on b6 and d6 where they are for as long as you can: together they take c5 and e5 away from their pieces.",
+  "order": 3558.0,
+  "boards": [
+   {
+    "after": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/8/P1NQP3/2N4P/1PP2PP1/R1BR1BK1 w -"
+   },
+   {
+    "at": "3r1rk1/1bqnbppp/pp1ppn2/6B1/P1NQP3/2N4P/1PP2PP1/R2R1BK1 b -"
+   }
+  ],
+  "id": "381"
  },
  {
   "text": "…Nc5 is the engine's own choice here, and the game stays about level.",
