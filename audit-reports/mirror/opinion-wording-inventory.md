@@ -66,3 +66,64 @@ danya-build-r1 video-4 merge for the last block). "Done" = removed at the source
 - teachingSentence.ts:4776 "A pawn on the rim is a fair price for holding the centre"; 4840 "a stock move with no bite… the move with a point"; 4922 "Look twice at a move that seems impossible: the plain capture is often the trap"; 4774 "the sharpest answer… Dodging the main line…"; 4900 "a pattern that wins a lot of games in practice" (data-backed); 4702 "trusting judgement over calculation"; 2939-2942 standing ("crushing… not much to discuss", "driver's seat").
 - groundedAnswer.ts:1579 'Well ahead — take the simplest road home.'; exchangeIdeas.ts:583 "X is the simplest"; methodBeat.ts:400 "is the natural move"; moveInsight.ts:695 "the autopilot move"; safetyHabits autopilotGuard wording; queenVsPawn "stalemate is no worry" (checkable: pawns can move).
 - coachPrompts.ts (LLM example prose), thinking lessons, fundamentalLessons.ts (hand-written lesson text, out of scope like src/data/lessons).
+
+## Restored beside its reason, David 2026-12-17
+David 9:57 AM CT: "i want to have some opinion in my app! i regret removing as much as we did." Rule: an
+opinion may be said when it rides WITH its checkable reason, never instead of it, and never false on the board.
+Opinion ideas still do not count in the mirror percentage.
+
+Done on branch `danya-finish` by reversing the source edits of `6815f213` and the three v4-merge removals of
+`76faba4f`, keeping every later change to the same sentences (the centre-grab verdict, the captures band of
+think-budget, the loosening named in the practical-move plan). Every one of the 52 removals had its checkable half
+in the same sentence or the sentence before it, so none stands alone as the reason; all 52 are back, with their
+original rotations (`rotateStem`, keyed on the board, where the source had two or three stems):
+
+| wording restored | rides with |
+|---|---|
+| "keeps it simpler" (speculative) | after the best defence the attack doesn't cover the material |
+| convert habit 3 stems ("simplest wins…", "do not hunt for the brilliancy…", "keeps it simple… the spectacular try…") | win material first, bring every piece in |
+| "a very pleasant position" | nothing of yours is under fire (the pleasant tier is the eval band) |
+| "a good practical move" / "a sound practical choice" | the game stays where it was; the engine prefers X by N |
+| "but it is the simplest" | the capture keeps the game won |
+| "the natural move" / "the natural, best move" / "Castling is the natural move here" | the best move here; gets the king safe |
+| "A move made with one plan in mind does not bind you to it…" | the held break and the move that comes first |
+| "a fair plan" (+ "worth the small loosening") | what the move does, the loosening square, the engine price |
+| ahead-check: "the simple, sound move is enough", "before anything sharp", "this is when players relax", "where most players slip", "sound moves, not brilliant calculation" | nothing loose / X is loose; ask what is loose and what they threaten |
+| grab-or-simple: "the play gets sharp", "keeps it simple", "in a fast game…" | the grab's engine rate, the piece's square, the alternative's price |
+| plain-move: "looks more spectacular… the simple move is enough", "No need for fireworks…" | the flashy try is N worse |
+| looks-scary: "looks under fire… not by how it looks", "looks scary… before you panic" | count the concrete threats: the engine's verdict |
+| think-budget: "pick the safest, simplest one…", "a complicated position, worth a long think…" | the moves that keep it; the capture count |
+| punish-many: "choose the one you can calculate to the end" | both punish, the strongest named |
+| break-too-soon: "A good idea still has to be timed." | the engine's order and the price |
+| attacker-traded: "Each attacker traded makes the defence easier." | the trade line and the square the piece aimed at |
+| won-not-simple: "Practically it is far from simple." | only X keeps the win; the next move's price |
+| quiet: "Learn to play boards like this — the sharp ones build on them." | no capture wins anything |
+| autopilot 2 stems | X was stronger by N |
+| promote 2 stems ("the simple way…", "keeps it simple…") | the lead and the pawn that queens |
+| hit-piece forward: "Never take it for granted…" | the forward move holds as well |
+| "a sharp line to know by heart" / "fewer tricky lines to learn" | masters answer Ng5 hitting f7 twice; …Bc5 gives no forcing answer |
+| practical read 6 stems ("far from simple", "not easy", "dangerous", "hard to play", "easy to miss", "hard to find") | only X keeps it + the measured miss rate |
+| check block: "a paper tiger", "No need to fear" | the block answers the check, nothing loose |
+| "simplify rather than risk it" | the even trade (queens off) |
+| develop over grab: "keeps it simple… nothing to work out / calculate yet" | …Nxd4 is just as good and the pawn is still there |
+| ahead by pawns: "no need to complicate it", "no need for anything fancy", "job is simple play", "no time to relax" | the pawn count, the tally, the plan home |
+| far ahead convert: "takes the risk out", "easier than taking new risks", the won-ending slip lines | trade pieces or attack; which pieces |
+| gambit: "keep the play sharp", "shelf life", "aim for sharp play" | develop fast; the compensation lasts until they develop |
+| queens off early: "a quiet position it did not want", "good for a player who wanted calm…" | the queens are off by move N |
+| slow setup: "patience pays", "no hurry; develop calmly" | no quick win, no pawn takes anything, pieces to bring out |
+| "it is not a scary threat" | X meets it and the score stays |
+| "looks dangerous, but" (check-taken try) | X just takes the queen |
+| namedStructure "theirs is the easier plan for now: what counts is…" | their break can be played, yours cannot |
+| "a highway straight into their position" (reviewMoveTeaching) | takes the open e-file |
+| principleVoice "An open file is a highway", "rushed", "keeps it simple", "Convert with patience", "the calm move", "needs care, not haste" | the rook on the open file; the move throws away N; X holds |
+| conceptEngine "is a highway", "cramps the enemy" | hits pawns from behind; rooks reach the enemy camp |
+| reviewConcepts "highway", "Open files belong to rooks…", "your own rooks stay passive" | the one open file into their position; contest it |
+| moveOrder "the order is what decides" / "the idea is sound; the timing is what decides" | the order and its engine price (said only where the swap costs under 1.5 pawns, evaluation only) |
+| renderMoveOrder "The idea was right; the timing decides." | the line played right away and what it loses |
+| practical-stop "a plain move, but an unpleasant one to face" / "looks modest… annoying to meet" | what it stops and the engine price |
+
+Kept removed: none. No restored wording stands alone as a move's reason; none is a board claim.
+Keys of videos 1–3: the judged mirror files (`mirror--<video>.json`) take back the texts `fe66814a` changed
+(24 + 5 + 7 ideas, incl. the three opinion ideas #241 #334 of video 1 and #155 of video 2, keyed again; they
+still do not count), and the entries are regenerated (`mirror-key-entries.py`). Tests back to their opinion
+words: planIdeas.loosens, moveOrder.timing; habitMoments.wonMany.b1 passes as written.
