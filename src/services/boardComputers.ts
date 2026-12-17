@@ -5190,7 +5190,7 @@ export const BOARD_COMPUTERS = {
         const mark = (x: string, c: Color): string => (c === 'b' ? `…${x}` : x);
         const NAMES: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
         const text = renderHarmlessAttack({ mine, moveSan: mark(moveSan, ha.defender === 'w' ? 'b' : 'w'), target: ha.target,
-          targetPiece: NAMES[ha.targetType] ?? 'piece', steps: ha.steps.map((x) => mark(x, ha.defender)) });
+          targetPiece: NAMES[ha.targetType] ?? 'piece', steps: ha.steps.map((x) => mark(x, ha.defender)), trade: ha.trades.length ? mark(ha.trades[0], ha.defender) : null, givesPair: ha.givesPair });
         const key = `harmless-attack:${ha.target}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [ha.attacker, ha.target, ...ha.steps.map((x) => x.match(/[a-h][1-8]/g)?.pop() ?? '').filter(Boolean)], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));

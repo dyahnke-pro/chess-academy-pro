@@ -7574,14 +7574,17 @@ export function renderCheckFirst(x: import('./inBetweenMove').CheckFirst, studen
 
 /** THE HARMLESS ATTACK (`harmlessAttack`). `mine`: the hit piece is the
  *  student's. Moves come marked (Black's with the ellipsis). */
-export function renderHarmlessAttack(v: { mine: boolean; moveSan: string; target: string; targetPiece: string; steps: readonly string[] }): string {
+export function renderHarmlessAttack(v: { mine: boolean; moveSan: string; target: string; targetPiece: string; steps: readonly string[]; trade: string | null; givesPair: boolean }): string {
   const steps = orList(v.steps.slice());
-  return v.mine
+  // The other way out: the piece trades itself off — with the bishop pair
+  // named when that is what the trade gives up (v6b #51).
+  const trade = v.trade ? ` ${v.mine ? 'Or you' : 'Or they'} trade it off with ${v.trade}${v.givesPair ? `, giving up ${v.mine ? 'your' : 'their'} bishop pair` : ''}.` : '';
+  return (v.mine
     ? rotateStem([
       `Their ${v.moveSan} hits your ${v.targetPiece} on ${v.target}, but it is no real threat: the ${v.targetPiece} steps away with ${steps}, safe there, and nothing else is left loose.`,
       `${v.moveSan} attacks your ${v.targetPiece} on ${v.target}, and that is all: ${steps} puts it on a safe square and nothing of yours hangs.`,
     ], stemKeyOf(`${v.moveSan}|${v.target}`))
-    : `Your ${v.moveSan} hits their ${v.targetPiece} on ${v.target}, but it is no real threat: it steps away with ${steps} to a safe square.`;
+    : `Your ${v.moveSan} hits their ${v.targetPiece} on ${v.target}, but it is no real threat: it steps away with ${steps} to a safe square.`) + trade;
 }
 
 /** THE TWO ATTACKS WEIGHED (`siegeBalance`). `mine`: the student's side is the

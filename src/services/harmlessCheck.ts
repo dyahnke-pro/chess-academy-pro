@@ -9,6 +9,7 @@ import { Chess, type Color, type Square } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
 import { seatCp } from './winChance';
 import type { ReplyLine } from './bothSaved';
+import { MATERIAL_VALUE as VAL } from './pieceValues';
 
 export interface HarmlessCheck {
   /** The side in check. */
@@ -81,6 +82,10 @@ export interface HarmlessAttack {
   targetType: string;
   /** The hit piece's safe moves (SAN). */
   steps: string[];
+  /** The hit piece's captures that trade it off by the exchange count (SAN),
+   *  and whether that trade gives up the defender's bishop pair (v6b #51). */
+  trades: string[];
+  givesPair: boolean;
 }
 
 /** A pawn or knight move of `mover` on `b` (mover to move) after which two or
@@ -110,6 +115,8 @@ function forkNext(b: Chess, defender: Color, mover: Color): { san: string; hits:
 interface KickRead {
   defender: Color; mover: Color; attacker: string; attackerType: string; target: string; targetType: string;
   steps: string[];
+  /** Captures by the hit piece that trade it off by the exchange count. */
+  trades: string[];
   /** Steps safe but for a pawn or knight fork next move: the step and the fork. */
   forked: Array<{ step: string; fork: { san: string; hits: Array<{ square: string; piece: string }> } }>;
 }
@@ -137,9 +144,17 @@ function kickReads(fenBefore: string, san: string): KickRead[] {
     // A real threat: left where it is, the attacker wins it.
     if (legalSeeGainFor(fen, x.square, mover) <= 0) continue;
     const steps: string[] = [];
+    const trades: string[] = [];
     const forked: KickRead['forked'] = [];
     for (const r of c.moves({ square: x.square, verbose: true })) {
-      if (r.captured) continue;
+      if (r.captured) {
+        // A capture that pays for the piece by the exchange count: a trade,
+        // the other way out (his "give up the bishop pair, or move it").
+        const tb = new Chess(fen);
+        try { tb.move(r.san); } catch { continue; }
+        if (!tb.inCheck() && legalSeeGainFor(tb.fen(), r.to as Square, mover) - (VAL[r.captured] ?? 0) <= 0 && legalSeeGainFor(tb.fen(), r.to as Square, mover) > 0) trades.push(r.san);
+        continue;
+      }
       const after = new Chess(fen);
       try { after.move(r.san); } catch { continue; }
       if (legalSeeGainFor(after.fen(), r.to as Square, mover) > 0) continue;
@@ -154,7 +169,7 @@ function kickReads(fenBefore: string, san: string): KickRead[] {
       if (fork) { forked.push({ step: r.san, fork }); continue; }
       steps.push(r.san);
     }
-    out.push({ defender, mover, attacker: m.to, attackerType: m.piece, target: x.square, targetType: x.type, steps, forked });
+    out.push({ defender, mover, attacker: m.to, attackerType: m.piece, target: x.square, targetType: x.type, steps, trades, forked });
   }
   return out;
 }
@@ -189,7 +204,9 @@ export function harmlessAttack(fenBefore: string, san: string, replies: readonly
   try { const c = new Chess(fenBefore); c.move(san); fenAfter = c.fen(); } catch { return null; }
   for (const k of kickReads(fenBefore, san)) {
     const steps = k.steps.filter((st) => { const cost = stepCost(fenAfter, st, k.defender, replies); return cost === null || cost < STEP_COST_CP; });
-    if (steps.length > 0) return { defender: k.defender, attacker: k.attacker, attackerType: k.attackerType, target: k.target, targetType: k.targetType, steps };
+    const bishops = new Chess(fenAfter).board().flat().filter((x) => x && x.color === k.defender && x.type === 'b');
+    const givesPair = k.targetType === 'b' && bishops.length === 2 && new Set(bishops.map((x) => ((x!.square.charCodeAt(0) + Number(x!.square[1])) % 2))).size === 2;
+    if (steps.length > 0) return { defender: k.defender, attacker: k.attacker, attackerType: k.attackerType, target: k.target, targetType: k.targetType, steps, trades: k.trades, givesPair: givesPair && k.trades.length > 0 };
   }
   return null;
 }
