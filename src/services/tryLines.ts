@@ -3070,7 +3070,6 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
   const sameMate = (a: WeighRead, b: WeighRead): boolean => (a.mate === null) === (b.mate === null) && (a.mate === null || Math.sign(a.mate) === Math.sign(b.mate!));
   const gapWord = (cp: number): string => (cp < 40 ? 'little' : cp < 75 ? 'half' : cp < 150 ? 'pawn' : `n${Math.round(cp / 100)}`);
   const badWord = (c: number): string => (c >= 900 ? 'force' : c >= 250 ? 'far' : c < 75 ? 'half' : c < 125 ? 'pawn' : c < 175 ? 'pawn-half' : 'two');
-  const standOf = (r: WeighRead): string => { const x = tryStandingOf(r.mate === null ? r.evaluation : null, r.mate, mover); return x ? `${x.band}:${x.ahead}` : ''; };
   /** The deepest second read holding the moves agrees (every one of that depth), and at least one holds them:
    *  a deeper read outranks a shallower one (6si #28: O-O against a4 is 24cp on the depth-16 reads, a band
    *  edge, and 48cp at depth 20 — "playable, a little below" stands). */
@@ -3088,10 +3087,12 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       const bu = best.moves[0];
       const rival = claim.tiedWith ? ucisOfSan(claim.tiedWith) : null;
       const nearU = claim.near ? ucisOfSan(claim.near) : null;
-      return agreed([u, bu, ...(rival ? [rival] : []), ...(nearU ? [nearU] : [])], (s) => {
+      let tail: WeighRead | null = null;
+      const ok = agreed([u, bu, ...(rival ? [rival] : []), ...(nearU ? [nearU] : [])], (s) => {
         const t2 = readIn(s, u)!; const b2 = readIn(s, bu)!; const top2 = topIn(s);
         if (!sameMate(t2, read) || !sameMate(b2, best)) return false;
-        if (standOf(t2) !== standOf(read)) return false;
+        // the standing tail is said off the deciding read (below): it is not a price, the band is
+        tail = t2;
         if (claim.band === 'best' && claim.near) {
           const n2 = readIn(s, ucisOfSan(claim.near) ?? '');
           if (!n2 || n2.mate !== null) return false;
@@ -3113,6 +3114,12 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
         // the 'bad' price words are said only with the answer (`reply`): without it the sentence names no price
         return claim.band !== 'bad' || !claim.reply || badWord(cost1) === badWord(cost2);
       });
+      // a deciding second read (not the first read itself) gives the standing words
+      if (ok && tail && firstDepth <= Math.max(...seconds.filter((x) => !!readIn(x, u)).map((x) => x.depth))) {
+        const tw = tail as WeighRead;
+        claim.cp = tw.mate === null ? tw.evaluation : null; claim.mate = tw.mate;
+      }
+      return ok;
     }
     if (claim.kind === 'best-alone') {
       const nu = ucisOfSan(claim.next);
@@ -3146,7 +3153,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     return true;
   };
   const push = (m: Move, claim: TryClaim, w: LineWalk | null, at: number, read: WeighRead): void => {
-    if (!priceHolds(m, claim, read)) return;
+    if (!priceHolds(m, claim, read)) { if (process.env.TRY_PRICE_DEBUG) console.log("DROP", m.san, JSON.stringify(claim).slice(0, 160)); return; }
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     const path = w ? sansTo(w, at) : [dotted(m.san, m.color)];
