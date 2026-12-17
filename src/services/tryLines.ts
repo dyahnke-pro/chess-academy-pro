@@ -95,6 +95,10 @@ export type TryClaim =
    *  mover's it would win; the mover's next move in the line guards it (v6b #202:
    *  …Bxd6 Rxb6 hits the bishop on c6, …Rc8 covers it). */
   | { kind: 'reply-grab-hits'; reply: string; grabbed: TryUnit; target: TryUnit; cover: string }
+  /** The try takes the guard off an empty square, and the reply lands there
+   *  with check: with the guard in place the count would have won it (v6b
+   *  #184: …Ne6 leaves d7, and Rd7+ comes in behind the doubled rooks). */
+  | { kind: 'leaves-entry'; square: Square; reply: string }
   /** The try takes a unit and the reply takes one of the same worth on ANOTHER square, safely: nothing is won. `pinned`: a guard of that square that cannot take back because it is pinned to its king. */
   | { kind: 'reply-regains'; reply: string; taken: TryUnit; pinned: TryUnit | null }
   /** The try clears a line for the mover's queen toward their king. */
@@ -2190,6 +2194,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'kicked': return [c.target.square, c.to, ...c.covered.map((x) => x.square)];
     case 'reply-hits': return [c.target.square];
     case 'reply-grab-hits': return [c.grabbed.square, c.target.square];
+    case 'leaves-entry': return [c.square];
     case 'reply-regains': return [c.taken.square, ...(c.pinned ? [c.pinned.square] : [])];
     case 'bad-bishop': return [c.bishop.square, ...c.pawns];
     case 'plan': return planIdeaSquares(c.idea);
@@ -2566,7 +2571,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyGrabHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyGrabHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), leavesEntryRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     // MATERIAL THE ENGINE DOES NOT BEAR OUT IS NOT WON (mirror 1671V8LrEwk #70/#71, ply 14): two pawns' worth or
@@ -2786,6 +2791,22 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
 
 /** `leaves-guard`: see the claim. Counted by the legal exchange on the square (`legalSeeGainFor`), so a piece
  *  lined up behind another counts (Bh6 behind the queen on g7). */
+function leavesEntryRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const r = w.moves[1];
+  if (!t || !r || t.piece === 'p' || t.piece === 'k' || t.captured || r.captured || !r.san.includes('+') || r.piece === 'k' || r.piece === 'p') return null;
+  const mover = t.color; const s = r.to as Square;
+  const b0 = w.boards[0]; const b1 = w.boards[1]; const b2 = w.boards[2];
+  // the try's piece guarded the square before and does not after
+  if (!b0.attackers(s, mover).includes(t.from as Square) || b1.attackers(s, mover).includes(t.to as Square)) return null;
+  // the reply now stands there safely…
+  if (legalSeeGainFor(b2.fen(), s, mover) > 0) return null;
+  // …and with the guard in place the same reply would have lost material there
+  const stay = asTurn(b0, other(mover));
+  if (!stay || !play(stay, uciOf(r))) return null;
+  if (legalSeeGainFor(stay.fen(), s, mover) <= 0) return null;
+  return { claim: { kind: 'leaves-entry', square: s, reply: dotted(r.san, r.color) }, at: 1 };
+}
+
 function leavesGuardRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0]; const r = w.moves[1];
   if (!t || !r || t.piece === 'p' || t.piece === 'k' || t.captured || r.captured || r.san.includes('+') || t.san.includes('+') || r.piece === 'k') return null;
