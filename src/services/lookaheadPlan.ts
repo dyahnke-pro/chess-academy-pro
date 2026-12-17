@@ -36,7 +36,8 @@ import { positionOf } from '../utils/samePosition';
 import { andList, withArticle } from '../utils/andList';
 import { MATERIAL_VALUE } from './pieceValues';
 import { gameBreakthrough } from './gameBreakthrough';
-import { renderBreakthrough } from './teachingSentence';
+import { renderBreakthrough, renderLongBacker } from './teachingSentence';
+import { longBackers } from './longBacker';
 // The PLAN ACROSS MOVES (planArc) — the memory this reader never had. Exposed
 // from here so a surface composes one plan module, not two.
 export { aimsOf, aimWalkableNow, stepArc, withAnnouncement, EMPTY_ARC, type ArcEvent, type ArcState } from './planArc';
@@ -1814,6 +1815,12 @@ export function* gameArcSteps(sans: readonly string[], studentColor: 'white' | '
   }
   // THE MOVE THE GAME TURNED ON (`gameBreakthrough`): the arc's landing for the
   // winner, said on the breakthrough move.
+  // THE BISHOP THAT STOOD WAITING (mirror 26ZXZEiudhA #159), said on the
+  // capture it makes work.
+  for (const lb of longBackers(sans)) {
+    const seat: Seat = lb.side === studentWB ? 'student' : 'opponent';
+    out.set(lb.at, [...(out.get(lb.at) ?? []), { id: `backer:${lb.at}`, kind: 'arrive', seat, text: renderLongBacker(lb, studentWB), squares: [lb.bishop, lb.square] }]);
+  }
   const bt = gameBreakthrough(sans);
   if (bt) {
     const seat: Seat = bt.side === studentWB ? 'student' : 'opponent';

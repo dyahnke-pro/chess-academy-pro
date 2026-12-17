@@ -1,0 +1,312 @@
+{
+ "video": "26ZXZEiudhA",
+ "part": "run3",
+ "run": 3,
+ "ideas": {
+  "33": {
+   "ply": 27,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 28,
+    "computer": "pictureCounterplay",
+    "text": "Their one resource is the pawn break …e5, hitting your pawn on d4. But your Ng3 stops it.",
+    "where": "ply 28"
+   },
+   "note": "Unchanged from run 2 (builder BLOCKED: 'discourages' needs a null-move read). …e5 is named as their resource, but Ng3 gets the credit for stopping it; nothing says Re1 makes …e5 bad because it opens the e-file onto the e7 queen."
+  },
+  "79": {
+   "ply": 20,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 19,
+    "computer": "habitMoments",
+    "text": "With development done, look back at the opening: h3 took …Bg4 away, and a4 takes …b5 away now. Quiet moves that take their ideas away are a plan too. Next, your pawn on d4 wants a pawn guard: once your knight on c3 moves, c3 secures it.",
+    "where": "ply 19"
+   },
+   "note": "Built in round 2: the recap now carries all three parts — development done, h3/a4 taking their ideas away, and c3 to secure d4 once the c3 knight moves. Checked on the board after a4: d4 is hit by Nc6 and Qd6 with no pawn guard."
+  },
+  "80": {
+   "ply": 26,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 27,
+    "computer": "computeMoveFundamentals",
+    "text": "You play Re1 — it lines up on their queen on e7 through e2 and e6: when those pieces move, the queen is hit.",
+    "where": "ply 27"
+   },
+   "note": "Unchanged (builder BLOCKED: a recap of later moves is review-only). Re1's x-ray is said with its why; the knights-to-central-squares half sits in separate sentences; no single middlegame recap joins them."
+  },
+  "112": {
+   "ply": 18,
+   "game": 1,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 18,
+    "computer": "computeMoveFundamentals",
+    "text": "Your d5 kicks their knight off e4, gaining time, and from d5 the pawn keeps it from coming back to e4.",
+    "where": "ply 18"
+   },
+   "note": "'For good' overstates it (c3-c4 can still challenge d5, builder's read); our sentence now says the true version: the kick gains time and the d5 pawn keeps the knight off e4 while it stands."
+  },
+  "113": {
+   "ply": 18,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 18,
+    "computer": "whyNotMove",
+    "text": "…d5 gives up the e5 square for good: no pawn of yours can cover it again, and their knight on f3 can get there. Your bishop on g7 still covers e5, though, and your pawn on e7 can still step up to e5 later to fill it.",
+    "where": "ply 18"
+   },
+   "note": "Built: the e5 hole is said together with his reassurance — the g7 bishop still covers e5 and …e5 can come later to fill it. True on the board (f6 empty, e6 empty, no black f-pawn)."
+  },
+  "123": {
+   "ply": 31,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 32,
+    "computer": "habitMoments",
+    "text": "Eleven captures are on the board for the two sides: go through each one for its tactics before you choose. Nxe5 is one that works.",
+    "where": "ply 32"
+   },
+   "note": "Built: the captures habit now fires on the …Nxe5 board. Checked: 7 Black captures + 4 White captures = eleven; …Nxe5 is the engine's best."
+  },
+  "129": {
+   "ply": 40,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "habitMoments",
+    "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+    "where": "ply 40"
+   },
+   "note": "Same sentence as run 2, now extended; …c5 takes d4 from the b3 knight before the queenside play."
+  },
+  "130": {
+   "ply": 40,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "habitMoments",
+    "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+    "where": "ply 40"
+   },
+   "note": "Same as run 2 (extended form): a quiet move that takes away their answer keeps the plan running."
+  },
+  "131": {
+   "ply": 40,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "habitMoments",
+    "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+    "where": "ply 40"
+   },
+   "note": "Same as run 2 (extended form): the square is taken in advance."
+  },
+  "140": {
+   "ply": 62,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 62,
+    "computer": "habitMoments",
+    "text": "h5 sets your passed pawn running: four steps to h1, plus one more to clear your own rook on h3 out of its road, and their king on b2 is six moves from h1, too far to catch it. Count the king's moves before you react to their threats.",
+    "where": "ply 62"
+   },
+   "note": "Built (pawn-runs): on the …h5 board the race is counted — four steps plus clearing the h3 rook against the king six moves from h1 — and closed on counting before reacting to their threats. True: pawn on h5 needs h4-h3-h2-h1, Kb2 is six files from h1."
+  },
+  "141": {
+   "ply": 68,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 68,
+    "computer": "habitMoments",
+    "text": "Before reacting, ask whether it is really a threat: their rook on a6 eyes your bishop on f6, yet taking it wins them nothing. Your pawn on e7 is safe too: their rook on e3 hits it, but your bishop on f6 guards it. Still check what they can hit next: Ra8 or Rc6 would hit your rook on c8, Ra1 or Re1 your rook on h1, and each time your piece simply takes the one that hits it.",
+    "where": "ply 68"
+   },
+   "note": "Built: the not-a-threat habit now also checks what they can hit next, including the h1 rook (Ra1/Re1), and finds each hitter simply taken. His point is a habit (stay careful, check the rook), and the sentence does exactly that check. Verified with python-chess after …h3: Ra8/Rc6/Ra1/Re1 are each met by a rook capture."
+  },
+  "147": {
+   "ply": 16,
+   "game": 1,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 16,
+    "computer": "planIdeas",
+    "text": "…h6 takes g5 from their knight: a fair plan, worth the small loosening in front of your king on g8. The engine prefers …d5, a little better.",
+    "where": "ply 16"
+   },
+   "note": "Unchanged (builder BLOCKED: practical-move read lacks a developing move in MultiPV 5). …h6 as a fair prophylactic plan with …d5 slightly better is said, not that a strong player could simply develop here."
+  },
+  "148": {
+   "ply": 18,
+   "game": 1,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 18,
+    "computer": "computeMoveFundamentals",
+    "text": "Your d5 kicks their knight off e4, gaining time, and from d5 the pawn keeps it from coming back to e4.",
+    "where": "ply 18"
+   },
+   "note": "Still short (builder BLOCKED): the kick is said, not that the knight lands on a worse square. The engine keeps Ng3 and Nc5 level and habitMoments on this board says Nc5 holds as well, so his 'worse square' is unproven rather than wrong; left no-why, not corrected."
+  },
+  "153": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 23,
+    "computer": "moveOrder",
+    "text": "…b6 first — …Qd6 straight away would run into Qe3, and the engine rates it about half a pawn worse. Both moves belong in the plan; the order is what decides.",
+    "where": "ply 23"
+   },
+   "note": "Built (moveOrder now carries the principle): on the board after Qd3 the …Qd6 idea is right but its timing loses about half a pawn to Qe3 — 'both moves belong in the plan; the order is what decides'. Two boards after his (ply 20 line 2) but the same …Qd6 timing idea. Checked d18: …b6 +5.59 vs …Qd6 +5.29 for Black (about 0.3)."
+  },
+  "155": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "tryLines",
+    "text": "If Bf4 …Rxf4 Nxf4 …Qxf4, you come out a pawn up. That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so you stand better than a point says. Trade down to an ending, though, and the rook often catches up, picking off pawns.",
+    "where": "probe"
+   },
+   "note": "Same as run 2 (extended form)."
+  },
+  "156": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "tryLines",
+    "text": "If Bf4 …Rxf4 Nxf4 …Qxf4, you come out a pawn up. That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so you stand better than a point says. Trade down to an ending, though, and the rook often catches up, picking off pawns.",
+    "where": "probe"
+   },
+   "note": "Built: the Bf4 line's sentence now carries the ending half — traded down, the rook often catches up, picking off pawns."
+  },
+  "157": {
+   "ply": 40,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "habitMoments",
+    "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+    "where": "ply 40"
+   },
+   "note": "Built: the habit is now said with the prophylaxis act — before each move, ask where their pieces want to go next."
+  },
+  "158": {
+   "ply": 38,
+   "game": 1,
+   "verdict": "missing",
+   "note": "Still missing (builder BLOCKED: no bishop trade on offer on the …Bf6 board). Nearest: 'Your bishop on f6 is uncontested…sweeps seven squares' (quality, but no compare-before-trading)."
+  },
+  "175": {
+   "ply": 31,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 32,
+    "computer": "habitMoments",
+    "text": "Eleven captures are on the board for the two sides: go through each one for its tactics before you choose. Nxe5 is one that works.",
+    "where": "ply 32"
+   },
+   "note": "Built: same captures sentence as #123 — go through each capture for its tactics."
+  },
+  "177": {
+   "ply": 40,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "habitMoments",
+    "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+    "where": "ply 40"
+   },
+   "note": "Same as run 2 (extended form)."
+  },
+  "181": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "tryLines",
+    "text": "If Bf4 …Rxf4 Nxf4 …Qxf4, you come out a pawn up. That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so you stand better than a point says. Trade down to an ending, though, and the rook often catches up, picking off pawns.",
+    "where": "probe"
+   },
+   "note": "Same as run 2 (extended form): Bf4 allows …Rxf4 and two pieces for the rook."
+  },
+  "183": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 35,
+    "computer": "lineTactics",
+    "text": "If …Bc8, Bxd5 pins their knight on c6 to their rook on a8.",
+    "where": "ply 35"
+   },
+   "note": "Unchanged in the recording: the builder's escape sentence (Bxd5 …exd5 Nxc7 gets it out) lives on a bench read that is not in v3 — the Nxa6 probe carries no …Bc8 line. Still only Bxd5's pin."
+  },
+  "191": {
+   "ply": 10,
+   "game": 1,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 9,
+    "computer": "openingEquivalence",
+    "text": "They play Nc3 — it transposes into the Pirc Defense: Classical Variation, Schlechter Variation.",
+    "where": "ply 9"
+   },
+   "note": "Unchanged (builder BLOCKED: no named line reaches the Bd3+h3 board in openings-lichess.json)."
+  },
+  "192": {
+   "ply": 18,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 19,
+    "computer": "habitMoments",
+    "text": "With development done, look back at the opening: h3 took …Bg4 away, and a4 takes …b5 away now. Quiet moves that take their ideas away are a plan too. Next, your pawn on d4 wants a pawn guard: once your knight on c3 moves, c3 secures it.",
+    "where": "ply 19"
+   },
+   "note": "Same as run 2, now extended with the c3 plan; the h3/a4 prophylaxis thread is still its core."
+  }
+ },
+ "falseCheck": {
+  "g0 p48 habitMoments": "fixed: now 'nets them a queen and a pawn for a knight' — true at d18 (…Nxd1 Nge5 …Nd5 Rxd1 …Nxf4)",
+  "g0 p57 Earlier your g3": "gone from v3",
+  "g1 p51 isolated keep pieces on": "gone from ply 51, BUT the same boardPlanFacts sentence still fires on ply 50 (Black a piece up, queens off): \"You're playing with the isolated pawn on e7 — keep pieces on and use the open lines for activity. Don't drift into the endgame where it's a target.\" — false",
+  "g1 p32 two pieces up": "gone; now 'You are a piece up' — true",
+  "g1 p77 h1=Q is the lever": "gone; but tryLines still words the promotion as a pawn move: '…h1=Q hits their pawn on f3: a pawn break against the chain.' and '…h1=Q puts a pawn where it guards your rook on c1.' (pre-existing, false wording)"
+ },
+ "newFalse": [
+  {
+   "game": 1,
+   "ply": 51,
+   "computer": "situationLesson",
+   "text": "With a pawn more (five pawns against four), your job is simple play: there is no need for anything fancy.",
+   "why": "NEW in v3. Black (student) is a bishop up, not a pawn up; pawns are 5 v 5 on the board (and 4 v 5 after …cxb3 axb3). Wrong material read/seat. Same for the follow-ups \"Trade toward the ending, where the extra pawn counts most.\" and \"A pawn won is no time to relax…\""
+  },
+  {
+   "game": 1,
+   "ply": 20,
+   "computer": "moveOrder",
+   "text": "The order matters: …Nc6 before …Qd6. …Qd6 at once would have met Nd3, and the engine rates it about 5 pawns worse.",
+   "why": "pre-existing (in v2), held: d18 …Nc6 -0.48 vs …Qd6 -0.74, about a quarter pawn, not 5"
+  }
+ ]
+}

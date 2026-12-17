@@ -44,6 +44,10 @@ export interface BreakPrep {
   reason: ReadyReason;
   /** The file the break opens, for `rook-on-file`. */
   file: string | null;
+  /** On `backs-square`: the queen move that would add one more guard to the
+   *  break's square next (legal, landing safely, newly guarding it) — the
+   *  rest of the plan (video 4: …Nc6, then …Qd6 onto e5). Null otherwise. */
+  nextGuard: { san: string; to: Square } | null;
   squares: Square[];
   key: string;
 }
@@ -78,9 +82,25 @@ function breakBacked(fenBefore: string, san: string): BreakPrep | null {
       prep: { san: mv.san, from: mv.from, to: mv.to, piece: mv.piece },
       brk: { san: x.san, from: x.from, to: x.to },
       between: 0, reason: 'backs-square', file: null,
+      nextGuard: mv.piece === 'q' ? null : queenNextGuard(asMe, x.to, me),
       squares: [...new Set([mv.from, mv.to, x.from, x.to])],
       key: `break-prep:${x.from}${x.to}`,
     };
+  }
+  return null;
+}
+
+/** A queen move of `me` on `fen` (me to move) that lands safely and newly
+ *  guards `sq`; the first by SAN order, or null. */
+function queenNextGuard(fen: string, sq: Square, me: Color): { san: string; to: Square } | null {
+  const b = new Chess(fen);
+  if (b.attackers(sq, me).some((a) => b.get(a)?.type === 'q')) return null;
+  const them: Color = me === 'w' ? 'b' : 'w';
+  const moves = b.moves({ verbose: true }).filter((x) => x.piece === 'q' && !x.captured && !x.san.includes('+')).sort((x, y) => (x.san < y.san ? -1 : 1));
+  for (const x of moves) {
+    const c = new Chess(fen); c.move(x.san);
+    if (!c.attackers(sq, me).includes(x.to) || legalSeeGainFor(c.fen(), x.to, them) > 0) continue;
+    return { san: x.san, to: x.to };
   }
   return null;
 }
@@ -154,7 +174,7 @@ function breakPrepByLine(fenBefore: string, san: string, lineAfter: readonly str
         prep: { san: mv.san, from: mv.from, to: mv.to, piece: mv.piece },
         brk: { san: m.san, from: brkFrom, to: brkTo },
         between: mine,
-        reason, file,
+        reason, file, nextGuard: null,
         squares: [...new Set([mv.from, mv.to, brkFrom, brkTo])],
         key: `break-prep:${brkFrom}${brkTo}`,
       };
@@ -183,7 +203,8 @@ export function breakPrepLine(p: BreakPrep, fenBefore: string, whose: 'your' | '
     'rook-on-file': `The rook is on the ${p.file}-file first, so the file the break opens is already ${whose === 'your' ? 'yours' : 'theirs'}.`,
   };
   const why = WHY[p.reason];
-  return `${lead} ${why}`;
+  const next = p.nextGuard ? ` Next, ${student(fenBefore) === 'b' ? '…' : ''}${p.nextGuard.san} adds ${whose} queen as one more guard on ${p.brk.to}.` : '';
+  return `${lead} ${why}${next}`;
 }
 
 /**

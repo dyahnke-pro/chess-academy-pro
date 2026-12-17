@@ -194,6 +194,25 @@ export function lineShapePlies(sans: readonly string[], fen: string | null, winn
     }
     out.push(i);
   });
+  // A MOVE THAT CLEARS THE SQUARE A SAID PAWN PUSH GOES TO IS SAID TOO (Danya
+  // v4 26ZX 34…h3: "you play h2 and h1=Q two moves later" left out the rook
+  // stepping off h1, so the pawn queened on a square its own rook held). A
+  // pawn cannot push onto a man; the left-out move that empties the square is
+  // part of the push. (A piece landing where another left is clear enough.)
+  if (fen) {
+    const froms: string[] = [];
+    try {
+      const c = new Chess(fen);
+      for (const s of sans) froms.push(c.move(s.replace(/^…|^\.\.\./, '')).from);
+    } catch { /* the playable prefix */ }
+    const add = new Set<number>();
+    for (const i of out) {
+      const to = dest(sans[i]);
+      if (!to || !/^(?:…|\.\.\.)?[a-h]/.test(sans[i]) || sans[i].includes('x')) continue;
+      for (let j = 0; j < i && j < froms.length; j += 1) if (!out.includes(j) && froms[j] === to) add.add(j);
+    }
+    if (add.size) return [...new Set([...out, ...add])].sort((a, b) => a - b);
+  }
   return out;
 }
 

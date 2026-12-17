@@ -73,6 +73,32 @@ function isRow(sqs: readonly Square[]): boolean {
   return sqs.every((q, i) => q[1] === sqs[0][1] && (i === 0 || q.charCodeAt(0) === sqs[i - 1].charCodeAt(0) + 1));
 }
 
+/** How the side without a centre can still hit it (video 4, the Modern: the
+ *  centre given up, then hit by …Bg7 and the …c5/…e5 breaks). `pieces`: a
+ *  knight or bishop still at home whose one move lands on a square from which
+ *  it attacks a centre pawn; `breaks`: a pawn push (one step, or two from its
+ *  start) onto a square from which the pawn attacks a centre pawn. SAN, sorted. */
+function hitsOnCentre(c: Chess, side: Color, pawns: readonly Square[]): { pieces: string[]; breaks: string[] } {
+  const foe = other(side);
+  const parts = c.fen().split(' ');
+  parts[1] = foe; parts[3] = '-';
+  let b: Chess;
+  try { b = new Chess(parts.join(' ')); } catch { return { pieces: [], breaks: [] }; }
+  if (b.inCheck()) return { pieces: [], breaks: [] };
+  const home = foe === 'w' ? ['b1', 'g1', 'c1', 'f1'] : ['b8', 'g8', 'c8', 'f8'];
+  const pieces = new Set<string>(); const breaks = new Set<string>();
+  for (const m of b.moves({ verbose: true })) {
+    if (m.captured || m.san.includes('+')) continue;
+    const isMinor = (m.piece === 'n' || m.piece === 'b') && home.includes(m.from);
+    if (!isMinor && m.piece !== 'p') continue;
+    const a = new Chess(parts.join(' '));
+    a.move(m.san);
+    if (!pawns.some((p) => a.attackers(p, foe).includes(m.to))) continue;
+    (m.piece === 'p' ? breaks : pieces).add(m.san);
+  }
+  return { pieces: [...pieces].sort(), breaks: [...breaks].sort() };
+}
+
 /** The pawn centre one side owns unopposed, or null. `student` decides "you" / "they". */
 export function pawnCentre(fen: string, student: Color): PawnCentre | null {
   let c: Chess;
@@ -96,7 +122,16 @@ export function pawnCentre(fen: string, student: Color): PawnCentre | null {
     // to f5"), never square by square; the board lights each one.
     const taken = takes.length >= 3 && isRow(takes) ? `the ${countWord(takes.length)} squares from ${takes[0]} to ${takes[takes.length - 1]}` : andList(takes);
     const text = `${owner} ${pawnWord} ${pawns.length === 1 ? 'holds' : 'hold'} the centre${joinClause}. ${foe} no centre pawn to challenge ${pawns.length === 1 ? 'it' : 'them'}, and ${pawns.length === 1 ? 'it takes' : 'they take'} ${taken} away from ${mine ? 'their' : 'your'} pieces.`;
-    return { side, pawns, joins, takes, text, squares: [...new Set([...pawns, ...joins, ...takes])] };
+    const hit = hitsOnCentre(c, side, pawns);
+    const them = pawns.length === 1 ? 'it' : 'them';
+    const dot = side === 'w' ? '…' : '';
+    const hitText = hit.pieces.length || hit.breaks.length
+      ? ` ${mine ? 'They' : 'You'} can still hit ${them}${hit.pieces.length && hit.breaks.length ? ' with pieces and pawns' : ''}: ${[
+        hit.pieces.length ? `${andList(hit.pieces.map((x) => `${dot}${x}`))} ${hit.pieces.length === 1 ? 'aims' : 'aim'} at ${them}` : '',
+        hit.breaks.length ? `${andList(hit.breaks.map((x) => `${dot}${x}`))} ${hit.breaks.length === 1 ? 'strikes' : 'strike'} at ${them}` : '',
+      ].filter(Boolean).join(', and ')}.`
+      : '';
+    return { side, pawns, joins, takes, text: text + hitText, squares: [...new Set([...pawns, ...joins, ...takes])] };
   }
   return null;
 }

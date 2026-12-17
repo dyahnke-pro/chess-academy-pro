@@ -1,0 +1,393 @@
+[
+ {
+  "id": 121,
+  "game": 1,
+  "ply": 30,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/2p1p1b1/1pnq2pp/p2p1b2/3P1r2/1NP2N1P/PP1Q1PP1/2KR3R w - - 0 16",
+   "move": "a4",
+   "line": []
+  },
+  "gist": "If White pushes a4 himself he weakens his own queenside.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 30,
+   "computer": "tryLines",
+   "text": "a4 is a clear step down from Ne5, and you stay winning.",
+   "where": "probe"
+  },
+  "note": "the try is judged worse, but his reason, that a4 weakens White's own queenside (b4/b3 squares, the a-pawn a target), is not said. The try computer's structure reads (studentMoveStructure for their move) should name the weakened squares.",
+  "engine": "d18 on g2 board 30: Ne5 -5.51, Qe2 -5.54; Black winning whatever White does",
+  "checkerFlag": null
+ },
+ {
+  "id": 122,
+  "game": 1,
+  "ply": 30,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/p1p1p1b1/1pnq2pp/3p1b2/3P1r2/1NP2N1P/PP1Q1PP1/2KR3R b - - 3 15",
+   "move": "a5",
+   "line": []
+  },
+  "gist": "Plan: push …a4 and …a3, drive the knight back, then swing the rook via a5 to b5.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 30,
+   "computer": "planIdeas",
+   "text": "A good plan for you: …a4 hits their knight on b3, then after Ne5, …Nxe5 takes their knight on e5.",
+   "where": "ply 30"
+  },
+  "note": "only the first step (…a4 against the b3 knight) is computed here; …a3 and the rook swing via a5 to b5 are not (…a3 appears on later boards). planIdeas should carry the whole queenside plan including the rook lift along the 5th rank.",
+  "engine": "d18 on g2 board 29: …Rxf3 -5.83, …a5 -5.73: agrees …a5 is good",
+  "checkerFlag": null
+ },
+ {
+  "id": 154,
+  "game": 1,
+  "ply": 32,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/2p1p1b1/1pnq2pp/p2pNb2/3P1r2/1NP4P/PP1Q1PP1/2KR3R b - - 1 16",
+   "move": "Nxe5",
+   "line": []
+  },
+  "gist": "…Nxe5 was the key move: Qxf4 runs into …Nd3+ with a discovered attack on the queen.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 32,
+   "computer": "tryLines",
+   "text": "If Qxf4 …Nd3+ Rxd3 …Qxf4+, you win their queen on f4 and come out a pawn up.",
+   "where": "ply 32"
+  },
+  "note": "the tactic is computed and is what makes …Nxe5 the key move, but its motif is not named: …Nd3+ is a discovered attack (it uncovers the d6 queen onto f4). We describe it as a check that also hits the queen. detectTacticType / motifNaming should name the discovery here.",
+  "engine": "d18 on g2 board 31: …Nxe5 -5.52, the best move; after Qxf4 …Nd3+, -7.98",
+  "checkerFlag": null
+ },
+ {
+  "id": 127,
+  "game": 1,
+  "ply": 38,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/2p1p3/1p4pp/p2Rbb2/5r2/1NP4P/PP3PP1/2K4R b - - 0 19",
+   "move": "Bf6",
+   "line": []
+  },
+  "gist": "Put the bishop on f6 to keep the long diagonal.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 38,
+   "computer": "alsoGood",
+   "text": "…Bf6 and …Bd6 both hold here, and what separates them is that your bishop does more on f6, with 7 squares from there against 4 on d6.",
+   "where": "ply 38"
+  },
+  "note": "we say f6 is the more active square, not his reason, the long diagonal (a1-h8 toward c3 and their king). Worse, situationLesson on this board calls that diagonal granite (blocked at c3), the opposite framing; the diagonal later wins the game (…Rxc3+). squareReads should name the long diagonal and its target c3.",
+  "engine": "d18 on g2 board 37: …a4 -5.65, …Bf6 -5.54, …Bd6 -5.47: agrees, both bishop moves fine",
+  "checkerFlag": null
+ },
+ {
+  "id": 159,
+  "game": 1,
+  "ply": 38,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r5k1/2p1p3/1p4pp/p2Rbb2/5r2/1NP4P/PP3PP1/2K4R b - - 0 19",
+   "move": "Bf6",
+   "line": []
+  },
+  "gist": "Keeping the dark bishop on the long diagonal is what won the game.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 38,
+   "computer": "detectCentralKingDanger",
+   "text": "Your bishop on f6 is uncontested: they have no dark-squared bishop to trade it off, and it sweeps seven squares.",
+   "where": "ply 38"
+  },
+  "note": "the bishop's strength is computed, but not that keeping it on the long diagonal decided the game (its pressure on c3 is what later makes …Rxc3+ work). A retrospective game-arc read (gameArcSteps) linking ply 38 to ply 72 would carry it.",
+  "engine": "d18 on g2 board 37: …a4 -5.65, …Bf6 -5.54, …Bd6 -5.47: agrees, both bishop moves fine",
+  "checkerFlag": null
+ },
+ {
+  "id": 129,
+  "game": 1,
+  "ply": 40,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/2p1p3/1p3bpp/p2R1b2/5r2/1NP2P1P/PP4P1/2K4R b - - 0 20",
+   "move": "c5",
+   "line": []
+  },
+  "gist": "…c5 first, to keep the knight out of d4 before …a4.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 40,
+   "computer": "buildReviewMoveTeachingFact",
+   "text": "Your c5 fights for the center from the flank: d4, keeping their rook off it.",
+   "where": "ply 40"
+  },
+  "note": "…c5 covering d4 is said (as against the rook), but not his reason: it keeps the knight out of d4 so that …a4 can follow without Nd4. moveOrder should pair them: '…c5 before …a4: …a4 at once meets Nd4' (the probe on …a4 has the Nd4 route).",
+  "engine": "d18 on g2 board 39: …Ra4 -5.58, …Be6 -5.52 (…c5 not in the top 3); after …a4, Nd4 -5.26",
+  "checkerFlag": null
+ },
+ {
+  "id": 131,
+  "game": 1,
+  "ply": 40,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r5k1/2p1p3/1p3bpp/p2R1b2/5r2/1NP2P1P/PP4P1/2K4R b - - 0 20",
+   "move": "c5",
+   "line": []
+  },
+  "gist": "When you can afford it, take away the opponent's squares in advance.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 39,
+   "computer": "planIdeas",
+   "text": "Their knight has a central square to go to: Nd4, where no pawn of yours hits it. Put the pieces on central squares first.",
+   "where": "ply 39"
+  },
+  "note": "the square their knight wants (d4) is computed, but only as their plan; the principle of taking it away in advance when you can afford it (…c5) is not said. moveStops on …c5 should say it takes d4 from the knight before it gets there.",
+  "engine": "d18 on g2 board 39: …Ra4 -5.58, …Be6 -5.52 (…c5 not in the top 3); after …a4, Nd4 -5.26",
+  "checkerFlag": null
+ },
+ {
+  "id": 157,
+  "game": 1,
+  "ply": 40,
+  "seat": "b",
+  "board": {
+   "kind": "general",
+   "fen": "r5k1/2p1p3/1p3bpp/p2R1b2/5r2/1NP2P1P/PP4P1/2K4R b - - 0 20",
+   "move": "c5",
+   "line": []
+  },
+  "gist": "Before a move, ask where his piece wants to go and take that square first.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 39,
+   "computer": "planIdeas",
+   "text": "Their knight has a central square to go to: Nd4, where no pawn of yours hits it. Put the pieces on central squares first.",
+   "where": "ply 39"
+  },
+  "note": "the fact the habit needs (their knight wants d4) is computed; the habit itself, ask where his piece wants to go and take that square first, is not said. habitMoments should turn this planIdeas read into the habit on the student's move.",
+  "engine": "d18 on g2 board 39: …Ra4 -5.58, …Be6 -5.52 (…c5 not in the top 3); after …a4, Nd4 -5.26",
+  "checkerFlag": null
+ },
+ {
+  "id": 133,
+  "game": 1,
+  "ply": 47,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/4p3/1p3bpp/2pR1b2/5rP1/2P2P1P/PK1N4/4R3 b - - 0 24",
+   "move": null,
+   "line": []
+  },
+  "gist": "Collect the facts first: the bishop is attacked and has few squares.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 47,
+   "computer": "habitMoments",
+   "text": "Kxb2 meets the check, but your bishop on f5 is still hit by their pawn on g4. Once the checks stop, look back at what was hanging before them: save it first.",
+   "where": "ply 47"
+  },
+  "note": "the habit of collecting the facts and the first fact (the f5 bishop is attacked) are said; the second fact, that the bishop has few safe squares, is not (pieceCage reads exist but did not fire for the f5 bishop here).",
+  "engine": "d18 on g2 board 47: …Bh4 -5.01, …Bc8 -4.97; after …Rb4+ Nb3, -5.48",
+  "checkerFlag": null
+ },
+ {
+  "id": 135,
+  "game": 1,
+  "ply": 50,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/4p3/1p3bpp/2pR1b2/1r4P1/1NP2P1P/PK6/4R3 b - - 2 25",
+   "move": "c4",
+   "line": []
+  },
+  "gist": "…c4 is a good trade: the attack stays and the c-file opens toward c3.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 50,
+   "computer": "tryLines",
+   "text": "After gxf5 …cxb3 a3 …Rh4 fxg6 …Rxh3, every capture has been answered, and you are still 3 pawns' worth up, exactly as before. gxf5 wins nothing back.",
+   "where": "ply 50"
+  },
+  "note": "the trade (…c4, gxf5 …cxb3) costs Black nothing is computed; his reasons, that the attack stays and the c-file opens toward c3, appear only two plies later (buildReviewMoveTeachingFact 'cxb3 half-opens the c-file', boardPlanFacts 'put a rook on the c file to hit their pawn on c3'). tradeJudgement on …c4 should give both.",
+  "engine": "d18 on g2 board 49: …Bc8 -5.50, …Rc4 -5.41, …c4 -5.30: agrees …c4 is fine, not the most precise",
+  "checkerFlag": null
+ },
+ {
+  "id": 136,
+  "game": 1,
+  "ply": 54,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "r5k1/4p3/1p3bpp/3R1P2/1r6/1PP2P1P/1K6/4R3 b - - 0 27",
+   "move": "Rc8",
+   "line": []
+  },
+  "gist": "…Rc8 ties his rook to passive defence; then just collect pawns.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 54,
+   "computer": "moveJob",
+   "text": "You go Rc8, which joins your bishop against their pawn on c3.",
+   "where": "ply 54"
+  },
+  "note": "…Rc8's pressure on the pinned c3 pawn is computed, but not his reason: it ties their rook to passive defence of c3, after which Black collects the pawns. A tie-down read (their piece reduced to guarding a pawn) is missing. Note d18 has …Rc8 about a pawn below …Rh4 (habitMoments says so).",
+  "engine": "d18 on g2 board 53: …Rh4 -5.53, …Rf4 -5.02; …Rc8 -4.43",
+  "checkerFlag": null
+ },
+ {
+  "id": 138,
+  "game": 1,
+  "ply": 57,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "2r3k1/3Rp3/1p3b1p/5Pp1/1r6/1PP1RP1P/1K6/8 b - - 1 29",
+   "move": null,
+   "line": []
+  },
+  "gist": "The targets are the f5 pawn and the h-pawn.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 57,
+   "computer": "boardPlanFacts",
+   "text": "The plan from here is to win their weak pawn on f5. Here's how: stack your rooks on its file. Count it: nothing of theirs guards it — the first attacker you bring wins it.",
+   "where": "ply 57"
+  },
+  "note": "one of the two targets (f5) is computed with its reason; the h-pawn (h3) is named as a target only three plies earlier (buildPriorityFirst). boardPlanFacts should list both targets on this board.",
+  "engine": "d18 on g2 board 55: …Rh4 -5.03, …g5 -4.94: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 190,
+  "game": 1,
+  "ply": 56,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "2r3k1/4p3/1p3bpp/3R1P2/1r6/1PP1RP1P/1K6/8 b - - 2 28",
+   "move": "g5",
+   "line": []
+  },
+  "gist": "After Re3, …g5 fixes the f5 pawn as a lone target.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 56,
+   "computer": "buildReviewMoveTeachingFact",
+   "text": "You play g5 — it bears down on f4, holding back their f-pawn.",
+   "where": "ply 56"
+  },
+  "note": "…g5 fixing the f5 pawn is said; that this leaves f5 a lone, fixed target is in a separate sentence (frozenTarget 'Their pawn on f5 will fall … frozen in place'), not tied to …g5.",
+  "engine": "d18 on g2 board 55: …Rh4 -5.03, …g5 -4.94: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 140,
+  "game": 1,
+  "ply": 62,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "2r3k1/4p3/1R3b1p/5Pp1/8/1PP1RP1r/1K6/8 b - - 0 31",
+   "move": "h5",
+   "line": []
+  },
+  "gist": "Ignore his threats: the h-pawn runs too fast to be stopped.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 68,
+   "computer": "tryLines",
+   "text": "If Rae6, it hits your pawn on e7 but threatens nothing serious, so you have time for …h2. Your pawn on e7 is guarded once and hit once, so it can be left where it is.",
+   "where": "ply 68"
+  },
+  "note": "ignoring their threat to keep running is computed, but six plies later and only for one threat; at ply 62 nothing says the h-pawn is simply too fast to stop (a race count: pushes to queen vs moves to catch it). A pawn-race / rule-of-the-square read for the h-passer is missing (planRace covers two passers only).",
+  "engine": "d18 on g2 board 61: …g4 -5.73, …h5 -5.70: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 141,
+  "game": 1,
+  "ply": 68,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "2r3k1/4p3/R4b2/5Pp1/1P5p/1KP1RP2/8/7r b - - 3 34",
+   "move": "h3",
+   "line": []
+  },
+  "gist": "Do not get careless: still check whether he is threatening your rook.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 68,
+   "computer": "habitMoments",
+   "text": "Before reacting, ask whether it is really a threat: their rook on a6 eyes your bishop on f6, yet taking it wins them nothing. Your pawn on e7 is safe too: their rook on e3 hits it, but your bishop on f6 guards it.",
+   "where": "ply 68"
+  },
+  "note": "the threat-check habit fires, but about the bishop and e7, not his point: even when winning, check whether they threaten your rook (the h1 rook, which Re1 later hits). The threat scan should include the rook on h1 here.",
+  "engine": "d18 on g2 board 67: …h3 -6.19, the best move",
+  "checkerFlag": null
+ },
+ {
+  "id": 142,
+  "game": 1,
+  "ply": 72,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "2r3k1/4p3/5b2/5Pp1/1P6/1KP1RP2/1R5p/7r b - - 1 36",
+   "move": "Rxc3+",
+   "line": []
+  },
+  "gist": "Use a tactic to draw his king to c3, where it can be checked.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 72,
+   "computer": "tryLines",
+   "text": "If Rxc3 …Bxc3 Kxc3, they win back your bishop on c3.",
+   "where": "ply 72"
+  },
+  "note": "the line that drags their king to c3 is computed, and planIdeas says …Rc1+ clears h1; but no sentence says the point: the trade lures the king to c3, where …Rc1+ comes with check and gains the tempo to promote. A decoy/line-purpose read (deepFact on the trade's end board) should join them.",
+  "engine": "d18 on g2 board 71: …Bxc3 -6.48, …Rxc3+ -6.17: both winning",
+  "checkerFlag": null
+ },
+ {
+  "id": 143,
+  "game": 1,
+  "ply": 78,
+  "seat": "b",
+  "board": {
+   "kind": "game",
+   "fen": "6k1/4p3/8/5Pp1/1P6/5P2/1R1K3p/2r5 b - - 2 39",
+   "move": "h1=Q",
+   "line": []
+  },
+  "gist": "Then promote, check with the new queen and finish with a ladder mate.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 79,
+   "computer": "allowedClause",
+   "text": "They go b5, which walks into mate: you play Qe1+ and, three moves later, you play Rc5#.",
+   "where": "ply 79"
+  },
+  "note": "promote, then check and mate is computed (d18: mate in 4, Qe1+ Kd3 Rc3+ Kd4 Qe3+ Kd5 Rc5#; kingInOpen on ply 78 says the new queen and the rook can both check). Missing: the method he names, a ladder mate of queen and rook driving the king rank by rank; matePatterns should name the pattern and the technique (alternate checks so the king is pushed to the edge).",
+  "engine": "d18 on g2 board 71: …Bxc3 -6.48, …Rxc3+ -6.17: both winning",
+  "checkerFlag": null
+ }
+]

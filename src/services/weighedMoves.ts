@@ -29,7 +29,7 @@
 // PURE: chess.js, the human model's weights and the one cost walker. No engine.
 import { MATERIAL_VALUE } from './pieceValues';
 import { lineStory, changeReason, changeReasonRead } from './futures';
-import { Chess, type Color, type Move, type Square } from 'chess.js';
+import { Chess, type Color, type Move, type Square, type PieceSymbol } from 'chess.js';
 import { humanMoveProbabilities, type ScoredMove } from './humanMove';
 import { costReason, reasonSans, reasonWinWords, type CostReason } from './costReason';
 import { lineShape, lineShapePlies, orList, andList, type LineSeat } from '../utils/andList';
@@ -739,7 +739,7 @@ export function resultShift(bestCp: number, tryCp: number, mine: boolean, subjec
  *  "keeps only a slight edge"): it gives back part of the edge, or leaves the
  *  side a little worse than the better move would. Said only where the result
  *  holds (`resultShift` is null) and the try costs half a pawn at least. */
-export function smallerShift(bestCp: number, mine: boolean, nothingSaid: boolean, costCp: number, subject: string): string {
+export function smallerShift(bestCp: number, mine: boolean, nothingSaid: boolean, costCp: number, subject: string, won: string | null): string {
   const from = bandStep(bestCp);
   const own = mine ? 'your' : 'their';
   const them = mine ? 'you' : 'them';
@@ -750,7 +750,10 @@ export function smallerShift(bestCp: number, mine: boolean, nothingSaid: boolean
     if (from === 0) return `${subject} leaves ${them} clearly worse than the better move would.`;
     return `${subject} makes ${own} position a lot harder.`;
   }
-  const lead = nothingSaid ? subject : `${subject} achieves nothing, and`;
+  // A TRY WHOSE OWN LINE WINS MATERIAL ACHIEVES SOMETHING (Danya v4, Nxd7
+  // wins a rook for a knight at +6.5 while Bc6+ is +7.7): what it wins is
+  // said, and the cost against the better move after it.
+  const lead = won ? `${subject} wins ${won}, but` : nothingSaid ? subject : `${subject} achieves nothing, and`;
   if (from > 0) return `${lead} gives back part of ${own} edge.`;
   if (from === 0) return `${lead} leaves ${them} a little worse than the better move would.`;
   return `${lead} makes ${own} position harder still.`;
@@ -1082,7 +1085,11 @@ export function standingRefutations(args: {
     // The result sentence is written with "It": the renderer names the try
     // once (the lead) and says ONE cost.
     const bandSaid = story?.kind === 'mates' ? null : shiftOf('It');
-    const shift = story?.kind === 'mates' ? null : bandSaid ?? smallerShift(bestCp, mine, !!kept && /wins nothing/.test(kept), cost, 'It');
+    // What the try's own line wins for its mover, by the one ledger namer.
+    const wonWords = net !== null && net > 0
+      ? ((): string | null => { const l = computeExchangeLedger(args.fen, sans, mover); return l ? materialGainWords(l) : null; })()
+      : null;
+    const shift = story?.kind === 'mates' ? null : bandSaid ?? smallerShift(bestCp, mine, !!kept && /wins nothing/.test(kept), cost, 'It', wonWords);
     const tryData: TryData = {
       san: c.san, name: `${mover === 'b' ? '…' : ''}${c.san}`, reply, mine, stem: stemKeyOf(`${args.fen}|result|${c.uci}`),
       plan: plan ? { aim: planAim(plan, mine), storm: plan.storm } : null,
@@ -1162,6 +1169,33 @@ export interface MoveDifference {
 
 /** Squares the piece on `sq` could move to with its side to move again (its
  *  reach from there) — the activity the board shows. */
+/** On one of the two long diagonals (a1–h8, h1–a8). */
+function onLongDiagonal(sq: string): boolean {
+  const f = sq.charCodeAt(0) - 96; const r = Number(sq[1]);
+  return f === r || f + r === 9;
+}
+
+/** The first unit of the other side a bishop on `sq` hits along the long
+ *  diagonal it stands on (either way), or null. */
+function longDiagonalAim(b: Chess, sq: Square, side: Color): { piece: PieceSymbol; square: Square } | null {
+  if (!onLongDiagonal(sq)) return null;
+  const f0 = sq.charCodeAt(0) - 97; const r0 = Number(sq[1]) - 1;
+  const dirs: Array<[number, number]> = f0 === r0 ? [[1, 1], [-1, -1]] : [[1, -1], [-1, 1]];
+  let best: { piece: PieceSymbol; square: Square } | null = null;
+  for (const [df, dr] of dirs) {
+    for (let f = f0 + df, r = r0 + dr; f >= 0 && f < 8 && r >= 0 && r < 8; f += df, r += dr) {
+      const at = `${String.fromCharCode(97 + f)}${r + 1}` as Square;
+      const p = b.get(at);
+      if (!p) continue;
+      // A unit next to the bishop is a contact, not a diagonal's aim.
+      if (p.color !== side && Math.abs(f - f0) >= 2 && (!best || PIECE_ORDER[p.type] > PIECE_ORDER[best.piece])) best = { piece: p.type, square: at };
+      break;
+    }
+  }
+  return best;
+}
+const PIECE_ORDER: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 10 };
+
 function reachFrom(fenAfter: string, sq: string, side: Color): number {
   const p = fenAfter.split(' ');
   p[1] = side;
@@ -1356,8 +1390,13 @@ export function moveDifference(
     const rb = reachFrom(afterB.fen(), bm.to, side);
     const [hi, lo, rh, rl] = ra >= rb ? [a, bm, ra, rb] : [bm, a, rb, ra];
     if (rh - rl >= 3 && rh >= 1.5 * Math.max(1, rl)) {
-      return { kind: 'activity', favours: hi.san, other: lo.san, squares: [hi.to, lo.to],
-        text: `${own} ${NAME[hi.piece]} does more on ${hi.to}, with ${rh} squares from there against ${rl} on ${lo.to}`,
+      // THE LONG DIAGONAL (mirror 26ZXZEiudhA #127): a bishop that keeps a
+      // long diagonal on the better square, aimed at a unit of theirs down it,
+      // says what the extra squares are for.
+      const aim = hi.piece === 'b' ? longDiagonalAim(hi === a ? afterA : afterB, hi.to as Square, side) : null;
+      const aimBit = aim && !onLongDiagonal(lo.to) ? `, and from ${hi.to} it stands on the long diagonal, aimed at ${own === 'your' ? 'their' : 'your'} ${NAME[aim.piece]} on ${aim.square}` : '';
+      return { kind: 'activity', favours: hi.san, other: lo.san, squares: aimBit && aim ? [hi.to, lo.to, aim.square] : [hi.to, lo.to],
+        text: `${own} ${NAME[hi.piece]} does more on ${hi.to}, with ${rh} squares from there against ${rl} on ${lo.to}${aimBit}`,
         // The played square is on the board; the other move's is never said.
         held: `${own} ${NAME[hi.piece]} reaches ${rh} squares from ${hi.to}, against ${rl} from the other square it had`,
         heldOther: `${own} ${NAME[lo.piece]} reaches only ${rl} squares from ${lo.to}, against ${rh} from the other square it had` };

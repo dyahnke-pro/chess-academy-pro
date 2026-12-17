@@ -49,6 +49,9 @@ export function leverPasser(fen: string, lines: readonly EngineLine[], student: 
   for (let i = 0; i < Math.min(moves.length, 6); i++) {
     const lever = moves[i];
     if (lever.piece !== 'p' || (i > 0 && lever.color === side)) continue;
+    // A promotion is no lever: the pawn is gone, and what the new piece hits
+    // is not a pawn trade.
+    if (lever.promotion) continue;
     const mover = lever.color;
     const after = new Chess(boards[i + 1]);
     const touches = lever.captured === 'p'

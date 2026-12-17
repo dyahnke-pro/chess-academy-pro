@@ -68,6 +68,11 @@ export type PurposeIdea =
   | { kind: 'clearsLine'; slider: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; between: ReadonlyArray<{ square: Square; piece: PieceSymbol; mine: boolean }> }
   | { kind: 'pressure'; target: { square: Square; piece: PieceSymbol }; attackers: number }
   | { kind: 'twoThreats'; threats: readonly string[] }
+  /** THE PIECE SAVED, THEIRS LEFT HANGING (Danya v4 Nge5: your knight leaves
+   *  g4, and their knights on d1 and e7 both still hang): the move takes a
+   *  winnable piece of the mover's to a safe square, two or more of theirs
+   *  stay winnable, and after their best reply one still is. */
+  | { kind: 'savesLeavesTwo'; piece: PieceSymbol; from: Square; loose: ReadonlyArray<{ square: Square; piece: PieceSymbol }> }
   | { kind: 'kickSafe'; piece: PieceSymbol; square: Square; kicks: ReadonlyArray<{ san: string; to: Square; cover: Square }> }
   | { kind: 'handover'; target: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol }; leaver: { from: Square; to: Square; piece: PieceSymbol } }
   | { kind: 'otherRecapture'; alt: string; guards: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol } }
@@ -473,8 +478,43 @@ function twoThreats(before: Chess, after: Chess, mover: Color, reads: { after: r
   }
   if (!found.some((x) => x.isNew)) return null;
   if (found.length < 2 || Math.max(...found.map((x) => x.gain)) < THREAT_GAIN) return null;
+  // "ONE MOVE CANNOT MEET BOTH" IS A CLAIM ABOUT THEIR BEST REPLY (Danya v4,
+  // …Qb4 against Bc4 and d4: b3 guards the bishop and d4 still holds three
+  // guards, so one move meets both). After the engine's best reply a threat
+  // still stands when the line's next move is that threat, or the capture is
+  // still there and the legal exchange still wins on its square.
+  const reply = a0.moves[0] ? playUci(after.fen(), a0.moves[0]) : null;
+  if (!reply) return null;
+  const nextMove = a0.moves[1] ?? '';
+  const stillStands = found.some((x) => {
+    if (nextMove.slice(0, 4) === `${x.piece}${x.target}`) return true;
+    const cap = reply.board.get(x.target);
+    const own = reply.board.get(x.piece);
+    if (!cap || cap.color === mover || !own || own.color !== mover) return false;
+    if (!reply.board.attackers(x.target, mover).includes(x.piece)) return false;
+    try { return legalSeeGainFor(reply.board.fen(), x.target, mover) >= 1; } catch { return false; }
+  });
+  if (!stillStands) return null;
   found.sort((x, y) => y.gain - x.gain);
   return { kind: 'twoThreats', threats: found.slice(0, 2).map((x) => x.san) };
+}
+
+// ── savesLeavesTwo ────────────────────────────────────────────────────────
+function savesLeavesTwo(before: Chess, after: Chess, m: Move, reads: { after: readonly AnalysisLine[] }): PurposeIdea | null {
+  if (m.captured || m.piece === 'p' || m.piece === 'k' || after.inCheck()) return null;
+  const them = other(m.color);
+  const winnable = (b: Chess, sq: Square, by: Color): boolean => { try { return legalSeeGainFor(b.fen(), sq, by) >= 1; } catch { return false; } };
+  // The piece was winnable where it stood, and is not where it went.
+  if (!winnable(before, m.from, them) || winnable(after, m.to, them)) return null;
+  const loose = after.board().flat().filter((c): c is NonNullable<typeof c> => !!c && c.color === them && c.type !== 'p' && c.type !== 'k')
+    .filter((c) => winnable(after, c.square, m.color)).map((c) => ({ square: c.square, piece: c.type }));
+  if (loose.length < 2) return null;
+  // ONE MUST FALL: after their best reply, one of them can still be won.
+  const u = reads.after[0]?.moves[0];
+  const r = u ? playUci(after.fen(), u) : null;
+  if (!r) return null;
+  if (!loose.some((x) => { const c = r.board.get(x.square); return !!c && c.color === them && c.type === x.piece && winnable(r.board, x.square, m.color); })) return null;
+  return { kind: 'savesLeavesTwo', piece: m.piece, from: m.from, loose };
 }
 
 // ── kickSafe ──────────────────────────────────────────────────────────────
@@ -926,6 +966,7 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   push(clearsLine(after, m));
   push(pressure(before, after, m));
   push(twoThreats(before, after, m.color, i));
+  push(savesLeavesTwo(before, after, m, i));
   push(kickSafe(after, m));
   for (const l of i.lines) push(handover(before, after, m, l));
   push(wrongWing(i.fenBefore, after, m, i));
@@ -954,6 +995,7 @@ export function purposeSquares(x: PurposeIdea): string[] {
     case 'clearsLine': return [x.slider.square, x.target.square, ...x.between.map((b) => b.square)];
     case 'pressure': return [x.target.square];
     case 'twoThreats': return [];
+    case 'savesLeavesTwo': return [x.from, ...x.loose.map((l) => l.square)];
     case 'wrongWing': return [];
     case 'takesRetreat': return [x.knight, x.square, ...x.left];
     case 'guardsRookFile': return [x.rook, x.enemy.square];
