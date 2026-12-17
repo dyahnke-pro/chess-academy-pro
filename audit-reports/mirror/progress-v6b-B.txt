@@ -9,3 +9,17 @@
 6:33 PM #163 cause: no reading of a king/minor guarding the entry squares of an open file against rooks | FIXED (said in Review and Learn, ply 58) | moveFundamentals prophylaxis (entry squares) | You went for Ke7, which guards d7 and d8, the squares where their rooks would come in down the open d-file.
 6:33 PM #199 cause: same reader missing | FIXED (computed in all, ply 72; held not-his-idea) | moveFundamentals prophylaxis (entry squares) | You went for Bc6, which guards d7, the square where their rooks would come in down the open d-file.
 6:33 PM #94 cause: a general principle (a weak square matters less when watched and hard to occupy); the checkable instance is #95's two watchers | BLOCKED (no board check for "hard to occupy" beyond the watchers now named) | squareReads | -
+6:39 PM #0 cause: …Nc6 alone is the Old Sicilian (the namer is right); the Accelerated Dragon needs …g6 later, and the "entry-level" half is opinion | BLOCKED (a try-then-continuation namer would be needed; no board fact is wrong) | tryLines opening claim | -
+6:39 PM #3 cause: the try's own read decides the named reply: the depth-12 try read answers …Nc6 with d4 (open Sicilian), only the depth-20 read answers Bb5 | BLOCKED (naming the reply would name the read's d4, not the Rossolimo; needs a reply namer over the masters' replies) | tryLines opening claim | -
+6:39 PM #2 cause: "not heading for an open Sicilian" is a prediction of move order; d4 stays legal and is the database main move after Bb5+ lines | BLOCKED (no board/engine fact settles it) | openingTheory | -
+6:39 PM #20 cause: club popularity of d4 and his own experience: no club statistics at this node in our data, personal history not computable | BLOCKED | - | -
+6:39 PM #233 cause: "gone out of fashion" needs dated game data; the masters' table we hold has no dates and reads d4 as the usual move | BLOCKED | - | -
+6:39 PM #260 cause: a game-history claim (who played h3 before) — no player game database | BLOCKED | - | -
+6:39 PM #313 cause: his state of mind and a "played perfectly" stretch summary; per-move verdicts exist, the stretch summary does not, and "had not seen" is not computable | BLOCKED | - | -
+6:39 PM #312 cause: rarity of a material balance needs population data we do not hold | BLOCKED | - | -
+6:39 PM #33 cause: "unusual for a Sicilian" is a frequency claim for this structure, no table for it | BLOCKED | - | -
+6:39 PM #32 cause: needs an other-opening contrast computer (Najdorf …a6 at once) | BLOCKED | - | -
+6:39 PM #35 cause: cross-opening comparison (King's Indian) and "cramped look" impression | BLOCKED | - | -
+6:39 PM #26 cause: a Sicilian-wide principle about b5 for White's knight, no board computer reads square-wants across an opening family | BLOCKED | - | -
+6:39 PM #37 cause: the checkable half (every Black unit guarded) is already computed; "makes up for the space" is a judgement no read isolates | BLOCKED | coordinationGap | -
+6:39 PM #185 #349 #209 #380 cause: practical habits / mindset cues (stop and think, reset goals, stay flexible, do not fixate) with no board check of their own | BLOCKED | - | -
