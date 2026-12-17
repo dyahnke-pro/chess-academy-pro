@@ -1186,6 +1186,15 @@ function replyHitsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
     const piece = hitsFrom(w.boards[2], r.to).find((u) => u.color === t.color && u.piece !== 'p' && u.piece !== 'k');
     return piece ? { claim: { kind: 'reply-hits', reply: dotted(r.san, r.color), target: piece, takesBack: true }, at: 1 } : null;
   }
+  // THE PIECE THAT TAKES BACK AND HITS (v6b #344: …Bxd6 Rxd6, the rook on d6
+  // goes after b6 along the rank): a piece takes back on the try's square and,
+  // from there, newly hits a unit of the mover's it would win.
+  if (r && r.captured && r.piece !== 'p' && r.piece !== 'k' && t.captured && r.to === t.to && !w.boards[2].inCheck()) {
+    const piece = hitsFrom(w.boards[2], r.to).find((u) => u.color === t.color && u.piece !== 'k'
+      && !w.boards[1].attackers(u.square, r.color).includes(r.from as Square)
+      && legalSeeGainFor(w.boards[2].fen(), u.square, r.color) > 0);
+    return piece ? { claim: { kind: 'reply-hits', reply: dotted(r.san, r.color), target: piece, takesBack: true }, at: 1 } : null;
+  }
   if (!r || r.captured || t.piece === 'p' || t.piece === 'k' || r.piece === 'k') return null;
   const hit = hitsFrom(w.boards[2], r.to).find((u) => u.square === t.to);
   if (!hit || w.boards[1].attackers(t.to, r.color).includes(r.from)) return null;
