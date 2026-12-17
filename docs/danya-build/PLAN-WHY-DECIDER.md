@@ -64,6 +64,23 @@ addressed, Review goes deep without burying the why, nothing false. Measured aga
 9. A per-turn measure of the why → K.
 10. A fast proof for Learn → G.
 
+## Also missing from the build (added 2026-12-17 14:50)
+- **L. The rung-3 cue computer** — picks the KIND of the answer move (a check, a capture, a loose piece, a square their
+  move stopped guarding) without naming it. Needs its own tests: never a square or piece that gives the answer away.
+- **M. The voice families as computers** — "what does their move stop guarding?" (the drawback) and "is there
+  something stronger than defending?" (the counterthreat: an engine compare of answering vs ignoring the threat).
+- **N. The mistake-kind classifier is measured** — didn't check / didn't know / miscalculated / wrong order checked by
+  hand on real mistakes before it picks the habit; a wrong kind teaches the wrong habit.
+- **O. Where his teaching feeds in** — his tagged ideas (18K, the topic axis) and gold (function axis) decide which
+  candidates fill a slot; the trained scorer ranks inside a slot only, never overrides the slots.
+- **P. One coach, every surface** — the slots and the why unit also drive chat answers, the lessons, the puzzle
+  wrong-try reader and How to Think; Play stays silent; the Openings tab and /kid are untouched.
+- **Q. The brief setting** — the why unit must fit the brief cap (2 sentences / 30 words): cause + contrast, proof drawn.
+- **R. A correction test set** — real boards with the played move's cost read (engine reads next week); until then
+  the keyed videos and David's record. Acceptance: every real mistake answered, false = 0, his amount per board.
+- **S. Ship safety** — merged branch typechecks and passes ship-check (never confirmed yet); main only when David says;
+  one TTS clip-cache bill expected when the wording changes.
+
 ## Order
 1. D (running) → 2. A + B (one door, slots) + K (measure from day one) → 3. C (why unit) → 4. E (renderer) →
 5. J (whole-position read) → 6. F (memory) → 7. H + I (questions) → 8. G (speed).
