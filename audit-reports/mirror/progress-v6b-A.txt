@@ -1,0 +1,1 @@
+6:01 PM F18 cause: fianchettoRoute never checked the bishop could stand on its home square (Nd6 takes on b7) | FIXED | findPawnLeftHoles/fianchettoRoute | (sentence no longer said on boards where the bishop would hang on b7; kept where b7 is safe)
