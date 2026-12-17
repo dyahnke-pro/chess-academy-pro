@@ -271,7 +271,13 @@ function preparesJob(
       const guards = main.attackers(to, student).includes(movedTo);
       const fewerAttackers = main.attackers(to, them).length < played.attackers(to, them).length;
       if (!guards && !fewerAttackers) continue;
-      return { kind: 'prepares', squares: [to], clause: `it prepares ${to}: after it, ${w.own} pawn can come to ${to} and hold there`, short: `leaves ${to} a square your pawn cannot hold yet` };
+      // THE PUSH FILLS A HOLE (video 4, …Qd6 preparing …e5 after …d5 left e5
+      // with no pawn able to cover it): the square sits in the mover's own
+      // half and no pawn of theirs can ever guard it — the pawn standing there
+      // is what removes the weakness.
+      const rel = student === 'w' ? Number(to[1]) : 9 - Number(to[1]);
+      const hole = rel <= 4 && noPawnCanChallenge(main, to, them);
+      return { kind: 'prepares', squares: [to], clause: `it prepares ${to}: after it, ${w.own} pawn can come to ${to} and hold there${hole ? `, filling the hole on ${to} that no pawn of ${w.own === 'your' ? 'yours' : 'theirs'} could cover` : ''}`, short: `leaves ${to} a square your pawn cannot hold yet` };
     }
   }
   return null;
@@ -421,10 +427,16 @@ function guardJob(main: Chess, played: Chess, student: Color, mainTo: Square, w:
     if (!byPiece) continue;
     const by = seatPieceWords(main.fen(), p.by, w.other, `${w.other} ${NAME[byPiece.type]} on ${p.by}`);
     const pressure = p.pin ? `which ${by} pins` : `which ${by} attacks`;
+    // TIED TO IT (mirror 26ZXZEiudhA #136): a rook that guards a pawn hit
+    // exactly as often as it is guarded cannot leave without the pawn
+    // falling — a passive job.
+    const hitters = main.attackers(p.square, student === 'w' ? 'b' : 'w').length;
+    const tied = p.piece === 'p' && main.get(mainTo)?.type === 'r' && hitters >= 2 && hitters === mine
+      ? `, so ${w.own} rook is tied to it: if it leaves, the pawn falls` : '';
     return {
       kind: 'guard',
       squares: [p.square, p.by],
-      clause: `it adds ${times(mine)} guard to ${w.own} ${NAME[p.piece]} on ${p.square}, ${pressure}`,
+      clause: `it adds ${times(mine)} guard to ${w.own} ${NAME[p.piece]} on ${p.square}, ${pressure}${tied}`,
       compact: `it adds ${times(mine)} guard to ${w.own} ${NAME[p.piece]} on ${p.square}`,
       contextKey: `${p.pin ? 'pin' : 'hit'}:${p.by}:${p.square}`,
       short: theirs === 0 ? 'leaves it unguarded' : `leaves it guarded ${theirs === 1 ? 'once' : theirs === 2 ? 'twice' : 'fewer times'}`,

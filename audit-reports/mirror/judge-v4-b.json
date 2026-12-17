@@ -1,0 +1,354 @@
+{
+ "video": "26ZXZEiudhA",
+ "part": "b",
+ "note": "judge v4-b, game 0 review ideas, judged on walk/probe/walk-lines .v1 recordings (game 0 complete), 2026-12-16; every coach.text checked word for word against the recording",
+ "counts": {
+  "whole": 4,
+  "corrected": 10,
+  "no-why": 8,
+  "missing": 1,
+  "set-aside": 14
+ },
+ "ideas": {
+  "70": {
+   "ply": 21,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 21,
+    "computer": "evalWords",
+    "text": "Ne2 retreats your knight, and that is fine: backwards moves can be the best ones.",
+    "where": "ply 21"
+   },
+   "note": "His point that a retreat can be a good move (do not judge by direction) is this sentence on the Ne2 board; d18 has Ne2 about level with the best moves."
+  },
+  "72": {
+   "ply": 22,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 23,
+    "computer": "tryLines(probe:verdict)",
+    "text": "Bb3 is playable, a little below b3, and the game stays about level.",
+    "where": "probe"
+   },
+   "note": "checkerFlag: after Bb3 …Na5 the …Qxb2 worry does not hold (Ba2 …Qxb2 Bd2 is +1.78 for White at d18). His conclusion that b3 is the better move is true and is what the probe verdict says; the probe also says the half that is true: 'If Bb3, …Na5 hits your bishop on b3.' The Bb3 probe's plan still lists …Qxb2 as part of Black's best line without saying it does not hurt — a true 'and …Qxb2 does not hurt: Bd2 hits the queen' would complete it (tryLines probe / whyNotMove)."
+  },
+  "79": {
+   "ply": 20,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 21,
+    "computer": "purposeIdeas",
+    "text": "Ne2 clears c3 for your c-pawn: c3 comes next, and on c3 it guards your pawn on d4.",
+    "where": "ply 21"
+   },
+   "note": "Recap with three parts. Each part is computed on its own board: h3 keeps the bishop off g4 (ply 11 moveJob), a4 stops …b5 (ply 19 moveStops), and c3 to hold d4 (this sentence). No sentence sums up the opening phase as one plan (develop, h3+a4 to take Black's ideas, c3 for d4). A recap computer (gameArcSteps / a phase-summary read) would have to join the move jobs of the opening into one line at the end of development."
+  },
+  "80": {
+   "ply": 26,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 27,
+    "computer": "computeMoveFundamentals",
+    "text": "You play Re1 — it lines up on their queen on e7 through e2 and e6: when those pieces move, the queen is hit.",
+    "where": "ply 27"
+   },
+   "note": "Recap with two parts: the Re1 x-ray (this sentence, with its why) and bringing the knights to central squares (ply 29 planIdeas: 'Your knight has a central square to go to: Ne4…'). No single sentence says the middlegame plan as one recap (improve the pieces: rook to the e-file x-ray, knights to the centre). Needs the same phase-summary read as #79, joining Re1 and the knight routes."
+  },
+  "82": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 35,
+    "computer": "tryLines(probe:verdict)",
+    "text": "Nxd7 is playable, a little below Nxa6, and you stay a little better.",
+    "where": "probe"
+   },
+   "note": "The fact (no need for Nxd7, it is below the best) is computed. His reason — White's knight is the good piece and Black's d7 bishop the bad one, so the trade helps Black — is not said on this board (a bad-bishop read exists only at ply 25 for the bishop on c8, and ply 37 coordinationGap says the d7 bishop does next to nothing, after the move). A trade-judgement computer (tradeJudgement / readTrade) should weigh 'your active knight for their passive bishop' on Nxd7."
+  },
+  "83": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 35,
+    "computer": "tryLines(probe:wins)",
+    "text": "If Nxd7 …Rxd7, they win back your knight on d7.",
+    "where": "probe"
+   },
+   "note": "The fact that Black takes back on d7 with the rook is computed; his reason — the recapture brings a rook onto the d-file for them — is not said. The trade reader should say what the recapturing piece gains (rook activated on the d-file; …Rd6 lift appears only as a plan step)."
+  },
+  "84": {
+   "ply": 35,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "lineTactics",
+    "text": "Nd3 walks into …Nc3, which hits your queen on d1, which is nearly trapped: only d2 and c1 are left for it.",
+    "where": "ply 35"
+   },
+   "note": "checkerFlag: Nd3 is not fine — d18 answers it with …Nc3 (-0.40), and Nxa6 was best. His true half (the knight heads for e5) is also computed: ply 35 planIdeas 'Your knight has a central square to go to: Nde5, where no pawn of theirs hits it.' The coach says the engine-true version: Nd3 runs into …Nc3."
+  },
+  "85": {
+   "ply": 36,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 37,
+    "computer": "tryLines(probe:verdict)",
+    "text": "Nfe5 is one of the engine's top moves here, with Nde5 just as good, and you stay a little better.",
+    "where": "probe"
+   },
+   "note": "checkerFlag: the …b5 worry was unfounded — after Nfe5 …b5, Bxd5 is +3.57 (d18). Our sentence says the true version: Nfe5 was as good as the move played. Better still would be the concrete refutation 'If …b5, Bxd5 …' on the Nfe5 probe (tryLines probe of the try's reply); not computed."
+  },
+  "86": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "tryLines(probe:safe-grab)",
+    "text": "Nxa6 is a safe grab: nothing in the line wins the pawn on a6 back.",
+    "where": "probe"
+   },
+   "note": "checkerFlag: Nxa6 is d18's best move (+0.85); the knight is not stuck (after …Bc8, Bxd5 exd5 Nxc7 +3.26). Our true sentence on the same move says the grab is safe."
+  },
+  "87": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "habitMoments",
+    "text": "Nd3 is the autopilot move: Nxa6 was about two pawns better. Unless time is short, always look for the strongest move.",
+    "where": "ply 35"
+   },
+   "note": "On this board his practical advice is refuted by the engine: Nxa6 is the best move and a safe grab (d18 +0.85 against Nd3 then …Nc3 at -0.40), so it was not a messy pawn grab. Our true sentence says the stronger move and keeps the clock caveat. His general principle (do not take complications for one pawn in blitz) is not said as a principle anywhere; ply 47 habitMoments has the converse ('…not for a single pawn')."
+  },
+  "88": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "missing",
+   "note": "Nothing says that one pawn counts for little in the middlegame. Closest is ply 47 habitMoments ('Turning pressure into material is worth it when it wins this much — not for a single pawn'), a different board and a different claim. A principle read (situationLesson / habitMoments) on the Nxa6 decision would have to compute: the pawn at stake is one, the phase is middlegame, and the engine's gain from it."
+  },
+  "89": {
+   "ply": 40,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 40,
+    "computer": "evalWords",
+    "text": "…f6 is the turning point: before it the game was level; after it they are clearly worse. It gives up about a pawn.",
+    "where": "ply 40"
+   },
+   "note": "checkerFlag: …f6 was not decisive — it cost about 0.8 (+0.42 to +1.23, d18); the move that lost was …Qf4 (ply 42 evalWords '…Qf4 is a real mistake. It gives up about a pawn and a half.'). Our sentence gives the true size of …f6 on the same move."
+  },
+  "96": {
+   "ply": 40,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "whyNotMove",
+    "text": "…f6 leaves their pawn on e6 with no pawn to guard it, on a file open to your rooks.",
+    "where": "ply 40"
+   },
+   "note": "His caution about weakening a central pawn is said on this board with its reason: …f6 leaves e6 unguarded by a pawn on a file your rooks use (said)."
+  },
+  "99": {
+   "ply": 45,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 45,
+    "computer": "habitMoments",
+    "text": "Count the queen's squares: your pawn on g3 chases their queen on f4, and it has no safe square at all. Queens in the centre are easier to trap than people expect.",
+    "where": "ply 45"
+   },
+   "note": "Queen trapped in the centre in the middlegame, with the why (no safe square), said on g3."
+  },
+  "100": {
+   "ply": 45,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 45,
+    "computer": "habitMoments",
+    "text": "Count the queen's squares: your pawn on g3 chases their queen on f4, and it has no safe square at all. Queens in the centre are easier to trap than people expect.",
+    "where": "ply 45"
+   },
+   "note": "The habit (count the queen's squares) is said, but his warning sign — many pieces crowded around the queen mean it may run out of squares — is not. The queen-net computer (queenNet / findTrappedPiece) should name the pieces around the queen that take its squares (rook e6, knights g4/f3, bishop d3 …) as the trigger to start counting."
+  },
+  "102": {
+   "ply": 49,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 47,
+    "computer": "habitMoments",
+    "text": "gxf4 cashes in: by the end of the line you are a knight up. Turning pressure into material is worth it when it wins this much — not for a single pawn.",
+    "where": "ply 47"
+   },
+   "note": "After …Nc3 the line ends a whole knight up for White: said on the gxf4 board (ply 47), two plies before the board he names."
+  },
+  "103": {
+   "ply": 43,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 44,
+    "computer": "tryLines(probe:verdict)",
+    "text": "…c5 is a real mistake: the engine prefers …Nc3. The answer is c4, and the engine rates …c5 about a pawn and a half worse.",
+    "where": "probe"
+   },
+   "note": "checkerFlag: …c5/…c6 do give the queen room but White stays winning (+4.12/+4.69, d18); Black's best was …Nc3 (+3.33). Our true sentence on the same move says …c5 is still a mistake next to …Nc3. His true half (…c5 is less bad than …f5, which walks into g3) is said at ply 44: '…f5 walks into g3, which traps their queen on f4'."
+  },
+  "104": {
+   "ply": 43,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 44,
+    "computer": "tryLines(probe:break-reply)",
+    "text": "If …c5, c4 strikes in the centre and hits their knight on d5.",
+    "where": "probe"
+   },
+   "note": "The fact (c4 hits the d5 knight) is computed; his reason — Black is still miserable after it — is not said for this line (the probe's verdict compares …c5 with …Nc3 but never says White stays winning after c4, +4.12 at d18). The try verdict (tryLines probe) should add the standing after the refutation."
+  },
+  "161": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "tryLines",
+    "text": "Nxa6 is a safe grab: nothing in the line wins the pawn on a6 back.",
+    "where": "ply 35"
+   },
+   "note": "checkerFlag: the knight is not stuck — Nxa6 is d18's best (+0.85), and after …Bc8 it escapes with Bxd5 exd5 Nxc7. Our true sentence: the grab is safe."
+  },
+  "162": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "inBetweenMove",
+    "text": "Your knight on c5 is attacked, but instead of simply retreating it takes a pawn first: Nxa6. A piece that has to go spends itself on the way, and the engine rates that a little above any retreat.",
+    "where": "ply 35"
+   },
+   "note": "His practical judgement (Nxa6 not worth the complications in blitz) is refuted on this board: Nxa6 is the engine's best and safe (d18 +0.85). Our true sentence says why Nxa6 is the right way to move the attacked knight. His blitz caution is not said as such."
+  },
+  "166": {
+   "ply": 45,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 43,
+    "computer": "queenNet",
+    "text": "Their queen is running short of squares: your rook on e6 covers d6. It has no safe square left.",
+    "where": "ply 43"
+   },
+   "note": "The fact (their queen is short of squares) is said one move earlier; his reason — a queen with heavy traffic around it is the warning sign — is not. Same build as #100: queenNet should name the crowd of pieces around the queen as the sign."
+  },
+  "183": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 35,
+    "computer": "lineTactics",
+    "text": "If …Bc8, Bxd5 pins their knight on c6 to their rook on a8.",
+    "where": "ply 35"
+   },
+   "note": "Engine agrees (after Nxa6 …Bc8, Bxd5 exd5 Nxc7 +3.26). Our sentence gives Bxd5 as the answer to …Bc8 with the pin, but not his point that the line gets the a6 knight out via Nc7. A line reader on the Nxa6 try (tryLines / threat-answered) should say the knight's escape square c7 after exd5."
+  },
+  "193": {
+   "ply": 35,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "inBetweenMove",
+    "text": "Your knight on c5 is attacked, but instead of simply retreating it takes a pawn first: Nxa6. A piece that has to go spends itself on the way, and the engine rates that a little above any retreat.",
+    "where": "ply 35"
+   },
+   "note": "He says the c5 knight had nowhere else good; the engine disagrees: Nxa6 is best (+0.85) and Nxd7 / Ne4 are 'playable, a little below Nxa6' — all better than Nd3 (…Nc3). Our true sentence names the better square."
+  },
+  "78": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — remark (history of the line, no board reason)"
+  },
+  "90": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — remark (study advice, his own history)"
+  },
+  "91": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "92": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "93": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "94": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "95": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "97": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — what-if about a different position (Black playing …f6 at another moment; his words do not fix the board)"
+  },
+  "98": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — what-if about a different position (Black playing …f6 at another moment; his words do not fix the board)"
+  },
+  "116": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — remark (repertoire advice for his viewers)"
+  },
+  "163": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "164": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "165": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — what-if about a different position (Black playing …f6 at another moment; his words do not fix the board)"
+  },
+  "184": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — what-if about a different position (Black playing …f6 at another moment; his words do not fix the board)"
+  }
+ }
+}

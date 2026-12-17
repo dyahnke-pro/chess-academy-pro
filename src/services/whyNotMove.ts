@@ -15,6 +15,7 @@
 // shapes are their tries, and a try that attacks a piece is said with its
 // answer ("If …h6, Bh4: …"). Data only: `teachingSentence.renderWhyNot`
 // writes the sentence.
+import { pieceSafeSquares } from './queenNet';
 import { guardLost } from './squareReads';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, temptingRefuted, temptingOnBoard, squareChoiceSiblings, type WeighRead } from './weighedMoves';
@@ -64,7 +65,11 @@ export type WhyNotReason =
     /** The try pins the unit to their king, and this move of theirs (SAN)
      *  steps a piece between: the pin is blocked as well as guarded
      *  (…Bd7 against Bb5). Null when it is no pin or nothing can block. */
-    pinBlock: string | null }
+    pinBlock: string | null;
+    /** A rook or queen hit deep in the other half: the squares it can step to
+     *  safely and stay at least as far up the board (video 4, the rook on f4:
+     *  guarded, and e4 is there for it). Empty otherwise. */
+    forward: string[] }
   /** A try that hits a piece, met by that piece stepping away and still
    *  hitting a unit of the try's side. */
   | { kind: 'met'; reply: string; piece: string; from: string; to: string; hits: { piece: string; square: string } | null; pin: boolean }
@@ -103,7 +108,11 @@ export type WhyNotReason =
   /** A pawn move gives up a square in the mover's camp for good: no pawn of
    *  the mover's can ever cover it again, and a minor of theirs can reach it
    *  (`by`: the piece, and its square). */
-  | { kind: 'hole'; square: string; by: { piece: string; square: string } }
+  /** `cover`: the mover's pieces that still cover the hole after the move;
+   *  `fill`: the mover's pawn on the hole's file, behind it, with a clear road
+   *  to step onto it later (null when none) — his "the pieces cover it, and
+   *  …e5 can come later" (v4 26ZXZEiudhA game 1, …d5). */
+  | { kind: 'hole'; square: string; by: { piece: string; square: string }; cover: Array<{ piece: string; square: string }>; fill: string | null }
   /** The try takes a guard off a square, and their knight, bishop or queen
    *  can now land there safely and do something (`moveStops.activeLanding`):
    *  his "Bb6 retreat lets the other knight reach d5", "d6 would hand White
@@ -155,7 +164,9 @@ export type WhyNotReason =
   /** NEED NOT BE RUSHED (his 26ZX "Nc5 is tempting but need not be rushed"):
    *  the try hits a piece, the reply just steps it back and hits nothing, and
    *  the try costs a little against the best — it wins nothing now. */
-  | { kind: 'can-wait'; reply: string; piece: string; from: string; to: string; also: Array<{ piece: string; square: string }> };
+  | { kind: 'can-wait'; reply: string; piece: string; from: string; to: string; also: Array<{ piece: string; square: string }>;
+      /** The reply moves the piece toward its own side (a retreat); a pawn's push is forward. */
+      back: boolean };
 
 export interface WhyNot {
   san: string;
@@ -462,9 +473,20 @@ function guardedReason(fen: string, m: Move): WhyNotReason | null {
     if (!g) continue;
     const gp = again.get(g);
     if (!gp || gp.type === 'k') continue;
-    return { kind: 'guarded', target: name(again.get(t)!.type), targetSq: t, guard: name(gp.type), guardSq: g, pinBlock: pinBlockOf(after, m, t as Square, kingAt as Square | null) };
+    return { kind: 'guarded', target: name(again.get(t)!.type), targetSq: t, guard: name(gp.type), guardSq: g, pinBlock: pinBlockOf(after, m, t as Square, kingAt as Square | null), forward: forwardSafe(after.fen(), t as Square) };
   }
   return null;
+}
+
+/** A rook or queen standing in the other side's half: the squares it can step
+ *  to without being won there and stay at least as far up the board. */
+function forwardSafe(fen: string, t: Square): string[] {
+  const b = boardOf(fen);
+  const p = b?.get(t);
+  if (!p || (p.type !== 'r' && p.type !== 'q')) return [];
+  const up = (sq: string): number => (p.color === 'w' ? Number(sq[1]) : 9 - Number(sq[1]));
+  if (up(t) < 5) return [];
+  return (pieceSafeSquares(fen, t) ?? []).filter((sq) => up(sq) >= up(t) && !b!.get(sq as Square)).sort();
 }
 
 /** The try's piece on `m.to` pins the unit on `t` to their king on `king`
@@ -553,7 +575,9 @@ function canWaitReason(fen: string, m: Move, line: readonly string[], costCp: nu
   if (attacks(post, to).some((t) => { const p = post.get(t); return !!p && p.color === m.color && p.type !== 'k' && value(p.type) >= 3; })) return null;
   // What else it hits: a piece, or a unit nothing guards.
   const also = attacks(tryBoard, m.to).filter((t) => { const p = tryBoard.get(t); return t !== from && !!p && p.color === piece.color && p.type !== 'k' && (value(p.type) >= 3 || tryBoard.attackers(t as Square, piece.color).length === 0); }).map((t) => ({ piece: name(tryBoard.get(t)!.type), square: t }));
-  return { kind: 'can-wait', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(piece.type), from, to, also };
+  const homeward = (sq: Square): number => (piece.color === 'w' ? Number(sq[1]) : 9 - Number(sq[1]));
+  const back = homeward(to) < homeward(from);
+  return { kind: 'can-wait', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(piece.type), from, to, also, back };
 }
 
 function metReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
@@ -1189,7 +1213,7 @@ function homeSquares(fen: string): Array<{ m: Move; reason: WhyNotReason }> {
  *  with no pawn of the mover's that can ever cover it again — and a knight or
  *  bishop of theirs on it already in reach (it hits the square now, or lands
  *  there in one move). */
-function holeReason(fen: string, m: Move): WhyNotReason | null {
+export function holeReason(fen: string, m: Move): WhyNotReason | null {
   if (m.piece !== 'p') return null;
   const before = boardOf(fen);
   const after = boardOf(fen);
@@ -1227,7 +1251,26 @@ function holeReason(fen: string, m: Move): WhyNotReason | null {
         }
       }
     }
-    if (by) return { kind: 'hole', square: sq, by };
+    if (by) {
+      const cover = after.attackers(sq, m.color).map((s2) => ({ s2, p: after.get(s2) }))
+        .filter((x) => !!x.p && x.p.type !== 'p' && x.p.type !== 'k').map((x) => ({ piece: name(x.p!.type), square: x.s2 as string }));
+      // A pawn of the mover's on the hole's file, behind it, every square up to
+      // and including the hole empty: it can still step onto the hole later.
+      let fill: string | null = null;
+      const step = m.color === 'w' ? 1 : -1;
+      for (let rr = Number(sq[1]) - step; rr >= 1 && rr <= 8; rr -= step) {
+        const at = `${sq[0]}${rr}` as Square;
+        const p = after.get(at);
+        if (!p) continue;
+        if (p.type === 'p' && p.color === m.color) {
+          let clear = true;
+          for (let q = rr + step; q !== Number(sq[1]) + step; q += step) if (after.get(`${sq[0]}${q}` as Square)) { clear = false; break; }
+          if (clear) fill = at;
+        }
+        break;
+      }
+      return { kind: 'hole', square: sq, by, cover, fill };
+    }
   }
   return null;
 }

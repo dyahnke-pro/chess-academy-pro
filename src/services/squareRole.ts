@@ -139,7 +139,13 @@ function squareRoleWords(
     return { full: hole, bare: `aiming at ${hole}`, many: (n) => `aiming at ${countOf(n)} squares no pawn of ${whose} can cover` };
   }
   // A SQUARE THEIR PIECE WANTS: one of their minor or major pieces reaches it.
-  const wantsAt = chess.attackers(sq, them).find((s) => { const p = chess.get(s); return !!p && p.type !== 'p' && p.type !== 'k' && !named.has(s); });
+  // The piece that wants it most leads (mirror 26ZXZEiudhA #129: …c5 covers
+  // d4, and the square is the knight's on b3, not the rook's that passes
+  // through it): a knight before a bishop before a heavy piece.
+  const WANT_ORDER: Record<string, number> = { n: 0, b: 1, r: 2, q: 3 };
+  const wantsAt = chess.attackers(sq, them)
+    .filter((s) => { const p = chess.get(s); return !!p && p.type !== 'p' && p.type !== 'k' && !named.has(s); })
+    .sort((a, b) => WANT_ORDER[chess.get(a)!.type] - WANT_ORDER[chess.get(b)!.type])[0];
   const wants = wantsAt ? chess.get(wantsAt) : null;
   if (wants && wantsAt) {
     // SAID WITH ITS SQUARE (prod Learn audit 2026-11-11: "keeping their rook

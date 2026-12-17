@@ -20,6 +20,7 @@ import { sideToMoveAs } from './threatOut';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { seatPieceWords } from './pieceRef';
+import { renderQueenCover, renderCrowdHabit } from './teachingSentence';
 
 export interface QueenNet {
   /** Their queen. */
@@ -34,7 +35,50 @@ export interface QueenNet {
   /** The mover's piece and where it went. */
   piece: string;
   to: Square;
+  /** WHO COVERS WHAT (Danya v4 g3 against …Qf4: the rook on e6 covers d6,
+   *  the knights the rest): with no safe square left, each empty square the
+   *  queen could step to and one of the mover's pieces that covers it, the
+   *  fewest pieces first (greedy). Empty when a safe square is left. */
+  cover: ReadonlyArray<{ by: Square; squares: Square[] }>;
+  /** How many of the mover's pieces bear on a square the queen could go to
+   *  (his "lots of pieces around the queen": the sign to count its squares). */
+  crowd: number;
   key: string;
+}
+
+/** The empty squares the queen on `queen` could step to, each with one piece
+ *  of `side` that covers it, as few pieces as cover them all (greedy); and
+ *  how many of `side`'s pieces bear on any square it could go to. Read on a
+ *  board with the queen lifted, so a piece behind it on the line counts. */
+function whoCovers(fen: string, queen: Square, side: Color): { cover: Array<{ by: Square; squares: Square[] }>; crowd: number } {
+  const own = sideToMoveAs(fen, side === 'w' ? 'b' : 'w');
+  if (!own) return { cover: [], crowd: 0 };
+  const c = new Chess(own);
+  const lifted = new Chess(own);
+  lifted.remove(queen);
+  const empty: Square[] = [];
+  const bearers = new Set<Square>();
+  const by = new Map<Square, Set<Square>>();
+  for (const m of c.moves({ verbose: true })) {
+    if (m.from !== queen) continue;
+    for (const a of lifted.attackers(m.to, side)) {
+      if (lifted.get(a)?.type === 'k') continue;
+      bearers.add(a);
+      if (!m.captured) { const set = by.get(a) ?? new Set<Square>(); set.add(m.to); by.set(a, set); }
+    }
+    if (!m.captured) empty.push(m.to);
+  }
+  const left = new Set(empty);
+  const cover: Array<{ by: Square; squares: Square[] }> = [];
+  while (left.size > 0) {
+    let best: Square | null = null; let n = 0;
+    for (const [a, set] of by) { const k = [...set].filter((s) => left.has(s)).length; if (k > n) { n = k; best = a; } }
+    if (!best) break;
+    const squares = empty.filter((s) => left.has(s) && by.get(best)?.has(s));
+    cover.push({ by: best, squares });
+    for (const s of squares) left.delete(s);
+  }
+  return { cover, crowd: bearers.size };
 }
 
 /** The squares the queen on `square` can go to without being won by the
@@ -105,7 +149,8 @@ export function queenNet(fenBefore: string, san: string): QueenNet | null {
     const raid = inHalfOf(cell.square, mv.color);
     if (afterSafe.length === 2 && !hits) continue;
     if (!((raid && afterSafe.length <= 1) || (hits && afterSafe.length <= 2))) continue;
-    return { queen: cell.square, queenColor: them, taken, left: afterSafe, hits, piece: mv.piece, to: mv.to, key: `queen-net:${cell.square}:${afterSafe.join('')}` };
+    const who = afterSafe.length === 0 ? whoCovers(fenAfter, cell.square, mv.color) : { cover: [], crowd: 0 };
+    return { queen: cell.square, queenColor: them, taken, left: afterSafe, hits, piece: mv.piece, to: mv.to, cover: who.cover, crowd: who.crowd, key: `queen-net:${cell.square}:${afterSafe.join('')}` };
   }
   return null;
 }
@@ -129,15 +174,30 @@ export function queenNetLine(n: QueenNet, moverIsStudent: boolean, fenAfter: str
   const lead = n.hits
     ? (n.taken.length ? `${cap(mover)} hits ${queen} and covers ${taken}.` : `${cap(mover)} hits ${queen}.`)
     : `${cap(queen)} is running short of squares: ${mover} covers ${taken}.`;
-  const habit = moverIsStudent
-    ? ['List the queen\'s escapes.', 'Count the queen\'s squares.']
-    : ['Count your queen\'s squares before it goes raiding.', 'List your queen\'s escapes.'];
+  // Who covers the squares the lead has not named, piece by piece.
+  const said = new Set<Square>(n.taken);
+  const groups = n.cover.map((g) => ({ by: g.by, squares: g.squares.filter((s) => !said.has(s)) })).filter((g) => g.squares.length > 0);
+  // The words are the renderer's (`renderQueenCover`, `renderCrowdHabit`).
+  const coverText = renderQueenCover(groups.map((g) => ({ piece: seatPieceWords(fenAfter, g.by, own, `${own} piece on ${g.by}`), also: g.by === n.to, squares: g.squares })));
+  // A CROWDED QUEEN IS THE SIGN TO COUNT (his "lots of traffic round the
+  // queen"): four or more of the mover's pieces bear on its squares.
+  const crowded = n.crowd >= CROWD;
+  const habit = crowded
+    ? renderCrowdHabit(numberWord(n.crowd), moverIsStudent)
+    : moverIsStudent
+      ? ['List the queen\'s escapes.', 'Count the queen\'s squares.']
+      : ['Count your queen\'s squares before it goes raiding.', 'List your queen\'s escapes.'];
   return rotateStem([
-    `${lead} ${left}`,
-    `${habit[0]} ${lead} ${left}`,
-    `${lead} ${left} ${habit[1]}`,
+    `${lead} ${left}${coverText}`,
+    `${habit[0]} ${lead} ${left}${coverText}`,
+    `${lead} ${left}${coverText} ${habit[1]}`,
   ], stemKeyOf(fenAfter));
 }
+
+/** Four of the mover's pieces bearing on the queen's squares: a crowd. */
+const CROWD = 4;
+const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+function numberWord(k: number): string { return NUMBER_WORDS[k] ?? String(k); }
 
 function cap(s: string): string {
   return openSentence(s);

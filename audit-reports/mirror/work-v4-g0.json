@@ -1,0 +1,466 @@
+[
+ {
+  "id": 192,
+  "game": 0,
+  "ply": 18,
+  "seat": "w",
+  "board": {
+   "fen": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 w - - 4 10",
+   "move": null,
+   "line": []
+  },
+  "gist": "White is playing prophylaxis this game: stopping Black's ideas to annoy him (h3, then a4).",
+  "verdict": "missing",
+  "coach": null,
+  "note": "no sentence ties h3 and a4 together as one prophylactic thread of the game; each is said alone (moveStops). Needs a game-thread computer (planThread / moveStops history) that says: second time you stop their idea before it comes (h3 against …Bg4, a4 against …b5)",
+  "engine": "d18 on board 18: Re1 +0.60; a4 +0.25 (after a4, …Rd8 is Black's best answer)",
+  "checkerFlag": null
+ },
+ {
+  "id": 33,
+  "game": 0,
+  "ply": 27,
+  "seat": "w",
+  "board": {
+   "fen": "r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2Q1RK1 w - - 0 14",
+   "move": "Re1",
+   "line": []
+  },
+  "gist": "Re1 also discourages the …e5 break.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 28,
+   "computer": "pictureCounterplay",
+   "text": "Their one resource is the pawn break …e5, hitting your pawn on d4. But your Ng3 stops it.",
+   "where": "ply 28"
+  },
+  "note": "the …e5 break is computed as their resource (p28) but we credit Ng3 with stopping it, never Re1; moveStops/pictureCounterplay should read that with the rook facing the e7 queen, …e5 opens the e-file onto it",
+  "engine": "d18 on board 26: Re1 +0.22, the best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 46,
+  "game": 0,
+  "ply": 36,
+  "seat": "w",
+  "board": {
+   "fen": "r2r2k1/2pbnppp/pp2p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 w - - 2 19",
+   "move": "Nfe5",
+   "line": []
+  },
+  "gist": "Nfe5 would free the queen to reach the kingside for an attack.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 36,
+   "computer": "tryProbe:hits",
+   "text": "Nfe5 hits their bishop on d7 and their pawn on f7, and it clears the way for your queen on d1.",
+   "where": "probe"
+  },
+  "note": "Nfe5 clearing the way for the d1 queen is computed, and a separate plan line has Qg4 facing their king; no one sentence says the knight move frees the queen FOR a kingside attack. The try computer (tryLines hits/plan) should join them: Nfe5 opens d1-g4 so the queen joins the attack on g8",
+  "engine": "d18 on board 36: Bxd5 +0.57, Nde5 +0.51, Nfe5 +0.41: both knight moves fine",
+  "checkerFlag": null
+ },
+ {
+  "id": 56,
+  "game": 0,
+  "ply": 45,
+  "seat": "w",
+  "board": {
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 w - - 0 23",
+   "move": "g3",
+   "line": []
+  },
+  "gist": "The e6 rook covers d6 and the knights cover the queen's other squares.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 45,
+   "computer": "habitMoments",
+   "text": "g3 follows from Rxe6: Rxe6 took d6 away from their queen on f4, and g3 now hits it with no safe square left. Good moves follow one logic — none of them should look like a mystery.",
+   "where": "ply 45"
+  },
+  "note": "only half is said: the e6 rook took d6 from the queen; which of the queen's other squares the knights cover is never named. queenNet should list each flight square with the piece that covers it (rook d6, knights on g4/f3 and the rest)",
+  "engine": "d18 on board 44: g3 +5.24, the best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 57,
+  "game": 0,
+  "ply": 45,
+  "seat": "w",
+  "board": {
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1NPP/2P2P2/R2Q2K1 b - - 0 23",
+   "move": null,
+   "line": []
+  },
+  "gist": "Black has to give up the queen for two pieces.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 46,
+   "computer": "tryLines",
+   "text": "If …fxg4 gxf4 …gxf3 Qxf3, you win their queen on f4 and come out 4 pawns' worth up. …fxg4 is still about the best they have: the engine rates no other move clearly better.",
+   "where": "ply 46"
+  },
+  "note": "that the queen is lost is computed (you win their queen and come out well up), but not what Black gets for it (two pieces) nor that every line costs the queen; a material-ledger read (exchangeLedger / tryLines settles-ahead) should say: the queen goes for two pieces whatever they do",
+  "engine": "d18 on board 45: …Nc3 +5.15 (gxf4 …Nxd1 Nge5), …fxg4 +5.23: Black is lost either way",
+  "checkerFlag": null
+ },
+ {
+  "id": 58,
+  "game": 0,
+  "ply": 47,
+  "seat": "w",
+  "board": {
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 w - - 1 24",
+   "move": "gxf4",
+   "line": []
+  },
+  "gist": "Ignore …Nc3: if the queen moves Black keeps his own queen, so take it with gxf4.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 47,
+   "computer": "tryLines",
+   "text": "If Qe1 …Qxf3 Ne5 …Qh5 Rxe7, you win back their knight on e7. Even so, the engine prefers gxf4.",
+   "where": "ply 47"
+  },
+  "note": "gxf4 as the engine move and the Qe1 line where their queen escapes with …Qxf3 are computed, but the reason is never said: moving your queen lets them keep theirs, so ignore the attack on d1 and take on f4. whyNotMove/tryLines on Qe1 should say it: after Qe1 their queen gets out (…Qxf3), so the counter-capture gxf4 comes first",
+  "engine": "d18 on board 46: gxf4 +5.04, the best move: agrees",
+  "checkerFlag": "The gold's specific capture (…Qxg4) is not on the board; g4 is guarded. Kept: ignore …Nc3 and take the queen"
+ },
+ {
+  "id": 74,
+  "game": 0,
+  "ply": 46,
+  "seat": "w",
+  "board": {
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 w - - 1 24",
+   "move": null,
+   "line": []
+  },
+  "gist": "Do not panic at a surprising defence; ask what it costs the opponent.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "no habit line for meeting a surprising counter-attack calmly (ask what the defence costs them). habitMoments should fire on a board where the opponent answers a threat with a counter-threat (here …Nc3 hitting d1): weigh what their defence costs before reacting",
+  "engine": "d18 on board 46: gxf4 +5.04, the best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 60,
+  "game": 0,
+  "ply": 49,
+  "seat": "w",
+  "board": {
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1PN1/1P1B1N1P/2P2P2/R2n2K1 w - - 0 25",
+   "move": "Nge5",
+   "line": []
+  },
+  "gist": "Both black knights (d1 and e7) are loose: move the knight away so he cannot save both.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 49,
+   "computer": "situationLesson",
+   "text": "Nothing guards their knight on e7 and knight on d1, and they are attacked: loose pieces drop off.",
+   "where": "ply 49"
+  },
+  "note": "both knights loose is said, and Nge5 stepping off g4 is said, but not the point: move your own hanging knight with a threat and they cannot save both. situationLesson (loose pieces) should join with the move: Nge5 saves your knight and leaves both of theirs hanging, one must fall",
+  "engine": "d18 on board 48: Nge5 +5.14 best; Rxd1 +4.22 (…fxg4)",
+  "checkerFlag": null
+ },
+ {
+  "id": 61,
+  "game": 0,
+  "ply": 48,
+  "seat": "w",
+  "board": {
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1PN1/1P1B1N1P/2P2P2/R2n2K1 w - - 0 25",
+   "move": "Rxd1",
+   "line": []
+  },
+  "gist": "Taking a knight first lets him recapture and hit the other.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 48,
+   "computer": "tryLines",
+   "text": "If Rxd1 …fxg4 hxg4, you win their pawn on g4. Even so, the engine prefers Nge5.",
+   "where": "ply 48"
+  },
+  "note": "the line Rxd1 …fxg4 is computed with the engine preferring Nge5, but not why: taking a knight first lets them take back on g4 and then save the other. tryLines/whyNotMove on Rxd1 should say: …fxg4 takes your knight back and …Nf5 or …Nc6 saves the e7 knight",
+  "engine": "d18 on board 48: Nge5 +5.14 best; Rxd1 +4.22 (…fxg4)",
+  "checkerFlag": null
+ },
+ {
+  "id": 75,
+  "game": 0,
+  "ply": 48,
+  "seat": "w",
+  "board": {
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1PN1/1P1B1N1P/2P2P2/R2n2K1 w - - 0 25",
+   "move": null,
+   "line": []
+  },
+  "gist": "Once winning, look for the line that wins the most material.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "no habit line saying: already winning, still pick the line that wins the most (here Nge5 nets a knight, Rxd1 only a pawn); our verdict even calls Rxd1 as decisive as Nge5. habitMoments should fire when two winning moves differ in material won, naming what each nets (tryLines settles-ahead has the counts)",
+  "engine": "d18 on board 48: Nge5 +5.14 best; Rxd1 +4.22 (…fxg4)",
+  "checkerFlag": null
+ },
+ {
+  "id": 63,
+  "game": 0,
+  "ply": 53,
+  "seat": "w",
+  "board": {
+   "fen": "r2r2k1/2p1R1pp/pp6/4Np1b/P2P1P2/1PnB1N1P/2P2P2/R5K1 w - - 1 27",
+   "move": "Ng5",
+   "line": []
+  },
+  "gist": "Ng5 goes for mate even in an endgame: many pieces are near Black's king.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 52,
+   "computer": "kingSiege",
+   "text": "The attacks are not equal: four of your pieces are at their king or one move away (the rook on e7, the knight on e5, the bishop on d3 and the knight on f3), against two of theirs at yours.",
+   "where": "ply 52"
+  },
+  "note": "the reason (four of your pieces at their king, attack and trading both convert) is computed on the board before Ng5, and Ng5 bearing on h7 is computed, but no sentence says Ng5 goes for the king even in an ending because so many pieces are near it; kingSiege should attach to the move (buildReviewMoveTeachingFact on Ng5)",
+  "engine": "d18 on board 52: Rxc7 +6.44, Ng5 +6.06: both winning",
+  "checkerFlag": null
+ },
+ {
+  "id": 66,
+  "game": 0,
+  "ply": 57,
+  "seat": "w",
+  "board": {
+   "fen": "r2r1k2/2p1R1pp/pp6/3nNpNb/P1BP1P2/1P5P/2P2P2/R5K1 w - - 5 29",
+   "move": "Rd7",
+   "line": []
+  },
+  "gist": "Rd7: if he takes, recapture, then take on d5 hitting the a8 rook.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 57,
+   "computer": "buildDeliberation",
+   "text": "After Rd7, they play Rxd7 and, two moves later, you play Bxd5 — you win a knight.",
+   "where": "ply 57"
+  },
+  "note": "the sequence (they take on d7, then Bxd5 wins a knight) is computed, but not that Bxd5 then also hits the a8 rook; buildDeliberation should carry the last move job from the line (Bxd5 hits a8), which buildReviewMoveTeachingFact only says a move later",
+  "engine": "d18 on board 56: Rd7 +6.42, the best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 73,
+  "game": 0,
+  "ply": 11,
+  "seat": "w",
+  "board": {
+   "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+   "move": "h3",
+   "line": []
+  },
+  "gist": "h3 is plain but annoying to face: it kills Black's main idea.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 11,
+   "computer": "moveStops",
+   "text": "Your h3 stops …Bg4, which would pin your knight on f3 against your queen.",
+   "where": "ply 11"
+  },
+  "note": "that h3 kills …Bg4 (their main idea) is computed, and the engine preference for d5 is said, but not his practical reason: a plain move that takes away their plan is unpleasant to face. habitMoments has that read (patient play leaves them no good moves, fired at p21/p39) but gates it out here because h3 is half a pawn below d5; per the locked rule it should say his reason AND that the engine prefers d5",
+  "engine": "d18 after h3: +0.42 (…Bf5 the best answer); d5 +0.84 and Nb5 +0.86 score higher",
+  "checkerFlag": null
+ },
+ {
+  "id": 79,
+  "game": 0,
+  "ply": 20,
+  "seat": "w",
+  "board": {
+   "fen": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 w - - 1 11",
+   "move": null,
+   "line": []
+  },
+  "gist": "Recap: develop, stop Black's ideas with h3 and a4, and secure d4 with c3.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 21,
+   "computer": "purposeIdeas",
+   "text": "Ne2 clears c3 for your c-pawn: c3 comes next, and on c3 it guards your pawn on d4.",
+   "where": "ply 21"
+  },
+  "note": "Recap with three parts. Each part is computed on its own board: h3 keeps the bishop off g4 (ply 11 moveJob), a4 stops …b5 (ply 19 moveStops), and c3 to hold d4 (this sentence). No sentence sums up the opening phase as one plan (develop, h3+a4 to take Black's ideas, c3 for d4). A recap computer (gameArcSteps / a phase-summary read) would have to join the move jobs of the opening into one line at the end of development.",
+  "engine": "d18 on board 19 (before …Rd8): …Rd8 +0.36, Black's best; on board 20 White is +0.39 (Qe2), Ne2 +0.24",
+  "checkerFlag": null
+ },
+ {
+  "id": 80,
+  "game": 0,
+  "ply": 26,
+  "seat": "w",
+  "board": {
+   "fen": "r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2Q1RK1 w - - 0 14",
+   "move": null,
+   "line": []
+  },
+  "gist": "Recap: then just improve the pieces: Re1 x-ray, knights to central squares.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 27,
+   "computer": "computeMoveFundamentals",
+   "text": "You play Re1 — it lines up on their queen on e7 through e2 and e6: when those pieces move, the queen is hit.",
+   "where": "ply 27"
+  },
+  "note": "Recap with two parts: the Re1 x-ray (this sentence, with its why) and bringing the knights to central squares (ply 29 planIdeas: 'Your knight has a central square to go to: Ne4…'). No single sentence says the middlegame plan as one recap (improve the pieces: rook to the e-file x-ray, knights to the centre). Needs the same phase-summary read as #79, joining Re1 and the knight routes.",
+  "engine": "d18 on board 26: Re1 +0.22, the best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 82,
+  "game": 0,
+  "ply": 34,
+  "seat": "w",
+  "board": {
+   "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+   "move": "Nxd7",
+   "line": []
+  },
+  "gist": "No need for Nxd7: White's knight is good and Black's bishop is bad.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 35,
+   "computer": "tryLines(probe:verdict)",
+   "text": "Nxd7 is playable, a little below Nxa6, and you stay a little better.",
+   "where": "probe"
+  },
+  "note": "The fact (no need for Nxd7, it is below the best) is computed. His reason — White's knight is the good piece and Black's d7 bishop the bad one, so the trade helps Black — is not said on this board (a bad-bishop read exists only at ply 25 for the bishop on c8, and ply 37 coordinationGap says the d7 bishop does next to nothing, after the move). A trade-judgement computer (tradeJudgement / readTrade) should weigh 'your active knight for their passive bishop' on Nxd7.",
+  "engine": "d18 on board 34: Nxa6 +0.85 is the best move; Nxd7 +0.56; Nd3 +0.32 (and after Nd3, …Nc3 would be -0.40)",
+  "checkerFlag": null
+ },
+ {
+  "id": 83,
+  "game": 0,
+  "ply": 34,
+  "seat": "w",
+  "board": {
+   "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+   "move": "Nxd7",
+   "line": []
+  },
+  "gist": "A trade on d7 would also help Black put a rook on the open d-file.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 35,
+   "computer": "tryLines(probe:wins)",
+   "text": "If Nxd7 …Rxd7, they win back your knight on d7.",
+   "where": "probe"
+  },
+  "note": "The fact that Black takes back on d7 with the rook is computed; his reason — the recapture brings a rook onto the d-file for them — is not said. The trade reader should say what the recapturing piece gains (rook activated on the d-file; …Rd6 lift appears only as a plan step).",
+  "engine": "d18 on board 34: Nxa6 +0.85 is the best move; Nxd7 +0.56; Nd3 +0.32 (and after Nd3, …Nc3 would be -0.40)",
+  "checkerFlag": null
+ },
+ {
+  "id": 88,
+  "game": 0,
+  "ply": 34,
+  "seat": "w",
+  "board": {
+   "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+   "move": null,
+   "line": []
+  },
+  "gist": "In the middlegame one pawn is not worth much.",
+  "verdict": "missing",
+  "coach": null,
+  "note": "Nothing says that one pawn counts for little in the middlegame. Closest is ply 47 habitMoments ('Turning pressure into material is worth it when it wins this much — not for a single pawn'), a different board and a different claim. A principle read (situationLesson / habitMoments) on the Nxa6 decision would have to compute: the pawn at stake is one, the phase is middlegame, and the engine's gain from it.",
+  "engine": "d18 on board 34: Nxa6 +0.85 is the best move; Nxd7 +0.56; Nd3 +0.32 (and after Nd3, …Nc3 would be -0.40)",
+  "checkerFlag": null
+ },
+ {
+  "id": 100,
+  "game": 0,
+  "ply": 45,
+  "seat": "w",
+  "board": {
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 w - - 0 23",
+   "move": "g3",
+   "line": []
+  },
+  "gist": "Many pieces around the queen warn that it may run out of squares.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 45,
+   "computer": "habitMoments",
+   "text": "Count the queen's squares: your pawn on g3 chases their queen on f4, and it has no safe square at all. Queens in the centre are easier to trap than people expect.",
+   "where": "ply 45"
+  },
+  "note": "The habit (count the queen's squares) is said, but his warning sign — many pieces crowded around the queen mean it may run out of squares — is not. The queen-net computer (queenNet / findTrappedPiece) should name the pieces around the queen that take its squares (rook e6, knights g4/f3, bishop d3 …) as the trigger to start counting.",
+  "engine": "d18 on board 44: g3 +5.24, the best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 104,
+  "game": 0,
+  "ply": 43,
+  "seat": "w",
+  "board": {
+   "fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
+   "move": "c5",
+   "line": []
+  },
+  "gist": "Then c4 drives one knight away; Black is still miserable.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 44,
+   "computer": "tryLines(probe:break-reply)",
+   "text": "If …c5, c4 strikes in the centre and hits their knight on d5.",
+   "where": "probe"
+  },
+  "note": "The fact (c4 hits the d5 knight) is computed; his reason — Black is still miserable after it — is not said for this line (the probe's verdict compares …c5 with …Nc3 but never says White stays winning after c4, +4.12 at d18). The try verdict (tryLines probe) should add the standing after the refutation.",
+  "engine": "d18 after …c5: c4 +4.12, the best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 166,
+  "game": 0,
+  "ply": 45,
+  "seat": "w",
+  "board": {
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 w - - 0 23",
+   "move": "g3",
+   "line": []
+  },
+  "gist": "A queen surrounded by heavy traffic may be short of air.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 43,
+   "computer": "queenNet",
+   "text": "Their queen is running short of squares: your rook on e6 covers d6. It has no safe square left.",
+   "where": "ply 43"
+  },
+  "note": "The fact (their queen is short of squares) is said one move earlier; his reason — a queen with heavy traffic around it is the warning sign — is not. Same build as #100: queenNet should name the crowd of pieces around the queen as the sign.",
+  "engine": "d18 on board 44: g3 +5.24, the best move: agrees",
+  "checkerFlag": null
+ },
+ {
+  "id": 183,
+  "game": 0,
+  "ply": 34,
+  "seat": "w",
+  "board": {
+   "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+   "move": "Nxa6",
+   "line": []
+  },
+  "gist": "If …Bc8 hits the a6 knight, Bxd5 and Nc7 get it out.",
+  "verdict": "no-why",
+  "coach": {
+   "ply": 35,
+   "computer": "lineTactics",
+   "text": "If …Bc8, Bxd5 pins their knight on c6 to their rook on a8.",
+   "where": "ply 35"
+  },
+  "note": "Engine agrees (after Nxa6 …Bc8, Bxd5 exd5 Nxc7 +3.26). Our sentence gives Bxd5 as the answer to …Bc8 with the pin, but not his point that the line gets the a6 knight out via Nc7. A line reader on the Nxa6 try (tryLines / threat-answered) should say the knight's escape square c7 after exd5.",
+  "engine": "d18 after Nxa6 …Bc8: Bxd5 exd5 Nxc7 +3.26 for White: agrees the knight gets out",
+  "checkerFlag": null
+ }
+]

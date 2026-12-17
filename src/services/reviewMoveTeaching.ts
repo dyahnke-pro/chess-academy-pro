@@ -313,6 +313,37 @@ function unpinPoint(fenBefore: string, chessAfter: Chess, mv: Move, moverIsStude
 
 /** A PAWN THAT KICKS a minor or major piece (Learn walk 2026-10-01: …h6
  *  against Bg5 was called "luft"; its point was the bishop). */
+/** THE PAWN IT FIXES (mirror 26ZXZEiudhA #190): a quiet pawn move after which
+ *  an isolated pawn of theirs that could move or capture before can do
+ *  neither — it is frozen where it stands, a target that cannot run or be
+ *  helped by a neighbouring pawn. */
+function pawnFixPoint(fenBefore: string, chessAfter: Chess, mv: Move, moverIsStudent: boolean): { text: string; square: string } | null {
+  if (mv.piece !== 'p' || mv.captured) return null;
+  const enemy = mv.color === 'w' ? 'b' : 'w';
+  const before = new Chess(fenBefore);
+  const dir = enemy === 'w' ? 1 : -1;
+  const at = (b: Chess, f: number, r: number): ReturnType<Chess['get']> | null => (f < 0 || f > 7 || r < 1 || r > 8 ? null : b.get(`${String.fromCharCode(97 + f)}${r}` as Sq));
+  const mobile = (b: Chess, sq: string): boolean => {
+    const f = sq.charCodeAt(0) - 97; const r = Number(sq[1]);
+    const ahead = at(b, f, r + dir);
+    if (r + dir >= 1 && r + dir <= 8 && !ahead) return true;
+    return [f - 1, f + 1].some((x) => { const q = at(b, x, r + dir); return !!q && q.color !== enemy; });
+  };
+  for (const row of chessAfter.board()) for (const p of row) {
+    if (!p || p.type !== 'p' || p.color !== enemy) continue;
+    const f = p.square.charCodeAt(0) - 97;
+    // isolated: no pawn of theirs on a neighbouring file
+    const neighbour = chessAfter.board().flat().some((q) => q && q.type === 'p' && q.color === enemy && Math.abs(q.square.charCodeAt(0) - 97 - f) === 1);
+    if (neighbour) continue;
+    const was = before.get(p.square as Sq);
+    if (!was || was.type !== 'p' || was.color !== enemy) continue;
+    if (!mobile(before, p.square) || mobile(chessAfter, p.square)) continue;
+    const whose = moverIsStudent ? 'their' : 'your';
+    return { text: `Fixes ${whose} pawn on ${p.square}: it can no longer move or capture, and no pawn can come to guard it, so it stands there as a target.`, square: p.square };
+  }
+  return null;
+}
+
 function pawnKickPoint(chessAfter: Chess, mv: Move, moverIsStudent: boolean): { text: string; square: string } | null {
   if (mv.captured) return null;
   // KICK OR TRAP — the one trapped-piece computer decides.
@@ -793,6 +824,8 @@ export function buildReviewMoveTeachingFact(
     // point currently spoken as silence.
     const kick = pawnKickPoint(chess, mv, moverIsStudent);
     if (kick) return out('tempo', kick.text, [kick.square]);
+    const fix = pawnFixPoint(fenBefore, chess, mv, moverIsStudent);
+    if (fix) return out('weakness', fix.text, [fix.square]);
     const luft = luftPoint(chess, mv, phrases);
     if (luft) return out('king-safety', luft);
     const kickNext = pawnKickNextPoint(chess, mv, moverIsStudent);

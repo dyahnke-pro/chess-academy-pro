@@ -530,8 +530,8 @@ export function computeMoveFundamentals(
         : {
           id: 'tempo',
           weight: 88,
-          led: `kicks their ${name} off ${hit.square}, gaining time${breakWords(fenBefore, after, hit.square, mover, mv.to)}`,
-          selfContained: `the pawn kicks their ${name} off ${hit.square}, so they spend a move while you gain one${breakWords(fenBefore, after, hit.square, mover, mv.to)}`,
+          led: `kicks their ${name} off ${hit.square}, gaining time${breakWords(fenBefore, after, hit.square, mover, mv.to) || blockedRetreatWords(after, hit.square, mover) || centreKeepWords(after, hit.square, mover, mv.to)}`,
+          selfContained: `the pawn kicks their ${name} off ${hit.square}, so they spend a move while you gain one${breakWords(fenBefore, after, hit.square, mover, mv.to) || blockedRetreatWords(after, hit.square, mover) || centreKeepWords(after, hit.square, mover, mv.to)}`,
           imperative: `kick their ${name} off ${hit.square} with a pawn and gain the time`,
           pointer: `kick their ${name} off ${hit.square} with a pawn and gain the time`,
           squares: [mv.to, hit.square],
@@ -2610,6 +2610,52 @@ export function ruleForPurpose(
  *  from there a pawn push of the mover's hits it again, on a square the pawn
  *  that kicked now guards. Read off the board after the kick, chess.js only.
  *  Empty when any part is missing. */
+// A kicked KNIGHT whose central retreat is taken by its own side's piece
+// (video 4: …b6 against Nc5 with their queen on d3 — the knight cannot use
+// d3). Read on the board after the kick: every central square (files c–f)
+// behind the knight that it could go to is either held by one of its own
+// pieces or covered by a pawn of the mover, and at least one is held by its
+// own piece. Names that square and the piece blocking it.
+/** THE CENTRE PAWN THAT KEEPS THE SQUARE (v4 26ZXZEiudhA game 1, …d5
+ *  against Ne4): the pawn lands in the centre (d4, e4, d5 or e5) and kicks a
+ *  piece off a centre square it now covers, so while the pawn stands there
+ *  the piece cannot settle back on that square. Only where the pawn really
+ *  covers it: its capture there is legal (not pinned). Never "for good" — a
+ *  pawn of theirs may still come to challenge it. */
+function centreKeepWords(board: Chess, sq: string, mover: 'w' | 'b', from: string): string {
+  const CENTRE = ['d4', 'e4', 'd5', 'e5'];
+  if (!CENTRE.includes(sq) || !CENTRE.includes(from)) return '';
+  const parts = board.fen().split(' ');
+  parts[1] = mover; parts[3] = '-';
+  let probe: Chess;
+  try { probe = new Chess(parts.join(' ')); } catch { return ''; }
+  if (probe.inCheck()) return '';
+  const can = probe.moves({ verbose: true }).some((m) => m.from === from && m.to === sq && !!m.captured);
+  return can ? `, and from ${from} the pawn keeps it from coming back to ${sq}` : '';
+}
+
+function blockedRetreatWords(board: Chess, sq: string, mover: 'w' | 'b'): string {
+  const p = board.get(sq as Square);
+  if (!p || p.type !== 'n' || p.color === mover) return '';
+  const f = sq.charCodeAt(0) - 97; const r = Number(sq[1]) - 1;
+  const back = p.color === 'w' ? -1 : 1;
+  const own: { at: string; type: string }[] = [];
+  for (const [dx, dy] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) {
+    if (Math.sign(dy) !== back) continue;
+    const x = f + dx; const y = r + dy;
+    if (x < 2 || x > 5 || y < 0 || y > 7) continue;
+    const at = `${String.fromCharCode(97 + x)}${y + 1}`;
+    const q = board.get(at as Square);
+    if (q && q.color === p.color) { own.push({ at, type: q.type }); continue; }
+    // Open, or holding a piece of the mover to take: is a pawn of the mover on it?
+    const pawnGuard = board.attackers(at as Square, mover).some((a) => board.get(a as Square)?.type === 'p');
+    if (!pawnGuard) return '';
+  }
+  if (own.length !== 1) return '';
+  const blocker = PIECE_NAME[own[0].type] ?? 'piece';
+  return `, and its retreat to ${own[0].at} is blocked by their own ${blocker}`;
+}
+
 function breakWords(fenBefore: string, board: Chess, pinner: string, mover: 'w' | 'b', guard: string): string {
   // The pin is read on the board BEFORE the kick: …g5 against Bh4 stands on
   // the pin line itself.
