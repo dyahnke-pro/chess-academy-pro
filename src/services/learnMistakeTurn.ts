@@ -23,6 +23,7 @@ import { BLUNDER_CP, DECIDED_EVAL_CP, INACCURACY_CP, MISTAKE_CP, type SpokenGrad
 import type { HoldRecord } from './holdRate';
 import { correctionTurnText, mistakeLadder, type MistakeLadder } from './mistakeLadder';
 import type { HabitNeed } from './methodBeat';
+import { decisionWhy, type WhyResult } from './whyUnit';
 
 /** The slice of an engine read the turn uses. */
 export interface TurnRead {
@@ -108,7 +109,10 @@ export function learnMistakeTurn(i: LearnMistakeInput): MistakeLesson & { proof:
     ? mistakeLadder({ errorArgs, ew, lesson: out, priorMove: i.priorMove, candidateUci: (i.before.topLines ?? []).map((l) => l.moves[0]).filter((u): u is string => !!u), habitNeed: i.habitNeed })
     : null;
   const text = ladder ? correctionTurnText(ladder) : out.text;
-  return { ...out, text, ladder, proof: text ? proofOf(i, ew.allowedReasonLine ?? ew.missedReasonLine ?? null) : null };
+  // The line the turn is marked with: the why unit's proof when it holds (the
+  // line its cause is read on), else the error computer's.
+  const unitProof = ladder?.why.unit ? { fen: ladder.why.unit.proof.fen, uci: ladder.why.unit.proof.uci } : null;
+  return { ...out, text, ladder, proof: text ? proofOf(i, unitProof ?? ew.allowedReasonLine ?? ew.missedReasonLine ?? null) : null };
 }
 
 /** The line the lesson rests on, from the student's seat. */
@@ -158,7 +162,13 @@ export function learnMistakeTurns(i: {
   focusOwnsMove: boolean;
   /** REQUIRED — the student's habit standing, for the ladder's habit. */
   habitNeed: HabitNeed;
-}): { theirs: string | null; yours: string | null; ladder: MistakeLadder | null; memory: MistakeGameMemory } {
+  /** REQUIRED — the turn is a real decision answered well (the grade's
+   *  only-move / clear-best, never a fault or a recapture): its why is the why
+   *  unit (fix C), the door holds its own. */
+  decision: boolean;
+  /** REQUIRED — the student's rating, for the move a player at it would weigh. */
+  rating: number;
+}): { theirs: string | null; yours: string | null; ladder: MistakeLadder | null; decisionWhy: WhyResult | null; memory: MistakeGameMemory } {
   let mem = i.memory ?? NEW_GAME_MEMORY;
   let theirs: string | null = null;
   if (i.pending && i.pendingOnBoard) {
@@ -170,9 +180,17 @@ export function learnMistakeTurns(i: {
   const y = learnMistakeTurn({ ...i.yours, seat: 'you', studentReplySan: null, holdOf: i.holdOf, memory: mem, seatLed: !!theirs, habitNeed: i.habitNeed });
   let next = nextGameMemory(mem, y, i.fenAfterReply, i.student);
   let yours = y.text;
+  let dWhy: WhyResult | null = null;
   if (!yours && i.yours.costCp !== null && !isFault(i.yours.costCp)) {
     const good = learnGoodDecision({ fenBefore: i.yours.fenBefore, playedSan: i.yours.playedSan, before: i.yours.before, holdOf: i.holdOf, memory: mem, ply: i.yours.ply, priorMove: i.yours.priorMove, seatLed: !!theirs, focusOwnsMove: i.focusOwnsMove });
-    if (good) { yours = good.text; next = withStems(next, [good.stem]); }
+    // THE DECISION'S WHY (fix C): the process praise, then the why unit —
+    // their move against the move a player at their rating would weigh.
+    if (i.decision && !i.focusOwnsMove) {
+      dWhy = decisionWhy({ fenBefore: i.yours.fenBefore, playedSan: i.yours.playedSan, lines: (i.yours.before.topLines ?? []).map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })), rating: i.rating });
+    }
+    const parts = [good?.text ?? null, dWhy?.unit ? dWhy.text : null].filter((x): x is string => !!x);
+    if (parts.length) yours = parts.join(' ');
+    if (good) next = withStems(next, [good.stem]);
   }
-  return { theirs, yours, ladder: y.ladder, memory: next };
+  return { theirs, yours, ladder: y.ladder, decisionWhy: dWhy, memory: next };
 }

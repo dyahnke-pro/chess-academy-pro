@@ -1,0 +1,113 @@
+// FIX C — THE WHY UNIT ON REAL BOARDS (PLAN-WHY-DECIDER.md "THE WHY — WE DO
+// NOT MESS IT UP"). Two good decisions with a tempting alternative, read by
+// Stockfish 16 (MultiPV 6, depth 16, saved here: no engine at test time). The
+// right why was written by hand first; the unit must match its cause and
+// contrast. WHY_PRINT=1 writes every turn's lines, before and after, with the
+// engine line under each why (audit-reports/persona-why-print.txt).
+import { describe, expect, it, vi } from 'vitest';
+import { writeFileSync } from 'node:fs';
+vi.mock('./appAuditor', () => ({ logAppAudit: () => Promise.resolve() }));
+import { learnMistakeTurns, learnMistakeTurn, type TurnRead, type LearnMistakeInput } from './learnMistakeTurn';
+import { NEW_GAME_MEMORY } from './mistakeLesson';
+import { decisionWhy, whyWords } from './whyUnit';
+
+/** White's view, as the app's reads carry it. */
+const lines = (rows: string, sideToMove: 'w' | 'b'): TurnRead => {
+  const ls = rows.trim().split('\n').map((r) => { const [v, ...m] = r.trim().split(' '); return { evaluation: (sideToMove === 'w' ? 1 : -1) * Number(v), mate: null, moves: m }; });
+  return { isMate: false, mateIn: null, evaluation: ls[0].evaluation, topLines: ls };
+};
+// Stockfish's own numbers (side to move's view).
+const QG5 = { fen: 'rnb1kbnr/pppp1ppp/8/4p1q1/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', played: 'Nxg5', read: lines(`741 f3g5 f7f6 b1c3 f6g5 c3d5 e8d8 d2d4 c7c6
+217 d2d4 g5g6 d4e5 b8c6 b1c3 f8b4 f1d3 b4c3
+201 b1c3 g5e7 c3d5 e7d8 f3e5 d7d6 e5f3 g8f6`, 'w') };
+const TWO_KNIGHTS = { fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4', played: 'd5', read: lines(`23 d7d5 e4d5 b7b5 c4b5 d8d5 b1c3 d5g2 d1f3
+-118 f8c5 c4f7 e8e7 f7c4 h8f8 e1g1 d7d6 c2c3
+-119 f6e4 c4f7 e8e7 d2d4 h7h6 g5e4 e7f7 d4d5
+-171 d8e7 c4f7 e8d8 f7b3 d8e8 d2d3 c6d4 e1g1
+-263 c6a5 c4f7 e8e7 d2d4 d7d6 d4d5 c7c6 b1c3
+-282 b7b5 c4f7 e8e7 f7b3 d7d5 b1c3 h7h6 c3d5`, 'b') };
+
+const turns = (b: typeof QG5, decision: boolean) => learnMistakeTurns({
+  pending: null, pendingOnBoard: false,
+  yours: { fenBefore: b.fen, playedSan: b.played, moverColor: b.fen.split(' ')[1] === 'w' ? 'white' : 'black', before: b.read, after: b.read, costCp: 0, bestSan: b.played, priorMove: null, theirReplySan: null, ply: 6 },
+  fenAfterReply: b.fen, student: b.fen.split(' ')[1] as 'w' | 'b', holdOf: () => undefined, memory: null, focusOwnsMove: false, habitNeed: {}, decision, rating: 1200,
+});
+
+describe('the decision\'s why unit, on two real boards', () => {
+  it('Nxg5 takes the queen the student could have walked past: the contrast is the move a 1200 weighs', () => {
+    const t = turns(QG5, true);
+    const u = t.decisionWhy!.unit!;
+    // Hand why: the queen on g5 stands free; the natural developing move lets it go.
+    expect(u.cause).toMatchObject({ kind: 'material', direction: 'gain', piece: 'q', square: 'g5' });
+    expect(u.concept).toBe('motif:free-piece');
+    expect(u.contrast.role).toBe('human');
+    expect(u.contrast.san).not.toBe('Nxg5');
+    expect(u.proof.sans).toEqual(['Nxg5']);
+    expect(t.yours).toContain(u.contrast.san);
+    expect(whyWords(t.yours!)).toBeLessThanOrEqual(30);
+  });
+  it('…d5 against the Fried Liver: the natural developing move lets their bishop take on f7 with check', () => {
+    const t = turns(TWO_KNIGHTS, true);
+    const u = t.decisionWhy!.unit!;
+    // Hand why: any quiet move lets Bxf7+ and the king walks, losing castling.
+    expect(u.cause).toMatchObject({ kind: 'king', direction: 'loss', square: 'f7', capture: true });
+    expect(u.concept).toBe('board:king-safety');
+    expect(u.contrast.role).toBe('human');
+    expect(u.proof.sans).toEqual([u.contrast.san, 'Bxf7+', 'Ke7']);
+    expect(t.yours).toMatch(/take on f7 with check/);
+    expect(whyWords(t.yours!)).toBeLessThanOrEqual(30);
+  });
+  it('not a decision: no why unit is built', () => {
+    expect(turns(QG5, false).decisionWhy).toBeNull();
+  });
+  // Found here: the best move at cost 0 was "corrected" (the ladder read the
+  // chance off the best line itself). A move that is not a mistake has no ladder.
+  it('the best move played is never corrected', () => {
+    const t = turns(QG5, false);
+    expect(t.ladder).toBeNull();
+    expect(t.yours ?? '').not.toMatch(/let a chance slip/);
+  });
+  it('a quiet opening board with no refuted alternative records its reason, never a number', () => {
+    const quiet = lines(`26 e1g1 g8f6 f1e1 f6g4 d2d4 e5d4 c1g5 f7f6
+17 c2c3 g8f6 d2d3 d7d6 e1g1 e8g8 h2h3 a7a5
+15 b1c3 g8f6 d2d3 h7h6 e1g1 e8g8 h2h3 a7a6`, 'w');
+    const r = decisionWhy({ fenBefore: 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', playedSan: 'O-O', lines: quiet.topLines!, rating: 1200 });
+    expect(r.unit).toBeNull();
+    expect((r as { missing: string }).missing).toBe('no-cause');
+  });
+});
+
+// THE PRINT — every turn's spoken lines before and after, the engine line under each why.
+it('prints the whys for reading', () => {
+  if (!process.env.WHY_PRINT) return;
+  const out: string[] = ['# Fix C — the why unit, printed for reading (before → after, engine line under each why)', ''];
+  const read = (e: number, ls: string[][]): TurnRead => ({ isMate: false, mateIn: null, evaluation: e, topLines: ls.map((moves) => ({ evaluation: e, mate: null, moves })) });
+  const base = { theirReplySan: null, studentReplySan: null, holdOf: () => undefined, memory: NEW_GAME_MEMORY, seatLed: false, habitNeed: {} } as const;
+  const corr: Array<[string, LearnMistakeInput, string]> = [
+    ['…Re4 (video 3)', { ...base, seat: 'you', fenBefore: 'r3r1k1/p4ppp/1pp5/n2p2N1/P7/2q5/5PPP/1Q2RBK1 b - - 2 23', playedSan: 'Re4', moverColor: 'black', before: read(-556, [['g7g6', 'e1e8', 'a8e8'], ['c3e1']]), after: read(-136, [['g5e4', 'd5e4', 'b1e4']]), costCp: 402, bestSan: 'g6', priorMove: { fenBefore: 'r3r1k1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 w - - 1 23', san: 'Ng5' }, ply: 46 },
+      'Their knight move made a threat: their knight on g5 now hits your pawn on h7. Your move let them play Nxe4, winning a rook for a knight. Blunder check before you let go of a piece: run CCT for them — what checks, captures and threats do they have once it lands?'],
+    ['Scandinavian …Bg4??', { ...base, seat: 'you', fenBefore: 'rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3', playedSan: 'Bg4', moverColor: 'black', before: read(-40, [['d5a5', 'd2d4', 'g8f6']]), after: read(900, [['c3d5', 'b8a6', 'f2f3']]), costCp: 900, bestSan: 'Qa5', priorMove: { fenBefore: 'rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3', san: 'Nc3' }, ply: 6 },
+      'Their knight move made a threat: their knight on c3 now hits your queen on d5. Your move let them play Nxd5, winning a queen. Blunder check before you let go of a piece: run CCT for them — what checks, captures and threats do they have once it lands?'],
+    ['…Qg5?? walked past (d4)', { ...base, seat: 'you', fenBefore: 'rnb1kbnr/pppp1ppp/8/4p1q1/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', playedSan: 'd4', moverColor: 'white', before: read(900, [['f3g5', 'f8e7', 'g5f3']]), after: read(40, [['g5g6', 'f1d3']]), costCp: 860, bestSan: 'Nxg5', priorMove: { fenBefore: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2', san: 'Qg5' }, ply: 5 },
+      'Your move let a chance slip: there was their queen to win. The move you wanted was a forcing one. Start with checks, captures and threats before anything quiet.'],
+    ['9.Bxf6 (approved reference)', { ...base, seat: 'you', fenBefore: 'r2qk2r/ppp1bpp1/2n1pn1p/3p2B1/3P4/1P3PP1/P1P2PBP/RN1Q1RK1 w kq - 0 9', playedSan: 'Bxf6', moverColor: 'white', before: read(30, [['g5c1', 'f6d7', 'c1b2', 'e7f6', 'f3f4', 'e8g8']]), after: read(-42, [['e7f6', 'c2c3', 'c6e7', 'd1d3', 'e8g8', 'b1d2']]), costCp: 72, bestSan: 'Bc1', priorMove: null, ply: 17 },
+      'Your last dark-squared bishop held d4. Now nothing guards it. The habit that catches this: name two or three candidate moves before you pick one, then compare them.'],
+  ];
+  for (const [name, c, before] of corr) {
+    const t = learnMistakeTurn(c);
+    const w = t.ladder!.why;
+    out.push(`## CORRECTION — ${name}`, `BEFORE: ${before}`, `AFTER:  ${t.text}`);
+    if (w.unit) out.push(`  why: ${w.text}  [${whyWords(w.text)} words · concept ${w.unit.concept} · contrast ${w.unit.contrast.san}]`, `  engine line (proof, ${w.unit.proof.trust}): ${w.unit.proof.sans.join(' ')}`, `  rung 2: ${t.ladder!.rungs.find((r) => r.rung === 2)?.text}`);
+    else out.push(`  why: none — ${w.missing}`);
+    out.push('');
+  }
+  for (const [name, b] of [['Nxg5 (Qg5 board)', QG5], ['…d5 (Two Knights, Ng5)', TWO_KNIGHTS]] as const) {
+    const was = turns(b, false); const now = turns(b, true);
+    const w = now.decisionWhy!;
+    out.push(`## DECISION — ${name}`, `BEFORE (mistake turn): ${was.yours ?? '(nothing — the door\'s own reason lane spoke)'}`, `AFTER:  ${now.yours}`);
+    if (w.unit) out.push(`  why: ${w.text}  [${whyWords(w.text)} words · concept ${w.unit.concept} · contrast ${w.unit.contrast.san} (humanMove @1200)]`, `  engine line (proof, ${w.unit.proof.trust}): ${w.unit.proof.sans.join(' ')}`);
+    else out.push(`  why: none — ${w.missing}`);
+    out.push('');
+  }
+  writeFileSync('audit-reports/persona-why-print.txt', out.join('\n'));
+});

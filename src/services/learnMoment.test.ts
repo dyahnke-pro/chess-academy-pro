@@ -61,10 +61,13 @@ describe('the turn\'s moment', () => {
     expect(why.movePoint).toBe('quiet-turn');
   });
 
-  it('a right move at a real decision says its one reason', () => {
-    const d = decideTurn([plan, read, threat, reason], '', undefined, null, null, false, turn(null, 'clear-best'));
-    expect(d.spoke).toContain('movePoint');
-    expect(d.spoke).toEqual(['movePoint']);
+  // FIX C: a right move at a real decision says its ONE why — the why unit
+  // (the mistake turn's decisionWhy); the door holds its own reason lanes.
+  it('a right move at a real decision: the door holds its reason for the why unit', () => {
+    let spoke: string[] = [];
+    const why = heldWhy(() => { spoke = decideTurn([plan, read, threat, reason], '', undefined, null, null, false, turn(null, 'clear-best')).spoke; });
+    expect(spoke).toEqual([]);
+    expect(why.movePoint).toBe('why-unit');
   });
 
   // FIX C step 1 (2026-12-17): the verdict is the ladder's (one producer of
@@ -145,14 +148,14 @@ describe('the Learn page names the decision from the grade, never on a recapture
 // FIX A + K (the slots, 2026-12-17): a decision turn fills its `why` slot with
 // one reason and says nothing outside a slot; the row names every slot.
 describe('the Learn slots', () => {
-  it('a decision fills its why slot; the row records every slot, filled or why empty', () => {
+  it('a decision\'s why slot is the why unit\'s; the row records every slot, filled or why empty', () => {
     const rows: LearnTurnRow[] = [];
     const off = onLearnTurn((r) => rows.push(r));
     try { decideTurn([plan, read, threat, reason], '', undefined, null, null, false, turn(null, 'clear-best')); } finally { off(); }
     const row = rows.at(-1)!;
-    expect(row.slots?.why).toBe('filled:movePoint');
+    expect(row.slots?.why).toBe('why-unit');
     expect(row.slots?.theirMove).toMatch(/^empty:/);
-    expect(row.words).toBeGreaterThan(0);
+    expect(row.words).toBe(0);
     expect(row.heldWhy.planArc).toBe('not-in-slot');
   });
 });
@@ -173,6 +176,6 @@ describe('the ladder owns the correction', () => {
     expect(row.slots?.theirMove).toBe('ladder');
     expect(row.heldWhy.mistakeHabit).toBe('ladder-owns');
     const page = readFileSync('src/components/Coach/CoachTeachPage.tsx', 'utf8');
-    expect(page).toMatch(/if \(yoursText && \(turn\.ladder \|\| !trackAStarted\)\)/);
+    expect(page).toMatch(/if \(yoursText && \(turn\.ladder \|\| turn\.decisionWhy\?\.unit \|\| !trackAStarted\)\)/);
   });
 });

@@ -63,7 +63,7 @@ export type { VoicePackage, VoiceFactKind } from './voicePackage';
 export type { FactStakes } from './factStakes';
 
 /** Why the door held a lane on a turn. */
-type HoldReason = 'stale-board' | 'not-in-slot' | 'ladder-owns' | 'mission' | 'quiet-turn' | 'names-chance' | 'names-move' | 'held-this-turn' | 'lane-said' | 'mate-turn' | 'verdict-turn' | 'mid-exchange' | 'danger-waits' | 'subsumed' | 'restates' | 'off-topic' | 'same-step' | 'second-thought' | 'marginal' | 'contradicts' | 'out-of-phase' | 'price-unsettled' | 'one-method';
+type HoldReason = 'stale-board' | 'not-in-slot' | 'ladder-owns' | 'why-unit' | 'mission' | 'quiet-turn' | 'names-chance' | 'names-move' | 'held-this-turn' | 'lane-said' | 'mate-turn' | 'verdict-turn' | 'mid-exchange' | 'danger-waits' | 'subsumed' | 'restates' | 'off-topic' | 'same-step' | 'second-thought' | 'marginal' | 'contradicts' | 'out-of-phase' | 'price-unsettled' | 'one-method';
 
 /** WHO OWNS THE VOICE OF THIS TURN (WO-MISSIONS-01, WO-LEARN-FOCUS-01).
  *  - `open`: no focus, no mission — the door decides.
@@ -444,19 +444,25 @@ export const LEARN_MOMENT_LOCK = true;
  *  mistake ladder's (`mistakeLadder.correctionSlots`); here the door fills
  *  the slots its lanes carry. */
 export type LearnSlot = 'frame' | 'turningPoint' | 'theirMove' | 'allowed' | 'danger' | 'habit' | 'why';
-/** THE LADDER OWNS THE CORRECTION (fix C step 1): on a correction turn their
- *  move, what your move allowed and the habit are the mistake ladder's slots
- *  (`mistakeLadder.correctionSlots`) — ONE producer. The door builds no second
- *  correction: a lane that would fill one of these is held `ladder-owns`. */
-export const LADDER_SLOTS: ReadonlySet<LearnSlot> = new Set<LearnSlot>(['theirMove', 'allowed', 'habit']);
-export function ladderOwns(f: LaneFact, moment: LearnMoment): boolean {
-  if (moment !== 'correction') return false;
+/** ONE PRODUCER PER SLOT (fix C). On a correction turn their move, what your
+ *  move allowed and the habit are the mistake ladder's slots
+ *  (`mistakeLadder.correctionSlots`); on a decision the move's why is the why
+ *  unit (`whyUnit.decisionWhy`, said by the mistake turn). The door builds no
+ *  second one: a lane that would fill one of these is held `ladder-owns` /
+ *  `why-unit`. */
+export const OWNED_SLOTS: Readonly<Record<LearnMoment, ReadonlySet<LearnSlot>>> = {
+  correction: new Set<LearnSlot>(['theirMove', 'allowed', 'habit']),
+  decision: new Set<LearnSlot>(['why']),
+  quiet: new Set<LearnSlot>(),
+};
+export function ownedHold(f: LaneFact, moment: LearnMoment): 'ladder-owns' | 'why-unit' | null {
   const sl = rawSlotOf(f, moment);
-  return sl !== null && LADDER_SLOTS.has(sl);
+  if (sl === null || !OWNED_SLOTS[moment].has(sl)) return null;
+  return moment === 'correction' ? 'ladder-owns' : 'why-unit';
 }
 export function learnSlotOf(f: LaneFact, moment: LearnMoment): LearnSlot | null {
   const sl = rawSlotOf(f, moment);
-  return sl !== null && moment === 'correction' && LADDER_SLOTS.has(sl) ? null : sl;
+  return sl !== null && OWNED_SLOTS[moment].has(sl) ? null : sl;
 }
 function rawSlotOf(f: LaneFact, moment: LearnMoment): LearnSlot | null {
   if (f.lane === 'opening') return 'frame';
@@ -1294,7 +1300,7 @@ export function decideTurn(
   // ONE ANSWER PER HELD FACT: why it waits (the hold and its reason used to be
   // two computations, and a costly-move hold was reported as 'mate-turn').
   const baseHold = (x: Survivor): HoldReason | null => {
-    if (LEARN_MOMENT_LOCK && moment !== null && !speaksOnMoment(x.src, moment)) return moment === 'quiet' ? 'quiet-turn' : ladderOwns(x.src, moment) ? 'ladder-owns' : 'not-in-slot';
+    if (LEARN_MOMENT_LOCK && moment !== null && !speaksOnMoment(x.src, moment)) return moment === 'quiet' ? 'quiet-turn' : ownedHold(x.src, moment) ?? 'not-in-slot';
     // AN AFFIRM NEVER SPEAKS ON AN UNSETTLED PRICE: it can wait a turn; a
     // move praised at depth 14 and a mistake at 16 is the coach lying twice.
     if (priceUnsettled && DNA_BEAT[x.lane] === 'affirm') return 'price-unsettled';
@@ -1693,7 +1699,7 @@ export function decideTurn(
   };
   const slotsRow: Record<string, string> | undefined = moment && LEARN_MOMENT_LOCK ? Object.fromEntries(SLOTS_OF[moment].map((sl) => {
     const w = slotWinner.get(sl);
-    if (moment === 'correction' && LADDER_SLOTS.has(sl)) return [sl, 'ladder'];
+    if (OWNED_SLOTS[moment].has(sl)) return [sl, moment === 'correction' ? 'ladder' : 'why-unit'];
     return [sl, w && spoke.includes(w.lane) ? `filled:${w.lane}` : w ? `empty:held:${heldWhy[w.lane] ?? 'later'}` : 'empty:no-candidate'];
   })) : undefined;
   const wordsSpoken = pkg.spoken.split(/\s+/).filter(Boolean).length;

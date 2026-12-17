@@ -73,6 +73,40 @@ it('Scandinavian: rung 3 adds to rung 2, never repeats it', () => {
   const r2 = l.rungs.find((r) => r.rung === 2)!.text; const r3 = l.rungs.find((r) => r.rung === 3)?.text ?? '';
   expect(/queen/.test(r2) && /queen/.test(r3)).toBe(false);
 });
-// FIX C (the why unit): no rung yet gives the contrast with the move they played
-// or would weigh. Left as a named gap until C is built.
-it.todo('every correction gives the contrast: the move played against the better one, with why');
+// FIX C (the why unit): every correction gives the contrast — the move played
+// against the better one — with its cause, its proving line and the concept's
+// fixed name, in the brief cap. The right why for each board was written by
+// hand first (PLAN-WHY-DECIDER.md rule 5); the unit must match its cause.
+const HAND_WHY: Record<string, { kind: string; direction: string; piece: string | null; square: string | null; concept: string }> = {
+  worked: { kind: 'material', direction: 'loss', piece: 'r', square: 'e4', concept: 'board:losing-exchange' },   // the rook on e4 goes for the knight
+  Scandinavian: { kind: 'material', direction: 'loss', piece: 'q', square: 'd5', concept: 'motif:free-piece' }, // Nxd5 takes the queen for nothing
+  '…Qg5': { kind: 'material', direction: 'gain', piece: 'q', square: 'g5', concept: 'motif:free-piece' },       // the queen was there to take
+  // The approved reference: the last dark-squared bishop held d4 (the positional
+  // reader's proven cause outranks the line's softer bishop-pair difference).
+  '9.Bxf6': { kind: 'computed', direction: 'loss', piece: null, square: null, concept: 'board:bishop-pair' },
+};
+it('every correction gives the contrast: the move played against the better one, with why', () => {
+  for (const [name, c] of cases) {
+    const key = Object.keys(HAND_WHY).find((k) => name.startsWith(k))!;
+    const t = learnMistakeTurn(c);
+    const why = t.ladder!.why;
+    expect(why.unit, name).not.toBeNull();
+    const u = why.unit!;
+    const want = HAND_WHY[key];
+    expect({ kind: u.cause.kind, direction: u.cause.direction, piece: u.cause.piece, square: u.cause.square, concept: u.concept }, name).toEqual(want);
+    // The contrast is the better move, legal on the board; the proof is a
+    // legal line from the board the move was played on.
+    expect(u.contrast).toEqual({ san: c.bestSan, role: 'better' });
+    expect(u.proof.sans.length).toBe(u.proof.uci.length);
+    expect(u.proof.fen).toBe(c.fenBefore);
+    // It IS the allowed slot, said with the move, and it fits the brief cap.
+    const text = (why as { text: string }).text;
+    expect(t.ladder!.slots.allowed.text).toBe(text);
+    expect(t.ladder!.slots.allowed.computer).toBe('whyUnit');
+    expect(text).toMatch(/[Tt]he better move /);
+    expect(text.split(/\s+/).length).toBeLessThanOrEqual(30);
+    expect(sentences(text).length).toBeLessThanOrEqual(2);
+    expect(text).not.toMatch(/\d{2,}|centipawn|points? of/);
+    expect(namesAnswer(text, c.bestSan, c.fenBefore)).toBe(false);
+  }
+});

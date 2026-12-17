@@ -17,6 +17,7 @@
 // written by a model. PURE: no Dexie, no engine — the page hands the reads it
 // already has (the same ones `learnMistakeTurn` reads).
 import { Chess, type Color, type Square, type PieceSymbol } from 'chess.js';
+import { INACCURACY_CP } from './engineConstants';
 import { errorWhy, errorWhySentence, type ErrorWhy, type PriorMove } from './inaccuracyCall';
 import { correctionHabit, type HabitNeed } from './methodBeat';
 import { theirMoveChanged } from './moveInsight';
@@ -24,6 +25,8 @@ import type { MistakeLesson } from './mistakeLesson';
 import { threatsFor, threatsOn, } from './processPraise';
 import { legalSeeGain } from './positionReadingService';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import { correctionWhy, type WhyResult } from './whyUnit';
+import { CAUSE_CONCEPT, conceptOfTactic } from './conceptNames';
 import { bareDestination, emptySlot, filled, spokenText, type CorrectionSlots, type SlotEmpty, type SlotFill } from './turnSlots';
 
 /** The four kinds of mistake (COACH-PERSONA §4), each fixed differently. */
@@ -75,6 +78,10 @@ export interface MistakeLadder {
   /** The correction's slots (fix A): what is said with the move, and why each
    *  empty slot is empty. */
   slots: CorrectionSlots;
+  /** THE WHY UNIT (fix C): the move played against the better one — cause,
+   *  contrast, proof, concept — or the named reason there is none. When it
+   *  holds, it IS rung 1 (the allowed slot), its line the line drawn. */
+  why: WhyResult;
 }
 
 export type ErrorArgs = Omit<Parameters<typeof errorWhy>[0], 'namesBetterMove'>;
@@ -279,6 +286,12 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
   const a = i.errorArgs;
   const fallback1 = errorWhySentence(i.ew, 'past') ?? chanceSlipped(a.fenBefore, a.bestLineUci ?? []);
   if ((!i.lesson.slots.lesson && !fallback1) || !a.bestSan) return null;
+  // NO LADDER FOR A MOVE THAT IS NOT A MISTAKE (found by fix C's decision
+  // boards: Nxg5, the best move at cost 0, was "corrected" with "your move let
+  // a chance slip", read off the best line itself). Below the inaccuracy floor
+  // or the better move itself, there is nothing to climb.
+  if (a.costCp === null || a.costCp < INACCURACY_CP) return null;
+  try { const p = new Chess(a.fenBefore).move(a.playedSan); const b = new Chess(a.fenBefore).move(a.bestSan); if (p && b && p.from === b.from && p.to === b.to) return null; } catch { return null; }
   const causeKind = i.ew.cause.kind;
   const direction: MistakeLadder['direction'] = OWN_CHANCE.has(causeKind) ? 'own-chance' : 'their-threat';
   let mover: Color = 'w';
@@ -302,7 +315,15 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
   // 1 — WHAT YOUR MOVE ALLOWED (or let slip): ONE cause and its line (the
   // slot, fix A) — the error computer's own sentence first; the lesson's
   // recipe (its first sentence) only where the error computer has no words.
-  {
+  const why = correctionWhy({ fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, replyLineUci: a.replyLineUci ?? [], bestLineUci: a.bestLineUci ?? [], namedSquares: rungs.find((r) => r.rung === 0)?.squares ?? [],
+    // The cause the positional reader or the error computer proved, priced at
+    // the move's cost (CAUSE_CONCEPT names it, or the line's own difference).
+    computedCause: fallback1 || i.lesson.slots.lesson ? { text: fallback1 ? yourMove(fallback1) : i.lesson.slots.lesson!, stakesCp: a.costCp ?? 0, concept: CAUSE_CONCEPT[causeKind] ?? conceptOfTactic(i.ew.cause.motif) } : null });
+  const whyOk = why.unit && !namesAnswer(why.text, a.bestSan, a.fenBefore) ? why : null;
+  if (whyOk && whyOk.unit) {
+    const u = whyOk.unit;
+    rungs.push({ rung: 1, text: whyOk.text, board: pastBoard, squares: u.cause.square ? [u.cause.square] : [], line: { fen: u.proof.fen, uci: [...u.proof.uci] } });
+  } else {
     const s = i.lesson.slots;
     const text = fallback1 ? yourMove(fallback1) : (s.lesson ?? '');
     const line = i.ew.allowedReasonLine ?? i.ew.missedReasonLine ?? null;
@@ -318,6 +339,8 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
     // A JOB WITH ITS WHY ("it would head on to b2" is a destination, not a why).
     const pick = [job, reason, i.ew.positional].find((x): x is string => !!x && !namesAnswer(x, a.bestSan, a.fenBefore) && !bareDestination(x));
     // Never a number as the reason (COACH-VOICE.md, the why).
+    // Rung 1 already says what the better move kept or won (the why unit's
+    // contrast); rung 2 adds its job from the lesson or the error computer.
     const text = pick ?? (direction === 'own-chance' ? 'There was a move that cashed in on what they left.' : 'There was a calm move that met it and kept everything you had.');
     rungs.push({ rung: 2, text, board: pastBoard, squares: [] });
   }
@@ -344,7 +367,7 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
     });
     if (h) rungs.push({ rung: 6, text: h.text, board: pastBoard, squares: [] });
   }
-  const out: MistakeLadder = { kind, kindLine: MISTAKE_KIND_LINE[kind], direction, fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, repair: i.lesson.slots.repair ?? null, rungs, slots: null as unknown as CorrectionSlots };
+  const out: MistakeLadder = { kind, kindLine: MISTAKE_KIND_LINE[kind], direction, fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, repair: i.lesson.slots.repair ?? null, rungs, slots: null as unknown as CorrectionSlots, why };
   out.slots = correctionSlots(out);
   return out;
 }
@@ -365,7 +388,7 @@ export function correctionSlots(l: MistakeLadder): CorrectionSlots {
   const better = rungOf(l, 2);
   return {
     theirMove: rungOf(l, 0) ? filled(rungOf(l, 0)!.text, 'theirMoveRead') : emptySlot('no-candidate'),
-    allowed: slot(1, 'errorWhy', 'no-candidate'),
+    allowed: slot(1, l.why.unit && rungOf(l, 1)?.text === (l.why as { text: string }).text ? 'whyUnit' : 'errorWhy', 'no-candidate'),
     betterJob: better ? { text: null, empty: 'held-for-hint', computer: 'betterJob' } : emptySlot('no-why'),
     habit: slot(6, 'correctionHabit', 'faded'),
   };
