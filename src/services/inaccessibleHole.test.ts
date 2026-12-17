@@ -28,3 +28,24 @@ describe('inaccessibleHole', () => {
     expect(inaccessibleHole(F4, 'Qe2', 'w')).toBeNull();
   });
 });
+
+describe('inaccessibleHole: the rim hole beside the central one', () => {
+  // g3 with the g-pawn gone leaves f3 and h3; their bishop on d7 and knight on h5 need four moves to reach h3.
+  const G3 = 'r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15';
+  it('names h3 with f3 and says neither can be reached soon', () => {
+    const r = inaccessibleHole(G3, 'g3', 'w');
+    expect(r?.holes).toEqual(['f3', 'h3']);
+    expect(r?.moves).toBe(4);
+    expect(r?.text).toBe('Your pawn move leaves weak squares on f3 and h3 in your camp, but their knights and bishops need at least four moves to reach either, so they do not matter.');
+  });
+  it('control: with your own pawn already on h3 only f3 is named', () => {
+    const r = inaccessibleHole('r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 w - - 4 13', 'g3', 'w');
+    expect(r?.holes).toEqual(['f3']);
+    expect(r?.text).toContain('a weak square on f3');
+  });
+  it('control: a rim hole their knight reaches at once is not called harmless', () => {
+    // their knight on f4 lands on h3 in one move: only the central f3 is named
+    const r = inaccessibleHole('4k3/8/8/8/5n2/8/5PP1/4K3 w - - 0 1', 'g3', 'w');
+    expect(r?.holes ?? []).not.toContain('h3');
+  });
+});

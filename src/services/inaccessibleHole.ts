@@ -34,6 +34,8 @@ export const INACCESSIBLE_MOVES = 4;
 
 export interface InaccessibleHole {
   hole: Square;
+  /** Every hole the push leaves that they cannot reach soon: the central one first, then any rim hole beside it. */
+  holes: Square[];
   /** Fewest moves for any enemy knight or bishop; null when none has a road through the squares open now. */
   moves: number | null;
   /** The enemy pawn pushes the move now stops (the square each pawn wanted). */
@@ -103,11 +105,20 @@ export function inaccessibleHole(fenBefore: string, san: string, student: Color)
   const me = m.color;
   const them = other(me);
   const f = m.from.charCodeAt(0) - 97;
+  // Every hole the push leaves, central (c- to f-file) first. A rim hole (the
+  // a-, b-, g- or h-file) is never the lesson alone; it is named only beside a
+  // central one the same push leaves, so "the pawn move is not weakening" is
+  // said of all of it (g3 with the g-pawn gone leaves f3 AND h3).
+  const central: { hole: Square; best: number | null }[] = [];
+  const rim: { hole: Square; best: number | null }[] = [];
+  let minors = 0;
+  for (const row of after.board()) for (const p of row) if (p && p.color === them && (p.type === 'n' || p.type === 'b')) minors++;
+  // No minor at all is no lesson (an ending of rooks has no use for a hole).
+  if (minors === 0) return null;
   for (const df of [-1, 1]) {
     for (const rel of [3, 4, 5]) {
       const hole = sq(f + df, me === 'w' ? rel : 9 - rel);
-      // A central square (c- to f-file) is the hole a piece wants; a hole on the rim is rarely the point.
-      if (!hole || !'cdef'.includes(hole[0])) continue;
+      if (!hole) continue;
       const occupant = after.get(hole);
       if (occupant && occupant.color === them) continue;
       // Their own pawn standing there is no empty square to land on: what the
@@ -117,42 +128,48 @@ export function inaccessibleHole(fenBefore: string, san: string, student: Color)
       if (noPawnCanChallenge(before, hole, them) || !noPawnCanChallenge(after, hole, them)) continue;
       // Their minors' fastest road in.
       let best: number | null = null;
-      let minors = 0;
       for (const row of after.board()) {
         for (const p of row) {
           if (!p || p.color !== them || (p.type !== 'n' && p.type !== 'b')) continue;
-          minors++;
           const n = reach(after, p.square, hole, p.type, me);
           if (n !== null && (best === null || n < best)) best = n;
         }
       }
-      // No minor at all is no lesson (an ending of rooks has no use for a hole).
-      if (minors === 0 || (best !== null && best < INACCESSIBLE_MOVES)) continue;
-      // What the move bought: their pawn pushes it now covers.
-      const stops: { pawn: Square; to: Square }[] = [];
-      for (const row of after.board()) {
-        for (const p of row) {
-          if (!p || p.type !== 'p' || p.color !== them) continue;
-          const to = sq(p.square.charCodeAt(0) - 97, Number(p.square[1]) + (them === 'w' ? 1 : -1));
-          if (!to || after.get(to)) continue;
-          const hitsAfter = pawnHits(after, to, me);
-          if (hitsAfter > pawnHits(before, to, me) && hitsAfter > pawnHits(after, to, them)) stops.push({ pawn: p.square, to });
-        }
-      }
-      const mine = me === student;
-      const whose = mine ? 'your' : 'their';
-      const foe = mine ? 'their' : 'your';
-      const reachText = best === null
-        ? `no knight or bishop of ${foe === 'their' ? 'theirs' : 'yours'} can reach it yet`
-        : `${foe} nearest knight or bishop is ${countWord(best)} moves away`;
-      const stopText = stops.length
-        ? `. In return it stops ${andList(stops.map((s) => `${foe} ${s.pawn[0]}-pawn reaching ${s.to}`))}`
-        : '';
-      // One sentence (a say-once that kept half would leave a bare weakness):
-      // the square, and why it does not matter yet.
-      const text = `${mine ? 'Your' : 'Their'} pawn move leaves a weak square on ${hole} in ${whose} camp, but ${reachText}, so it does not matter${stopText}.`;
-      return { hole, moves: best, stops, text, squares: [hole, m.to, ...stops.map((s) => s.to)] };
+      // A hole they reach soon is a real weakness, never called harmless.
+      if (best !== null && best < INACCESSIBLE_MOVES) continue;
+      ('cdef'.includes(hole[0]) ? central : rim).push({ hole, best });
     }
   }
-  return null;
+  if (!central.length) return null;
+  const holes = [central[0], ...rim];
+  const hole = holes[0].hole;
+  const reached = holes.map((h) => h.best).filter((n): n is number => n !== null);
+  const best: number | null = reached.length ? Math.min(...reached) : null;
+  // What the move bought: their pawn pushes it now covers.
+  const stops: { pawn: Square; to: Square }[] = [];
+  for (const row of after.board()) {
+    for (const p of row) {
+      if (!p || p.type !== 'p' || p.color !== them) continue;
+      const to = sq(p.square.charCodeAt(0) - 97, Number(p.square[1]) + (them === 'w' ? 1 : -1));
+      if (!to || after.get(to)) continue;
+      const hitsAfter = pawnHits(after, to, me);
+      if (hitsAfter > pawnHits(before, to, me) && hitsAfter > pawnHits(after, to, them)) stops.push({ pawn: p.square, to });
+    }
+  }
+  const mine = me === student;
+  const whose = mine ? 'your' : 'their';
+  const foe = mine ? 'their' : 'your';
+  const many = holes.length > 1;
+  const reachText = best === null
+    ? `no knight or bishop of ${foe === 'their' ? 'theirs' : 'yours'} can reach ${many ? 'them' : 'it'} yet`
+    : many
+      ? `${foe} knights and bishops need at least ${countWord(best)} moves to reach ${holes.length === 2 ? 'either' : 'any of them'}`
+      : `${foe} nearest knight or bishop is ${countWord(best)} moves away`;
+  const stopText = stops.length
+    ? `. In return it stops ${andList(stops.map((s) => `${foe} ${s.pawn[0]}-pawn reaching ${s.to}`))}`
+    : '';
+  // One sentence (a say-once that kept half would leave a bare weakness):
+  // the square, and why it does not matter yet.
+  const text = `${mine ? 'Your' : 'Their'} pawn move leaves ${many ? `weak squares on ${andList(holes.map((h) => h.hole))}` : `a weak square on ${hole}`} in ${whose} camp, but ${reachText}, so ${many ? 'they do' : 'it does'} not matter${stopText}.`;
+  return { hole, holes: holes.map((h) => h.hole), moves: best, stops, text, squares: [...holes.map((h) => h.hole), m.to, ...stops.map((s) => s.to)] };
 }
