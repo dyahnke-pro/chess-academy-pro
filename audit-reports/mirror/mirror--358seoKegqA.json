@@ -1319,8 +1319,8 @@
   },
   "82": {
    "ply": 27,
-   "verdict": "no-why",
-   "note": "the trade on e7 is computed; why not Bg3 (bishop pair, …Bf6 for d4) is not",
+   "verdict": "corrected",
+   "note": "the trade on e7 is computed; why not Bg3 (bishop pair, …Bf6 for d4) is not || run 2 (v5b): corrected — d18 Bg3 +0.19 best, Bxe7 -0.46: his reason for the trade does not hold; ours says Bg3",
    "section": "play",
    "saidReview": false,
    "saidLearn": false,
@@ -1332,9 +1332,9 @@
    ],
    "coach": {
     "ply": 27,
-    "computer": "moveAspects",
-    "text": "You play Bxe7 — it trades bishops.",
-    "where": "ply 27"
+    "computer": "tensionReleased",
+    "text": "Taking on e7 released the tension too early. They take back with the queen, and that frees their rook on f8. Bg3 kept it.",
+    "where": "run 2"
    }
   },
   "83": {
@@ -4012,8 +4012,8 @@
   },
   "240": {
    "ply": 119,
-   "verdict": "no-why",
-   "note": "b6 then Ka7 is computed; how close White is to winning is not said",
+   "verdict": "corrected",
+   "note": "b6 then Ka7 is computed; how close White is to winning is not said || run 2 (v5b): corrected — d18 after b6 +0.05: level, not close to winning",
    "section": "play",
    "saidReview": false,
    "saidLearn": false,
@@ -4027,8 +4027,8 @@
    "coach": {
     "ply": 120,
     "computer": "tryLines",
-    "text": "Ka7 takes the king off the line, so …Rc6 would no longer pin your pawn on b6.",
-    "where": "ply 120"
+    "text": "Ka7 is the engine's own choice here, and the game stays about level.",
+    "where": "run 2"
    }
   },
   "241": {
@@ -4390,8 +4390,8 @@
   },
   "275": {
    "ply": 7,
-   "verdict": "no-why",
-   "note": "many strong players choose Be2 is said; that it is not especially strong is not (d18 has it within 0.01 of the best, so his doubt is mild)",
+   "verdict": "corrected",
+   "note": "many strong players choose Be2 is said; that it is not especially strong is not (d18 has it within 0.01 of the best, so his doubt is mild) || run 2 (v5b): corrected — d18 Bc4 +0.55, Be2 +0.48: Be2 is near the best",
    "section": "review",
    "saidReview": true,
    "saidLearn": true,
@@ -4403,10 +4403,10 @@
     "all"
    ],
    "coach": {
-    "ply": 7,
-    "computer": "habitMoments",
-    "text": "Be2 is the main road: 60% of master games here go this way, so it is the solid, well-trodden line to learn first.",
-    "where": "ply 7"
+    "ply": 6,
+    "computer": "tryLines",
+    "text": "Be2 is about as good as Bc4, and the game stays about level.",
+    "where": "run 2"
    }
   },
   "276": {

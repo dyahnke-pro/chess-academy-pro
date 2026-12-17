@@ -481,8 +481,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "corrected",
+  "reason": "",
+  "run2": "corrected"
  },
  "83": {
   "class": "board",
@@ -1439,8 +1440,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "corrected",
+  "reason": "",
+  "run2": "corrected"
  },
  "241": {
   "class": "board",
@@ -1531,8 +1533,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "corrected",
+  "reason": "",
+  "run2": "corrected"
  },
  "276": {
   "class": "board",
