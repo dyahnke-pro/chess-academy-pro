@@ -1,12 +1,15 @@
 import { describe, it, expect } from 'vitest';
-import { speaksInLearn } from './learnDanyaShape';
+import { LEARN_LANE_RULE, laneMaySpeak } from './turnSlots';
+const speaksInLearn = (lane: keyof typeof LEARN_LANE_RULE): boolean => LEARN_LANE_RULE[lane] === true;
 import { decideTurn } from '../test/learnDoorFixtures';
 import { NO_PROOF } from './proof';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
 
 const FEN = 'rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
 
-describe('Learn speaks in his shape (David 2026-12-06)', () => {
+// THE LEARN SLOT RULES (fix C step 3, turnSlots.LEARN_LANE_RULE) — moved here
+// from the deleted learnDanyaShape tests; the rules themselves are unchanged.
+describe('which lanes may fill a Learn slot', () => {
   it('their idea, danger, a mistake, a tactic and the name speak', () => {
     for (const lane of ['prophylaxis', 'theirIntent', 'threat', 'mistake', 'tactic', 'opening', 'tempo'] as const) {
       expect(speaksInLearn(lane)).toBe(true);
@@ -48,5 +51,12 @@ describe('Learn speaks in his shape (David 2026-12-06)', () => {
       { lane: 'thought', factKind: 'does', seat: 'student', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, text: 'Your pawn on e4 stakes out the center.', fen: FEN, squares: ['e4'] },
     ]);
     expect(own.spoke).not.toContain('thought');
+  });
+});
+
+describe('the ledger is a standing read, held in Learn (game 1 walk, 2026-12-06)', () => {
+  it('holds pictureLedger, keeps the target', () => {
+    expect(laneMaySpeak({ lane: 'thought', group: 'structure', seat: 'student', computer: 'pictureLedger' })).toBe(false);
+    expect(laneMaySpeak({ lane: 'thought', group: 'structure', seat: 'student', computer: 'pictureTarget' })).toBe(true);
   });
 });

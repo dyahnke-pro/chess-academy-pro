@@ -13,8 +13,8 @@ import { namesMoves, namesPlayableStudentMove, namedSan, studentMovesInLine, NAM
 import { NO_PROOF } from './proof';
 import { decideTurn, type LaneFixture } from '../test/learnDoorFixtures';
 // The door's mechanics, over every lane: which lanes speak in Learn is
-// `learnDanyaShape`'s own table (learnDanyaShape.test.ts).
-vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true, factSpeaksInLearn: () => true }));
+// the slot rules' own table (turnSlots.lanes.test.ts).
+vi.mock('./turnSlots', async (orig) => ({ ...(await orig<typeof import('./turnSlots')>()), laneMaySpeak: () => true }));
 
 
 const fens = (moves: readonly string[]): string[] => {

@@ -54,7 +54,7 @@ import type { GamePhase } from '../types';
 import { STORY_KIND, type StoryBeat } from './openingStory';
 import type { ThreadLine } from './gameStory';
 import { samePosition } from '../utils/samePosition';
-import { factSpeaksInLearn } from './learnDanyaShape';
+import { laneMaySpeak } from './turnSlots';
 import type { FocusId } from '../coach/focus/focusCard';
 import { averageWordsOf } from './writerRegister';
 export { buildVoicePackage, describeVoicePackage, keptLines, markableSquares, spokenSentenceKeys } from './voicePackage';
@@ -1137,10 +1137,9 @@ export function decideTurn(
     // already played — the student's move or their reply to it; a forecast
     // read there ("their counterplay is …d5") was answered by the reply.
     if (boards && !onSpeakableBoard(f, boards)) { if (!staleHeld.includes(f.lane)) staleHeld.push(f.lane); continue; }
-    // THE LANE MAY FILL A LEARN SLOT AT ALL (`learnDanyaShape.ts`, the lane
-    // table: their idea, how to meet it, danger, a real mistake, a tactic, the
-    // name); the rest is held as not-in-slot (fix A).
-    if (!factSpeaksInLearn(f)) { if (!voiceHeld.includes(f.lane)) voiceHeld.push(f.lane); continue; }
+    // THE LANE MAY FILL A LEARN SLOT AT ALL (`turnSlots.LEARN_LANE_RULE`, the
+    // persona's slot rules); the rest is held as not-in-slot (fix A).
+    if (!laneMaySpeak(f)) { if (!voiceHeld.includes(f.lane)) voiceHeld.push(f.lane); continue; }
     if (factOutOfPhase(f)) { if (!phaseHeld.includes(f.lane)) phaseHeld.push(f.lane); for (const c of f.claims) heldThisTurn?.add(c); continue; }
     if (heldThisTurn && f.claims.some((c) => heldThisTurn.has(c))) { if (!heldEarlier.includes(f.lane)) heldEarlier.push(f.lane); continue; }
     // LEARN NAMES NO MOVE UNASKED (OS-10): a fact that names a move the

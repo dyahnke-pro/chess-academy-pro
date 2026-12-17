@@ -6,8 +6,8 @@ import { STORY_LANE, DNA_BEAT, LEARN_MOMENT_LOCK } from './learnTurnDoor';
 import { onLearnTurn } from './coachDecisionEvents';
 import { decideTurn, type LaneFixture } from '../test/learnDoorFixtures';
 // The door's mechanics, tested over every lane: which lanes speak in Learn is
-// `learnDanyaShape`'s own table, tested in learnDanyaShape.test.ts.
-vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true, factSpeaksInLearn: () => true }));
+// the slot rules' own table (turnSlots.lanes.test.ts).
+vi.mock('./turnSlots', async (orig) => ({ ...(await orig<typeof import('./turnSlots')>()), laneMaySpeak: () => true }));
 
 
 // THE OPENING'S STORY IN THE DOOR (OS-3, 2026-10-19). On a calm opening move

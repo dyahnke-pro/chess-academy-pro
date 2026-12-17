@@ -11,8 +11,8 @@ import { readBoard, readBoardAll } from './boardComputers';
 import { laneFacts, decideTurn } from '../test/learnDoorFixtures';
 import { onEverything, type EverythingRow } from './everythingEvents';
 // The door's mechanics, tested over every lane: which lanes speak in Learn is
-// `learnDanyaShape`'s own table, tested in learnDanyaShape.test.ts.
-vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true, factSpeaksInLearn: () => true }));
+// the slot rules' own table (turnSlots.lanes.test.ts).
+vi.mock('./turnSlots', async (orig) => ({ ...(await orig<typeof import('./turnSlots')>()), laneMaySpeak: () => true }));
 
 
 const FEN = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3';

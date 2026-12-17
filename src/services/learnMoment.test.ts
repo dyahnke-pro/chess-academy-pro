@@ -14,8 +14,8 @@ import { onLearnTurn, type LearnTurnRow } from './coachDecisionEvents';
 import { learnMoment, LEARN_MOMENT_LOCK } from './learnTurnDoor';
 import { decideTurn, laneFacts, type LaneFixture } from '../test/learnDoorFixtures';
 // The door's mechanics, over every lane: which lanes speak in Learn is
-// `learnDanyaShape`'s own table (learnDanyaShape.test.ts).
-vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true, factSpeaksInLearn: () => true }));
+// the slot rules' own table (turnSlots.lanes.test.ts).
+vi.mock('./turnSlots', async (orig) => ({ ...(await orig<typeof import('./turnSlots')>()), laneMaySpeak: () => true }));
 
 
 const FEN = 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
