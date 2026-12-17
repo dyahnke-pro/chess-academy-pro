@@ -15,7 +15,7 @@ describe('a hit piece need not go back', () => {
     const ms = run([line(['g6f4', 'e3c5'], -20, 1), line(['g6h8', 'f2f3'], -10, 2), line(['g6h4', 'g3h4'], 90, 3)]);
     expect(ms).toHaveLength(1);
     expect(ms[0]).toMatchObject({ forward: 'Nf4' });
-    expect(renderHabitMoment(ms[0], 'h5', 'k')).toMatch(/Never take it for granted that a knight that is hit has to go back: Nf4 moves it forward and holds as well\.$/);
+    expect(renderHabitMoment(ms[0], 'h5', 'k')).toMatch(/Nf4 moves the knight forward and holds as well\.$/);
   });
   it('only the retreat holds: no such habit is said', () => {
     const ms = run([line(['g6h8', 'f2f3'], -10, 1), line(['g6f4', 'g3f4'], 250, 2), line(['g6h4', 'g3h4'], 290, 3)]);

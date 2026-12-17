@@ -4911,7 +4911,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       if (m.band === 'won-many') return `You are well ahead, and ${andList(m.moves)} all keep it.`;
       if (m.band === 'captures') return `${openSentence(countWord(m.captures ?? 0))} captures are on the board for the two sides: go through each one for its tactics before you choose. ${m.moves[0]} is one that works.`;
       if (m.band === 'complex') return `${andList(m.moves)} all score about the same, but ${countWord(m.captures ?? 0)} captures are on the board for the two sides.`;
-      return `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
+      return `Only ${m.moves[0]} keeps the score here, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
     case 'clock': return renderClockRead(m.read);
     case 'grab-lets-attack':
       return `Their ${m.played} takes a pawn, but the engine prefers ${m.best}${m.gapCp >= 500 ? ', by a wide margin' : ` by ${habitCpWords(m.gapCp)}`}: your reply ${m.reply} ${m.mate ? 'is mate' : 'comes with check, so your attack moves first'}. A pawn is not worth a move when the king is under fire.`;
@@ -4965,7 +4965,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'lost-early':
       return `It is only move ${m.move} and their game is already lost — the damage was done in the opening. That is why the thinking has to start with the first moves, not once it is too late.`;
     case 'punish-order':
-      return `There is one clean way to cash in, and it has an order: ${m.order.join(' ')}. Work the order out before you start — the next best, ${m.next}, wins clearly less.`;
+      return `One line cashes in, and it has an order: ${m.order.join(' ')}. Work the order out before you start — the next best, ${m.next}, wins clearly less.`;
     case 'key-issue': {
       const where = m.band === 'level' ? 'the engine still has it level' : m.band === 'slightly' ? 'the engine still calls it close' : 'it is far from over';
       const issue = m.threat ? `their ${habitUnitWords(m.threat.by)} hits your ${habitUnitWords(m.threat.target)}` : m.watch ? `their main idea now is ${m.watch}` : 'what they threaten next';
@@ -4973,7 +4973,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `You are ${lost} down from the last few moves, but don't panic: ${where}. Name the key issue first — ${issue} — and answer that.`;
     }
     case 'keep-going':
-      return `${san} is a slip${m.reply ? `: ${m.reply} punishes it` : ''}. A hallucination like this happens to strong players too — don't dwell on it, keep playing the position in front of you.`;
+      return `${san} is a slip${m.reply ? `: ${m.reply} punishes it` : ''}.`;
     case 'level-not-mistake':
       return `${san} is no mistake${m.best ? (m.job ? ` — it ${m.job}, and it is a hair from ${m.best}, the engine's choice` : ` — it is a hair from ${m.best}, the engine's choice`) : ' — it is the engine\'s own choice'}. A level game does not mean someone went wrong: the position is simply balanced.`;
     case 'past-book':
@@ -5122,7 +5122,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
           : ` Ignoring your threat pays them: the engine's line from ${m.best} nets them ${m.nets}.`;
       return rotateStem([
         `${byOwner[0].toUpperCase()}${byOwner.slice(1)} ${habitUnitWords(m.by)} hits ${unitOwner} ${habitUnitWords(m.unit)}. The first question is whether to react at all: the engine's best, ${m.best}, leaves it there${counter}.${costs}${playedNote}`,
-        `Don't get scared of a threat automatically. ${unitOwner[0].toUpperCase()}${unitOwner.slice(1)} ${habitUnitWords(m.unit)} is attacked by ${byOwner} ${habitUnitWords(m.by)}, yet ${m.best} ignores it${counter} — first ask whether to react at all.${costs}${playedNote}`,
+        `${unitOwner[0].toUpperCase()}${unitOwner.slice(1)} ${habitUnitWords(m.unit)} is attacked by ${byOwner} ${habitUnitWords(m.by)}, yet ${m.best} ignores it${counter} — first ask whether to react at all.${costs}${playedNote}`,
       ], stemKeyOf(key));
     }
     case 'pawn-storm-calm':
@@ -5268,7 +5268,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const pre = m.who === 'reply' ? `After ${san}, ` : '';
       return rotateStem([
         `${pre}${m.tempo} ${how}, but ${m.best} is better by ${habitCpWords(m.gapCp)}.`,
-        `${pre}the straightforward ${m.tempo} ${how}, yet it gives up ${habitCpWords(m.gapCp)} next to ${m.best}.`,
+        `${pre}${m.tempo} ${how}, yet it gives up ${habitCpWords(m.gapCp)} next to ${m.best}.`,
       ], stemKeyOf(key));
     }
     case 'check-answer': {
@@ -5287,7 +5287,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       }
       return rotateStem([
         `${san} asks how to answer the check on ${k} king on ${m.king}: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, but ${badWords}. Look at every answer to a check before blocking with the first piece.`,
-        `Look at every answer to a check: after ${san}, ${badWords}, while ${andList(m.hold)} ${m.hold.length === 1 ? 'keeps' : 'keep'} the game in hand. Blocking first can set off a cascade of problems.`,
+        `Look at every answer to a check: after ${san}, ${badWords}, while ${andList(m.hold)} ${m.hold.length === 1 ? 'keeps' : 'keep'} the game in hand.`,
       ], stemKeyOf(key));
     }
     case 'there-and-back': {
