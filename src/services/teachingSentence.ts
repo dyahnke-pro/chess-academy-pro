@@ -4703,7 +4703,7 @@ export function renderCPawnShut(x: import('./cPawnShut').CPawnShut, mine: boolea
   const other = mine ? 'their' : 'your';
   const back = x.push === 'd4' ? 'c3' : '…c6';
   const push = x.push === 'd4' ? 'd4' : '…d5';
-  return `rules out the ${back}-and-${push} pawn centre: with ${own} knight on ${x.knight}, ${own} c-pawn can no longer come to ${x.shutSquare} to back up ${push} against ${other} pawn on ${x.contester}`;
+  return `rules out the set-up with ${back} and ${push}: with ${own} knight on ${x.knight}, ${own} pawn on ${x.pawn} can no longer come to ${x.shutSquare} to back up ${push} against ${other} pawn on ${x.contester}`;
 }
 
 /** THE KICK THAT CAN WAIT (`kickWaits`): `moveName` / `kickName` dotted

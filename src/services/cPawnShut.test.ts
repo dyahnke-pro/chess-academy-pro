@@ -12,8 +12,8 @@ describe('cPawnShut', () => {
     const f = readBoardAll('cPawnShut', { words: words(fen, 'Nc3', false) });
     expect(f).toHaveLength(1);
     expect(f[0].text).toMatch(/Nc3/);
-    expect(f[0].text).toMatch(/rules out the c3-and-d4 pawn centre/);
-    expect(f[0].text).toMatch(/their c-pawn can no longer come to c3 to back up d4 against your pawn on c5/);
+    expect(f[0].text).toMatch(/rules out the set-up with c3 and d4/);
+    expect(f[0].text).toMatch(/their pawn on c2 can no longer come to c3 to back up d4 against your pawn on c5/);
   });
   it('silent where the d-pawn has already moved (Queen\'s Gambit Nc3) or nothing bears on d4', () => {
     expect(cPawnShut('rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3', 'Nc3')).toBeNull();
