@@ -143,3 +143,14 @@ Chess teaching
 Privacy
 - **D1** FTC, Children's Online Privacy Protection Rule, final amendments, 90 Fed. Reg., No. 76 (22 April 2025),
   16 CFR Part 312 — effective 23 June 2025, compliance by 22 April 2026.
+
+## DECIDED — David 2026-12-17 17:14: the kid keeps the SAME record as the main coach
+"kid keeps same record as main, it will show their progression." So: the same record stores and the same hold-rate
+maths, so a child's progress carries into the main coach when they move up. Two conditions to build it safely:
+1. **Per person, not per device.** Rows are keyed to the child's own profile, so a parent and child on one device
+   never mix (a parent's misses must not shape the child's lessons, or the reverse). Check how the record is keyed
+   today before building; if it is device-wide, add the profile key first.
+2. **Children's data rules still apply to the child's rows** (see the COPPA section): kept out of analytics, the
+   data drop and cloud sync unless a parent consents; deleted with the profile. The legal check stays before a kids release.
+This replaces the earlier "separate kid record" proposal (rule 10 changes to: kid mode reads and writes the
+student record for its own profile only, and nothing else of the coach's state).

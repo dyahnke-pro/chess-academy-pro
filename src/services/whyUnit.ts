@@ -24,6 +24,8 @@ import { lineTrust, type LineTrustWhy } from './lineTrust';
 import { humanMoveProbabilities } from './humanMove';
 import { conceptAddsName, conceptPhrase, isMaterialMark, type ConceptId, type MaterialMark, type MaterialPiece } from './conceptNames';
 import type { WhyMissingReason, WhyUnitState } from './coachDecisionEvents';
+import { bookMoveWhy } from './bookMoveWhy';
+import type { OpeningBook } from './openingSlip';
 
 /** `computed`: a cause another computer proved on the board (the positional
  *  reader, the error computer), carried in its own words. */
@@ -470,6 +472,63 @@ export function whyUnitClaims(u: WhyUnit, fenBefore: string): string[] {
     out.push(`try:lets-escape:${sq}`, `try:wins:${sq}`);
   }
   return out;
+}
+
+// ── THE BOOK IN THE WHY (David 2026-12-17: "this left the book early, and it's
+// not as good because…"). Once, here, so every surface says it the same way.
+//   · the move left the book and the engine says it is worse (the surface's
+//     correction floor): the unit's contrast is the BOOK move, its cause the
+//     difference between the two lines;
+//   · the move left the book and is playable: no correction — one line that it
+//     leaves the book, with the book move's idea as a fact;
+//   · the student has a lesson for this opening: the contrast adds "the line
+//     from your lesson" — a cue to their own studied line, never their record.
+// The book move is NAMED only where the surface names moves (`namesMoves`:
+// Review, chat, the Openings tab); Learn says its job.
+
+export interface BookWhy {
+  kind: 'worse' | 'playable';
+  text: string;
+  bookSan: string;
+  /** The unit, when the departure is worse and the board proves why. */
+  unit: WhyUnit | null;
+}
+
+export function bookDepartureWhy(i: {
+  fenBefore: string; playedSan: string;
+  /** The book at this board (`openingSlip.theoryBookAt`); null past the book. */
+  book: OpeningBook | null;
+  /** REQUIRED: the move is past the surface's correction floor (engine-worse). */
+  worse: boolean;
+  /** The engine's line after the played move (their reply first), and its line
+   *  from the board before, starting with the book move when it read it. */
+  replyLineUci: readonly string[]; bookLineUci: readonly string[];
+  /** REQUIRED: the surface may name the book move. */
+  namesMoves: boolean;
+  /** REQUIRED: the student has a lesson for this opening. */
+  lesson: boolean;
+}): BookWhy | null {
+  const b = i.book;
+  if (!b || b.moves.length === 0) return null;
+  const clean = (x: string): string => x.replace(/[+#!?]/g, '');
+  if (b.moves.some((m) => clean(m) === clean(i.playedSan))) return null;
+  let student: Color;
+  try { student = new Chess(i.fenBefore).turn(); } catch { return null; }
+  const bookSan = b.moves[0];
+  const bookUci = uciOfSan(i.fenBefore, bookSan);
+  if (!bookUci || !uciOfSan(i.fenBefore, i.playedSan)) return null;
+  const job = bookMoveWhy(i.fenBefore, bookSan, i.playedSan, student)?.job?.replace(/^it /, '').replace(/\.$/, '') ?? null;
+  const ofLesson = i.lesson ? ', the line from your lesson,' : '';
+  const theBook = i.namesMoves ? `${bookSan} was the book move${ofLesson.replace(/,$/, '')}` : `The book move${ofLesson.replace(/,$/, '')}`;
+  if (!i.worse) {
+    const lead = i.namesMoves ? `${i.playedSan} leaves the book` : 'Your move leaves the book';
+    return { kind: 'playable', bookSan, unit: null, text: `${lead}, and it is playable. ${theBook}${job ? `: it ${job}` : ''}.`.replace(/book move,/, 'book move') };
+  }
+  const r = correctionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, bestSan: bookSan, replyLineUci: i.replyLineUci, bestLineUci: i.bookLineUci[0] === bookUci ? i.bookLineUci : [bookUci], namedSquares: [], computedCause: null });
+  if (!r.unit) return null;
+  const cause = withConcept(`${i.namesMoves ? `Your ${i.playedSan}` : 'Your move'} ${causeWords(r.unit.cause, 'past')}`, r.unit.concept);
+  const contrast = job ? `${theBook}: it ${job}.` : r.contrast ? (i.namesMoves ? reviewContrast(bookSan, r.contrast) : r.contrast.text) : `${theBook}.`;
+  return { kind: 'worse', bookSan, unit: { ...r.unit, contrast: { san: bookSan, role: 'better' } }, text: `You left the book here, and it costs you. ${cause} ${contrast}` };
 }
 
 /** A square whose piece, taken on the line, stood with no guard on the board

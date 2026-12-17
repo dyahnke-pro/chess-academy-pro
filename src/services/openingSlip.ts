@@ -441,6 +441,23 @@ export function mastersBook(history: readonly string[]): OpeningBook | null {
 }
 
 /**
+ * THE BOOK AT THIS BOARD for the why unit (PLAN-WHY-DECIDER.md, the book in
+ * the why): the masters' book where its moves are in memory, else the named
+ * lines of the opening DB (G3: the DB is canon) through `history`, most named
+ * first. Null past the book.
+ */
+export function theoryBookAt(history: readonly string[]): OpeningBook | null {
+  const masters = mastersBook(history);
+  if (masters) return masters;
+  const lines = bookLinesThrough(history);
+  if (lines.length === 0) return null;
+  const count = new Map<string, number>();
+  for (const l of lines) count.set(l[0], (count.get(l[0]) ?? 0) + 1);
+  const moves = [...count.entries()].sort((a, b) => b[1] - a[1]).map(([m]) => m);
+  return { source: 'theory', moves, lines };
+}
+
+/**
  * THE BOOK READ OF THE MOVE JUST PLAYED on a taught line — the Openings Play
  * rung, move by move, until the game leaves the book (David 2026-11-08: Learn
  * and the Play rung say it identically; "say when they leave the book"). The

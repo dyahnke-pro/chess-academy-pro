@@ -95,7 +95,8 @@ import { loadWeaknessSignals } from './weaknessSignalLoader';
 import { renderPvEvidence, renderFundamentalsRecap, isMethodSentence } from './principleVoice';
 import { fundamentalReply, sameReplyAsGrade } from './mistakeTurnLine';
 import { resolveCoachNarration } from '../utils/coachNarration';
-import { correctionWhy, decisionWhy, reviewCorrectionText, reviewDecisionText, whyUnitClaims } from './whyUnit';
+import { theoryBookAt } from './openingSlip';
+import { bookDepartureWhy, correctionWhy, decisionWhy, reviewCorrectionText, reviewDecisionText, whyUnitClaims } from './whyUnit';
 import type { WhyUnitState } from './coachDecisionEvents';
 import type { BadHabit, UserProfile, CoachNarration, OpeningKey, BoardArrow, HeardVerdict, StockfishAnalysis, TacticType, StoredLines, StoredWeighReads, StoredOrderReads } from '../types';
 import { admitArrow, admitArrows, type ArrowClaim } from './arrowDoor';
@@ -1668,10 +1669,22 @@ function storedDecisionOf(m: Pick<ReviewMoveInput, 'bestMove' | 'bestMoveEval' |
  *  stored candidates pose one, `criticalityFromCandidates`) the move against
  *  the one a player at this rating weighs. A book move, a non-decision and the
  *  coach's moves have none. */
-export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' | 'bestMove' | 'pv' | 'weighed'>, fenBefore: string, studentMove: boolean, bestSan: string | null, decision: boolean, rating: number): { text: string | null; claims: string[]; state: WhyUnitState } | null {
+export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' | 'bestMove' | 'pv' | 'weighed'>, fenBefore: string, studentMove: boolean, bestSan: string | null, decision: boolean, rating: number,
+  /** The moves before this one (SAN): the book is read at this board. */
+  history: readonly string[],
+  /** REQUIRED: the student has a lesson for this game's opening. */
+  lesson: boolean,
+): { text: string | null; claims: string[]; state: WhyUnitState } | null {
   if (!studentMove) return null;
   const c = m.classification;
-  if (c === 'inaccuracy' || c === 'mistake' || c === 'blunder' || c === 'miss') {
+  const fault = c === 'inaccuracy' || c === 'mistake' || c === 'blunder' || c === 'miss';
+  // THE BOOK IN THE WHY: a move that leaves the book is said against the book
+  // move — a fault with its cause, a playable move with no correction.
+  if (c !== 'book') {
+    const bw = bookDepartureWhy({ fenBefore, playedSan: m.san, book: theoryBookAt(history), worse: fault, replyLineUci: m.pv?.afterPlayed ?? [], bookLineUci: m.bestMove ? [m.bestMove, ...(m.pv?.afterBest ?? [])] : [], namesMoves: true, lesson });
+    if (bw) return { text: bw.text, claims: bw.unit ? whyUnitClaims(bw.unit, fenBefore) : [], state: 'built' };
+  }
+  if (fault) {
     const bestUci = m.bestMove ?? null;
     const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci: bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [], namedSquares: [], computedCause: null });
     if (!r.unit) return { text: null, claims: [], state: r.missing };
@@ -2433,7 +2446,7 @@ function* reviewSegmentSteps(
       // computer below that would say its claims again steps aside (one
       // producer per claim, `unitClaims`). A move with no unit records its
       // reason on the segment and goes on as before. A mate is the whole beat.
-      const whyLead = !/#$/.test(m.san) ? reviewWhyUnit(m, fenPair.fenBefore, moverColor === playerColor && !m.isCoachMove, bestMoveSan, storedDecisionOf(m, fenPair.fenBefore) !== null, rating ?? DEFAULT_STUDENT_RATING) : null;
+      const whyLead = !/#$/.test(m.san) ? reviewWhyUnit(m, fenPair.fenBefore, moverColor === playerColor && !m.isCoachMove, bestMoveSan, storedDecisionOf(m, fenPair.fenBefore) !== null, rating ?? DEFAULT_STUDENT_RATING, sansForRun.slice(0, i), studentNeed?.homeOpening === true) : null;
       const unitClaims: ReadonlySet<string> = new Set(whyLead?.text ? whyLead.claims : []);
       const saysUnit = (claims: readonly string[]): boolean => claims.length > 0 && claims.every((c) => unitClaims.has(c));
       // EVERY FACT OF THE MOVE IS THE ONE FACT (WO-STORY-MATRIX-01 P1-6d): its
