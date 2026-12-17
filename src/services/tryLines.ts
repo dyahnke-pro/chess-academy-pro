@@ -347,7 +347,8 @@ export type TryClaim =
   | { kind: 'outpost-guard-on'; piece: TryUnit; square: Square; knight: TryUnit }
   /** ROOM FOR A FIANCHETTO (358seoKegqA #65/#66): the try is the knight's pawn one square up from home (b3/g3,
    *  …b6/…g6) with the bishop of that wing still on its home square, so the bishop can now step to the
-   *  fianchetto square `square` on the long diagonal; read only on a try the engine has close to its best. */
+   *  fianchetto square `square` on the long diagonal, which no pawn blunts within three squares; read only on
+   *  a try the engine has close to its best. */
   | { kind: 'fianchetto-room'; bishop: TryUnit; square: Square }
   /** THE OUTPOST LOSES ITS LAST RIVAL BISHOP (358seoKegqA #74): the try takes `bishop`, the other side's last
    *  bishop of the colour of `square`, an outpost for `knight` (the mover's knight one jump away, past the
@@ -2866,6 +2867,13 @@ function fianchettoRoomRead(w: LineWalk): { claim: TryClaim; at: number } | null
   if (!bp || bp.type !== 'b' || bp.color !== t.color) return null;
   const mine = asTurn(b1, t.color);
   if (!mine || !mine.moves({ square: bishopSq, verbose: true }).some((x) => x.to === t.from)) return null;
+  // the long diagonal is open toward the centre: no pawn within three squares blunts it
+  const df = t.from[0] === 'b' ? 1 : -1; const dr = t.color === 'w' ? 1 : -1;
+  for (let k = 1; k <= 3; k += 1) {
+    const sq = `${String.fromCharCode(t.from.charCodeAt(0) + df * k)}${Number(t.from[1]) + dr * k}` as Square;
+    const x = b1.get(sq);
+    if (x) { if (x.type === 'p') return null; break; }
+  }
   return { claim: { kind: 'fianchetto-room', bishop: { piece: 'b', square: bishopSq, color: t.color }, square: t.from as Square }, at: 0 };
 }
 
