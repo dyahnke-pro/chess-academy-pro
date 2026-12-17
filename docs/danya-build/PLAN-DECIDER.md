@@ -86,3 +86,34 @@ held-out videos touched for the first time.
 - Leakage: split by video; report per opening family.
 - Register mix: Learn and Review fitted apart, so Learn never learns review talk.
 - Six clean videos is a small test; the three held-out videos give the last word.
+
+## 10. The new measure and the rule decider (David 2026-12-16 11:09 PM: match his STYLE, not his sentence)
+
+Measure (no sentence matching): his MIX of idea kinds (his-rates.json), his AMOUNT per board by phase
+(1.7 / 2.4 / 1.2 from the 37 gold games), RELEVANCE (said only when its computer fires live),
+MUST-SAYS (a real mistake is always addressed), TRUTH gate. Scripts: /home/claude/fit/two/style*.py.
+
+| 5 keyed videos, today's code | today's coach (no key) | rule decider v3 |
+|---|---|---|
+| amount | 15.5 points a board | 1.5 (he ~1.6) |
+| mix distance from his (0 = same) | 46% | 36% |
+| real mistakes addressed (loss >= 1 pawn) | 24/43 | 43/43 |
+
+## 11. Teaching research the decider follows (David 11:15 PM: "go with the research on why … add any other good research on chess teaching")
+
+1. **The why is the strongest thing a coach says.** Explanation feedback beats right/wrong and beats the bare answer
+   (meta-analysis, Van der Kleij et al. 2015: elaborated 0.49 vs correctness 0.05 vs correct answer 0.32); explanation
+   transfers to new problems where the bare answer does not (Butler, Godbole & Marsh 2013); the gain is largest for
+   weaker learners. RULE: every point the coach speaks carries its why; a point with no reason is not said.
+2. **Feedback where there is no difficulty goes unused.** RULE: the move's why is said where the move matters
+   (a decision, a mistake, a threat or its answer, a plan step); an obvious move (recapture, book move already
+   explained, forced reply) gets none. This is what keeps the amount at his ~1.6 a board.
+3. **Experts see meaningful patterns novices miss** (de Groot; How People Learn ch. 2). RULE: name the pattern
+   (the motif, the structure, the plan) when one is on the board, not only the move.
+4. **Strong players test their candidate moves by trying to refute them** (Cowley & Byrne 2004). RULE: the
+   tempting move and why it fails (his "why-not", 6% of his ideas) is a first-class kind, not filler.
+5. **Cognitive apprenticeship: make the expert's thinking visible, scaffold, then fade** (Collins et al.).
+   RULE: think out loud (the Learn door), hints climb a ladder (MISTAKE-LADDER.md, parked), and a skill the
+   student has proven goes quiet (the heat map's green).
+6. **Self-explanation and prediction build principled understanding in chess novices** (de Bruin 2006).
+   For later: the ladder asks before it tells.
