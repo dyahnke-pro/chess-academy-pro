@@ -6,3 +6,41 @@
 12-16 08:07 PM CT step5: #240 #275 #82 corrected on d18 → 81.8% w/o opinions (220/269). Builder round 2 launched on the 49 open rows (b4: 26 opening/middlegame, b5: 23 endgame/review), stop 11:00 PM CT. Videos 2-3 regression walks running.
 12-16 09:34 PM CT step6: round 2 merged (b4: #91 #106-xray, b5: #209 #223 #349 #338 #185 fixed, #224 corrected; typecheck clean, 25 new tests pass). Third run + regressions running.
 12-16 09:55 PM CT step7: video-1 key-on regression after round 2: said 168, his 139, extra 0 (unchanged). Fixed a false sentence found in the video-3 regression walk (gambitSidestepped called White's own Evans Gambit 'sidestepped' after c3).
+12-16 10:22 PM CT FINAL (third run, danya-v5b): video 5 (358seoKegqA) 84.0% w/o opinions = 226/269 (was 72.9% = 196/269); play 83.4% (171/205), review 85.9% (55/64). With opinions 81.5%.
+  Regressions: video 1 key-on walk said 168 / his 139 / extra 0 (unchanged from b24, after both rounds). Videos 2-3 (6si_sctYAS0, 1671V8LrEwk, bench r1, no key): every new-build sentence that fired was checked on its board; one false sentence found and fixed at the source (gambitSidestepped called White's own Evans Gambit "sidestepped" after c3 — same-gambit names now match by root). Video-5 run-1 judged texts lost in run 3: none except #93's false evalWords line (opinion row, removed on purpose).
+  Recordings: walk/walk-lines/probe --358seoKegqA.v3 (+ probe-extra v3 for the #321 #328 #249 boards), key-walk-v5b2--FRuDd_oXz4, walk--{6si_sctYAS0,1671V8LrEwk}.v5breg2.
+
+ROWS MOVED (cause → fix):
+  #8  no read of a named gambit of theirs that the move order makes illegal → boardJudgements.gambitSidestepped (opening DB + legality)
+  #15 #26  no read of an own minor on its queen's line shutting it off a loose unit → boardJudgements.queenLineShut
+  #24 #25  no read of a check given and taken back (what the trip leaves) → boardJudgements.checkTrip
+  #47 no read of a pawn capture + recapture leaving the mover no centre pawn → boardJudgements.centreGivenUp
+  #103 no read of a move pulling the last guard but the king off a pawn with a rook x-raying it → boardJudgements.guardPulled
+  #110 #85 #74  tryLines had no claims about the knight outpost's watchers → outpost-watch-off / outpost-guard-on / outpost-rival-gone
+  #65 #66  the bishop-homes list never counted a knight-pawn push → tryLines fianchetto-room
+  #91 inaccessibleHole read central holes only → names a rim hole beside one, near the mover's king
+  #209 no read of a rook heading for the seventh → purposeIdeas seventh (engine read with the mover to move again)
+  #223 no read of a guard that stops connected passers → purposeIdeas stopsPassers (queens off)
+  #185 the passer danger never said its road is empty → nextPlans.passerRoadClear (separate fact)
+  #321 no read of an in-between check → tryLines check-first;  #340 (+half #339) no read of a trade into an unstoppable pawn → tryLines runs-through (trades-level no longer says "nobody ahead" there)
+  #338 → tryLines check-tempo;  #349 → tryLines king-keeps-out
+  #229 plan rook-file step never named the pawn it hits → planIdeas.stepDoes file target
+  #326 #249 #328  line/what-if boards had no all-move read → reads added (the app reads on demand)
+  #120 #319 #239  already computed, judge missed (whyNotMove e5 outpost; choiceWeight Rf5 holds; alsoGood …Rc3 and …Rc8 both hold) — #239/#319 were the two needs-correction rows, both now corrected
+  #240 #275 #82  his claim false at d18 (level; Be2 near best; Bg3 best) and the true standing is said → corrected
+  False sentences: ply 5 "within a fifth of a pawn" → tryLines equal compare no longer states a margin the read cannot resolve; ply 29 evalWords "prefers Ne5" → practical grade needs a top move clear of the rest; ply 118 "…Rc3 mild inaccuracy" → no longer said (bench depth-12 read; app reads d16); #339 line board "Rxb7 wins a pawn" → runs-through + "Rxb7 is a real mistake".
+
+STILL OPEN (43): judge says the computed fact exists but not his reason/frame, or no read settles it —
+  depth/precision: #9 #299 (gap only at d18-20; the app's Review read is d16)
+  no data: #44 (no master frequency at move 8)
+  judgement no read settles: #153 #156 #256 #234 #236 #222 #87 #295 (bad bishop false by pawn count) #67 (d4 already an outpost)
+  mate danger not on the d12 reads: #193 #194 #199;  #341 (engine has Rb6 level)
+  two facts said separately, judge wants one frame: #13 #14 #23 #17 #19 #28 #50 #73 #84 #86 #289 #291 #315
+  held / needs a decider change: #237 #309 #137 #200 #206
+  would add extras on video 1: #201;  #106 (x-ray half built; "frees e2" not borne out); #119; #173 #186 #197 #224 (builder: his claim false on the read; true standing said, judge kept no-why); #336 #339 (king-square comparison has no read on the game board)
+
+COORDINATOR PATCHES (protected files, not applied):
+  1. thoughtComposer.handedToVoice: let a planIdeas fact through when its step newly hits a unit (#229 said), and the situationLesson check-gone fact when the blocked check was against the mover's king by a rook (#237).
+  2. planIdeas practicalMove + teachingSentence renderPlanIdea('practical-move'): REQUIRED bestNamed = no other line of the read within SAME_CHOICE_ES of the top; when false say "…: a fair plan. The engine has a move {price}." — removes the false "engine prefers Ne4/Ne5" at video-5 ply 29 but UNNAMES the keyed video-1 ply-29 sentence ("The engine prefers Rb1"): needs a key update or a new computer, David/coordinator call.
+  3. Bench depth: video 5's bench reads are d12; the app's Review reads d16 (REVIEW_READ_DEPTH). #239 #299 #9 and ply 118 turn on it. Re-reading the game positions at d16 would make the bench match the app (data, not code).
+  Pre-existing failing test seen: tryLines.mirrorLines5 "engine level keeps 'they get enough for it'" (fails with the new reads switched off too).

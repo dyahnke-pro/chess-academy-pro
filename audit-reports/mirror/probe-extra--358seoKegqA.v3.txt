@@ -1,0 +1,49 @@
+== 8/1p3kp1/7p/p1P5/rP2R1P1/6K1/7P/8 w - - 1 44 | bxa5,Rf4+
+  read e4f4 f7e7 b4a5 a4a5 f4b4 a5c5 b4b7 e7f6 0
+  read c5c6 b7c6 e4c4 a5b4 c4c6 a4a3 g3f4 g7g5 -35
+  read e4e5 a5b4 e5e4 g7g5 h2h4 f7f6 h4g5 h6g5 -64
+  read b4a5 a4e4 g3f2 e4b4 h2h3 f7f6 f2g1 b4b1 -510
+[wins] If bxa5 …Rxe4, they win your rook on e4 and come out 4 pawns' worth up.
+[plan] After bxa5 …Rxe4: With the queens off, the plan is activity: Kf3 brings your king toward the centre.
+[plan] After bxa5 …Rxe4: your pawn on a5 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: …Ra4 adds another attacker.
+[plan] After bxa5 …Rxe4: In the ending the king is a fighting piece: …Kf6 brings their king toward the centre.
+[plan] After bxa5 …Rxe4: With a whole rook more, the king can stay put: centralising it is the rule when material is level, and their extra rook with the pawns can force the win without it.
+[plan] After bxa5 …Rxe4 Kf2: In the ending the king is a fighting piece: Kg2 brings your king toward the centre.
+[plan] After bxa5: your bxa5 changes the plan: your pawn on c5 has no pawn left that can guard it, so it is a new target.
+[readies-lever] bxa5 also gets the pawn ready for a6, hitting their pawn on b7.
+[verdict] bxa5 is a real mistake: the engine prefers Rf4+. The answer is …Rxe4, and the engine rates bxa5 far worse.
+[route] After Rf4+ …Ke7 bxa5 …Rxa5 Rb4, the rook is on b4, where it hits their pawn on b7.
+[plan] The plan on this board, starting with Rf4+ …Ke7: With the queens off, the plan is activity: Kf3 brings your king toward the centre.
+[plan] The plan on this board, starting with Rf4+ …Ke7: In the ending the king is a fighting piece: …Kf6 brings their king toward the centre.
+[plan] The plan on this board, starting with Rf4+ …Ke7: With the queens off, the plan is activity: …Ke6 brings their king toward the centre.
+[plan] The plan on this board, starting with Rf4+ …Ke7: After bxa5, …Rxc5 wins the two pawns back.
+[plan] The plan on this board, starting with Rf4+ …Ke7 bxa5 …Rxa5 Rb4 …Rxc5 Rxb7+ …Kf6: With the queens off, the plan is activity: …Ke5 brings their king toward the centre.
+[open-file] Rf4+ puts the rook on the open f-file.
+[verdict] Rf4+ is the engine's own choice here, and the game stays about level.
+[check-first] The check first: Rf4+ takes your rook off e4 to f4, guarded there by your king on g3, and bxa5 follows. Straight away, bxa5 loses the rook to …Rxe4.
+[ending-level] With the queens off, the engine has this ending about level.
+== 4k3/1p4p1/3K3p/p1PR4/6P1/1Pr5/8/8 b - - 7 48 | Rxb3
+  read c3b3 g4g5 h6g5 d5g5 e8f7 g5f5 f7g6 f5f1 -182
+  read g7g6 b3b4 a5b4 d5d4 b4b3 d4b4 h6h5 b4b7 -64
+  read c3g3 b3b4 g3g4 b4a5 e8d8 a5a6 b7a6 d6c6 -44
+[wins] If …Rxb3 g5 …hxg5, they win your pawn on g5.
+[plan] The plan on this board, starting with …Rxb3 g5: their queenside majority, two pawns against one, is the plan. …a4 pushes for a passed pawn.
+[plan] The plan on this board, starting with …Rxb3 g5: your pawn on c5 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: …Rb5 or …Rc3 adds another attacker.
+[plan] The plan on this board, starting with …Rxb3 g5: With the queens off, the plan is activity: …Kf7 brings their king toward the centre and …Re3 puts a rook on the open e-file.
+[plan] The plan on this board, starting with …Rxb3 g5 …hxg5 Rxg5 …Kf7 Rf5+ …Kg6: the f-file is already open toward their king on g6, with your rook on f5: no pawn storm is needed to get at it.
+[plan] Your plan on this board, starting with …Rxb3 g5 …hxg5 Rxg5 …Kf7 Rf5+ …Kg6: Rf1 heads for g1, Rg1+ puts a rook on the half-open g-file, then after …Kh7, Ra1 puts a rook on the half-open a-file, hitting their pawn on a4.
+[plan] The plan on this board, starting with …Rxb3 g5 …hxg5 Rxg5 …Kf7 Rf5+ …Kg6: With the queens off, the plan is activity: …Rd3+ puts a rook on the open d-file.
+[safe-grab] …Rxb3 is a safe grab: nothing in the line wins the pawn on b3 back.
+[verdict] …Rxb3 is the engine's own choice here, and they stay clearly better.
+[best-alone] Nothing else comes close to …Rxb3: …g6, the next best, is about a pawn worse for them.
+== K7/1P1k2p1/7p/8/2R3P1/1r6/p7/8 w - - 0 64 | Ra4
+  read c4a4 d7c6 a4a2 b3b7 a2c2 c6d5 a8b7 d5e5 423
+  read c4d4 d7c6 d4c4 c6b5 b7b8q b5c4 b8a7 b3b2 27
+  read c4c1 b3a3 a8b8 a2a1q c1c5 d7d6 b8c8 d6c5 -565
+[route] After Ra4 …Kc6 Rxa2 …Rxb7 Rc2+, the rook is on c2, where it stands next to their king's file.
+[no-threat] If Ra4, it hits their pawn on a2 but threatens nothing serious, so they have time for …Kc6.
+[plan] The plan on this board, starting with Ra4 …Kc6: In the ending the king is a fighting piece: Kxb7 brings your king toward the centre.
+[plan] The plan on this board, starting with Ra4 …Kc6: In the ending the king is a fighting piece: …Kd5 brings their king toward the centre.
+[open-file] Ra4 puts the rook on the half-open a-file.
+[verdict] Ra4 is the engine's own choice here, and you stay winning.
+[best-alone] Nothing else comes close to Ra4: Rd4+, the next best, is about four pawns worse for you.

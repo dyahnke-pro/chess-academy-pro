@@ -546,8 +546,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run3": "whole"
  },
  "92": {
   "class": "board",
@@ -1074,8 +1075,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run3": "whole"
  },
  "186": {
   "class": "board",
@@ -1242,8 +1244,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run3": "whole"
  },
  "210": {
   "class": "mixed",
@@ -1326,8 +1329,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "no-why",
-  "new_verdict": "no-why",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run3": "whole"
  },
  "224": {
   "class": "board",
@@ -1909,8 +1913,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run3": "whole"
  },
  "339": {
   "class": "board",
@@ -1966,8 +1971,9 @@
   "class": "board",
   "half_dropped": null,
   "old_verdict": "missing",
-  "new_verdict": "missing",
-  "reason": ""
+  "new_verdict": "whole",
+  "reason": "",
+  "run3": "whole"
  },
  "350": {
   "class": "board",

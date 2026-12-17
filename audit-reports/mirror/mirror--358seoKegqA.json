@@ -1488,9 +1488,15 @@
   },
   "91": {
    "ply": 29,
-   "verdict": "missing",
-   "note": "his corrected view: the holes g3 leaves are harmless because their light-squared bishop cannot reach g4 or h3; ours only says h3 is a hole; build: hole value read (can any enemy piece actually use the hole)",
-   "section": "play"
+   "verdict": "whole",
+   "note": "his corrected view: the holes g3 leaves are harmless because their light-squared bishop cannot reach g4 or h3; ours only says h3 is a hole; build: hole value read (can any enemy piece actually use the hole) || run 3 (v5b round 2): whole",
+   "section": "play",
+   "coach": {
+    "ply": 29,
+    "computer": "inaccessibleHole",
+    "text": "Your pawn move leaves weak squares on f3 and h3 in your camp, but their knights and bishops need at least four moves to reach either, so they do not matter.",
+    "where": "run 3"
+   }
   },
   "92": {
    "ply": 29,
@@ -3039,8 +3045,8 @@
   },
   "185": {
    "ply": 66,
-   "verdict": "no-why",
-   "note": "the passer is the danger; that nothing stands in its way to e1 is not said",
+   "verdict": "whole",
+   "note": "the passer is the danger; that nothing stands in its way to e1 is not said || run 3 (v5b round 2): whole",
    "section": "play",
    "saidReview": false,
    "saidLearn": false,
@@ -3052,10 +3058,10 @@
     "all"
    ],
    "coach": {
-    "ply": 67,
+    "ply": 66,
     "computer": "boardPlanFacts",
-    "text": "Their passed pawn on e4 is the danger — get a piece in front of it and blockade before it runs.",
-    "where": "ply 67"
+    "text": "Nothing stands in the way of their pawn on e4: e3, e2 and e1 are all empty, a clear road to queening.",
+    "where": "run 3"
    }
   },
   "186": {
@@ -3458,8 +3464,8 @@
   },
   "209": {
    "ply": 85,
-   "verdict": "no-why",
-   "note": "the d-file is said; heading for the seventh rank is not",
+   "verdict": "whole",
+   "note": "the d-file is said; heading for the seventh rank is not || run 3 (v5b round 2): whole",
    "section": "play",
    "saidReview": false,
    "saidLearn": false,
@@ -3470,9 +3476,9 @@
    ],
    "coach": {
     "ply": 85,
-    "computer": "principleLine",
-    "text": "Your Rd4 takes the open d-file, where the rook belongs.",
-    "where": "ply 85"
+    "computer": "purposeIdeas",
+    "text": "Rd4 heads for the seventh rank: if they let it, Rd7+ comes with check and hits their pawn on b7.",
+    "where": "run 3"
    }
   },
   "210": {
@@ -3714,8 +3720,8 @@
   },
   "223": {
    "ply": 97,
-   "verdict": "no-why",
-   "note": "Rd4 guards g4; why a second pawn cannot go (connected passers) is not said",
+   "verdict": "whole",
+   "note": "Rd4 guards g4; why a second pawn cannot go (connected passers) is not said || run 3 (v5b round 2): whole",
    "section": "play",
    "saidReview": false,
    "saidLearn": false,
@@ -3727,9 +3733,9 @@
    ],
    "coach": {
     "ply": 97,
-    "computer": "buildReviewMoveTeachingFact",
-    "text": "You play Rd4 — it guards the pawn on g4, which their rook attacks.",
-    "where": "ply 97"
+    "computer": "purposeIdeas",
+    "text": "Rd4 holds your pawn on g4, the one thing stopping their pawns on g7 and h6 from being two connected passed pawns.",
+    "where": "run 3"
    }
   },
   "224": {
@@ -5409,9 +5415,15 @@
   },
   "338": {
    "ply": 85,
-   "verdict": "missing",
-   "note": "nothing says that with the king on e7 Rxb7 comes with check; build: check-or-not comparison of the same capture on the two king squares",
-   "section": "review"
+   "verdict": "whole",
+   "note": "nothing says that with the king on e7 Rxb7 comes with check; build: check-or-not comparison of the same capture on the two king squares || run 3 (v5b round 2): whole",
+   "section": "review",
+   "coach": {
+    "ply": null,
+    "computer": "tryLines",
+    "text": "Rxb7+ comes with check, so Rxg7 takes their pawn on g7 as well before …Rxb3 can come.",
+    "where": "run 3"
+   }
   },
   "339": {
    "ply": 86,
@@ -5537,9 +5549,15 @@
   },
   "349": {
    "ply": 93,
-   "verdict": "missing",
-   "note": "nothing says …Ke7 keeps your king out of d6; build: king-opposition / key-square denial read in the rook ending",
-   "section": "review"
+   "verdict": "whole",
+   "note": "nothing says …Ke7 keeps your king out of d6; build: king-opposition / key-square denial read in the rook ending || run 3 (v5b round 2): whole",
+   "section": "review",
+   "coach": {
+    "ply": 93,
+    "computer": "tryLines",
+    "text": "…Ke7 takes d6 from your king, the square it steps to after …Rc3.",
+    "where": "run 3"
+   }
   },
   "350": {
    "ply": 94,
