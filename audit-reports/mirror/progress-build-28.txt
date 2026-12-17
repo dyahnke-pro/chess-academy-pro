@@ -1,0 +1,6 @@
+01:46 b28 start: inventory+edits done (6 files), running touched tests
+01:49 merged r1 (v4); removed moveOrder timing maxim + renderMoveOrder 'timing decides' + practical-stop 'unpleasant/annoying' + loosening 'fair plan' | tests 60/60
+02:04 v2 (6si) targeted key-on walk plies 10,14,25: before (b27 key walk) his 8 extra 0 game-board 7/7; after his 8 extra 0, 6/7 — the one gone is #155 (classed opinion, key entry dropped on purpose)
+02:16 after b27 merge: v2 (6si) key-on walk plies 10,14,25 (the plies whose keyed text changed): Review his 8->7, Learn 9->8, extras 0/0; game-board 7->6 Review, 6->5 Learn — the only loss is #155 (classed opinion, key entry dropped on purpose)
+02:23 v1 key-on walk plies 9,13,20,21,27,29,31,32,40,44,52,59: Review his 37->35, Learn 46->44, extras 0/0, game-board 7/7 both; the two gone are #241 (ply 31) and #334 (ply 52), both classed opinion — every other changed sentence said in its new words
+02:28 v3 (1671) key-on walk plies 6,18,20,36,42,44,48,50: Review his 22->24, Learn 24->24, extras 0/0, game-board 18/21->21/21 Review (19 22 63 said now), 21/21 Learn; every changed key text said word for word. b28 done: inventory 52 wordings removed in 8 files + open list; branch danya-build28
