@@ -104,3 +104,40 @@ describe('the puzzle boards wear the one board bar', () => {
     for (const p of PUZZLE_BOARDS) expect(code(p)).not.toMatch(/['">]\s*Teach( me)?\s*['"<]/);
   });
 });
+
+// ONE COACH, ONE WHY (David 2026-12-17: "all other coach surfaces need the same
+// persona. this is a unified coach"; PLAN-WHY-DECIDER.md fix P). Every surface
+// that explains a mistake or a good move opens with the why unit
+// (`whyUnit` — `correctionWhy` / `decisionWhy` / `bookDepartureWhy` /
+// `offLineWhy`) or reaches it through the one reader that does
+// (`refuteWrongTry`). A `Record`: a new surface fails to compile until it says
+// where its why comes from. Its own wording ahead of the unit is a second coach.
+type WhySurface = 'learn-correction' | 'review-move' | 'puzzle-wrong-try' | 'play-rung-slip' | 'chat-why-best' | 'openings-off-line' | 'practice-wrong-try';
+const WHY_SOURCES: Record<WhySurface, { file: string; from: string; calls: RegExp }> = {
+  'learn-correction': { file: 'src/services/mistakeLadder.ts', from: '', calls: /correctionWhy\(/ },
+  'review-move': { file: 'src/services/coachFeatureService.ts', from: 'export function reviewWhyUnit', calls: /bookDepartureWhy\([\s\S]*correctionWhy\([\s\S]*decisionWhy\(/ },
+  'puzzle-wrong-try': { file: 'src/services/puzzleTeaching.ts', from: 'export async function refuteWrongTry', calls: /correctionWhy\(/ },
+  'play-rung-slip': { file: 'src/services/discussionPractice.ts', from: 'export function buildSlipReveal', calls: /correctionWhy\(/ },
+  'chat-why-best': { file: 'src/services/movePurposeEngine.ts', from: 'export async function askedMoveThought', calls: /decisionWhy\(/ },
+  'openings-off-line': { file: 'src/components/Openings/PlayableLinePlayer.tsx', from: '', calls: /useOffLineWhy\(/ },
+  'practice-wrong-try': { file: 'src/hooks/usePracticePosition.ts', from: '', calls: /refuteWrongTry\(/ },
+};
+
+describe('every surface that explains a move speaks the one why', () => {
+  for (const [surface, w] of Object.entries(WHY_SOURCES)) {
+    it(surface, () => {
+      const src = code(w.file);
+      const body = w.from ? src.slice(src.indexOf(w.from)) : src;
+      expect(w.from === '' || src.includes(w.from)).toBe(true);
+      expect(body).toMatch(w.calls);
+    });
+  }
+  it('the unit comes before the older computers it replaces', () => {
+    const pt = code('src/services/puzzleTeaching.ts');
+    const rt = pt.slice(pt.indexOf('export async function refuteWrongTry'));
+    expect(rt.indexOf('correctionWhy(')).toBeLessThan(rt.indexOf('errorWhyFor('));
+    const dp = code('src/services/discussionPractice.ts');
+    const sr = dp.slice(dp.indexOf('export function buildSlipReveal'));
+    expect(sr.indexOf('correctionWhy(')).toBeLessThan(sr.indexOf('errorCallFor('));
+  });
+});
