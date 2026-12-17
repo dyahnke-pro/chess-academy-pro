@@ -23,7 +23,11 @@ describe('the Learn mistake turn', () => {
   it('your mistake: the approved lesson, from the one error computer', () => {
     const out = learnMistakeTurn(yours());
     expect(out.text).toMatch(/dark-squared bishop/);
-    expect(out.text).toMatch(/dark squares/);
+    // THE SLOTS (fix A, 2026-12-17): the correction says their move, what your
+    // move allowed and the habit — the lesson's repair ("your pawns must guard
+    // the dark squares") is no slot of the correction, so it is not said with it.
+    expect(out.text).not.toMatch(/must guard the dark squares/);
+    expect(out.slots.repair).toMatch(/dark squares/);
     // Learn names none of the student's moves.
     expect(out.text).not.toMatch(/Bxf6|Bc1/);
   });

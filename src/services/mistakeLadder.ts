@@ -21,7 +21,10 @@ import { errorWhy, errorWhySentence, type ErrorWhy, type PriorMove } from './ina
 import { correctionHabit, type HabitNeed } from './methodBeat';
 import { theirMoveChanged } from './moveInsight';
 import type { MistakeLesson } from './mistakeLesson';
-import { threatsFor, threatsOn } from './processPraise';
+import { threatsFor, threatsOn, } from './processPraise';
+import { legalSeeGain } from './positionReadingService';
+import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import { bareDestination, emptySlot, filled, spokenText, type CorrectionSlots, type SlotEmpty, type SlotFill } from './turnSlots';
 
 /** The four kinds of mistake (COACH-PERSONA §4), each fixed differently. */
 export type MistakeKind = 'didnt-check' | 'didnt-know' | 'miscalculated' | 'wrong-order';
@@ -69,6 +72,9 @@ export interface MistakeLadder {
    *  rung 1 — a fact about the game from here, not a rung. */
   repair: string | null;
   rungs: LadderRung[];
+  /** The correction's slots (fix A): what is said with the move, and why each
+   *  empty slot is empty. */
+  slots: CorrectionSlots;
 }
 
 export type ErrorArgs = Omit<Parameters<typeof errorWhy>[0], 'namesBetterMove'>;
@@ -134,6 +140,9 @@ export function mistakeKind(i: {
     if (candidate || refutedLate) return 'miscalculated';
   }
   if (ALLOWED.has(i.causeKind)) return 'didnt-check';
+  // A FREE PIECE WALKED PAST is a skipped scan (their move left it loose — the
+  // forcing scan finds it), not a pattern not known.
+  if (best && best.captured && legalSeeGain(i.fenBefore, best.to as Square) > 0) return 'didnt-check';
   return 'didnt-know';
 }
 
@@ -203,9 +212,20 @@ export function namesAnswer(text: string, bestSan: string | null, fenBefore: str
   return false;
 }
 
-/** RUNG 3 — WHERE TO LOOK: one board fact that points at the answer and names
- *  neither the move nor its square. Tried in order, the first true one wins. */
-export function whereToLook(fenBefore: string, bestSan: string | null, bestLineUci: readonly string[]): { text: string; squares: string[] } | null {
+/** RUNG 3 — WHERE TO LOOK: a question that names a KIND of move or the one
+ *  board fact that points at the answer (COACH-VOICE.md: "What about a
+ *  check?", "Look for a capture", "Which of their pieces is loose?"), picked
+ *  by the board. It names neither the move nor its square, and it is said
+ *  about the board BEFORE the student's move (the live board may have moved
+ *  on). Two or three wordings each, rotated by the board. `notAbout`: piece
+ *  names the better-move rung already said — the cue adds, never repeats. */
+export const CUE_WORDS = {
+  capture: ['Look for a capture.', 'Is there a capture that wins something?', 'Which of their pieces is loose?'],
+  check: ['What about a check?', 'Start with the checks.', 'Is there a check?'],
+  mate: ['Their king is short of squares. What about a check?', 'Count their king\'s squares, then look at the checks.'],
+  attacked: ['Look back at the board before your move: which of your pieces was under attack?', 'Before your move, which of your pieces needed a safe square?'],
+} as const;
+export function whereToLook(fenBefore: string, bestSan: string | null, bestLineUci: readonly string[], notAbout: readonly string[] = []): { text: string; squares: string[] } | null {
   if (!bestSan) return null;
   let start: Chess; let bm: ReturnType<Chess['move']>; let me: Color; let them: Color;
   try {
@@ -213,13 +233,20 @@ export function whereToLook(fenBefore: string, bestSan: string | null, bestLineU
     bm = new Chess(fenBefore).move(bestSan);
   } catch { return null; }
   if (!bm) return null;
+  const key = stemKeyOf(fenBefore);
   const files = 'abcdefgh';
   const at = (f: number, r: number): Square | null => (f < 0 || f > 7 || r < 1 || r > 8 ? null : `${files[f]}${r}` as Square);
-  const fx = (s: string): number => files.indexOf(s[0]);
-  const rx = (s: string): number => Number(s[1]);
-  const cands: Array<{ text: string; squares: string[] }> = [];
-
-  // (a) THE LINE TO BLOCK: the answer lands between one of their sliders and a
+  const fx = (sq: string): number => files.indexOf(sq[0]);
+  const rx = (sq: string): number => Number(sq[1]);
+  const cands: Array<{ text: string; squares: string[]; piece: string | null }> = [];
+  const mates = (() => { const c = new Chess(fenBefore); for (const u of bestLineUci) { if (!playUci(c, u)) return false; } return c.isCheckmate(); })();
+  // (a) A MATE: their king's squares, then the checks.
+  if (mates) cands.push({ text: rotateStem(CUE_WORDS.mate, key), squares: [], piece: null });
+  // (b) A CHECK that is the answer.
+  if (/[+#]/.test(bm.san)) cands.push({ text: rotateStem(CUE_WORDS.check, key), squares: [], piece: null });
+  // (c) A CAPTURE that wins material at once.
+  if (bm.captured && legalSeeGain(fenBefore, bm.to as Square) > 0) cands.push({ text: rotateStem(CUE_WORDS.capture, key), squares: [], piece: null });
+  // (d) THE LINE TO BLOCK: the answer lands between one of their sliders and a
   // piece of yours it bears on (the worked example: their queen b1 → h7, …g6).
   for (const row of start.board()) for (const p of row) {
     if (!p || p.color !== them || !['b', 'r', 'q'].includes(p.type)) continue;
@@ -229,49 +256,21 @@ export function whereToLook(fenBefore: string, bestSan: string | null, bestLineU
     if (straight && p.type === 'b') continue;
     if (diag && !straight && p.type === 'r') continue;
     let f = fx(p.square) + df; let r = rx(p.square) + dr; let clear = true; let passed = false; let target: Square | null = null;
-    for (let s = at(f, r); s; f += df, r += dr, s = at(f, r)) {
-      if (s === bm.to) { passed = true; continue; }
-      const q = start.get(s);
+    for (let sq = at(f, r); sq; f += df, r += dr, sq = at(f, r)) {
+      if (sq === bm.to) { passed = true; continue; }
+      const q = start.get(sq);
       if (!passed) { if (q) { clear = false; break; } continue; }
-      if (q) { if (q.color === me) target = s; break; }
+      if (q) { if (q.color === me) target = sq; break; }
     }
     if (clear && passed && target && bm.piece !== 'k' && !bm.captured) {
-      cands.push({ text: `Trace the line from their ${NAME[p.type]} on ${p.square} to ${target}: one of your ${NAME[bm.piece]}s can step onto it.`, squares: [p.square, target] });
+      cands.push({ text: `Look back at the board before your move: trace the line from their ${NAME[p.type]} on ${p.square} to ${target}. One of your ${NAME[bm.piece]}s could step onto it.`, squares: [p.square, target], piece: NAME[bm.piece] });
     }
   }
-  // (b) THE PIECE UNDER FIRE: the answer moves a piece of yours that is attacked.
+  // (e) YOUR PIECE UNDER FIRE: the answer moves a piece of yours that was attacked.
   if (start.attackers(bm.from, them).length > 0 && bm.piece !== 'p' && !bm.captured) {
-    cands.push({ text: `Your ${NAME[bm.piece]} on ${bm.from} is under attack. Before anything else, find it a safe square.`, squares: [bm.from] });
+    cands.push({ text: rotateStem(CUE_WORDS.attacked, key), squares: [], piece: NAME[bm.piece] });
   }
-  // (c) THE MATE: the answer starts a forced mate — their king's squares.
-  const last = (() => { const c = new Chess(fenBefore); let m = null; for (const u of bestLineUci) { m = playUci(c, u); if (!m) return null; } return c.isCheckmate() ? c : null; })();
-  if (last) {
-    const k = start.findPiece({ type: 'k', color: them })[0];
-    if (k) cands.push({ text: `Look at their king on ${k}: count the squares it can run to, and start with the checks.`, squares: [k] });
-  }
-  // (d) THE TARGET THE LINE WINS: the first piece of theirs the best line
-  // takes, on a square the answer does not land on.
-  {
-    const c = new Chess(fenBefore);
-    for (let k = 0; k < bestLineUci.length; k += 1) {
-      const before = c.fen();
-      const m = playUci(c, bestLineUci[k]);
-      if (!m) break;
-      if (m.color === me && m.captured && m.to !== bm.to && VALUE[m.captured] >= 3) {
-        const guards = new Chess(before).attackers(m.to as Square, them).length;
-        cands.push({ text: `Their ${NAME[m.captured]} on ${m.to} is the target${guards <= 1 ? ', and it has at most one guard' : ''}. Work out how to get at it.`, squares: [m.to] });
-        break;
-      }
-    }
-  }
-  // (e) THE ATTACKER TO REMOVE: the answer captures a piece that is hitting
-  // one of yours — named by kind, never by its square (the square is the answer).
-  if (bm.captured && bm.captured !== 'p') {
-    cands.push({ text: `Look at their ${NAME[bm.captured]}: can it simply be taken?`, squares: [] });
-  }
-  // (f) THE PIECE THAT HAS IT: the answer is a move of this piece.
-  cands.push({ text: `The answer is a ${NAME[bm.piece]} move. Look at what each of your ${NAME[bm.piece]}s can reach.`, squares: [] });
-  return cands.find((x) => !namesAnswer(x.text, bestSan, fenBefore)) ?? null;
+  return cands.find((x) => !namesAnswer(x.text, bestSan, fenBefore) && !(x.piece && notAbout.includes(x.piece))) ?? null;
 }
 
 /** THE LADDER, all its rungs, for the student's mistake. Null when the lesson
@@ -300,13 +299,12 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
       rungs.push({ rung: 0, text: ch.text, board: { fen: i.priorMove.fenBefore, relation: 'past' }, squares: ch.squares });
     }
   }
-  // 1 — WHAT YOUR MOVE ALLOWED (or let slip): the lesson's own cause and
-  // consequence, with the line that proves it.
+  // 1 — WHAT YOUR MOVE ALLOWED (or let slip): ONE cause and its line (the
+  // slot, fix A) — the error computer's own sentence first; the lesson's
+  // recipe (its first sentence) only where the error computer has no words.
   {
     const s = i.lesson.slots;
-    // The lesson's own words; where its recipe has no slot for the cause, the
-    // error computer's own sentence (the same cause, said plain).
-    const text = s.lesson ? [s.lesson, s.consequence].filter((x): x is string => !!x).join(' ') : yourMove(fallback1 ?? '');
+    const text = fallback1 ? yourMove(fallback1) : (s.lesson ?? '');
     const line = i.ew.allowedReasonLine ?? i.ew.missedReasonLine ?? null;
     if (text && !namesAnswer(text, a.bestSan, a.fenBefore)) {
       rungs.push({ rung: 1, text, board: pastBoard, squares: i.ew.failedSquares, ...(line ? { line: { fen: line.fen, uci: [...line.uci] } } : {}) });
@@ -317,15 +315,17 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
     const job = i.lesson.slots.better;
     const named = errorWhy({ ...a, namesBetterMove: true });
     const reason = named.reason ? `There was a better move here: ${named.reason.replace(/^it\b/, 'it').replace(/\.?$/, '.')}` : null;
-    const pick = [job, reason, i.ew.positional].find((x): x is string => !!x && !namesAnswer(x, a.bestSan, a.fenBefore));
-    const text = pick ?? (a.costCp !== null && a.costCp >= 100
-      ? `There was a calmer move that kept about ${Math.round(a.costCp / 100)} pawn${Math.round(a.costCp / 100) === 1 ? '' : 's'} more than this.`
-      : 'There was a move here that kept everything you had.');
+    // A JOB WITH ITS WHY ("it would head on to b2" is a destination, not a why).
+    const pick = [job, reason, i.ew.positional].find((x): x is string => !!x && !namesAnswer(x, a.bestSan, a.fenBefore) && !bareDestination(x));
+    // Never a number as the reason (COACH-VOICE.md, the why).
+    const text = pick ?? (direction === 'own-chance' ? 'There was a move that cashed in on what they left.' : 'There was a calm move that met it and kept everything you had.');
     rungs.push({ rung: 2, text, board: pastBoard, squares: [] });
   }
   // 3 — WHERE TO LOOK.
   {
-    const cue = whereToLook(a.fenBefore, a.bestSan, a.bestLineUci ?? []);
+    const r2 = rungs.find((r) => r.rung === 2)?.text ?? '';
+    const said2 = Object.values(NAME).filter((n) => new RegExp(`\\b${n}\\b`).test(r2));
+    const cue = whereToLook(a.fenBefore, a.bestSan, a.bestLineUci ?? [], said2);
     if (cue) rungs.push({ rung: 3, text: cue.text, board: { fen: a.fenBefore, relation: 'now' }, squares: cue.squares });
   }
   // 5 — THE ANSWER AND ITS LINE (only on Show me, or a second miss).
@@ -340,22 +340,38 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
     const own = KIND_HABIT[kind];
     const h = own ? { text: own } : correctionHabit({
       bestSan: a.bestSan, cpLossCp: a.costCp ?? 0, ignoredThreat: causeKind === 'ignored-threat',
-      slip: null, allowed: kind === 'didnt-check', habitNeed: i.habitNeed,
+      slip: null, allowed: kind === 'didnt-check' && direction === 'their-threat', habitNeed: i.habitNeed,
     });
     if (h) rungs.push({ rung: 6, text: h.text, board: pastBoard, squares: [] });
   }
-  return { kind, kindLine: MISTAKE_KIND_LINE[kind], direction, fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, repair: i.lesson.slots.repair ?? null, rungs };
+  const out: MistakeLadder = { kind, kindLine: MISTAKE_KIND_LINE[kind], direction, fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, repair: i.lesson.slots.repair ?? null, rungs, slots: null as unknown as CorrectionSlots };
+  out.slots = correctionSlots(out);
+  return out;
 }
 
 export function rungOf(l: MistakeLadder, id: LadderRungId): LadderRung | null {
   return l.rungs.find((r) => r.rung === id) ?? null;
 }
 
-/** THE CORRECTION TURN'S WORDS: rungs 0 and 1, the kind, and the habit last —
- *  every correction closes on its habit. Rungs 2, 3 and 5 wait for the tap. */
+/** THE CORRECTION TURN'S SLOTS (fix A): their move, what your move allowed
+ *  (one cause and its line), the habit — the better move's job held for the
+ *  Hint. Nothing outside a slot is said: the kind of mistake chooses the habit
+ *  and is recorded, the lesson's repair advice is not a slot. */
+export function correctionSlots(l: MistakeLadder): CorrectionSlots {
+  const slot = (id: LadderRungId, computer: string, none: SlotEmpty): SlotFill => {
+    const r = rungOf(l, id);
+    return r ? filled(r.text, computer) : emptySlot(none);
+  };
+  const better = rungOf(l, 2);
+  return {
+    theirMove: rungOf(l, 0) ? filled(rungOf(l, 0)!.text, 'theirMoveRead') : emptySlot('no-candidate'),
+    allowed: slot(1, 'errorWhy', 'no-candidate'),
+    betterJob: better ? { text: null, empty: 'held-for-hint', computer: 'betterJob' } : emptySlot('no-why'),
+    habit: slot(6, 'correctionHabit', 'faded'),
+  };
+}
 export function correctionTurnText(l: MistakeLadder): string {
-  const parts = [rungOf(l, 0)?.text, rungOf(l, 1)?.text, l.repair, l.kindLine, rungOf(l, 6)?.text];
-  return parts.filter((x): x is string => !!x).join(' ');
+  return spokenText({ kind: 'correction', slots: l.slots });
 }
 
 /** THE NEXT RUNG A TAP CLIMBS TO: 2, then 3, then the answer (Show me). */

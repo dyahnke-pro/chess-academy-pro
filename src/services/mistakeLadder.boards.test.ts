@@ -36,3 +36,43 @@ it('four real mistakes climb the ladder without handing over the answer', () => 
   }
   if (process.env.LADDER_PRINT) writeFileSync('audit-reports/persona-ladder-rungs.txt', out.join('\n'));
 });
+
+// THE SLOTS (fix A, PLAN-WHY-DECIDER.md): a correction is the persona's slots
+// and nothing else — their move, what yours allowed (one cause + its line), the
+// habit; the better move's job and the cue wait for the Hint. Written failing
+// on the rungs printed 2026-12-17 (the coordinator's read).
+const byName = (n: string): LearnMistakeInput => cases.find(([k]) => k.startsWith(n))![1];
+const sentences = (t: string | null): string[] => (t ?? '').split(/(?<=[.!?])\s+/).filter((x) => x.trim());
+it('Scandinavian: the correction is its slots — one cause and its line, nothing outside a slot', () => {
+  const t = learnMistakeTurn(byName('Scandinavian'));
+  const s = t.ladder!.slots;
+  expect(s.allowed.text).toBeTruthy();
+  expect(t.text).toBe([s.theirMove.text, s.allowed.text, s.habit.text].filter(Boolean).join(' '));
+  expect(t.text).not.toMatch(/perpetual/);
+  expect((t.text!.match(/queen on d5/g) ?? []).length).toBeLessThanOrEqual(1);
+  expect(sentences(t.text).length).toBeLessThanOrEqual(4);
+});
+it('Qg5 walked past: a free queen missed is "didn\'t check", and the cue names a kind of move, not the answer', () => {
+  const t = learnMistakeTurn(byName('…Qg5'));
+  expect(t.ladder!.kind).toBe('didnt-check');
+  const cue = t.ladder!.rungs.find((r) => r.rung === 3)!.text;
+  expect(cue).not.toMatch(/taken|take it/i);
+  expect(cue).toMatch(/capture|loose/i);
+});
+it('Bxf6: rung 2 gives the better move\'s job WITH its why', () => {
+  const r2 = learnMistakeTurn(byName('9.Bxf6')).ladder!.rungs.find((r) => r.rung === 2)!.text;
+  expect(r2).not.toMatch(/head on to b2\.$/);
+  expect(r2).not.toMatch(/\d/);
+});
+it('Bxf6: rung 3 never speaks of a piece in the present tense that has already moved', () => {
+  const r3 = learnMistakeTurn(byName('9.Bxf6')).ladder!.rungs.find((r) => r.rung === 3)?.text ?? '';
+  expect(r3).not.toMatch(/Your bishop on g5 is\b/);
+});
+it('Scandinavian: rung 3 adds to rung 2, never repeats it', () => {
+  const l = learnMistakeTurn(byName('Scandinavian')).ladder!;
+  const r2 = l.rungs.find((r) => r.rung === 2)!.text; const r3 = l.rungs.find((r) => r.rung === 3)?.text ?? '';
+  expect(/queen/.test(r2) && /queen/.test(r3)).toBe(false);
+});
+// FIX C (the why unit): no rung yet gives the contrast with the move they played
+// or would weigh. Left as a named gap until C is built.
+it.todo('every correction gives the contrast: the move played against the better one, with why');
