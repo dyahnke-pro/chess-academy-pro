@@ -127,7 +127,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderTradeCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderDropCutOff, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderTradeCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderDropCutOff, renderGuardOnPaper, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderShotStopped, renderInsideTry, renderPurposeIdea, renderPreparedOrder, renderGuardThinned, renderNextInEveryLine, renderVerdictWord, renderReplyTransposes, renderSetupNamed, renderRookBlocksPasser, renderShieldAim, renderCheckFirst, renderBoxedPiece, renderPasserRoad } from './teachingSentence';
 import { boxedPiece } from './boxedPiece';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
@@ -287,7 +287,7 @@ import { buildOpponentIntent, opponentIntentFacts } from './opponentIntent';
 import { readCriticalMoment, criticalMomentStatement, criticalMomentSquares, opponentOnlyMoveStatement } from './criticalMoment';
 import type { LeansOn } from './perturbation';
 import { planHere, strategicWhyImperative, strategicReason, strategicPlanPointer, strategicClaims, strategicSquares } from './moveFundamentals';
-import { structurePlanFact } from './nextPlans';
+import { structurePlanFact, passerRoadClear } from './nextPlans';
 import { structurePlanEvent, planChangeSentence } from './planThread';
 import { readTrade, findTradeTarget } from './tradeQuality';
 import type { LastMove } from './material';
@@ -2066,10 +2066,10 @@ const timesWord = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' :
 /** The idea each purpose states, in the ONE vocabulary, and its weight. */
 const PURPOSE_IDEA: Record<PurposeIdea['kind'], IdeaKind> = {
   room: 'prepare', heads: 'route', route: 'route', lineUp: 'diagonal', unpin: 'unpin', queenOut: 'develop', pressure: 'pressure',
-  twoThreats: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard', aimsKing: 'diagonal', clearsLine: 'diagonal', wrongWing: 'king-safety', takesRetreat: 'choice', guardsRookFile: 'file', tradesRouter: 'prevent', closeButWeakens: 'weakness', releasesTension: 'tempo', backsGuard: 'guard',
+  twoThreats: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard', aimsKing: 'diagonal', clearsLine: 'diagonal', wrongWing: 'king-safety', takesRetreat: 'choice', guardsRookFile: 'file', tradesRouter: 'prevent', closeButWeakens: 'weakness', releasesTension: 'tempo', backsGuard: 'guard', seventh: 'route', stopsPassers: 'passed-pawn',
 };
 const PURPOSE_WEIGHT: Record<PurposeIdea['kind'], number> = {
-  room: 58, heads: 54, route: 52, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, wrongWing: 56, takesRetreat: 50, guardsRookFile: 50, tradesRouter: 52, closeButWeakens: 48, releasesTension: 50, backsGuard: 50,
+  room: 58, heads: 54, route: 52, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52, aimsKing: 54, clearsLine: 52, wrongWing: 56, takesRetreat: 50, guardsRookFile: 50, tradesRouter: 52, closeButWeakens: 48, releasesTension: 50, backsGuard: 50, seventh: 54, stopsPassers: 56,
 };
 
 export const BOARD_COMPUTERS = {
@@ -3987,6 +3987,10 @@ export const BOARD_COMPUTERS = {
           ...(held ? { heldForm: { text: held.text, proof: squaresProof(held.text, [...held.squares]) ?? NO_PROOF.description, squares: [...held.squares] } } : {}) }));
       };
       if (withTrump && pf.trump) say(pf.trump, pf.trumpSquares);
+      // THE REASON THEIR PASSER IS THE DANGER, its own fact: its road is empty.
+      const tf = withTrump ? structurePlanFact(fen, student) : null;
+      const road = tf?.id === 'passer-theirs' && tf.squares?.[0] ? passerRoadClear(fen, tf.squares[0]) : null;
+      if (road && tf?.squares?.[0]) say(renderPasserRoad(tf.squares[0], road), [tf.squares[0], ...road], [`passer-road:${tf.squares[0]}`]);
       for (const p of pf.plans) say(p.text, p.squares, [p.claim], p.held ? { text: p.held, squares: p.heldSquares ?? p.squares } : undefined);
       const levers = leverSentence(pf.levers);
       const leversHeld = leversNameAMove(pf.levers) ? leverSentence(pf.levers, true) : null;

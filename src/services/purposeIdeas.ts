@@ -40,6 +40,16 @@
 //               hits at least as often as it is guarded: the back piece is
 //               one more guard of it through the front one (his "Re1 defends
 //               the e4 pawn", behind the queen on e2).
+//   · seventh — with the queens off, a rook move whose next step up its file
+//               is the other side's second rank (the mover's seventh): the
+//               path is clear, the square is safe, the engine's read with the
+//               mover to move again plays that very step and gains half a
+//               pawn or more, and from there the rook checks or hits a loose
+//               unit on that rank (a rook on the d-file eyeing d7).
+//   · stopsPassers — the move guards an own pawn the other side attacks and
+//               nothing else guarded, and that pawn is all that keeps two of
+//               their pawns on neighbouring files from being passed: taken,
+//               it would leave them two connected passed pawns (queens off).
 //
 // Every claim is checked on its own board with chess.js and the legal static
 // exchange; the engine's reads come in as data. Computers return data; the
@@ -82,7 +92,9 @@ export type PurposeIdea =
   /** The move's rook or queen stands behind its own rook or queen (`front`)
    *  on one line; the front piece guards `target`, which the other side hits
    *  `attackers` times and the mover guarded `guards` times before the move. */
-  | { kind: 'backsGuard'; piece: PieceSymbol; front: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; attackers: number; guards: number };
+  | { kind: 'backsGuard'; piece: PieceSymbol; front: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; attackers: number; guards: number }
+  | { kind: 'stopsPassers'; pawn: Square; passers: readonly [Square, Square] }
+  | { kind: 'seventh'; side: Color; step: string; to: Square; check: boolean; hits: ReadonlyArray<{ square: Square; piece: PieceSymbol }> };
 
 /** One weighed candidate: the fan's own read of a move (a WeighRead or an AnalysisLine). */
 export interface WeighLine { evaluation: number; mate?: number | null; moves: readonly string[] }
@@ -859,6 +871,90 @@ function keepsGuard(fenBefore: string, after: Chess, m: Move, reads: { before: r
   return null;
 }
 
+/** A pawn of `color` on `at` is passed on `board`: no pawn of the other side
+ *  stands ahead of it on its own file or a neighbouring one. */
+function isPassed(board: Chess, at: Square, color: Color): boolean {
+  const f = fileOf(at); const r = rankOf(at); const dir = color === 'w' ? 1 : -1;
+  for (let df = -1; df <= 1; df += 1) {
+    for (let rr = r + dir; rr >= 0 && rr < 8; rr += dir) {
+      if (!onBoard(f + df, rr)) continue;
+      const c = board.get(sq(f + df, rr));
+      if (c && c.type === 'p' && c.color !== color) return false;
+    }
+  }
+  return true;
+}
+/** THE PAWN THAT HOLDS BACK TWO PASSERS: the move guards an own pawn that the
+ *  other side attacks and that had no other guard, and with that pawn gone two
+ *  of their pawns on neighbouring files, neither passed now, would both be
+ *  passed. Queens off. A capture, a pawn move or a pawn the moved piece
+ *  already guarded is not this read. */
+function stopsPassers(before: Chess, after: Chess, m: Move): PurposeIdea | null {
+  if (m.captured || m.piece === 'p' || m.piece === 'k') return null;
+  // An ending's read: with queens on, a pawn's loss is told by the material and attack computers.
+  if (after.board().some((row) => row.some((c) => c?.type === 'q'))) return null;
+  const them = other(m.color);
+  for (const row of after.board()) for (const c of row) {
+    if (!c || c.type !== 'p' || c.color !== m.color) continue;
+    const at = c.square;
+    if (!after.attackers(at, m.color).includes(m.to) || before.attackers(at, m.color).includes(m.from)) continue;
+    if (after.attackers(at, them).length === 0 || before.attackers(at, m.color).length > 0) continue;
+    const gone = new Chess(after.fen());
+    gone.remove(at);
+    const freed: Square[] = [];
+    for (const row2 of after.board()) for (const e of row2) {
+      if (e && e.type === 'p' && e.color === them && !isPassed(after, e.square, them) && isPassed(gone, e.square, them)) freed.push(e.square);
+    }
+    for (const a of freed) for (const b of freed) {
+      if (a < b && Math.abs(fileOf(a) - fileOf(b)) === 1) return { kind: 'stopsPassers', pawn: at, passers: [a, b] };
+    }
+  }
+  return null;
+}
+
+/** THE GAIN the step to the seventh must be worth on the engine's reads. */
+const SEVENTH_GAIN_CP = 50;
+/** THE ROOK HEADED FOR THE SEVENTH:
+ *  with the queens off, a rook move that puts the other side's second rank one
+ *  clear step up the rook's file, where it could not get in one move before.
+ *  Proven on the engine's reads: with the mover to move again, the best move is
+ *  that step, worth SEVENTH_GAIN_CP more than the line where they answer; and
+ *  the square is safe (nothing of theirs wins the rook there), where the rook
+ *  checks or hits a unit on the rank that nothing guards. */
+function seventh(after: Chess, m: Move, afterReads: readonly AnalysisLine[], passAfter: readonly AnalysisLine[]): PurposeIdea | null {
+  if (m.piece !== 'r' || m.captured || after.inCheck()) return null;
+  if (after.board().some((row) => row.some((c) => c?.type === 'q'))) return null;
+  const them = other(m.color);
+  const seventhRank = m.color === 'w' ? 6 : 1;
+  if (rankOf(m.to) === seventhRank || rankOf(m.from) === seventhRank) return null;
+  const to = sq(fileOf(m.to), seventhRank);
+  const pass = passAfter[0]; const reply = afterReads[0];
+  if (!pass || !reply || pass.moves[0] !== `${m.to}${to}`) return null;
+  if (valueFor(pass, m.color) - valueFor(reply, m.color) < SEVENTH_GAIN_CP) return null;
+  // Not a square the rook could reach straight away.
+  const direct = asMover(m.before, m.color);
+  if (!direct || direct.moves({ square: m.from, verbose: true }).some((x) => x.to === to)) return null;
+  const probe = asMover(after.fen(), m.color);
+  if (!probe) return null;
+  let step: Move;
+  try { step = probe.move({ from: m.to, to }); } catch { return null; }
+  if (step.captured) return null;
+  if (legalSeeGainFor(probe.fen(), to, them) > 0) return null;
+  const check = probe.inCheck();
+  const hits: Array<{ square: Square; piece: PieceSymbol }> = [];
+  for (const df of [-1, 1]) {
+    for (let f = fileOf(to) + df; f >= 0 && f < 8; f += df) {
+      const at = sq(f, seventhRank);
+      const c = probe.get(at);
+      if (!c) continue;
+      if (c.color === them && c.type !== 'k' && probe.attackers(at, them).length === 0) hits.push({ square: at, piece: c.type });
+      break;
+    }
+  }
+  if (!check && !hits.length) return null;
+  return { kind: 'seventh', side: m.color, step: step.san, to, check, hits };
+}
+
 /** THE GUARD FROM BEHIND (his "Re1 defends the pawn more than the bishop"):
  *  a rook or queen moves onto a line behind its own rook or queen, the front
  *  piece guards an own unit along that same line, and the other side hits
@@ -938,6 +1034,8 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   push(otherRecapture(i.fenBefore, after, m, i));
   push(keepsGuard(i.fenBefore, after, m, i));
   push(backsGuard(before, after, m));
+  push(seventh(after, m, i.after, i.passAfter));
+  push(stopsPassers(before, after, m));
   return out;
 }
 
@@ -966,5 +1064,7 @@ export function purposeSquares(x: PurposeIdea): string[] {
     case 'otherRecapture': return [x.guards.square, x.by.square];
     case 'keepsGuard': return [x.guard.square, x.target.square, ...x.attackers.map((a) => a.square)];
     case 'backsGuard': return [x.front.square, x.target.square];
+    case 'seventh': return [x.to, ...x.hits.map((h) => h.square)];
+    case 'stopsPassers': return [x.pawn, ...x.passers];
   }
 }

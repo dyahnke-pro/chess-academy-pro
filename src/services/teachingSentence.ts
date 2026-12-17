@@ -2644,6 +2644,12 @@ export function answeringMoveWords(
     : rotateStem([`Only one move saves ${piece}. ${others}`, `${openSentence(piece)} has one answer. ${others}`], key);
 }
 
+/** THEIR PASSER'S ROAD (`passerRoadClear`): nothing stands between their
+ *  passed pawn and its queening square. Squares nearest first. */
+export function renderPasserRoad(pawn: string, road: readonly string[]): string {
+  return `Nothing stands in the way of their pawn on ${pawn}: ${andList([...road])} are all empty, a clear road to queening.`;
+}
+
 /** What the student's move now threatens (`ownThreat`), with the move that
  *  carries it out. */
 export function ownThreatWords(
@@ -4032,6 +4038,20 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
         `${Sub} backs up ${own} ${P(x.front.piece)} on ${x.front.square} from behind: one more guard for ${own} ${P(x.target.piece)} on ${x.target.square}, which ${other} pieces hit ${times(x.attackers)}.`,
       ], stemKeyOf(key));
     }
+    case 'stopsPassers':
+      return rotateStem([
+        `${Sub} guards ${own} pawn on ${x.pawn}: if it fell, ${other} pawns on ${x.passers[0]} and ${x.passers[1]} would be two connected passed pawns.`,
+        `${Sub} holds ${own} pawn on ${x.pawn}, the one thing stopping ${other} pawns on ${x.passers[0]} and ${x.passers[1]} from being two connected passed pawns.`,
+      ], stemKeyOf(key));
+    case 'seventh': {
+      const step = dotted(x.step, x.side);
+      const units = andList(x.hits.map((h) => `${other} ${P(h.piece)} on ${h.square}`));
+      const does = x.check && x.hits.length ? `comes with check and hits ${units}` : x.check ? `comes with check` : `hits ${units}`;
+      return rotateStem([
+        `${Sub} aims for ${x.to} on the seventh rank: left alone, ${step} ${does}.`,
+        `${Sub} heads for the seventh rank: if ${mine ? 'they let' : 'you let'} it, ${step} ${does}.`,
+      ], stemKeyOf(key));
+    }
     case 'closeButWeakens': {
       const best = mine ? x.best : `…${x.best}`;
       return `${Sub} is ${x.costCp < 10 ? 'about as good as' : 'close to'} ${best}, but it leaves ${own} pawn on ${x.loose} with no pawn to guard it.`;
@@ -4180,6 +4200,8 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'lever': return `${t.name} hits ${tryUnit(c.target, student)}: a pawn break against the chain.`;
     case 'guard-kills': return `${c.guardMove} guards ${c.square}, and then ${c.tryName} holds: the line no longer wins ${tryUnit(c.lost, student)}.`;
     case 'clears-castle': return `${t.name} clears the way, so ${tryWho(t.mover, student)} can castle next.`;
+    case 'check-tempo': return `${t.name} comes with check, so ${c.second} takes ${tryUnit(c.took, student)} as well before ${c.theirs} can come.`;
+    case 'king-keeps-out': return `${t.name} takes ${c.square} from ${t.mover === student ? 'their' : 'your'} king, the square it steps to after ${c.after}.`;
     case 'route': {
       const what = [c.hits.length ? `hits ${andList(c.hits.map((h) => tryUnit(h, student)))}` : '', c.atKing ? `stands next to ${t.mover === student ? 'their' : 'your'} king's file` : '', c.eyes.length ? `eyes ${andList(c.eyes)}, ${c.eyes.length > 1 ? 'holes' : 'a hole'} no pawn can cover` : ''].filter(Boolean).join(' and ');
       const free = c.frees ? ` Moving it also frees ${tryUnit(c.frees, student)}.` : '';
