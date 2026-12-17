@@ -5,13 +5,34 @@ addressed, Review goes deep without burying the why, nothing false. Measured aga
 (1.7 / 2.4 / 1.2 by phase), his lead idea first, mistakes answered (keyed: 9/43 today), facts per Review board
 (15.5 today), false = 0, Learn reply < 1 s.
 
+## Where it fits in the app (mapped from the code, 2026-12-17)
+Computers (positionFacts, tactics, weighedMoves, futures, conceptEngine, fundamentals, plan computers …) → the board
+bundle stamps each fact (board, relation, stakes, proof) → **the door** → the renderer → voiceFacts (`preferRaw`) →
+voiceService → speech, with arrows/highlights from the same facts. The record (hold rates, misconception tags,
+capability evidence, focus results) feeds the door and is written back by Learn's answers.
+The one door (fix A) must serve every caller that decides today:
+- **Learn** — CoachTeachPage → learnTurnDoor (+ the focus / Campaign owners through learnVoice channels).
+- **Review** — coachFeatureService.buildReviewSegments / reviewFullData → coachDecider + thoughtComposer.
+- **Lessons and walkthroughs** — moveThoughtFacts → openingGenerator, gamesCourse, useTeachWalkthrough,
+  walkthroughLlmNarrator.
+- **Chat** — coach/questionThought → thoughtComposer (answers fully; the door's "asked" posture).
+- **How to Think** — movePurposeEngine (held from release, still served).
+- **Practice / puzzles** — usePracticePosition, puzzleMethod, discussionPractice, learnFundamentalNarration,
+  learnBoardTeaching, usePhaseNarration, positionFacts' cache.
+After fix A, voiceService only SPEAKS (verbosity, brief cap, mute) and never decides; learnVoice keeps only the
+owner channels (mission / focus / asked). The mirror key stays a test tool for the keyed videos.
+The danya-build README is stale (branch name, state as of 12-07) — rewritten with step 1.
+
 ## Root causes (one sentence each)
 1. **The decider picks facts, not a turn.** Every fact competes alone; nothing owns the turn's shape, so a turn
    can have ten facts and no why, or a why with no contrast.
 2. **Stakes rank across ALL facts.** Stakes price the board, not the lesson, so a big engine line or a standing
    read outranks "what your move allowed" — which is why the mistake goes unanswered (9/43).
-3. **Three places decide.** learnTurnDoor, coachDecider and thoughtComposer.handedToVoice (+ hisVoice) each hold
-   facts by their own rules, so no single rule can guarantee the turn's shape.
+3. **At least six places decide (mapped from the code 2026-12-17).** learnTurnDoor (with learnDanyaShape
+   `factSpeaksInLearn`, `factOutOfPhase`, `onSpeakableBoard`); coachDecider (hisVoice, the mirror key);
+   thoughtComposer (`handedToVoice`, danyaSelect, the try cap, one-reason); and **voiceService itself filters each
+   spoken sentence through hisVoice at the speaker** — so a line that passed every door can still be cut while
+   being spoken, and a persona line (ladder, praise, cue) can be silenced there. No single rule can own the turn.
 4. **"His idea" is judged by sentence wording.** Any reworded or new computer is held (fix in progress: by
    computer / idea kind).
 5. **Facts don't know how they relate.** Cause→effect and "instead of" are not modelled, so cause and contrast
