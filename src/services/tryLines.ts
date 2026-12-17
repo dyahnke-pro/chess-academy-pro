@@ -1816,6 +1816,10 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
       // Only a unit the board before the try did not already leave hanging —
       // or one the try itself had saved (v6b #124: Qd3 guards the d6 knight,
       // and taking back with the queen on a6 takes that guard away again).
+      // …and only a loss the line's own take-back avoids: when the line takes that same unit within its next two
+      // moves anyway, every take-back drops it and the one named is not the fault (v6b #149's board: …Qg6 Nbd6
+      // …Bxd6 Qxg6 — "taking back with …fxg6 drops your bishop on d6", where the line's …hxg6 Nxd6 drops it too).
+      if (best && w.moves.slice(i + 2, i + 4).some((y) => y.color !== mover && !!y.captured && y.to === best!.unit.square)) continue;
       if (best && (legalSeeGainFor(w.boards[0].fen(), best.unit.square, other(mover)) < 2 || legalSeeGainFor(w.boards[1].fen(), best.unit.square, other(mover)) < 2)) {
         const reply = w.moves.slice(1, i + 1).map((m) => dotted(m.san, m.color)).join(' ');
         return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(best.san, other(mover)), lost: best.unit, discovered: best.discovered, ...(fork ? { fork } : {}), ...(then ? { then } : {}), guard: fork ? null : best.guard ?? null }, at: i };
