@@ -140,6 +140,9 @@ export type TryClaim =
    *  mover not winning) and gives up a square for good that a minor of theirs
    *  can step onto now (v6b #13: …e5 hands d5 to the knight on c3). */
   | { kind: 'gives-hole'; hole: Square; by: TryUnit }
+  /** A PASSIVE POST (mirror PmStO-m1Eu4 #80, …Ne8 guarding d6): a knight or bishop steps back toward its own side
+   *  and can step to two squares or fewer from there, half or less of the three or more it had; said only for a try the engine rates lower. */
+  | { kind: 'passive-post'; unit: TryUnit; to: Square; before: number; after: number }
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
   | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null; reply?: string;
@@ -278,7 +281,11 @@ export type TryClaim =
   /** THE TRAPPED PIECE (general): on a board of the line, a piece in the other half with no safe square
    *  (every move of it lost by the exchange count), and a move of the other side (`win`) that hits it and wins
    *  it, every escape still lost (QVw8 #153: "after Bxb3 the knight is trapped"). */
-  | { kind: 'trapped'; unit: TryUnit; win: string }
+  | { kind: 'trapped'; unit: TryUnit; win: string;
+    /** THE WAY OUT SHUT BY ITS OWN SIDE (mirror PmStO-m1Eu4 #126, Ncb5 on
+     *  the bishop's b5): the line's move that trapped it put a piece of the
+     *  unit's own side on a square the unit could safely go to a move before. */
+    shutBy: TryUnit | null }
   /** The try puts a piece on a square an enemy bishop, rook or queen guards from a distance, the line opens with
    *  that guard taking it, and the line comes out worse for the mover: the guard is named (OMpu #144: "the
    *  bishop on b7 guards that square"). */
@@ -1179,6 +1186,25 @@ function freedBy(before: Chess, after: Chess, from: Square, to: Square, color: C
 
 /** What the try hits from its square (a pawn: a piece it hits), with a pin
  *  it makes, and a line it opens for a piece behind. */
+function passiveRead(fen: string, m: Move): TryClaim | null {
+  if ((m.piece !== 'n' && m.piece !== 'b') || m.captured) return null;
+  const rel = (sq: string): number => (m.color === 'w' ? Number(sq[1]) : 9 - Number(sq[1]));
+  if (rel(m.to) >= rel(m.from)) return null;
+  const after = boardOf(fen);
+  if (!after || !play(after, uciOf(m))) return null;
+  // the squares the piece can step to (no captures), its side to move
+  const reach = (f: string, sq: string): number | null => {
+    const p = f.split(' '); p[1] = m.color; p[3] = '-';
+    const c = boardOf(p.join(' '));
+    return c ? c.moves({ square: sq as Square, verbose: true }).filter((x) => !x.captured).length : null;
+  };
+  const was = reach(fen, m.from);
+  const now = reach(after.fen(), m.to);
+  if (was === null || now === null) return null;
+  if (was < 3 || now > 2 || now * 2 > was) return null;
+  return { kind: 'passive-post', unit: { piece: m.piece, square: m.from, color: m.color }, to: m.to as Square, before: was, after: now };
+}
+
 function hitsRead(fen: string, m: Move): TryClaim | null {
   const b = boardOf(fen); const after = boardOf(fen);
   if (!b || !after || !play(after, uciOf(m))) return null;
@@ -2318,6 +2344,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'outpost-if-falls': return [c.pawn.square, c.square];
     case 'harmless-hole': return [c.hole, c.by.square];
     case 'gives-hole': return [c.hole, c.by.square];
+    case 'passive-post': return [c.unit.square, c.to];
     case 'reply-pins': return [c.pinned.square, c.behind.square];
     case 'kicked': return [c.target.square, c.to, ...c.covered.map((x) => x.square)];
     case 'reply-hits': return [c.target.square];
@@ -2445,7 +2472,10 @@ function trappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   // the first board of the line (to its quiet end) where a piece is newly trapped
   for (let i = 1; i <= at + 1 && i < w.boards.length; i += 1) {
     const t = trappedOn(w.boards[i]).find((x) => !root.some((y) => y.unit.square === x.unit.square) && !(w.moves[i - 1].color === x.unit.color && w.moves[i - 1].to === x.unit.square) && lineTakes(w, i, x.unit));
-    if (t) return { claim: { kind: 'trapped', unit: t.unit, win: t.win }, at: i - 1 };
+    if (!t) continue;
+    const m = w.moves[i - 1];
+    const wasSafe = m.color === t.unit.color && m.to !== t.unit.square && (sharedSafeSquares(w.boards[i - 1].fen(), t.unit.square) ?? []).includes(m.to as Square);
+    return { claim: { kind: 'trapped', unit: t.unit, win: t.win, shutBy: wasSafe ? { piece: m.piece, square: m.to as Square, color: m.color } : null }, at: i - 1 };
   }
   return null;
 }
@@ -2744,6 +2774,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     }
     const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m), cutsGuardRead(args.fen, m), stopsKickRead(args.fen, m)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
+    if (cost >= 30) { const pp = passiveRead(args.fen, m); if (pp) push(m, pp, null, 0, read); }
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (cost < 60) { const gb = gambitRead(args.fen, m, w, seatCp(read, mover), best, legal, uniq); if (gb) push(m, gb, null, 0, read); }
     if (cost < 60 && castleShot && m.piece !== 'k' && !m.flags.includes('k') && !m.flags.includes('q') && castleShotStands(args.fen, m, castleShot)) push(m, { kind: 'castle-waits', castle: castleShot.castle, shot: castleShot.shot }, null, 0, read);

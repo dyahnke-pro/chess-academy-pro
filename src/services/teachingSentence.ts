@@ -3899,11 +3899,13 @@ export function renderPawnClamp(d: { mine: boolean; pawn: string; taken: Array<{
 /** A knight one hop from an outpost its pawn backs and no enemy pawn can
  *  ever hit; `watcher` covers the square now, and a trade there brings the
  *  backing pawn onto it. */
-export function renderOutpostWatch(d: { mine: boolean; knight: string; square: string; pawn: string; watcher: { square: string; piece: string } | null }, key: string): string {
+export function renderOutpostWatch(d: { mine: boolean; knight: string; square: string; pawn: string; watcher: { square: string; piece: string } | null; alsoWatch: Array<{ square: string; piece: string }> }, key: string): string {
   const own = d.mine ? 'your' : 'their';
   const foe = d.mine ? 'their' : 'your';
+  const pn = (x: { square: string; piece: string }): string => `${PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${x.square}`;
+  const watchers = d.watcher ? [d.watcher, ...d.alsoWatch] : [];
   const tail = d.watcher
-    ? ` ${foe === 'your' ? 'Your' : 'Their'} ${PIECE_NAMES[d.watcher.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${d.watcher.square} keeps watch on ${d.square}, but a trade there brings ${own} pawn from ${d.pawn} to ${d.square} instead.`
+    ? ` ${foe === 'your' ? 'Your' : 'Their'} ${andList(watchers.map(pn))} ${watchers.length === 1 ? 'keeps' : 'keep'} watch on ${d.square}, but a trade there brings ${own} pawn from ${d.pawn} to ${d.square} instead.`
     : ` Nothing of ${d.mine ? 'theirs' : 'yours'} covers ${d.square} yet.`;
   return rotateStem([
     `${d.mine ? 'Your' : 'Their'} knight on ${d.knight} can jump to ${d.square}, an outpost: ${own} pawn on ${d.pawn} backs it up, and no pawn of ${d.mine ? 'theirs' : 'yours'} can ever kick it.${tail}`,
@@ -4222,10 +4224,15 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       `${t.name} does not quite work, because ${tryUnit(c.guard, student)} guards ${c.square}: ${c.take} takes it at once.`,
       `The trouble with ${t.name} is that ${tryUnit(c.guard, student)} guards ${c.square}, so ${c.take} comes at once and the idea does not quite work.`,
     ], stem);
-    case 'trapped': return rotateStem([
-      `${lead}, ${tryUnit(c.unit, student)} is trapped: it has no safe square, and ${c.win} wins it.`,
-      `${lead}, ${tryUnit(c.unit, student)} has no way out: every square it can go to loses it, and ${c.win} comes to take it.`,
-    ], stem);
+    case 'trapped': {
+      const said = rotateStem([
+        `${lead}, ${tryUnit(c.unit, student)} is trapped: it has no safe square, and ${c.win} wins it.`,
+        `${lead}, ${tryUnit(c.unit, student)} has no way out: every square it can go to loses it, and ${c.win} comes to take it.`,
+      ], stem);
+      // The piece that shut the door is its own (mirror PmStO-m1Eu4 #126).
+      const shut = c.shutBy ? ` ${tryUnit(c.shutBy, student).replace(/^./, (x) => x.toUpperCase())} now stands where the ${TRY_PIECE[c.unit.piece]} could have gone.` : '';
+      return `${said}${shut}`;
+    }
     case 'run-ends-up': {
       const lead = c.words;
       return rotateStem([
@@ -4486,6 +4493,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'setup-holds': return `If ${c.side === student ? 'you play' : 'they play'} ${andList(c.moves)}, ${c.side === student ? 'you hold' : 'they hold'}: none of the best lines wins anything.`;
     case 'outpost-if-falls': return `If ${tryUnit(c.pawn, student)} falls (${t.name}), no pawn can ever kick a knight from ${c.square}: a perfect square for ${c.pawn.color === student ? 'their' : 'your'} knight.`;
     case 'gives-hole': return `${t.name} gives up ${c.hole} for good: no pawn of ${t.mover === student ? 'yours' : 'theirs'} can ever cover it again, and ${tryUnit(c.by, student)} can land there.`;
+    case 'passive-post': {
+      const nm = TRY_PIECE[c.unit.piece];
+      const n = (k: number): string => (k === 0 ? 'no square' : k === 1 ? 'one square' : `${k} squares`);
+      return `${t.name} puts the ${nm} on ${c.to}, a passive post: from there it can step to ${n(c.after)}, against ${c.before} from ${c.unit.square}.`;
+    }
     case 'harmless-hole': return rotateStem([
       `${t.name} gives up ${c.hole} for good, and ${tryUnit(c.by, student)} can land there, but that does not matter here: the engine plays it anyway, and ${tryWho(t.mover, student)} stay winning.`,
       `Strictly, ${t.name} leaves a hole on ${c.hole} for ${tryUnit(c.by, student)}. In this position it is a detail: the engine still picks ${t.name}, and ${tryWho(t.mover, student)} stay winning.`,
@@ -5871,6 +5883,14 @@ export function renderEntryGuard(v: { mine: boolean; guard: string; guardSq: str
       `Your ${v.guard} on ${v.guardSq} is all that keeps their ${v.piece} off ${v.to}: if it moves, ${v.san} hits your ${v.target} on ${v.targetSq}.`,
       `Keep your ${v.guard} on ${v.guardSq} where it is: it alone guards ${v.to}, and once it leaves, ${v.san} comes in against your ${v.target} on ${v.targetSq}.`,
     ], stemKeyOf(`entry-guard|${v.guardSq}|${v.to}|theirs`));
+}
+
+/** THE PIECE TIED TO A BLOCK (`lineBlocker`, mirror PmStO-m1Eu4 #53).
+ *  `mine`: the slider looking through is the student's. */
+export function renderLineBlocker(v: { mine: boolean; blocker: string; blockerSq: string; slider: string; sliderSq: string; target: string; targetSq: string }): string {
+  return v.mine
+    ? `Their ${v.blocker} on ${v.blockerSq} is tied there: it stands between your ${v.slider} on ${v.sliderSq} and their ${v.target} on ${v.targetSq}, which can be won once it moves.`
+    : `Your ${v.blocker} on ${v.blockerSq} is tied there: it stands between their ${v.slider} on ${v.sliderSq} and your ${v.target} on ${v.targetSq}, which they can win once it moves.`;
 }
 
 /** THE GUARD THAT HOLDS A KING OFF (`kingHeldOff`). `mine`: the piece held is

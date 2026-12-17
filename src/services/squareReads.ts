@@ -699,7 +699,9 @@ export function fileTarget(fenBefore: string, san: string): FileTargetRead | nul
 }
 
 // ───────────── the board: an outpost a knight can jump to ─────────────
-export interface OutpostWatchRead { side: Color; knight: Square; square: Square; pawn: Square; watcher: { square: Square; piece: PieceSymbol } | null }
+export interface OutpostWatchRead { side: Color; knight: Square; square: Square; pawn: Square; watcher: { square: Square; piece: PieceSymbol } | null;
+  /** Every other knight or bishop of theirs on the square too (mirror PmStO-m1Eu4 #95: the b7 bishop AND the f6 knight watch d5). */
+  alsoWatch: Array<{ square: Square; piece: PieceSymbol }> }
 
 /** THE OUTPOST TO WATCH (his "a Black outpost on d4 is a positional risk that
  *  White must fight", "if White trades on d4 the knight is replaced by a very
@@ -731,8 +733,9 @@ export function outpostWatch(fen: string, side: Color): OutpostWatchRead | null 
       if (!isOutpost(b, to, side, true)) continue;
       const pawn = b.attackers(to, side).find((a) => b.get(a)?.type === 'p');
       if (!pawn) continue;
-      const w = b.attackers(to, them).find((a) => { const t = b.get(a)?.type; return t === 'n' || t === 'b'; });
-      const read: OutpostWatchRead = { side, knight: c.square, square: to, pawn, watcher: w ? { square: w, piece: b.get(w)!.type } : null };
+      const ws = b.attackers(to, them).filter((a) => { const t = b.get(a)?.type; return t === 'n' || t === 'b'; });
+      const w = ws[0];
+      const read: OutpostWatchRead = { side, knight: c.square, square: to, pawn, watcher: w ? { square: w, piece: b.get(w)!.type } : null, alsoWatch: ws.slice(1).map((x) => ({ square: x, piece: b.get(x)!.type })) };
       if (!best || (read.watcher && !best.watcher)) best = read;
     }
   }
