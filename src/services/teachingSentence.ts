@@ -4303,6 +4303,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const mine = t.mover === student;
       return `${t.name} takes ${mine ? 'your' : 'their'} pawn off ${c.from}, the square it hits ${tryUnit(c.target, student)} from: the pawn has to stay there to take the ${TRY_PIECE[c.target.piece]}. The engine's line is ${t.bestName} first, and then ${c.take}.`;
     }
+    case 'stops-kick': return `${t.name} blocks ${tryUnit(c.pawn, student)}, so ${c.push} can no longer kick ${tryUnit(c.piece, student)}.`;
     case 'cuts-guard': return `${t.name} cuts ${tryUnit(c.slider, student)} off ${c.square}, so ${c.fork} next would fork ${c.target.color === student ? 'your' : 'their'} king and ${tryUnit(c.target, student).replace(/^(your|their) /, 'the ')}.`;
     case 'opens-onto': return `${t.name} moves ${t.mover === student ? 'your' : 'their'} ${TRY_PIECE[t.piece]} out of the way of ${tryUnit(c.slider, student)}, which then reaches ${tryUnit(c.target, student)}: ${c.take} comes in the line.`;
     case 'leaves-entry': return `${t.name} takes ${t.mover === student ? 'your' : 'their'} ${TRY_PIECE[t.piece]} off the guard of ${c.square}: ${c.reply} comes in there with check, a move that loses material while the ${TRY_PIECE[t.piece]} still guards ${c.square}.`;

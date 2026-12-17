@@ -108,6 +108,9 @@ export type TryClaim =
   /** The try stands between a bishop, rook or queen of theirs and the square `square` it guarded, and from there a
    *  safe check of the mover's (`fork`) would also hit `target`, a rook or queen (v6b #329: Nbd6 cuts the bishop on b4
    *  off e7, and Ne7+ forks the king and the queen on c6). */
+  /** A pawn try that steps in front of a pawn of theirs whose safe push there would hit a piece of the mover's
+   *  (v6b #178: …g5 stops g4-g5 from kicking the knight on f6). */
+  | { kind: 'stops-kick'; pawn: TryUnit; piece: TryUnit; push: string }
   | { kind: 'cuts-guard'; slider: TryUnit; square: Square; fork: string; target: TryUnit }
   /** The try takes a unit and the reply takes one of the same worth on ANOTHER square, safely: nothing is won. `pinned`: a guard of that square that cannot take back because it is pinned to its king. */
   | { kind: 'reply-regains'; reply: string; taken: TryUnit; pinned: TryUnit | null }
@@ -947,6 +950,27 @@ function pinsOn(b: Chess, by: Color): Array<{ pinner: TryUnit; pinned: TryUnit; 
 
 /** The try steps the piece behind a pin off its line: a pin standing now, or
  *  the one a move of theirs would make next. */
+function stopsKickRead(fen: string, m: Move): TryClaim | null {
+  if (m.piece !== 'p' || m.captured) return null;
+  const b0 = boardOf(fen);
+  if (!b0) return null;
+  const mover = m.color; const them = other(mover);
+  const behind = `${m.to[0]}${+m.to[1] + (them === 'w' ? -1 : 1)}` as Square;
+  const p = b0.get(behind);
+  if (!p || p.color !== them || p.type !== 'p') return null;
+  const turn = asTurn(b0, them);
+  if (!turn) return null;
+  const push = turn.moves({ verbose: true }).find((x) => x.from === behind && x.to === m.to);
+  if (!push) return null;
+  const after = new Chess(turn.fen());
+  if (!play(after, uciOf(push))) return null;
+  // the push stands (the mover cannot win the pawn there) and hits a piece of the mover's
+  if (legalSeeGainFor(after.fen(), m.to as Square, mover) > 0) return null;
+  const piece = hitsFrom(after, m.to as Square).find((u) => u.color === mover && u.piece !== 'p' && u.piece !== 'k');
+  if (!piece) return null;
+  return { kind: 'stops-kick', pawn: { piece: 'p', square: behind, color: them }, piece, push: dotted(push.san, them) };
+}
+
 function cutsGuardRead(fen: string, m: Move): TryClaim | null {
   const b0 = boardOf(fen); const b1 = boardOf(fen);
   if (!b0 || !b1 || m.piece === 'k' || !play(b1, uciOf(m))) return null;
@@ -2293,6 +2317,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'reply-grab-hits': return [c.grabbed.square, c.target.square];
     case 'leaves-entry': return [c.square];
     case 'opens-onto': return [c.slider.square, c.target.square];
+    case 'stops-kick': return [c.pawn.square, c.piece.square];
     case 'cuts-guard': return [c.slider.square, c.square, c.target.square];
     case 'reply-regains': return [c.taken.square, ...(c.pinned ? [c.pinned.square] : [])];
     case 'bad-bishop': return [c.bishop.square, ...c.pawns];
@@ -2710,7 +2735,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (wins && wins.claim.kind === 'wins' && wins.claim.gainer !== mover && !wins.claim.back) {
       lossTries.push({ name: dotted(m.san, m.color), uci, lost: wins.claim.unit, line: read.moves.slice(0, wins.at + 1) });
     }
-    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m), cutsGuardRead(args.fen, m)].filter((x): x is TryClaim => !!x);
+    const own = [unpinRead(args.fen, m), pawnGuardRead(args.fen, m), readiesLeverRead(args.fen, m), leverRead(args.fen, m), clearsCastleRead(args.fen, m), hitsRead(args.fen, m), freesQueenRead(args.fen, m), openFileRead(args.fen, m), blocksLineRead(args.fen, m), eyesHoleRead(args.fen, m), backsHoleRead(args.fen, m), pinnedPressureRead(args.fen, m), safeGrabRead(w, mover), ...newGuardRead(args.fen, m, w), forkAnsweredRead(args.fen, m), cutsGuardRead(args.fen, m), stopsKickRead(args.fen, m)].filter((x): x is TryClaim => !!x);
     for (const c of own) push(m, c, null, 0, read);
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (cost < 60) { const gb = gambitRead(args.fen, m, w, seatCp(read, mover), best, legal, uniq); if (gb) push(m, gb, null, 0, read); }
