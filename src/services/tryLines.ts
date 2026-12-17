@@ -197,6 +197,10 @@ export type TryClaim =
    *  pawn of `runner`'s side stands outside the other king's square (`raceCountOn`), the engine giving that side
    *  three pawns or more: the trades let the pawn run through. `king`: the other king; `pushes`/`kingMoves`:
    *  the counts. */
+  /** THE CHECK FIRST (an in-between check): a try of the mover's (`then`) loses `piece` on `from` to `punish`, and
+   *  the engine's best move is a check that takes that piece off `from` to `to`, where `guard` (a unit of the
+   *  mover's) covers it — and the best line plays `then` as the mover's very next move, with the piece safe. */
+  | { kind: 'check-first'; piece: PieceSymbol; from: Square; to: Square; guard: TryUnit; then: string; punish: string }
   | { kind: 'runs-through'; runner: TryUnit; promo: Square; pushes: number; king: Square; kingMoves: number; traded: PieceSymbol[] }
   /** A piece steps off `square`, next to its own king, and the king could legally go there at once — but in the
    *  engine's line the mover's very next move puts the same piece back on `square` (after `reply`): the flight
@@ -472,6 +476,24 @@ function runsThroughRead(w: LineWalk, moverCp: number): { claim: TryClaim; at: n
   if (!king) return null;
   const traded = [...new Set(w.moves.slice(0, at + 1).map((m) => m.captured as PieceSymbol).filter((p) => p !== 'p'))];
   return { claim: { kind: 'runs-through', runner: { piece: 'p', square: r.square, color: side }, promo: r.promo as Square, pushes: r.pushes, king: king.square, kingMoves: r.kingMoves, traded }, at };
+}
+
+/** The best line's first move is a check by the piece a try of the mover's loses, onto a square a unit of the
+ *  mover's guards; the mover's next move in that line is the same try, and the line then loses nothing. */
+function checkFirstRead(bw: LineWalk, t: { name: string; uci: string; lost: TryUnit; line: readonly string[] }, mover: Color): TryClaim | null {
+  if (bw.moves.length < 3) return null;
+  const c = bw.moves[0];
+  if (!c.san.includes('+') || c.piece === 'k' || t.lost.color !== mover || c.from !== t.lost.square) return null;
+  if (uciOf(bw.moves[2]) !== t.uci) return null;
+  const after = bw.boards[1];
+  const g = after.attackers(c.to as Square, mover)[0];
+  const gp = g ? after.get(g) : null;
+  if (!g || !gp) return null;
+  const won = winsRead(bw, mover);
+  if (won && won.claim.kind === 'wins' && won.claim.gainer !== mover && !won.claim.back) return null;
+  let punish: string;
+  try { const b = new Chess(bw.boards[0].fen()); b.move(t.line[0]); const r = b.move(t.line[1]); punish = dotted(r.san, r.color); } catch { return null; }
+  return { kind: 'check-first', piece: c.piece, from: c.from as Square, to: c.to as Square, guard: { piece: gp.type, square: g, color: mover }, then: t.name, punish };
 }
 
 /** The line trades a piece's worth or more and settles on the count the board already had, one side ahead. */
@@ -2205,6 +2227,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'king-guards': return [c.unit.square];
     case 'flight-unused': return [c.square];
     case 'runs-through': return [c.runner.square, c.promo];
+    case 'check-first': return [c.from, c.to];
     case 'also-hangs': return [c.unit.square];
     case 'backs-hole': return [c.hole, c.knight];
     case 'shield-mate': return [c.shield.square];
@@ -2673,6 +2696,12 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const gl = gw ? winsRead(gw, mover) : null;
     if (gl && gl.claim.kind === 'wins' && gl.claim.gainer !== mover && !gl.claim.back && gl.claim.net >= 2) continue;
     push(g.guard, g.claim, null, 0, read);
+  }
+  // THE CHECK FIRST: the try that drops a piece, played again by the best line once a check has moved that
+  // piece to a guarded square.
+  for (const t of lossTries) {
+    const cf = bestWalk ? checkFirstRead(bestWalk, t, mover) : null;
+    if (cf) push(bestMove, cf, bestWalk, 2, best);
   }
   // Their threats: the replies that win something against the mover's
   // tries, when two different ones stand (whatever the mover plays, one lands).

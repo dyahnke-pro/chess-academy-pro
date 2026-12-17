@@ -3178,7 +3178,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       if (p.storm) return `With the kings on opposite wings, ${mine ? 'your' : 'their'} attacking plan is a pawn storm at ${their} king on ${p.storm.king}: ${andList(p.storm.moves)}.`;
       return `The kings are on opposite wings, but ${your} pawn storm is slow here: the pawn on ${p.pawn} needs ${NUM[p.pushes] ?? p.pushes} moves to reach ${p.contact} and touch the hook on ${p.hook}. ${mine ? `Attack with pieces instead: ${p.piece} is among the best moves.` : `Their attack comes with pieces instead: ${p.piece} is among their best moves.`}`;
     case 'majority-push':
-      return `${Your} ${p.wing} majority, ${NUM[p.count] ?? p.count} pawns against ${NUM[p.against] ?? p.against}, is the plan. ${p.support ? `${p.support} and then ${p.push}` : p.push} ${p.support ? 'push' : 'pushes'} for a passed pawn.`;
+      return `${Your} ${p.wing} majority, ${NUM[p.count] ?? p.count} pawns against ${p.against === 0 ? 'none' : NUM[p.against] ?? p.against}, is the plan. ${p.support ? `${p.support} and then ${p.push}` : p.push} ${p.support ? 'push' : 'pushes'} for a passed pawn.`;
     case 'rooks-centre': {
       const out = [`${Your} minor pieces are out and ${your} king is safe, so the rooks go to the centre.`];
       if (p.open) {
@@ -4463,6 +4463,14 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'shield-mate': {
       const answer = c.answer ? ` The engine's answer is ${c.answer}${c.answerCaptures ? ', trading there instead' : ''}.` : '';
       return `${lead}, ${tryUnit(c.shield, student)} cannot move: wherever it goes, ${c.mate.replace('#', '')} is mate.${answer}`;
+    }
+    case 'check-first': {
+      const own = t.mover === student ? 'your' : 'their';
+      const piece = TRY_PIECE[c.piece];
+      return rotateStem([
+        `${t.name} comes first, with check: ${own} ${piece} leaves ${c.from} for ${c.to}, where ${tryUnit(c.guard, student)} guards it, and only then ${c.then}. Played at once, ${c.then} runs into ${c.punish}.`,
+        `The check first: ${t.name} takes ${own} ${piece} off ${c.from} to ${c.to}, guarded there by ${tryUnit(c.guard, student)}, and ${c.then} follows. Straight away, ${c.then} loses the ${piece} to ${c.punish}.`,
+      ], stem);
     }
     case 'runs-through': {
       const mine = c.runner.color === student;
