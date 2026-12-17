@@ -51,9 +51,11 @@ for r in W:
       else:
         extra+=1; extras.append((r.get('ply'),x['computer'],x['text'][:120]))
         if t in keyed or any(kt in t for kt in keyed if kt): elsewhere+=1
-game_ids=[k for k,v in K.items() if v['verdict'] in ('whole','corrected','no-why') and str((v.get('coach') or {}).get('where','')).startswith('ply ')]
+import re as _re
+plyOf=lambda k: int(_re.match(r'ply (\d+)',str(K[k]['coach']['where'])).group(1))
+game_ids=[k for k,v in K.items() if v['verdict'] in ('whole','corrected','no-why') and _re.match(r'ply \d+',str((v.get('coach') or {}).get('where','')))]
 plies={r['ply'] for r in W if 'ply' in r}
-gm=[k for k in game_ids if int(K[k]['coach']['where'].split()[1]) in plies]
+gm=[k for k in game_ids if plyOf(k) in plies]
 miss=[k for k in gm if k not in seen]
 print(f'plies {len(plies)}; said {said}; his {his}; extra {extra} (of them a keyed sentence off its board: {elsewhere}); game-board keyed ideas in range {len(gm)}, said {len(gm)-len(miss)}; missing {miss}')
 print('reworded (his idea, other wording):',reworded)
