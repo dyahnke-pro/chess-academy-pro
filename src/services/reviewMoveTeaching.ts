@@ -379,6 +379,9 @@ function recaptureShiftPoint(fenBefore: string, after: Chess, mv: Move, moverIsS
   const enemy: 'w' | 'b' = mv.color === 'w' ? 'b' : 'w';
   for (const c of after.board().flat()) {
     if (!c || c.color !== mv.color || c.type === 'k' || c.type === 'p') continue;
+    // The queen that moved is not a piece it stopped guarding (v6b F15: …Qg6
+    // read as "stops guarding the queen on g6" — its old square saw g6).
+    if (c.square === mv.to) continue;
     if (!before.attackers(c.square, mv.color).includes(mv.from)) continue;
     if (after.attackers(c.square, mv.color).includes(mv.to)) continue;
     if (after.attackers(c.square, enemy).length === 0) continue;
