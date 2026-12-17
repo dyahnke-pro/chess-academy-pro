@@ -4032,6 +4032,11 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
         `${Sub} backs up ${own} ${P(x.front.piece)} on ${x.front.square} from behind: one more guard for ${own} ${P(x.target.piece)} on ${x.target.square}, which ${other} pieces hit ${times(x.attackers)}.`,
       ], stemKeyOf(key));
     }
+    case 'stopsPassers':
+      return rotateStem([
+        `${Sub} guards ${own} pawn on ${x.pawn}: if it fell, ${other} pawns on ${x.passers[0]} and ${x.passers[1]} would be two connected passed pawns.`,
+        `${Sub} holds ${own} pawn on ${x.pawn}, the one thing stopping ${other} pawns on ${x.passers[0]} and ${x.passers[1]} from being two connected passed pawns.`,
+      ], stemKeyOf(key));
     case 'seventh': {
       const step = dotted(x.step, x.side);
       const units = andList(x.hits.map((h) => `${other} ${P(h.piece)} on ${h.square}`));
