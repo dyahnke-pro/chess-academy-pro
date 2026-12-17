@@ -13,3 +13,14 @@ describe('recapture shift never names the moving queen', () => {
     expect(f?.text ?? '').toMatch(/Stops guarding the knight on f3/);
   });
 });
+
+describe('the file read names the loose unit behind the one it hits (v6b #45)', () => {
+  it('…Qc7 presses at the knight on c3, and the c2 pawn behind it has no guard', () => {
+    const f = buildReviewMoveTeachingFact('r1bq1rk1/pp1nbppp/3ppn2/1B6/P2QP3/2N2N2/1PP2PPP/R1BR2K1 b - - 2 9', 'Qc7', true, null);
+    expect(f?.text).toBe('Your queen presses down the half-open c-file at their knight on c3. Behind it, their pawn on c2 has no guard: if the knight leaves c3, the pawn hangs.');
+  });
+  it('control: with c2 guarded (queen on d2) nothing is said behind the knight', () => {
+    const f = buildReviewMoveTeachingFact('r1bq1rk1/pp1nbppp/3ppn2/1B6/P3P3/2N2N2/1PPQ1PPP/R1BR2K1 b - - 2 9', 'Qc7', true, null);
+    expect(f?.text ?? '').not.toMatch(/Behind it/);
+  });
+});
