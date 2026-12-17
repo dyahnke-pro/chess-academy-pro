@@ -1,0 +1,1 @@
+20:24 CT #209 cause: no computer read a rook move's next step to the seventh rank (the pass read plays Rd7+ and wins b7) | FIXED | purposeIdeas seventh | Rd4 aims for d7 on the seventh rank: left alone, Rd7+ comes with check and hits their pawn on b7.

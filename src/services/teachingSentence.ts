@@ -4032,6 +4032,15 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
         `${Sub} backs up ${own} ${P(x.front.piece)} on ${x.front.square} from behind: one more guard for ${own} ${P(x.target.piece)} on ${x.target.square}, which ${other} pieces hit ${times(x.attackers)}.`,
       ], stemKeyOf(key));
     }
+    case 'seventh': {
+      const step = dotted(x.step, x.side);
+      const units = andList(x.hits.map((h) => `${other} ${P(h.piece)} on ${h.square}`));
+      const does = x.check && x.hits.length ? `comes with check and hits ${units}` : x.check ? `comes with check` : `hits ${units}`;
+      return rotateStem([
+        `${Sub} aims for ${x.to} on the seventh rank: left alone, ${step} ${does}.`,
+        `${Sub} heads for the seventh rank: if ${mine ? 'they let' : 'you let'} it, ${step} ${does}.`,
+      ], stemKeyOf(key));
+    }
     case 'closeButWeakens': {
       const best = mine ? x.best : `…${x.best}`;
       return `${Sub} is ${x.costCp < 10 ? 'about as good as' : 'close to'} ${best}, but it leaves ${own} pawn on ${x.loose} with no pawn to guard it.`;
