@@ -692,6 +692,168 @@ export function bishopBoxed(fenBefore: string, san: string, student: Color): Bis
   return null;
 }
 
+/** A queen's line shut by its own minor piece (358seoKegqA #15, #26): the
+ *  first piece on a queen line is its own knight or bishop, and the next
+ *  piece past it, on a central square, is one nothing guards: an enemy unit
+ *  the queen would hit, or an own unit the queen would guard. */
+export interface QueenLineShutRead {
+  side: Color;
+  queen: Square;
+  blocker: Square;
+  blockerPiece: 'n' | 'b';
+  target: Square;
+  targetPiece: PieceSymbol;
+  /** The unit past the blocker is the queen's own side's (it would guard it). */
+  ownTarget: boolean;
+  /** 'file' | 'rank' | 'diagonal' — the line the blocker shuts. */
+  line: 'file' | 'rank' | 'diagonal';
+}
+
+const CENTRE_ZONE = new Set(['c3', 'd3', 'e3', 'f3', 'c4', 'd4', 'e4', 'f4', 'c5', 'd5', 'e5', 'f5', 'c6', 'd6', 'e6', 'f6']);
+
+export function queenLineShut(fenBefore: string, san: string): QueenLineShutRead[] {
+  const p = played(fenBefore, san);
+  if (!p || p.after.isCheck()) return [];
+  const out: QueenLineShutRead[] = [];
+  for (const q of cells(p.after)) {
+    if (q.type !== 'q') continue;
+    const side = q.color;
+    for (const [df, dr] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+      let f = fileOf(q.square) + df; let r = rankOf(q.square) + dr;
+      let blocker: { square: Square; type: PieceSymbol; color: Color } | null = null;
+      let target: { square: Square; type: PieceSymbol; color: Color } | null = null;
+      for (let s = sq(f, r); s; f += df, r += dr, s = sq(f, r)) {
+        const x = p.after.get(s);
+        if (!x) continue;
+        if (!blocker) { blocker = { square: s, type: x.type, color: x.color }; continue; }
+        target = { square: s, type: x.type, color: x.color };
+        break;
+      }
+      if (!blocker || !target) continue;
+      if (blocker.color !== side || (blocker.type !== 'n' && blocker.type !== 'b')) continue;
+      if (target.type === 'k' || target.type === 'q' || !CENTRE_ZONE.has(target.square)) continue;
+      // Mid-exchange: the unit just captured there, a take-back is the story.
+      if (p.m.captured && p.m.to === target.square) continue;
+      // Loose: nothing of its own side guards it, so the queen's reach matters.
+      if (p.after.attackers(target.square, target.color).length > 0) continue;
+      out.push({ side, queen: q.square, blocker: blocker.square, blockerPiece: blocker.type as 'n' | 'b', target: target.square, targetPiece: target.type,
+        ownTarget: target.color === side, line: df === 0 ? 'file' : dr === 0 ? 'rank' : 'diagonal' });
+    }
+  }
+  return out;
+}
+
+/** A move that takes the mover's guard off a pawn next to its own king,
+ *  leaving the king its only guard, while an enemy long piece aims at it
+ *  through one of the mover's own pieces (358seoKegqA #103: Re1 and the pawn on f2). */
+export interface GuardPulledRead {
+  side: Color;
+  piece: PieceSymbol;
+  from: Square;
+  unit: Square;
+  unitPiece: PieceSymbol;
+  king: Square;
+  /** The enemy long piece lined up on the unit, and the one piece between. */
+  aim: { square: Square; piece: PieceSymbol; through: Square; throughPiece: PieceSymbol; throughOwn: boolean };
+}
+
+export function guardPulled(fenBefore: string, san: string): GuardPulledRead | null {
+  const p = played(fenBefore, san);
+  if (!p || p.m.piece === 'k' || p.m.piece === 'p' || p.m.captured || p.m.flags.includes('k') || p.m.flags.includes('q')) return null;
+  const side = p.m.color; const them = other(side);
+  const king = kingOf(p.after, side);
+  if (!king) return null;
+  for (const c of cells(p.before)) {
+    if (c.color !== side || c.type !== 'p') continue;
+    if (Math.max(Math.abs(fileOf(c.square) - fileOf(king)), Math.abs(rankOf(c.square) - rankOf(king))) !== 1) continue;
+    if (!p.before.attackers(c.square, side).includes(p.m.from as Square)) continue;
+    const guards = p.after.attackers(c.square, side);
+    if (guards.length !== 1 || guards[0] !== king) continue;
+    // An enemy rook, bishop or queen lined up on it through exactly one piece.
+    for (const [df, dr] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+      let f = fileOf(c.square) + df; let r = rankOf(c.square) + dr;
+      const seen: Array<{ square: Square; type: PieceSymbol; color: Color }> = [];
+      for (let s = sq(f, r); s && seen.length < 2; f += df, r += dr, s = sq(f, r)) {
+        const x = p.after.get(s);
+        if (x) seen.push({ square: s, type: x.type, color: x.color });
+      }
+      if (seen.length !== 2) continue;
+      const [mid, far] = seen;
+      const diag = df !== 0 && dr !== 0;
+      if (far.color !== them || !(far.type === 'q' || (diag ? far.type === 'b' : far.type === 'r'))) continue;
+      // Through one of the mover's own pieces, which may yet step aside.
+      if (mid.type === 'k' || mid.type === 'p' || mid.color !== side) continue;
+      return { side, piece: p.m.piece, from: p.m.from as Square, unit: c.square, unitPiece: c.type, king,
+        aim: { square: far.square, piece: far.type, through: mid.square, throughPiece: mid.type, throughOwn: mid.color === side } };
+    }
+  }
+  return null;
+}
+
+/** A check given and taken back (358seoKegqA #24, #25): within the last six
+ *  plies a piece gave check, the other side blocked it with a piece, and the
+ *  checking piece then stepped back without a capture. The block is what the
+ *  trip leaves on the board, while the blocker still stands there. */
+export interface CheckTripRead {
+  side: Color;
+  piece: PieceSymbol;
+  from: Square;
+  check: Square;
+  back: Square;
+  blocker: Square;
+  blockerPiece: PieceSymbol;
+}
+
+export function checkTrip(history: readonly string[], fenBefore: string, san: string): CheckTripRead | null {
+  const p = played(fenBefore, san);
+  if (!p) return null;
+  const game = replay(history, fenBefore) ?? (history.length > 0 ? replay(history.slice(0, -1), fenBefore) : null);
+  if (!game) return null;
+  const moves = [...game.history({ verbose: true }), p.m].slice(-6);
+  for (let k = 0; k + 2 < moves.length; k += 1) {
+    const a = moves[k]; const b = moves[k + 1];
+    if (!a.san.includes('+') || a.piece === 'p' || a.piece === 'k' || a.captured) continue;
+    if (b.captured || b.piece === 'k' || b.color === a.color) continue;
+    // The block stands on the line between the checker and the king.
+    const king = kingOf(new Chess(b.before), b.color);
+    if (!king) continue;
+    const df = Math.sign(fileOf(king) - fileOf(a.to)); const dr = Math.sign(rankOf(king) - rankOf(a.to));
+    let between = false;
+    for (let f = fileOf(a.to) + df, r = rankOf(a.to) + dr, s = sq(f, r); s && s !== king; f += df, r += dr, s = sq(f, r)) if (s === b.to) between = true;
+    if (!between) continue;
+    // The same piece steps back next, with no capture.
+    const c = moves.slice(k + 2).find((m) => m.color === a.color);
+    if (!c || c.from !== a.to || c.captured || relRank(c.to, a.color) >= relRank(a.to, a.color)) continue;
+    // Both still stand where the trip left them.
+    const blockNow = p.after.get(b.to as Square); const backNow = p.after.get(c.to as Square);
+    if (!blockNow || blockNow.color !== b.color || blockNow.type !== b.piece) continue;
+    if (!backNow || backNow.color !== a.color || backNow.type !== a.piece) continue;
+    return { side: a.color, piece: a.piece, from: a.from as Square, check: a.to as Square, back: c.to as Square, blocker: b.to as Square, blockerPiece: b.piece };
+  }
+  return null;
+}
+
+/** A pawn capture that trades away the mover's last centre pawn (358seoKegqA
+ *  #47): the mover's d- or e-pawn takes, the engine's best reply takes back on
+ *  that square, and after it the mover has no pawn on the d- or e-file.
+ *  `theyKeep`: the other side still has one there. */
+export interface CentreGivenUpRead { side: Color; capture: string; recapture: string; pawn: Square; theyKeep: Square[] }
+
+export function centreGivenUp(fenBefore: string, san: string, best: AnalysisLine | undefined): CentreGivenUpRead | null {
+  const p = played(fenBefore, san);
+  if (!p || p.m.piece !== 'p' || !p.m.captured || !'de'.includes(p.m.from[0])) return null;
+  const reply = best?.moves?.[0];
+  if (!reply || reply.slice(2, 4) !== p.m.to) return null;
+  const after = new Chess(p.after.fen());
+  let r;
+  try { r = after.move({ from: reply.slice(0, 2), to: reply.slice(2, 4), promotion: reply[4] }); } catch { return null; }
+  if (!r || !r.captured) return null;
+  const side = p.m.color;
+  const centre = (c: Color): Square[] => cells(after).filter((x) => x.color === c && x.type === 'p' && 'de'.includes(x.square[0])).map((x) => x.square).sort();
+  if (centre(side).length > 0) return null;
+  return { side, capture: p.m.san, recapture: r.san, pawn: p.m.from as Square, theyKeep: centre(other(side)) };
+}
+
 export interface BoardJudgements {
   lag: DevelopmentLagRead | null;
   wingHome: WingAtHomeRead | null;
@@ -710,6 +872,10 @@ export interface BoardJudgements {
   noVeto: FianchettoNoVetoRead | null;
   boxed: BishopBoxedRead | null;
   ruined: RuinedStructureRead | null;
+  queenShut: QueenLineShutRead[];
+  guardPulled: GuardPulledRead | null;
+  checkTrip: CheckTripRead | null;
+  centreGivenUp: CentreGivenUpRead | null;
 }
 
 export function boardJudgements(fenBefore: string, san: string, history: readonly string[], after: readonly AnalysisLine[] | null, passAfter: readonly AnalysisLine[] | null, student?: Color): BoardJudgements {
@@ -734,5 +900,9 @@ export function boardJudgements(fenBefore: string, san: string, history: readonl
     noVeto: fianchettoNoVeto(fenBefore, san, a[0]),
     boxed: student ? bishopBoxed(fenBefore, san, student) : null,
     ruined: ruinedStructure(fenBefore, san),
+    queenShut: queenLineShut(fenBefore, san),
+    guardPulled: guardPulled(fenBefore, san),
+    checkTrip: checkTrip(history, fenBefore, san),
+    centreGivenUp: centreGivenUp(fenBefore, san, a[0]),
   };
 }

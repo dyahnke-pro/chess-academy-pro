@@ -4300,6 +4300,10 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const mine = t.mover === student;
       return `${t.name} takes ${mine ? 'your' : 'their'} pawn off ${c.from}, the square it hits ${tryUnit(c.target, student)} from: the pawn has to stay there to take the ${TRY_PIECE[c.target.piece]}. The engine's line is ${t.bestName} first, and then ${c.take}.`;
     }
+    case 'outpost-rival-gone': { const own = c.bishop.color === student ? 'your' : 'their'; const pawns = c.bishop.color === student ? 'yours' : 'theirs';
+      return `${t.name} takes ${tryUnit(c.bishop, student)}, ${own} last ${c.dark ? 'dark' : 'light'}-squared bishop: no bishop of ${pawns} is left to contest ${c.square}, the outpost for ${tryUnit(c.knight, student)}, which no pawn of ${pawns} can ever hit.`; }
+    case 'outpost-guard-on': return `${t.name} brings ${tryUnit(c.piece, student)} to cover ${c.square} too, the outpost for ${tryUnit(c.knight, student)}: no pawn of ${c.piece.color === student ? 'theirs' : 'yours'} can ever hit that square.`;
+    case 'outpost-watch-off': return `If ${t.name}, ${tryUnit(c.piece, student)} no longer covers ${c.square}, the outpost for ${tryUnit(c.knight, student)}: no pawn of ${c.piece.color === student ? 'yours' : 'theirs'} can ever hit that square.`;
     case 'leaves-guard': {
       const whose = t.mover === student ? 'your' : 'their';
       const cover = c.cover ? `, and ${c.cover} has to cover it` : '';
@@ -4635,6 +4639,43 @@ export function renderBishopBoxed(d: { mine: boolean; bishop: string; blockers: 
     ], stemKeyOf(`${key}|boxed:${d.bishop}`));
   }
   return `${sqOwnerCap(d.mine)} bishop on ${d.bishop} is blocked: ${sqOwner(d.mine)} own ${pieceAt(d.blockers, d.blockerTypes)} stand on its diagonals, so it has no square to go to.`;
+}
+
+/** A queen line its own minor piece shuts (358seoKegqA #15, #26). `mine`:
+ *  the queen is the student's. */
+export function renderQueenLineShut(d: { mine: boolean; queen: string; blocker: string; blockerPiece: string; target: string; targetPiece: string; ownTarget: boolean; line: 'file' | 'rank' | 'diagonal' }): string {
+  const lineWords = d.line === 'file' ? `the ${d.queen[0]}-file` : d.line === 'rank' ? `the ${d.queen[1]}th rank`.replace(/^the 1th/, 'the 1st').replace(/^the 2th/, 'the 2nd').replace(/^the 3th/, 'the 3rd') : 'the diagonal';
+  const unit = `${sqOwner(d.ownTarget ? d.mine : !d.mine)} ${PIECE_WORD[d.targetPiece] ?? 'piece'} on ${d.target}`;
+  const reach = d.ownTarget
+    ? `the queen does not guard ${unit}, and nothing else does`
+    : `the queen does not hit ${unit}, which nothing guards`;
+  return `${sqOwnerCap(d.mine)} ${PIECE_WORD[d.blockerPiece] ?? 'piece'} on ${d.blocker} stands in front of ${sqOwner(d.mine)} queen on ${d.queen} and shuts ${lineWords}, so ${reach}.`;
+}
+
+/** A move that takes the last guard but the king off a unit beside the king,
+ *  with an enemy long piece lined up on it (358seoKegqA #103). `mine`: the
+ *  mover is the student. `subject`: the move, as the surface names it. */
+export function renderGuardPulled(d: { mine: boolean; piece: string; unit: string; unitPiece: string; aim: { square: string; piece: string; through: string; throughPiece: string; throughOwn: boolean } }, subject: string): string {
+  const own = sqOwner(d.mine); const foe = sqOwner(!d.mine);
+  const through = `${d.aim.throughOwn ? own : foe} ${PIECE_WORD[d.aim.throughPiece] ?? 'piece'} on ${d.aim.through}`;
+  return `${subject} takes ${own} ${PIECE_WORD[d.piece] ?? 'piece'} off the guard of ${own} ${PIECE_WORD[d.unitPiece] ?? 'piece'} on ${d.unit}: only ${own} king guards it now, and ${foe} ${PIECE_WORD[d.aim.piece] ?? 'piece'} on ${d.aim.square} is lined up on it behind ${through}.`;
+}
+
+/** A check given and taken back (358seoKegqA #24, #25). `mine`: the checking
+ *  side is the student's. */
+export function renderCheckTrip(d: { mine: boolean; piece: string; check: string; back: string; blocker: string; blockerPiece: string }): string {
+  const who = sqOwner(d.mine); const foe = sqOwner(!d.mine);
+  return `${who === 'your' ? 'Your' : 'Their'} ${PIECE_WORD[d.piece] ?? 'piece'} went to ${d.check} with check and then back to ${d.back}. What the trip leaves behind is ${foe} ${PIECE_WORD[d.blockerPiece] ?? 'piece'} on ${d.blocker}, the piece that blocked the check.`;
+}
+
+/** A pawn capture that trades away the mover's last centre pawn (358seoKegqA
+ *  #47). `mine`: the mover is the student. `subject`: the move as named. */
+export function renderCentreGivenUp(d: { mine: boolean; recapture: string; pawn: string; theyKeep: readonly string[] }, subject: string): string {
+  const reply = d.mine ? `…${d.recapture}` : d.recapture;
+  const rest = d.theyKeep.length
+    ? `${d.mine ? 'they keep' : 'you keep'} ${d.theyKeep.length === 1 ? `one there, on ${d.theyKeep[0]}` : `${countWord(d.theyKeep.length)} there, on ${andList([...d.theyKeep])}`}`
+    : `${d.mine ? 'they have' : 'you have'} none there either`;
+  return `${subject} gives up ${sqOwner(d.mine)} last centre pawn: after ${reply}, ${d.mine ? 'you have' : 'they have'} no pawn left on the d- or e-file, and ${rest}.`;
 }
 
 /** A fianchetto prepared against a guarded pawn on the long diagonal

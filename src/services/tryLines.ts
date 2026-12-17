@@ -335,6 +335,20 @@ export type TryClaim =
    *  `left`, a piece of the mover's; after the reply (`reply`, a quiet move) the exchange on `left`'s square wins
    *  it (the exchange or more), which it did not before the reply and would not with the guard still there. `cover`: the line's next move
    *  when it adds a guard to `left`. */
+  /** THE WATCH ON AN OUTPOST GIVEN UP (358seoKegqA #110): the try is a quiet piece move off a square from
+   *  which `piece` covered `square`; from its new square it no longer does, and `square` is an outpost for
+   *  `knight`, a knight of theirs one jump away: in the mover's half past the centre line for them, no pawn
+   *  of the mover's can ever hit it, and the knight lands there safely. */
+  | { kind: 'outpost-watch-off'; piece: TryUnit; square: Square; knight: TryUnit }
+  /** THE OUTPOST GETS ONE MORE GUARD (358seoKegqA #85): the try is a quiet piece move that brings `piece` to
+   *  cover `square`, which it did not before; `square` is an outpost for `knight`, the mover's knight one jump
+   *  away (past the mover's centre line, no pawn of the other side can ever hit it), another unit of the
+   *  mover's covers it already, and a piece of the other side contests it. */
+  | { kind: 'outpost-guard-on'; piece: TryUnit; square: Square; knight: TryUnit }
+  /** THE OUTPOST LOSES ITS LAST RIVAL BISHOP (358seoKegqA #74): the try takes `bishop`, the other side's last
+   *  bishop of the colour of `square`, an outpost for `knight` (the mover's knight one jump away, past the
+   *  mover's centre line, no pawn of the other side can ever hit it, a pawn of the mover's backs it). */
+  | { kind: 'outpost-rival-gone'; bishop: TryUnit; square: Square; knight: TryUnit; dark: boolean }
   | { kind: 'leaves-guard'; left: TryUnit; from: Square; reply: string; cover: string | null;
     /** the line's next move adds a guard to `left`, yet the exchange on its square still wins `gain` (pawns' worth) */
     still?: { move: string; gain: number } }
@@ -2196,6 +2210,9 @@ function squaresOf(c: TryClaim): string[] {
     case 'discovery-dodged': return [c.front.square, c.back.square, c.king, c.to];
     case 'check-connects': return [...c.rooks];
     case 'knight-jobs': return [c.guards.square, c.other, c.to, c.pawn.square];
+    case 'outpost-watch-off': return [c.piece.square, c.square, c.knight.square];
+    case 'outpost-guard-on': return [c.piece.square, c.square, c.knight.square];
+    case 'outpost-rival-gone': return [c.bishop.square, c.square, c.knight.square];
     case 'leaves-guard': return [c.left.square, c.from];
     case 'drops-hit': return [c.target.square, c.from];
     case 'forced-give': return [c.forker.square, c.forked[0].square, c.forked[1].square];
@@ -2524,7 +2541,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), outpostWatchOffRead(w), outpostGuardOnRead(w), outpostRivalGoneRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     // MATERIAL THE ENGINE DOES NOT BEAR OUT IS NOT WON (mirror 1671V8LrEwk #70/#71, ply 14): two pawns' worth or
@@ -2774,6 +2791,80 @@ function leavesGuardRead(w: LineWalk): { claim: TryClaim; at: number } | null {
     const left3 = c && c.color === mover && !c.captured ? see(w.boards[3], u.square) : null;
     const still = c && !cover && left3 !== null && left3 >= 2 && w.boards[3].attackers(u.square, mover).includes(c.to) && !b2.attackers(u.square, mover).includes(c.from) ? { move: dotted(c.san, c.color), gain: left3 } : undefined;
     return { claim: { kind: 'leaves-guard', left: u, from: t.from, reply: dotted(r.san, r.color), cover, ...(still ? { still } : {}) }, at: cover || still ? 2 : 1 };
+  }
+  return null;
+}
+
+/** `outpost-watch-off`: see the claim. */
+function outpostWatchOffRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0];
+  if (!t || t.piece === 'p' || t.piece === 'k' || t.captured || t.san.includes('+')) return null;
+  const mover = t.color; const them = other(mover);
+  const b0 = w.boards[0]; const b1 = w.boards[1];
+  if (!b0 || !b1) return null;
+  const was = asTurn(b0, them); const now = asTurn(b1, them);
+  if (!was || !now) return null;
+  for (const x of now.moves({ verbose: true })) {
+    if (x.piece !== 'n' || x.captured) continue;
+    const sq = x.to as Square;
+    // covered by the piece before the try, not after
+    if (!b0.attackers(sq, mover).includes(t.from as Square) || b1.attackers(sq, mover).includes(t.to as Square)) continue;
+    // an outpost for them: in the mover's half, no pawn of the mover's can ever hit it
+    const rel = them === 'w' ? Number(sq[1]) : 9 - Number(sq[1]);
+    if (rel < 4 || rel > 6 || !noPawnCanChallenge(b1, sq, them)) continue;
+    // the knight lands there safely after the try
+    const land = asTurn(b1, them);
+    if (!land || !play(land, `${x.from}${x.to}`) || legalSeeGainFor(land.fen(), sq, mover) > 0) continue;
+    return { claim: { kind: 'outpost-watch-off', piece: { piece: t.piece, square: t.from as Square, color: mover }, square: sq, knight: { piece: 'n', square: x.from as Square, color: them } }, at: 0 };
+  }
+  return null;
+}
+
+/** `outpost-rival-gone`: see the claim. */
+function outpostRivalGoneRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0];
+  if (!t || t.captured !== 'b') return null;
+  const mover = t.color; const them = other(mover);
+  const b1 = w.boards[1];
+  if (!b1) return null;
+  const dark = (sq: string): boolean => (sq.charCodeAt(0) - 97 + Number(sq[1])) % 2 === 1;
+  const colour = dark(t.to);
+  // their last bishop of that colour
+  if (units(b1, them).some((u) => u.piece === 'b' && dark(u.square) === colour)) return null;
+  const mine = asTurn(b1, mover);
+  if (!mine) return null;
+  for (const x of mine.moves({ verbose: true })) {
+    if (x.piece !== 'n' || x.captured || dark(x.to) !== colour) continue;
+    const sq = x.to as Square;
+    const rel = mover === 'w' ? Number(sq[1]) : 9 - Number(sq[1]);
+    if (rel < 4 || rel > 6 || !noPawnCanChallenge(b1, sq, mover)) continue;
+    // an outpost by the book: a pawn of the mover's backs the square
+    if (!b1.attackers(sq, mover).some((a) => b1.get(a)?.type === 'p')) continue;
+    return { claim: { kind: 'outpost-rival-gone', bishop: { piece: 'b', square: t.to as Square, color: them }, square: sq, knight: { piece: 'n', square: x.from as Square, color: mover }, dark: colour }, at: 0 };
+  }
+  return null;
+}
+
+/** `outpost-guard-on`: see the claim. */
+function outpostGuardOnRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0];
+  if (!t || t.piece === 'p' || t.piece === 'k' || t.captured || t.san.includes('+')) return null;
+  const mover = t.color; const them = other(mover);
+  const b0 = w.boards[0]; const b1 = w.boards[1];
+  if (!b0 || !b1) return null;
+  const mine = asTurn(b1, mover);
+  if (!mine) return null;
+  for (const x of mine.moves({ verbose: true })) {
+    if (x.piece !== 'n' || x.captured) continue;
+    const sq = x.to as Square;
+    if (!b1.attackers(sq, mover).includes(t.to as Square) || b0.attackers(sq, mover).includes(t.from as Square)) continue;
+    const rel = mover === 'w' ? Number(sq[1]) : 9 - Number(sq[1]);
+    if (rel < 4 || rel > 6 || !noPawnCanChallenge(b1, sq, mover)) continue;
+    // one more guard: another unit covers it already, and the other side contests it
+    if (b1.attackers(sq, mover).filter((a) => a !== t.to && a !== x.from).length === 0 || b1.attackers(sq, them).length === 0) continue;
+    const land = asTurn(b1, mover);
+    if (!land || !play(land, `${x.from}${x.to}`) || legalSeeGainFor(land.fen(), sq, them) > 0) continue;
+    return { claim: { kind: 'outpost-guard-on', piece: { piece: t.piece, square: t.from as Square, color: mover }, square: sq, knight: { piece: 'n', square: x.from as Square, color: mover } }, at: 0 };
   }
   return null;
 }
