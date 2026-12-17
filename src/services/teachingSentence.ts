@@ -5864,6 +5864,14 @@ export function renderEntryGuard(v: { mine: boolean; guard: string; guardSq: str
     ], stemKeyOf(`entry-guard|${v.guardSq}|${v.to}|theirs`));
 }
 
+/** THE PIECE TIED TO A BLOCK (`lineBlocker`, mirror PmStO-m1Eu4 #53).
+ *  `mine`: the slider looking through is the student's. */
+export function renderLineBlocker(v: { mine: boolean; blocker: string; blockerSq: string; slider: string; sliderSq: string; target: string; targetSq: string }): string {
+  return v.mine
+    ? `Their ${v.blocker} on ${v.blockerSq} is tied there: it stands between your ${v.slider} on ${v.sliderSq} and their ${v.target} on ${v.targetSq}, which can be won once it moves.`
+    : `Your ${v.blocker} on ${v.blockerSq} is tied there: it stands between their ${v.slider} on ${v.sliderSq} and your ${v.target} on ${v.targetSq}, which they can win once it moves.`;
+}
+
 /** THE GUARD THAT HOLDS A KING OFF (`kingHeldOff`). `mine`: the piece held is
  *  the student's. */
 export function renderKingHeldOff(v: { mine: boolean; unit: string; unitSq: string; guard: string; guardSq: string; king: string }): string {

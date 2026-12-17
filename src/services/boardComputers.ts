@@ -225,6 +225,7 @@ import { mutualTie } from './mutualTie';
 import { pushStopped } from './pushStopped';
 import { keepQueens, kingTakesBack } from './keepQueens';
 import { entryGuard } from './entryGuard';
+import { lineBlocker } from './lineBlocker';
 import { keepTheBishop } from './keepTheBishop';
 import { knightVsKnight } from './knightVsKnight';
 import { complexMoot } from './complexMoot';
@@ -235,7 +236,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKingHeldOff, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderLineBlocker, renderKingHeldOff, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures, guardOnPaper } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderSituationLesson } from './teachingSentence';
@@ -4071,6 +4072,18 @@ export const BOARD_COMPUTERS = {
         const key = `king-held-off:${k.unit.square}:${k.guard.square}`;
         out.push(fact({ key, claims: [key, `one-guard:${k.unit.square}`], text, proof: squaresProof(text, [k.unit.square, k.guard.square, k.king]) ?? NO_PROOF.description,
           squares: [k.unit.square, k.guard.square, k.king], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      // The piece tied to a block (mirror PmStO-m1Eu4 #53): both seats.
+      for (const side of [student, student === 'w' ? 'b' : 'w'] as Color[]) {
+        const lb = lineBlocker(fen, side);
+        if (!lb || seen.has(lb.target.square)) continue;
+        seen.add(lb.target.square);
+        const mine = side === student;
+        const text = renderLineBlocker({ mine, blocker: PIECE_NAMES[lb.blocker.piece], blockerSq: lb.blocker.square, slider: PIECE_NAMES[lb.slider.piece], sliderSq: lb.slider.square, target: PIECE_NAMES[lb.target.piece], targetSq: lb.target.square });
+        const key = `line-blocker:${lb.blocker.square}:${lb.target.square}`;
+        out.push(fact({ key, claims: [key], text, proof: squaresProof(text, [lb.blocker.square, lb.slider.square, lb.target.square]) ?? NO_PROOF.description,
+          squares: [lb.slider.square, lb.blocker.square, lb.target.square], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
       // The guard of an entry square (his "if the knight moves away, Rg4
