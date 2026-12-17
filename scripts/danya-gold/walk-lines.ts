@@ -1,5 +1,6 @@
 // The Review computers on boards INSIDE his lines (the board after the line's last move), cheaply:
 // no all-move try reads. usage: DANYA_FACTS_DIR=<bench> DANYA_RAW_FIRING=1 DANYA_NO_TRIES=1 tsx walk-lines.ts <jobs.json> <out.jsonl> <seat> <part k/n>
+import './second-reads-load';
 import { readFileSync, appendFileSync, existsSync, writeFileSync } from 'node:fs';
 import { factsOn } from '../../src/test/danyaFactsOn';
 import type { ThoughtFact } from '../../src/services/thoughtComposer';

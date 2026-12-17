@@ -28,6 +28,7 @@ import { weighedPicks, pawnLooseReason } from './whyNotMove';
 import { namedMovePrice } from './namedMovePrice';
 import type { CandidateWhy } from './coachFact';
 import type { WeighRead } from './weighedMoves';
+import { secondReadsOf, type SecondRead } from './secondReads';
 import { planIdeas, planIdeaSquares, type PlanIdea } from './planIdeas';
 import { openingAtPosition } from './openingPositions';
 import { isOnHomeSquare } from './development';
@@ -199,6 +200,10 @@ export type TryClaim =
   /** The engine's word on the try beside its best, and who stands better
    *  after it (White's seat, cp). */
   | { kind: 'verdict'; band: 'best' | 'close' | 'playable' | 'viable' | 'decides' | 'worse' | 'bad'; cp: number | null; mate: number | null; reply?: string;
+    /** The engine's best is a forced mate for the mover (mate in N): a try that misses it is priced by
+     *  what it keeps, never as "loses by force" (mirror PmStO-m1Eu4, line after …Bxd6: Rxd6 misses Qg5's
+     *  mate in 7 and stays clearly better). Absent otherwise. */
+    bestMate?: number;
     /** On the engine's best: another move sits within `TRY_EQUAL_CP` of it on
      *  the same read, so "the engine's own choice" would outrun the read
      *  (mirror 6si #3: Qxd4 −9 beside Nxd4 −13 at depth 12; Nbd2 leads at 18).
@@ -2982,7 +2987,10 @@ export function compareReads(fen: string, played: string | null, ranked: readonl
   return out;
 }
 
-export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null; rating: number; played: string | null }): TryLine[] {
+export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null; rating: number; played: string | null;
+  /** Reads of this board made apart from `reads` (Review's root search beside its weighing fan, the cost read):
+   *  a try's PRICE is said only where one agrees (`priceHolds`). */
+  confirm?: readonly SecondRead[] | null }): TryLine[] {
   const b = boardOf(args.fen);
   if (!b || !args.reads || args.reads.length < 2) return [];
   const mover = b.turn();
@@ -3036,7 +3044,87 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
   const out: TryLine[] = [];
   const lossTries: Array<{ name: string; uci: string; lost: TryUnit; line: readonly string[] }> = [];
   const threatReplies: Array<{ try: string; reply: string }> = [];
+  // A TRY'S PRICE NEEDS A SECOND READ (David 2026-12-17; mirror PmStO-m1Eu4
+  // F19–F22, #325/#326/#383, #177–#184, #139): the engine's word on a move
+  // nobody played — its band ("about as good as", "a viable alternative",
+  // "the engine's own choice", "a real mistake … loses by force"), the gap to
+  // the next best, "the engine cannot tell them apart" — is said only when a
+  // read of the board made apart from this one holds the moves it compares
+  // and gives the same words. No such read, or one that disagrees: the price
+  // is not said (the try's own board facts still are).
+  const sig = (l: WeighRead): string => `${l.moves[0]}|${l.mate === null ? Math.round(l.evaluation) : `m${l.mate}`}`;
+  const firstSigs = new Set((args.reads ?? []).map(sig));
+  // a read whose every line is a line of the first read is that read again, not a second one
+  const seconds: readonly SecondRead[] = [...(args.confirm ?? []), ...secondReadsOf(args.fen)].filter((s) => s.lines !== args.reads && s.lines.length > 0 && !s.lines.every((l) => firstSigs.has(sig(l))));
+  const ucisOfSan = (san: string): string | null => { const x = [...legal.values()].find((mv) => mv.san === san.replace(/^…/, '')); return x ? uciOf(x) : null; };
+  const readIn = (s: SecondRead, u: string): WeighRead | undefined => s.lines.find((l) => l.moves[0] === u);
+  const topIn = (s: SecondRead): WeighRead => [...s.lines].sort((x, y) => seatCp(y, mover) - seatCp(x, mover))[0];
+  const sameMate = (a: WeighRead, b: WeighRead): boolean => (a.mate === null) === (b.mate === null) && (a.mate === null || Math.sign(a.mate) === Math.sign(b.mate!));
+  const gapWord = (cp: number): string => (cp < 40 ? 'little' : cp < 75 ? 'half' : cp < 150 ? 'pawn' : `n${Math.round(cp / 100)}`);
+  const badWord = (c: number): string => (c >= 900 ? 'force' : c >= 250 ? 'far' : c < 75 ? 'half' : c < 125 ? 'pawn' : c < 175 ? 'pawn-half' : 'two');
+  const standOf = (r: WeighRead): string => { const x = tryStandingOf(r.mate === null ? r.evaluation : null, r.mate, mover); return x ? `${x.band}:${x.ahead}` : ''; };
+  /** Every second read holding the moves agrees, and at least one holds them. */
+  const agreed = (needs: readonly string[], same: (s: SecondRead) => boolean): boolean => {
+    const holding = seconds.filter((s) => needs.every((u) => !!readIn(s, u)));
+    return holding.length > 0 && holding.every(same);
+  };
+  const priceHolds = (m: Move, claim: TryClaim, read: WeighRead): boolean => {
+    const u = uciOf(m);
+    if (claim.kind === 'verdict') {
+      const bu = best.moves[0];
+      const rival = claim.tiedWith ? ucisOfSan(claim.tiedWith) : null;
+      return agreed([u, bu, ...(rival ? [rival] : [])], (s) => {
+        const t2 = readIn(s, u)!; const b2 = readIn(s, bu)!; const top2 = topIn(s);
+        if (!sameMate(t2, read) || !sameMate(b2, best)) return false;
+        if (standOf(t2) !== standOf(read)) return false;
+        if (claim.band === 'best') {
+          if (seatCp(top2, mover) - seatCp(t2, mover) > (rival ? TRY_EQUAL_CP : 0)) return false;
+          return !rival || Math.abs(seatCp(t2, mover) - seatCp(readIn(s, rival)!, mover)) <= TRY_EQUAL_CP;
+        }
+        // "the engine prefers X" / "… than X": X is still the second read's top
+        if (seatCp(top2, mover) - seatCp(b2, mover) > TRY_EQUAL_CP) return false;
+        const cost2 = Math.max(0, Math.round(seatCp(b2, mover) - seatCp(t2, mover)));
+        const ts2 = tryStandingOf(t2.mate === null ? t2.evaluation : null, t2.mate, mover); const bs2 = tryStandingOf(b2.mate === null ? b2.evaluation : null, b2.mate, mover);
+        const decided2 = decidesAlike(seatCp(b2, mover), seatCp(t2, mover));
+        const same2 = decided2 || (!!ts2 && !!bs2 && ts2.ahead && bs2.ahead && ts2.band === bs2.band && ts2.band !== 'level');
+        if (verdictBand(cost2, false, same2, decided2) !== claim.band) return false;
+        const cost1 = Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
+        return claim.band !== 'bad' || badWord(cost1) === badWord(cost2);
+      });
+    }
+    if (claim.kind === 'best-alone') {
+      const nu = ucisOfSan(claim.next);
+      if (!nu) return false;
+      return agreed([u, nu], (s) => {
+        const t2 = readIn(s, u)!; const n2 = readIn(s, nu)!;
+        if (topIn(s).moves[0] !== u || t2.mate !== null || n2.mate !== null) return false;
+        return gapWord(Math.round(seatCp(t2, mover) - seatCp(n2, mover))) === gapWord(claim.gapCp);
+      });
+    }
+    if (claim.kind === 'compare' && claim.mode === 'equal') {
+      const us = claim.moves.map(ucisOfSan);
+      if (us.some((x) => !x)) return false;
+      return agreed(us as string[], (s) => {
+        const rs = (us as string[]).map((x) => readIn(s, x)!);
+        if (rs.some((r) => r.mate !== null)) return false;
+        const cps = rs.map((r) => seatCp(r, mover));
+        return Math.max(...cps) - Math.min(...cps) <= TRY_EQUAL_CP && seatCp(topIn(s), mover) - Math.max(...cps) <= TRY_EQUAL_CP;
+      });
+    }
+    if (claim.kind === 'other-capture-worse') {
+      const ou = ucisOfSan(claim.other);
+      if (!ou) return false;
+      return agreed([u, ou], (s) => {
+        const t2 = readIn(s, u)!; const o2 = readIn(s, ou)!;
+        if (t2.mate !== null || o2.mate !== null) return false;
+        const c2 = Math.round(seatCp(t2, mover) - seatCp(o2, mover));
+        return c2 >= 100 && gapWord(c2) === gapWord(claim.costCp);
+      });
+    }
+    return true;
+  };
   const push = (m: Move, claim: TryClaim, w: LineWalk | null, at: number, read: WeighRead): void => {
+    if (!priceHolds(m, claim, read)) return;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     const path = w ? sansTo(w, at) : [dotted(m.san, m.color)];
@@ -3154,7 +3242,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       const rival = isBest && band === 'best' && ranked.length >= 2 && best.mate === null && ranked[1].mate === null
         && !best.ownBoard && !ranked[1].ownBoard
         && seatCp(best, mover) - seatCp(ranked[1], mover) <= TRY_EQUAL_CP ? legal.get(ranked[1].moves[0]) ?? null : null;
-      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), tiedWith: rival ? dotted(rival.san, mover) : null, develops: !m.captured && (m.piece === 'n' || m.piece === 'b') && isOnHomeSquare(m.piece, m.color, m.from) ? { piece: m.piece, color: m.color, square: m.to } : null }, null, 0, read);
+      push(m, { kind: 'verdict', band, cp: read.mate === null ? read.evaluation : null, mate: read.mate, ...(rep ? { reply: rep } : {}), ...(!isBest && best.mate !== null && seatCp(best, mover) > 0 ? { bestMate: Math.abs(best.mate) } : {}), tiedWith: rival ? dotted(rival.san, mover) : null, develops: !m.captured && (m.piece === 'n' || m.piece === 'b') && isOnHomeSquare(m.piece, m.color, m.from) ? { piece: m.piece, color: m.color, square: m.to } : null }, null, 0, read);
       // A SOUND MOVE THAT ACCEPTS A WEAKNESS (6si_sctYAS0#110, "…f6 holds with exact play,
       // but e6 becomes a target"): the try's own target sentence carries its verdict.
       if (shift && shift.claim.kind === 'plan' && shift.claim.idea.kind === 'target-shift' && (band === 'best' || band === 'close' || band === 'playable' || band === 'viable')) shift.claim.idea.sound = true;

@@ -4198,6 +4198,13 @@ function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
       // The verdict carries its answer and its price (never a bare "the engine
       // prefers X"): what goes wrong in the line is said by the try's own facts.
       const c = t.costCp;
+      // MISSING A MATE IS NOT LOSING (mirror PmStO-m1Eu4: Rxd6 …Qc7 beside Qg5's mate in 7 leaves
+      // White clearly better): the price is the mate let go, and what the try still keeps.
+      if (t.claim.bestMate) {
+        const keeps = tryStanding(t.claim.cp, t.claim.mate, student);
+        const reply = t.claim.reply ? ` After ${t.claim.reply}` : '';
+        return `${t.name} is a real mistake: ${t.bestName} mates by force${t.claim.bestMate <= 7 ? ` in ${t.claim.bestMate}` : ''}, and ${t.name} lets it go.${reply ? `${reply}, the mate is gone${keeps ? ` ${keeps}` : ''}.` : ''}`;
+      }
       const price = c >= 900 ? `${t.name} loses by force` : c >= 250 ? `the engine rates ${t.name} far worse` : `the engine rates ${t.name} ${c < 75 ? 'about half a pawn' : c < 125 ? 'about a pawn' : c < 175 ? 'about a pawn and a half' : 'about two pawns'} worse`;
       const why = t.claim.reply ? ` The answer is ${t.claim.reply}, and ${price}.` : '';
       // WHERE THE MISTAKE LEAVES THE GAME (Danya v4 …c5 c4: "still miserable"):

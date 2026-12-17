@@ -7,6 +7,7 @@
 // The Danya bench (2026-10-30) found the lesson picking the wrong one of these
 // (1…h3: "it makes luft" where his note and two other computers said "it keeps
 // their bishop off g4") and stacking two that said one thing.
+import type { SecondRead } from './secondReads';
 import { ownBeforeOf } from './planIdeas';
 import { rawFiring } from './firingSwitch';
 import { linkFacts } from './factLinks';
@@ -800,6 +801,10 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // or, where it read none of its own, the fan before the move — every line
     // of it is a read of its first move. A lesson has no student's rating in
     // hand, so the eye is the cold-start one (`DEFAULT_STUDENT_RATING`).
+    // THE BOARD'S ROOT SEARCH IS A SECOND READ of the weighing fan (`secondReads`): a try's
+    // price is said only where it agrees. Where the fan IS the root read, there is no second.
+    const rootConfirm: readonly SecondRead[] | null = i.reads?.weigh && i.reads.before.length >= 2
+      ? [{ depth: 0, lines: i.reads.before.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves })) }] : null;
     const weighReads: readonly WeighRead[] | null = i.reads?.weigh
       ?? (i.reads && i.reads.before.length >= 2 ? i.reads.before.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null, ...(l.ownBoard ? { ownBoard: true } : {}) })) : null);
     for (const { f, weight } of !i.moveReads ? [] : weighedReads({ fenBefore: i.fenBefore, san: i.san, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, priorMove: i.theirLast,
@@ -828,7 +833,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         // The move played is read as a try of its own where it is an error
         // (half a pawn or more, `WHY_NOT_PLAYED_COST`): the line's tactic
         // against it is said (Builder C, r5, INCkZz #221 Nc3 …Bxf3 …Nxd4).
-        ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: (i.costCp ?? 0) >= WHY_NOT_PLAYED_COST ? withPlayedRead(weighReads, i.fenBefore, i.san, i.reads?.after[0] ?? null, true) : weighReads, played: i.san }),
+        ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: (i.costCp ?? 0) >= WHY_NOT_PLAYED_COST ? withPlayedRead(weighReads, i.fenBefore, i.san, i.reads?.after[0] ?? null, true) : weighReads, played: i.san, confirm: rootConfirm }),
         ...readBoardAll('tryLines', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 48 });
@@ -841,7 +846,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // ends in a mate its proof plays out (`mateProven`), and nothing else.
       const afterReads: readonly WeighRead[] | null = i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null, ...(l.ownBoard ? { ownBoard: true } : {}) })) : null;
       for (const f of [
-        ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san }),
+        ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san, confirm: rootConfirm }),
         ...readBoardAll('tryLines', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
       ]) {
         const tf = { ...f, namesStudentMove: false, source: 'weighed' as const, idea: 'choice' as IdeaKind, weight: 48 };

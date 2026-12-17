@@ -1,6 +1,7 @@
 // Probe every mapped idea that names a move nobody played (a try, or a move inside a line): what does
 // the try computer say when it looks at THAT move on THAT board? One process, cached to a file.
 // usage: DANYA_FACTS_DIR=<bench> DANYA_RAW_FIRING=1 tsx scripts/danya-gold/probe-map.ts <map.json> <out.jsonl> [seat]
+import './second-reads-load';
 import { readFileSync, existsSync, writeFileSync, appendFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { tryLines } from '../../src/services/tryLines';

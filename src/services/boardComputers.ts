@@ -18,6 +18,7 @@
 // call site — a claim with no caller fails.
 //
 // PURE: every computer here is pure; this module adds no chess of its own.
+import type { SecondRead } from './secondReads';
 import { ideaClaim, fileClaim, type IdeaKind } from './ideaKind';
 import { Chess, type Color, type Move, type Square } from 'chess.js';
 import { legalSeeGainFor, signedLegalSeeFor, seeSequence } from './positionReadingService';
@@ -888,7 +889,7 @@ export interface BoardContexts {
   /** WHAT A TRY LEADS TO (`tryLines`, the Danya gold about = "try"): each
    *  move a player weighs here, walked along the engine's own line, with what
    *  the try does and what its line leads to — relation `try`, "if …". */
-  tryLines: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null };
+  tryLines: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null; confirm?: readonly SecondRead[] | null };
   /** Two moves of the same worth and the board's difference between them. */
   alsoGood: { fenBefore: string; san: string; student: Color; rating: number; reads: readonly WeighRead[] | null };
   /** Which square for the piece: its other squares and what goes wrong there
@@ -4574,8 +4575,8 @@ export const BOARD_COMPUTERS = {
     // e5", "after Bg5, …Qb6 hits d4 and b2 — Qf2 holds both". Each fact is
     // read with chess.js on a board of the try's own engine line, its path
     // carried, and the sentence says it as "if …" / "after …".
-    read: ({ fen, student, rating, reads, played }, fact) => safe(() => {
-      const all = tryLines({ fen, reads, rating, played });
+    read: ({ fen, student, rating, reads, played, confirm }, fact) => safe(() => {
+      const all = tryLines({ fen, reads, rating, played, confirm });
       if (all.length === 0) return null;
       return all.map((t) => {
         const mine = t.mover === student;
