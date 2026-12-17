@@ -7,9 +7,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import { writeFileSync } from 'node:fs';
 vi.mock('./appAuditor', () => ({ logAppAudit: () => Promise.resolve() }));
-import { learnMistakeTurns, learnMistakeTurn, type TurnRead, type LearnMistakeInput } from './learnMistakeTurn';
+import { learnMistakeTurns, learnMistakeTurn, turnDecisionWhy, type TurnRead, type LearnMistakeInput } from './learnMistakeTurn';
 import { NEW_GAME_MEMORY } from './mistakeLesson';
-import { decisionWhy, whyWords } from './whyUnit';
+import { decisionWhy, whyWords, whyUnitState } from './whyUnit';
+import { NO_PROOF } from './proof';
+import { NAMES_NO_MOVE } from './studentMoveNaming';
+import { onLearnTurn, type LearnTurnRow, type WhyUnitState } from './coachDecisionEvents';
+import { decideTurn, type LaneFixture } from '../test/learnDoorFixtures';
 
 /** White's view, as the app's reads carry it. */
 const lines = (rows: string, sideToMove: 'w' | 'b'): TurnRead => {
@@ -30,8 +34,13 @@ const TWO_KNIGHTS = { fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK
 const turns = (b: typeof QG5, decision: boolean) => learnMistakeTurns({
   pending: null, pendingOnBoard: false,
   yours: { fenBefore: b.fen, playedSan: b.played, moverColor: b.fen.split(' ')[1] === 'w' ? 'white' : 'black', before: b.read, after: b.read, costCp: 0, bestSan: b.played, priorMove: null, theirReplySan: null, ply: 6 },
-  fenAfterReply: b.fen, student: b.fen.split(' ')[1] as 'w' | 'b', holdOf: () => undefined, memory: null, focusOwnsMove: false, habitNeed: {}, decision, rating: 1200,
+  fenAfterReply: b.fen, student: b.fen.split(' ')[1] as 'w' | 'b', holdOf: () => undefined, memory: null, focusOwnsMove: false, habitNeed: {},
+  decisionWhy: turnDecisionWhy({ decision, focusOwnsMove: false, fenBefore: b.fen, playedSan: b.played, before: b.read, rating: 1200 }),
 });
+const QUIET_FEN = 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
+const QUIET = lines(`26 e1g1 g8f6 f1e1 f6g4 d2d4 e5d4 c1g5 f7f6
+17 c2c3 g8f6 d2d3 d7d6 e1g1 e8g8 h2h3 a7a5
+15 b1c3 g8f6 d2d3 h7h6 e1g1 e8g8 h2h3 a7a6`, 'w');
 
 describe('the decision\'s why unit, on two real boards', () => {
   it('Nxg5 takes the queen the student could have walked past: the contrast is the move a 1200 weighs', () => {
@@ -39,7 +48,9 @@ describe('the decision\'s why unit, on two real boards', () => {
     const u = t.decisionWhy!.unit!;
     // Hand why: the queen on g5 stands free; the natural developing move lets it go.
     expect(u.cause).toMatchObject({ kind: 'material', direction: 'gain', piece: 'q', square: 'g5' });
-    expect(u.concept).toBe('motif:free-piece');
+    // Named by what was there to win (was 'motif:free-piece', "a free piece").
+    expect(u.concept).toBe('board:free-queen');
+    expect(t.yours).toContain('a free queen');
     expect(u.contrast.role).toBe('human');
     expect(u.contrast.san).not.toBe('Nxg5');
     expect(u.proof.sans).toEqual(['Nxg5']);
@@ -68,30 +79,58 @@ describe('the decision\'s why unit, on two real boards', () => {
     expect(t.yours ?? '').not.toMatch(/let a chance slip/);
   });
   it('a quiet opening board with no refuted alternative records its reason, never a number', () => {
-    const quiet = lines(`26 e1g1 g8f6 f1e1 f6g4 d2d4 e5d4 c1g5 f7f6
-17 c2c3 g8f6 d2d3 d7d6 e1g1 e8g8 h2h3 a7a5
-15 b1c3 g8f6 d2d3 h7h6 e1g1 e8g8 h2h3 a7a6`, 'w');
-    const r = decisionWhy({ fenBefore: 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', playedSan: 'O-O', lines: quiet.topLines!, rating: 1200 });
+    const r = decisionWhy({ fenBefore: QUIET_FEN, playedSan: 'O-O', lines: QUIET.topLines!, rating: 1200 });
     expect(r.unit).toBeNull();
     expect((r as { missing: string }).missing).toBe('no-cause');
   });
 });
 
-// THE PRINT — every turn's spoken lines before and after, the engine line under each why.
+// FIX C (2026-12-17): A DECISION TURN WITH NO UNIT MUST NOT GO SILENT. The door
+// held its own why lanes as 'why-unit' on every decision, so when the unit
+// recorded a reason (here no-cause) nobody said the move's why. The door now
+// holds them only when the unit was built, and the row records the unit.
+describe('a decision whose why unit is missing still says its why', () => {
+  const held: LaneFixture = { lane: 'heldMove', text: 'Your king gets off the e-file before their pieces arrive.', fen: QUIET_FEN, squares: [], namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, role: 'teach', ownMoveReason: true };
+  const decide = (whyUnit: WhyUnitState | null) => {
+    const rows: LearnTurnRow[] = [];
+    const off = onLearnTurn((r) => rows.push(r));
+    let spoke: string[] = [];
+    try { spoke = decideTurn([held], '', undefined, null, null, false, { kind: 'late', ply: 7, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: 'clear-best', whyUnit }).spoke; } finally { off(); }
+    return { spoke, row: rows.at(-1)! };
+  };
+  it('the quiet board: no unit (no-cause), so the door\'s own why speaks and the row says why', () => {
+    const r = turnDecisionWhy({ decision: true, focusOwnsMove: false, fenBefore: QUIET_FEN, playedSan: 'O-O', before: QUIET, rating: 1200 });
+    expect(whyUnitState(r)).toBe('no-cause');
+    const { spoke, row } = decide(whyUnitState(r));
+    expect(spoke).toContain('heldMove');
+    expect(row.whyUnit).toBe('no-cause');
+    expect(row.slots?.why).toBe('filled:heldMove');
+  });
+  it('a built unit still owns the why: the door holds its own', () => {
+    const { spoke, row } = decide('built');
+    expect(spoke).not.toContain('heldMove');
+    expect(row.heldWhy.heldMove).toBe('why-unit');
+    expect(row.whyUnit).toBe('built');
+  });
+});
+
+// THE PRINT — every turn's spoken lines before this fix (fix C step 2's print)
+// and after it, the engine line under each why.
 it('prints the whys for reading', () => {
   if (!process.env.WHY_PRINT) return;
-  const out: string[] = ['# Fix C — the why unit, printed for reading (before → after, engine line under each why)', ''];
+  const out: string[] = ['# Fix C — the why unit, printed for reading (before → after, engine line under each why)', '',
+    'BEFORE = fix C step 2 (79de3893). AFTER = a decision with no unit speaks the door\'s own why; the contrast adds new information or is not said; concepts named by the piece.', ''];
   const read = (e: number, ls: string[][]): TurnRead => ({ isMate: false, mateIn: null, evaluation: e, topLines: ls.map((moves) => ({ evaluation: e, mate: null, moves })) });
   const base = { theirReplySan: null, studentReplySan: null, holdOf: () => undefined, memory: NEW_GAME_MEMORY, seatLed: false, habitNeed: {} } as const;
   const corr: Array<[string, LearnMistakeInput, string]> = [
     ['…Re4 (video 3)', { ...base, seat: 'you', fenBefore: 'r3r1k1/p4ppp/1pp5/n2p2N1/P7/2q5/5PPP/1Q2RBK1 b - - 2 23', playedSan: 'Re4', moverColor: 'black', before: read(-556, [['g7g6', 'e1e8', 'a8e8'], ['c3e1']]), after: read(-136, [['g5e4', 'd5e4', 'b1e4']]), costCp: 402, bestSan: 'g6', priorMove: { fenBefore: 'r3r1k1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 w - - 1 23', san: 'Ng5' }, ply: 46 },
-      'Their knight move made a threat: their knight on g5 now hits your pawn on h7. Your move let them play Nxe4, winning a rook for a knight. Blunder check before you let go of a piece: run CCT for them — what checks, captures and threats do they have once it lands?'],
+      'Their knight move made a threat: their knight on g5 now hits your pawn on h7. Your move let their knight take your rook on e4: losing the exchange. The better move kept the material level. Blunder check before you let go of a piece: run CCT for them — what checks, captures and threats do they have once it lands?'],
     ['Scandinavian …Bg4??', { ...base, seat: 'you', fenBefore: 'rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3', playedSan: 'Bg4', moverColor: 'black', before: read(-40, [['d5a5', 'd2d4', 'g8f6']]), after: read(900, [['c3d5', 'b8a6', 'f2f3']]), costCp: 900, bestSan: 'Qa5', priorMove: { fenBefore: 'rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3', san: 'Nc3' }, ply: 6 },
-      'Their knight move made a threat: their knight on c3 now hits your queen on d5. Your move let them play Nxd5, winning a queen. Blunder check before you let go of a piece: run CCT for them — what checks, captures and threats do they have once it lands?'],
+      'Their knight move made a threat: their knight on c3 now hits your queen on d5. Your move let their knight take your queen: a free piece. The better move kept your queen safe. Blunder check before you let go of a piece: run CCT for them — what checks, captures and threats do they have once it lands?'],
     ['…Qg5?? walked past (d4)', { ...base, seat: 'you', fenBefore: 'rnb1kbnr/pppp1ppp/8/4p1q1/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', playedSan: 'd4', moverColor: 'white', before: read(900, [['f3g5', 'f8e7', 'g5f3']]), after: read(40, [['g5g6', 'f1d3']]), costCp: 860, bestSan: 'Nxg5', priorMove: { fenBefore: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2', san: 'Qg5' }, ply: 5 },
-      'Your move let a chance slip: there was their queen to win. The move you wanted was a forcing one. Start with checks, captures and threats before anything quiet.'],
+      'Your move let their queen get away: a free piece. The better move won their queen. The move you wanted was a forcing one. Start with checks, captures and threats before anything quiet.'],
     ['9.Bxf6 (approved reference)', { ...base, seat: 'you', fenBefore: 'r2qk2r/ppp1bpp1/2n1pn1p/3p2B1/3P4/1P3PP1/P1P2PBP/RN1Q1RK1 w kq - 0 9', playedSan: 'Bxf6', moverColor: 'white', before: read(30, [['g5c1', 'f6d7', 'c1b2', 'e7f6', 'f3f4', 'e8g8']]), after: read(-42, [['e7f6', 'c2c3', 'c6e7', 'd1d3', 'e8g8', 'b1d2']]), costCp: 72, bestSan: 'Bc1', priorMove: null, ply: 17 },
-      'Your last dark-squared bishop held d4. Now nothing guards it. The habit that catches this: name two or three candidate moves before you pick one, then compare them.'],
+      'Your last dark-squared bishop held d4. Now nothing guards it — the better move kept the bishop. The habit that catches this: name two or three candidate moves before you pick one, then compare them.'],
   ];
   for (const [name, c, before] of corr) {
     const t = learnMistakeTurn(c);
@@ -101,12 +140,25 @@ it('prints the whys for reading', () => {
     else out.push(`  why: none — ${w.missing}`);
     out.push('');
   }
-  for (const [name, b] of [['Nxg5 (Qg5 board)', QG5], ['…d5 (Two Knights, Ng5)', TWO_KNIGHTS]] as const) {
-    const was = turns(b, false); const now = turns(b, true);
+  const QUIET_B = { fen: QUIET_FEN, played: 'O-O', read: QUIET };
+  const decs: Array<[string, typeof QG5, string]> = [
+    ['Nxg5 (Qg5 board)', QG5, 'Your move wins their queen: a free piece. Nc3 would let their queen get away.'],
+    ['…d5 (Two Knights, Ng5)', TWO_KNIGHTS, 'Your move keeps your king able to castle: king safety. Bc5 would let their bishop take on f7 with check, and your king loses castling.'],
+    ['O-O (quiet Italian)', QUIET_B, '(silent — the unit recorded no-cause and the door still held its own why as why-unit)'],
+  ];
+  for (const [name, b, before] of decs) {
+    const now = turns(b, true);
     const w = now.decisionWhy!;
-    out.push(`## DECISION — ${name}`, `BEFORE (mistake turn): ${was.yours ?? '(nothing — the door\'s own reason lane spoke)'}`, `AFTER:  ${now.yours}`);
-    if (w.unit) out.push(`  why: ${w.text}  [${whyWords(w.text)} words · concept ${w.unit.concept} · contrast ${w.unit.contrast.san} (humanMove @1200)]`, `  engine line (proof, ${w.unit.proof.trust}): ${w.unit.proof.sans.join(' ')}`);
-    else out.push(`  why: none — ${w.missing}`);
+    out.push(`## DECISION — ${name}`, `BEFORE: ${before}`);
+    if (w.unit) out.push(`AFTER:  ${now.yours}`, `  why: ${w.text}  [${whyWords(w.text)} words · concept ${w.unit.concept} · contrast ${w.unit.contrast.san} (humanMove @1200)]`, `  engine line (proof, ${w.unit.proof.trust}): ${w.unit.proof.sans.join(' ')}`);
+    else {
+      const held: LaneFixture = { lane: 'heldMove', text: 'Your king gets off the e-file before their pieces arrive.', fen: b.fen, squares: [], namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, role: 'teach', ownMoveReason: true };
+      const rows: LearnTurnRow[] = [];
+      const off = onLearnTurn((r) => rows.push(r));
+      let said = '';
+      try { said = decideTurn([held], '', undefined, null, null, false, { kind: 'late', ply: 7, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: 'clear-best', whyUnit: whyUnitState(w) }).pkg.spoken; } finally { off(); }
+      out.push(`AFTER:  ${said || '(silent)'}   [the door's own why lane, e.g. heldMove; row whyUnit=${rows.at(-1)?.whyUnit}]`, `  why unit: none — ${w.missing}`);
+    }
     out.push('');
   }
   writeFileSync('audit-reports/persona-why-print.txt', out.join('\n'));

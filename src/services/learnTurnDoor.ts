@@ -33,7 +33,7 @@ import { cutMarksWithWords } from './markAnchors';
 import { fadeText, fadeLevelOf, type FadeLevels } from './fadeText';
 import { shortenLevel } from './recordShortening';
 import { isProof, type FactProof, type Proof } from './proof';
-import { emitLearnTurn, type LearnDecision, type LearnTurnTag, type PriceSearch } from './coachDecisionEvents';
+import { emitLearnTurn, type LearnDecision, type LearnTurnTag, type PriceSearch, type WhyUnitState } from './coachDecisionEvents';
 import { emitEverything, everythingListening } from './everythingEvents';
 import { COMPUTER_ROLES, saidBeforeTheMove } from './computerRoles';
 import { buildVoicePackage, joinSpoken, type SpokenLine, type VoiceFact, type VoiceFactKind, type VoicePackage } from './voicePackage';
@@ -447,22 +447,24 @@ export type LearnSlot = 'frame' | 'turningPoint' | 'theirMove' | 'allowed' | 'da
 /** ONE PRODUCER PER SLOT (fix C). On a correction turn their move, what your
  *  move allowed and the habit are the mistake ladder's slots
  *  (`mistakeLadder.correctionSlots`); on a decision the move's why is the why
- *  unit (`whyUnit.decisionWhy`, said by the mistake turn). The door builds no
- *  second one: a lane that would fill one of these is held `ladder-owns` /
- *  `why-unit`. */
-export const OWNED_SLOTS: Readonly<Record<LearnMoment, ReadonlySet<LearnSlot>>> = {
-  correction: new Set<LearnSlot>(['theirMove', 'allowed', 'habit']),
-  decision: new Set<LearnSlot>(['why']),
-  quiet: new Set<LearnSlot>(),
-};
-export function ownedHold(f: LaneFact, moment: LearnMoment): 'ladder-owns' | 'why-unit' | null {
+ *  unit (`whyUnit.decisionWhy`, said by the mistake turn) — but ONLY when the
+ *  unit was actually built (`LearnTurnTag.whyUnit === 'built'`). A decision
+ *  whose unit recorded a reason (no-cause, no-contrast, …) has no one else
+ *  saying its why, so the door's own why lanes fill the slot as before. A lane
+ *  that would fill an owned slot is held `ladder-owns` / `why-unit`. */
+export function ownedSlots(moment: LearnMoment, whyUnitBuilt: boolean): ReadonlySet<LearnSlot> {
+  if (moment === 'correction') return new Set<LearnSlot>(['theirMove', 'allowed', 'habit']);
+  if (moment === 'decision' && whyUnitBuilt) return new Set<LearnSlot>(['why']);
+  return new Set<LearnSlot>();
+}
+export function ownedHold(f: LaneFact, moment: LearnMoment, whyUnitBuilt: boolean): 'ladder-owns' | 'why-unit' | null {
   const sl = rawSlotOf(f, moment);
-  if (sl === null || !OWNED_SLOTS[moment].has(sl)) return null;
+  if (sl === null || !ownedSlots(moment, whyUnitBuilt).has(sl)) return null;
   return moment === 'correction' ? 'ladder-owns' : 'why-unit';
 }
-export function learnSlotOf(f: LaneFact, moment: LearnMoment): LearnSlot | null {
+export function learnSlotOf(f: LaneFact, moment: LearnMoment, whyUnitBuilt: boolean): LearnSlot | null {
   const sl = rawSlotOf(f, moment);
-  return sl !== null && OWNED_SLOTS[moment].has(sl) ? null : sl;
+  return sl !== null && ownedSlots(moment, whyUnitBuilt).has(sl) ? null : sl;
 }
 function rawSlotOf(f: LaneFact, moment: LearnMoment): LearnSlot | null {
   if (f.lane === 'opening') return 'frame';
@@ -487,8 +489,8 @@ function rawSlotOf(f: LaneFact, moment: LearnMoment): LearnSlot | null {
 }
 /** Does a fact speak on this turn's moment at all? Exactly when it fills one
  *  of the moment's slots (fix A): the moment rule and the slots are one table. */
-export function speaksOnMoment(f: LaneFact, moment: LearnMoment): boolean {
-  return learnSlotOf(f, moment) !== null;
+export function speaksOnMoment(f: LaneFact, moment: LearnMoment, whyUnitBuilt: boolean): boolean {
+  return learnSlotOf(f, moment, whyUnitBuilt) !== null;
 }
 
 /** WHICH LANE CARRIES EACH BEAT OF THE OPENING'S STORY — the lane is the beat's
@@ -1295,11 +1297,14 @@ export function decideTurn(
   // never spoke). One predicate, read by the lead pick and the speak loop.
   const midExchange = turn ? turn.midExchange : null;
   const moment = learnMoment(turn, facts);
+  // THE WHY UNIT OWNS THE DECISION'S WHY ONLY WHEN IT WAS BUILT (a unit that
+  // recorded a reason says nothing, so the door's own why speaks).
+  const whyBuilt = turn?.whyUnit === 'built';
   const priceUnsettled = !!turn && !turn.priceSettled;
   // ONE ANSWER PER HELD FACT: why it waits (the hold and its reason used to be
   // two computations, and a costly-move hold was reported as 'mate-turn').
   const baseHold = (x: Survivor): HoldReason | null => {
-    if (LEARN_MOMENT_LOCK && moment !== null && !speaksOnMoment(x.src, moment)) return moment === 'quiet' ? 'quiet-turn' : ownedHold(x.src, moment) ?? 'not-in-slot';
+    if (LEARN_MOMENT_LOCK && moment !== null && !speaksOnMoment(x.src, moment, whyBuilt)) return moment === 'quiet' ? 'quiet-turn' : ownedHold(x.src, moment, whyBuilt) ?? 'not-in-slot';
     // AN AFFIRM NEVER SPEAKS ON AN UNSETTLED PRICE: it can wait a turn; a
     // move praised at depth 14 and a mistake at 16 is the coach lying twice.
     if (priceUnsettled && DNA_BEAT[x.lane] === 'affirm') return 'price-unsettled';
@@ -1326,7 +1331,7 @@ export function decideTurn(
   // turn's shape or is held as not-in-slot; one fact a slot, the one worth most
   // by its own stakes among those no other rule holds.
   const slotWinner = new Map<LearnSlot, Survivor>();
-  const slotOfX = (x: Survivor): LearnSlot | null => (moment !== null ? learnSlotOf(x.src, moment) : null);
+  const slotOfX = (x: Survivor): LearnSlot | null => (moment !== null ? learnSlotOf(x.src, moment, whyBuilt) : null);
   if (LEARN_MOMENT_LOCK && moment !== null) {
     for (const x of survivors) {
       const sl = slotOfX(x);
@@ -1698,11 +1703,11 @@ export function decideTurn(
   };
   const slotsRow: Record<string, string> | undefined = moment && LEARN_MOMENT_LOCK ? Object.fromEntries(SLOTS_OF[moment].map((sl) => {
     const w = slotWinner.get(sl);
-    if (OWNED_SLOTS[moment].has(sl)) return [sl, moment === 'correction' ? 'ladder' : 'why-unit'];
+    if (ownedSlots(moment, whyBuilt).has(sl)) return [sl, moment === 'correction' ? 'ladder' : 'why-unit'];
     return [sl, w && spoke.includes(w.lane) ? `filled:${w.lane}` : w ? `empty:held:${heldWhy[w.lane] ?? 'later'}` : 'empty:no-candidate'];
   })) : undefined;
   const wordsSpoken = pkg.spoken.split(/\s+/).filter(Boolean).length;
-  if (offered.length > 0) emitLearnTurn({ ...(slotsRow ? { slots: slotsRow, words: wordsSpoken } : {}), ...pointers, spokeKinds, spokeAnyMoment, worthFrom, offered: [...offered], spoke: [...spoke], lead: lead?.lane ?? null, moment: momentSaid, readTheirMove, turnMoment: moment, held: [...held], faded: [...faded], unproven: unprovenLanes.length, unprovenLanes: [...unprovenLanes], proofUnsaid: [...proofUnsaid], heldWithProof: [...heldWithProof], heldStaked: [...heldStaked], heldWhy: { ...heldWhy }, refusedWhy: { ...refusedWhy }, ownMove, ownLanes, ownProven, turn, decidedAt: Date.now(), decideMs: Date.now() - decideStart });
+  if (offered.length > 0) emitLearnTurn({ ...(slotsRow ? { slots: slotsRow, words: wordsSpoken } : {}), ...pointers, spokeKinds, spokeAnyMoment, worthFrom, offered: [...offered], spoke: [...spoke], lead: lead?.lane ?? null, moment: momentSaid, readTheirMove, turnMoment: moment, whyUnit: turn?.whyUnit ?? null, held: [...held], faded: [...faded], unproven: unprovenLanes.length, unprovenLanes: [...unprovenLanes], proofUnsaid: [...proofUnsaid], heldWithProof: [...heldWithProof], heldStaked: [...heldStaked], heldWhy: { ...heldWhy }, refusedWhy: { ...refusedWhy }, ownMove, ownLanes, ownProven, turn, decidedAt: Date.now(), decideMs: Date.now() - decideStart });
   reportEverything(facts.map((x) => voicedAs.get(x.id) ?? x), turn, new Set(pkg.kept.flatMap((k) => (k.factId ? [k.factId] : []))), (f) =>
     pkg.dropped.find((d) => d.fact.factId === f.id)?.reason ?? heldWhy[f.lane] ?? refusedWhy[f.lane] ?? null);
   return { pkg, offered, spoke, lead, held, faded, proofOf, unproven: unprovenLanes.length, unprovenLanes, pointed: pointersSaid.length > 0 };
@@ -1732,7 +1737,7 @@ function ownedTurn(facts: readonly LaneFact[], turn: LearnTurnTag | null, decide
   const held = [...new Set(offered)];
   const heldWhy: Partial<Record<LearnLane, HoldReason>> = {};
   for (const l of held) heldWhy[l] = 'mission';
-  if (offered.length > 0) emitLearnTurn({ spokeKinds: [], spokeAnyMoment: [], worthFrom: {}, offered: [...offered], spoke: [], lead: null, turnMoment: learnMoment(turn, facts), held: [...held], faded: [], unproven: 0, unprovenLanes: [], proofUnsaid: [], heldWithProof: [], heldStaked: [], heldWhy, refusedWhy: {}, ownMove: null, ownLanes: [], ownProven: false, turn, decidedAt: Date.now(), decideMs: Date.now() - decideStart });
+  if (offered.length > 0) emitLearnTurn({ spokeKinds: [], spokeAnyMoment: [], worthFrom: {}, offered: [...offered], spoke: [], lead: null, turnMoment: learnMoment(turn, facts), whyUnit: turn?.whyUnit ?? null, held: [...held], faded: [], unproven: 0, unprovenLanes: [], proofUnsaid: [], heldWithProof: [], heldStaked: [], heldWhy, refusedWhy: {}, ownMove: null, ownLanes: [], ownProven: false, turn, decidedAt: Date.now(), decideMs: Date.now() - decideStart });
   reportEverything(facts, turn, new Set(), (f) => heldWhy[f.lane] ?? null);
   return { pkg: { spoken: '', kept: [], dropped: [] }, offered, spoke: [], lead: null, held, faded: [], proofOf: new Map(), unproven: 0, unprovenLanes: [] };
 }
@@ -1751,6 +1756,8 @@ export interface LiveTurn {
   midExchange: string | null;
   /** The move was right at a real decision (`LearnTurnTag.decision`). */
   decision: LearnDecision | null;
+  /** The decision's why unit: built, or the reason it was not (`LearnTurnTag.whyUnit`). */
+  whyUnit: WhyUnitState | null;
   /** Everything the turn's earlier waves said out loud. */
   said: string;
   /** The turn's holds (`decideTurn`'s `turnHolds`). */
@@ -1778,7 +1785,7 @@ export function decidePhaseWave(
   return decideTurn(
     facts,
     live.said, ctx.priorKeys, ctx.priorLead ?? null, ctx.green ?? null, ctx.beginner,
-    { kind: 'phase', ply: live.ply, slipCp: live.slipCp, priceSettled: live.priceSettled, price: live.price, midExchange: live.midExchange, decision: live.decision },
+    { kind: 'phase', ply: live.ply, slipCp: live.slipCp, priceSettled: live.priceSettled, price: live.price, midExchange: live.midExchange, decision: live.decision, whyUnit: live.whyUnit },
     live.holds,
     ctx.owner,
     ctx.chance,

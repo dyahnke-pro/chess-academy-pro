@@ -189,7 +189,7 @@ describe('WO-1b — one lead per turn', () => {
 
 describe('WO-1b — board descriptions wait for the turn\'s one decision', () => {
   it('the instant wave carries only urgent lanes; descriptions are deferred to the late wave', () => {
-    const start = TEACH_CODE.indexOf("const instantDecision = coachTurn({ posture: 'learn', boards: { now: args.fenAfterReply, studentMove: args.fenBeforeReply }, turn: { kind: 'instant', ply: args.historyAfterReply.length - 1, slipCp: args.slipCp, priceSettled: args.priceSettled, price: args.priceSearch, midExchange: midExchangeOn, decision: args.decision }, facts: [");
+    const start = TEACH_CODE.indexOf("const instantDecision = coachTurn({ posture: 'learn', boards: { now: args.fenAfterReply, studentMove: args.fenBeforeReply }, turn: { kind: 'instant', ply: args.historyAfterReply.length - 1, slipCp: args.slipCp, priceSettled: args.priceSettled, price: args.priceSearch, midExchange: midExchangeOn, decision: args.decision, whyUnit: args.whyUnit }, facts: [");
     const end = TEACH_CODE.indexOf('priorKeys: turnHeard().sentences, priorLead: null', start);
     const instantCall = TEACH_CODE.slice(start, end);
     for (const lane of ['commentary', 'behavior', 'positional', 'kingSafety']) {
@@ -669,7 +669,9 @@ describe('a good move always gets its own reason (David 2026-10-14)', () => {
   // reason; their move still speaks in its own slot.
   it('one reason for the move across BOTH waves: the why unit\'s, never the door\'s (Learn tape 2026-10-19)', () => {
     const B = 'rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4';
-    const dec = { kind: 'late' as const, ply: 6, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: 'clear-best' as const };
+    // The unit was built (a decision whose unit is missing speaks the door's
+    // own why — whyUnit.boards.test.ts).
+    const dec = { kind: 'late' as const, ply: 6, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: 'clear-best' as const, whyUnit: 'built' as const };
     const first = decideTurn([
       { lane: 'strongChoice', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.description, claims: ['strong-choice:affirm'], text: "That's what strong players play here — it saves it from their knight on c3, and hits it back from a5.", fen: B, squares: [] },
     ], undefined, undefined, null, null, false, dec);

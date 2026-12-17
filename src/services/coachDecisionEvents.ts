@@ -203,6 +203,9 @@ export interface LearnTurnRow {
    *  keeping a copy of the lane list that drifts (LQ kept one, and went red
    *  the day the opening's name joined the rule). Absent on older rows. */
   spokeAnyMoment?: string[];
+  /** The decision's why unit on this turn: built, the reason it was not, or
+   *  null when none was asked (`LearnTurnTag.whyUnit`). Absent on older rows. */
+  whyUnit?: WhyUnitState | null;
   held: string[];
   /** Lanes that spoke short because the skill is proven (the fade). */
   faded: string[];
@@ -298,7 +301,21 @@ export type LearnTurnTag = {
    *  reason), never a recapture — or null. A turn with no correction and no
    *  decision is quiet (`learnMoment`, David 2026-11-18). */
   decision: LearnDecision | null;
+  /** REQUIRED: the decision's why unit (`whyUnit.decisionWhy`, computed once
+   *  for the turn) — `built`, or the named reason it could not be built — or
+   *  null when no unit was asked (not a decision, or the focus owns the move).
+   *  The door holds its own why lanes for the unit ONLY when it was built. */
+  whyUnit: WhyUnitState | null;
 };
+
+/** Why a why unit could not be built (`whyUnit.WhyMissing` is this list). */
+export type WhyMissingReason =
+  | 'no-contrast'     // no other move to weigh it against
+  | 'contrast-illegal'
+  | 'no-cause'        // the two lines differ by no mate, material, king or bishop pair
+  | 'no-proof'        // a difference exists, but past the line's trust
+  | 'no-concept';     // a cause with no name in the one concept table
+export type WhyUnitState = 'built' | WhyMissingReason;
 
 /** A right move at a real decision (`LearnTurnTag.decision`). */
 export type LearnDecision = 'only-move' | 'clear-best';

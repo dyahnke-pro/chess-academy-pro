@@ -339,8 +339,9 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
     // A JOB WITH ITS WHY ("it would head on to b2" is a destination, not a why).
     const pick = [job, reason, i.ew.positional].find((x): x is string => !!x && !namesAnswer(x, a.bestSan, a.fenBefore) && !bareDestination(x));
     // Never a number as the reason (COACH-VOICE.md, the why).
-    // Rung 1 already says what the better move kept or won (the why unit's
-    // contrast); rung 2 adds its job from the lesson or the error computer.
+    // Rung 1's contrast says what the better move does only where the board
+    // shows a mechanism (`whyUnit.contrastMechanism`); rung 2 is its job from
+    // the lesson or the error computer, held for the Hint.
     const text = pick ?? (direction === 'own-chance' ? 'There was a move that cashed in on what they left.' : 'There was a calm move that met it and kept everything you had.');
     rungs.push({ rung: 2, text, board: pastBoard, squares: [] });
   }

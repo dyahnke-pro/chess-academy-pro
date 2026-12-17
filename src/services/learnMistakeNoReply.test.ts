@@ -51,7 +51,7 @@ describe('the last mistake turn of a game with no reply', () => {
         fenBefore: fenAt(63), playedSan: 'Rc1+', moverColor: 'black', before: toRead(yours.before), after: toRead(yours.after),
         costCp: 0, bestSan: 'Rc1+', priorMove: null, theirReplySan: null, ply: 64,
       },
-      fenAfterReply: fenAt(64), student: 'b', holdOf: () => undefined, memory: null, focusOwnsMove: false, habitNeed: {}, decision: false, rating: 1200,
+      fenAfterReply: fenAt(64), student: 'b', holdOf: () => undefined, memory: null, focusOwnsMove: false, habitNeed: {}, decisionWhy: null,
     });
     const rows = audit.rows.filter((r) => r.kind === 'mistake-lesson').map((r) => JSON.parse(r.context ?? '{}') as { seat: string });
     expect(rows.map((r) => r.seat)).toContain('them');

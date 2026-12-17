@@ -79,11 +79,22 @@ it('Scandinavian: rung 3 adds to rung 2, never repeats it', () => {
 // hand first (PLAN-WHY-DECIDER.md rule 5); the unit must match its cause.
 const HAND_WHY: Record<string, { kind: string; direction: string; piece: string | null; square: string | null; concept: string }> = {
   worked: { kind: 'material', direction: 'loss', piece: 'r', square: 'e4', concept: 'board:losing-exchange' },   // the rook on e4 goes for the knight
-  Scandinavian: { kind: 'material', direction: 'loss', piece: 'q', square: 'd5', concept: 'motif:free-piece' }, // Nxd5 takes the queen for nothing
-  '…Qg5': { kind: 'material', direction: 'gain', piece: 'q', square: 'g5', concept: 'motif:free-piece' },       // the queen was there to take
+  Scandinavian: { kind: 'material', direction: 'loss', piece: 'q', square: 'd5', concept: 'board:hanging-queen' }, // Nxd5 takes the queen for nothing
+  '…Qg5': { kind: 'material', direction: 'gain', piece: 'q', square: 'g5', concept: 'board:free-queen' },       // the queen was there to take
   // The approved reference: the last dark-squared bishop held d4 (the positional
   // reader's proven cause outranks the line's softer bishop-pair difference).
   '9.Bxf6': { kind: 'computed', direction: 'loss', piece: null, square: null, concept: 'board:bishop-pair' },
+};
+// THE CONTRAST ADDS NEW INFORMATION (COACH-VOICE §9): the better move's own
+// mechanism, or what the played move did wrong — never the cause turned round
+// ("the better move kept your queen safe"). Written by hand from each board:
+// Re4 — g6 gives the king the flight square the back rank lacked; the other
+// three have only the inverse of their cause, so they say no contrast.
+const HAND_CONTRAST: Record<string, string | null> = {
+  worked: 'A pawn move would give your king a flight square.',
+  Scandinavian: null,
+  '…Qg5': null,
+  '9.Bxf6': null,
 };
 it('every correction gives the contrast: the move played against the better one, with why', () => {
   for (const [name, c] of cases) {
@@ -103,7 +114,11 @@ it('every correction gives the contrast: the move played against the better one,
     const text = (why as { text: string }).text;
     expect(t.ladder!.slots.allowed.text).toBe(text);
     expect(t.ladder!.slots.allowed.computer).toBe('whyUnit');
-    expect(text).toMatch(/[Tt]he better move /);
+    const contrast = HAND_CONTRAST[key];
+    if (contrast) expect(text, name).toContain(contrast);
+    // Never the cause turned round.
+    expect(text, name).not.toMatch(/better move (kept|won|avoided)|kept your \w+ safe|kept the material level/);
+    if (!contrast) expect(sentences(text).length, name).toBeLessThanOrEqual(name.startsWith('9.Bxf6') ? 2 : 1);
     expect(text.split(/\s+/).length).toBeLessThanOrEqual(30);
     expect(sentences(text).length).toBeLessThanOrEqual(2);
     expect(text).not.toMatch(/\d{2,}|centipawn|points? of/);

@@ -22,8 +22,10 @@ const FEN = 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
 const fact = (lane: LaneFixture['lane'], text: string, squares: string[], extra: Partial<LaneFixture> = {}): LaneFixture => ({
   lane, text, fen: FEN, squares, namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, role: 'teach', ...extra,
 });
+// A decision's why unit was built unless a test says otherwise (the door holds
+// its own why only for a built unit — whyUnit.boards.test.ts).
 const turn = (slipCp: number | null, decision: 'only-move' | 'clear-best' | null) =>
-  ({ kind: 'late' as const, ply: 7, slipCp, priceSettled: true, price: null, midExchange: null, decision });
+  ({ kind: 'late' as const, ply: 7, slipCp, priceSettled: true, price: null, midExchange: null, decision, whyUnit: decision ? 'built' as const : null });
 
 const plan = fact('planArc', 'So the plan: put a rook on the open d-file.', ['d1']);
 const read = fact('structureJudgement', 'Their pawn on e5 is the target: nothing of theirs can come up to back it up.', ['e5']);

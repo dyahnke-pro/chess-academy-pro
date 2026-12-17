@@ -22,7 +22,8 @@
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { lineTrust, type LineTrustWhy } from './lineTrust';
 import { humanMoveProbabilities } from './humanMove';
-import { conceptName, conceptPhrase, type ConceptId } from './conceptNames';
+import { conceptName, conceptPhrase, type ConceptId, type MaterialPiece } from './conceptNames';
+import type { WhyMissingReason, WhyUnitState } from './coachDecisionEvents';
 
 /** `computed`: a cause another computer proved on the board (the positional
  *  reader, the error computer), carried in its own words. */
@@ -57,16 +58,14 @@ export interface WhyUnit {
   proof: WhyProof;
   concept: ConceptId;
 }
-export type WhyMissing =
-  | 'no-contrast'     // no other move to weigh it against (decision: the human pick is theirs, or no read)
-  | 'contrast-illegal'
-  | 'no-cause'        // the two lines differ by no mate, material, king or bishop pair
-  | 'no-proof'        // a difference exists, but past the line's trust
-  | 'no-concept';     // a cause with no name in the one concept table
+/** Why a unit could not be built — the one list lives with the turn row
+ *  (`coachDecisionEvents.WhyMissingReason`) so the row records it unrenamed. */
+export type WhyMissing = WhyMissingReason;
 export type WhyResult =
   | { unit: WhyUnit; text: string }
   | { unit: null; missing: WhyMissing };
 
+const MATERIAL_NAME_OF: Record<PieceSymbol, MaterialPiece | null> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: null };
 const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 /** How far into a line the difference is read (plies). Trust decides what of
@@ -121,7 +120,7 @@ interface Candidate { cause: WhyCause; line: readonly string[]; lineFen: string;
 
 /** THE DIFFERENCES between a worse line and a better one, from the student's
  *  seat, each with its stakes and the line that proves it. */
-function differences(fen: string, worse: readonly string[], better: readonly string[], student: Color, wasUnguarded: (sq: string) => boolean): Candidate[] {
+function differences(fen: string, worse: readonly string[], better: readonly string[], student: Color): Candidate[] {
   const them: Color = student === 'w' ? 'b' : 'w';
   const a = lineOutcome(fen, worse, student);
   const b = lineOutcome(fen, better, student);
@@ -150,7 +149,15 @@ function differences(fen: string, worse: readonly string[], better: readonly str
     const e = direction === 'loss' ? big(lostA) : big(wonB.filter((w) => !wonA.some((x) => x.piece === w.piece))) ?? big(wonB);
     if (e && e.piece) {
       const exchange = direction === 'loss' && e.piece === 'r' && wonA.some((w) => w.piece === 'n' || w.piece === 'b');
-      const concept: ConceptId = exchange ? 'board:losing-exchange' : e.square && wasUnguarded(e.square) ? 'motif:free-piece' : direction === 'loss' ? 'board:their-threat' : 'motif:free-piece';
+      // WHAT WAS LOST OR MISSED, by its piece: one fixed name per concept and
+      // piece (`conceptNames`) — never "a free piece" for a queen.
+      // Unguarded on the line the piece is taken on (the gain is on the better line).
+      const unguarded = !!e.square && unguardedAt(fen, direction === 'loss' ? worse : better)(e.square);
+      const pn = MATERIAL_NAME_OF[e.piece];
+      const concept: ConceptId = exchange ? 'board:losing-exchange'
+        : !pn ? 'board:their-threat'
+        : direction === 'loss' ? (unguarded ? `board:hanging-${pn}` : 'board:their-threat')
+        : unguarded ? `board:free-${pn}` : `board:winning-${pn}`;
       out.push({ cause: { kind: 'material', direction, piece: e.piece, by: e.by, square: e.square, stakesCp: diff * 100, pair: null, capture: true, tradedOnBetter: direction === 'loss' && b.events.some((x) => x.kind === 'material' && x.color === them && x.piece === e.piece) }, line: direction === 'loss' ? worse : better, lineFen: fen, ply: e.ply, concept });
     }
   }
@@ -233,8 +240,7 @@ export function correctionWhy(i: {
   if (!playedUci || !bestUci) return { unit: null, missing: 'contrast-illegal' };
   if (playedUci === bestUci) return { unit: null, missing: 'no-contrast' };
   const bestLine = i.bestLineUci[0] === bestUci ? i.bestLineUci : [bestUci];
-  const unguarded = unguardedAt(i.fenBefore, [playedUci, ...i.replyLineUci]);
-  const diffs = differences(i.fenBefore, [playedUci, ...i.replyLineUci], bestLine, student, unguarded);
+  const diffs = differences(i.fenBefore, [playedUci, ...i.replyLineUci], bestLine, student);
   const p = provenCause(diffs, student);
   const hard = typeof p !== 'string' && (p.cand.cause.kind === 'mate' || p.cand.cause.kind === 'material');
   const cc = i.computedCause;
@@ -249,26 +255,78 @@ export function correctionWhy(i: {
     if (sans.length !== uci.length) return { unit: null, missing: 'no-proof' };
     const cause: WhyCause = { kind: 'computed', direction: 'loss', piece: null, by: null, square: null, stakesCp: cc.stakesCp, pair: null, capture: false, tradedOnBetter: false };
     const unit: WhyUnit = { move: i.playedSan, cause, contrast: { san: i.bestSan, role: 'better' }, proof: { fen: i.fenBefore, uci, sans, trust: 'board-proven' }, concept };
-    const kept = keptPiece(i.fenBefore, i.playedSan, i.bestSan);
-    const contrast = kept ? `the better move kept the ${kept}` : 'the better move avoided it';
-    const text = `${cc.text.trim().replace(/\.$/, '')} — ${contrast}.`;
+    const contrast = contrastMechanism(i.fenBefore, playedUci, bestUci, cause, [playedUci, ...i.replyLineUci]);
+    const text = contrast ? `${cc.text.trim().replace(/\.$/, '')}. ${contrast}` : `${cc.text.trim().replace(/\.$/, '')}.`;
     return { unit, text };
   }
   if (typeof p === 'string') return { unit: null, missing: p };
   const { cand, proof } = p;
   const unit: WhyUnit = { move: i.playedSan, cause: cand.cause, contrast: { san: i.bestSan, role: 'better' }, proof, concept: cand.concept };
-  const job = keptWords(cand.cause);
-  const text = `${withConcept(`Your move ${causeWords(cand.cause, 'past', i.namedSquares)}`, cand.concept)} The better move ${job}.`;
+  // THE CONTRAST ADDS NEW INFORMATION (COACH-VOICE §9): the better move's own
+  // mechanism, or what the played move did wrong that the better one avoids —
+  // never the cause turned round ("the better move kept your queen safe").
+  // When only the inverse is there, the contrast is not said.
+  const contrast = contrastMechanism(i.fenBefore, playedUci, bestUci, cand.cause, [playedUci, ...i.replyLineUci]);
+  const text = `${withConcept(`Your move ${causeWords(cand.cause, 'past', i.namedSquares)}`, cand.concept)}${contrast ? ` ${contrast}` : ''}`;
   return { unit, text };
 }
 
-/** The piece the played move gave up that the better move kept (the same
- *  piece moves in both, and only the played move trades it off). */
-function keptPiece(fen: string, playedSan: string, bestSan: string): string | null {
-  try {
-    const pm = new Chess(fen).move(playedSan); const bm = new Chess(fen).move(bestSan);
-    return pm && bm && pm.from === bm.from && pm.captured && !bm.captured ? NAME[pm.piece] : null;
-  } catch { return null; }
+/** THE CONTRAST'S MECHANISM, read off the board (chess.js only): what the
+ *  better move DOES that the played one does not, or what the played move did
+ *  wrong that the better one avoids — each a different fact from the cause.
+ *  Never names the better move or its square (Learn's rule). Null when the
+ *  only difference is the cause turned round (the better move keeps the
+ *  piece, guards it, moves it, takes the piece the cause says slipped). */
+export function contrastMechanism(fen: string, playedUci: string, bestUci: string, cause: WhyCause, worse: readonly string[]): string | null {
+  let student: Color;
+  try { student = new Chess(fen).turn(); } catch { return null; }
+  const before = new Chess(fen);
+  const best = new Chess(fen); const bm = play(best, bestUci);
+  const played = new Chess(fen); const pm = play(played, playedUci);
+  if (!bm || !pm) return null;
+  const kingSq = (c: Chess): Square | null => { for (const row of c.board()) for (const p of row) if (p?.type === 'k' && p.color === student) return p.square; return null; };
+  const k = kingSq(before);
+  // 1. A FLIGHT SQUARE: the better move is a pawn move from beside the king,
+  //    and it gives the king a square to step to that it did not have.
+  if (bm.piece === 'p' && k && adjacent(bm.from, k) && flights(best, student) > flights(before, student)) return 'A pawn move would give your king a flight square.';
+  // 2. IT TAKES THE ATTACKER: the better move captures the piece that does the
+  //    damage on the worse line (not the piece the cause says slipped).
+  if (cause.direction === 'loss' && bm.captured) {
+    const ev = lineCapturer(fen, worse, cause, student);
+    if (ev && ev.from === bm.to) return `The better move takes the ${NAME[ev.piece]} that does it.`;
+  }
+  // 3. THE GUARD IT LEFT: the played piece guarded the lost piece's square
+  //    before it moved, and nothing guards it now.
+  if (cause.direction === 'loss' && cause.square && pm.from !== cause.square) {
+    const sq = cause.square as Square;
+    const guardedBefore = before.attackers(sq, student).includes(pm.from as Square);
+    if (guardedBefore && played.get(sq)?.color === student && played.attackers(sq, student).length === 0) return `Your ${NAME[pm.piece]} was its only guard.`;
+  }
+  // 4. INTO THE ATTACK: the played move put the lost piece on the square
+  //    their piece takes it on (said once: the square is not named again).
+  if (cause.direction === 'loss' && cause.square && pm.to === cause.square && cause.piece === pm.piece && cause.by) {
+    return `You put your ${NAME[pm.piece]} on a square their ${NAME[cause.by]} hits.`;
+  }
+  return null;
+}
+function adjacent(a: string, b: string): boolean {
+  return a !== b && Math.abs(a.charCodeAt(0) - b.charCodeAt(0)) <= 1 && Math.abs(Number(a[1]) - Number(b[1])) <= 1;
+}
+/** How many squares the student's king could step to, with the student to move. */
+function flights(c: Chess, student: Color): number {
+  const parts = c.fen().split(' ');
+  parts[1] = student; parts[3] = '-';
+  try { return new Chess(parts.join(' ')).moves({ verbose: true }).filter((m) => m.piece === 'k' && !m.flags.includes('k') && !m.flags.includes('q')).length; } catch { return 0; }
+}
+/** The move on the worse line that does the cause's damage: where it came from. */
+function lineCapturer(fen: string, worse: readonly string[], cause: WhyCause, student: Color): { from: string; piece: PieceSymbol } | null {
+  const c = new Chess(fen);
+  for (const u of worse.slice(0, WINDOW)) {
+    const m = play(c, u);
+    if (!m) return null;
+    if (m.captured && m.to === cause.square && m.color !== student && m.captured === cause.piece) return { from: m.from, piece: m.piece };
+  }
+  return null;
 }
 
 /** THE DECISION'S WHY: the student's good move against the move a player at
@@ -293,8 +351,7 @@ export function decisionWhy(i: {
   let missing: WhyMissing = probs.length === 0 ? 'no-contrast' : 'no-cause';
   for (const q of probs) {
     const theirLine = i.lines.find((l) => l.moves[0] === q.uci)?.moves ?? [];
-    const unguarded = unguardedAt(i.fenBefore, theirLine);
-    const p = provenCause(differences(i.fenBefore, theirLine, ownLine, student, unguarded), student);
+    const p = provenCause(differences(i.fenBefore, theirLine, ownLine, student), student);
     if (typeof p === 'string') { if (p === 'no-proof') missing = 'no-proof'; continue; }
     let san: string | null = null;
     try { san = new Chess(i.fenBefore).move({ from: q.uci.slice(0, 2), to: q.uci.slice(2, 4), promotion: q.uci[4] })?.san ?? null; } catch { san = null; }
@@ -320,6 +377,11 @@ function unguardedAt(fen: string, line: readonly string[]): (sq: string) => bool
     const p = at.board.get(sq as Square)!;
     return at.board.attackers(sq as Square, p.color).length === 0;
   };
+}
+
+/** The unit's state for the turn row: built, or its named reason. */
+export function whyUnitState(r: WhyResult | null): WhyUnitState | null {
+  return r === null ? null : r.unit ? 'built' : r.missing;
 }
 
 /** Words in a why: the brief cap (2 sentences, 30 words) holds by construction. */

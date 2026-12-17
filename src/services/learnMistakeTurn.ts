@@ -150,6 +150,19 @@ export type PendingTheirMistake = Omit<LearnMistakeInput, 'seat' | 'theirReplySa
  *  student's reply), then the student's own, or one good-decision line — and
  *  the game's mistake memory carried through all three. The one door the Learn
  *  page asks; the memory rules (`nextGameMemory`, `withStems`) stay here. */
+/** THE TURN'S DECISION WHY (fix C), computed once when the move is graded: a
+ *  real decision answered well (`decision`), not a move the focus owns. Its
+ *  state rides the door's tag (`LearnTurnTag.whyUnit`) and its text is said
+ *  by the mistake turn — one unit, two readers. */
+export function turnDecisionWhy(i: {
+  decision: boolean; focusOwnsMove: boolean; fenBefore: string; playedSan: string;
+  before: { topLines?: ReadonlyArray<{ evaluation: number; mate?: number | null; moves: readonly string[] }> } | null;
+  rating: number;
+}): WhyResult | null {
+  if (!i.decision || i.focusOwnsMove || !i.before) return null;
+  return decisionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, lines: (i.before.topLines ?? []).map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })), rating: i.rating });
+}
+
 export function learnMistakeTurns(i: {
   pending: PendingTheirMistake | null;
   /** The pending lesson belongs to the board the student just moved from. */
@@ -162,12 +175,10 @@ export function learnMistakeTurns(i: {
   focusOwnsMove: boolean;
   /** REQUIRED — the student's habit standing, for the ladder's habit. */
   habitNeed: HabitNeed;
-  /** REQUIRED — the turn is a real decision answered well (the grade's
-   *  only-move / clear-best, never a fault or a recapture): its why is the why
-   *  unit (fix C), the door holds its own. */
-  decision: boolean;
-  /** REQUIRED — the student's rating, for the move a player at it would weigh. */
-  rating: number;
+  /** REQUIRED — the turn's decision why unit, computed ONCE for the turn
+   *  (`turnDecisionWhy`) and carried on the door's tag too, so the door holds
+   *  its own why exactly when this unit was built. Null: not a decision. */
+  decisionWhy: WhyResult | null;
 }): { theirs: string | null; yours: string | null; ladder: MistakeLadder | null; decisionWhy: WhyResult | null; memory: MistakeGameMemory } {
   let mem = i.memory ?? NEW_GAME_MEMORY;
   let theirs: string | null = null;
@@ -185,9 +196,7 @@ export function learnMistakeTurns(i: {
     const good = learnGoodDecision({ fenBefore: i.yours.fenBefore, playedSan: i.yours.playedSan, before: i.yours.before, holdOf: i.holdOf, memory: mem, ply: i.yours.ply, priorMove: i.yours.priorMove, seatLed: !!theirs, focusOwnsMove: i.focusOwnsMove });
     // THE DECISION'S WHY (fix C): the process praise, then the why unit —
     // their move against the move a player at their rating would weigh.
-    if (i.decision && !i.focusOwnsMove) {
-      dWhy = decisionWhy({ fenBefore: i.yours.fenBefore, playedSan: i.yours.playedSan, lines: (i.yours.before.topLines ?? []).map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })), rating: i.rating });
-    }
+    if (!i.focusOwnsMove) dWhy = i.decisionWhy;
     const parts = [good?.text ?? null, dWhy?.unit ? dWhy.text : null].filter((x): x is string => !!x);
     if (parts.length) yours = parts.join(' ');
     if (good) next = withStems(next, [good.stem]);

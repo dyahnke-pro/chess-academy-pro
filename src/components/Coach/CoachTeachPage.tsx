@@ -315,7 +315,9 @@ import { stripDisprovenSentences } from '../../services/boardClaimValidator';
 import { parseBoardTags } from '../../services/boardAnnotationService';
 import { voiceService } from '../../services/voiceService';
 import { mateContext } from '../../utils/mateContext';
-import { learnMistakeTurns, type PendingTheirMistake } from '../../services/learnMistakeTurn';
+import { learnMistakeTurns, turnDecisionWhy, type PendingTheirMistake } from '../../services/learnMistakeTurn';
+import { whyUnitState, type WhyResult } from '../../services/whyUnit';
+import type { WhyUnitState } from '../../services/coachDecisionEvents';
 import { speakLearn, registerLearnVoiceOwner, learnVoiceAllows, learnVoiceOwner } from '../../services/learnVoice';
 import { heldFoundText, heldVerdictText } from '../../services/deliberation';
 import { applyCoachSetting } from '../../services/coachSettingsAction';
@@ -8915,7 +8917,7 @@ export function CoachTeachPage({ mode }: {
   /** The student move's turn as its waves stand: the board they read, its
    *  cost, its trade and what they have said — read by the phase wave, which
    *  is one more wave of this turn, never a turn of its own. */
-  const liveTurnRef = useRef<{ fen: string; ply: number; midExchange: string | null; decision: LearnDecision | null; slip: () => number | null; settled: () => boolean; price: () => PriceSearch | null; said: () => string; owner: VoiceOwner } | null>(null);
+  const liveTurnRef = useRef<{ fen: string; ply: number; midExchange: string | null; decision: LearnDecision | null; whyUnit: WhyUnitState | null; slip: () => number | null; settled: () => boolean; price: () => PriceSearch | null; said: () => string; owner: VoiceOwner } | null>(null);
   /** THE TURN'S HOLDS (`decideTurn`): one set per turn board, shared by the
    *  instant, late and phase waves; a new board starts a new turn and a fresh
    *  set, so a held claim is free again once the turn moves on. */
@@ -8951,7 +8953,7 @@ export function CoachTeachPage({ mode }: {
       // The turn the report was read on must still be the turn the student is
       // in: once they have moved, its board is gone and so is its wave.
       const live = t && samePosition(t.fen, liveFenRef.current ?? '')
-        ? { fen: t.fen, ply: t.ply, slipCp: t.slip(), priceSettled: t.settled(), price: t.price(), midExchange: t.midExchange, decision: t.decision, said: t.said(), holds: turnHoldsFor(t.fen) }
+        ? { fen: t.fen, ply: t.ply, slipCp: t.slip(), priceSettled: t.settled(), price: t.price(), midExchange: t.midExchange, decision: t.decision, whyUnit: t.whyUnit, said: t.said(), holds: turnHoldsFor(t.fen) }
         : null;
       const d = decidePhaseWave(facts, fen, live, { priorKeys: learnMemRef.current.story.heard(live?.fen ?? fen).sentences, priorLead: prior, green: provenTagsRef.current, beginner: beginnerRef.current, owner: live && t ? t.owner : 'open', chance: live ? chanceHoldAt(live.fen) : null });
       // A pointer said in the phase wave prompts the move it points at.
@@ -9120,6 +9122,8 @@ export function CoachTeachPage({ mode }: {
     slipCp: number | null;
     /** The move was right at a real decision (`LearnTurnTag.decision`). */
     decision: LearnDecision | null;
+    /** The decision's why unit state (`LearnTurnTag.whyUnit`). */
+    whyUnit: WhyUnitState | null;
     /** The price is settled (`MovePrice.settled`); false holds every affirm. */
     priceSettled: boolean;
     /** How the price was searched (`MovePrice.search`), null before it lands. */
@@ -10427,7 +10431,7 @@ export function CoachTeachPage({ mode }: {
         ]).map(({ f, lane }) => ({ namesStudentMove: f.namesStudentMove, lane, computer: f.computer, text: f.text, fen: f.fen, squares: f.squares, claims: f.claims, proof: f.proof }));
       } catch { return []; }
     })();
-    const instantDecision = coachTurn({ posture: 'learn', boards: { now: args.fenAfterReply, studentMove: args.fenBeforeReply }, turn: { kind: 'instant', ply: args.historyAfterReply.length - 1, slipCp: args.slipCp, priceSettled: args.priceSettled, price: args.priceSearch, midExchange: midExchangeOn, decision: args.decision }, facts: [
+    const instantDecision = coachTurn({ posture: 'learn', boards: { now: args.fenAfterReply, studentMove: args.fenBeforeReply }, turn: { kind: 'instant', ply: args.historyAfterReply.length - 1, slipCp: args.slipCp, priceSettled: args.priceSettled, price: args.priceSearch, midExchange: midExchangeOn, decision: args.decision, whyUnit: args.whyUnit }, facts: [
       ...(tacticLine ? [{ lane: 'tactic' as const, computer: tacticComputer, namesStudentMove: namesPlayableStudentMove(tacticLines?.[0] ? studentMovesInLine(tacticLines[0].fen, tacticLines[0].sans, studentCC, args.fenAfterReply) : NAMES_NO_MOVE), text: tacticLine, fen: args.fenAfterReply, squares: tacticSquares, stakes: tacticStakes, claims: tacticClaim || tacticLoose.length ? [...(tacticClaim ? [tacticClaim] : []), ...tacticLoose] : undefined, lines: tacticLines, proof: (isProof(tacticFactProof) ? tacticFactProof : null) ?? (tacticLines?.[0] ? lineProof(tacticLines[0], lineSeatAt(tacticLines[0].fen, studentCC)) : null) ?? squaresProof(tacticLine, tacticSquares) ?? tacticFactProof ?? NO_PROOF.withheld }] : []),
       ...(threatLine ? [{ namesStudentMove: namesPlayableStudentMove(threatNames), lane: 'threat' as const, computer: threatComputer, text: threatLine, fen: args.fenAfterReply, squares: threatSquares, ...(threatSkill ? { skill: threatSkill } : {}), claims: [...new Set([...(threatClaim ? [threatClaim] : []), ...threatClaims, ...(threatCostRead?.claims ?? [])])], stakes: threatCostRead?.stakes ?? undefined, proof: (isProof(threatFactProof) ? threatFactProof : null) ?? squaresProof(threatLine, threatSquares) ?? NO_PROOF.description }] : []),
       ...(countRead ? [{ namesStudentMove: false, lane: 'countMethod' as const, computer: countRead.computer, text: countRead.text, fen: args.fenAfterReply, squares: countRead.squares, claims: countRead.claims, stakes: countRead.stakes ?? undefined, role: countRead.role, proof: countRead.proof }] : []),
@@ -10814,6 +10818,9 @@ export function CoachTeachPage({ mode }: {
     // held or the clearly best one, never a recapture. With no slip said and
     // no decision, the turn is quiet (`learnMoment`).
     let turnDecision: LearnDecision | null = null;
+    // THE DECISION'S WHY UNIT, computed once for the turn (fix C): the mistake
+    // turn says it, and the door holds its own why only when it was built.
+    let turnWhy: WhyResult | null = null;
     // Whether the pre-move fan graded the move a fault (the early-read cue).
     let studentGradeFault = false;
     // A found move's earned praise, said inside the found-move lane's own
@@ -10935,6 +10942,7 @@ export function CoachTeachPage({ mode }: {
         const prevSan = move.history.length >= 2 ? move.history[move.history.length - 2] : null;
         const isRecapture = !!prevSan && new RegExp(`x${move.to}(?![1-8])`).test(prevSan) && move.san.includes('x');
         turnDecision = grade && !grade.fault && !isRecapture && (grade.reason === 'only-move' || grade.reason === 'clear-best') ? grade.reason : null;
+        turnWhy = turnDecisionWhy({ decision: turnDecision !== null, focusOwnsMove: ownsTheMoveForFocus, fenBefore, playedSan: move.san, before: preStudentRead ?? null, rating: activeProfile?.currentRating ?? DEFAULT_STUDENT_RATING });
         // THE REWARD LAYER (David 2026-10-01): only a move that took finding
         // chimes — the grade above already says what it was; `learnRewardFor`
         // only says which grades earn one. Fired before the spoken grade so
@@ -12181,7 +12189,7 @@ export function CoachTeachPage({ mode }: {
             // This turn, for the phase wave (`liveTurnRef`).
             liveTurnRef.current = {
               fen: fenAfterReply, ply: move.history.length, midExchange: pendingRecapture([...move.history, reply]),
-              slip: () => turnSlipCp, settled: () => studentPriceSettled, price: () => studentPriceSearch, said: () => instantSpokenText, decision: turnDecision,
+              slip: () => turnSlipCp, settled: () => studentPriceSettled, price: () => studentPriceSearch, said: () => instantSpokenText, decision: turnDecision, whyUnit: whyUnitState(turnWhy),
               owner: turnOwner,
             };
             /** The claims of what this turn SPOKE — the book chip reads them. */
@@ -12417,6 +12425,7 @@ export function CoachTeachPage({ mode }: {
                     studentColor: playerColor,
                     slipCp: turnSlipCp,
                     decision: turnDecision,
+                    whyUnit: whyUnitState(turnWhy),
                     priceSettled: studentPriceSettled,
                     priceSearch: studentPriceSearch,
                     owner: turnOwner,
@@ -12615,7 +12624,7 @@ export function CoachTeachPage({ mode }: {
                   const lateDecision = coachTurn({
                     posture: 'learn',
                     boards: { now: fenAfterReply, studentMove: move.fen },
-                    turn: { kind: 'late', ply: move.history.length, slipCp: turnSlipCp, priceSettled: studentPriceSettled, price: studentPriceSearch, midExchange: pendingRecapture([...move.history, reply]), decision: turnDecision },
+                    turn: { kind: 'late', ply: move.history.length, slipCp: turnSlipCp, priceSettled: studentPriceSettled, price: studentPriceSearch, midExchange: pendingRecapture([...move.history, reply]), decision: turnDecision, whyUnit: whyUnitState(turnWhy) },
                     facts: lines
                       // A threat alert already said a tactic is on the board;
                       // "it has turned sharp — there is a tactic" beside it is
@@ -12902,7 +12911,7 @@ export function CoachTeachPage({ mode }: {
                         },
                         fenAfterReply, student: studentW, holdOf, memory: learnMemRef.current.mistakes() ?? null, focusOwnsMove: ownsTheMoveForFocus,
                         habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []),
-                        decision: turnDecision !== null, rating: activeProfile?.currentRating ?? DEFAULT_STUDENT_RATING,
+                        decisionWhy: turnWhy,
                       });
                       const ladderSaid = holdLadder(ladderRef, setLadderShowMe, turn.ladder, [fenAfterReply, fenBefore], ladderKindsRef, learnMemRef.current.gameId ?? null);
                       const next = turn.memory;
@@ -13930,7 +13939,7 @@ export function CoachTeachPage({ mode }: {
               holdOf: (tag: string) => studentRecordRef.current.capabilities?.get(tag as MisconceptionTagId)?.hold,
               memory: learnMemRef.current.mistakes() ?? null, focusOwnsMove: ownsTheMoveForFocus,
               habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []),
-              decision: turnDecision !== null, rating: activeProfile?.currentRating ?? DEFAULT_STUDENT_RATING,
+              decisionWhy: turnWhy,
             });
             learnMemRef.current.noteMistakes(move.history.length, turn.memory);
             const ladderSaid = holdLadder(ladderRef, setLadderShowMe, turn.ladder, [move.fen, fenBefore], ladderKindsRef, learnMemRef.current.gameId ?? null);

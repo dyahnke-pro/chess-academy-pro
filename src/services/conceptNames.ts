@@ -14,13 +14,31 @@ import type { FundamentalId } from './principleAttribution';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { TacticType } from '../types';
 
+/** The pieces a material concept can name (never the king). */
+export type MaterialPiece = 'pawn' | 'knight' | 'bishop' | 'rook' | 'queen';
+/** WHAT WAS ACTUALLY LOST OR MISSED, by piece (fix C, the concept names were
+ *  too coarse: "a free piece" for a queen and for a missed queen win alike).
+ *  `hanging-*`: your piece, unguarded, taken; `free-*`: theirs, unguarded, there
+ *  to take; `winning-*`: theirs, guarded, won all the same. */
+export type MaterialConceptId = `hanging-${MaterialPiece}` | `free-${MaterialPiece}` | `winning-${MaterialPiece}`;
 /** The board ideas a line difference shows that no motif or fundamental names. */
-export type BoardConceptId = 'losing-exchange' | 'bishop-pair' | 'king-safety' | 'their-threat' | 'counting' | 'stalemate' | 'passed-pawn' | 'tempo';
+export type BoardConceptId = 'losing-exchange' | 'bishop-pair' | 'king-safety' | 'their-threat' | 'counting' | 'stalemate' | 'passed-pawn' | 'tempo' | MaterialConceptId;
 
 export type ConceptId = `motif:${MotifId}` | `fundamental:${FundamentalId}` | `board:${BoardConceptId}`;
 
+const MATERIAL_PIECES: readonly MaterialPiece[] = ['pawn', 'knight', 'bishop', 'rook', 'queen'];
+const art = (w: string): string => (/^[aeiou]/.test(w) ? 'an' : 'a');
+/** One fixed name per concept and piece ("a hanging rook", "a free queen").
+ *  A pawn left en prise is "a loose pawn": "hanging pawns" is a structure. */
+const MATERIAL_NAME = Object.fromEntries(MATERIAL_PIECES.flatMap((p) => [
+  [`hanging-${p}`, p === 'pawn' ? 'a loose pawn' : `a hanging ${p}`],
+  [`free-${p}`, `a free ${p}`],
+  [`winning-${p}`, `winning ${art(p)} ${p}`],
+])) as Record<MaterialConceptId, string>;
+
 /** The fixed words of the board ideas: a noun phrase, said mid-sentence. */
 const BOARD_CONCEPT_NAME: Readonly<Record<BoardConceptId, string>> = {
+  ...MATERIAL_NAME,
   'losing-exchange': 'losing the exchange',
   'bishop-pair': 'the bishop pair',
   'king-safety': 'king safety',
