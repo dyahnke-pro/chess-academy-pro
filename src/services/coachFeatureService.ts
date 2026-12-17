@@ -2714,8 +2714,8 @@ function* reviewSegmentSteps(
       // board (rule 3) and stays quiet.
       const openingPly = classifyPhase(fenPair.fenBefore, { ply: m.ply - 1 }) === 'opening';
       // 🔴 EVERY MOVE GETS ITS THOUGHT, BOTH SEATS, GRADED MOVES TOO (David
-      // 2026-12-09 22:48, plan step 2): only his ideas speak (`hisVoice`), so
-      // every idea of his can be said on its own board. The need gate and the
+      // 2026-12-09 22:48, plan step 2): every idea can be said on its own board.
+      // The need gate and the
       // flagged-move skip that stood here are gone from the thought.
       if (storyAll && studentColorWB) {
         const mine = moverColor === playerColor;

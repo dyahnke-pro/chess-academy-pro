@@ -54,14 +54,6 @@ export function learnVoiceAllows(channel: LearnVoiceChannel): boolean {
   return channel !== 'free-play';
 }
 
-/** WHICH DOOR DECIDED A LINE ON EACH CHANNEL, for the voice door's structural
- *  gate (`hisVoice.inHisVoice`): the turn door and the mistake ladder decided
- *  theirs already, the focus's own lines and what the student tapped for are
- *  the persona's job; a free-play line names none, so its words are read. */
-const CHANNEL_COMPUTER: Record<LearnVoiceChannel, string | undefined> = {
-  door: 'learnTurnDoor', mistake: 'mistakeLadder', owner: 'focusRunner', asked: 'learnAsked', lesson: 'thoughtComposer', 'free-play': undefined,
-};
-
 export function speakLearn(
   text: string,
   opts: { forced: boolean; intent: string; repeatOnPurpose?: boolean; channel: LearnVoiceChannel },
@@ -76,6 +68,5 @@ export function speakLearn(
     emitEverything({ surface: 'learn', door: 'voice-owner', lines: [{ computer: opts.intent, kind: null, text, said: false, why: `${ownerOf()} owns the voice` }] });
     return Promise.resolve();
   }
-  const computer = CHANNEL_COMPUTER[opts.channel];
-  return speakComputed(text, { forced: opts.forced, intent: opts.intent, ...(opts.repeatOnPurpose ? { repeatOnPurpose: true } : {}), ...(computer ? { computer } : {}) });
+  return speakComputed(text, { forced: opts.forced, intent: opts.intent, ...(opts.repeatOnPurpose ? { repeatOnPurpose: true } : {}) });
 }

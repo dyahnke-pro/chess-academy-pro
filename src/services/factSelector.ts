@@ -55,7 +55,7 @@ export type QuietReason = 'subsumed' | 'below-bar' | 'said-already' | 'importanc
   /** The BOARD forbids it here (`boardState`): a standing claim on a board in
    *  flux, or anything beside a mate but the mate. */
   | 'in-flux' | 'beside-mate'
-  /** Not his voice (`hisVoice.ts`): a noise computer's line, held. */
+  /** Held by the fitted handover bar (`thoughtComposer.handedToVoice`) or Learn's shape. */
   | 'not-his-idea';
 
 export interface QuietFact {

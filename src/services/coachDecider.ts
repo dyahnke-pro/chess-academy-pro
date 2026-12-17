@@ -29,8 +29,6 @@
 //   5. ORDER — most-important-first, with the student's weaknesses raised.
 // Steps 1–2 decide WHETHER, 3–5 decide WHAT. Silence at any step is a computed
 // verdict with a reason attached — never an absence.
-import { mirrorKeyOn, mirrorKeyedText, mirrorOrderWithin } from './mirrorKey';
-import { inHisVoice } from './hisVoice';
 import { boardVeto, isMateKind, type BoardState } from './boardState';
 import { computeImportance, type ImportanceSignals, type ImportanceTier, type ImportanceVerdict } from './narrationImportance';
 import { selectFacts, supportedFacts, barForTier, type QuietFact } from './factSelector';
@@ -457,21 +455,6 @@ export function decide(
   const { importance, speaks } = judgeMoment(signals, posture, student.momentBoost ?? NO_BOOST);
   const base = { tier: importance.tier, rank: importance.rank, faded: new Map<string, FadeLevel>() as ReadonlyMap<string, FadeLevel>, method: null };
 
-  // 0 — THE MIRROR KEY (`mirrorKey.ts`, David 2026-12-15: "Only the ideas he said get spoken by our
-  // coach"): on a mirrored video the key is the decider. His keyed sentences speak, in his order;
-  // every other fact is held as not-his-idea, and no other rule (importance, need, say-once, the
-  // method beat) adds or removes one. With no key loaded this step does nothing.
-  if (mirrorKeyOn()) {
-    // A facet that carries a keyed sentence among others ("The plan from here is …" with the plan
-    // step he says inside it) says its keyed sentences only, as the composer does (`mirrorKeyedText`).
-    const keyedOnly = bundle.facts.map((f) => { const k = mirrorKeyedText(f.text); return k && k.text !== f.text ? { ...f, text: k.text } : f; });
-    const his = keyedOnly.filter((f) => mirrorOrderWithin(f.text) !== null)
-      .sort((a, b) => (mirrorOrderWithin(a.text) ?? 0) - (mirrorOrderWithin(b.text) ?? 0));
-    const quiet = keyedOnly.filter((f) => !his.includes(f) && f.text.trim()).map((f) => ({ text: f.text, why: 'not-his-idea' as const }));
-    if (his.length === 0) return emit(posture, { ...base, speak: false, reason: 'empty', teaches: false, spoken: [], ...proofLedger([]), quiet }, student, null, keyedOnly, null);
-    return emit(posture, { ...base, speak: true, reason: 'spoken', teaches: true, spoken: his.map((f) => f.text), quiet, ...proofLedger(his) }, student, null, keyedOnly, his[0] ?? null, his);
-  }
-
   // 1 — THE MOMENT, but ONLY where silence is the default. On a 'walk' the
   // student asked for the sequence, so an unimportant moment is a QUIETER beat,
   // never a missing one.
@@ -522,10 +505,6 @@ export function decide(
     ? new Set(bundle.facts.filter((f) => isMateKind(f.kind) && FACT_ROLE[f.kind] === 'teach').flatMap((f) => [...(f.squares ?? []), ...mateLineSquares(f.lines)]))
     : undefined;
   const live = bundle.facts.filter((f) => {
-    // 2 — HIS VOICE (`hisVoice.ts`, David 2026-12-04): a noise computer's line
-    // is held on every surface the coach narrates, under its own name. What
-    // the student ASKED (a chat question, a tapped read) is answered in full.
-    if (posture !== 'asked' && !inHisVoice(f)) { provenQuiet.push({ text: f.text, why: 'not-his-idea' }); return false; }
     // 2a — THE BOARD (`boardState`), before anything is weighed: a claim the
     // board forbids here is not a candidate at all.
     const veto = boardVeto(f.kind, bundle.board, f.squares, FACT_ROLE[f.kind] === 'teach' ? mateSquares : undefined);

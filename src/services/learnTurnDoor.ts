@@ -29,7 +29,6 @@
  * Slice 1 (this file): route + record, behaviour-preserving. Ordering and dedupe are still
  * `buildVoicePackage`'s. Picking ONE lead per turn is the next slice.
  */
-import { inHisVoice } from './hisVoice';
 import { cutMarksWithWords } from './markAnchors';
 import { fadeText, fadeLevelOf, type FadeLevels } from './fadeText';
 import { shortenLevel } from './recordShortening';
@@ -1086,13 +1085,11 @@ export function decideTurn(
     if (!f.text.trim()) continue;
     offered.push(f.lane);
     if (f.lane === 'thought' && laneComputers.has(f.computer as string)) { if (!laneSaid.includes(f.lane)) laneSaid.push(f.lane); continue; }
-    // HIS VOICE (`hisVoice.ts`, one table for every door, David 2026-12-04).
     // A FACT ABOUT A BOARD THAT IS GONE IS NEVER SAID (2026-12-06). A fact on
     // the board after the student's move speaks only when it is about a move
     // already played — the student's move or their reply to it; a forecast
     // read there ("their counterplay is …d5") was answered by the reply.
     if (boards && !onSpeakableBoard(f, boards)) { if (!staleHeld.includes(f.lane)) staleHeld.push(f.lane); continue; }
-    if (!inHisVoice(f)) { if (!voiceHeld.includes(f.lane)) voiceHeld.push(f.lane); continue; }
     // HIS SHAPE IN LEARN (`learnDanyaShape.ts`, David 2026-12-06): their idea,
     // how to meet it, danger, a real mistake, a tactic, the name — the rest is held.
     if (!factSpeaksInLearn(f)) { if (!voiceHeld.includes(f.lane)) voiceHeld.push(f.lane); continue; }

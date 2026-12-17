@@ -13,7 +13,7 @@ import { voiceService } from './voiceService';
 
 export async function speakComputed(
   text: string,
-  opts: { forced: boolean; intent: string; repeatOnPurpose?: boolean; /** The computer (or door) that decided the line: the voice door gates by it (`hisVoice`). */ computer?: string },
+  opts: { forced: boolean; intent: string; repeatOnPurpose?: boolean },
 ): Promise<void> {
   if (!text.trim()) return;
   let voiced = text;
@@ -25,5 +25,5 @@ export async function speakComputed(
   if (!voiced.trim()) return;
   // `repeatOnPurpose`: a line that is the same words every time BY DESIGN (a
   // mission's fixed phrase) is not dropped as a repeat.
-  return opts.forced ? voiceService.speakForced(voiced, { ...(opts.repeatOnPurpose ? { repeatOnPurpose: true } : {}), ...(opts.computer ? { computer: opts.computer } : {}) }) : voiceService.speak(voiced, opts.computer ? { computer: opts.computer } : undefined);
+  return opts.forced ? voiceService.speakForced(voiced, opts.repeatOnPurpose ? { repeatOnPurpose: true } : undefined) : voiceService.speak(voiced);
 }

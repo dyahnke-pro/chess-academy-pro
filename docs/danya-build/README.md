@@ -12,8 +12,11 @@ summary, THIS FILE wins.
 2. Step 1: hand gold from his TRANSCRIPTS tied to exact FENs (not our notes — "they are
    missing key ideas").
 3. Step 2: build EVERY missing computer, not a few ("Build everything that is missing").
-4. Step 3: design/train the composer (and Learn's decider) to say ONLY the things he
-   says, at the moments he says them.
+4. Step 3 (REPLACED 2026-12-17, David: the build no longer depends on Danya — see
+   `PLAN-WHY-DECIDER.md`): the his-idea gate is DELETED at every door and the mirror key
+   and the fitted selector (`COMPOSER_SELECT`) are set aside, unwired (`mirrorKey` stays a
+   test tool). What is said is decided by the coach persona (`COACH-PERSONA.md`) and the
+   doors' own rules; his videos stay training and measurement data.
 5. Then work another game and repeat.
 6. The narration TABLE: generated from ALL his videos and ALL positions; it is "a
    massively important part of the build" — double and triple check it.
@@ -96,14 +99,13 @@ His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 bei
 - Lesson composer: a fact on the move's own squares leads (`thoughtComposer.touchesMove`);
   Learn door: the fact on their reply's squares leads (`learnTurnDoor.squaresChanged`).
 - `opponentIntent` reads the seat. Lessons name the opening on the move that makes it,
-  once a game (`lastSaidOpening`). `hisVoice`: picturePlan speaks.
+  once a game (`lastSaidOpening`).
 - Computers: `evalWords`, `planIdeas` (owns the structure plan), `lineTactics` (no
   self-capturing pins, grouped repeats/mates), `whyNotMove` (king-walk only when forced,
   grouped check-king, drops a "loses" temptingRefuted owns), `squareReads`,
   `purposeIdeas`, `boardJudgements`, `habitMoments`, `tryLines` (60/63 tries),
   deeper opening book (`masters-explorer-book.json`, 42/43 theory ideas; QGD #11/#140/#141
-  excluded as refuted by master games: lead to hand-review), `danyaSelect` composer
-  (`COMPOSER_SELECT='danya'`, fitted on old facts — being re-fit).
+  excluded as refuted by master games: lead to hand-review).
 - Coverage: tries 95%, book 98%, purpose 100%, squares 100%, tactics 96%, why-not 88%,
   plans 56%, habits 38%, evalWords 52/136 on the reviewer's count.
 

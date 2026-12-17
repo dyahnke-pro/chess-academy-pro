@@ -26,10 +26,8 @@
 //      interface talk).
 // Surfaces differ only in which steps they ask for and whose record they
 // read; the order and the choice are this file's.
-import { mirrorKeyOn, mirrorKeyedText } from './mirrorKey';
 import { Chess } from 'chess.js';
 import { rawFiring } from './firingSwitch';
-import { composerSelect } from './danyaSelect';
 import { shortenLevel } from './recordShortening';
 import { fadeText, type FadeLevels } from './fadeText';
 import { stripThink } from '../utils/thinkPause';
@@ -46,7 +44,6 @@ import { sameClaim } from './factSelector';
 import { buildVoicePackage, claimKey, joinSpoken, spokenSentenceKeys, type VoiceFact } from './voicePackage';
 import { TEACHING_MOVES } from './teachingMoves';
 import { buildPicture, isDetailOf } from './positionPicture';
-import { inHisVoice as hisVoiceOf } from './hisVoice';
 
 /** THE STEPS OF ONE THOUGHT, in the order they are said (WO-THINK-01):
  *    danger  — what is attacked on the board right now (always first);
@@ -208,7 +205,7 @@ export interface ComposedThought {
   /** The facts that spoke, in spoken order. */
   kept: ThoughtFact[];
   /** Facts that did not speak, and why — so a quiet move is diagnosable. */
-  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' | 'not-his-idea' | 'try-cap' | 'idea-owned-by-line' }>;
+  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' | 'not-his-idea' | 'one-reason' | 'try-cap' | 'idea-owned-by-line' }>;
 }
 
 /** THE STEPS ANOTHER LINE ON THIS MOVE ALREADY LEADS (Review's rule or point
@@ -633,12 +630,11 @@ export function capTries(facts: readonly ThoughtFact[], moveSquares: ReadonlySet
 export function handedToVoice(
   facts: readonly ThoughtFact[],
   bar: number = GATE.bar,
-  voice: boolean = false,
 ): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
   const topStake = facts.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
   const held: ComposedThought['held'] = [];
   const kept = facts.filter((f) => {
-    if (!f.text.trim() || mateProven(f) || (hisIdea(f, topStake, bar) && (!voice || hisVoiceOf(f)))) return true;
+    if (!f.text.trim() || mateProven(f) || hisIdea(f, topStake, bar)) return true;
     held.push({ fact: f, why: 'not-his-idea' });
     return false;
   });
@@ -646,9 +642,6 @@ export function handedToVoice(
 }
 
 
-/** HIS VOICE (`hisVoice.ts`, one table for every door): a fact a computer of
- *  pure noise made is held as `not-his-idea` on every surface but chat. */
-export { inHisVoice } from './hisVoice';
 
 /** The ideas a lesson's one-reason rule never holds behind the move's lead:
  *  what wins, mates or must be answered now. */
@@ -764,44 +757,15 @@ export function composeThought(
   // THE BAR RUNS FIRST (`handedToVoice` above): an idea he would not spend a
   // sentence on never reaches the voice. Held, never deleted — its computer
   // still ran and still fed the student's record.
-  // HIS VOICE (`hisVoice.ts`): no surface but chat says a noise computer's
-  // line. ONE REASON A MOVE is the lesson's alone: Review is the deep dive and
-  // says every job (David 2026-12-04: "Review is suppose to be a deep dive").
-  // WHAT HE WOULD SAY AT THIS MOVE (`danyaSelect`): on a lesson, the fitted
-  // selector picks the move's facts in place of the kind bar — held out on his
-  // own games it says his idea far more often than the order did. The old bar
-  // stays one flag away (`COMPOSER_SELECT`).
-  // Review has its own table and its own flag (`REVIEW_SELECT`), fitted on his
-  // review talk only.
-  // THE BAR IS LEARN'S ALONE (David 2026-12-09: "an idea built from a board
-  // must be said on that board"; Review is the deep dive): Review holds no
-  // fact as not-his-idea — neither the fitted selector nor the kind bar runs
-  // there. Only a noise computer's line stays out (his voice, as on every
-  // surface but chat).
-  // 🔴 ONLY HIS IDEAS ARE SPOKEN (David 2026-12-09 22:48) — this REPLACES the
-  // fitted bar, the noise-computer voice filter and their exemptions (the
-  // move's top fact, the opening's name, the danger step) on the lesson and
-  // Review: a fact is spoken only when its computer and claim shape are one of
-  // his built ideas (`danyaIdeas.isHisIdea`, the one table). The rest is held
-  // as not-his-idea — computed, recorded, never said. Chat answers anything
-  // (David 22:50): it keeps its own handover.
-  const handed = surface === 'chat'
-    ? handedToVoice(given2, GATE.bar, false)
-    : ((): { facts: ThoughtFact[]; held: ComposedThought['held'] } => {
-      // THE MIRROR KEY decides on a mirrored video (`mirrorKey.ts`): his keyed sentences only.
-      const his = mirrorKeyOn()
-        ? given2.flatMap((f) => { const k = mirrorKeyedText(f.text); return k ? [k.text === f.text ? f : { ...f, text: k.text, alsoText: undefined }] : []; })
-        : given2.filter((f) => hisVoiceOf(f));
-      const notHis = given2.filter((f) => !his.some((h) => h.id === f.id)).map((f) => ({ fact: f, why: 'not-his-idea' as const }));
-      // EVERY BUILT IDEA OF HIS IS HANDED TO THE VOICE: nothing fitted may
-      // veto it (the fitted selector held built rows as not-his-idea — Fixer
-      // D, 1671V8LrEwk#65, 26ZXZEiudhA#11).
-      return { facts: his, held: notHis };
-    })();
-  // ONE REASON A MOVE was the old door's proxy for "what he would say": with
-  // the selector picking, the move's facts it kept are his, and only the
-  // same-claim, already-said and refused holds still apply.
-  const voiceOnly = surface === 'lesson' && composerSelect() !== 'danya';
+  // NO HIS-IDEA GATE (David 2026-12-17: the build no longer depends on
+  // Danya — PLAN-WHY-DECIDER.md). Every surface hands the voice what the
+  // fitted bar keeps (bar 0: nothing is barred); what is said is decided by
+  // the holds below — the same idea, the voice's refusal, already said, the
+  // record — and on a lesson by one reason a move.
+  const handed = handedToVoice(given2, GATE.bar);
+  // ONE REASON A MOVE on a lesson (COACH-PERSONA §3: a real decision answered
+  // well → the move's one reason); Review is the deep dive and says every job.
+  const voiceOnly = surface === 'lesson';
   // ON REVIEW A FACT THAT NAMES A SQUARE THE PICKED ONE DOES NOT IS A SECOND
   // FINDING (danya b3, the held dump: "their bishop on f8 can only come out to
   // e7" was held behind "…d6 shuts in their bishop on f8" — the same squares
@@ -836,11 +800,7 @@ export function composeThought(
   // green, and then nothing says the claim at all. `undoHoldsOnPromises`
   // below settles that once the picking is done.
   const saidWithMoreBy = new Map<string, ThoughtFact>();
-  // ON A MIRRORED VIDEO THE KEY IS THE DECIDER (mirrorKey.ts): every keyed sentence is one of his ideas
-  // on this board, so no keyed fact is held behind another (a twin claim, a restated board, a line that
-  // owns the idea, a say-once memory): only the same sentence twice is one.
-  const KEYED = mirrorKeyOn();
-  if (!KEYED) for (const f of facts) if (f.text.trim()) { const g = dominatorOf(f); if (g) saidWithMoreBy.set(f.id, g); }
+  for (const f of facts) if (f.text.trim()) { const g = dominatorOf(f); if (g) saidWithMoreBy.set(f.id, g); }
   const saidWithMore = (f: ThoughtFact): boolean => saidWithMoreBy.has(f.id);
   for (const f of facts) if (f.text.trim() && saidWithMore(f)) held.push({ fact: f, why: 'same-idea' });
   const indexed = facts.map((f, i) => ({ f, i })).filter(({ f }) => f.text.trim().length > 0 && !saidWithMore(f));
@@ -859,10 +819,7 @@ export function composeThought(
   // refused as untrue on the board, and the true "Nh5 is about as good" behind
   // it was held as not the lead's support — the step said nothing). The one
   // voice package is asked at pick time, against what is already picked.
-  // Under the key a sentence is said once (its own words), never held for a claim another keyed sentence shares.
-  const sentenceKeys = (ks: Iterable<string>): string[] => [...ks].filter((k) => !KEYED || !k.startsWith(claimKey('')));
-  const pickedSaid = new Set<string>(sentenceKeys(memory?.keys ?? []));
-  const keyedSaid = new Set<string>();
+  const pickedSaid = new Set<string>(memory?.keys ?? []);
   const voiceRefuses = (f: ThoughtFact): ComposedThought['held'][number]['why'] | null => {
     const pkg = buildVoicePackage([{ kind: 'computed', text: f.text, fen: f.fen, altFen: f.altFen, squares: f.squares, claims: ownClaims(f), lines: f.lines, proof: f.proof }], undefined, pickedSaid);
     if (pkg.kept.length > 0) return null;
@@ -875,7 +832,7 @@ export function composeThought(
     if (refused) { held.push({ fact: f, why: refused }); return false; }
     picked.push(said);
     const pkg = buildVoicePackage([{ kind: 'computed', text: said.text, fen: said.fen, altFen: said.altFen, squares: said.squares, claims: said.claims, lines: said.lines, proof: said.proof }], undefined, pickedSaid);
-    if (!KEYED) for (const key of spokenSentenceKeys(pkg)) pickedSaid.add(key);
+    for (const key of spokenSentenceKeys(pkg)) pickedSaid.add(key);
     return true;
   };
   for (const f0 of sorted) {
@@ -884,15 +841,6 @@ export function composeThought(
       ? { ...f0, text: f0.onceSaid.text, alsoText: undefined, claims: f0.claims.filter((c) => c !== f0.onceSaid?.claim) }
       : f0;
     if (!reg.steps.has(f.step)) { held.push({ fact: f, why: 'step-not-asked' }); continue; }
-    if (KEYED) {
-      // …held only when every sentence of it is already picked in this thought (the same words twice);
-      // two keyed sentences that open on the same move are two of his ideas, not twins.
-      const t = mirrorKeyedText(f.text)?.text ?? f.text;
-      const ss = t.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
-      if (ss.every((x) => keyedSaid.has(x))) { held.push({ fact: f, why: 'same-idea' }); continue; }
-      if (pick(f, { ...f, text: t, alsoText: undefined })) { ss.forEach((x) => keyedSaid.add(x)); if (!leadOf.has(f.step)) leadOf.set(f.step, f); }
-      continue;
-    }
     // ALREADY SAID in this lesson, review or game: it never takes a step's
     // lead, so the next fact of the step can say something new.
     if (memory && ownClaims(f).some((c) => memory.keys.has(claimKey(c)))) { held.push({ fact: f, why: 'already-said' }); continue; }
@@ -951,7 +899,7 @@ export function composeThought(
       // A FORCING job is never a plain second job: "their queen attacks your
       // queen on c8, and it hangs" is the turn's danger, whatever led it (the
       // merge's composerSaysOnce read, 2026-12-04). Only a quiet job waits.
-      if (voiceOnly && depth !== 'hidden' && !FORCING_IDEAS.has(f.idea)) { held.push({ fact: f, why: 'not-his-idea' }); continue; }
+      if (voiceOnly && depth !== 'hidden' && !FORCING_IDEAS.has(f.idea)) { held.push({ fact: f, why: 'one-reason' }); continue; }
       pick(f, said(f.alsoText ?? f.text));
       continue;
     }
@@ -968,7 +916,7 @@ export function composeThought(
   // board ("You play Nxe3 — it takes back the bishop") says nothing.
   for (const st of new Set(picked.map((f) => f.step))) {
     const inStep = picked.filter((f) => f.step === st);
-    if (!KEYED && inStep.every((f) => f.restates)) {
+    if (inStep.every((f) => f.restates)) {
       const at = picked.indexOf(inStep[0]);
       for (const f of inStep) { held.push({ fact: f, why: 'restates' }); picked.splice(picked.indexOf(f), 1); }
       // …AND THE FACT THAT EXPLAINS THE SAME IDEA TAKES ITS PLACE (task 172:
@@ -1015,7 +963,7 @@ export function composeThought(
   // habit is worse than one held. Same shape as the two passes just above.
   {
     const spoke = new Set(picked.map((p) => p.id));
-    for (const f of KEYED ? [] : facts) {
+    for (const f of facts) {
       const g = saidWithMoreBy.get(f.id);
       if (!g || spoke.has(g.id) || spoke.has(f.id)) continue;
       if (!reg.steps.has(f.step)) continue;
@@ -1063,22 +1011,7 @@ export function composeThought(
   // thought order, against everything already said (the memory, then this
   // thought's own earlier facts) — so a kept line is known by the fact it came
   // from, never matched back by its words.
-  // HIS ORDER on a mirrored video: the key says when in the video he says each idea.
-  // ON A MIRRORED VIDEO NOTHING COMES BACK: the passes above re-admit from every fact (the move's
-  // job, a second job), so the key is applied once more here, by the fact's identity (a re-admitted
-  // fact may be reworded as a second job), and everything else is held as not-his-idea.
-  if (mirrorKeyOn()) {
-    const order = new Map<string, number>();
-    for (const f of facts) { const o = mirrorKeyedText(f.text)?.order ?? null; if (o !== null) order.set(f.id, o); }
-    for (let i = picked.length - 1; i >= 0; i--) {
-      if (order.has(picked[i].id)) continue;
-      const [gone] = picked.splice(i, 1);
-      const orig = facts.find((f) => f.id === gone.id) ?? gone;
-      if (!held.some((h) => h.fact.id === orig.id)) held.push({ fact: orig, why: 'not-his-idea' });
-    }
-    picked.sort((a, b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
-  }
-  const said = new Set<string>(sentenceKeys(memory?.keys ?? []));
+  const said = new Set<string>(memory?.keys ?? []);
   const kept: ThoughtFact[] = [];
   const keptVoice: VoiceFact[] = [];
   const named = new Map<string, number>();
@@ -1092,7 +1025,7 @@ export function composeThought(
     // (danya b3, the computed-not-said list: habits, "your king on g1 is the
     // problem", "Bb3 is about as good as Bd3" were each held for naming
     // squares already named). The rule holds on the lesson and chat.
-    if (!KEYED && surface !== 'review' && f.kind !== 'method' && !isStaked(f.stakes) && f.squares.length > 0 && f.squares.every((sq) => (named.get(sq) ?? 0) >= 2)) {
+    if (surface !== 'review' && f.kind !== 'method' && !isStaked(f.stakes) && f.squares.length > 0 && f.squares.every((sq) => (named.get(sq) ?? 0) >= 2)) {
       held.push({ fact: f, why: 'already-said' });
       continue;
     }
@@ -1102,7 +1035,7 @@ export function composeThought(
       continue;
     }
     const k = pkg.kept[0];
-    if (!KEYED) for (const key of spokenSentenceKeys(pkg)) said.add(key);
+    for (const key of spokenSentenceKeys(pkg)) said.add(key);
     for (const sq of k.text.match(/\b[a-h][1-8]\b/g) ?? []) named.set(sq, (named.get(sq) ?? 0) + 1);
     kept.push({ ...f, text: k.text, lines: k.lines });
     keptVoice.push(k);
