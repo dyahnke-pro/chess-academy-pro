@@ -1475,6 +1475,18 @@ function safeGrabRead(w: LineWalk, mover: Color): TryClaim | null {
   if (w.moves.slice(1, q + 1).some((x) => x.color !== mover && x.to === m.to && x.captured)) return null;
   const net = material(w.boards[q + 1], mover) - material(w.boards[q + 1], other(mover)) - (material(w.boards[0], mover) - material(w.boards[0], other(mover)));
   if (net < V[m.captured as PieceSymbol]) return null;
+  // THE GRABBER IS FOLLOWED TO THE LINE'S END (v6b F26: Nxd6 …e5 Qb4 …Nb8
+  // Be3 …Rxd6 — the quiet cut came after …e5 and the knight fell later). A
+  // grab whose piece the line takes later, or whose gain the line's end has
+  // given back, is not safe.
+  let at: string = m.to;
+  for (const x of w.moves.slice(1)) {
+    if (x.color === mover && x.from === at) at = x.to;
+    else if (x.color !== mover && x.captured && x.to === at) return null;
+  }
+  const last = w.boards[w.boards.length - 1];
+  const endNet = material(last, mover) - material(last, other(mover)) - (material(w.boards[0], mover) - material(w.boards[0], other(mover)));
+  if (endNet < V[m.captured as PieceSymbol]) return null;
   // A guard of the square that cannot take: pinned to its king on the board the grab leaves.
   const after = w.boards[1];
   const legalBack = new Set(after.moves({ verbose: true }).filter((x) => x.to === m.to).map((x) => x.from as string));
@@ -2260,13 +2272,26 @@ export function trappedOn(b: Chess): Array<{ unit: TryUnit; win: string }> {
   }
   return out;
 }
+/** The engine's own line bears the trap out: from board `i` on, the other
+ *  side takes the unit, wherever it went (v6b F28: "…Rxc8 wins it" when the
+ *  line plays …Qf6 and …Rxc8 runs into Na7, forking rook and queen). A piece
+ *  the read calls trapped that the best play never wins is not said trapped. */
+function lineTakes(w: LineWalk, i: number, unit: TryUnit): boolean {
+  let at: string = unit.square;
+  for (const x of w.moves.slice(i)) {
+    if (x.color === unit.color && x.from === at) at = x.to;
+    else if (x.color !== unit.color && x.captured && x.to === at) return true;
+  }
+  return false;
+}
+
 function trappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const q = quietIndex(w);
   const at = q < 0 ? w.moves.length - 1 : q;
   const root = trappedOn(w.boards[0]);
   // the first board of the line (to its quiet end) where a piece is newly trapped
   for (let i = 1; i <= at + 1 && i < w.boards.length; i += 1) {
-    const t = trappedOn(w.boards[i]).find((x) => !root.some((y) => y.unit.square === x.unit.square) && !(w.moves[i - 1].color === x.unit.color && w.moves[i - 1].to === x.unit.square));
+    const t = trappedOn(w.boards[i]).find((x) => !root.some((y) => y.unit.square === x.unit.square) && !(w.moves[i - 1].color === x.unit.color && w.moves[i - 1].to === x.unit.square) && lineTakes(w, i, x.unit));
     if (t) return { claim: { kind: 'trapped', unit: t.unit, win: t.win }, at: i - 1 };
   }
   return null;
