@@ -1,5 +1,35 @@
 # Root-cause plan — the why and the decider (2026-12-17)
 
+## 🔴 DECIDED 2026-12-17 14:56 (David: "Agreed. Same page."): THE BUILD NO LONGER DEPENDS ON DANYA
+- The research-based persona (COACH-PERSONA.md, COACH-VOICE.md) decides what is said. Not a match to his commentary.
+- The his-idea gate is DELETED at every door (learnTurnDoor, coachDecider, thoughtComposer.handedToVoice,
+  voiceService) — not restructured. The slots decide (fix A). Fix D now means this deletion.
+- The mirror key and the Danya-fitted composer select are SET ASIDE (not wired; mirror key kept as a test tool).
+- Goals and measures: every real mistake answered; one why per correction / decision turn (cause + contrast +
+  proof); false = 0; Learn < 1 s. His amount per board is a sanity reference only, never a target. The 95%-of-his-
+  ideas bar is retired.
+- His data stays as a RESOURCE: his tagged ideas / gold rank candidates inside a slot (O) and spot-check that our
+  whys are the kind a strong player gives. Nothing he said is ever spoken.
+- README + CLAUDE.md rewritten to match (old wording deleted), with step 1.
+
+## THE WHY — WE DO NOT MESS IT UP THIS TIME (David 2026-12-17: "The why part has also been a constant struggle")
+What went wrong before: the why was a sentence some computer happened to produce, picked fact by fact, filtered by
+wording, checked by counting words. So:
+1. **The why is a TYPE, not a sentence.** `WhyUnit { move, cause, contrast, proof }` — required fields, each a
+   board-stamped fact with its own proof. A correction or decision turn without one cannot be produced (compile
+   + gate), unless the door records the named reason it had none (no candidate cause on the board).
+2. **Each part is checked by the board, not by words.** cause: its computer's proof holds on the line; contrast: a
+   real legal move (their move / the human-model move / the tempting try), refuted by an engine line; proof: the
+   line is legal and reaches the claimed result at the read's depth (lineTrust). A part that fails is dropped, never
+   rephrased.
+3. **The concept is named in fixed words** (the name table), so the same why sounds the same every time.
+4. **Short by construction**: one cause, one contrast; the line drawn, its point spoken; fits the brief cap.
+5. **Tested on real boards before anything else is built on it**: a fixed set of real mistakes (keyed videos +
+   David's record) where the right why is written by hand first; the unit must match the hand why's cause and
+   contrast. Tests fail on today's code.
+6. **Read by a person every step** (the David-level audit): every why line printed and read against its board —
+   engine on every claim, before it is called done. Numbers never replace reading.
+
 Goal: every Learn correction and good decision says ONE why (cause + contrast + proof), every real mistake is
 addressed, Review goes deep without burying the why, nothing false. Measured against: his amount per board
 (1.7 / 2.4 / 1.2 by phase), his lead idea first, mistakes answered (keyed: 9/43 today), facts per Review board
