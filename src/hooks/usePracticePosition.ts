@@ -3,6 +3,7 @@ import { stockfishEngine } from '../services/stockfishEngine';
 import type { MoveResult } from './useChessGame';
 import type { BoardAnnotationCommand } from '../types';
 import { answerShown, liveMovePrice } from '../services/coachDecider';
+import { refuteWrongTry } from '../services/puzzleTeaching';
 import { Chess } from 'chess.js';
 
 /** The engine's move said as a player says it (SAN), never raw UCI. */
@@ -106,9 +107,22 @@ export function usePracticePosition(): UsePracticePositionReturn {
         };
       }
 
+      // THE WHY OF THE TRY (one coach): the puzzle family's one reader, which
+      // opens with the why unit — what the try allowed — and never names the
+      // answer (the student still has tries left).
+      const refuted = await refuteWrongTry({
+        fenBefore: practicePosition.fen, wrongSan: moveResult.san,
+        analyse: async (fen) => {
+          if (fen === practicePosition.fen) { const l = analysisBefore.topLines[0]; return l?.moves.length ? { moves: l.moves, cpWhite: l.evaluation ?? null } : null; }
+          const a = await stockfishEngine.analyzePosition(fen, PRACTICE_DEPTH);
+          const l = a.topLines[0];
+          return l?.moves.length ? { moves: l.moves, cpWhite: l.evaluation ?? null } : null;
+        },
+      }).catch(() => null);
+      const left = `${3 - newAttempts} attempt${3 - newAttempts !== 1 ? 's' : ''} left`;
       return {
         type: 'wrong',
-        message: `Not quite — try again! (${3 - newAttempts} attempt${3 - newAttempts !== 1 ? 's' : ''} left)`,
+        message: refuted ? `${refuted.text} Try again (${left}).` : `Not quite — try again! (${left})`,
       };
     } catch {
       exitPractice();
