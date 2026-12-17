@@ -88,6 +88,10 @@ export type TryClaim =
   /** A king try that takes `square` from their king: the square their king
    *  steps to in the engine's best line, after `after`. */
   | { kind: 'king-keeps-out'; square: Square; after: string }
+  /** The try takes with check, so after their answer the mover takes `took`
+   *  with `second` before their capture `theirs` (on a unit of the mover's
+   *  their piece already hit when the check came) can be played. */
+  | { kind: 'check-tempo'; second: string; took: TryUnit; theirs: string }
   /** In the line the piece goes on to `to`, where it hits `hits`. */
   | { kind: 'route'; piece: PieceSymbol; to: Square; hits: TryUnit[]; frees: TryUnit | null; eyes: Square[]; atKing: boolean }
   /** What the try itself hits; `discovered`: a unit of theirs a piece of the
@@ -1408,6 +1412,27 @@ function checkBlockedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   return { claim: { kind: 'check-blocked', checker: { piece: cp.type, square: checkers[0], color: cp.color }, target, reply: dotted(r.san, r.color) }, at: 1 };
 }
 
+/** THE CHECK THAT BUYS A TEMPO: the try takes with check; their answer takes
+ *  nothing; the mover's next move takes again; and later in the line their
+ *  capture comes on a unit of the mover's that the capturing piece already hit
+ *  on the board the check left (it had to wait for the check). */
+function checkTempoRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0]; const r = w.moves[1]; const x = w.moves[2];
+  if (!t || !r || !x || !t.captured || !w.boards[1].isCheck() || r.captured || !x.captured) return null;
+  if (x.captured === 'k') return null;
+  for (let k = 3; k < w.moves.length; k += 2) {
+    const y = w.moves[k];
+    if (!y.captured) continue;
+    const victim = w.boards[1].get(y.to as Square);
+    if (!victim || victim.color !== t.color || victim.type === 'k') return null;
+    if (!w.boards[1].attackers(y.to as Square, r.color).includes(y.from as Square)) return null;
+    // The unit stood there all along (never the piece the try moved or the second capture).
+    if (y.to === t.to || y.to === x.to) return null;
+    return { claim: { kind: 'check-tempo', second: dotted(x.san, x.color), took: { piece: x.captured as PieceSymbol, square: x.to as Square, color: r.color }, theirs: dotted(y.san, y.color) }, at: 2 };
+  }
+  return null;
+}
+
 /** The try hits the piece at the back of a discovered check on the mover's own king, and when the front piece
  *  moves with that check the try's piece takes the checker. */
 function backPieceRead(w: LineWalk): { claim: TryClaim; at: number } | null {
@@ -2628,7 +2653,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), runsThroughRead(w, seatCp(read, mover)), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), outpostWatchOffRead(w), outpostGuardOnRead(w), outpostRivalGoneRead(w), cost < 60 ? fianchettoRoomRead(w) : null, cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), runsThroughRead(w, seatCp(read, mover)), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), cost < 60 ? checkTempoRead(w) : null, backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), outpostWatchOffRead(w), outpostGuardOnRead(w), outpostRivalGoneRead(w), cost < 60 ? fianchettoRoomRead(w) : null, cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     // MATERIAL THE ENGINE DOES NOT BEAR OUT IS NOT WON (mirror 1671V8LrEwk #70/#71, ply 14): two pawns' worth or
