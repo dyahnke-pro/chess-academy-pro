@@ -118,7 +118,8 @@ export type StepDoes =
   | { k: 'hits'; piece: string; square: string }
   | { k: 'frees'; bishop: string; square: string }
   | { k: 'develops' } | { k: 'castles' }
-  | { k: 'file'; file: string; open: boolean }
+  /** `target`: a pawn of theirs on that file the rook now hits and did not before (none: null). */
+  | { k: 'file'; file: string; open: boolean; target: string | null }
   | { k: 'lift' }
   | { k: 'toward-king' }
   | { k: 'king-in' }
@@ -1702,7 +1703,10 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
   if (m.piece === 'r') {
     const own = pawns(a, side).some((p) => p[0] === m.to[0]);
     const was = pawns(b, side).some((p) => p[0] === m.from[0]);
-    if (!own && (m.to[0] !== m.from[0] || was)) out.push({ k: 'file', file: m.to[0], open: !pawns(a, them).some((p) => p[0] === m.to[0]) });
+    if (!own && (m.to[0] !== m.from[0] || was)) {
+      const target = pawns(a, them).find((p) => p[0] === m.to[0] && a.attackers(p as Square, side).includes(m.to as Square) && !b.attackers(p as Square, side).includes(m.from as Square)) ?? null;
+      out.push({ k: 'file', file: m.to[0], open: !pawns(a, them).some((p) => p[0] === m.to[0]), target });
+    }
     const rel = (x: string): number => (side === 'w' ? rankOf(x) : 9 - rankOf(x));
     if (rel(m.from) <= 2 && rel(m.to) === 3) out.push({ k: 'lift' });
   }
