@@ -80,6 +80,12 @@ describe('a try is priced only where a second read agrees (mirror PmStO-m1Eu4 fa
     expect(said).not.toMatch(/…Bc6 is about as good as …Rad8/);
     expect(said).not.toMatch(/…Rad8 and …Bc6 come to the same/);
   });
+  it('d18 truth flags: "the engine\'s own choice" needs a clear lead on every read (…Qc6, …Qf6 on the line boards)', () => {
+    expect(boardSays('bn1r1rk1/1q3ppp/Bp1N1b2/1N2p3/PP2P3/4Q2P/2P2PP1/R2R2K1 w - - 3 21', 'b').join(' ')).not.toMatch(/…Qc6 is the engine's own choice/);
+    expect(boardSays('bnBr1rk1/5ppp/1p4q1/1N2pN2/Pb2P3/6QP/2P2PP1/R2R2K1 w - - 2 24', 'b').join(' ')).not.toMatch(/…Qf6 is the engine's own choice/);
+    // (Bf4 after …Bxd7 stays 'the engine's own choice': every read — d12, d16 root and fan, d20 — has it 26cp or more
+    //  ahead; only the local d18 read moves it; the rule speaks where every read agrees.)
+  });
   it('a price the second read agrees with is still said', () => {
     // the deep reads of the Bf4 board agree …Bc6 is the engine's choice
     const said = boardSays(BF4, 'w').join(' ');
