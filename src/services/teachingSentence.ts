@@ -4304,6 +4304,11 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'outpost-rival-gone': { const own = c.bishop.color === student ? 'your' : 'their'; const pawns = c.bishop.color === student ? 'yours' : 'theirs';
       return `${t.name} takes ${tryUnit(c.bishop, student)}, ${own} last ${c.dark ? 'dark' : 'light'}-squared bishop: no bishop of ${pawns} is left to contest ${c.square}, the outpost for ${tryUnit(c.knight, student)}, which no pawn of ${pawns} can ever hit.`; }
     case 'outpost-guard-on': return `${t.name} brings ${tryUnit(c.piece, student)} to cover ${c.square} too, the outpost for ${tryUnit(c.knight, student)}: no pawn of ${c.piece.color === student ? 'theirs' : 'yours'} can ever hit that square.`;
+    case 'xray-front': {
+      const where = c.line === 'diagonal' ? 'the diagonal' : c.line === 'file' ? `the ${c.piece.square[0]}-file` : `the ${c.piece.square[1]}${({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<string, string>)[c.piece.square[1]] ?? 'th'} rank`;
+      const own = c.piece.color === student ? 'your' : 'their';
+      return `${t.name} puts ${tryUnit(c.piece, student)} in front of ${tryUnit(c.behind, student)} on ${where}, and ${tryUnit(c.slider, student)} looks down it through only ${tryUnit(c.blocker, student)}: once that ${TRY_PIECE[c.blocker.piece]} moves, the ${TRY_PIECE[c.slider.piece]} hits ${own} ${TRY_PIECE[c.piece.piece]} with the ${TRY_PIECE[c.behind.piece]} behind it.`;
+    }
     case 'outpost-watch-off': return `If ${t.name}, ${tryUnit(c.piece, student)} no longer covers ${c.square}, the outpost for ${tryUnit(c.knight, student)}: no pawn of ${c.piece.color === student ? 'yours' : 'theirs'} can ever hit that square.`;
     case 'leaves-guard': {
       const whose = t.mover === student ? 'your' : 'their';
