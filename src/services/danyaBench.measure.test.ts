@@ -1348,6 +1348,8 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
           danya: d.map((x) => ({ kind: x.kind, squares: [...x.squares] })),
           facts: facts.map((f) => ({
             source: f.source, computer: f.computer, idea: f.idea, step: f.step, weight: f.weight, squares: [...f.squares], restates: f.restates === true,
+            // THE STAMP (2026-12-17): the claim keys carry the move a fact is about.
+            claims: [...((f as { claims?: readonly string[] }).claims ?? [])],
             // What rides on it (P1-10): the order's value, the expected-score
             // gap and the decision it answers — the replay's stakes and news.
             sv: stakeValue(f.stakes) ?? 0, wc: isStaked(f.stakes) ? stakeWc(f.stakes) : null, decision: isStaked(f.stakes) ? f.stakes.decision ?? null : null,
@@ -1364,6 +1366,8 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
       }
       for (const f of facts) {
         const sq = new Set<string>(f.squares.length ? f.squares : [p.to]);
+        // An idea the table lacks is named once, never a crash a whole run loses.
+        if (!IDEA_AS_KINDS[f.idea]) { console.error(`IDEA_AS_KINDS lacks ${String(f.idea)} (${f.source})`); continue; }
         const ideas = IDEA_AS_KINDS[f.idea].map((k) => ({ kind: k, squares: sq }));
         const hit = d.some((di) => covers(ideas, di));
         const key = `${f.source}|${f.idea}`;

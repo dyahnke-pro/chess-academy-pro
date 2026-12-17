@@ -1,0 +1,1437 @@
+{
+"weights": {
+"bias": -1.317139,
+"version": "tags-12boards-5videos",
+"w": {
+"comp=alsoGood": -0.103343,
+"comp=attackerDefenderCount": -0.011953,
+"comp=boardJudgements": -0.096872,
+"comp=boardPlanFacts": -0.127482,
+"comp=buildDeliberation": -0.042238,
+"comp=buildOpponentIntent": -0.050681,
+"comp=buildReviewMoveTeachingFact": 0.052249,
+"comp=chainBase": -0.030615,
+"comp=choiceWeight": -0.010087,
+"comp=computeMoveFundamentals": -0.000777,
+"comp=contrastMoves": -0.085435,
+"comp=deadWing": -0.037017,
+"comp=depthClauses": -0.042151,
+"comp=detectCentralKingDanger": -0.0264,
+"comp=engineJudgements": -0.003634,
+"comp=evalReading": -0.032668,
+"comp=evalWords": 0.074507,
+"comp=explainTemptingCapture": -0.097369,
+"comp=findColorComplexWeakness": -0.037755,
+"comp=findXrays": -0.002799,
+"comp=flexibleMove": -0.01728,
+"comp=guardRemovalConcept": -0.028898,
+"comp=habitCues": -0.048227,
+"comp=habitMoments": -0.492849,
+"comp=habitsOf": -0.029677,
+"comp=harmlessWeakPawns": -0.03836,
+"comp=inaccessibleHole": -0.008189,
+"comp=intoTheirCamp": -0.03184,
+"comp=itineraryAt": -0.012498,
+"comp=kingSiege": -0.076865,
+"comp=lineEndReads": -0.005031,
+"comp=lineTactics": 0.556658,
+"comp=moveAspects": -0.049727,
+"comp=moveJob": 0.127795,
+"comp=moveStops": -0.051317,
+"comp=noSafeChecks": -0.015035,
+"comp=openingEquivalence": -0.033077,
+"comp=openingStoryAt": 0.43268,
+"comp=openingTheoryFacts": -0.089457,
+"comp=opponentHabits": -0.000545,
+"comp=ownThreat": -0.10386,
+"comp=pictureCounterplay": 0.332451,
+"comp=pictureLedger": -0.126489,
+"comp=pictureTarget": -0.132514,
+"comp=pictureVerdict": -0.036994,
+"comp=pinStrain": -0.062448,
+"comp=planIdeas": -0.338756,
+"comp=planOfTheBoard": -0.126793,
+"comp=preparedOrder": -0.027941,
+"comp=preparesBreakClause": -0.02549,
+"comp=pressureOf": -0.03085,
+"comp=purposeIdeas": -0.09392,
+"comp=readCriticalMoment": -0.07913,
+"comp=royalDefenderTarget": -0.016291,
+"comp=situationLesson": 0.767128,
+"comp=squareChoice": 0.494918,
+"comp=squareReads": 0.488757,
+"comp=standingColour": -0.043729,
+"comp=tradeRelievesCramp": -0.033489,
+"comp=tryLines": 0.03421,
+"comp=whyNotMove": -0.216061,
+"idea=attack-king": -0.148705,
+"idea=castle": -0.269897,
+"idea=center": 0.220008,
+"idea=check": -0.015035,
+"idea=choice": 0.457319,
+"idea=develop": 0.497915,
+"idea=diagonal": -0.020303,
+"idea=eval": -0.434662,
+"idea=file": -0.047287,
+"idea=guard": -0.109186,
+"idea=king-safety": -0.044336,
+"idea=order": -0.077611,
+"idea=passed-pawn": -0.005698,
+"idea=plan": 0.110985,
+"idea=prepare": -0.129775,
+"idea=pressure": -0.226893,
+"idea=prevent": -0.121615,
+"idea=principle": -0.048227,
+"idea=rescue": -0.077395,
+"idea=route": -0.127331,
+"idea=space": 0.60079,
+"idea=tactic": 0.556658,
+"idea=tempo": -0.02335,
+"idea=theory": -0.122534,
+"idea=threat": 0.026066,
+"idea=trade": -0.033489,
+"idea=weakness": -0.236402,
+"idea=win-material": -0.151561,
+"own=False": -0.48501,
+"own=True": 0.483457,
+"ph*idea=mid/attack-king": -0.005995,
+"ph*idea=mid/center": -0.126712,
+"ph*idea=mid/choice": 0.073712,
+"ph*idea=mid/eval": -0.034967,
+"ph*idea=mid/guard": -0.035058,
+"ph*idea=mid/king-safety": -0.012775,
+"ph*idea=mid/order": -0.027941,
+"ph*idea=mid/passed-pawn": -0.005698,
+"ph*idea=mid/plan": -0.255712,
+"ph*idea=mid/prepare": -0.020856,
+"ph*idea=mid/pressure": -0.005368,
+"ph*idea=mid/prevent": -0.019213,
+"ph*idea=mid/principle": -0.0035,
+"ph*idea=mid/route": -0.026369,
+"ph*idea=mid/tempo": -0.003268,
+"ph*idea=mid/threat": -0.108322,
+"ph*idea=mid/weakness": -0.012624,
+"ph*idea=mid/win-material": -0.031755,
+"ph*idea=open/attack-king": -0.14271,
+"ph*idea=open/castle": -0.269897,
+"ph*idea=open/center": 0.34672,
+"ph*idea=open/check": -0.015035,
+"ph*idea=open/choice": 0.383608,
+"ph*idea=open/develop": 0.497915,
+"ph*idea=open/diagonal": -0.020303,
+"ph*idea=open/eval": -0.399695,
+"ph*idea=open/file": -0.047287,
+"ph*idea=open/guard": -0.074128,
+"ph*idea=open/king-safety": -0.031561,
+"ph*idea=open/order": -0.049669,
+"ph*idea=open/plan": 0.366697,
+"ph*idea=open/prepare": -0.108919,
+"ph*idea=open/pressure": -0.221525,
+"ph*idea=open/prevent": -0.102402,
+"ph*idea=open/principle": -0.044728,
+"ph*idea=open/rescue": -0.077395,
+"ph*idea=open/route": -0.100962,
+"ph*idea=open/space": 0.60079,
+"ph*idea=open/tactic": 0.556658,
+"ph*idea=open/tempo": -0.020082,
+"ph*idea=open/theory": -0.122534,
+"ph*idea=open/threat": 0.134388,
+"ph*idea=open/trade": -0.033489,
+"ph*idea=open/weakness": -0.223778,
+"ph*idea=open/win-material": -0.119805,
+"ph=mid": -0.662422,
+"ph=open": 0.660869,
+"pre=also-good": -0.103343,
+"pre=bishop-boxed": -0.019115,
+"pre=break-waits": -0.011614,
+"pre=camp-connect": -0.03184,
+"pre=castle-first": -0.008523,
+"pre=chain-base": -0.030615,
+"pre=complex": -0.037755,
+"pre=contrast": -0.085435,
+"pre=count": -0.011953,
+"pre=counterplay": 0.332451,
+"pre=cramp-trade": -0.033489,
+"pre=crippled-wing": -0.035438,
+"pre=dead-wing": -0.026317,
+"pre=entry-guard": -0.028898,
+"pre=flexible": -0.01728,
+"pre=habit": -0.529565,
+"pre=habit-cue": -0.048227,
+"pre=harmless-attack": -0.012508,
+"pre=holes": -0.022426,
+"pre=inaccessible": -0.008189,
+"pre=itinerary": -0.012498,
+"pre=judge": -0.01372,
+"pre=king-safe": -0.031561,
+"pre=king-under-fire": -0.012775,
+"pre=ledger": -0.126489,
+"pre=line": -0.042238,
+"pre=line-siege": -0.005031,
+"pre=line-tactic": -0.062469,
+"pre=maneuver": -0.002799,
+"pre=move": -0.261221,
+"pre=no-safe-checks": -0.015035,
+"pre=no-threat": -0.418442,
+"pre=not-yet-played": -0.032389,
+"pre=opening-identity": 0.52538,
+"pre=opens-file": -0.013118,
+"pre=own-threat": -0.10386,
+"pre=pawn-clamp": 0.60079,
+"pre=pf": -0.211617,
+"pre=picture-verdict": -0.036994,
+"pre=pin-frozen": -0.062448,
+"pre=pinned-capture": 0.619127,
+"pre=plan": -0.069861,
+"pre=plan-idea": -0.338756,
+"pre=plan-of-board": -0.080183,
+"pre=plan-target": -0.043673,
+"pre=quiet-wing": -0.0107,
+"pre=royal": -0.016291,
+"pre=siege": -0.049477,
+"pre=siege-balance": -0.014881,
+"pre=situation": 0.767128,
+"pre=space-no-edge": -0.002923,
+"pre=square": 0.494918,
+"pre=srr": -0.003268,
+"pre=standing": -0.051789,
+"pre=standing-colour": -0.043729,
+"pre=story": -0.092701,
+"pre=target": -0.088841,
+"pre=tempting": 0.202381,
+"pre=tempting-capture": -0.097369,
+"pre=try": 0.03421,
+"pre=uncontested-bishop": -0.006264,
+"proof=description": -0.598373,
+"proof=engine": -0.174062,
+"proof=exact": 0.384653,
+"proof=method": -0.13915,
+"proof=name": 0.52538,
+"rank": -0.947446,
+"restates": 0.706226,
+"role*idea=none/attack-king": -0.101407,
+"role*idea=none/center": -0.034938,
+"role*idea=none/check": -0.015035,
+"role*idea=none/choice": -0.164451,
+"role*idea=none/develop": -0.142234,
+"role*idea=none/eval": -0.146233,
+"role*idea=none/file": -0.020527,
+"role*idea=none/guard": -0.037244,
+"role*idea=none/king-safety": -0.044336,
+"role*idea=none/order": -0.049669,
+"role*idea=none/passed-pawn": -0.005698,
+"role*idea=none/plan": 0.110985,
+"role*idea=none/prepare": -0.022977,
+"role*idea=none/pressure": -0.058357,
+"role*idea=none/principle": -0.048227,
+"role*idea=none/rescue": -0.012508,
+"role*idea=none/route": -0.015297,
+"role*idea=none/space": 0.60079,
+"role*idea=none/tactic": -0.062469,
+"role*idea=none/tempo": -0.02335,
+"role*idea=none/threat": -0.050681,
+"role*idea=none/trade": -0.033489,
+"role*idea=none/weakness": -0.236402,
+"role*idea=none/win-material": -0.011953,
+"role*idea=other/choice": -0.108357,
+"role*idea=other/pressure": -0.062448,
+"role*idea=other/tactic": 0.619127,
+"role*idea=other/threat": 0.228591,
+"role*idea=other/win-material": -0.097369,
+"role*idea=played/attack-king": -0.047298,
+"role*idea=played/castle": -0.269897,
+"role*idea=played/center": 0.254946,
+"role*idea=played/choice": 0.730127,
+"role*idea=played/develop": 0.640148,
+"role*idea=played/diagonal": -0.020303,
+"role*idea=played/eval": -0.288429,
+"role*idea=played/file": -0.026761,
+"role*idea=played/guard": -0.071942,
+"role*idea=played/order": -0.027941,
+"role*idea=played/prepare": -0.106798,
+"role*idea=played/pressure": -0.106088,
+"role*idea=played/prevent": -0.121615,
+"role*idea=played/rescue": -0.064888,
+"role*idea=played/route": -0.112034,
+"role*idea=played/theory": -0.122534,
+"role*idea=played/threat": -0.151844,
+"role*idea=played/win-material": -0.042238,
+"role=none": -0.625706,
+"role=other": 0.579543,
+"role=played": 0.04461,
+"src=bestLine": -0.042238,
+"src=boardDepth": -0.315391,
+"src=boardTeacher": 0.052249,
+"src=briefing": -0.049727,
+"src=evalRead": -0.01561,
+"src=fundamental": -0.000777,
+"src=moveGains": -0.145237,
+"src=moveJob": 0.127795,
+"src=moveOrder": -0.027941,
+"src=openingStory": 0.43268,
+"src=openingTheory": -0.148024,
+"src=picture": 0.036454,
+"src=speedRun": -0.042151,
+"src=teachingMove": -0.073359,
+"src=weighed": 0.209725,
+"step=board": -0.329244,
+"step=choices": 0.269434,
+"step=habit": -0.523071,
+"step=line": -0.063729,
+"step=name": 0.492303,
+"step=notYet": -0.045221,
+"step=theirs": 0.105458,
+"step=verdict": -0.213514,
+"step=yours": 0.306032,
+"sv": -1.292813,
+"w": -0.057054
+}
+},
+"rows": [
+{
+"board": {
+"played": "g5h4",
+"ply": 15,
+"own": false
+},
+"facts": [
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g5f4:wins:e4",
+"try:wins:e4"
+],
+"weight": 48.0,
+"sv": 2065.9704929879676,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g5f4:plan:d5",
+"try:plan:d5"
+],
+"weight": 48.0,
+"sv": 2065.9704929879676,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g5f4:plan:d7,d6",
+"try:plan:d7,d6"
+],
+"weight": 48.0,
+"sv": 2065.9704929879676,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g5c1:wins:e4",
+"try:wins:e4"
+],
+"weight": 48.0,
+"sv": 1996.9494943303307,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g5c1:plan:d5",
+"try:plan:d5"
+],
+"weight": 48.0,
+"sv": 1996.9494943303307,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g5c1:plan:d7,d6",
+"try:plan:d7,d6"
+],
+"weight": 48.0,
+"sv": 1996.9494943303307,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g5e3:wins:e4",
+"try:wins:e4"
+],
+"weight": 48.0,
+"sv": 1822.2781252672016,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g5e3:bishop-pair:@rnbqr1k1/pppp1pp1/5n1p/2b3B1/3NP3/2N5/PPP1BPPP/R2QK2R w"
+],
+"weight": 48.0,
+"sv": 1822.2781252672016,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "moveJob",
+"computer": "moveJob",
+"idea": "rescue",
+"step": "theirs",
+"claims": [
+"move:g5h4:idea:rescue:h6"
+],
+"weight": 76.0,
+"sv": 1401.922699522985,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "fundamental",
+"computer": "computeMoveFundamentals",
+"idea": "rescue",
+"step": "theirs",
+"claims": [
+"move:g5h4:idea:rescue:f6"
+],
+"weight": 58.0,
+"sv": 1401.922699522985,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "fundamental",
+"computer": "computeMoveFundamentals",
+"idea": "pressure",
+"step": "theirs",
+"claims": [
+"move:g5h4:idea:threat:d8,f6"
+],
+"weight": 40.0,
+"sv": 1401.922699522985,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "boardTeacher",
+"computer": "buildReviewMoveTeachingFact",
+"idea": "threat",
+"step": "theirs",
+"claims": [
+"move:g5h4:idea:threat:f6"
+],
+"weight": 50.0,
+"sv": 1401.922699522985,
+"proof": "exact",
+"restates": false
+}
+],
+"scores": [
+0.5462113868343214,
+0.5344459189547128,
+0.5226419981521803,
+0.5182422554372419,
+0.5064069304189335,
+0.4945644202601367,
+0.5015392443073634,
+0.48969763251564796,
+0.134895636221264,
+0.10408894948352804,
+0.0741566093034551,
+0.12915670671231888
+]
+},
+{
+"board": {
+"played": "d8f6",
+"ply": 22,
+"own": true
+},
+"facts": [
+{
+"source": "weighed",
+"computer": "whyNotMove",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"tempting:c5f8",
+"try:c5f8",
+"why-not:retreat-tempo:c5,f8,b8"
+],
+"weight": 52.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:double-hit:f5,c3",
+"try:double-hit:f5,c3"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:route:f6,f5,c3",
+"try:route:f6,f5,c3"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:route:d4,f5",
+"try:route:d4,f5"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:plan:e1",
+"try:plan:e1"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:plan:h5,g8",
+"try:plan:h5,g8"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:plan:a6,c5",
+"try:plan:a6,c5"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:plan:d5,f6,a6",
+"try:plan:d5,f6,a6"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:new-guard:f8,h6",
+"try:new-guard:f8,h6"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g8f8:double-hit:h6,c3",
+"try:double-hit:h6,c3"
+],
+"weight": 48.0,
+"sv": 2680.679378611659,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g8f8:route:f6,h6,c3",
+"try:route:f6,h6,c3"
+],
+"weight": 48.0,
+"sv": 2680.679378611659,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g8f8:route:g4,f6,h6",
+"try:route:g4,f6,h6"
+],
+"weight": 48.0,
+"sv": 2680.679378611659,
+"proof": "exact",
+"restates": false
+}
+],
+"scores": [
+0.6824682500341459,
+0.6904337828129222,
+0.6802184200913552,
+0.6698271641185088,
+0.6592673864284795,
+0.6485470834768373,
+0.6376748619728857,
+0.62665991962586,
+0.6155120212924926,
+0.613628336215061,
+0.6023382424483965,
+0.5909381673572165
+]
+},
+{
+"board": {
+"played": "d7d6",
+"ply": 30,
+"own": true
+},
+"facts": [
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:e2d3:plan:b6,b5",
+"try:plan:b6,b5"
+],
+"weight": 48.0,
+"sv": 1662.8050743214285,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:e2d3:plan:c5,d7",
+"try:plan:c5,d7"
+],
+"weight": 48.0,
+"sv": 1662.8050743214285,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:e2d3:plan:d4,c5,g1",
+"try:plan:d4,c5,g1"
+],
+"weight": 48.0,
+"sv": 1662.8050743214285,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:e2d3:frees-queen:d1,h5",
+"try:frees-queen:d1,h5"
+],
+"weight": 48.0,
+"sv": 1662.8050743214285,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "whyNotMove",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"tempting:c7c5",
+"try:c7c5",
+"why-not:hole:c7,c5,d6"
+],
+"weight": 52.0,
+"sv": 1328.4926756735417,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c7c5:plan:c8",
+"try:plan:c8"
+],
+"weight": 48.0,
+"sv": 1328.4926756735417,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c7c5:plan:d6,d5",
+"try:plan:d6,d5"
+],
+"weight": 48.0,
+"sv": 1328.4926756735417,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c7c5:pawn-guard:d4",
+"try:pawn-guard:d4"
+],
+"weight": 48.0,
+"sv": 1328.4926756735417,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c7c5:gives-hole:d6,g3",
+"try:gives-hole:d6,g3"
+],
+"weight": 48.0,
+"sv": 1328.4926756735417,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:a2a4:plan:d7,e8,g5",
+"try:plan:d7,e8,g5"
+],
+"weight": 48.0,
+"sv": 1303.317660825495,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:a2a4:plan:d7",
+"try:plan:d7"
+],
+"weight": 48.0,
+"sv": 1303.317660825495,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "whyNotMove",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"tempting:c7c6",
+"try:c7c6",
+"why-not:hole:c7,c6,d6"
+],
+"weight": 52.0,
+"sv": 1269.880637675064,
+"proof": "exact",
+"restates": false
+}
+],
+"scores": [
+0.42418756193158247,
+0.41266031515471424,
+0.40122804519830574,
+0.38990224160267156,
+0.39283526059446455,
+0.4016968288021484,
+0.3903664194820098,
+0.37915307141356297,
+0.36806735708159716,
+0.3596139064736527,
+0.3487785427475001,
+0.3226198855525781
+]
+},
+{
+"board": {
+"played": "e8g8",
+"ply": 12,
+"own": false
+},
+"facts": [
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c8f5:route:e4,c3,d2",
+"try:route:e4,c3,d2"
+],
+"weight": 48.0,
+"sv": 1321.73683410617,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c8f5:route:g5,e4,h7",
+"try:route:g5,e4,h7"
+],
+"weight": 48.0,
+"sv": 1321.73683410617,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c8f5:reply-hits:f5",
+"try:reply-hits:f5"
+],
+"weight": 48.0,
+"sv": 1321.73683410617,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c8f5:plan:e4,c3",
+"try:plan:e4,c3"
+],
+"weight": 48.0,
+"sv": 1321.73683410617,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:a7a6:route:c5,b7,d7",
+"try:route:c5,b7,d7"
+],
+"weight": 48.0,
+"sv": 1275.8755389250412,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:a7a6:frees-square:a7,a8",
+"try:frees-square:a7,a8"
+],
+"weight": 48.0,
+"sv": 1275.8755389250412,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:a7a6:plan:d3,a4,c5",
+"try:plan:d3,a4,c5"
+],
+"weight": 48.0,
+"sv": 1275.8755389250412,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:a7a6:plan:d3",
+"try:plan:d3"
+],
+"weight": 48.0,
+"sv": 1275.8755389250412,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c7c6:route:e5,d7",
+"try:route:e5,d7"
+],
+"weight": 48.0,
+"sv": 1266.6974403086308,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c7c6:route:a5,c3",
+"try:route:a5,c3"
+],
+"weight": 48.0,
+"sv": 1266.6974403086308,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c7c6:plan:d3,e5,f3",
+"try:plan:d3,e5,f3"
+],
+"weight": 48.0,
+"sv": 1266.6974403086308,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c7c6:plan:d3",
+"try:plan:d3"
+],
+"weight": 48.0,
+"sv": 1266.6974403086308,
+"proof": "exact",
+"restates": false
+}
+],
+"scores": [
+0.6238901116424451,
+0.6127106213303692,
+0.6014111300531183,
+0.5900025679018706,
+0.5833077674752866,
+0.5717500138585966,
+0.5601134383110928,
+0.5484104107263682,
+0.5376369319654226,
+0.5258421378307235,
+0.5140184353028339,
+0.5021790213799848
+]
+},
+{
+"board": {
+"played": "e1c1",
+"ply": 21,
+"own": true
+},
+"facts": [
+{
+"source": "weighed",
+"computer": "whyNotMove",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"tempting:g2g4",
+"try:g2g4",
+"why-not:pawn-loose:g2,g4,f3"
+],
+"weight": 52.0,
+"sv": 1587.147561318332,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g2g4:double-hit:f5,h5",
+"try:double-hit:f5,h5"
+],
+"weight": 48.0,
+"sv": 1587.147561318332,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g2g4:route:e4,c3,d2,f2,g3",
+"try:route:e4,c3,d2,f2,g3"
+],
+"weight": 48.0,
+"sv": 1587.147561318332,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g2g4:count:g4,g4",
+"try:count:g4,g4"
+],
+"weight": 48.0,
+"sv": 1587.147561318332,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g2g4:plan:h5,g6",
+"try:plan:h5,g6"
+],
+"weight": 48.0,
+"sv": 1587.147561318332,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g2g4:plan:f3",
+"try:plan:f3"
+],
+"weight": 48.0,
+"sv": 1587.147561318332,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g2g4:lever:h5",
+"try:lever:h5"
+],
+"weight": 48.0,
+"sv": 1587.147561318332,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g2g4:hits:f5",
+"try:hits:f5"
+],
+"weight": 48.0,
+"sv": 1587.147561318332,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "whyNotMove",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"no-threat:f1d3:f5"
+],
+"weight": 52.0,
+"sv": 1543.6419701272732,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:f1d3:wins:d3",
+"try:wins:d3"
+],
+"weight": 48.0,
+"sv": 1543.6419701272732,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:f1d3:double-hit:c3,e3",
+"try:double-hit:c3,e3"
+],
+"weight": 48.0,
+"sv": 1543.6419701272732,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:f1d3:break-reply:c3",
+"try:break-reply:c3"
+],
+"weight": 48.0,
+"sv": 1543.6419701272732,
+"proof": "exact",
+"restates": false
+}
+],
+"scores": [
+0.781734379898264,
+0.7879833437184504,
+0.7799611198271805,
+0.7717232888688393,
+0.7632706558034618,
+0.7546045624106752,
+0.7457269098869749,
+0.7366401793863732,
+0.5731583797285427,
+0.7216341246721322,
+0.7120189016821445,
+0.7022086087269162
+]
+},
+{
+"board": {
+"played": "d8f6",
+"ply": 22,
+"own": true
+},
+"facts": [
+{
+"source": "weighed",
+"computer": "whyNotMove",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"tempting:c5f8",
+"try:c5f8",
+"why-not:retreat-tempo:c5,f8,b8"
+],
+"weight": 52.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:double-hit:f5,c3",
+"try:double-hit:f5,c3"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:route:f6,f5,c3",
+"try:route:f6,f5,c3"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:route:d4,f5",
+"try:route:d4,f5"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:plan:e1",
+"try:plan:e1"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:plan:h5,g8",
+"try:plan:h5,g8"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:plan:a6,c5",
+"try:plan:a6,c5"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:plan:d5,f6,a6",
+"try:plan:d5,f6,a6"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:c5f8:new-guard:f8,h6",
+"try:new-guard:f8,h6"
+],
+"weight": 48.0,
+"sv": 2772.1543502695567,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g8f8:double-hit:h6,c3",
+"try:double-hit:h6,c3"
+],
+"weight": 48.0,
+"sv": 2680.679378611659,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g8f8:route:f6,h6,c3",
+"try:route:f6,h6,c3"
+],
+"weight": 48.0,
+"sv": 2680.679378611659,
+"proof": "exact",
+"restates": false
+},
+{
+"source": "weighed",
+"computer": "tryLines",
+"idea": "choice",
+"step": "choices",
+"claims": [
+"try:g8f8:route:g4,f6,h6",
+"try:route:g4,f6,h6"
+],
+"weight": 48.0,
+"sv": 2680.679378611659,
+"proof": "exact",
+"restates": false
+}
+],
+"scores": [
+0.6824682500341459,
+0.6904337828129222,
+0.6802184200913552,
+0.6698271641185088,
+0.6592673864284795,
+0.6485470834768373,
+0.6376748619728857,
+0.62665991962586,
+0.6155120212924926,
+0.613628336215061,
+0.6023382424483965,
+0.5909381673572165
+]
+}
+]
+}
