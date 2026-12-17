@@ -79,6 +79,17 @@ export function quietBalance(fen: string): number {
  * is no quiet board (a piece still en prise for either side), so a caller falls back to its one-capture read.
  */
 export function quietEnd(fen: string): { fen: string; sans: string[] } | null {
+  const key = fen.split(' ').slice(0, 4).join(' ');
+  if (QUIET_END_MEMO.has(key)) return QUIET_END_MEMO.get(key) ?? null;
+  const out = quietEndOf(fen);
+  if (QUIET_END_MEMO.size >= 4000) QUIET_END_MEMO.clear();
+  QUIET_END_MEMO.set(key, out);
+  return out;
+}
+/** One board's quiet end is a fact of the board: read once (keyed on the
+ *  position, side, castling and en passant). */
+const QUIET_END_MEMO = new Map<string, { fen: string; sans: string[] } | null>();
+function quietEndOf(fen: string): { fen: string; sans: string[] } | null {
   let c: Chess;
   try { c = new Chess(fen); } catch { return null; }
   // A side in check is mid-tactic: its answer is not a capture count's to read
