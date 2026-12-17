@@ -238,7 +238,7 @@ import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, ro
 import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderHarmlessAttack, renderKickFork, renderSiegeBalance, renderForkDefused, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTakesBack, renderEntryGuard, renderKingHeldOff, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileLocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures, guardOnPaper } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
-import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderQueenLineShut, renderGuardPulled, renderCheckTrip, renderCentreGivenUp, renderSituationLesson } from './teachingSentence';
+import { renderPinStrain, renderPinComing, renderDeadWing, renderOffMainRoad, renderFrozenPin, renderCastleHard, renderKingLeftCentre, renderKingUnderFire, renderKingGuarded, renderCastlesToo, renderTensionOpensFile, renderFianchettoBlunted, renderFianchettoNoVeto, renderBishopBoxed, renderQueenLineShut, renderGuardPulled, renderCheckTrip, renderCentreGivenUp, renderGambitSidestepped, renderSituationLesson } from './teachingSentence';
 import { pinStrain, pinComingAfter, frozenPins } from './pinPressure';
 import { situationLessons, lessonSquares } from './situationLesson';
 import { deadWingAfter, quietWingAfter } from './wingWithoutPieces';
@@ -8328,6 +8328,10 @@ export const BOARD_COMPUTERS = {
       if (j.boxed) {
         const mine = j.boxed.side === student;
         boardFact('judgement', 'weakness', 46, renderBishopBoxed({ mine, bishop: j.boxed.bishop, blockers: j.boxed.blockers, blockerTypes: j.boxed.blockers.map(typeAt), queen: j.boxed.queen }, key), [j.boxed.bishop, ...j.boxed.blockers], `bishop-boxed:${j.boxed.bishop}`, mine);
+      }
+      if (j.gambitSidestepped) {
+        const gs = j.gambitSidestepped;
+        moveFact('does', 'prevent', 46, renderGambitSidestepped({ mine: gs.side === student, main: gs.main, reply: gs.reply, name: gs.name }, subject), [], `gambit-sidestepped:${gs.name}`);
       }
       if (j.centreGivenUp) {
         const cg = j.centreGivenUp;

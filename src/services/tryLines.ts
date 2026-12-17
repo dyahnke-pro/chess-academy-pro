@@ -2798,7 +2798,7 @@ function leavesGuardRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 /** `outpost-watch-off`: see the claim. */
 function outpostWatchOffRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0];
-  if (!t || t.piece === 'p' || t.piece === 'k' || t.captured || t.san.includes('+')) return null;
+  if (!t || (t.piece !== 'n' && t.piece !== 'b') || t.captured || t.san.includes('+')) return null;
   const mover = t.color; const them = other(mover);
   const b0 = w.boards[0]; const b1 = w.boards[1];
   if (!b0 || !b1) return null;
@@ -2807,6 +2807,7 @@ function outpostWatchOffRead(w: LineWalk): { claim: TryClaim; at: number } | nul
   for (const x of now.moves({ verbose: true })) {
     if (x.piece !== 'n' || x.captured) continue;
     const sq = x.to as Square;
+    if (!'cdef'.includes(sq[0])) continue;
     // covered by the piece before the try, not after
     if (!b0.attackers(sq, mover).includes(t.from as Square) || b1.attackers(sq, mover).includes(t.to as Square)) continue;
     // an outpost for them: in the mover's half, no pawn of the mover's can ever hit it
@@ -2836,6 +2837,7 @@ function outpostRivalGoneRead(w: LineWalk): { claim: TryClaim; at: number } | nu
   for (const x of mine.moves({ verbose: true })) {
     if (x.piece !== 'n' || x.captured || dark(x.to) !== colour) continue;
     const sq = x.to as Square;
+    if (!'cdef'.includes(sq[0])) continue;
     const rel = mover === 'w' ? Number(sq[1]) : 9 - Number(sq[1]);
     if (rel < 4 || rel > 6 || !noPawnCanChallenge(b1, sq, mover)) continue;
     // an outpost by the book: a pawn of the mover's backs the square
@@ -2848,15 +2850,16 @@ function outpostRivalGoneRead(w: LineWalk): { claim: TryClaim; at: number } | nu
 /** `outpost-guard-on`: see the claim. */
 function outpostGuardOnRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0];
-  if (!t || t.piece === 'p' || t.piece === 'k' || t.captured || t.san.includes('+')) return null;
+  if (!t || (t.piece !== 'n' && t.piece !== 'b') || t.captured || t.san.includes('+')) return null;
   const mover = t.color; const them = other(mover);
   const b0 = w.boards[0]; const b1 = w.boards[1];
   if (!b0 || !b1) return null;
   const mine = asTurn(b1, mover);
   if (!mine) return null;
   for (const x of mine.moves({ verbose: true })) {
-    if (x.piece !== 'n' || x.captured) continue;
+    if (x.piece !== 'n' || x.captured || x.from === t.to) continue;
     const sq = x.to as Square;
+    if (!'cdef'.includes(sq[0])) continue;
     if (!b1.attackers(sq, mover).includes(t.to as Square) || b0.attackers(sq, mover).includes(t.from as Square)) continue;
     const rel = mover === 'w' ? Number(sq[1]) : 9 - Number(sq[1]);
     if (rel < 4 || rel > 6 || !noPawnCanChallenge(b1, sq, mover)) continue;

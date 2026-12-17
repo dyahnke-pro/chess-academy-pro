@@ -4678,6 +4678,14 @@ export function renderCentreGivenUp(d: { mine: boolean; recapture: string; pawn:
   return `${subject} gives up ${sqOwner(d.mine)} last centre pawn: after ${reply}, ${d.mine ? 'you have' : 'they have'} no pawn left on the d- or e-file, and ${rest}.`;
 }
 
+/** A named gambit of the other side the move steps around (358seoKegqA #8).
+ *  `mine`: the mover is the student. `subject`: the move as the surface names it. */
+export function renderGambitSidestepped(d: { mine: boolean; main: string; reply: string; name: string }, subject: string): string {
+  const reply = d.mine ? `…${d.reply}` : d.reply;
+  const main = d.mine ? d.main : `…${d.main}`;
+  return `${subject} steps around the ${d.name}, which starts ${main} ${reply}: against ${d.mine ? 'your' : 'their'} move, ${reply} is not a legal reply.`;
+}
+
 /** A fianchetto prepared against a guarded pawn on the long diagonal
  *  (Mre1JH64oWs#13). `mine`: the bishop is the student's. */
 export function renderFianchettoBlunted(d: { mine: boolean; square: string; blocker: string; guards: readonly string[]; guardTypes: readonly string[] }, subject: string): string {

@@ -2,8 +2,8 @@
 // check given and taken back (#24, #25).
 import { describe, it, expect } from 'vitest';
 import { Chess } from 'chess.js';
-import { guardPulled, checkTrip, centreGivenUp } from './boardJudgements';
-import { renderGuardPulled, renderCheckTrip, renderCentreGivenUp } from './teachingSentence';
+import { guardPulled, checkTrip, centreGivenUp, gambitSidestepped } from './boardJudgements';
+import { renderGuardPulled, renderCheckTrip, renderCentreGivenUp, renderGambitSidestepped } from './teachingSentence';
 
 describe('guardPulled', () => {
   const fen = '3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16';
@@ -44,5 +44,18 @@ describe('centreGivenUp', () => {
   });
   it('not when the best reply does not take back (control)', () => {
     expect(centreGivenUp(fen, 'dxe6', line(['d7c6']))).toBeNull();
+  });
+});
+
+describe('gambitSidestepped', () => {
+  const hist = ['e4', 'd5', 'exd5', 'Nf6'];
+  const before = (): string => { const c = new Chess(); for (const s of hist) c.move(s); return c.fen(); };
+  it('Bb5+ steps around the Portuguese Gambit (d4 …Bg4): …Bg4 cannot answer the check', () => {
+    const g = gambitSidestepped(hist, before(), 'Bb5+');
+    expect(g).toEqual({ side: 'w', main: 'd4', reply: 'Bg4', name: 'Portuguese Gambit' });
+    expect(renderGambitSidestepped({ ...g!, mine: true }, 'Bb5+')).toBe('Bb5+ steps around the Portuguese Gambit, which starts d4 …Bg4: against your move, …Bg4 is not a legal reply.');
+  });
+  it('not on the main road itself (control)', () => {
+    expect(gambitSidestepped(hist, before(), 'd4')).toBeNull();
   });
 });

@@ -36,6 +36,7 @@ import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { findWeakPawns, findPieceQuality, legalSeeGainFor } from './positionReadingService';
 import type { AnalysisLine } from '../types';
 import { castleCover } from './kingAttackReads';
+import { branchesAt } from './openingBranches';
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const fileOf = (s: string): number => s.charCodeAt(0) - 97;
@@ -854,6 +855,44 @@ export function centreGivenUp(fenBefore: string, san: string, best: AnalysisLine
   return { side, capture: p.m.san, recapture: r.san, pawn: p.m.from as Square, theyKeep: centre(other(side)) };
 }
 
+/** A named gambit of the other side that the move steps around (358seoKegqA
+ *  #8): in the opening database, after the main road from this board (`main`,
+ *  the mover's move with the most named lines under it) the other side's reply
+ *  `reply` starts a named gambit (`name`); the move played is another road,
+ *  and against it that reply is not even a legal move, and no named line
+ *  under the move played reaches that gambit. */
+export interface GambitSidesteppedRead { side: Color; main: string; reply: string; name: string }
+
+const gambitBase = (name: string): string | null => {
+  const tail = name.includes(':') ? name.split(':')[1].trim() : name.trim();
+  const base = tail.split(',')[0].trim();
+  return /\bGambit\b/.test(base) ? base : null;
+};
+
+export function gambitSidestepped(history: readonly string[], fenBefore: string, san: string): GambitSidesteppedRead | null {
+  const p = played(fenBefore, san);
+  if (!p) return null;
+  const game = replay(history, fenBefore) ?? (history.length > 0 ? replay(history.slice(0, -1), fenBefore) : null);
+  if (!game) return null;
+  const h = game.history();
+  const roads = branchesAt(h);
+  const main = roads.find((b) => b.san !== p.m.san);
+  if (!main || roads[0] !== main) return null;
+  // the named lines still reachable down the move played
+  const reachable = new Set(branchesAt([...h, p.m.san]).map((b) => gambitBase(b.name)).filter((x): x is string => !!x));
+  for (const r of branchesAt([...h, main.san])) {
+    const name = gambitBase(r.name);
+    if (!name || reachable.has(name)) continue;
+    // the gambit move is the other side's reply, and after the move played it is not legal
+    const after = new Chess(p.after.fen());
+    let legal = true;
+    try { after.move(r.san); } catch { legal = false; }
+    if (legal) continue;
+    return { side: p.m.color, main: main.san, reply: r.san, name };
+  }
+  return null;
+}
+
 export interface BoardJudgements {
   lag: DevelopmentLagRead | null;
   wingHome: WingAtHomeRead | null;
@@ -876,6 +915,7 @@ export interface BoardJudgements {
   guardPulled: GuardPulledRead | null;
   checkTrip: CheckTripRead | null;
   centreGivenUp: CentreGivenUpRead | null;
+  gambitSidestepped: GambitSidesteppedRead | null;
 }
 
 export function boardJudgements(fenBefore: string, san: string, history: readonly string[], after: readonly AnalysisLine[] | null, passAfter: readonly AnalysisLine[] | null, student?: Color): BoardJudgements {
@@ -904,5 +944,6 @@ export function boardJudgements(fenBefore: string, san: string, history: readonl
     guardPulled: guardPulled(fenBefore, san),
     checkTrip: checkTrip(history, fenBefore, san),
     centreGivenUp: centreGivenUp(fenBefore, san, a[0]),
+    gambitSidestepped: gambitSidestepped(history, fenBefore, san),
   };
 }
