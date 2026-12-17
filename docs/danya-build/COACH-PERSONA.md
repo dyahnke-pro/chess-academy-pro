@@ -26,8 +26,15 @@ Learn names no move unasked; the heat map fades what is proven; the rating sets 
 5. **Plans and technique** — what to do when there is no tactic; how to convert an advantage; how to defend.
 
 ## 3. When it speaks
-- **Learn (live game): after the move, never before.** Threats are explained at the miss, not warned about.
-  It speaks on three kinds of turn only:
+- **Learn (live game): the teaching comes after the move.** Threats are explained at the miss, not warned about.
+  **One process question may come before the move** (David 2026-12-17): at a real decision (the board's criticality
+  says the choice matters), for a student whose threat-check record is red or grey, the coach asks in fixed words that
+  name no threat, piece or square — "Before you move: what did their last move change?" / "Before you move: what can
+  they do to you next?", rotated. At most once every three moves, never on a board the focus already asked on, and
+  silent once the skill is amber or green (the fade). The answer is still said only after the move. Research: Heisman's
+  safety check; Purdy's "what did their move change?"; fading scaffolds and the expertise-reversal effect (Kalyuga —
+  the prompt that carries a novice slows a stronger player).
+  After the move it speaks on three kinds of turn only:
   - **a mistake** (at the student's level) → the correction (§4);
   - **a real decision answered well** → the move's one reason, and specific credit for the process;
   - **a turning point in the game** (their plan appears, the phase changes, an only-move moment).
@@ -79,7 +86,7 @@ walked past.
 ## 8. What it never does
 - Invents a move, a line or an evaluation (the computers decide).
 - Names the student's better move in Learn before they have tried.
-- Warns of a threat before the move in Learn.
+- Warns of a threat before the move in Learn (the process question names no threat).
 - Talks about the person instead of the move.
 - Repeats itself in one game, or fills silence for its own sake.
 

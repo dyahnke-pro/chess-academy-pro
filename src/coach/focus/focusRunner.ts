@@ -48,6 +48,7 @@ import { judgeEndgameMove } from './endgameTechniqueJudge';
 import { judgeKingAttackMove } from './kingAttackJudge';
 import { attackPosed } from './attackPlant';
 import type { HeatState } from '../../services/holdRate';
+import { processCue } from './processCue';
 import { momentDial, type MomentDial } from '../../services/coachMoment';
 import { carryHeads, isMotifChance, NO_PLANTS, PLANT_SPACING_PLIES, plantAsk, presents, type FocusPlantAsk, type OwedPattern, type PlantState } from './focusPlant';
 import { RUNG_TIERS, rungFrom, rungProgressLine, rungUpLine, type RungGame, type TacticsRung } from './focusRung';
@@ -344,6 +345,8 @@ export interface FocusResult {
 
 export type FocusEffect =
   | { kind: 'say'; text: string; line: SayLine }
+  /** The process cue was asked before the move (logged on the learn-turn row). */
+  | { kind: 'process-cue'; ply: number; text: string; gapCp: number; threatState: HeatState }
   /** This ply was prompted: the page files it in `promptedPlies`. */
   | { kind: 'prompt'; ply: number }
   /** A steered chance: the page files the ply in `steeredPlies`. */
@@ -503,6 +506,22 @@ function onBoard(s: FocusRunState, b: BoardState): FocusStep {
         effects.push({ kind: 'question', row: { ply: b.ply, seat: lead.seat, kind: lead.kind, tag: lead.tag, ...d, asked: ask || askedChance === lead.key } });
         questioned = lead.key;
       }
+    }
+  }
+  // THE PROCESS CUE (COACH-PERSONA §3): at a real decision, for a student
+  // whose threat check is red or grey, one fixed question about the process —
+  // never the threat, a piece or a square. Shares the focus's spacing, and
+  // never on a board the focus asked on.
+  {
+    const cue = processCue({
+      fen: b.fen, student: b.student, ply: b.ply, lines: b.lines, threatState: setup.seatStates.defend,
+      lastAskPly: s.lastAskPly, askedHere: askedChance !== null, spacing: ASK_SPACING_PLIES,
+    });
+    if (cue) {
+      s = { ...s, lastAskPly: b.ply };
+      effects.push({ kind: 'say', text: cue.text, line: 'ask' });
+      effects.push({ kind: 'process-cue', ply: b.ply, text: cue.text, gapCp: cue.gapCp, threatState: setup.seatStates.defend });
+      if (!prompted) { prompted = true; effects.push({ kind: 'prompt', ply: b.ply }); }
     }
   }
   return { state: { ...s, board: { ...b, chances, prompted, steered, askedChance, questioned } }, effects };
