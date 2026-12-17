@@ -1,0 +1,49 @@
+# Root-cause plan — the why and the decider (2026-12-17)
+
+Goal: every Learn correction and good decision says ONE why (cause + contrast + proof), every real mistake is
+addressed, Review goes deep without burying the why, nothing false. Measured against: his amount per board
+(1.7 / 2.4 / 1.2 by phase), his lead idea first, mistakes answered (keyed: 9/43 today), facts per Review board
+(15.5 today), false = 0, Learn reply < 1 s.
+
+## Root causes (one sentence each)
+1. **The decider picks facts, not a turn.** Every fact competes alone; nothing owns the turn's shape, so a turn
+   can have ten facts and no why, or a why with no contrast.
+2. **Stakes rank across ALL facts.** Stakes price the board, not the lesson, so a big engine line or a standing
+   read outranks "what your move allowed" — which is why the mistake goes unanswered (9/43).
+3. **Three places decide.** learnTurnDoor, coachDecider and thoughtComposer.handedToVoice (+ hisVoice) each hold
+   facts by their own rules, so no single rule can guarantee the turn's shape.
+4. **"His idea" is judged by sentence wording.** Any reworded or new computer is held (fix in progress: by
+   computer / idea kind).
+5. **Facts don't know how they relate.** Cause→effect and "instead of" are not modelled, so cause and contrast
+   can't be paired into one why (causeDirection is built but parked on danya-train).
+6. **The contrast comes from the board, not the student.** The tempting move is the engine's idea of tempting,
+   not what they played or what a player at their rating would weigh (humanMove knows this).
+7. **The renderer rotates whole sentences** (concept names change) and can recite a line instead of its point.
+
+## Fixes (each at its root)
+- **A. One deciding door with slots** (fixes 1, 3). The persona's turn kinds become slots:
+  - correction: [their move's job] [what your move allowed: cause + line] [the better move's job, no name — held
+    for the Hint] [the habit by mistake kind]
+  - decision: [the why unit for their move] [process praise]
+  - quiet: [their plan / phase] or nothing
+  - Review: the why unit per move first, then the deep dive.
+  The decider fills slots; everything else is held as `not-in-slot` (still computed, still recorded). learnTurnDoor
+  and the composer stop deciding — they render what the door hands them, one to one (existing gate).
+- **B. Stakes rank inside a slot only** (fixes 2). A required slot with a candidate is always filled.
+- **C. The why unit** (fixes 5, 6): move + one cause + one contrast + one proving line, built from fact relations
+  (bring causeDirection over). Contrast = the move they played (correction) or the move a player at their rating
+  most likely weighs (humanMove) (decision). Plan step joins it when the plan computer says the move serves the plan.
+- **D. Structural his-idea gate** (fixes 4) — in progress with the builder.
+- **E. Renderer** (fixes 7): one fixed name per concept (table from tacticMotifs + fundamentals); rotation only
+  around it; a line is drawn on the board, the voice says its point; a number is never the cause.
+- **F. Memory**: the slot's depth by hold rate (fade); ladder outcomes written back (queued).
+- **G. Learn speed**: the why unit's proof read during the opponent's reply / cached, so it is ready < 1 s.
+
+## Order
+1. D (running) → 2. A + B (one door, slots) → 3. C (why unit) → 4. E (renderer) → 5. F → 6. G.
+Each step: test on real boards that fails before; then the keyed walk (mistakes answered, facts per board, his
+lead, false), and print the turns.
+
+## Open question for David
+Review is the deep dive (bar 0, every job). Keep every fact spoken in Review, or speak the why unit first and put
+the rest behind a "more" tap?
