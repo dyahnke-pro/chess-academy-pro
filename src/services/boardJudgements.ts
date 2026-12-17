@@ -843,10 +843,10 @@ export interface CentreGivenUpRead { side: Color; capture: string; recapture: st
 export function centreGivenUp(fenBefore: string, san: string, best: AnalysisLine | undefined): CentreGivenUpRead | null {
   const p = played(fenBefore, san);
   if (!p || p.m.piece !== 'p' || !p.m.captured || !'de'.includes(p.m.from[0])) return null;
-  const reply = best?.moves?.[0];
+  const reply = best?.moves[0];
   if (!reply || reply.slice(2, 4) !== p.m.to) return null;
   const after = new Chess(p.after.fen());
-  let r;
+  let r: ReturnType<Chess['move']> | null = null;
   try { r = after.move({ from: reply.slice(0, 2), to: reply.slice(2, 4), promotion: reply[4] }); } catch { return null; }
   if (!r || !r.captured) return null;
   const side = p.m.color;
