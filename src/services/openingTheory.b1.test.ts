@@ -14,7 +14,8 @@ it('1671 3…Bc5: fewer tricky lines — …Nf6 lets them answer Ng5 hitting f7 
   expect(forcingReplyOf(fen, 'Bc5')).toBeNull();
   const s = openingTheoryFacts(fen, 'Bc5', true).map((f) => f.sentence).join(' ');
   expect(s).toMatch(/After …Nf6, masters often answer Ng5, hitting your pawn on f7 twice/);
-  expect(s).toMatch(/fewer tricky lines/);
+  expect(s).toMatch(/…Bc5 gives them no forcing answer like that\./);
+  expect(s).not.toMatch(/tricky|sharp line/);
 });
 
 it('2Mys 5…: the masters\' moves the engine keeps within half a pawn are all sound', () => {

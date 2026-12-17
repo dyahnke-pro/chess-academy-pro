@@ -14,7 +14,7 @@ describe('planHeld — the prepared break, held back', () => {
     expect(own?.san).toBe('Ng1');
     const p = planHeld(own!, { fenBefore: boardAfter(GAME), san: 'h4' });
     expect(p).toMatchObject({ kind: 'plan-held', side: 'w', move: 'h4', held: 'f4', by: 'Ng1', hits: 'e5' });
-    expect(renderPlanIdea(p!, 'w', 'k')).toBe('Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later. A move made with one plan in mind does not bind you to it: the plan can change with the reply.');
+    expect(renderPlanIdea(p!, 'w', 'k')).toBe('Your Ng1 made f4 possible, and you hold it back: h4 comes first. The break against their pawn on e5 is still there for later.');
   });
   it('silent when the prepared break is the move played', () => {
     const own = ownBeforeOf([...GAME, 'f4']);

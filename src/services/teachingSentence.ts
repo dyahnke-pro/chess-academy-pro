@@ -405,7 +405,7 @@ export interface SacrificeVerdict {
 export function renderSacrificeVerdict(v: SacrificeVerdict): string {
   if (v.judged === 'mates') return `${v.cand} is a sound sacrifice — it forces mate in ${v.mateIn ?? ''}.`;
   if (v.judged === 'sound') return `${v.cand} is sound — you give up ${v.give}, but the compensation is real${v.after ? `: after the best defence ${v.after}` : ''}.`;
-  if (v.judged === 'speculative') return `${v.cand} is speculative — after the best defence the attack doesn't quite cover ${v.give}${v.bestSan ? `. ${openSentence(v.bestSan)} keeps it simpler` : ''}.`;
+  if (v.judged === 'speculative') return `${v.cand} is speculative — after the best defence the attack doesn't quite cover ${v.give}${v.bestSan ? `. The engine prefers ${v.bestSan}` : ''}.`;
   return `${v.cand} is unsound — the attack doesn't work: after the best defence you're just down ${v.give}${v.after ? ` (${v.after})` : ''}${v.bestSan ? `. Play ${v.bestSan} instead` : ''}.`;
 }
 
@@ -1264,9 +1264,9 @@ export function renderLineEnd(r: {
  *  chooses WHEN it is said, this chooses the words. `stem` rotates them. */
 export function renderConvertHabit(stem: number): string {
   return rotateStem([
-    'The habit for a won game: simplest wins. Take the material, bring every piece in, and let the flashy line go.',
-    'With this much in hand, do not hunt for the brilliancy. Look for the material-winning move first — mate comes on its own once everything is in.',
-    'Routine for positions like this: pick the move that wins something and keeps it simple. The spectacular try is where won games get thrown away.',
+    'The habit for a won game: look for the move that wins material first, and bring every piece in.',
+    'With this much in hand, look for the material-winning move first, then bring the rest of the pieces in.',
+    'Routine for positions like this: find the move that wins something first.',
   ], stem);
 }
 
@@ -2940,7 +2940,7 @@ export function renderStandingColour(d: { tier: 'crushing' | 'driver' | 'pleasan
       return d.over ? `${lead} The game is as good as over.` : lead;
     }
     case 'driver': return `${S} are firmly in the driver's seat${d.attack ? ', with the attack still coming' : ''}.`;
-    case 'pleasant': return d.calm ? `${S} have a very pleasant position, and nothing of ${owns} is under fire.` : `${S} have a very pleasant position.`;
+    case 'pleasant': return d.calm ? `${S} are clearly better, and nothing of ${owns} is under fire.` : `${S} are clearly better.`;
     case 'edge': return `${S} have a solid position, a little better, and under no immediate duress.`;
   }
 }
@@ -2968,25 +2968,25 @@ export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest'
   }
   switch (v.grade) {
     case 'practical': return rotateStem([
-      `${subject} is a good practical move: the game stays where it was. The engine prefers ${v.bestSan}, ${v.costWords} better.`,
-      `${subject} is a sound practical choice, though the engine prefers ${v.bestSan} by ${v.costWords}.`,
+      `${subject} keeps the game where it was. The engine prefers ${v.bestSan}, ${v.costWords} better.`,
+      `${subject} holds the score, though the engine prefers ${v.bestSan} by ${v.costWords}.`,
     ], k);
     case 'hastens': return `${subject} makes it worse: ${v.bestSan} would have held out longer.`;
     case 'blunder': return `${subject} is a blunder: it gives away ${v.costWords}${v.bestSan ? `, where ${v.bestSan} held` : ''}.`;
     case 'mistake': return rotateStem([`${subject} is a mistake: it costs ${v.costWords}.`, `${subject} is a real mistake. It gives up ${v.costWords}.`], k);
     case 'inaccuracy': return rotateStem([`${subject} is a small inaccuracy: it gives up ${v.costWords}.`, `${subject} is a mild inaccuracy, ${v.costWords} worse than the best.`], k);
-    case 'simplest': return `${subject} is not the engine's first choice, but it is the simplest: the capture keeps the game won.`;
+    case 'simplest': return `${subject} is not the engine's first choice, but the capture keeps the game won.`;
     case 'better-recapture': return `Both ways of taking back on ${v.square} hold, but ${v.bestSan} was the slightly better recapture.`;
     case 'clear-best': {
       const next = v.runnerUp && v.gapWords ? ` The next best, ${v.runnerUp.san}, gives up ${v.gapWords}.` : '';
-      const what = v.nature === 'retreat' ? 'goes backwards' : v.nature === 'again' ? `moves ${owner} ${piece} again after the pawn kicked it` : v.nature === 'develop' ? `brings out ${owner} ${piece}` : v.nature === 'grab' ? 'takes the pawn' : v.nature === 'castle' ? 'castles, the natural move,' : null;
+      const what = v.nature === 'retreat' ? 'goes backwards' : v.nature === 'again' ? `moves ${owner} ${piece} again after the pawn kicked it` : v.nature === 'develop' ? `brings out ${owner} ${piece}` : v.nature === 'grab' ? 'takes the pawn' : v.nature === 'castle' ? 'castles' : null;
       return what ? `${subject} ${what}, and it is clearly the best move here.${next}` : `${subject} is clearly the best move here.${next}`;
     }
     case 'good':
       if (v.nature === 'retreat') return rotateStem([`${subject} goes backwards, and it is still a good move. A retreat is not a bad move by itself.`, `${subject} retreats ${owner} ${piece}, and that is fine: backwards moves can be the best ones.`], k);
       if (v.nature === 'again') return `${subject} moves ${owner} ${piece} again after the pawn kicked it, and here that costs nothing: a lost move matters little when nothing can punish it.`;
-      if (v.nature === 'develop') return `${subject} brings out ${owner} ${piece}, and it is the natural, best move here.`;
-      if (v.nature === 'castle') return `Castling is the natural move here: ${subject} gets ${owner} king safe.`;
+      if (v.nature === 'develop') return `${subject} brings out ${owner} ${piece}, and it is the best move here.`;
+      if (v.nature === 'castle') return `${subject} castles and gets ${owner} king safe.`;
       if (v.nature === 'grab') return rotateStem([`${subject} takes the pawn, and the grab is sound: it costs nothing.`, `${subject} grabs a pawn, and it holds.`], k);
       if (v.nature === 'odd') return rotateStem([`${subject} may look odd, but nothing is wrong with it: it is as good as the engine's best here.`, `${subject} is a perfectly good move here, whatever it looks like: it costs nothing.`], k);
       return `${subject} is a good move.`;
@@ -3213,7 +3213,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'plan-held':
       // The prepared break held back: a board fact (it was prepared, it is still there, another pawn moved), and
       // the habit it shows. No verdict on the choice: that is the engine's sentence, said beside it.
-      return `${Your} ${p.by} made ${p.held} possible, and ${mine ? 'you hold' : 'they hold'} it back: ${p.move} comes first. The break against ${their} pawn on ${p.hits} is still there for later. A move made with one plan in mind does not bind ${mine ? 'you' : 'them'} to it: the plan can change with the reply.`;
+      return `${Your} ${p.by} made ${p.held} possible, and ${mine ? 'you hold' : 'they hold'} it back: ${p.move} comes first. The break against ${their} pawn on ${p.hits} is still there for later.`;
     case 'pawn-freed':
       return `${Your} ${p.move} frees ${your} pawn on ${p.pawn}: ${orList(p.pushes)} can come now, and a push hits ${their} pawn on ${p.hits}.`;
     case 'base-choice': {
@@ -3309,7 +3309,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       const what = [...(w(p.does).length ? [`${p.move} ${andList(w(p.does))}`] : [p.move]), ...(p.then && w(p.then.does).length ? [`then ${p.then.move} ${andList(w(p.then.does))}`] : [])].join(', ');
       if (p.costCp < 15) return `${openSentence(what)}: as good as the engine's ${p.best}.`;
       const price = p.costCp < 30 ? 'a little better' : 'about half a pawn better';
-      return `${openSentence(what)}: a fair plan. The engine prefers ${p.best}, ${price}.`;
+      return `${openSentence(what)}. The engine prefers ${p.best}, ${price}.`;
     }
     case 'keep-pressure':
       return mine
@@ -3744,7 +3744,7 @@ export function renderWhyNot(d: WhyNotData): string {
       break;
     }
     case 'check-taken':
-      first = rotateStem([`${d.name} looks dangerous, but ${r.taker} just takes the ${r.piece}`, `${d.name} is a check at the king, yet ${r.taker} simply removes the ${r.piece}`], d.stem);
+      first = rotateStem([`${d.name} is a check, but ${r.taker} just takes the ${r.piece}`, `${d.name} is a check at the king, yet ${r.taker} simply removes the ${r.piece}`], d.stem);
       break;
     case 'king-steps':
       first = `${d.name} uncovers a check, but ${r.reply} steps the king out${r.hits ? `, and the king hits ${own} ${r.hits.piece} on ${r.hits.square}` : ''}`;
@@ -4667,10 +4667,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
   switch (m.kind) {
     case 'ahead-check': {
       const check = m.loose.length === 0
-        ? 'Nothing of yours is loose right now, so the simple, sound move is enough.'
-        : `Your ${andList(m.loose.map(habitUnitWords))} ${m.loose.length === 1 ? 'is' : 'are'} loose, so deal with that before anything sharp.`;
-      if (m.when === 'luft') return `With ${san} your king has its breathing square, and you are ${m.leadWords} up: this is when players relax. Before you do, ask what is loose and what they threaten. ${check}`;
-      return `${rotateStem(['You are', 'You\'re now', 'You sit'], stemKeyOf(key))} ${m.leadWords} up. The moves right after winning material are where most players slip, so before you relax, ask what is loose and what they threaten. ${check} With a lead like this you need sound moves, not brilliant calculation.`;
+        ? 'Nothing of yours is loose right now.'
+        : `Your ${andList(m.loose.map(habitUnitWords))} ${m.loose.length === 1 ? 'is' : 'are'} loose: deal with that first.`;
+      if (m.when === 'luft') return `With ${san} your king has its breathing square, and you are ${m.leadWords} up. Ask what is loose and what they threaten. ${check}`;
+      return `${rotateStem(['You are', 'You\'re now', 'You sit'], stemKeyOf(key))} ${m.leadWords} up. Ask what is loose and what they threaten. ${check}`;
     }
     case 'fork-scan': {
       if (m.forks.length === 0) return `Before grabbing with ${m.grab}, scan for forks: after it, no knight of theirs can land on a square that hits two of your pieces, so the grab is safe.`;
@@ -4728,21 +4728,21 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES];
       const where = m.rim ? `on the rim on ${m.square}, under attack` : `under attack on ${m.square}`;
       const engine = m.best ? 'and the engine rates it best' : 'and the engine rates it about level with the best';
-      return `${san} wins a pawn, ${engine}, but your ${piece} stands ${where} and the play gets sharp. ${m.alt} keeps it simple for ${m.gapCp < 15 ? 'almost nothing' : habitCpWords(m.gapCp)} less — in a fast game, one pawn is not always worth the complications.`;
+      return `${san} wins a pawn, ${engine}, but your ${piece} stands ${where}. ${m.alt} gives up ${m.gapCp < 15 ? 'almost nothing' : habitCpWords(m.gapCp)} next to it.`;
     }
     case 'plain-move': {
       const flash = m.how === 'check' ? `the check ${m.flashy}` : `the sacrifice ${m.flashy}`;
       return rotateStem([
-        `${san} is the plain move, and it does the job: ${flash} looks more spectacular, but the engine rates it ${habitCpWords(m.gapCp)} worse. When you are winning, the simple move is enough.`,
-        `No need for fireworks: ${flash} would give up ${habitCpWords(m.gapCp)} next to ${san}. A plain move that gets the job done beats a spectacular one.`,
+        `${san} does the job: the engine rates ${flash} ${habitCpWords(m.gapCp)} worse.`,
+        `${flash[0].toUpperCase()}${flash.slice(1)} would give up ${habitCpWords(m.gapCp)} next to ${san}.`,
       ], stemKeyOf(key));
     }
     case 'looks-scary': {
       const who = andList(m.attackers.map(habitUnitWords));
       const verdict = m.winning ? 'the engine still has you winning' : 'the engine still has you clearly better';
       return rotateStem([
-        `Your king on ${m.king} looks under fire: their ${who} all bear on the squares around it. Judge the danger by the concrete threats, not by how it looks — ${verdict}.`,
-        `Their ${who} gather around your king on ${m.king}, and it looks scary. Count the real threats before you panic: ${verdict}.`,
+        `Their ${who} all bear on the squares around your king on ${m.king}. Count the concrete threats: ${verdict}.`,
+        `Their ${who} gather around your king on ${m.king}. Count the real threats: ${verdict}.`,
       ], stemKeyOf(key));
     }
     case 'not-the-recapture':
@@ -4775,8 +4775,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'rim-for-centre':
       return `${san} leaves your ${habitUnitWords(m.rim)} for them to take, but it backs your ${andList(m.guards.map(habitUnitWords))}. A pawn on the rim is a fair price for holding the centre.`;
     case 'think-budget':
-      if (m.band === 'won-many') return `You are well ahead, and ${andList(m.moves)} all keep it: pick the safest, simplest one rather than calculating the sharpest.`;
-      if (m.band === 'complex') return `${andList(m.moves)} all score about the same, but ${countWord(m.captures ?? 0)} captures are on the board for the two sides: a complicated position, worth a long think before you commit.`;
+      if (m.band === 'won-many') return `You are well ahead, and ${andList(m.moves)} all keep it.`;
+      if (m.band === 'complex') return `${andList(m.moves)} all score about the same, but ${countWord(m.captures ?? 0)} captures are on the board for the two sides.`;
       return `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
     case 'clock': return renderClockRead(m.read);
     case 'grab-lets-attack':
@@ -4795,7 +4795,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'colour-gone':
       return `${san} hits their pawn on ${m.pawn}, and their ${m.colour}-squared bishop is gone: the engine's defence, ${m.push}, leaves ${andList(m.holes)} with no pawn and no bishop of theirs to cover ${m.holes.length === 1 ? 'it' : 'them'}, and your ${m.colour}-squared bishop has no rival there.`;
     case 'punish-many':
-      return `Their ${san} can be punished in more than one way: ${andList(m.answers)} ${m.answers.length === 2 ? 'both' : 'all'} leave you a pawn or more ahead by the engine's count. ${m.answers[0]} is the strongest; choose the one you can calculate to the end.`;
+      return `Their ${san} can be punished in more than one way: ${andList(m.answers)} ${m.answers.length === 2 ? 'both' : 'all'} leave you a pawn or more ahead by the engine's count. ${m.answers[0]} is the strongest.`;
     case 'push-fails-mate':
       return `After ${san}, their ${m.push} hits your ${habitUnitWords(m.hits)}, but it fails: ${m.take} takes their ${habitUnitWords(m.took)} and threatens mate on ${m.mateOn}. The engine rates ${m.push} ${habitCpWords(m.costCp)} worse than ${m.best}.`;
     case 'liquidation':
@@ -4805,10 +4805,10 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'missed-lift':
       return `${m.mine ? 'Your' : 'Their'} ${san} passes over an attacking idea: ${m.best}. From ${m.from} the rook can lift to ${m.via} and swing across to ${m.to}, where it gives check to ${m.mine ? 'their' : 'your'} king on ${m.king}. The engine rates ${m.best} ${habitCpWords(m.costCp)} better.`;
     case 'break-too-soon':
-      return `${m.mine ? 'Your' : 'Their'} ${san} is the right break at the wrong moment: it does hit ${m.mine ? 'their' : 'your'} pawn on ${m.target}, but the engine plays ${andList(m.first)} first and only then the same push. Played at once it costs ${habitCpWords(m.costCp)}. A good idea still has to be timed.`;
+      return `${m.mine ? 'Your' : 'Their'} ${san} is the right break at the wrong moment: it does hit ${m.mine ? 'their' : 'your'} pawn on ${m.target}, but the engine plays ${andList(m.first)} first and only then the same push. Played at once it costs ${habitCpWords(m.costCp)}.`;
     case 'attacker-traded': {
       const piece = PIECE_NAMES[m.piece] ?? 'piece';
-      return `Their ${m.played} lets you trade off an attacker: after ${m.line.join(' ')} their ${piece} from ${m.from} is gone, and from there it was aimed at ${m.aim}, next to your king on ${m.king}. Each attacker traded makes the defence easier.`;
+      return `Their ${m.played} lets you trade off an attacker: after ${m.line.join(' ')} their ${piece} from ${m.from} is gone, and from there it was aimed at ${m.aim}, next to your king on ${m.king}.`;
     }
     case 'hurry-shield': {
       const nm = (u: { piece: string }): string => PIECE_NAMES[u.piece] ?? 'piece';
@@ -4816,7 +4816,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     }
     case 'won-not-simple': {
       const who = m.mine ? 'you' : 'they';
-      return `The engine calls this won for ${m.mine ? 'you' : 'them'}, but only ${m.only} keeps it there: after ${m.next} ${who} would be ${habitCpWords(m.bestCp - m.nextCp)} worse off and no longer clearly winning. Practically it is far from simple.`;
+      return `The engine calls this won for ${m.mine ? 'you' : 'them'}, but only ${m.only} keeps it there: after ${m.next} ${who} would be ${habitCpWords(m.bestCp - m.nextCp)} worse off and no longer clearly winning.`;
     }
     case 'dynamic':
       return `The position is dynamic: ${countWord(m.contacts.length)} captures are on the board for the two sides, so what was true a move ago can change with every move. Re-check the threats each turn.`;
@@ -4839,7 +4839,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'toothless':
       return `${san} is no blunder — it gives up only ${habitCpWords(m.costCp)} — but it is a stock move with no bite, and the small edge they had is gone. ${m.best} was the move with a point.`;
     case 'quiet':
-      return 'This is a quiet position: no capture wins anything for either side, so the game is about plans and where the pieces stand. Learn to play boards like this — the sharp ones build on them.';
+      return 'This is a quiet position: no capture wins anything for either side, so the game is about plans and where the pieces stand.';
     case 'squeeze':
       return `Put yourself in their shoes after ${san}: only ${m.only} keeps their score, and the next best, ${m.next}, gives up ${habitCpWords(m.gapCp)}. Patient play like this is not lame — it leaves them almost no good moves.`;
     case 'centre-piece':
@@ -4984,8 +4984,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     }
     case 'autopilot':
       return rotateStem([
-        `${m.mine ? 'Your' : 'Their'} ${san} looks natural, but ${m.best} was stronger by ${habitCpWords(m.costCp)}. Look for the strongest move every time, not the first one that comes to mind — unless the clock is short.`,
-        `${san} is the autopilot move: ${m.best} was ${habitCpWords(m.costCp)} better. Unless time is short, always look for the strongest move.`,
+        `${m.mine ? 'Your' : 'Their'} ${san} is not the strongest: ${m.best} was better by ${habitCpWords(m.costCp)}.`,
+        `${san} gives up ${habitCpWords(m.costCp)}: ${m.best} was the stronger move.`,
       ], stemKeyOf(key));
     case 'left-loose': {
       const u = habitUnitWords(m.unit);
@@ -5064,8 +5064,8 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : '';
       return (m.played
         ? rotateStem([
-          `${san} is the simple way: you are ${countWord(m.lead)} points of material up, and the pawn turns that lead into a new queen. Far ahead, use your pawns — players with a big lead often lose track of the simple win.`,
-          `Use your pawns: ${san} keeps it simple with a lead of ${countWord(m.lead)} points of material. A big lead is often hard to convert because players forget the simple way to win.`,
+          `${san}: you are ${countWord(m.lead)} points of material up, and the pawn turns that lead into a new queen.`,
+          `Use your pawns: with a lead of ${countWord(m.lead)} points of material, ${san} heads for a new queen.`,
         ], stemKeyOf(key))
         : rotateStem([
           `You are ${countWord(m.lead)} points of material up, and ${m.pawn} keeps the win at least as well as ${san}. Don't forget your pawns — players with a big lead often try to win with the pieces alone and struggle to convert.`,
@@ -5140,7 +5140,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ], stemKeyOf(`${key}|run`))
         : '';
       // The habit: a piece that is hit does not have to go back.
-      const fwd = m.forward ? ` Never take it for granted that a ${piece} that is hit has to go back: ${m.forward} moves it forward and holds as well.` : '';
+      const fwd = m.forward ? ` ${m.forward} moves the ${piece} forward and holds as well.` : '';
       return rotateStem([
         `${san} hits ${who} ${habitUnitWords(m.target)}, so the next move needs care: ${andList(m.hold)} ${m.hold.length === 1 ? 'holds' : 'hold'}, while ${m.bad} gives up ${habitCpWords(m.gapCp)}.${run}${fwd}`,
         `After ${san} the next move needs care, since ${who} ${habitUnitWords(m.target)} is under attack: ${m.bad} would cost ${habitCpWords(m.gapCp)}, ${andList(m.hold)} ${m.hold.length === 1 ? 'does' : 'do'} not.${run}${fwd}`,
@@ -5234,7 +5234,7 @@ export function renderFewerTrickyLines(t: { chosen: string; alt: string; reply: 
   const your = t.mine ? 'your' : 'their';
   const them = t.mine ? 'them' : 'you';
   const hitWord = t.hits === 2 ? 'twice' : `${countWord(t.hits)} times`;
-  return `After ${t.alt}, masters often answer ${t.reply}, hitting ${your} ${t.targetPiece} on ${t.target} ${hitWord} — a sharp line to know by heart. ${t.chosen} gives ${them} no forcing answer like that: fewer tricky lines to learn.`;
+  return `After ${t.alt}, masters often answer ${t.reply}, hitting ${your} ${t.targetPiece} on ${t.target} ${hitWord}. ${t.chosen} gives ${them} no forcing answer like that.`;
 }
 
 /** A move masters play beside the main move — too often to be a sideline,
@@ -5285,18 +5285,18 @@ export function renderPracticalRead(v: { shape: 'hard-to-convert' | 'hard-to-hol
   switch (v.shape) {
     case 'hard-to-convert':
       return rotateStem([
-        `On the engine's count ${who} are winning, but in practice it is far from simple: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the win, and ${level} ${misses}.${natural}`,
-        `The win is real but not easy: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} it, and ${level} ${misses}.${natural}`,
+        `On the engine's count ${who} are winning, but ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the win, and ${level} ${misses}.${natural}`,
+        `The win is real, but ${only} ${v.holding === 1 ? 'keeps' : 'keep'} it, and ${level} ${misses}.${natural}`,
       ], stemKeyOf(key));
     case 'hard-to-hold':
       return rotateStem([
-        `In practice this is dangerous for ${whom}: ${only} ${holds}, and ${level} ${misses}.${natural}`,
-        `A hard position to play at the board: ${only} ${holds}, and ${level} ${misses}.${natural}`,
+        `For ${whom}, ${only} ${holds} here, and ${level} ${misses}.${natural}`,
+        `${only[0].toUpperCase()}${only.slice(1)} ${holds} for ${whom}, and ${level} ${misses}.${natural}`,
       ], stemKeyOf(key));
     case 'hard-to-find':
       return rotateStem([
-        `${v.bestSan} is easy to miss: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the edge, and ${level} ${misses}.${natural}`,
-        `The right move here is hard to find: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the edge, and ${level} ${misses}.${natural}`,
+        `${only[0].toUpperCase()}${only.slice(1)} ${v.holding === 1 ? 'keeps' : 'keep'} the edge, and ${level} ${misses}.${natural}`,
+        `Here ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the edge, and ${level} ${misses}.${natural}`,
       ], stemKeyOf(key));
   }
 }
@@ -5359,8 +5359,8 @@ export function renderHarmlessCheck(v: { mine: boolean; checkSan: string; blocks
   }
   return v.mine
     ? rotateStem([
-      `Their ${v.checkSan} looks scary but is a paper tiger: ${blocks} blocks it safely${dev}.`,
-      `No need to fear ${v.checkSan}: a block with ${blocks} answers it and nothing is left loose${dev}.`,
+      `Their ${v.checkSan} is a check, but ${blocks} blocks it safely${dev}.`,
+      `A block with ${blocks} answers ${v.checkSan}, and nothing is left loose${dev}.`,
     ], stemKeyOf(`${v.checkSan}|${blocks}`))
     : `Your ${v.checkSan} gains little: they block it safely with ${blocks}${dev}.`;
 }
@@ -5456,7 +5456,7 @@ export function renderSimplifyAhead(v: { mine: boolean; lead: number; leadWords:
   return v.mine
     ? rotateStem([
       `You are ${up} up: trade pieces. ${t} swaps a pair evenly, and every trade brings the won ending closer and takes away their counterplay.`,
-      `${up[0].toUpperCase()}${up.slice(1)} ahead, simplify rather than risk it: ${t} is an even trade${v.queenTrade ? ', and with the queens off their chances are gone' : ''}.`,
+      `${up[0].toUpperCase()}${up.slice(1)} ahead: ${t} is an even trade${v.queenTrade ? ', and with the queens off their chances are gone' : ''}.`,
     ], stemKeyOf(`${t}|${v.lead}`))
     : `They are ${up} up and can trade pieces with ${t}: every even trade brings their won ending closer.`;
 }
@@ -5468,8 +5468,8 @@ export function renderDevelopOverGrab(v: { played: 'develop' | 'grab' | 'first';
   const k = stemKeyOf(`${v.develop}|${v.grab}`);
   if (v.played === 'first') {
     return rotateStem([
-      `${v.subject} keeps it simple: ${v.grab} is just as good, but that pawn is still there to take after their reply, so there is nothing to work out yet.`,
-      `The pawn can wait: ${v.grab} is just as good, but it is still on offer after their reply, so there is nothing to calculate yet.`,
+      `${v.subject}: ${v.grab} is just as good, but that pawn is still there to take after their reply.`,
+      `The pawn can wait: ${v.grab} is just as good, but it is still on offer after their reply.`,
     ], k);
   }
   if (v.played === 'develop') {
@@ -6095,13 +6095,12 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const pawns = l.pawns === 1 ? 'a pawn' : `${countWord(l.pawns)} pawns`;
       const tally = `${countWord(l.ownPawns)} pawns against ${countWord(l.theirPawns)}`;
       // gaps-r4 (25w0mYsx_Lk#104): three or more pawns up, the ending itself is won.
-      const won = l.pawns >= 3 ? ` ${pawns[0].toUpperCase()}${pawns.slice(1)} up, every ending is won, so there is no need to complicate it.` : '';
+      const won = l.pawns >= 3 ? ` ${pawns[0].toUpperCase()}${pawns.slice(1)} up, every ending is won.` : '';
       const home = l.undeveloped.length ? ` Finish development first: ${named(l.leader, l.undeveloped)} still ${l.undeveloped.length === 1 ? 'sits' : 'sit'} at home.` : l.pawns >= 3 ? won : ' Trade toward the ending, where the extra pawn counts most.';
       // gaps-r7 (QVw8 #49/#186): winning a pawn is no reason to stop checking.
-      const relax = ' A pawn won is no time to relax: keep checking each move before playing it.';
       return rotateStem([
-        `${subjAre(l.leader)} ${pawns} up, ${tally}, so there is no need for anything fancy.${home}${relax}`,
-        `With ${pawns} more (${tally}), ${poss(l.leader)} job is simple play: there is no need for anything fancy.${home}${relax}`,
+        `${subjAre(l.leader)} ${pawns} up, ${tally}.${home}`,
+        `${subjAre(l.leader)} ${pawns} ahead: ${tally}.${home}`,
       ], k);
     }
     case 'far-ahead-convert': {
@@ -6115,16 +6114,11 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         : '';
       // A won ENDING is won on paper only: converting it is a skill of its own,
       // and the place many players let the win slip (Danya gold r4, AtNl #231/#233).
-      const slip = l.ending
-        ? rotateStem([
-          ` On paper the rest is easy, but converting a won ending is a skill of its own: many players do not know how, and the win slips away one careless move at a time.`,
-          ` The rest looks easy, yet converting a won ending is a skill of its own, and it is exactly where many players let the win slip: check every move before you play it.`,
-        ], k)
-        : '';
+      const slip = '';
       return rotateStem([
-        `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer and takes the risk out.${extra}${slip}`,
+        `${subjAre(l.leader)} ${l.lead} up: convert by trading pieces or by attack. Every trade of ${pieces} brings the win closer.${extra}${slip}`,
         `${l.lead[0].toUpperCase()}${l.lead.slice(1)} ahead, ${poss(l.leader)} way to win is to convert by trading pieces or by attack, not by grabbing more: ${pieces} ${l.theirPieces.length === 1 ? 'is the piece' : 'are the pieces'} to trade off.${extra}${slip}`,
-        `With ${l.lead} more, ${poss(l.leader)} way to win is to convert by trading pieces or by attack. Trading ${pieces} is easier than taking new risks.${extra}${slip}`,
+        `With ${l.lead} more, ${poss(l.leader)} way to win is to convert by trading pieces or by attack. Trading ${pieces} is the way.${extra}${slip}`,
       ], k);
     }
     case 'far-ahead-give-back': {
@@ -6330,20 +6324,20 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
         : '';
       if (l.gambiteer === student) {
         return rotateStem([
-          `You are ${pawn} down for time: that is the gambit, and the point is simply to develop fast and keep the play sharp. The compensation has a shelf life, so use it before they catch up.${home}${kings}`,
-          `${pawn[0].toUpperCase()}${pawn.slice(1)} is gone in exchange for development. That lead only lasts until they finish developing, so keep bringing pieces out with tempo and aim for sharp play.${home}${kings}`,
+          `You are ${pawn} down for time: that is the gambit, and the point is to develop fast. The compensation lasts only until they finish developing.${home}${kings}`,
+          `${pawn[0].toUpperCase()}${pawn.slice(1)} is gone in exchange for development. That lead only lasts until they finish developing, so keep bringing pieces out with tempo.${home}${kings}`,
         ], k);
       }
       return rotateStem([
         `They gave ${pawn} for time: a gambit. Its compensation ${lasts}; giving material back in the centre to get your pieces out is the classic way to take the sting out of it.${home}${kings}`,
-        `A gambit trades ${pawn} for development, and that has a shelf life: once your pieces are out, the extra material simply counts. Handing a pawn back in the centre to finish developing disarms it.${home}${kings}`,
+        `A gambit trades ${pawn} for development: once your pieces are out, the extra material simply counts. Handing a pawn back in the centre to finish developing disarms it.${home}${kings}`,
       ], k);
     }
     case 'queens-off-early': {
       // gaps-r6 (KAH #94/#95): an early queen trade takes the sharp play out of the game.
       return rotateStem([
-        `The queens are off by move ${l.move}, and with them most of the sharp, tactical play. A side that wanted an attack, a gambit player above all, is left in a quiet position it did not want.`,
-        `With the queens gone this early, the game turns quiet: good for a player who wanted calm, uncomfortable for one who chose the opening to attack.`,
+        `The queens are off by move ${l.move}.`,
+        `The queens are gone by move ${l.move}.`,
       ], k);
     }
     case 'slow-setup': {
@@ -6351,8 +6345,8 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const foe = l.owner === 'w' ? 'b' : 'w';
       const idle = l.idle.length ? ` ${Poss(l.owner)} ${andList(l.idle.map((p) => `${PIECE_WORD[p.piece]} on ${p.square}`))} still ${l.idle.length === 1 ? 'needs' : 'need'} a square.` : '';
       return rotateStem([
-        `${Poss(foe)} pawns have not crossed their third rank and nothing is in contact, so development is not a race here: no quick win is on offer, and patience pays. Bring the pieces out to good squares behind ${poss(l.owner)} pawns on ${andList([...l.centre])}.${idle}`,
-        `Nothing is in contact yet: ${poss(foe)} setup sits back while ${poss(l.owner)} pawns hold ${andList([...l.centre])}. With no pawn able to take anything, there is no hurry; develop calmly rather than look for a win in a few moves.${idle}`,
+        `${Poss(foe)} pawns have not crossed their third rank and nothing is in contact, so development is not a race here: no quick win is on offer. Bring the pieces out to good squares behind ${poss(l.owner)} pawns on ${andList([...l.centre])}.${idle}`,
+        `Nothing is in contact yet: ${poss(foe)} setup sits back while ${poss(l.owner)} pawns hold ${andList([...l.centre])}. No pawn can take anything yet.${idle}`,
       ], k);
     }
     case 'queen-vs-pawn': {
@@ -7517,7 +7511,7 @@ export function renderVerdictWord(v: import('./evalWords').VerdictWord, student:
         ? `Both recaptures win: ${v.played} and ${v.other} on ${v.square} are within a hair of each other, and neither gives the win away.`
         : `The difference between the two recaptures on ${v.square} is marginal: ${v.other} is about as good as ${v.played}.`;
     case 'empty-threat':
-      return `${v.san} threatens to take on ${v.target}, but it is not a scary threat: ${v.answer} meets it, and the score stays where it was.`;
+      return `${v.san} threatens to take on ${v.target}, but ${v.answer} meets it, and the score stays where it was.`;
   }
 }
 

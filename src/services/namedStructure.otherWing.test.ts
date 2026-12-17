@@ -26,7 +26,7 @@ describe('the break on the other wing', () => {
     const fen = 'r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 w - - 2 12';
     const s = namedStructureStanding(fen, 'Kh2');
     expect(s?.freer).toBe('b');
-    expect(namedStructureLine(s!, 'w', true)).toMatch(/Theirs is to attack on the kingside with …f5 and a pawn storm\. Their break can still be played and your c5 cannot, so theirs is the easier plan for now: what counts is whose plan can be carried out, not who has more space$/);
+    expect(namedStructureLine(s!, 'w', true)).toMatch(/Theirs is to attack on the kingside with …f5 and a pawn storm\. Their break can still be played and your c5 cannot$/);
   });
   it('both breaks free: nobody has the easier plan', () => {
     const fen = 'r1b2rk1/ppp1qppp/3p1nn1/3Pp3/2P1P3/3BBN1P/PP3PP1/R2Q1RK1 w - - 2 12';
