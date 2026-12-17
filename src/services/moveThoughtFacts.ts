@@ -686,6 +686,12 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     const studentSeat: 'w' | 'b' = mine ? sideOf(i.fenBefore) : sideOf(fenAfter);
     push(readBoardAll('purposeIdeas', { words, student: studentSeat, lines: follow, reads: i.reads }), 'moveGains');
   }
+  // THE KNIGHT IN FRONT OF ITS C-PAWN (`cPawnShut`, bot B video 6): the
+  // c3-and-d4 centre a knight on c3 rules out. Board only, both seats.
+  push(readBoardAll('cPawnShut', { words }), 'moveGains');
+  // THE KICK THAT CAN WAIT (`kickWaits`, bot B video 6): the move first, the
+  // pawn kick next, both orders about the same by the engine.
+  push(readBoardAll('kickWaits', { words, reads: i.reads }), 'moveOrder');
 
   // NOT YET — FIRST THIS (his "I didn't take on h4 right away; Be5 first"):
   // the one in-between detector, said about the move just played. Both seats.

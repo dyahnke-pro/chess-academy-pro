@@ -1,0 +1,3 @@
+10:46 AM CT start: bot B worktree set up (danya-botB from origin/danya-finish 5ceb3ee0)
+10:54 AM CT #11 cPawnShut (new): knight b1-c3 in front of its home c-pawn, d-pawn home, their c/e-pawn on d4's guard -> 'rules out the c3-and-d4 pawn centre' | built, walk pending
+10:54 AM CT #43 #253 kickWaits (new): follow-up pawn kick rated within 30cp played first, piece still there after the reply -> '…Qc7 comes first and …a6 can wait' | built, walk pending

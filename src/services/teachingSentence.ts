@@ -4692,6 +4692,29 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
   return '';
 }
 
+// ───────────── VIDEO 6 NEW COMPUTERS (bot B, 2026-12-17): the knight in
+// front of its own c-pawn, the kick that can wait, the bishop's way round a
+// fork, the only active move, the file kept open for the rook.
+
+/** THE KNIGHT IN FRONT OF ITS C-PAWN (`cPawnShut`): the clause after the move
+ *  ("… — it rules out …"). `mine`: the mover is the student. */
+export function renderCPawnShut(x: import('./cPawnShut').CPawnShut, mine: boolean): string {
+  const own = mine ? 'your' : 'their';
+  const other = mine ? 'their' : 'your';
+  const back = x.push === 'd4' ? 'c3' : '…c6';
+  const push = x.push === 'd4' ? 'd4' : '…d5';
+  return `rules out the ${back}-and-${push} pawn centre: with ${own} knight on ${x.knight}, ${own} c-pawn can no longer come to ${x.shutSquare} to back up ${push} against ${other} pawn on ${x.contester}`;
+}
+
+/** THE KICK THAT CAN WAIT (`kickWaits`): `moveName` / `kickName` dotted
+ *  for Black ("…Qc7", "…a6"); `moveSubject` how the move opens the sentence
+ *  ("…Qc7", "Your move", "Their Nc3"). `mine`: the mover is the student. */
+export function renderKickWaits(x: import('./kickWaits').KickWaits, moveSubject: string, kickName: string, mine: boolean): string {
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const other = mine ? 'their' : 'your';
+  return `${openSentence(moveSubject)} comes first and ${kickName} can wait: ${other} ${P(x.target.piece)} on ${x.target.square} is still there to hit after the reply, and the engine rates both orders about the same.`;
+}
+
 // ───────────── BOARD JUDGEMENTS (`boardJudgements`): development and time,
 // passivity, a healthy structure, a safe king, a threat the engine proves
 // decisive, pressure on a wing. Each computer read is data; these write it.

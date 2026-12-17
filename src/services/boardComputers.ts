@@ -388,6 +388,10 @@ import { boardJudgements } from './boardJudgements';
 import { renderLeverBeforeGuard } from './teachingSentence';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
+import { kickWaits, kickWaitsSquares } from './kickWaits';
+import { renderKickWaits } from './teachingSentence';
+import { cPawnShut, cPawnShutSquares } from './cPawnShut';
+import { renderCPawnShut } from './teachingSentence';
 /** A habit about the move's own standing in the book is a claim about that
  *  move: …d5's master share is not c3's (Dj_hLEdDpAg#8 was held as already
  *  said behind the sideline line on c3, one move before). */
@@ -1409,6 +1413,10 @@ export interface BoardContexts {
    *  that came first. `lines`: what follows the move (SAN, the reply first);
    *  `reads`: the engine's reads around it, or null. Both seats. */
   purposeIdeas: { words: MoveWords; student: Color; lines: ReadonlyArray<readonly string[]>; reads: IntentReads | null };
+  /** THE KICK THAT CAN WAIT (`kickWaits`): the move first, the pawn kick after, both orders about the same. */
+  kickWaits: { words: MoveWords; reads: IntentReads | null };
+  /** THE KNIGHT IN FRONT OF ITS C-PAWN (`cPawnShut`): the c3-and-d4 centre a knight on c3 rules out. */
+  cPawnShut: { words: MoveWords };
   movePurpose: { words: MoveWords; reads: IntentReads; line: readonly string[] | null; costCp: number | null; ruleBoard: { fen: string; taught: ReadonlySet<string> } | null };
   onlyMoveRead: { words: MoveWords; fan: readonly AnalysisLine[] };
   principle: { fenBefore: string; san: string; student: Color; taught: ReadonlySet<string>; stemKey: number; namesPlayedMove: boolean };
@@ -8434,6 +8442,39 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'purposeIdeas',
     kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  cPawnShut: {
+    // THE KNIGHT IN FRONT OF ITS C-PAWN (bot B, video 6 #11): Nc3 rules out
+    // the c3-and-d4 centre while the knight stays (board only, both seats).
+    read: ({ words: w }, fact) => safe(() => {
+      const x = cPawnShut(w.fenBefore, w.san);
+      if (!x) return null;
+      const mine = w.moverIsStudent !== false;
+      const f = moveIdeaFact(fact, w, { kind: 'point', idea: 'structure', weight: 50, text: moveLead(w, renderCPawnShut(x, mine)), squares: cPawnShutSquares(x), extraClaims: [`c-pawn-shut:${x.pawn}`] });
+      return f ? [f] : null;
+    }),
+    computer: 'cPawnShut',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  kickWaits: {
+    // THE KICK THAT CAN WAIT (bot B, video 6 #43 #253): the move first, the
+    // pawn kick next, both orders about the same by the engine.
+    read: ({ words: w, reads }, fact) => safe(() => {
+      const x = kickWaits(w.fenBefore, w.san, reads);
+      if (!x) return null;
+      const mover = sideToMove(w.fenBefore);
+      const mine = w.moverIsStudent !== false;
+      const named = dotted(w.san.replace(/[!?]+$/, ''), mover);
+      const subject = mine ? (w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : named) : `their ${named}`;
+      const f = moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 48, text: renderKickWaits(x, subject, dotted(x.kickSan, mover), mine), squares: kickWaitsSquares(x), extraClaims: [`kick-waits:${x.pawnTo}:${x.target.square}`] });
+      return f ? [f] : null;
+    }),
+    computer: 'kickWaits',
+    kind: 'move-order',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

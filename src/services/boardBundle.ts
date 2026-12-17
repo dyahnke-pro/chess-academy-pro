@@ -518,6 +518,8 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   boardJudgements: (b) => { const words = wordsOf(b); return words ? { words, student: b.student, history: b.history, after: b.lines.length > 0 ? analysisOf(b) : [], passAfter: [] } : null; },
   squareReads: (b) => { const words = wordsOf(b); return words ? { words, engineLine: null, student: b.student } : null; },
   purposeIdeas: (b) => { const words = wordsOf(b); return words ? { words, student: b.student, lines: followOf(b), reads: null } : null; },
+  kickWaits: { needs: ["followFirst: an engine read of the board with the mover's follow-up played first — made where an engine is at hand, `engineComputers.readEngineComputers`"] },
+  cPawnShut: (b) => { const words = wordsOf(b); return words ? { words } : null; },
   habitMoments: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, history: [], before: pre, after: analysisOf(b) } : null; },
   engineJudgements: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, before: pre, after: analysisOf(b) } : null; },
   choiceWeights: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, before: pre, after: analysisOf(b) } : null; },
