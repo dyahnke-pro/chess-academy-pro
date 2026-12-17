@@ -144,3 +144,43 @@ tactic, try plan, tempting, standing, plan, weakness, opening, line tactic). Hel
 The floor: one of his videos differs from his other four by 34% on average, so 35% is about as close as his own
 videos are to each other. Still off: the move's job is said more than he says it (42% vs 22% on PmStO). 5 videos is
 small; the number firms up as keys 4-6 are built. Scripts: /home/claude/fit/two/decide5.py.
+
+## 14. THE COMPOSER PLAN, strengthened by research (2026-12-17 ~10:50 AM CT, David: "full research … make it as strong as possible")
+
+Research used (details in the chat reply of 10:5x): concept-guided chess commentary (Kim et al. 2024: expert-engine
+concepts + a prioritization of important concepts; scored on correctness, relevance, completeness, clarity,
+fluency); Jhamtani et al. 2018 (chess comment types: move description, quality, comparison, rationale, context,
+general); learned sportscasting (Chen & Mooney: which events to comment on, learned from ambiguous commentary/
+game pairs, near the gold-matching upper bound); sports content selection as learning-to-rank; connective choice
+(Yung, Scholman & Demberg 2021: random choice among fitting connectives is fine for most relations, NOT for
+temporal and concessive ones); Mayer's multimedia principles (coherence, signaling, temporal contiguity,
+segmenting); plus §11 (the why, patterns, refutation, apprenticeship).
+
+THE PIPELINE (one door, deterministic, no LLM):
+1. STAMP every fact: the move it is about, that move's ROLE (played / better / try / their reply / none, from the
+   engine read), its CLAIM (move + squares; twins collapse to one), its PROOF (line / squares / count), its STAKES.
+2. SELECT (the decider): budget by phase from the gold games (1.7 / 2.4 / 1.2 a board); must-says first (a real
+   mistake's why it failed; their real threat); the move's why where it matters; then fill toward HIS MIX in our
+   vocabulary (role x claim type, from the hand keys). Coverage check: his comment types (description, quality,
+   comparison, rationale, context) all present over a game — comparison and rationale are what make it teach.
+3. ORDER (the composer): most important first (his first idea is his highest-stakes idea 81% of the time); the
+   name of the opening pinned once; the habit pinned last. Then group by subject so one move is finished before
+   the next starts (one idea a sentence).
+4. JOIN (flow): the join word comes from the RELATION code already knows between two facts: result ("so"),
+   contrast/concession ("but", "though"), next step / time ("then", "after that"), elaboration ("and"), condition
+   ("if"). Rotate among fitting words EXCEPT for concession and time, where the exact relation decides the word
+   (Yung et al.). Never glue two ideas into one sentence; the join opens the next sentence.
+5. LINK ACROSS MOVES: a fact that pays off an earlier one names it ("Qe3's point shows now: …h6 runs into Bxf6").
+   Built from the plan/threat memory the coach already keeps; bot patches start it.
+6. HUMAN TOUCH: 1–2 a game, an opinion beside its reason, or one of David's 7 habit lines on a board that proves it.
+7. SHOW: every square a sentence names is lit while it is said, and a sentence whose why is a forcing line puts that
+   line on the Play-line button (Mayer: signaling, temporal contiguity). Review is learner-paced (tap to go on).
+   Nothing extraneous (coherence): no point without a why.
+
+THE SCORECARD (per held-out video, Learn and Review apart, the 6 keyed videos + one never-mirrored gold video with
+no key): amount vs his; his mix (role x claim) distance vs his own video-to-video floor; real mistakes answered;
+LEAD (our first sentence = his first idea); comment-type coverage; ZERO false (proof check at the app's depth);
+joins rated by reading (David listens to full turns). Then a full game listened to end to end.
+
+ORDER OF WORK: 1 stamp + twins (app) → 2 decider in handedToVoice → 3 order + lead measured → 4 joins →
+5 cross-move links → 6 human touch → scorecard on the never-mirrored video.
