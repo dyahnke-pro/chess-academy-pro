@@ -117,3 +117,12 @@ MUST-SAYS (a real mistake is always addressed), TRUTH gate. Scripts: /home/claud
    student has proven goes quiet (the heat map's green).
 6. **Self-explanation and prediction build principled understanding in chess novices** (de Bruin 2006).
    For later: the ladder asks before it tells.
+
+## 12. CORRECTION 2026-12-16 11:20 PM CT — the mix numbers in §10 are retracted
+Mapping OUR sentences to HIS idea kinds is unreliable: my hand map agrees with the gold kind on 23% of the 857
+hand-keyed links; a map learned from the links, held out by video, 21%. So "mix distance 46% -> 36%" is not
+trustworthy. Still standing (they do not use the map): amount 15.5 -> 1.5 points a board (he ~1.6), real mistakes
+addressed 24/43 -> 43/43. His own mix IS solid: gold-37 (built word by word from his transcripts) matches the
+430-video estimate within 1-3 points.
+FIX (system change): every computer DECLARES which of his kinds a sentence teaches when it writes it (required
+field), checked against the hand keys before any mix number is reported again.
