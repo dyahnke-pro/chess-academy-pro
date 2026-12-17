@@ -1,5 +1,5 @@
 {
- "rule": "David 2026-12-17 10:34 AM: history, game statistics and mindset rows are set aside ('history, no lesson') unless they carry a board-checkable lesson; reviewed by hand on the open rows of videos 5-6 and the keyword/kind candidates of all six. 10:36 AM: video 6 mindset/habit rows #349 #209 #380 #140 #193 #381 #94 KEPT and counted; #379 #185 dropped.",
+ "rule": "David 2026-12-17 10:34 AM: history, game statistics and mindset rows are set aside ('history, no lesson') unless they carry a board-checkable lesson; reviewed by hand on the open rows of videos 5-6 and the keyword/kind candidates of all six. 10:36 AM: video 6 mindset/habit rows #349 #209 #380 #140 #193 #381 #94 KEPT and counted; #379 #185 dropped. 10:38 AM: #233 #260 #20 #313 #331 dropped; frequency rows #312 #229 #33 #30 counted (built only from repo data, else BLOCKED-DATA).",
  "rows": {
   "0": {
    "class": "history",
@@ -9,17 +9,9 @@
    "class": "history",
    "reason": "history/statistics: what ambitious players push, his own experience"
   },
-  "33": {
-   "class": "history",
-   "reason": "statistics: unusual for a Sicilian"
-  },
   "185": {
    "class": "history",
    "reason": "mindset about him (David 10:36: drop)"
-  },
-  "229": {
-   "class": "history",
-   "reason": "statistics: the sacrifice is rarer"
   },
   "233": {
    "class": "history",
@@ -29,10 +21,6 @@
    "class": "history",
    "reason": "history: played once before by a grandmaster"
   },
-  "312": {
-   "class": "history",
-   "reason": "statistics: a rare material balance"
-  },
   "313": {
    "class": "history",
    "reason": "mindset/history: he had not seen it; the opponent played perfectly"
@@ -40,6 +28,10 @@
   "379": {
    "class": "history",
    "reason": "false on the board: the engine has several moves holding after Nc4 (David 10:36: drop)"
+  },
+  "331": {
+   "class": "history",
+   "reason": "history: the bishop's route (David 10:38: drop)"
   }
  }
 }

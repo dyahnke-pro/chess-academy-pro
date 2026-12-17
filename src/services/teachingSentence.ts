@@ -7972,3 +7972,27 @@ export function renderKickFork(v: { mine: boolean; moveSan: string; target: stri
       `${v.moveSan} is more than a kick: wherever their ${v.targetPiece} on ${v.target} goes, a fork follows — after ${v.step}, ${v.fork} hits ${v.hits}.`,
     ], stemKeyOf(`${v.moveSan}|${v.fork}`));
 }
+
+/** A HABIT CUE (`habitCues`): the habit in fixed words, with the board check that makes it true here. */
+export function renderHabitCue(c: import('./habitCues').HabitCue): string {
+  const P = (p: string): string => PIECE_NAMES[p as keyof typeof PIECE_NAMES] ?? 'piece';
+  const cpW = (cp: number): string => (cp < 150 ? 'about a pawn' : cp < 250 ? 'about two pawns' : 'far more');
+  switch (c.kind) {
+    case 'leaves-open': {
+      const g = c.mine ? 'your' : 'their'; const p = c.mine ? 'their' : 'your';
+      return `Whenever a piece moves, ask which squares it leaves open: ${g} ${P(c.guard.piece)} on ${c.guard.square} is all that keeps ${p} ${P(c.piece)} off ${c.to}, where ${c.san} would hit ${g} ${P(c.target.piece)} on ${c.target.square}.`;
+    }
+    case 'all-weaknesses':
+      return `Keep every weakness of theirs in sight and attack them all: their pawns on ${andList(c.pawns)} have no pawn guarding them, and the one on ${c.hit} is hit already.`;
+    case 'watched-hole':
+      return `A weak square matters less when several pieces watch it and it is hard to occupy: your ${andList(c.watchers.map((w) => `${P(w.piece)} on ${w.square}`))} ${c.watchers.length === 2 ? 'both' : 'all'} watch ${c.square}, the square their knight on ${c.knight} wants.`;
+    case 'hold-chain':
+      return `Hold your pawns on ${c.b} and ${c.d} where they are for as long as you can: together they take ${c.c} and ${c.e} away from their pieces.`;
+    case 'phase-reset':
+      return `The game has turned into an endgame, ${c.pieces === 1 ? 'one piece' : `${c.pieces} pieces`} left beside the kings and pawns: when the phase changes, stop and reset your goals.`;
+    case 'flexible-mate':
+      return `${c.threat} would set up a mate threat, but there is no forced mate here and the engine's best is ${c.best}: do not lock onto a mating idea you have seen, stay flexible.`;
+    case 'no-fixation':
+      return `Do not lock onto ${c.push}: it hits their ${P(c.hits.piece)} on ${c.hits.square}, but ${c.best} is better by ${cpW(c.costCp)}.`;
+  }
+}
