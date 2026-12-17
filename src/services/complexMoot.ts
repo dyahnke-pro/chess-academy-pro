@@ -6,7 +6,8 @@
 // side has no bishop of their colour (the inverse of `findColorComplexWeakness`).
 // Data only; `teachingSentence` words it.
 import { Chess, type Color } from 'chess.js';
-import { findWeakSquares } from './positionReadingService';
+import { findWeakSquares, legalSeeGainFor } from './positionReadingService';
+import { sideToMoveAs } from './threatOut';
 
 export interface ComplexMoot {
   mover: Color;
@@ -39,5 +40,29 @@ export function complexMoot(fenBefore: string, san: string): ComplexMoot | null 
   const colour = colourOf(lost[0]);
   const theirBishops = after.board().flat().filter((x) => x?.type === 'b' && x.color === them && colourOf(x.square) === colour);
   if (theirBishops.length > 0) return null;
+  // IT MATTERS AT ONCE when another piece of theirs can use a hole for a
+  // mate (v6b F29: …g6 with their queen on g5 — Qh6 and Qg7 is mate). A piece
+  // that lands on a lost square safely and from there threatens mate in one
+  // makes the weakness real now, bishop or no bishop.
+  if (usedForMate(after, lost, them, mover)) return null;
   return { mover, colour, squares: lost };
+}
+
+/** Can `them` land a piece on one of `squares` (not lost there by the
+ *  exchange count) and threaten mate in one from it? */
+function usedForMate(after: Chess, squares: readonly string[], them: Color, mover: Color): boolean {
+  const theirs = sideToMoveAs(after.fen(), them);
+  if (!theirs) return false;
+  const c = new Chess(theirs);
+  for (const m of c.moves({ verbose: true })) {
+    if (!squares.includes(m.to)) continue;
+    const b = new Chess(theirs); b.move(m.san);
+    if (b.isCheckmate()) return true;
+    if (legalSeeGainFor(b.fen(), m.to, mover) > 0) continue;
+    const again = sideToMoveAs(b.fen(), them);
+    if (!again) continue;
+    const d = new Chess(again);
+    if (d.moves({ verbose: true }).some((x) => { const e = new Chess(again); e.move(x.san); return e.isCheckmate(); })) return true;
+  }
+  return false;
 }
