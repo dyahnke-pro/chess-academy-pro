@@ -4214,10 +4214,15 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       `${t.name} does not quite work, because ${tryUnit(c.guard, student)} guards ${c.square}: ${c.take} takes it at once.`,
       `The trouble with ${t.name} is that ${tryUnit(c.guard, student)} guards ${c.square}, so ${c.take} comes at once and the idea does not quite work.`,
     ], stem);
-    case 'trapped': return rotateStem([
-      `${lead}, ${tryUnit(c.unit, student)} is trapped: it has no safe square, and ${c.win} wins it.`,
-      `${lead}, ${tryUnit(c.unit, student)} has no way out: every square it can go to loses it, and ${c.win} comes to take it.`,
-    ], stem);
+    case 'trapped': {
+      const said = rotateStem([
+        `${lead}, ${tryUnit(c.unit, student)} is trapped: it has no safe square, and ${c.win} wins it.`,
+        `${lead}, ${tryUnit(c.unit, student)} has no way out: every square it can go to loses it, and ${c.win} comes to take it.`,
+      ], stem);
+      // The piece that shut the door is its own (mirror PmStO-m1Eu4 #126).
+      const shut = c.shutBy ? ` ${tryUnit(c.shutBy, student).replace(/^./, (x) => x.toUpperCase())} now stands where the ${TRY_PIECE[c.unit.piece]} could have gone.` : '';
+      return `${said}${shut}`;
+    }
     case 'run-ends-up': {
       const lead = c.words;
       return rotateStem([

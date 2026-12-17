@@ -253,7 +253,11 @@ export type TryClaim =
   /** THE TRAPPED PIECE (general): on a board of the line, a piece in the other half with no safe square
    *  (every move of it lost by the exchange count), and a move of the other side (`win`) that hits it and wins
    *  it, every escape still lost (QVw8 #153: "after Bxb3 the knight is trapped"). */
-  | { kind: 'trapped'; unit: TryUnit; win: string }
+  | { kind: 'trapped'; unit: TryUnit; win: string;
+    /** THE WAY OUT SHUT BY ITS OWN SIDE (mirror PmStO-m1Eu4 #126, Ncb5 on
+     *  the bishop's b5): the line's move that trapped it put a piece of the
+     *  unit's own side on a square the unit could safely go to a move before. */
+    shutBy: TryUnit | null }
   /** The try puts a piece on a square an enemy bishop, rook or queen guards from a distance, the line opens with
    *  that guard taking it, and the line comes out worse for the mover: the guard is named (OMpu #144: "the
    *  bishop on b7 guards that square"). */
@@ -2267,7 +2271,10 @@ function trappedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   // the first board of the line (to its quiet end) where a piece is newly trapped
   for (let i = 1; i <= at + 1 && i < w.boards.length; i += 1) {
     const t = trappedOn(w.boards[i]).find((x) => !root.some((y) => y.unit.square === x.unit.square) && !(w.moves[i - 1].color === x.unit.color && w.moves[i - 1].to === x.unit.square));
-    if (t) return { claim: { kind: 'trapped', unit: t.unit, win: t.win }, at: i - 1 };
+    if (!t) continue;
+    const m = w.moves[i - 1];
+    const wasSafe = m.color === t.unit.color && m.to !== t.unit.square && (sharedSafeSquares(w.boards[i - 1].fen(), t.unit.square) ?? []).includes(m.to as Square);
+    return { claim: { kind: 'trapped', unit: t.unit, win: t.win, shutBy: wasSafe ? { piece: m.piece, square: m.to as Square, color: m.color } : null }, at: i - 1 };
   }
   return null;
 }
