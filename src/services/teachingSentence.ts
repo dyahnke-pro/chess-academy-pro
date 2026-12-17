@@ -875,6 +875,9 @@ export interface LedgerEntryWords {
   tiedTo: ReadonlyArray<{ piece: string; square: string }> | null;
   /** The other side's pieces (not pawns) already hitting this weak unit (work-b29, OMpu #64). */
   hitBy?: ReadonlyArray<{ piece: string; square: string }>;
+  /** A wing pawn whose loss leaves the other side two or more pawns up on that wing (v6b #101: b6 falls and White
+   *  has three queenside pawns against one): the wing and the two counts after it falls. */
+  fallsTo?: { wing: 'queenside' | 'kingside'; theirs: number; ours: number };
 }
 
 function assetWords(e: LedgerEntryWords): string {
@@ -922,6 +925,8 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
         ? `, already hit by ${sd.mine ? 'their' : 'your'} ${andList(by.map((x) => `${x.piece} on ${x.square}`))}`
         : '';
       const worst = `${weakWords(sd.weak.worst)}${hit}`;
+      const fl = sd.weak.worst.fallsTo;
+      const falls = fl ? ` If it falls, ${sd.mine ? 'they have' : 'you have'} ${countOf(fl.theirs)} ${fl.wing} pawns against ${countOf(fl.ours) === 'zero' ? 'none' : countOf(fl.ours)}.` : '';
       if (sd.weak.count === 1) {
         out.push(sd.mine
           ? rotateStem([`They can get at your weak spot: ${worst}.`, `Your weak spot they can reach is ${worst}.`], l.key)
@@ -932,6 +937,7 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
           ? rotateStem([`They can get at ${n} of your weak spots. The worst is ${worst}.`, `${n} of your weak spots are in their reach. The worst is ${worst}.`], l.key)
           : rotateStem([`You can get at ${n} of their weak spots. The worst is ${worst}.`, `${n} of their weak spots are in your reach. The worst is ${worst}.`], l.key));
       }
+      if (falls) out[out.length - 1] += falls;
     }
   }
   return out.length === 0 ? null : out.map(openSentence).join(' ');
