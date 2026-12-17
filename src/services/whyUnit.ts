@@ -444,6 +444,30 @@ export function reviewDecisionText(u: WhyUnit): string {
   return `${withConcept(`Your ${u.move} ${job}`, u.concept)} ${u.contrast.san} would have ${would}.`;
 }
 
+/** A board read: the engine's best line from a board, and its score (White's view). */
+export type WhyLineAnalyser = (fen: string) => Promise<{ moves: readonly string[]; cpWhite: number | null } | null>;
+
+/** A MOVE OFF A TAUGHT LINE (the Openings tab's Learn and Practice): engine-bad
+ *  or only not the lesson's move? The engine prices the played move against the
+ *  lesson's on their own boards; past `floorCp` it is a correction (the why
+ *  unit, against the lesson's move), under it the move is playable and said so
+ *  — never called a mistake. The lesson's move is never named here (it is
+ *  what the student is finding). Null when the engine gave nothing. */
+export async function offLineWhy(i: { fenBefore: string; playedSan: string; lineSan: string; analyse: WhyLineAnalyser; floorCp: number }): Promise<BookWhy | null> {
+  let student: Color; let afterPlayed: string; let afterLine: string;
+  try {
+    const c = new Chess(i.fenBefore); student = c.turn();
+    const p = new Chess(i.fenBefore); p.move(i.playedSan); afterPlayed = p.fen();
+    const l = new Chess(i.fenBefore); l.move(i.lineSan); afterLine = l.fen();
+  } catch { return null; }
+  const [rp, rl] = await Promise.all([i.analyse(afterPlayed).catch(() => null), i.analyse(afterLine).catch(() => null)]);
+  if (!rp || !rl || rp.cpWhite === null || rl.cpWhite === null) return null;
+  const sign = student === 'w' ? 1 : -1;
+  const cost = (rl.cpWhite - rp.cpWhite) * sign;
+  const lineUci = uciOfSan(i.fenBefore, i.lineSan);
+  return bookDepartureWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, book: { source: 'course', moves: [i.lineSan], lines: [[i.lineSan]] }, worse: cost >= i.floorCp, replyLineUci: rp.moves, bookLineUci: lineUci ? [lineUci, ...rl.moves] : [], namesMoves: false, lesson: false });
+}
+
 /** THE DECISION'S WHY, AS CHAT SAYS IT (the student asked about the move, so
  *  both moves are named, present tense): "Nxg5 wins their queen. Nc3 would
  *  let their queen get away." */
@@ -529,17 +553,24 @@ export function bookDepartureWhy(i: {
   const bookUci = uciOfSan(i.fenBefore, bookSan);
   if (!bookUci || !uciOfSan(i.fenBefore, i.playedSan)) return null;
   const job = bookMoveWhy(i.fenBefore, bookSan, i.playedSan, student)?.job?.replace(/^it /, '').replace(/\.$/, '') ?? null;
-  const ofLesson = i.lesson ? ', the line from your lesson,' : '';
-  const theBook = i.namesMoves ? `${bookSan} was the book move${ofLesson.replace(/,$/, '')}` : `The book move${ofLesson.replace(/,$/, '')}`;
+  // A course's own line (the Openings tab's lesson) is "this lesson's line",
+  // never "the book" (`openingSlip.BookSource`).
+  const course = b.source === 'course';
+  const ofLesson = i.lesson && !course ? ', the line from your lesson' : '';
+  const theBook = course
+    ? (i.namesMoves ? `${bookSan} is this lesson's move` : "This lesson's move")
+    : i.namesMoves ? `${bookSan} was the book move${ofLesson}` : `The book move${ofLesson}`;
   if (!i.worse) {
-    const lead = i.namesMoves ? `${i.playedSan} leaves the book` : 'Your move leaves the book';
-    return { kind: 'playable', bookSan, unit: null, text: `${lead}, and it is playable. ${theBook}${job ? `: it ${job}` : ''}.`.replace(/book move,/, 'book move') };
+    const lead = course
+      ? `${i.namesMoves ? i.playedSan : 'Your move'} is playable, but it leaves this lesson's line.`
+      : `${i.namesMoves ? i.playedSan : 'Your move'} leaves the book, and it is playable.`;
+    return { kind: 'playable', bookSan, unit: null, text: `${lead} ${theBook}${job ? `: it ${job}` : ''}.` };
   }
   const r = correctionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, bestSan: bookSan, replyLineUci: i.replyLineUci, bestLineUci: i.bookLineUci[0] === bookUci ? i.bookLineUci : [bookUci], namedSquares: [], computedCause: null });
   if (!r.unit) return null;
   const cause = withConcept(`${i.namesMoves ? `Your ${i.playedSan}` : 'Your move'} ${causeWords(r.unit.cause, 'past')}`, r.unit.concept);
   const contrast = job ? `${theBook}: it ${job}.` : r.contrast ? (i.namesMoves ? reviewContrast(bookSan, r.contrast) : r.contrast.text) : `${theBook}.`;
-  return { kind: 'worse', bookSan, unit: { ...r.unit, contrast: { san: bookSan, role: 'better' } }, text: `You left the book here, and it costs you. ${cause} ${contrast}` };
+  return { kind: 'worse', bookSan, unit: { ...r.unit, contrast: { san: bookSan, role: 'better' } }, text: `${course ? "You left this lesson's line here, and it costs you." : 'You left the book here, and it costs you.'} ${cause} ${contrast}` };
 }
 
 /** A square whose piece, taken on the line, stood with no guard on the board

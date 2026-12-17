@@ -31,6 +31,9 @@ import type { PieceDropHandlerArgs, SquareHandlerArgs } from 'react-chessboard';
 import { admitArrow, narrationArrowsThroughDoor } from '../../services/arrowDoor';
 import type { BoardArrow } from '../../types';
 import { reward } from '../../services/rewardService';
+import { useOffLineWhy } from '../../hooks/useWrongTryRefutation';
+import { learnErrorBarCp } from '../../services/slipDetector';
+import { useAppStore } from '../../stores/appStore';
 import { rewardSeed } from '../../services/rewardEvents';
 
 interface PlayableLinePlayerProps {
@@ -117,6 +120,11 @@ export function PlayableLinePlayer({
   const [showHint, setShowHint] = useState(false);
   const [showCorrectFlash, setShowCorrectFlash] = useState(false);
   const [showWrongFlash, setShowWrongFlash] = useState(false);
+  // THE WHY OF A MOVE OFF THE LINE (one coach): the why unit against the
+  // lesson's move when the engine says it costs, else "playable, but not this
+  // lesson's line" — never a sound move called a mistake (`whyUnit.offLineWhy`).
+  const studentRating = useAppStore((st) => st.activeProfile?.currentRating);
+  const offLine = useOffLineWhy(learnErrorBarCp(studentRating));
   const [shakeBoard, setShakeBoard] = useState(false);
   const [memoryComplete, setMemoryComplete] = useState(false);
 
@@ -491,6 +499,7 @@ export function PlayableLinePlayer({
       if (showWrongFlash || showCorrectFlash) return;
 
       const expected = expectedMoves[memoryMoveIndex];
+      offLine.clear();
 
       if (from === expected.from && to === expected.to) {
         // Correct move - apply it to chess instance
@@ -562,6 +571,10 @@ export function PlayableLinePlayer({
             });
           } catch { /* illegal attempt — nothing to capture */ }
         }
+        try {
+          const attempt = new Chess(chessRef.current.fen()).move({ from: from as Square, to: to as Square, promotion: 'q' });
+          void offLine.explain(chessRef.current.fen(), attempt.san, expected.san);
+        } catch { /* illegal attempt — nothing to explain */ }
         setShowWrongFlash(true);
         setShakeBoard(true);
         reward({ kind: 'miss' });
@@ -937,6 +950,11 @@ export function PlayableLinePlayer({
                 Not quite — try to remember the correct move.
               </p>
             </motion.div>
+          )}
+          {offLine.text && !showCorrectFlash && (
+            <div className="rounded-2xl bg-theme-surface/90 border border-white/15 p-3" data-testid="off-line-why">
+              <p className="text-sm text-theme-text">{offLine.text}</p>
+            </div>
           )}
           {!showWrongFlash && !showCorrectFlash && memoryMoveIndex < expectedMoves.length && (
             <div

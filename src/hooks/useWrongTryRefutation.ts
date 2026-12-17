@@ -17,6 +17,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { stockfishEngine } from '../services/stockfishEngine';
 import { refuteWrongTry, solvedDrillConcept, type WrongTryRefutation, type PuzzleLineAnalyser } from '../services/puzzleTeaching';
+import { offLineWhy } from '../services/whyUnit';
 
 const REFUTE_DEPTH = 12;
 const REFUTE_BUDGET_MS = 3000;
@@ -72,4 +73,21 @@ export function useSolvedDrillConcept(solved: boolean, setupFen: string, solutio
     () => (solved ? solvedDrillConcept(setupFen, solutionSan, themes)?.spoken ?? null : null),
     [solved, setupFen, solutionSan, themes],
   );
+}
+
+/** A MOVE OFF A TAUGHT LINE (the Openings tab's Learn and Practice): the why
+ *  unit against the lesson's move when the engine says it costs (past
+ *  `floorCp`), else "playable, but not this lesson's line" — one source with
+ *  every other surface (`whyUnit.offLineWhy`). */
+export function useOffLineWhy(floorCp: number, analyse: PuzzleLineAnalyser = engineLineAnalyser): { text: string | null; explain: (fenBefore: string, playedSan: string, lineSan: string) => Promise<void>; clear: () => void } {
+  const [text, setText] = useState<string | null>(null);
+  const token = useRef(0);
+  const explain = useCallback(async (fenBefore: string, playedSan: string, lineSan: string): Promise<void> => {
+    const mine = ++token.current;
+    const r = await offLineWhy({ fenBefore, playedSan, lineSan, floorCp, analyse: async (fen) => { const x = await analyse(fen); return x && 'moves' in x ? { moves: x.moves, cpWhite: x.cpWhite } : null; } }).catch(() => null);
+    if (mine !== token.current) return;
+    setText(r?.text ?? null);
+  }, [analyse, floorCp]);
+  const clear = useCallback(() => { token.current += 1; setText(null); }, []);
+  return { text, explain, clear };
 }
