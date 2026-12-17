@@ -3095,7 +3095,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'swing': case 'castle-signal': case 'pawn-freed': case 'plan-held': case 'material-open': case 'rook-behind': case 'outpost-trade':
       return p.kind === 'pawn-freed' ? { ...p, move: own(p.move), pushes: p.pushes.map(own) } : p.kind === 'plan-held' ? { ...p, move: own(p.move), held: own(p.held), by: own(p.by) } : { ...p, move: own(p.move) };
     case 'base-choice': return { ...p, hold: own(p.hold), develop: own(p.develop), capture: opp(p.capture) };
-    case 'line-regain': return { ...p, after: opp(p.after), regain: own(p.regain) };
+    case 'line-regain': return { ...p, after: opp(p.after), between: p.between.map((x, k) => (k % 2 === 0 ? own(x) : opp(x))), regain: own(p.regain) };
     case 'route': return { ...p, moves: p.moves.map(own) };
     case 'minority-attack': return { ...p, pawns: p.pawns.map(own), rook: ownN(p.rook) };
     case 'king-in': return { ...p, moves: p.moves.map(own) };
@@ -3229,7 +3229,8 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'material-open':
       return `${mine ? 'You are' : 'They are'} ${p.ahead >= 2 ? `${NUM[Math.floor(p.ahead)] ?? Math.floor(p.ahead)} pawns` : 'a pawn'} up, so opening lines with ${p.move} suits ${mine ? 'you' : 'them'}: the ${p.file}-file has no pawn of ${mine ? 'yours' : 'theirs'} on it now.`;
     case 'line-regain':
-      return `After ${p.after}, ${p.regain} wins the ${p.pawns >= 3 ? 'material' : p.pawns >= 2 ? 'two pawns' : 'pawn'} back.`;
+      // The line is said move by move up to the regain (v6b F23: "After …dxe5, Bxf6" skipped Bxe5 …Qa5).
+      return `After ${[p.after, ...p.between].join(' ')}, ${p.regain} wins the ${p.pawns >= 3 ? 'material' : p.pawns >= 2 ? 'two pawns' : 'pawn'} back.`;
     case 'pawn-offer': {
       const pawns = (cp: number): string => (cp < 25 ? 'about the same' : cp < 60 ? 'about half a pawn worse' : cp < 120 ? 'about a pawn worse' : 'more than a pawn worse');
       const opts = [`${p.best} ignores it and is the engine's choice`, `taking with ${p.take} is ${pawns(p.takeCost)}`];
