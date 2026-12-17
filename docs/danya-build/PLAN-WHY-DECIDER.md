@@ -39,8 +39,34 @@ addressed, Review goes deep without burying the why, nothing false. Measured aga
 - **F. Memory**: the slot's depth by hold rate (fade); ladder outcomes written back (queued).
 - **G. Learn speed**: the why unit's proof read during the opponent's reply / cached, so it is ready < 1 s.
 
+- **H. "Why does this work?" — about the right move** (missing item 5). After a found answer or a shown one, the coach
+  may ask the student to name the reason, with the why unit's cause as the check (a typed answer or a tap on the
+  board's squares, never multiple-choice cards). Research: self-explanation of the correct example helps; asking
+  them to defend their own wrong move does not.
+- **I. Review asks the student first, in words** (missing item 6). "Where did it turn?" (on the board, built) and
+  "what was your plan?" as a typed or spoken answer, graded against the plan computers before the coach shows its own.
+- **J. One read of the whole position** (missing item 7). A computer that weighs both sides' imbalances (material,
+  structure, king safety, development, space, the minor pieces, files, weak squares) from the existing reads and says
+  which side each favours and what the position is about — the plan slot and the quiet turn speak from it.
+- **K. A per-turn measure of the why** (missing item 9). Every correction and decision turn records: cause present,
+  contrast present, proof present, words, concept named, his idea, anything false. Gate + audit contract on the row.
+
+## The missing items, and where each is fixed
+1. The why unit itself → C (built in the door, A).
+2. A contrast from the student (their move; the move a player at their rating weighs via humanMove; what they played
+   here before) → C.
+3. One fixed name per concept → E.
+4. The move tied to the plan → C (plan step joins the unit) + J.
+5. "Why does this work?" about the right move → H.
+6. Review asks first, in words → I.
+7. One read of the whole position → J.
+8. Ladder outcomes written back to the record → F.
+9. A per-turn measure of the why → K.
+10. A fast proof for Learn → G.
+
 ## Order
-1. D (running) → 2. A + B (one door, slots) → 3. C (why unit) → 4. E (renderer) → 5. F → 6. G.
+1. D (running) → 2. A + B (one door, slots) + K (measure from day one) → 3. C (why unit) → 4. E (renderer) →
+5. J (whole-position read) → 6. F (memory) → 7. H + I (questions) → 8. G (speed).
 Each step: test on real boards that fails before; then the keyed walk (mistakes answered, facts per board, his
 lead, false), and print the turns.
 
