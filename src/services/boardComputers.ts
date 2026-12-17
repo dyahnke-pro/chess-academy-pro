@@ -416,7 +416,7 @@ import { transposedOpening } from './openingPositions';
 import { openingEquivalence } from './openingEquivalence';
 import { preparesBreakClause } from './mastersPlanRead';
 import { storyPlanAfter } from './openingStory';
-import { namedStructureFormed, namedStructureLine, namedStructureStanding } from './namedStructure';
+import { namedStructureBasisLine, namedStructureFormed, namedStructureLine, namedStructureStanding, namedShapeFormed, namedShapeLine, namedShapeStanding } from './namedStructure';
 import { stopsBreak } from './moveStops';
 import { pieceRoute } from './pieceRoute';
 import { moveOrder } from './moveOrder';
@@ -7857,11 +7857,25 @@ export const BOARD_COMPUTERS = {
     // THE STRUCTURE BY NAME, WITH ITS PLANS (gap D1): said when the move
     // creates it, from the student's seat.
     read: ({ words: w }, fact) => safe(() => {
+      const student: Color = (w.moverIsStudent !== false) === (sideToMove(w.fenBefore) === 'w') ? 'w' : 'b';
       const made = namedStructureFormed(w.fenBefore, w.san);
       const formed = made ?? (rawFiring() ? namedStructureStanding(w.fenBefore, w.san) : null);
-      if (!formed) return null;
-      const line = namedStructureLine(formed, (w.moverIsStudent !== false) === (sideToMove(w.fenBefore) === 'w') ? 'w' : 'b', !made);
-      return moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 58, text: line, alsoText: line, squares: formed.squares, extraClaims: [`structure:${formed.name}`] });
+      const out: Array<ReturnType<typeof moveIdeaFact>> = [];
+      if (formed) {
+        const line = namedStructureLine(formed, student, !made);
+        out.push(moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 58, text: line, alsoText: line, squares: formed.squares, extraClaims: [`structure:${formed.name}`] }));
+        // WHAT THE NAME MEANS (mirror PmStO-m1Eu4 #218): the pawns it is read from.
+        const basis = namedStructureBasisLine(formed, student);
+        out.push(moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 50, text: basis, alsoText: basis, squares: formed.squares, extraClaims: [`structure-basis:${formed.name}`] }));
+      }
+      // THE SHAPE WITH ONE PAWN ELSEWHERE (mirror PmStO-m1Eu4 #59, #61, #227).
+      const shape = namedShapeFormed(w.fenBefore, w.san) ?? (rawFiring() ? namedShapeStanding(w.fenBefore, w.san) : null);
+      if (shape) {
+        const t = namedShapeLine(shape, student);
+        out.push(moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 54, text: t, alsoText: t, squares: shape.kind === 'elsewhere' ? [...shape.pawns, shape.stands] : shape.pawns, extraClaims: [`structure-shape:${shape.name}:${shape.kind}`] }));
+      }
+      const kept = out.filter((x): x is NonNullable<typeof x> => !!x);
+      return kept.length > 0 ? kept : null;
     }),
     computer: 'namedStructureFormed',
     kind: 'structure-plan',
