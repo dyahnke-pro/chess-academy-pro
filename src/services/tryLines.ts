@@ -1726,7 +1726,11 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
         // …over and above what the take-back itself took: a bishop that takes a bishop and is taken is a trade, not
         // a piece dropped (mirror -FRuDd_oXz4 #251's board: "exf5 …Bxf5, taking back with Bxf5 drops your bishop
         // on f5 to …Rxf5" — bishop for bishop).
-        if (gain - V[x.captured as PieceSymbol] < 2) continue;
+        // Counted over the whole exchange from before their capture: what they
+        // took, less what the take-back takes, plus what the punish wins (v6b
+        // #124: Qd3 …Nxa6 Qxa6 …Rxd6 — the bishop for a knight, then the d6
+        // knight: a piece down; exf5 …Bxf5 Bxf5 …Rxf5 nets a pawn and is not said).
+        if (V[r.captured as PieceSymbol] - V[x.captured as PieceSymbol] + gain < 2) continue;
         if (gain >= 2 && (!best || gain > best.gain)) best = { san: y.san, gain, unit: { piece: y.captured as PieceSymbol, square: y.to, color: mover }, discovered: false, ...(y.to === x.to && y.piece !== 'k' ? { guard: { piece: y.piece, square: y.from, color: other(mover) } } : {}) };
       }
       if (!best) best = discoveryPunish(c, x.to, other(mover));
@@ -1735,8 +1739,10 @@ function recaptureLosesRead(w: LineWalk): { claim: TryClaim; at: number } | null
         const g = trappedGrab(c, other(mover));
         if (g) { best = { san: g.san, gain: 1, unit: g.unit, discovered: true }; then = g.then; }
       }
-      // Only a unit the board before the try did not already leave hanging.
-      if (best && legalSeeGainFor(w.boards[0].fen(), best.unit.square, other(mover)) < 2) {
+      // Only a unit the board before the try did not already leave hanging —
+      // or one the try itself had saved (v6b #124: Qd3 guards the d6 knight,
+      // and taking back with the queen on a6 takes that guard away again).
+      if (best && (legalSeeGainFor(w.boards[0].fen(), best.unit.square, other(mover)) < 2 || legalSeeGainFor(w.boards[1].fen(), best.unit.square, other(mover)) < 2)) {
         const reply = w.moves.slice(1, i + 1).map((m) => dotted(m.san, m.color)).join(' ');
         return { claim: { kind: 'recapture-loses', reply, recapture: dotted(x.san, x.color), punish: dotted(best.san, other(mover)), lost: best.unit, discovered: best.discovered, ...(then ? { then } : {}), guard: best.guard ?? null }, at: i };
       }
