@@ -4300,6 +4300,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const mine = t.mover === student;
       return `${t.name} takes ${mine ? 'your' : 'their'} pawn off ${c.from}, the square it hits ${tryUnit(c.target, student)} from: the pawn has to stay there to take the ${TRY_PIECE[c.target.piece]}. The engine's line is ${t.bestName} first, and then ${c.take}.`;
     }
+    case 'fianchetto-room': return `${t.name} opens ${c.square} for ${tryUnit(c.bishop, student)}: one more home for it, on the long diagonal.`;
     case 'outpost-rival-gone': { const own = c.bishop.color === student ? 'your' : 'their'; const pawns = c.bishop.color === student ? 'yours' : 'theirs';
       return `${t.name} takes ${tryUnit(c.bishop, student)}, ${own} last ${c.dark ? 'dark' : 'light'}-squared bishop: no bishop of ${pawns} is left to contest ${c.square}, the outpost for ${tryUnit(c.knight, student)}, which no pawn of ${pawns} can ever hit.`; }
     case 'outpost-guard-on': return `${t.name} brings ${tryUnit(c.piece, student)} to cover ${c.square} too, the outpost for ${tryUnit(c.knight, student)}: no pawn of ${c.piece.color === student ? 'theirs' : 'yours'} can ever hit that square.`;

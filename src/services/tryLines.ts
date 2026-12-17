@@ -345,6 +345,10 @@ export type TryClaim =
    *  away (past the mover's centre line, no pawn of the other side can ever hit it), another unit of the
    *  mover's covers it already, and a piece of the other side contests it. */
   | { kind: 'outpost-guard-on'; piece: TryUnit; square: Square; knight: TryUnit }
+  /** ROOM FOR A FIANCHETTO (358seoKegqA #65/#66): the try is the knight's pawn one square up from home (b3/g3,
+   *  …b6/…g6) with the bishop of that wing still on its home square, so the bishop can now step to the
+   *  fianchetto square `square` on the long diagonal; read only on a try the engine has close to its best. */
+  | { kind: 'fianchetto-room'; bishop: TryUnit; square: Square }
   /** THE OUTPOST LOSES ITS LAST RIVAL BISHOP (358seoKegqA #74): the try takes `bishop`, the other side's last
    *  bishop of the colour of `square`, an outpost for `knight` (the mover's knight one jump away, past the
    *  mover's centre line, no pawn of the other side can ever hit it, a pawn of the mover's backs it). */
@@ -2212,6 +2216,7 @@ function squaresOf(c: TryClaim): string[] {
     case 'knight-jobs': return [c.guards.square, c.other, c.to, c.pawn.square];
     case 'outpost-watch-off': return [c.piece.square, c.square, c.knight.square];
     case 'outpost-guard-on': return [c.piece.square, c.square, c.knight.square];
+    case 'fianchetto-room': return [c.bishop.square, c.square];
     case 'outpost-rival-gone': return [c.bishop.square, c.square, c.knight.square];
     case 'leaves-guard': return [c.left.square, c.from];
     case 'drops-hit': return [c.target.square, c.from];
@@ -2541,7 +2546,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!w) continue;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
-    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), outpostWatchOffRead(w), outpostGuardOnRead(w), outpostRivalGoneRead(w), cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
+    const lineFacts = [winsRead(w, mover), roomUnusedRead(w), centreRead(w), bishopPairRead(w), stuckRead(w), doubleHitRead(w, mover), ...routeRead(w), breakReplyRead(w), replyPinsRead(w), replyHitsRead(w), replyRegainsRead(w), kickedRead(w), recaptureLosesRead(w), freesSquareRead(w), levelEndingRead(w, read), noThreatRead(w), threatensMateRead(w), kingGuardsRead(w), flightUnusedRead(w), looseHoldsRead(args.fen, w), tradesLevelRead(w), settlesAheadRead(w, seatCp(read, mover)), shieldMateRead(w), keepsLeadRead(w), runEndsUpRead(w), trappedRead(w), guardedSquareRead(w, read, best), nearlyTrappedRead(w), ...countRead(w), clearsFlightRead(w), checkBlockedRead(w), backPieceRead(w), pushFreesRead(w), isBest && read.mate === null ? otherCaptureRead(args.fen, m, uniq, mover, seatCp(read, mover)) : null, seatCp(read, mover) >= 0 && cost < PLAYABLE_CP ? checkOneWayOutRead(w) : null, takeOpensLineRead(w), cost < 60 ? pinLooseRead(w) : null, leavesGuardRead(w), outpostWatchOffRead(w), outpostGuardOnRead(w), outpostRivalGoneRead(w), cost < 60 ? fianchettoRoomRead(w) : null, cost < 60 && seatCp(read, mover) >= 100 ? discoveryHarmlessRead(w) : null, !isBest ? discoveryDodgedRead(w) : null, cost >= 100 ? checkConnectsRead(w) : null, cost < 60 ? knightJobsRead(w) : null].filter((x): x is { claim: TryClaim; at: number } => !!x);
     { const wn = lineFacts.find((f) => f.claim.kind === 'wins'); const ah = wn ? alsoHangsRead(w, wn, seatCp(read, mover)) : null; if (ah) lineFacts.push(ah); }
     for (const f of lineFacts) if (f.claim.kind === 'wins') f.claim.moverCp = Math.round(seatCp(read, mover));
     // MATERIAL THE ENGINE DOES NOT BEAR OUT IS NOT WON (mirror 1671V8LrEwk #70/#71, ply 14): two pawns' worth or
@@ -2845,6 +2850,23 @@ function outpostRivalGoneRead(w: LineWalk): { claim: TryClaim; at: number } | nu
     return { claim: { kind: 'outpost-rival-gone', bishop: { piece: 'b', square: t.to as Square, color: them }, square: sq, knight: { piece: 'n', square: x.from as Square, color: mover }, dark: colour }, at: 0 };
   }
   return null;
+}
+
+/** `fianchetto-room`: see the claim. */
+function fianchettoRoomRead(w: LineWalk): { claim: TryClaim; at: number } | null {
+  const t = w.moves[0];
+  if (!t || t.piece !== 'p' || t.captured || t.flags.includes('b')) return null;
+  const home = t.color === 'w' ? '2' : '7';
+  const up = t.color === 'w' ? '3' : '6';
+  if (t.from[1] !== home || t.to[1] !== up || (t.from[0] !== 'b' && t.from[0] !== 'g')) return null;
+  const bishopSq = `${t.from[0] === 'b' ? 'c' : 'f'}${t.color === 'w' ? '1' : '8'}` as Square;
+  const b1 = w.boards[1];
+  if (!b1) return null;
+  const bp = b1.get(bishopSq);
+  if (!bp || bp.type !== 'b' || bp.color !== t.color) return null;
+  const mine = asTurn(b1, t.color);
+  if (!mine || !mine.moves({ square: bishopSq, verbose: true }).some((x) => x.to === t.from)) return null;
+  return { claim: { kind: 'fianchetto-room', bishop: { piece: 'b', square: bishopSq, color: t.color }, square: t.from as Square }, at: 0 };
 }
 
 /** `outpost-guard-on`: see the claim. */

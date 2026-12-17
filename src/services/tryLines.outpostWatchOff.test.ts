@@ -72,3 +72,27 @@ describe('tryLines — the outpost loses its last rival bishop', () => {
     expect(all.some((x) => x.uci === 'e6e5' && x.claim.kind === 'outpost-rival-gone')).toBe(false);
   });
 });
+
+// 358seoKegqA #65/#66: b3 opens b2 for the bishop on c1, a try the engine has close to its best.
+const FEN66 = 'r2q1rk1/pp1bb1pp/2n1pn2/2p5/2P5/2N2N2/PP2BPPP/R1BQ1RK1 w - - 6 12';
+// As the probe hands them: the board's top three reads (bench r4, depth 12) and the weighing read of
+// the tries b3 and g3 (try-reads-extra), White's view.
+const READS66 = [
+  R(['c1f4', 'd7e8', 'd1b3', 'f6h5', 'a1d1', 'd8c8', 'f4e3', 'h7h6'], 31),
+  R(['f1e1', 'd8b6', 'e2d3', 'a8d8', 'c1f4', 'b6b2', 'c3a4', 'b2a3'], 25),
+  R(['h2h3', 'd7e8', 'f1e1', 'e8g6', 'c1e3', 'd8d1', 'a1d1', 'a8d8'], 20),
+  R(['b2b3', 'd7e8', 'd1e1', 'c6d4', 'e2d1', 'd8b6', 'c1a3'], -12),
+  R(['g2g3', 'e6e5', 'c3d5', 'e5e4', 'd5f6', 'e7f6', 'd1d5', 'g8h8', 'd5e4'], -80),
+];
+
+describe('tryLines — room for a fianchetto', () => {
+  const all = tryLines({ fen: FEN66, reads: READS66, rating: 1500, played: 'Bf4' });
+  it('b3 opens b2 for the bishop on c1', () => {
+    const t = all.find((x) => x.uci === 'b2b3' && x.claim.kind === 'fianchetto-room');
+    expect(t).toBeDefined();
+    expect(renderTryLine(t!, 'w', 0)).toBe('b3 opens b2 for your bishop on c1: one more home for it, on the long diagonal.');
+  });
+  it('control: g3 has no bishop on f1 behind it — no claim', () => {
+    expect(all.some((x) => x.uci === 'g2g3' && x.claim.kind === 'fianchetto-room')).toBe(false);
+  });
+});
