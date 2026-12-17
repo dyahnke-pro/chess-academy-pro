@@ -41,7 +41,8 @@ export function kickWaits(fenBefore: string, san: string, reads: IntentReads | n
   if (!played || played.captured || played.piece === 'p') return null;
   const after = reads.after[0];
   if (after.mate != null) return null;
-  const cands = [...(reads.followFirst ? [reads.followFirst] : []), ...(reads.followFirstAlts ?? [])];
+  // The engine's follow-ups further down its lines (`followFirstMore`) count too; each is read only where it is legal before the move (the swapped read).
+  const cands = [...(reads.followFirst ? [reads.followFirst] : []), ...(reads.followFirstAlts ?? []), ...(reads.followFirstMore ?? [])];
   for (const ff of cands) {
     if (ff.line.mate != null) continue;
     const c = new Chess(fenBefore);

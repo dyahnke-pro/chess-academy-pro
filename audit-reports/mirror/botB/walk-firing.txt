@@ -1,0 +1,22 @@
+18 ALL kickWaits | …Qc7 comes first and …a6 can wait: their bishop on b5 is still there to hit after the reply, and the engine rates both orders about the same.
+18 held not-his-idea kickWaits | …Qc7 comes first and …a6 can wait: their bishop on b5 is still there to hit after the repl
+18 heldLive not-his-idea kickWaits | …Qc7 comes first and …a6 can wait: their bishop on b5 is still there to hit after the repl
+23 ALL forkDetour | Bg5 takes their bishop the long way, to g3 by way of h4: Bf4 at once runs into …e5, which hits it and their queen on d4 together.
+23 ALL routePileOn | Nd2 is on its way to c4, where their knight joins their queen on d4 against your pawn on b6.
+23 heldLive not-his-idea forkDetour | Bg5 takes their bishop the long way, to g3 by way of h4: Bf4 at once runs into …e5, which 
+23 heldLive not-his-idea routePileOn | Nd2 is on its way to c4, where their knight joins their queen on d4 against your pawn on b
+55 ALL actNow | Only acting at once keeps it close here: Nd6 hits your rook on c8 and your pawn on f7 together, and the engine rates every other move at least half a pawn worse.
+55 ALL actNow | Re1 takes their rook off d1, and Nd6 needed it there to take back after …Bxd6, so now Nd6 would just drop the knight.
+55 ALL noRookEntry | After Re1 their rooks still have no way in: your pieces cover d8, d7 and d6 on the open d-file, and that is what lets your two minor pieces outweigh the rook.
+55 said  noRookEntry | After Re1 their rooks still have no way in: your pieces cover d8, d7 and d6 on the open d-
+55 saidLive  actNow | Only acting at once keeps it close here: Nd6 hits your rook on c8 and your pawn on f7 toge
+55 saidLive  actNow | Re1 takes their rook off d1, and Nd6 needed it there to take back after …Bxd6, so now Nd6 
+55 saidLive  noRookEntry | After Re1 their rooks still have no way in: your pieces cover d8, d7 and d6 on the open d-
+60 ALL routePileOn | …Nd7 is on its way to f6, where your knight joins your bishop against their pawn on e4.
+60 heldLive same-idea routePileOn | …Nd7 is on its way to f6, where your knight joins your bishop against their pawn on e4.
+64 ALL fileKeptOpen | …Nd7 keeps the h-file open: …Nh7, which the engine rates about the same, would stand in the way of …Rh8 against their pawn on h3.
+64 heldLive not-his-idea fileKeptOpen | …Nd7 keeps the h-file open: …Nh7, which the engine rates about the same, would stand in th
+9 ALL cPawnShut | They go Nc3, which rules out the c3-and-d4 pawn centre: with their knight on c3, their c-pawn can no longer come to c3 to back up d4 against your pawn on c5.
+9 ALL cPawnShut | They played Nc3 — it rules out the c3-and-d4 pawn centre: with their knight on c3, their c-pawn can no longer come to c3 to back up d4 against your pawn on c5.
+9 held refused cPawnShut | They played Nc3 — it rules out the c3-and-d4 pawn centre: with their knight on c3, their c
+9 heldLive refused cPawnShut | They go Nc3, which rules out the c3-and-d4 pawn centre: with their knight on c3, their c-p

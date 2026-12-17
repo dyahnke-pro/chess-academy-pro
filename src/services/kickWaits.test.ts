@@ -27,6 +27,10 @@ describe('kickWaits', () => {
   it('…Be7 puts …a6 off the same way', () => {
     expect(readBoardAll('kickWaits', { words: words(F12, 'Be7'), reads: R12 })[0]?.text).toMatch(/^…Be7 comes first and …a6 can wait: their bishop on b5/);
   });
+  it('…a6 found down the engine\'s second line (followFirstMore) counts the same', () => {
+    const r = { ...reads(L(28, 'd2d4 c5d4 d1d4 a7a6'), null), followFirstMore: [{ uci: 'a7a6', line: L(18, 'b5c4 d8c7 a4a5 f8e7'), xLine: L(26, 'a4a5 a7a6 b5e2 b7b6') }] };
+    expect(kickWaits(F12, 'Be7', r)).toMatchObject({ kickSan: 'a6', target: { square: 'b5' } });
+  });
   it('silent when the kick first is clearly better, or the reply takes the piece off its square', () => {
     const better = reads(L(32, 'a4a5 a7a6 b5e2 h7h6'), null, [{ uci: 'a7a6', line: L(-40, 'b5e2 d8c7 a4a5 h7h6') }]);
     expect(kickWaits(F18, 'Qc7', better)).toBeNull();
