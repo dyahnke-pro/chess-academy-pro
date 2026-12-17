@@ -26,7 +26,9 @@ import { hasMateThreat, mustDefendPieces } from './threatOut';
 import { tradeGifts, type TradeGift } from './tradeQuality';
 import { respectedMasterMove } from './masterPlayLookup';
 
-export interface EvalLine { evaluation: number; mate: number | null; moves: readonly string[] }
+export interface EvalLine { evaluation: number; mate: number | null; moves: readonly string[];
+  /** The played move priced by the board-after search (`storedFanBefore`), not a line of this board's own read. */
+  ownBoard?: boolean }
 type Side = 'w' | 'b';
 
 /** Two moves are "about equally good" when their expected scores sit closer
@@ -497,7 +499,15 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
   // A piece the move left frozen where a pawn hits it next is lost, whatever a
   // shallow read prices: never "a good practical move" (OMpuTbOzyoc#223:
   // …Nc6 into Qa4's pin, d5 wins it — +4.4 against …Nbd7's +2.4 at depth 20).
+  // THE ENGINE'S ONE PREFERENCE MUST BE RESOLVED (danya v5b-3 F-ply29): when
+  // another move of this board's read sits inside one expected score of the
+  // top, the read does not single out the move it would name — a deeper read
+  // may rank them the other way (Ne5 top on a depth-12 read, Bd3 at 18) —
+  // so no "the engine prefers X by …" is said.
+  const unresolvedBest = before.some((l, k) => k > 0 && !l.ownBoard && l.moves[0] !== uci && l.moves[0] !== top.moves[0] && l.mate == null
+    && expectedScore(bestCp) - expectedScore(seatCp(l, mover)) < SAME_CHOICE_ES);
   if (!isBest && bestSan && sameBand && drop >= SAME_CHOICE_ES && cost >= PRACTICAL_FLOOR_CP && !(cost < 100 && respectedMasterMove(fenBefore, move.san))) {
+    if (unresolvedBest) return null;
     // The read's price is the shallow one, so no grade is said: the tactic
     // computers say the piece is lost.
     return frozenUnderPawn(fenAfter, move.to as Square, mover) ? null : { ...base, grade: 'practical', nature: null };

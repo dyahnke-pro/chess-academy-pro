@@ -4419,7 +4419,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
         ], stem);
       }
       if (c.mode === 'equal') return rotateStem([
-        `${andList(c.moves)} are about equal in strength: the engine has them within ${c.spread <= 10 ? 'a tenth' : 'a fifth'} of a pawn of each other.`,
+        `${andList(c.moves)} are about equal in strength: the engine's read does not separate them.`,
         `In theory ${andList(c.moves)} come to the same: the engine cannot tell them apart.`,
       ], stem);
       const who = tryWho(t.mover, student, true);

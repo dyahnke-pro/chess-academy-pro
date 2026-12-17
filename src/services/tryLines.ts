@@ -242,7 +242,7 @@ export type TryClaim =
    *  #120: "give up the queen instead"). `equal` — two or more moves of
    *  different pieces the engine has within a fifth of a pawn (OE2p #147). */
   | { kind: 'compare'; mode: 'mate'; better: string; mateIn: number; mateLine: string[]; giveUp: TryUnit | null; giveLine: string[] }
-  | { kind: 'compare'; mode: 'equal'; moves: string[]; spread: number }
+  | { kind: 'compare'; mode: 'equal'; moves: string[] }
   /** `max-back`: the mover is a piece or more down with a unit hit by a pawn (`lost`);
    *  over every move read, the most its line wins back at its quiet end is `back` pawns (OE2p #70: "Black can
    *  get at most a pawn for the bishop"). */
@@ -2513,8 +2513,9 @@ export function compareReads(fen: string, played: string | null, ranked: readonl
     const near = ranked.filter((r) => !mated(r) && best - seatCp(r, mover) <= 20).map((r) => ({ r, m: legal.get(r.moves[0]) })).filter((x): x is { r: WeighRead; m: Move } => !!x.m && !x.m.captured);
     const kinds = new Set(near.map((x) => x.m.piece));
     if (near.length >= 2 && near.length <= 4 && kinds.size >= 2 && near.every((x) => x.m.piece !== 'p' && x.m.piece !== 'k')) {
-      const spread = Math.round(best - seatCp(near[near.length - 1].r, mover));
-      out.push({ move: near[0].m, read: near[0].r, claim: { kind: 'compare', mode: 'equal', moves: near.map((x) => dotted(x.m.san, mover)), spread } });
+      // No margin is said: the weighing read (depth 10/12) does not resolve a
+      // fifth of a pawn — two reads of one board differ by that much.
+      out.push({ move: near[0].m, read: near[0].r, claim: { kind: 'compare', mode: 'equal', moves: near.map((x) => dotted(x.m.san, mover)) } });
     }
   }
   return out;
