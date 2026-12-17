@@ -447,14 +447,17 @@ export function mastersBook(history: readonly string[]): OpeningBook | null {
  * first. Null past the book.
  */
 export function theoryBookAt(history: readonly string[]): OpeningBook | null {
+  // A move is book when EITHER source has it: the masters' moves first (most
+  // played), then the DB's named lines (a gambit line the masters rarely play
+  // is still theory — the Göring's …dxc3 is not "leaving the book").
   const masters = mastersBook(history);
-  if (masters) return masters;
   const lines = bookLinesThrough(history);
-  if (lines.length === 0) return null;
   const count = new Map<string, number>();
   for (const l of lines) count.set(l[0], (count.get(l[0]) ?? 0) + 1);
-  const moves = [...count.entries()].sort((a, b) => b[1] - a[1]).map(([m]) => m);
-  return { source: 'theory', moves, lines };
+  const named = [...count.entries()].sort((a, b) => b[1] - a[1]).map(([m]) => m);
+  const moves = [...(masters?.moves ?? []), ...named.filter((m) => !(masters?.moves ?? []).some((x) => cleanSan(x) === cleanSan(m)))];
+  if (moves.length === 0) return null;
+  return { source: 'theory', moves, lines: masters ? [...masters.lines, ...lines.filter((l) => !masters.lines.some((x) => x.join(' ') === l.join(' ')))] : lines };
 }
 
 /**

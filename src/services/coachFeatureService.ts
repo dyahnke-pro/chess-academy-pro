@@ -96,6 +96,9 @@ import { renderPvEvidence, renderFundamentalsRecap, isMethodSentence } from './p
 import { fundamentalReply, sameReplyAsGrade } from './mistakeTurnLine';
 import { resolveCoachNarration } from '../utils/coachNarration';
 import { theoryBookAt } from './openingSlip';
+import { KIND_HABIT, MISTAKE_KIND_LINE, mistakeKind } from './mistakeLadder';
+import { processPraise } from './processPraise';
+import type { PriorMove } from './inaccuracyCall';
 import { bookDepartureWhy, correctionWhy, decisionWhy, reviewCorrectionText, reviewDecisionText, whyUnitClaims } from './whyUnit';
 import type { WhyUnitState } from './coachDecisionEvents';
 import type { BadHabit, UserProfile, CoachNarration, OpeningKey, BoardArrow, HeardVerdict, StockfishAnalysis, TacticType, StoredLines, StoredWeighReads, StoredOrderReads } from '../types';
@@ -1674,7 +1677,13 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
   history: readonly string[],
   /** REQUIRED: the student has a lesson for this game's opening. */
   lesson: boolean,
-): { text: string | null; claims: string[]; state: WhyUnitState; book?: true } | null {
+  /** REQUIRED: their move before this one (process praise reads it), or null. */
+  prior: PriorMove,
+  /** REQUIRED: the stored candidates' read of this board (`storedDecisionOf`), or null. */
+  critical: { isCritical: boolean; isOnlyMove: boolean } | null,
+  /** Rotation key (the ply). */
+  rot: number,
+): { text: string | null; claims: string[]; state: WhyUnitState; book?: true; habit?: string } | null {
   if (!studentMove) return null;
   const c = m.classification;
   const fault = c === 'inaccuracy' || c === 'mistake' || c === 'blunder' || c === 'miss';
@@ -1690,12 +1699,19 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
     const bestUci = m.bestMove ?? null;
     const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci: bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [], namedSquares: [], computedCause: null });
     if (!r.unit) return { text: null, claims: [], state: r.missing };
-    return { text: reviewCorrectionText(r, c), claims: whyUnitClaims(r.unit, fenBefore), state: 'built' };
+    // THE MISTAKE KIND, with its fix (COACH-PERSONA §4): one fixed line after
+    // the why; its habit closes the move (said last, `habitTail`).
+    const kind = mistakeKind({ fenBefore, playedSan: m.san, bestSan, bestLineUci: bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [], replyLineUci: m.pv?.afterPlayed ?? [], candidateUci: (m.weighed?.reads ?? []).map((x) => x.moves[0]).filter(Boolean), causeKind: r.unit.cause.direction === 'loss' ? (r.unit.cause.kind === 'mate' ? 'allowed-mate' : 'allowed-capture') : 'missed-win' });
+    const habit = KIND_HABIT[kind];
+    return { text: `${reviewCorrectionText(r, c)} ${MISTAKE_KIND_LINE[kind]}`, claims: whyUnitClaims(r.unit, fenBefore), state: 'built', ...(habit ? { habit } : {}) };
   }
   if (c === 'book' || !decision || !m.weighed?.reads.length) return null;
+  // PROCESS PRAISE (COACH-PERSONA §5): which step of the thought found the
+  // move, only where a computer proves it — the same table Learn uses.
+  const praise = processPraise({ prior, fenBefore, san: m.san, reason: critical?.isOnlyMove ? 'only-move' : critical?.isCritical ? 'clear-best' : null, rot });
   const r = decisionWhy({ fenBefore, playedSan: m.san, lines: m.weighed.reads, rating });
-  if (!r.unit) return { text: null, claims: [], state: r.missing };
-  return { text: reviewDecisionText(r.unit), claims: whyUnitClaims(r.unit, fenBefore), state: 'built' };
+  if (!r.unit) return praise ? { text: praise.text, claims: [], state: r.missing } : { text: null, claims: [], state: r.missing };
+  return { text: `${praise ? `${praise.text} ` : ''}${reviewDecisionText(r.unit)}`, claims: whyUnitClaims(r.unit, fenBefore), state: 'built' };
 }
 
 /** The review's per-move segments, built in one pass — the test seam. The
@@ -2382,7 +2398,11 @@ function* reviewSegmentSteps(
     // computer below that would say its claims again steps aside (one
     // producer per claim, `unitClaims`). A move with no unit records its
     // reason on the segment and goes on as before. A mate is the whole beat.
-    const whyLead = !/#$/.test(m.san) ? reviewWhyUnit(m, fenPair.fenBefore, moverColor === playerColor && !m.isCoachMove, bestMoveSan, storedDecisionOf(m, fenPair.fenBefore) !== null, rating ?? DEFAULT_STUDENT_RATING, sansForRun.slice(0, i), studentNeed?.homeOpening === true) : null;
+    const whyLead = !/#$/.test(m.san) ? ((): ReturnType<typeof reviewWhyUnit> => {
+      const crit = storedDecisionOf(m, fenPair.fenBefore);
+      // A decision is a board that poses one (the gap clears the bar, or one move holds), as Learn's turn tag reads it.
+      return reviewWhyUnit(m, fenPair.fenBefore, moverColor === playerColor && !m.isCoachMove, bestMoveSan, !!crit && (crit.isCritical || crit.isOnlyMove), rating ?? DEFAULT_STUDENT_RATING, sansForRun.slice(0, i), studentNeed?.homeOpening === true, i > 0 ? { fenBefore: fenChain[i - 1].fenBefore, san: moves[i - 1].san } : null, crit, m.ply);
+    })() : null;
     const unitClaims: ReadonlySet<string> = new Set(whyLead?.text ? whyLead.claims : []);
     const saysUnit = (claims: readonly string[]): boolean => claims.length > 0 && claims.every((c) => unitClaims.has(c));
     const fundamentals: PrincipleAttribution[] = attrHere?.fundamentals ?? [];
@@ -3786,7 +3806,8 @@ function* reviewSegmentSteps(
       const bodyNarration = speakDoor(doorFacts.filter((_, k) => !isHabit(uncappedParts[k])));
       const habitNarration = speakDoor(doorFacts.filter((_, k) => isHabit(uncappedParts[k])));
       const doorNarration = bodyNarration ?? habitNarration;
-      const habitTail = bodyNarration && habitNarration ? habitNarration : null;
+      // The mistake kind's habit closes the move when no other habit does (one habit a move).
+      const habitTail = bodyNarration && habitNarration ? habitNarration : bodyNarration && whyLead?.habit ? whyLead.habit : null;
       segments.push({
         ply: m.ply,
         moveNumber: fullMove,

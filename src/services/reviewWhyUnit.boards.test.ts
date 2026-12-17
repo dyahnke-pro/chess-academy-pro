@@ -98,12 +98,13 @@ describe('Review opens each decision with the why unit, when the board refutes t
   it('Nxg5: the queen won, and the developing move a 1200 weighs lets it go', () => {
     const seg = review(DECISIONS[0]);
     expect(seg.whyUnit).toBe('built');
-    expect(seg.narration).toMatch(/^Your Nxg5 won their queen\. \S+ would have let their queen get away\./);
+    // Process praise first (a real decision, the candidates compared), then the why.
+    expect(seg.narration).toMatch(/^[^.]*candidates[^.]*\. Your Nxg5 won their queen\. \S+ would have let their queen get away\./);
   });
   it('…d5: the quiet move a 1200 weighs lets Bxf7+ and the king loses castling', () => {
     const seg = review(DECISIONS[1]);
     expect(seg.whyUnit).toBe('built');
-    expect(seg.narration).toMatch(/^Your d5 kept your king able to castle: king safety\. \S+ would have let their bishop take on f7 with check, and your king loses castling\./);
+    expect(seg.narration).toMatch(/^[^.]*candidates[^.]*\. Your d5 kept your king able to castle: king safety\. \S+ would have let their bishop take on f7 with check, and your king loses castling\./);
   });
   it('O-O: no tempting move is refuted — the reason is recorded and the deep dive is said as before', () => {
     const seg = review(DECISIONS[2]);
