@@ -389,6 +389,20 @@ import { boardJudgements } from './boardJudgements';
 import { renderLeverBeforeGuard } from './teachingSentence';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
+import { noRookEntry, noRookEntrySquares } from './noRookEntry';
+import { renderNoRookEntry } from './teachingSentence';
+import { routePileOn, routePileOnSquares } from './routePileOn';
+import { renderRoutePileOn } from './teachingSentence';
+import { fileKeptOpen, fileKeptOpenSquares } from './fileKeptOpen';
+import { renderFileKeptOpen } from './teachingSentence';
+import { onlyActiveMove, backingGone, activeSquares } from './actNow';
+import { renderOnlyActive, renderBackingGone } from './teachingSentence';
+import { forkDetours, forkDetourSquares } from './forkDetour';
+import { renderForkDetour } from './teachingSentence';
+import { kickWaits, kickWaitsSquares } from './kickWaits';
+import { renderKickWaits } from './teachingSentence';
+import { cPawnShut, cPawnShutSquares } from './cPawnShut';
+import { renderCPawnShut } from './teachingSentence';
 /** A habit about the move's own standing in the book is a claim about that
  *  move: …d5's master share is not c3's (Dj_hLEdDpAg#8 was held as already
  *  said behind the sideline line on c3, one move before). */
@@ -1410,6 +1424,20 @@ export interface BoardContexts {
    *  that came first. `lines`: what follows the move (SAN, the reply first);
    *  `reads`: the engine's reads around it, or null. Both seats. */
   purposeIdeas: { words: MoveWords; student: Color; lines: ReadonlyArray<readonly string[]>; reads: IntentReads | null };
+  /** NO WAY IN FOR THE ROOKS (`noRookEntry`): the open files' entry squares all held by the side with the two minors. */
+  noRookEntry: { words: MoveWords; student: Color; after: readonly AnalysisLine[] };
+  /** THE ROUTE TO PILE ON (`routePileOn`): the piece's next square in the line adds a second attacker. */
+  routePileOn: { words: MoveWords; line: readonly string[] };
+  /** THE FILE KEPT OPEN FOR THE ROOK (`fileKeptOpen`): the piece goes elsewhere, leaving the rook's file clear. */
+  fileKeptOpen: { words: MoveWords; reads: readonly WeighRead[] | null };
+  /** ACT AT ONCE (`actNow`): the one active move, and the move that took its backing away. */
+  actNow: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
+  /** THE WAY ROUND A FORK (`forkDetour`): the piece goes the long way because the direct square loses to a forking pawn push. */
+  forkDetour: { fen: string; student: Color; reads: readonly WeighRead[] | null };
+  /** THE KICK THAT CAN WAIT (`kickWaits`): the move first, the pawn kick after, both orders about the same. */
+  kickWaits: { words: MoveWords; reads: IntentReads | null };
+  /** THE KNIGHT IN FRONT OF ITS C-PAWN (`cPawnShut`): the c3-and-d4 centre a knight on c3 rules out. */
+  cPawnShut: { words: MoveWords };
   movePurpose: { words: MoveWords; reads: IntentReads; line: readonly string[] | null; costCp: number | null; ruleBoard: { fen: string; taught: ReadonlySet<string> } | null };
   onlyMoveRead: { words: MoveWords; fan: readonly AnalysisLine[] };
   principle: { fenBefore: string; san: string; student: Color; taught: ReadonlySet<string>; stemKey: number; namesPlayedMove: boolean };
@@ -8435,6 +8463,140 @@ export const BOARD_COMPUTERS = {
       });
     }),
     computer: 'purposeIdeas',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  cPawnShut: {
+    // THE KNIGHT IN FRONT OF ITS C-PAWN (bot B, video 6 #11): Nc3 rules out
+    // the c3-and-d4 centre while the knight stays (board only, both seats).
+    read: ({ words: w }, fact) => safe(() => {
+      const x = cPawnShut(w.fenBefore, w.san);
+      if (!x) return null;
+      const mine = w.moverIsStudent !== false;
+      const f = moveIdeaFact(fact, w, { kind: 'point', idea: 'structure', weight: 50, text: moveLead(w, renderCPawnShut(x, mine)), squares: cPawnShutSquares(x), extraClaims: [`c-pawn-shut:${x.pawn}`] });
+      return f ? [f] : null;
+    }),
+    computer: 'cPawnShut',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  kickWaits: {
+    // THE KICK THAT CAN WAIT (bot B, video 6 #43 #253): the move first, the
+    // pawn kick next, both orders about the same by the engine.
+    read: ({ words: w, reads }, fact) => safe(() => {
+      const x = kickWaits(w.fenBefore, w.san, reads);
+      if (!x) return null;
+      const mover = sideToMove(w.fenBefore);
+      const mine = w.moverIsStudent !== false;
+      const named = dotted(w.san.replace(/[!?]+$/, ''), mover);
+      const subject = mine ? (w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : named) : `their ${named}`;
+      const f = moveIdeaFact(fact, w, { kind: 'move-order', idea: 'order', weight: 48, text: renderKickWaits(x, subject, dotted(x.kickSan, mover), mine), squares: kickWaitsSquares(x), extraClaims: [`kick-waits:${x.pawnTo}:${x.target.square}`] });
+      return f ? [f] : null;
+    }),
+    computer: 'kickWaits',
+    kind: 'move-order',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  forkDetour: {
+    // THE WAY ROUND A FORK (bot B, video 6 #66): Bg5–h4–g3 because Bf4 at
+    // once runs into …e5 hitting the bishop and the queen on d4.
+    read: ({ fen, student, reads }, fact) => safe(() => {
+      const all = forkDetours(fen, reads);
+      if (all.length === 0) return null;
+      return all.map((x) => {
+        const mine = x.mover === student;
+        const text = renderForkDetour(x, dotted(x.san, x.mover), dotted(x.direct.san, x.mover), dotted(x.push.san, x.mover === 'w' ? 'b' : 'w'), mine);
+        const squares = forkDetourSquares(x);
+        return fact({ key: `${x.uci}|${x.direct.square}|${x.push.square}`, claims: [`fork-detour:${x.uci}:${x.direct.square}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares,
+          stakes: costStakes(x.costCp), seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+      });
+    }),
+    computer: 'forkDetour',
+    kind: 'refuted',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  actNow: {
+    // ACT AT ONCE (bot B, video 6 #339 #341 #342 #343 #350): the one active
+    // move on the board, and the move that took its backing away.
+    read: ({ words: w, student, before, after }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const mover = sideToMove(w.fenBefore);
+      const them: Color = mover === 'w' ? 'b' : 'w';
+      const only = onlyActiveMove(w.fenBefore, before);
+      if (only) {
+        const mine = mover === student;
+        const text = renderOnlyActive(only, dotted(only.san, mover), mine);
+        const squares = activeSquares(only);
+        out.push(fact({ key: `only|${only.uci}`, claims: [`only-active:${only.uci}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares,
+          stakes: costStakes(only.gapCp), seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: w.fenBefore }));
+      }
+      const gone = backingGone(w.fenBefore, w.san, before, after);
+      if (gone) {
+        const mine = w.moverIsStudent !== false;
+        const name = mine && !w.namesPlayedMove ? 'Your move' : dotted(gone.san, mover);
+        const text = renderBackingGone(gone, name, dotted(gone.active.san, mover), dotted(gone.capture, them), mine);
+        const f = moveIdeaFact(fact, w, { kind: 'point', idea: 'weakness', weight: 56, text, squares: [gone.unit.from, gone.unit.to, ...activeSquares(gone.active)], extraClaims: [`backing-gone:${gone.active.uci}`] });
+        if (f) out.push(f);
+      }
+      return out.length > 0 ? out : null;
+    }),
+    computer: 'actNow',
+    kind: 'judgement',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  fileKeptOpen: {
+    // THE FILE KEPT OPEN FOR THE ROOK (bot B, video 6 #183): …Nd7, not
+    // …Nh7, keeps the h-file clear for …Rh8 against the pawn on h3.
+    read: ({ words: w, reads }, fact) => safe(() => {
+      const x = fileKeptOpen(w.fenBefore, w.san, reads);
+      if (!x) return null;
+      const mover = sideToMove(w.fenBefore);
+      const mine = w.moverIsStudent !== false;
+      const name = mine && w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(x.san, mover);
+      const f = moveIdeaFact(fact, w, { kind: 'point', idea: 'file', weight: 46, text: renderFileKeptOpen(x, name, dotted(x.blocker.san, mover), dotted(x.rook.san, mover), mine), squares: fileKeptOpenSquares(x), extraClaims: [`file-kept-open:${x.file}:${x.pawn}`] });
+      return f ? [f] : null;
+    }),
+    computer: 'fileKeptOpen',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  routePileOn: {
+    // THE ROUTE TO PILE ON (bot B, video 6 #168, the engine-true version of
+    // the mating-net read): …Nd7 on to f6, a second attacker on e4.
+    read: ({ words: w, line }, fact) => safe(() => {
+      const x = routePileOn(w.fenBefore, w.san, line);
+      if (!x) return null;
+      const mover = sideToMove(w.fenBefore);
+      const mine = w.moverIsStudent !== false;
+      const name = mine && w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(x.san, mover);
+      const f = moveIdeaFact(fact, w, { kind: 'point', idea: 'route', weight: 48, text: renderRoutePileOn(x, name, mine), squares: routePileOnSquares(x), extraClaims: [`route-pile:${x.to}:${x.target.square}`] });
+      return f ? [f] : null;
+    }),
+    computer: 'routePileOn',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  noRookEntry: {
+    // NO WAY IN FOR THE ROOKS (bot B, video 6 #340): two minors against a
+    // rook, every open-file square in the minor side's half held.
+    read: ({ words: w, student, after }, fact) => safe(() => {
+      const a = after[0];
+      const x = noRookEntry(w.fenBefore, w.san, a && a.mate == null ? a.evaluation : null);
+      if (!x) return null;
+      const mover = sideToMove(w.fenBefore);
+      const mine = x.minors === student;
+      const rookName = w.moverIsStudent === true && !w.namesPlayedMove ? 'your move' : dotted(x.rookSan, mover);
+      const f = moveIdeaFact(fact, w, { kind: 'point', idea: 'file', weight: 52, text: renderNoRookEntry(x, rookName, mine), squares: noRookEntrySquares(x), extraClaims: [`no-rook-entry:${x.files.join('')}`] });
+      return f ? [f] : null;
+    }),
+    computer: 'noRookEntry',
     kind: 'point',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,

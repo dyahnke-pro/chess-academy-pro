@@ -4692,6 +4692,84 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
   return '';
 }
 
+// ───────────── VIDEO 6 NEW COMPUTERS (bot B, 2026-12-17): the knight in
+// front of its own c-pawn, the kick that can wait, the bishop's way round a
+// fork, the only active move, the file kept open for the rook.
+
+/** THE KNIGHT IN FRONT OF ITS C-PAWN (`cPawnShut`): the clause after the move
+ *  ("… — it rules out …"). `mine`: the mover is the student. */
+export function renderCPawnShut(x: import('./cPawnShut').CPawnShut, mine: boolean): string {
+  const own = mine ? 'your' : 'their';
+  const other = mine ? 'their' : 'your';
+  const back = x.push === 'd4' ? 'c3' : '…c6';
+  const push = x.push === 'd4' ? 'd4' : '…d5';
+  return `rules out the set-up with ${back} and ${push}: with ${own} knight on ${x.knight}, ${own} pawn on ${x.pawn} can no longer come to ${x.shutSquare} to back up ${push} against ${other} pawn on ${x.contester}`;
+}
+
+/** THE KICK THAT CAN WAIT (`kickWaits`): `moveName` / `kickName` dotted
+ *  for Black ("…Qc7", "…a6"); `moveSubject` how the move opens the sentence
+ *  ("…Qc7", "Your move", "Their Nc3"). `mine`: the mover is the student. */
+export function renderKickWaits(x: import('./kickWaits').KickWaits, moveSubject: string, kickName: string, mine: boolean): string {
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const other = mine ? 'their' : 'your';
+  return `${openSentence(moveSubject)} comes first and ${kickName} can wait: ${other} ${P(x.target.piece)} on ${x.target.square} is still there to hit after the reply, and the engine rates both orders about the same.`;
+}
+
+/** THE WAY ROUND A FORK (`forkDetour`): `name` / `directName` / `pushName`
+ *  are the moves as said (dotted for Black). `mine`: the mover is the student. */
+export function renderForkDetour(x: import('./forkDetour').ForkDetour, name: string, directName: string, pushName: string, mine: boolean): string {
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const own = mine ? 'your' : 'their';
+  const end = x.route[x.route.length - 1];
+  const via = x.route.slice(1, -1);
+  const way = via.length > 0 ? `to ${end} by way of ${andList(via)}` : `to ${end}`;
+  return `${openSentence(name)} takes ${own} ${P(x.piece)} the long way, ${way}: ${directName} at once runs into ${pushName}, which hits it and ${own} ${P(x.second.piece)} on ${x.second.square} together.`;
+}
+
+/** ACT AT ONCE (`actNow`): the one active move. `name` the move as said
+ *  (dotted for Black); `mine`: the side to move is the student. */
+export function renderOnlyActive(x: import('./actNow').ActiveTry, name: string, mine: boolean): string {
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const other = mine ? 'their' : 'your';
+  const gap = x.gapCp >= 200 ? 'two pawns' : x.gapCp >= 100 ? 'a pawn' : 'half a pawn';
+  const hits = andList(x.hits.map((h) => `${other} ${P(h.piece)} on ${h.square}`));
+  return `Only acting at once keeps it close here: ${name} hits ${hits} together, and the engine rates every other move at least ${gap} worse.`;
+}
+
+/** ACT AT ONCE (`actNow`): the move that took the active try's backing away.
+ *  `name` / `tryName` / `captureName` as said; `mine`: the mover is the student. */
+export function renderBackingGone(x: import('./actNow').BackingGone, name: string, tryName: string, captureName: string, mine: boolean): string {
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const own = mine ? 'your' : 'their';
+  return `${openSentence(name)} takes ${own} ${P(x.unit.piece)} off ${x.unit.from}, and ${tryName} needed it there to take back after ${captureName}, so now ${tryName} would just drop the ${P(x.active.piece)}.`;
+}
+
+/** THE FILE KEPT OPEN FOR THE ROOK (`fileKeptOpen`): `name` / `blockerName`
+ *  / `rookName` as said (dotted for Black); `mine`: the mover is the student. */
+export function renderFileKeptOpen(x: import('./fileKeptOpen').FileKeptOpen, name: string, blockerName: string, rookName: string, mine: boolean): string {
+  const other = mine ? 'their' : 'your';
+  return `${openSentence(name)} keeps the ${x.file}-file open: ${blockerName}, which the engine rates about the same, would stand in the way of ${rookName} against ${other} pawn on ${x.pawn}.`;
+}
+
+/** THE ROUTE TO PILE ON (`routePileOn`): `name` as said; `mine`: the mover is the student. */
+export function renderRoutePileOn(x: import('./routePileOn').RoutePileOn, name: string, mine: boolean): string {
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const own = mine ? 'your' : 'their';
+  const other = mine ? 'their' : 'your';
+  const partner = x.partner.sameNow ? `${own} ${P(x.partner.piece)} on ${x.partner.square}` : `${own} ${P(x.partner.piece)}`;
+  const unit = x.target.piece === 'p' ? 'pawn' : P(x.target.piece);
+  return `${openSentence(name)} is on its way to ${x.to}, where ${own} ${P(x.piece)} joins ${partner} against ${other} ${unit} on ${x.target.square}.`;
+}
+
+/** NO WAY IN FOR THE ROOKS (`noRookEntry`): `rookName` the rook move as said;
+ *  `mine`: the side with the minors is the student. */
+export function renderNoRookEntry(x: import('./noRookEntry').NoRookEntry, rookName: string, mine: boolean): string {
+  const own = mine ? 'your' : 'their';
+  const other = mine ? 'their' : 'your';
+  const files = x.files.length === 1 ? `the open ${x.files[0]}-file` : `the open ${andList(x.files.map((f) => `${f}-`))}files`;
+  return `After ${rookName} ${other} rooks still have no way in: ${own} pieces cover ${andList(x.squares)} on ${files}, and that is what lets ${own} two minor pieces outweigh the rook.`;
+}
+
 // ───────────── BOARD JUDGEMENTS (`boardJudgements`): development and time,
 // passivity, a healthy structure, a safe king, a threat the engine proves
 // decisive, pressure on a wing. Each computer read is data; these write it.

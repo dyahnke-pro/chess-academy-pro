@@ -686,6 +686,18 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     const studentSeat: 'w' | 'b' = mine ? sideOf(i.fenBefore) : sideOf(fenAfter);
     push(readBoardAll('purposeIdeas', { words, student: studentSeat, lines: follow, reads: i.reads }), 'moveGains');
   }
+  // THE KNIGHT IN FRONT OF ITS C-PAWN (`cPawnShut`, bot B video 6): the
+  // c3-and-d4 centre a knight on c3 rules out. Board only, both seats.
+  push(readBoardAll('cPawnShut', { words }), 'moveGains');
+  // THE KICK THAT CAN WAIT (`kickWaits`, bot B video 6): the move first, the
+  // pawn kick next, both orders about the same by the engine.
+  push(readBoardAll('kickWaits', { words, reads: i.reads }), 'moveOrder');
+  // THE ROUTE TO PILE ON (`routePileOn`, bot B video 6): the piece's next
+  // square in the engine's line adds a second attacker on a unit of theirs.
+  if (i.reads?.after[0]) push(readBoardAll('routePileOn', { words, line: i.reads.after[0].moves }), 'pieceRoute');
+  // NO WAY IN FOR THE ROOKS (`noRookEntry`, bot B video 6): two minors
+  // against a rook, every open-file square in the minor side's half held.
+  if (i.reads?.after.length) push(readBoardAll('noRookEntry', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', after: i.reads.after }), 'moveGains');
 
   // NOT YET — FIRST THIS (his "I didn't take on h4 right away; Be5 first"):
   // the one in-between detector, said about the move just played. Both seats.
@@ -825,6 +837,21 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san } }),
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
+      }
+      // THE WAY ROUND A FORK (`forkDetour`, bot B video 6): a near-best piece
+      // move whose line goes round to the line of a square that loses at once
+      // to a forking pawn push. Read on the weighing fan before the move.
+      for (const f of readBoardAll('forkDetour', { fen: i.fenBefore, student, reads: weighReads })) {
+        facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'route', weight: 50 });
+      }
+      // THE FILE KEPT OPEN FOR THE ROOK (`fileKeptOpen`, bot B video 6).
+      push(readBoardAll('fileKeptOpen', { words, reads: weighReads }), 'moveGains');
+      // ACT AT ONCE (`actNow`, bot B video 6): the one active move on the board,
+      // and the move played that took its backing away.
+      if (i.reads) for (const f of readBoardAll('actNow', { words, student, before: i.reads.before, after: i.reads.after })) {
+        const k = thoughtKey(f);
+        if (k.idea in IDEA_FAMILY && Number.isFinite(k.weight)) facts.push({ ...f, source: 'refuted', idea: k.idea, weight: k.weight, restates: k.restates });
+        else facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'eval', weight: 54 });
       }
       // WHAT A TRY LEADS TO (the Danya gold about = "try", 2026-12-06): the
       // same moves walked along their own engine line — what the try does and
