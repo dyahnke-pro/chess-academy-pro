@@ -56,6 +56,7 @@ import { inaccuracySpeaks, loadInaccuracyVoice } from './inaccuracyVoice';
 import { foldStandingRefrains, emptyRefrainLedger } from './standingRefrains';
 import { renderStructureAtoms } from './structureProse';
 import { coachTurn, habitNeedFrom } from './coachDecider';
+import { setMirrorBoard } from './mirrorKey';
 import { advantageWasMissed } from './reviewWithholding';
 import { PLAN_THREAD_HOLD_PLIES, PLAN_THREAD_KINDS, tellPictureFacts } from './planThread';
 import { createStoryStore, switchesSaid, storyLedger, storyThrough, threadKey, threadStated, threadVariant, PLAN_GOAL, phaseCrossed, openingAt, openingsNamed, noteOpening, lastVerdict, modelGameCited, storyTurn, type ThreadKey, type StoryStore, type StorySeed, type SaidSet } from './gameStory';
@@ -2262,6 +2263,9 @@ function* reviewSegmentSteps(
       && !inaccuracySpeaks({ fenBefore: fenChain[i].fenBefore, playedSan: m0.san, bestSan: betterMoveSan(m0.bestMove, m0.san, fenChain[i].fenBefore), ply: m0.ply - 1 });
     const m = quietSlip ? { ...m0, classification: null } : m0;
     const fenPair = fenChain[i];
+    // THE MIRROR KEY'S BOARD (bench only; nothing reads it with no key loaded): what is composed and
+    // decided from here to the end of this move is about this move's boards.
+    setMirrorBoard(fenPair);
     const forcedRunFact = readBoard('forcedRun', { fenBefore: fenPair.fenBefore, san: m.san, student: playerColor === 'black' ? 'b' : 'w', history: sansForRun.slice(0, i), line: sansForRun.slice(i + 1), evalsAfter: gameEvals });
     if (forcedRunFact) forcedRunStart = m.ply;
     const fullMove = Math.ceil(m.ply / 2);
@@ -4631,6 +4635,7 @@ function* reviewSegmentSteps(
       prevCap = NO_PREV_CAPTURE;
     }
   }
+  setMirrorBoard(null);
   // THE GAME'S TURNING POINT, read once and kept in its story (P1-8c): the
   // walk's closing line states it from the story when the walk reaches the end
   // (CoachGameReview), on the last segment's checkpoint.
