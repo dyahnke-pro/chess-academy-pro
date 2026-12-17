@@ -388,6 +388,8 @@ import { boardJudgements } from './boardJudgements';
 import { renderLeverBeforeGuard } from './teachingSentence';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderRuinedStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments, habitRoundFourSquares } from './habitMoments';
+import { noRookEntry, noRookEntrySquares } from './noRookEntry';
+import { renderNoRookEntry } from './teachingSentence';
 import { routePileOn, routePileOnSquares } from './routePileOn';
 import { renderRoutePileOn } from './teachingSentence';
 import { fileKeptOpen, fileKeptOpenSquares } from './fileKeptOpen';
@@ -1421,6 +1423,8 @@ export interface BoardContexts {
    *  that came first. `lines`: what follows the move (SAN, the reply first);
    *  `reads`: the engine's reads around it, or null. Both seats. */
   purposeIdeas: { words: MoveWords; student: Color; lines: ReadonlyArray<readonly string[]>; reads: IntentReads | null };
+  /** NO WAY IN FOR THE ROOKS (`noRookEntry`): the open files' entry squares all held by the side with the two minors. */
+  noRookEntry: { words: MoveWords; student: Color; after: readonly AnalysisLine[] };
   /** THE ROUTE TO PILE ON (`routePileOn`): the piece's next square in the line adds a second attacker. */
   routePileOn: { words: MoveWords; line: readonly string[] };
   /** THE FILE KEPT OPEN FOR THE ROOK (`fileKeptOpen`): the piece goes elsewhere, leaving the rook's file clear. */
@@ -8573,6 +8577,24 @@ export const BOARD_COMPUTERS = {
       return f ? [f] : null;
     }),
     computer: 'routePileOn',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  noRookEntry: {
+    // NO WAY IN FOR THE ROOKS (bot B, video 6 #340): two minors against a
+    // rook, every open-file square in the minor side's half held.
+    read: ({ words: w, student, after }, fact) => safe(() => {
+      const a = after[0];
+      const x = noRookEntry(w.fenBefore, w.san, a && a.mate == null ? a.evaluation : null);
+      if (!x) return null;
+      const mover = sideToMove(w.fenBefore);
+      const mine = x.minors === student;
+      const rookName = w.moverIsStudent === true && !w.namesPlayedMove ? 'your move' : dotted(x.rookSan, mover);
+      const f = moveIdeaFact(fact, w, { kind: 'point', idea: 'file', weight: 52, text: renderNoRookEntry(x, rookName, mine), squares: noRookEntrySquares(x), extraClaims: [`no-rook-entry:${x.files.join('')}`] });
+      return f ? [f] : null;
+    }),
+    computer: 'noRookEntry',
     kind: 'point',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,

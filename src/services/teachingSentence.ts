@@ -4761,6 +4761,15 @@ export function renderRoutePileOn(x: import('./routePileOn').RoutePileOn, name: 
   return `${openSentence(name)} is on its way to ${x.to}, where ${own} ${P(x.piece)} joins ${partner} against ${other} ${unit} on ${x.target.square}.`;
 }
 
+/** NO WAY IN FOR THE ROOKS (`noRookEntry`): `rookName` the rook move as said;
+ *  `mine`: the side with the minors is the student. */
+export function renderNoRookEntry(x: import('./noRookEntry').NoRookEntry, rookName: string, mine: boolean): string {
+  const own = mine ? 'your' : 'their';
+  const other = mine ? 'their' : 'your';
+  const files = x.files.length === 1 ? `the open ${x.files[0]}-file` : `the open ${andList(x.files.map((f) => `${f}-`))}files`;
+  return `After ${rookName} ${other} rooks still have no way in: ${own} pieces cover ${andList(x.squares)} on ${files}, and that is what lets ${own} two minor pieces outweigh the rook.`;
+}
+
 // ───────────── BOARD JUDGEMENTS (`boardJudgements`): development and time,
 // passivity, a healthy structure, a safe king, a threat the engine proves
 // decisive, pressure on a wing. Each computer read is data; these write it.

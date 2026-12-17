@@ -695,6 +695,9 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // THE ROUTE TO PILE ON (`routePileOn`, bot B video 6): the piece's next
   // square in the engine's line adds a second attacker on a unit of theirs.
   if (i.reads?.after[0]) push(readBoardAll('routePileOn', { words, line: i.reads.after[0].moves }), 'pieceRoute');
+  // NO WAY IN FOR THE ROOKS (`noRookEntry`, bot B video 6): two minors
+  // against a rook, every open-file square in the minor side's half held.
+  if (i.reads?.after.length) push(readBoardAll('noRookEntry', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', after: i.reads.after }), 'moveGains');
 
   // NOT YET — FIRST THIS (his "I didn't take on h4 right away; Be5 first"):
   // the one in-between detector, said about the move just played. Both seats.
