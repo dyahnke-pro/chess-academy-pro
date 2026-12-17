@@ -21,6 +21,7 @@ import { errorWhy, errorWhySentence, type ErrorWhy, type PriorMove } from './ina
 import { correctionHabit, type HabitNeed } from './methodBeat';
 import { theirMoveChanged } from './moveInsight';
 import type { MistakeLesson } from './mistakeLesson';
+import { threatsFor, threatsOn } from './processPraise';
 
 /** The four kinds of mistake (COACH-PERSONA §4), each fixed differently. */
 export type MistakeKind = 'didnt-check' | 'didnt-know' | 'miscalculated' | 'wrong-order';
@@ -117,7 +118,7 @@ export function mistakeKind(i: {
   } catch { /* unreadable board */ }
   if (played && best) {
     // WRONG SQUARE: the same piece, the same job's road, a different landing.
-    if (played.from === best.from && played.to !== best.to && played.piece !== 'p') return 'wrong-order';
+    if (played.from === best.from && played.to !== best.to && played.piece !== 'p' && !played.captured && !best.captured) return 'wrong-order';
     // WRONG ORDER: the move the student played is the student's own move later
     // in the best line — the right move, one step too early.
     const pu = uciOf(played);
@@ -149,6 +150,44 @@ function firstStudentLossPly(fenBefore: string, playedSan: string, reply: readon
     }
   } catch { /* fall through */ }
   return Infinity;
+}
+
+/** RUNG 1 FOR A CHANCE WALKED PAST, when the error computer has no words for
+ *  it: what the best line would have won, by the piece, never its square. */
+export function chanceSlipped(fenBefore: string, bestLineUci: readonly string[]): string | null {
+  try {
+    const c = new Chess(fenBefore); const me = c.turn();
+    for (const u of bestLineUci) {
+      const m = playUci(c, u);
+      if (!m) return null;
+      if (m.color === me && m.captured && VALUE[m.captured] >= 3) {
+        return `Your move let a chance slip: there was ${m.captured === 'q' ? 'their queen' : `a ${NAME[m.captured]}`} to win.`;
+      }
+      if (m.color === me && c.isCheckmate()) return 'Your move let a chance slip: there was a mate on the board.';
+    }
+  } catch { /* unreadable */ }
+  return null;
+}
+
+/** RUNG 0's THREAT: the threat their last move made that was not on the
+ *  board before it — a mate in one, or a capture that wins material — said
+ *  from the piece that makes it. */
+export function newThreatWords(prior: { fenBefore: string; san: string }, fenBefore: string): { text: string; squares: string[] } | null {
+  try {
+    const had = new Set(threatsFor(prior.fenBefore).map((t) => `${t.to}`));
+    const fresh = threatsOn(fenBefore).filter((t) => !had.has(t.to));
+    if (fresh.length === 0) return null;
+    const t = fresh.find((x) => x.mate) ?? fresh[0];
+    const c = new Chess(fenBefore);
+    const p = c.get(t.from as Square); const v = c.get(t.to as Square);
+    if (!p) return null;
+    const m = new Chess(prior.fenBefore).move(prior.san);
+    const opener = m && m.to === t.from ? `Their ${NAME[p.type]} move` : `Their last move`;
+    const text = t.mate
+      ? `${opener} set up a mate: their ${NAME[p.type]} on ${t.from} can mate on ${t.to}.`
+      : `${opener} made a threat: their ${NAME[p.type]} on ${t.from} now hits your ${v ? NAME[v.type] : 'piece'} on ${t.to}.`;
+    return { text, squares: [t.from, t.to] };
+  } catch { return null; }
 }
 
 /** A rung's words never hand over the answer: not its SAN, not the square it
@@ -228,7 +267,7 @@ export function whereToLook(fenBefore: string, bestSan: string | null, bestLineU
   // (e) THE ATTACKER TO REMOVE: the answer captures a piece that is hitting
   // one of yours — named by kind, never by its square (the square is the answer).
   if (bm.captured && bm.captured !== 'p') {
-    cands.push({ text: `One of their pieces is doing all the damage. Ask whether their ${NAME[bm.captured]} can simply be taken.`, squares: [] });
+    cands.push({ text: `Look at their ${NAME[bm.captured]}: can it simply be taken?`, squares: [] });
   }
   // (f) THE PIECE THAT HAS IT: the answer is a move of this piece.
   cands.push({ text: `The answer is a ${NAME[bm.piece]} move. Look at what each of your ${NAME[bm.piece]}s can reach.`, squares: [] });
@@ -239,7 +278,7 @@ export function whereToLook(fenBefore: string, bestSan: string | null, bestLineU
  *  said nothing (no cause, below the floor) — there is nothing to climb. */
 export function mistakeLadder(i: LadderInput): MistakeLadder | null {
   const a = i.errorArgs;
-  const fallback1 = errorWhySentence(i.ew, 'past');
+  const fallback1 = errorWhySentence(i.ew, 'past') ?? chanceSlipped(a.fenBefore, a.bestLineUci ?? []);
   if ((!i.lesson.slots.lesson && !fallback1) || !a.bestSan) return null;
   const causeKind = i.ew.cause.kind;
   const direction: MistakeLadder['direction'] = OWN_CHANCE.has(causeKind) ? 'own-chance' : 'their-threat';
@@ -254,7 +293,9 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
 
   // 0 — THEIR MOVE FIRST.
   if (i.priorMove) {
-    const ch = theirMoveChanged(i.priorMove.fenBefore, i.priorMove.san, mover);
+    // What their move threatens leads (it must be answered); else what it changed.
+    const threat = newThreatWords(i.priorMove, a.fenBefore);
+    const ch = threat ?? theirMoveChanged(i.priorMove.fenBefore, i.priorMove.san, mover);
     if (ch && !namesAnswer(ch.text, a.bestSan, a.fenBefore)) {
       rungs.push({ rung: 0, text: ch.text, board: { fen: i.priorMove.fenBefore, relation: 'past' }, squares: ch.squares });
     }

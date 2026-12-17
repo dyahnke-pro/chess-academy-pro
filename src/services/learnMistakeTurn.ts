@@ -19,7 +19,7 @@ import { composeGoodDecision, composeMistakeLesson, NEW_GAME_MEMORY, nextGameMem
 import { mateContext } from '../utils/mateContext';
 import { lineProofFromUci, type Proof } from './proof';
 import { lineSeatAt } from '../utils/andList';
-import { BLUNDER_CP, INACCURACY_CP, MISTAKE_CP, type SpokenGradeLabel } from './engineConstants';
+import { BLUNDER_CP, DECIDED_EVAL_CP, INACCURACY_CP, MISTAKE_CP, type SpokenGradeLabel } from './engineConstants';
 import type { HoldRecord } from './holdRate';
 import { correctionTurnText, mistakeLadder, type MistakeLadder } from './mistakeLadder';
 import type { HabitNeed } from './methodBeat';
@@ -99,7 +99,12 @@ export function learnMistakeTurn(i: LearnMistakeInput): MistakeLesson & { proof:
   // THE LADDER (COACH-PERSONA §4): the student's own mistake is said as rungs
   // 0–1, its kind and its habit; the better move's job, the cue and the answer
   // wait for the student's taps.
-  const ladder = i.seat === 'you' && out.silentWhy !== 'decided-game' && out.silentWhy !== 'below-floor'
+  // A DECIDED GAME IS QUIET ONLY WHILE IT STAYS DECIDED: a mistake that threw
+  // the decision away (a free queen walked past) is the biggest lesson there is
+  // (COACH-PERSONA §4, both directions).
+  const evalAfterCp = i.after.isMate ? (i.after.mateIn !== null && i.after.mateIn * sign > 0 ? 100_000 : -100_000) : i.after.evaluation * sign;
+  const threwDecision = out.silentWhy === 'decided-game' && Math.abs(evalAfterCp) < DECIDED_EVAL_CP;
+  const ladder = i.seat === 'you' && (out.silentWhy !== 'decided-game' || threwDecision) && out.silentWhy !== 'below-floor'
     ? mistakeLadder({ errorArgs, ew, lesson: out, priorMove: i.priorMove, candidateUci: (i.before.topLines ?? []).map((l) => l.moves[0]).filter((u): u is string => !!u), habitNeed: i.habitNeed })
     : null;
   const text = ladder ? correctionTurnText(ladder) : out.text;
