@@ -22,6 +22,7 @@ import { lineShape } from '../utils/andList';
 import { Chess } from 'chess.js';
 import { lineWins, mateLine, lineArrows } from './lineCalc';
 import { boardAnswerUci, errorWhyFor } from './inaccuracyCall';
+import { correctionWhy } from './whyUnit';
 import { admitArrows, type ArrowClaim } from './arrowDoor';
 import { explainDrillConcept, type PuzzleConceptExplanation } from './puzzleConceptExplanation';
 import type { BoardArrow } from '../types';
@@ -95,6 +96,29 @@ export async function refuteWrongTry(args: {
   // refuted by a move, never by a guess (wire-19: Learn's drill had its own
   // one-ply reader for this, `drillReasons.wrongMoveReason`, now this one).
   if (!line || line.length === 0) line = boardAnswerUci(args.fenBefore, args.wrongSan, solver === 'w' ? 'white' : 'black');
+
+  // THE WHY UNIT LEADS (PLAN-WHY-DECIDER.md fix P, one coach): the same unit
+  // Learn and Review open a correction with — what the try allowed, against
+  // the engine's best move from the same board, proved on the line. Worded as
+  // Learn words it, so the better move is never named (finding it is the
+  // puzzle). No unit → the reads below, as before.
+  if (line && line.length) {
+    let best: PuzzleLineRead | null = null;
+    try { best = await args.analyse(args.fenBefore); } catch { best = null; }
+    const bestMoves = best ? ('moves' in best ? best.moves : best) : [];
+    const bestSan = ((): string | null => { const u = bestMoves[0]; if (!u) return null; try { return new Chess(args.fenBefore).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san; } catch { return null; } })();
+    const w = bestSan ? correctionWhy({ fenBefore: args.fenBefore, playedSan: args.wrongSan, bestSan, replyLineUci: line, bestLineUci: bestMoves, namedSquares: [], computedCause: null }) : null;
+    if (w?.unit) {
+      const played = w.unit.proof.uci[0];
+      // The line from the board after the try (their moves only); a gain the
+      // try let slip is proved on the better line, which is never drawn.
+      const uci = w.unit.proof.fen === args.fenBefore && played && bestMoves[0] !== played && w.unit.cause.direction === 'loss' ? w.unit.proof.uci.slice(1) : [];
+      return {
+        kind: w.unit.cause.kind === 'mate' ? 'mate' : w.unit.cause.kind === 'material' ? 'material' : 'geometry',
+        text: `${san}? ${w.text}`, fenAfter, uci: [...uci], arrows: lineArrows(fenAfter, uci, 'puzzleTeaching.refute'),
+      };
+    }
+  }
 
   if (line && line.length) {
     const ml = mateLine(fenAfter, line, them, undefined, { minPlies: 1 });
