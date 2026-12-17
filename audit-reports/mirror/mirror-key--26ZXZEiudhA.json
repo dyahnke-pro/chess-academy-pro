@@ -1,0 +1,698 @@
+[
+ {
+  "text": "This game is the Scandinavian Defense. It hits your pawn on e4 at once.",
+  "order": 29.9
+ },
+ {
+  "text": "The plan from here: bring both bishops into the game, since development comes first. Then put a rook on the e file to hit their pawn on e7.",
+  "order": 50.9
+ },
+ {
+  "text": "…Nc6 adds a second attacker on your pawn on d4. Now it is hit as often as it is guarded, so no guard can leave it.",
+  "order": 50.9
+ },
+ {
+  "text": "After …Bg4, their bishop on g4 could pin your knight on f3 to the queen on d1, but h3 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry. If it drops back to h5 to keep the pin, g4 hits it again. The knight guards d4 and h2, which their pieces attack, so the pin would add pressure on d4 and h2.",
+  "order": 69.5
+ },
+ {
+  "text": "d5 is one of the engine's top moves here, with Nb5 just as good, and you stay a little better.",
+  "order": 78.0
+ },
+ {
+  "text": "You go h3, which takes the g4 square away from their bishop.",
+  "order": 78.0
+ },
+ {
+  "text": "Their a6 keeps your bishop off b5, where it would pin their knight on c6.",
+  "order": 92.6
+ },
+ {
+  "text": "Why not Bc4 first? It would allow …Bg4, which pins your knight on f3 against your queen.",
+  "order": 99.7
+ },
+ {
+  "text": "You play Bc4 — it bears down on d5, backing your d-pawn's push there, and f7, attacking their pawn there, which only their king guards.",
+  "order": 99.7
+ },
+ {
+  "text": "You castle kingside — it tucks your king into safety and swings the rook toward the center.",
+  "order": 109.0
+ },
+ {
+  "text": "They play Be7 — it brings their bishop out and clears the way to castle next move.",
+  "order": 109.0
+ },
+ {
+  "text": "Bg5 brings out your bishop, and it is the natural, best move here.",
+  "order": 117.0
+ },
+ {
+  "text": "Their one resource is the pawn break …e5, hitting your pawn on d4. It is coming: the best line plays it.",
+  "order": 117.0
+ },
+ {
+  "text": "Be3 is playable, a little below Re1, and the game stays about level.",
+  "order": 117.0
+ },
+ {
+  "text": "A good plan for them: …Rd8 puts a rook on the half-open d-file and adds pressure on your pawn on d4, then after Ne4, …Nxe4 takes your knight on e4.",
+  "order": 126.3
+ },
+ {
+  "text": "Their plan in the best line: …b5 hits your bishop on c4, opens b7 for their bishop on c8, takes a4 from your knight and is backed by their pawn on a6 against your bishop on c4, then …Bb7 develops.",
+  "order": 135.4
+ },
+ {
+  "text": "Your a4 stops …b5, which would hit your light-squared bishop.",
+  "order": 142.7
+ },
+ {
+  "text": "…Qd8 is about as good as …Rd8, and you stay a little better.",
+  "order": 135.4
+ },
+ {
+  "text": "Your pawn on d4 has no pawn guarding it, and their pieces hit it twice. A pawn is the steadiest guard: once your knight on c3 moves, c3 gives it one.",
+  "order": 157.3
+ },
+ {
+  "text": "Ne2 clears c3 for your c-pawn: c3 comes next, and on c3 it guards your pawn on d4.",
+  "order": 172.7
+ },
+ {
+  "text": "From e2 your knight sees nothing in their half yet, but it can go on to g3, where it eyes f5 and h5.",
+  "order": 172.7
+ },
+ {
+  "text": "…Qb4 attacks your bishop on c4, and that is all: Bb3 puts it on a safe square and nothing of yours hangs.",
+  "order": 182.5
+ },
+ {
+  "text": "If Bd3 …Qxb2, they win your pawn on b2. The engine still rates Bd3 fine: you get enough for it.",
+  "order": 182.5
+ },
+ {
+  "text": "If Bb3, …Na5 hits your bishop on b3.",
+  "order": 191.1
+ },
+ {
+  "text": "b3 and Bd3 both hold here, and what separates them is that b3 does two jobs: it guards your bishop on c4 and steps your pawn off b2, and Bd3 leaves them hanging.",
+  "order": 200.2
+ },
+ {
+  "text": "If they play …Na5 to hit your bishop, it drops back to d3, aimed at their king on g8.",
+  "order": 210.6
+ },
+ {
+  "text": "Bd2 hits their queen on b4, which is nearly trapped: only b6 and d6 are left for it.",
+  "order": 210.6
+ },
+ {
+  "text": "Bxe7 is a clear step down from Bd2, and the game stays about level.",
+  "order": 219.4
+ },
+ {
+  "text": "The trade leaves them the light-squared bishop on c8, a bad bishop shut in behind their own pawns on b7 and e6.",
+  "order": 219.4
+ },
+ {
+  "text": "You play Re1 — it lines up on their queen on e7 through e2 and e6: when those pieces move, the queen is hit.",
+  "order": 227.4
+ },
+ {
+  "text": "Their one resource is the pawn break …e5, hitting your pawn on d4. But your Ng3 stops it.",
+  "order": 227.4
+ },
+ {
+  "text": "Ng3 clears the line for your rook on e1: it now stares at their queen on e7, with only their pawn on e6 between.",
+  "order": 227.4
+ },
+ {
+  "text": "Ng3 is about as good as c3, and you stay a little better.",
+  "order": 238.1
+ },
+ {
+  "text": "You go Ne4, which attacks their queen on f6.",
+  "order": 247.7
+ },
+ {
+  "text": "Nc5 is a clear step down from Neg5, and the game stays about level.",
+  "order": 262.1
+ },
+ {
+  "text": "…Bc8 a5 …b6 axb6 …cxb6 Nxa6 wins their pawn on a6 for you. The engine still rates …Bc8 fine: they get enough for it.",
+  "order": 271.9
+ },
+ {
+  "text": "You are better, but there is no tactic to cash in yet: five quiet moves are about as good, Neg5 first. Keep piling on the pressure; the tactic grows out of it.",
+  "order": 271.9
+ },
+ {
+  "text": "Your knight has a central square to go to: Ne5, where no pawn of theirs hits it. Put the pieces on central squares first.",
+  "order": 280.6
+ },
+ {
+  "text": "Nxa6 is a safe grab: nothing in the line wins the pawn on a6 back. In the middlegame one pawn counts for little: after it the engine has you only a little better.",
+  "order": 288.4
+ },
+ {
+  "text": "Your knight has a central square to go to: Nde5, where no pawn of theirs hits it. Put the pieces on central squares first.",
+  "order": 299.9
+ },
+ {
+  "text": "Your knight has a central square to go to: Nde5, where no pawn of theirs hits it. Put the pieces on central squares first.",
+  "order": 299.9
+ },
+ {
+  "text": "b6 leaves their pawn on a6 with no pawn to guard it, a lasting weakness.",
+  "order": 310.0
+ },
+ {
+  "text": "Your knights have a central square to go to: Nde5 or Nfe5, where no pawn of theirs hits them. Put the pieces on central squares first.",
+  "order": 327.4
+ },
+ {
+  "text": "Nfe5 clears the way for your queen on d1 to swing over to g4, toward their king.",
+  "order": 327.4
+ },
+ {
+  "text": "Nde5 clears d3 for your bishop: Bd3 can follow, and from d3 it bears down on h7, beside their king.",
+  "order": 336.3
+ },
+ {
+  "text": "Bd3 aims your bishop at their king: it bears on the pawn on h7, the king's cover on g8.",
+  "order": 344.5
+ },
+ {
+  "text": "Their pieces keep stepping back: Nce7 and Be8. Now their knight on e7 and bishop on e8 stand on the back two ranks, so their position is getting more passive.",
+  "order": 354.2
+ },
+ {
+  "text": "If …f6, Ng4 answers it: your knight steps from e5 to g4, and from g4 it hits their queen on h6.",
+  "order": 354.2
+ },
+ {
+  "text": "…f6 leaves their pawn on e6 with no pawn to guard it, on a file open to your rooks.",
+  "order": 363.5
+ },
+ {
+  "text": "Ng4 hits their queen on h6, which is nearly trapped: only h5 and f4 are left for it.",
+  "order": 371.0
+ },
+ {
+  "text": "You go Rxe6, which threatens to win a queen: you play g3, they answer Nc3 and you play gxf4.",
+  "order": 371.0
+ },
+ {
+  "text": "After …f5, g3 leaves their queen on f4 with no way out.",
+  "order": 380.2
+ },
+ {
+  "text": "You go g3, which hits their queen on f4, and it has no safe square to run to.",
+  "order": 393.7
+ },
+ {
+  "text": "Your g-pawn hits their queen. It has no safe square left. Your rook on e6 covers e5, d6, h6, e3 and e4. Your knight on f3 covers g5 and d2. Your queen covers c1. With nine of your pieces bearing on its squares, the queen is short of air: count its squares.",
+  "order": 393.7
+ },
+ {
+  "text": "If …fxg4 gxf4 …gxf3 Qxf3, you win their queen on f4 for two knights and come out 4 pawns' worth up. …fxg4 is still about the best they have: the engine rates no other move clearly better.",
+  "order": 404.9
+ },
+ {
+  "text": "If Qe1, their queen on f4 gets away with …Qxf3. gxf4 takes it first.",
+  "order": 436.1
+ },
+ {
+  "text": "If …Nxd1 Nge5 …Nd5 Rxd1 …b5 Re1 …Nxf4 Bxf5 …Nxe6, they win back your queen on d1, but that does not level the material: when the line settles they are still 2 pawns' worth down.",
+  "order": 427.7
+ },
+ {
+  "text": "Nge5 takes your knight off g4, where it hung, and their knights on e7 and d1 still hang. They cannot save them all.",
+  "order": 443.3
+ },
+ {
+  "text": "If Rxd1, …fxg4 takes your knight on g4. Nge5 moves it away first.",
+  "order": 457.0
+ },
+ {
+  "text": "If …Nd5, Bc4 pins their knight on d5 to their king.",
+  "order": 463.2
+ },
+ {
+  "text": "Ng5 brings your knight to their king too. The queens are off, but four of your pieces are at their king or a move from it, against two at yours: the king is still the target, even in an ending.",
+  "order": 470.9
+ },
+ {
+  "text": "If Ng5 …Rxd4, Ne6 hits their units on c7 and g7 at once.",
+  "order": 478.1
+ },
+ {
+  "text": "You go Bc4, which lines up on their king on g8 through d5: when that piece moves, the king is hit.",
+  "order": 487.2
+ },
+ {
+  "text": "After Rd7, they play Rxd7 and, two moves later, you play Bxd5 — you win a knight, and the bishop on d5 hits their rook on a8.",
+  "order": 495.3
+ },
+ {
+  "text": "You go Bxd5, which trains on their rook on a8, worth more than the bishop, so it has to move or be guarded.",
+  "order": 513.4
+ },
+ {
+  "text": "Nxd7 or Bxa8 — both keep the win, so take your pick.",
+  "order": 522.6
+ },
+ {
+  "text": "Ne2 retreats your knight, and that is fine: backwards moves can be the best ones.",
+  "order": 551.8
+ },
+ {
+  "text": "…Bf7 hits your rook on e6, and it clears the way for their rook on d8.",
+  "order": 380.2
+ },
+ {
+  "text": "Bb3 is playable, a little below b3, and the game stays about level.",
+  "order": 570.4
+ },
+ {
+  "text": "Your h3 is a plain move, but an unpleasant one to face: it stops …Bg4, which would pin your knight on f3 against your queen. The engine prefers d5, by about half a pawn.",
+  "order": 86.6
+ },
+ {
+  "text": "Their knight on c3 hits your queen on d1. The first question is whether to react at all: the engine's best, gxf4, leaves it there. Ask what their threat costs them: the engine's line from gxf4 nets you a knight.",
+  "order": 415.4
+ },
+ {
+  "text": "More than one move keeps an edge here, so look for the one that wins the most: Nge5 gains clearly more than Rxd1.",
+  "order": 443.3
+ },
+ {
+  "text": "g3 follows from Rxe6: Rxe6 took d6 away from their queen on f4, and g3 now hits it with no safe square left. Good moves follow one logic — none of them should look like a mystery.",
+  "order": 487.2
+ },
+ {
+  "text": "With development done, look back at the opening: h3 took …Bg4 away, and a4 takes …b5 away now. Quiet moves that take their ideas away are a plan too. Next, your pawn on d4 wants a pawn guard: once your knight on c3 moves, c3 secures it.",
+  "order": 543.6
+ },
+ {
+  "text": "You play Re1 — it lines up on their queen on e7 through e2 and e6: when those pieces move, the queen is hit.",
+  "order": 589.5
+ },
+ {
+  "text": "Nc6 goes after your pawn on d4. Ask what they want next and how the rest of their pieces will develop. The engine's line has them follow with Nb4. Their bishop on c8 and bishop on f8 still have to come out, so ask where they go too.",
+  "order": 60.0
+ },
+ {
+  "text": "Nxd7 trades your knight for their bishop on d7, a piece with only c8 and e8 to go to: it rids them of a piece doing little.",
+  "order": 601.8
+ },
+ {
+  "text": "If Nxd7 …Rxd7, their other rook can join on d8: two rooks on the half-open d-file.",
+  "order": 609.7
+ },
+ {
+  "text": "Nd3 walks into …Nc3, which hits your queen on d1, which is nearly trapped: only d2 and c1 are left for it.",
+  "order": 619.4
+ },
+ {
+  "text": "Nfe5 is one of the engine's top moves here, with Nde5 just as good, and you stay a little better.",
+  "order": 627.0
+ },
+ {
+  "text": "Nxa6 is a safe grab: nothing in the line wins the pawn on a6 back. In the middlegame one pawn counts for little: after it the engine has you only a little better.",
+  "order": 644.2
+ },
+ {
+  "text": "Nd3 is the autopilot move: Nxa6 was about two pawns better. Unless time is short, always look for the strongest move.",
+  "order": 660.7
+ },
+ {
+  "text": "Nxa6 is a safe grab: nothing in the line wins the pawn on a6 back. In the middlegame one pawn counts for little: after it the engine has you only a little better.",
+  "order": 665.9
+ },
+ {
+  "text": "…f6 is the turning point: before it the game was level; after it they are clearly worse. It gives up about a pawn.",
+  "order": 682.5
+ },
+ {
+  "text": "…f6 leaves their pawn on e6 with no pawn to guard it, on a file open to your rooks.",
+  "order": 826.2
+ },
+ {
+  "text": "Count the queen's squares: your pawn on g3 chases their queen on f4, and it has no safe square at all. Queens in the centre are easier to trap than people expect.",
+  "order": 885.0
+ },
+ {
+  "text": "Your g-pawn hits their queen. It has no safe square left. Your rook on e6 covers e5, d6, h6, e3 and e4. Your knight on f3 covers g5 and d2. Your queen covers c1. With nine of your pieces bearing on its squares, the queen is short of air: count its squares.",
+  "order": 905.2
+ },
+ {
+  "text": "Re4 is a real mistake: the engine prefers Rxe6. The answer is …Qd6, and the engine rates Re4 about two pawns worse. After it, the game is about level.",
+  "order": 404.9
+ },
+ {
+  "text": "gxf4 cashes in: by the end of the line you are a knight up. Turning pressure into material is worth it when it wins this much — not for a single pawn.",
+  "order": 944.0
+ },
+ {
+  "text": "…c5 is a real mistake: the engine prefers …Nc3. The answer is c4, and the engine rates …c5 about a pawn and a half worse. After it, you are winning.",
+  "order": 953.9
+ },
+ {
+  "text": "…c5 is a real mistake: the engine prefers …Nc3. The answer is c4, and the engine rates …c5 about a pawn and a half worse. After it, you are winning.",
+  "order": 962.1
+ },
+ {
+  "text": "g6 is a hypermodern start: let them build the centre with their pawn on e4, then strike at it from a distance — your bishop from g7, and a pawn break later.",
+  "order": 979.8
+ },
+ {
+  "text": "The plan: bring your other knight and your light-squared bishop into the game, since development comes first.",
+  "order": 1006.3
+ },
+ {
+  "text": "If Nxe4, …d5 hits their units on c4 and e4 at once. That is the fork trick to look for: when one push of your pawn would hit both their bishop on c4 and the e4 square, a capture on e4 can be met by that fork.",
+  "order": 1017.4
+ },
+ {
+  "text": "They play Bxf7+, you answer Rxf7 and they play Nxe4: the material is level, and the trades leave more than the count shows: you get the bishop pair and your rook on f7 gets the half-open f-file.",
+  "order": 1038.1
+ },
+ {
+  "text": "They play Bxf7+ — it prises open your king's cover.",
+  "order": 1047.0
+ },
+ {
+  "text": "You play h6 — it stops Neg5, which would hit your rook on f7 and eye e6, a hole no pawn of yours can cover.",
+  "order": 1054.6
+ },
+ {
+  "text": "…h6 takes g5 from their knight: a fair plan, worth the small loosening in front of your king on g8. The engine prefers …d5, a little better.",
+  "order": 1072.2
+ },
+ {
+  "text": "Your d5 kicks their knight off e4, gaining time, and from d5 the pawn keeps it from coming back to e4.",
+  "order": 1082.2
+ },
+ {
+  "text": "…d5 gives up the e5 square for good: no pawn of yours can cover it again, and their knight on f3 can get there. Your bishop on g7 still covers e5, though, and your pawn on e7 can still step up to e5 later to fill it.",
+  "order": 1088.6
+ },
+ {
+  "text": "…b6 helps them: it drives their knight to d3, where it eyes e5, a hole no pawn can cover.",
+  "order": 1098.1
+ },
+ {
+  "text": "This gets the …e5 break ready. Now your knight guards e5, the square the break needs. Next, …Qd6 adds your queen as one more guard on e5.",
+  "order": 1106.2
+ },
+ {
+  "text": "Your b6 kicks their knight off c5, gaining time, and its retreat to d3 is blocked by their own queen.",
+  "order": 1132.8
+ },
+ {
+  "text": "Bring the idle pieces into the game: your bishop on c8 and rook on a8 have not left their starting squares.",
+  "order": 1141.4
+ },
+ {
+  "text": "Qd2 hits your rook on f4, but it is guarded: the queen on d6 covers it. Your rook can also step to e4 and stay just as far up the board.",
+  "order": 1160.2
+ },
+ {
+  "text": "You play a5 — it prepares a4, which would kick their knight.",
+  "order": 1167.1
+ },
+ {
+  "text": "a4 takes the last pawn guard off their knight on b3, and no pawn of theirs can ever cover b3 again: a weakness for good.",
+  "order": 1183.4
+ },
+ {
+  "text": "Your rook on a8 has a road into the game: after …a4 it comes to a5 and swings to b5, where it hits their knight on b3.",
+  "order": 1167.1
+ },
+ {
+  "text": "Eleven captures are on the board for the two sides: go through each one for its tactics before you choose. Nxe5 is one that works.",
+  "order": 1213.7
+ },
+ {
+  "text": "Qxf4 runs into …Nd3+, a check that also hits their queen on f4, which nothing guards. The engine prefers dxe5.",
+  "order": 1220.5
+ },
+ {
+  "text": "Nxe5 seems to drop your rook on f4 to Qxf4, yet Qxf4 runs into Nd3+. Look twice at a move that seems impossible: the plain capture is often the trap.",
+  "order": 1228.6
+ },
+ {
+  "text": "Your Bxe5 looks aimed at their pawn on e5, but its real point is trading queens into an ending you win.",
+  "order": 1238.8
+ },
+ {
+  "text": "…Bf6 and …Bd6 both hold here, and what separates them is that your bishop does more on f6, with 7 squares from there against 4 on d6, and from f6 it stands on the long diagonal, aimed at their pawn on c3.",
+  "order": 1256.6
+ },
+ {
+  "text": "This is a known attacking structure: kings on opposite wings, and their pawn on c3 is a hook. Your pawn from b6 reaches b4, and since your own king is on the other wing, the pawn storm simply works here.",
+  "order": 1264.6
+ },
+ {
+  "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+  "order": 1283.3
+ },
+ {
+  "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+  "order": 1307.9
+ },
+ {
+  "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+  "order": 1317.0
+ },
+ {
+  "text": "b3 leaves their pawn on c3 with no pawn to guard it. The engine still rates it best, a little ahead of g4.",
+  "order": 1330.0
+ },
+ {
+  "text": "Kxb2 meets the check, but your bishop on f5 is still hit by their pawn on g4. It has only one safe square, c8. Once the checks stop, look back at what was hanging before them: save it first.",
+  "order": 1338.0
+ },
+ {
+  "text": "Nb3 walks into a pin: your rook on b4 pins their knight on b3 to their king on b2.",
+  "order": 1349.0
+ },
+ {
+  "text": "After gxf5 …cxb3 a3 …Rh4 fxg6 …Rxh3, every capture has been answered, and you are still 3 pawns' worth up, exactly as before. gxf5 wins nothing back. And …cxb3 opens the c-file onto their pawn on c3.",
+  "order": 1377.5
+ },
+ {
+  "text": "They play Re3 — it adds a second guard to their pawn on c3, which your rook on c8 attacks, so their rook is tied to it: if it leaves, the pawn falls.",
+  "order": 1394.2
+ },
+ {
+  "text": "This ending is won, so name your priorities and chart their order before you play: activate your king and rooks first, then go after their pawns. With the plan set in advance you can play quickly, trusting judgement over calculation.",
+  "order": 1402.2
+ },
+ {
+  "text": "The plan from here is to win their weak pawn on f5. Their pawn on h3 is a second target: nothing of theirs guards it. Here's how: stack your rooks on its file. Count it: nothing of theirs guards it — the first attacker you bring wins it.",
+  "order": 1430.5
+ },
+ {
+  "text": "Your passed pawn on h5 is the trump here — push it and make them deal with the promotion.",
+  "order": 1440.5
+ },
+ {
+  "text": "h5 sets your passed pawn running: four steps to h1, plus one more to clear your own rook on h3 out of its road, and their king on b2 is six moves from h1, too far to catch it. Count the king's moves before you react to their threats.",
+  "order": 1447.6
+ },
+ {
+  "text": "Before reacting, ask whether it is really a threat: their rook on a6 eyes your bishop on f6, yet taking it wins them nothing. Your pawn on e7 is safe too: their rook on e3 hits it, but your bishop on f6 guards it. Still check what they can hit next: Ra8 or Rc6 would hit your rook on c8, Ra1 or Re1 your rook on h1, and each time your piece simply takes the one that hits it.",
+  "order": 1478.6
+ },
+ {
+  "text": "…Rxc3+ starts the trades that draw their king to c3: after Kxc3, …Rc1+ comes with check, and that gains the move for …h1=Q.",
+  "order": 1520.5
+ },
+ {
+  "text": "Their b5 walks into mate: you play Qe1+ and, three moves later, you play Rc5#, with your queen and rook taking turns to check: the ladder mate, each check taking another line from the king.",
+  "order": 1552.1
+ },
+ {
+  "text": "…Nxe4 takes their pawn on e4 and breaks up their two-pawn centre, and it costs nothing.",
+  "order": 1578.4
+ },
+ {
+  "text": "…Nxe4 is a real mistake: the engine prefers …c5. The answer is Bxe4, and the engine rates …Nxe4 far worse. After it, they are winning.",
+  "order": 1599.4
+ },
+ {
+  "text": "…d5 is one of the engine's top moves here, with …h6 just as good, and the game stays about level.",
+  "order": 1646.9
+ },
+ {
+  "text": "…h6 takes g5 from their knight: a fair plan, worth the small loosening in front of your king on g8. The engine prefers …d5, a little better.",
+  "order": 1639.8
+ },
+ {
+  "text": "Your d5 kicks their knight off e4, gaining time, and from d5 the pawn keeps it from coming back to e4.",
+  "order": 1663.9
+ },
+ {
+  "text": "…g5 is one of the engine's top moves here, with …Qf8 just as good, and they stay a little better.",
+  "order": 1690.5
+ },
+ {
+  "text": "You played h6 — it takes g5 from their knight on f3, where it would hit your rook on f7.",
+  "order": 1710.1
+ },
+ {
+  "text": "You go Qd6, which takes f4 from their bishop on c1: Bf4 would now lose material to your rook on f7 and your queen on d6.",
+  "order": 1132.8
+ },
+ {
+  "text": "You go Qd6, which prepares e5: after it, your pawn can come to e5 and hold there, filling the hole on e5 that no pawn of yours could cover.",
+  "order": 1739.5
+ },
+ {
+  "text": "…b6 first — …Qd6 straight away would run into Qe3, and the engine rates it about half a pawn worse. Both moves belong in the plan; the order is what decides.",
+  "order": 1749.2
+ },
+ {
+  "text": "If Qxf4, …Nd3+ is a discovered attack: it gives check and uncovers your queen on d6 onto their queen on f4, so the queen on f4 falls.",
+  "order": 1758.6
+ },
+ {
+  "text": "If Bf4 …Rxf4 Nxf4 …Qxf4, you come out a pawn up. That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so you stand better than a point says. Trade down to an ending, though, and the rook often catches up, picking off pawns.",
+  "order": 1777.5
+ },
+ {
+  "text": "If Bf4 …Rxf4 Nxf4 …Qxf4, you come out a pawn up. That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so you stand better than a point says. Trade down to an ending, though, and the rook often catches up, picking off pawns.",
+  "order": 1786.3
+ },
+ {
+  "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+  "order": 1822.1
+ },
+ {
+  "text": "…Rxc3+ works because of your bishop on f6: it has stood there since …Bf6, seventeen moves ago, and it covers c3.",
+  "order": 1868.1
+ },
+ {
+  "text": "…Rxc3+ works because the bishop on f6 guards c3: their king cannot take back on c3.",
+  "order": 1885.5
+ },
+ {
+  "text": "Nxa6 is a safe grab: nothing in the line wins the pawn on a6 back. In the middlegame one pawn counts for little: after it the engine has you only a little better.",
+  "order": 635.8
+ },
+ {
+  "text": "Your knight on c5 is attacked, but instead of simply retreating it takes a pawn first: Nxa6. A piece that has to go spends itself on the way, and the engine rates that a little above any retreat.",
+  "order": 660.7
+ },
+ {
+  "text": "Your g-pawn hits their queen. It has no safe square left. Your rook on e6 covers e5, d6, h6, e3 and e4. Your knight on f3 covers g5 and d2. Your queen covers c1. With nine of your pieces bearing on its squares, the queen is short of air: count its squares.",
+  "order": 905.2
+ },
+ {
+  "text": "g6 is a hypermodern start: let them build the centre with their pawn on e4, then strike at it from a distance — your bishop from g7, and a pawn break later.",
+  "order": 989.0
+ },
+ {
+  "text": "If Nxe4, …d5 hits their units on c4 and e4 at once. That is the fork trick to look for: when one push of your pawn would hit both their bishop on c4 and the e4 square, a capture on e4 can be met by that fork.",
+  "order": 1017.4
+ },
+ {
+  "text": "They play Bxf7+, you answer Rxf7 and they play Nxe4: the material is level, and the trades leave more than the count shows: you get the bishop pair and your rook on f7 gets the half-open f-file.",
+  "order": 1038.1
+ },
+ {
+  "text": "…h6 takes g5 from their knight: a fair plan, worth the small loosening in front of your king on g8. The engine prefers …d5, a little better.",
+  "order": 1063.2
+ },
+ {
+  "text": "Nc5 centralises on c5, then Nd3 drops back: as good as the engine's Ng3.",
+  "order": 1098.1
+ },
+ {
+  "text": "…b6 helps them: it drives their knight to d3, where it eyes e5, a hole no pawn can cover.",
+  "order": 1098.1
+ },
+ {
+  "text": "You go Bf5, which completes your development — every minor piece is out, so the rooks come next.",
+  "order": 1149.9
+ },
+ {
+  "text": "Your rook on a8 has a road into the game: after …a4 it comes to a5 and swings to b5, where it hits their knight on b3.",
+  "order": 1191.1
+ },
+ {
+  "text": "Eleven captures are on the board for the two sides: go through each one for its tactics before you choose. Nxe5 is one that works.",
+  "order": 1206.6
+ },
+ {
+  "text": "…a4 drives their knight to d4, where it hits your bishop on f5 and eyes e6 and c6, holes no pawn can cover.",
+  "order": 1283.3
+ },
+ {
+  "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+  "order": 1276.4
+ },
+ {
+  "text": "…Rc1+ clears h1 for your h-pawn. h1=Q comes next, and on h1 it guards your rook on c1.",
+  "order": 1552.1
+ },
+ {
+  "text": "…Nxe4 takes their pawn on e4 and breaks up their two-pawn centre, and it costs nothing.",
+  "order": 1618.0
+ },
+ {
+  "text": "You play h6 — it stops Neg5, which would hit your rook on f7 and eye e6, a hole no pawn of yours can cover.",
+  "order": 1628.6
+ },
+ {
+  "text": "If Bf4 …Rxf4 Nxf4 …Qxf4, you come out a pawn up. That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so you stand better than a point says. Trade down to an ending, though, and the rook often catches up, picking off pawns.",
+  "order": 1730.7
+ },
+ {
+  "text": "Your e4 is the main move here.",
+  "order": 7.8
+ },
+ {
+  "text": "If …Bc8, Bxd5 pins their knight on c6 to their rook on a8.",
+  "order": 674.6
+ },
+ {
+  "text": "They play Bf4 — it lets you play …Rxf4, winning a bishop.",
+  "order": 1115.8
+ },
+ {
+  "text": "…Bf5 is the engine's own choice here: it develops your bishop to f5, and you stay winning.",
+  "order": 1149.9
+ },
+ {
+  "text": "g4 …Rxf3 gxf5 …Rxf5 wins their pawn on f5 for you.",
+  "order": 1198.5
+ },
+ {
+  "text": "…Bf6 is about as good as …Bd6, and you stay winning.",
+  "order": 1256.6
+ },
+ {
+  "text": "…c4 was not a big decision: four other moves were about equally good, …Rc4, …Bc8 and …Rba4 the closest.",
+  "order": 1386.4
+ },
+ {
+  "text": "You play g5 — it fixes their pawn on f5: it can no longer move or capture, and no pawn can come to guard it, so it stands there as a target.",
+  "order": 1413.1
+ },
+ {
+  "text": "They play Nc3 — it transposes into the Pirc Defense: Classical Variation, Schlechter Variation.",
+  "order": 1608.2
+ },
+ {
+  "text": "With development done, look back at the opening: h3 took …Bg4 away, and a4 takes …b5 away now. Quiet moves that take their ideas away are a plan too. Next, your pawn on d4 wants a pawn guard: once your knight on c3 moves, c3 secures it.",
+  "order": 147.0
+ },
+ {
+  "text": "Your knight on c5 is attacked, but instead of simply retreating it takes a pawn first: Nxa6. A piece that has to go spends itself on the way, and the engine rates that a little above any retreat.",
+  "order": 622.0
+ }
+]

@@ -1,0 +1,2195 @@
+{
+ "video": "26ZXZEiudhA",
+ "note": "session 2 final (12-17): judged on v2 (judge2) and v3 (judge3) recordings; every counted coach.text verified word for word in the v4 recordings (walk/walk-lines/probe *.v4.jsonl)",
+ "ideas": {
+  "0": {
+   "ply": 2,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 2,
+    "computer": "openingStoryAt",
+    "text": "This game is the Scandinavian Defense. It hits your pawn on e4 at once.",
+    "where": "ply 2"
+   },
+   "note": "Same sentence in v2. names the Scandinavian on …d5 and says it hits the e4 pawn (the \"against e4\")"
+  },
+  "1": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — remark (popularity of a line; no board reason)"
+  },
+  "2": {
+   "ply": 9,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 9,
+    "computer": "boardPlanFacts",
+    "text": "The plan from here: bring both bishops into the game, since development comes first. Then put a rook on the e file to hit their pawn on e7.",
+    "where": "ply 9"
+   },
+   "note": "Same sentence in v2. hasWhy false: the plan is development first (both bishops out); no special plan needed"
+  },
+  "3": {
+   "ply": 10,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 10,
+    "computer": "purposeIdeas",
+    "text": "…Nc6 adds a second attacker on your pawn on d4. Now it is hit as often as it is guarded, so no guard can leave it.",
+    "where": "ply 10"
+   },
+   "note": "Same sentence in v2. …Nc6 adds a second attacker on d4"
+  },
+  "4": {
+   "ply": 10,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 9,
+    "computer": "situationLesson",
+    "text": "After …Bg4, their bishop on g4 could pin your knight on f3 to the queen on d1, but h3 chases it: the pawn hits the bishop, which must trade itself off or go back, so the pin is no worry. If it drops back to h5 to keep the pin, g4 hits it again. The knight guards d4 and h2, which their pieces attack, so the pin would add pressure on d4 and h2.",
+    "where": "ply 9"
+   },
+   "note": "Same sentence in v2. …Bg4 would pin the f3 knight, which guards d4, so the pin adds pressure on d4 (said on the board where the knight lands on f3; h3 answers it)"
+  },
+  "5": {
+   "ply": 10,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 10,
+    "computer": "tryLines",
+    "text": "d5 is one of the engine's top moves here, with Nb5 just as good, and you stay a little better.",
+    "where": "ply 10"
+   },
+   "note": "Same sentence in v2. he worries the d5 pawn is hard to hold; d18 rates d5 as a top move (+0.84) and the line keeps it with c4, which we say"
+  },
+  "6": {
+   "ply": 11,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 11,
+    "computer": "computeMoveFundamentals",
+    "text": "You go h3, which takes the g4 square away from their bishop.",
+    "where": "ply 11"
+   },
+   "note": "Same sentence in v2. h3 takes g4 from their bishop"
+  },
+  "7": {
+   "ply": 12,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 12,
+    "computer": "moveJob",
+    "text": "Their a6 keeps your bishop off b5, where it would pin their knight on c6.",
+    "where": "ply 12"
+   },
+   "note": "Same sentence in v2. …a6 keeps the bishop off b5"
+  },
+  "8": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — judgement (preference with no board reason)"
+  },
+  "9": {
+   "ply": 13,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 11,
+    "computer": "orderByThreat",
+    "text": "Why not Bc4 first? It would allow …Bg4, which pins your knight on f3 against your queen.",
+    "where": "ply 11"
+   },
+   "note": "Same sentence in v2. on the h3 board: Bc4 first would allow …Bg4; with h3 in, Bc4 is the active square (the c4 board adds it controls nine squares)"
+  },
+  "10": {
+   "ply": 13,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 13,
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "You play Bc4 — it bears down on d5, backing your d-pawn's push there, and f7, attacking their pawn there, which only their king guards.",
+    "where": "ply 13"
+   },
+   "note": "Same sentence in v2. Bc4 bears on d5, backing the d-pawn push there"
+  },
+  "11": {
+   "ply": 15,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 15,
+    "computer": "computeMoveFundamentals",
+    "text": "You castle kingside — it tucks your king into safety and swings the rook toward the center.",
+    "where": "ply 15"
+   },
+   "note": "Same sentence in v2. hasWhy false: castling is said on the castling move"
+  },
+  "12": {
+   "ply": 16,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 16,
+    "computer": "moveJob",
+    "text": "They play Be7 — it brings their bishop out and clears the way to castle next move.",
+    "where": "ply 16"
+   },
+   "note": "Same sentence in v2. hasWhy false: …Be7 develops the bishop and prepares castling"
+  },
+  "13": {
+   "ply": 17,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 17,
+    "computer": "evalWords",
+    "text": "Bg5 brings out your bishop, and it is the natural, best move here.",
+    "where": "ply 17"
+   },
+   "note": "Same sentence in v2. hasWhy false: Bg5 called the natural developing move"
+  },
+  "14": {
+   "ply": 16,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 16,
+    "computer": "pictureCounterplay",
+    "text": "Their one resource is the pawn break …e5, hitting your pawn on d4. It is coming: the best line plays it.",
+    "where": "ply 16"
+   },
+   "note": "Same sentence in v2. their resource is the …e5 break against d4"
+  },
+  "15": {
+   "ply": 16,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 16,
+    "computer": "tryLines(probe:verdict)",
+    "text": "Be3 is playable, a little below Re1, and the game stays about level.",
+    "where": "probe"
+   },
+   "note": "Same sentence in v2. hasWhy false: Be3 playable, a little below the best"
+  },
+  "16": {
+   "ply": 18,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 18,
+    "computer": "planIdeas",
+    "text": "A good plan for them: …Rd8 puts a rook on the half-open d-file and adds pressure on your pawn on d4, then after Ne4, …Nxe4 takes your knight on e4.",
+    "where": "ply 18"
+   },
+   "note": "Same sentence in v2. …Rd8 on the half-open d-file adds pressure on d4"
+  },
+  "17": {
+   "ply": 18,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 17,
+    "computer": "planIdeas",
+    "text": "Their plan in the best line: …b5 hits your bishop on c4, opens b7 for their bishop on c8, takes a4 from your knight and is backed by their pawn on a6 against your bishop on c4, then …Bb7 develops.",
+    "where": "ply 17"
+   },
+   "note": "Same sentence in v2. …b5 hits the c4 bishop, then …Bb7 (said on the Bg5 board, one move before); the tempo is said at p16/17 too"
+  },
+  "18": {
+   "ply": 19,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 19,
+    "computer": "moveStops",
+    "text": "Your a4 stops …b5, which would hit your light-squared bishop.",
+    "where": "ply 19"
+   },
+   "note": "Same sentence in v2. a4 stops …b5 hitting the bishop: prophylaxis"
+  },
+  "19": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — remark (how often strong players use the idea; the board reason is #18)"
+  },
+  "20": {
+   "ply": 20,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "tryLines",
+    "text": "…Qd8 is about as good as …Rd8, and you stay a little better.",
+    "where": "ply 20"
+   },
+   "note": "Same sentence in v2. hasWhy false: …Rd8 is among their best moves and White stays a little better, i.e. expected and no real problem (p19 also names …Rd8 their strongest try). Note: moveThreat on this row says …Rd8 threatens to win a pawn with …Nxd4; that line should be checked before it is spoken"
+  },
+  "21": {
+   "ply": 20,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "planIdeas",
+    "text": "Your pawn on d4 has no pawn guarding it, and their pieces hit it twice. A pawn is the steadiest guard: once your knight on c3 moves, c3 gives it one.",
+    "where": "ply 20"
+   },
+   "note": "Same sentence in v2. d4 has no pawn guard; a pawn is the steadiest guard, so c3 once the knight moves"
+  },
+  "22": {
+   "ply": 21,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 21,
+    "computer": "purposeIdeas",
+    "text": "Ne2 clears c3 for your c-pawn: c3 comes next, and on c3 it guards your pawn on d4.",
+    "where": "ply 21"
+   },
+   "note": "Same sentence in v2. Ne2 clears c3 for the pawn, which then guards d4; the knight on e2 also keeps guarding d4 (squareReads)"
+  },
+  "23": {
+   "ply": 21,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 21,
+    "computer": "squareReads",
+    "text": "From e2 your knight sees nothing in their half yet, but it can go on to g3, where it eyes f5 and h5.",
+    "where": "ply 21"
+   },
+   "note": "Same sentence in v2. from e2 the knight goes on to g3, where it is more active"
+  },
+  "24": {
+   "ply": 22,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 22,
+    "computer": "kingSiege",
+    "text": "…Qb4 attacks your bishop on c4, and that is all: Bb3 puts it on a safe square and nothing of yours hangs.",
+    "where": "ply 22"
+   },
+   "note": "Same sentence in v2. …Qb4 only hits the c4 bishop; Bb3 (or b3) puts it safe and nothing hangs. Note: the same row also computes a FALSE-looking purposeIdeas line (two threats one move cannot meet) that b3 meets; the decider must not pick it"
+  },
+  "25": {
+   "ply": 22,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 22,
+    "computer": "tryLines",
+    "text": "If Bd3 …Qxb2, they win your pawn on b2. The engine still rates Bd3 fine: you get enough for it.",
+    "where": "ply 22"
+   },
+   "note": "Same sentence in v2. hasWhy false: grabbing b2 is not good for Black: after …Qxb2 White has enough for the pawn (engine still rates it fine for White)"
+  },
+  "26": {
+   "ply": 22,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 22,
+    "computer": "tryLines(probe:reply-hits)",
+    "text": "If Bb3, …Na5 hits your bishop on b3.",
+    "where": "probe"
+   },
+   "note": "Same sentence in v2. after Bb3, …Na5 hits the bishop again"
+  },
+  "27": {
+   "ply": 23,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 23,
+    "computer": "alsoGood",
+    "text": "b3 and Bd3 both hold here, and what separates them is that b3 does two jobs: it guards your bishop on c4 and steps your pawn off b2, and Bd3 leaves them hanging.",
+    "where": "ply 23"
+   },
+   "note": "Same sentence in v2. b3 guards the c4 bishop and takes the pawn off b2 in one move"
+  },
+  "28": {
+   "ply": 23,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 23,
+    "computer": "planIdeas",
+    "text": "If they play …Na5 to hit your bishop, it drops back to d3, aimed at their king on g8.",
+    "where": "ply 23"
+   },
+   "note": "Same sentence in v2. if …Na5 hits the bishop, it drops back to d3 aimed at their king"
+  },
+  "29": {
+   "ply": 24,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 24,
+    "computer": "lineTactics",
+    "text": "Bd2 hits their queen on b4, which is nearly trapped: only b6 and d6 are left for it.",
+    "where": "ply 24"
+   },
+   "note": "Same sentence in v2. hasWhy false: the b4 queen is short of squares (nearly trapped, only b6 and d6), the stranded queen"
+  },
+  "30": {
+   "ply": 25,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 25,
+    "computer": "tryLines",
+    "text": "Bxe7 is a clear step down from Bd2, and the game stays about level.",
+    "where": "ply 25"
+   },
+   "note": "Same sentence in v2. he calls Bxe7 and Bd2 equal; d18 has Bd2 +0.84 vs Bxe7 +0.28, and we say Bxe7 is a clear step down from Bd2"
+  },
+  "31": {
+   "ply": 25,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "squareReads",
+    "text": "The trade leaves them the light-squared bishop on c8, a bad bishop shut in behind their own pawns on b7 and e6.",
+    "where": "ply 25"
+   },
+   "note": "Same sentence in v2. the trade leaves them the bad light-squared bishop on c8, shut in by b7 and e6 (trading pieces is said too: it trades bishops)"
+  },
+  "32": {
+   "ply": 27,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 27,
+    "computer": "computeMoveFundamentals",
+    "text": "You play Re1 — it lines up on their queen on e7 through e2 and e6: when those pieces move, the queen is hit.",
+    "where": "ply 27"
+   },
+   "note": "Same sentence in v2. Re1 lines up on the e7 queen through e2 and e6 (the x-ray)"
+  },
+  "33": {
+   "ply": 27,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 28,
+    "computer": "pictureCounterplay",
+    "text": "Their one resource is the pawn break …e5, hitting your pawn on d4. But your Ng3 stops it.",
+    "where": "ply 28"
+   },
+   "note": "Unchanged from run 2 (builder BLOCKED: 'discourages' needs a null-move read). …e5 is named as their resource, but Ng3 gets the credit for stopping it; nothing says Re1 makes …e5 bad because it opens the e-file onto the e7 queen."
+  },
+  "34": {
+   "ply": 29,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 29,
+    "computer": "purposeIdeas",
+    "text": "Ng3 clears the line for your rook on e1: it now stares at their queen on e7, with only their pawn on e6 between.",
+    "where": "ply 29"
+   },
+   "note": "Same sentence in v2. Ng3 clears e2 so the e1 rook stares at the e7 queen through e6 (the x-ray completed)"
+  },
+  "35": {
+   "ply": 29,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 29,
+    "computer": "tryLines",
+    "text": "Ng3 is about as good as c3, and you stay a little better.",
+    "where": "ply 29"
+   },
+   "note": "Same sentence in v2. hasWhy false: you stay a little better"
+  },
+  "36": {
+   "ply": 31,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "moveJob",
+    "text": "You go Ne4, which attacks their queen on f6.",
+    "where": "ply 31"
+   },
+   "note": "Same sentence in v2. the knight goes to e4, where it hits the f6 queen"
+  },
+  "37": {
+   "ply": 33,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 33,
+    "computer": "tryLines",
+    "text": "Nc5 is a clear step down from Neg5, and the game stays about level.",
+    "where": "ply 33"
+   },
+   "note": "Same sentence in v2. hasWhy false: Nc5 is not the move yet (a clear step down from Neg5)"
+  },
+  "38": {
+   "ply": 33,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 33,
+    "computer": "tryLines",
+    "text": "…Bc8 a5 …b6 axb6 …cxb6 Nxa6 wins their pawn on a6 for you. The engine still rates …Bc8 fine: they get enough for it.",
+    "where": "ply 33"
+   },
+   "note": "Same sentence in v2. after Nc5, …Bc8 is their best and the engine rates it fine for them"
+  },
+  "39": {
+   "ply": 33,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 32,
+    "computer": "planIdeas",
+    "text": "You are better, but there is no tactic to cash in yet: five quiet moves are about as good, Neg5 first. Keep piling on the pressure; the tactic grows out of it.",
+    "where": "ply 32"
+   },
+   "note": "Same sentence in v2. hasWhy false: no tactic yet, keep piling on the pressure (said on the board before Nc5)"
+  },
+  "40": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 34,
+    "computer": "planIdeas",
+    "text": "Your knight has a central square to go to: Ne5, where no pawn of theirs hits it. Put the pieces on central squares first.",
+    "where": "ply 34"
+   },
+   "note": "Same sentence in v2. put the pieces on central squares first: the knight has a central square (Ne5) no pawn can hit"
+  },
+  "41": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 34,
+    "computer": "tryLines",
+    "text": "Nxa6 is a safe grab: nothing in the line wins the pawn on a6 back. In the middlegame one pawn counts for little: after it the engine has you only a little better.",
+    "where": "ply 34"
+   },
+   "note": "v2 extends the first-run sentence. He calls the grab unattractive; d18 makes Nxa6 the best move (+0.85). We say the grab is safe, and now also that one pawn counts for little in the middlegame (his practical half, true: the engine has White only a little better)."
+  },
+  "42": {
+   "ply": 35,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 35,
+    "computer": "planIdeas",
+    "text": "Your knight has a central square to go to: Nde5, where no pawn of theirs hits it. Put the pieces on central squares first.",
+    "where": "ply 35"
+   },
+   "note": "Same sentence in v2. after Nd3 the knight has e5 next (Nde5, no pawn can hit it there): the knight is headed for e5. The flag (…Nc3 refutes Nd3, d18 -0.40) is also computed on this board: tryLines says Nd3 is a real mistake and …Nc3 the answer"
+  },
+  "43": {
+   "ply": 35,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 35,
+    "computer": "planIdeas",
+    "text": "Your knight has a central square to go to: Nde5, where no pawn of theirs hits it. Put the pieces on central squares first.",
+    "where": "ply 35"
+   },
+   "note": "Same sentence in v2. the general aim: put the pieces on central squares first"
+  },
+  "44": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 34,
+    "computer": "squareReads",
+    "text": "b6 leaves their pawn on a6 with no pawn to guard it, a lasting weakness.",
+    "where": "ply 34"
+   },
+   "note": "Same sentence in v2. …b6 leaves the a6 pawn with no pawn guard, a lasting weakness (and a weak c6 square)"
+  },
+  "45": {
+   "ply": 37,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 36,
+    "computer": "planIdeas",
+    "text": "Your knights have a central square to go to: Nde5 or Nfe5, where no pawn of theirs hits them. Put the pieces on central squares first.",
+    "where": "ply 36"
+   },
+   "note": "Same sentence in v2. hasWhy false: either knight can take e5 (Nde5 or Nfe5), the choice is open"
+  },
+  "46": {
+   "ply": 36,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 36,
+    "computer": "tryLines(probe:frees-queen)",
+    "text": "Nfe5 clears the way for your queen on d1 to swing over to g4, toward their king.",
+    "where": "probe"
+   },
+   "note": "Built (b1 #46): the knight move frees the queen for the kingside — fact and reason in one sentence (also at walk rows 36 and 37)."
+  },
+  "47": {
+   "ply": 37,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 37,
+    "computer": "purposeIdeas",
+    "text": "Nde5 clears d3 for your bishop: Bd3 can follow, and from d3 it bears down on h7, beside their king.",
+    "where": "ply 37"
+   },
+   "note": "Same sentence in v2. Nde5 clears d3 for the bishop, which then bears on h7 beside their king"
+  },
+  "48": {
+   "ply": 39,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 39,
+    "computer": "purposeIdeas",
+    "text": "Bd3 aims your bishop at their king: it bears on the pawn on h7, the king's cover on g8.",
+    "where": "ply 39"
+   },
+   "note": "Same sentence in v2. Bd3 aims the bishop at their king through h7"
+  },
+  "49": {
+   "ply": 40,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "boardJudgements",
+    "text": "Their pieces keep stepping back: Nce7 and Be8. Now their knight on e7 and bishop on e8 stand on the back two ranks, so their position is getting more passive.",
+    "where": "ply 40"
+   },
+   "note": "Same sentence in v2. hasWhy false: their pieces keep stepping back, their position is getting more passive"
+  },
+  "50": {
+   "ply": 40,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "whyNotMove",
+    "text": "If …f6, Ng4 answers it: your knight steps from e5 to g4, and from g4 it hits their queen on h6.",
+    "where": "ply 40"
+   },
+   "note": "Same sentence in v2. …f6 is met by Ng4, the knight stepping back from e5 and hitting the h6 queen (the tempo)"
+  },
+  "51": {
+   "ply": 40,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "whyNotMove",
+    "text": "…f6 leaves their pawn on e6 with no pawn to guard it, on a file open to your rooks.",
+    "where": "ply 40"
+   },
+   "note": "Same sentence in v2. after …f6 the e6 pawn has no pawn guard, on a file open to the rooks"
+  },
+  "52": {
+   "ply": 41,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 41,
+    "computer": "lineTactics",
+    "text": "Ng4 hits their queen on h6, which is nearly trapped: only h5 and f4 are left for it.",
+    "where": "ply 41"
+   },
+   "note": "Same sentence in v2. Ng4 hits the h6 queen, nearly trapped with only h5 and f4"
+  },
+  "53": {
+   "ply": 43,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 43,
+    "computer": "moveThreat",
+    "text": "You go Rxe6, which threatens to win a queen: you play g3, they answer Nc3 and you play gxf4.",
+    "where": "ply 43"
+   },
+   "note": "Same sentence in v2. taking e6 is the collapse: Rxe6 takes the pawn and threatens to win the queen with g3 (moveJob also says it wins a pawn nothing takes back)"
+  },
+  "54": {
+   "ply": 44,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 44,
+    "computer": "whyNotMove",
+    "text": "After …f5, g3 leaves their queen on f4 with no way out.",
+    "where": "ply 44"
+   },
+   "note": "Same sentence in v2. after …f5, g3 still leaves the f4 queen with no way out: the threat stands"
+  },
+  "55": {
+   "ply": 45,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 45,
+    "computer": "computeMoveFundamentals",
+    "text": "You go g3, which hits their queen on f4, and it has no safe square to run to.",
+    "where": "ply 45"
+   },
+   "note": "Same sentence in v2. g3 hits the f4 queen and it has no safe square: the trap"
+  },
+  "56": {
+   "ply": 45,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 45,
+    "computer": "queenNet",
+    "text": "Your g-pawn hits their queen. It has no safe square left. Your rook on e6 covers e5, d6, h6, e3 and e4. Your knight on f3 covers g5 and d2. Your queen covers c1. With nine of your pieces bearing on its squares, the queen is short of air: count its squares.",
+    "where": "ply 45"
+   },
+   "note": "Built (b1 #56): queenNet names each flight square with its guard — the e6 rook covers d6 (and e5, h6, e3, e4), the f3 knight g5 and d2. True on the board (python-chess check)."
+  },
+  "57": {
+   "ply": 45,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 46,
+    "computer": "tryLines",
+    "text": "If …fxg4 gxf4 …gxf3 Qxf3, you win their queen on f4 for two knights and come out 4 pawns' worth up. …fxg4 is still about the best they have: the engine rates no other move clearly better.",
+    "where": "ply 46"
+   },
+   "note": "Built (b1 #57): the queen goes for two knights in the …fxg4 line, and it is about the best they have. Corrected rather than whole: 'has to' is not borne out in every line — after …Nc3 gxf4 …Nxd1 they get White's queen back (d18 …Nc3 +5.15)."
+  },
+  "58": {
+   "ply": 47,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 47,
+    "computer": "tryLines",
+    "text": "If Qe1, their queen on f4 gets away with …Qxf3. gxf4 takes it first.",
+    "where": "ply 47"
+   },
+   "note": "Built (b1 #58): moving the queen lets theirs escape, so take on f4 first — his reason for ignoring …Nc3."
+  },
+  "59": {
+   "ply": 46,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 47,
+    "computer": "tryLines",
+    "text": "If …Nxd1 Nge5 …Nd5 Rxd1 …b5 Re1 …Nxf4 Bxf5 …Nxe6, they win back your queen on d1, but that does not level the material: when the line settles they are still 2 pawns' worth down.",
+    "where": "ply 47"
+   },
+   "note": "Same sentence in v2. …Nc3 wins the queen back (saves something) but the line still leaves them two pawns worth down (costs a lot)"
+  },
+  "60": {
+   "ply": 49,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 49,
+    "computer": "purposeIdeas",
+    "text": "Nge5 takes your knight off g4, where it hung, and their knights on e7 and d1 still hang. They cannot save them all.",
+    "where": "ply 49"
+   },
+   "note": "Built (b1 #60): both black knights loose, move your own hanging knight and they cannot save both. True on the board."
+  },
+  "61": {
+   "ply": 48,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 49,
+    "computer": "tryLines",
+    "text": "If Rxd1, …fxg4 takes your knight on g4. Nge5 moves it away first.",
+    "where": "ply 49"
+   },
+   "note": "Built (b1 #61): taking a knight first lets them take back on g4; the engine's best moves the knight away first. His 'and hit the other' half is not spelled out, but the core reason (the recapture) is in the sentence."
+  },
+  "62": {
+   "ply": 51,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 51,
+    "computer": "tryLines",
+    "text": "If …Nd5, Bc4 pins their knight on d5 to their king.",
+    "where": "ply 51"
+   },
+   "note": "Same sentence in v2. if …Nd5, Bc4 pins it to the king"
+  },
+  "63": {
+   "ply": 53,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 53,
+    "computer": "kingSiege",
+    "text": "Ng5 brings your knight to their king too. The queens are off, but four of your pieces are at their king or a move from it, against two at yours: the king is still the target, even in an ending.",
+    "where": "ply 53"
+   },
+   "note": "Built (b1 #63): Ng5 joins the attack, with the reason (many pieces near their king) and 'even in an ending'."
+  },
+  "64": {
+   "ply": 53,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 53,
+    "computer": "tryLines",
+    "text": "If Ng5 …Rxd4, Ne6 hits their units on c7 and g7 at once.",
+    "where": "ply 53"
+   },
+   "note": "Same sentence in v2. the knight heads for e6 and from there hits g7 (and c7)"
+  },
+  "65": {
+   "ply": 55,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 55,
+    "computer": "computeMoveFundamentals",
+    "text": "You go Bc4, which lines up on their king on g8 through d5: when that piece moves, the king is hit.",
+    "where": "ply 55"
+   },
+   "note": "Same sentence in v2. Bc4 lines up on the g8 king through the d5 knight: the pin"
+  },
+  "66": {
+   "ply": 57,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 57,
+    "computer": "buildDeliberation",
+    "text": "After Rd7, they play Rxd7 and, two moves later, you play Bxd5 — you win a knight, and the bishop on d5 hits their rook on a8.",
+    "where": "ply 57"
+   },
+   "note": "the sequence (they take on d7, then Bxd5 wins a knight) is computed, but not that Bxd5 then also hits the a8 rook; buildDeliberation should carry the last move job from the line (Bxd5 hits a8), which buildReviewMoveTeachingFact only says a move later"
+  },
+  "67": {
+   "ply": 59,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 59,
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "You go Bxd5, which trains on their rook on a8, worth more than the bishop, so it has to move or be guarded.",
+    "where": "ply 59"
+   },
+   "note": "Same sentence in v2. Bxd5 trains on the a8 rook, so it must move or be guarded (and wins the knight)"
+  },
+  "68": {
+   "ply": 61,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 61,
+    "computer": "alsoGood",
+    "text": "Nxd7 or Bxa8 — both keep the win, so take your pick.",
+    "where": "ply 61"
+   },
+   "note": "Same sentence in v2. hasWhy false: either capture (Nxd7 or Bxa8) keeps the win. Note: the same row computes a pictureVerdict saying Nxd7 achieves nothing and gives back part of the edge; it is A (all) only and contradicts the engine (+6.57), the decider must keep it out"
+  },
+  "69": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — remark (popularity of a line; no board reason)"
+  },
+  "70": {
+   "ply": 21,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 21,
+    "computer": "evalWords",
+    "text": "Ne2 retreats your knight, and that is fine: backwards moves can be the best ones.",
+    "where": "ply 21"
+   },
+   "note": "Same sentence in v2. His point that a retreat can be a good move (do not judge by direction) is this sentence on the Ne2 board; d18 has Ne2 about level with the best moves."
+  },
+  "71": {
+   "ply": 43,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 43,
+    "computer": "tryLines",
+    "text": "…Bf7 hits your rook on e6, and it clears the way for their rook on d8.",
+    "where": "ply 43"
+   },
+   "note": "Same sentence in v2. …Bf7 hits the e6 rook (the reply he expected); it runs into g3 trapping the queen, also said"
+  },
+  "72": {
+   "ply": 22,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 23,
+    "computer": "tryLines(probe:verdict)",
+    "text": "Bb3 is playable, a little below b3, and the game stays about level.",
+    "where": "probe"
+   },
+   "note": "Same sentence in v2. checkerFlag: after Bb3 …Na5 the …Qxb2 worry does not hold (Ba2 …Qxb2 Bd2 is +1.78 for White at d18). His conclusion that b3 is the better move is true and is what the probe verdict says; the probe also says the half that is true: 'If Bb3, …Na5 hits your bishop on b3.' The Bb3 probe's plan still lists …Qxb2 as part of Black's best line without saying it does not hurt — a true 'and …Qxb2 does not hurt: Bd2 hits the queen' would complete it (tryLines probe / whyNotMove)."
+  },
+  "73": {
+   "ply": 11,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 11,
+    "computer": "habitMoments",
+    "text": "Your h3 is a plain move, but an unpleasant one to face: it stops …Bg4, which would pin your knight on f3 against your queen. The engine prefers d5, by about half a pawn.",
+    "where": "ply 11"
+   },
+   "note": "Built (b1 #73): his practical reason (plain but annoying, kills their main idea) plus the engine's preference, which d18 confirms (d5 +0.84 vs h3 +0.42)."
+  },
+  "74": {
+   "ply": 46,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 47,
+    "computer": "habitMoments",
+    "text": "Their knight on c3 hits your queen on d1. The first question is whether to react at all: the engine's best, gxf4, leaves it there. Ask what their threat costs them: the engine's line from gxf4 nets you a knight.",
+    "where": "ply 47"
+   },
+   "note": "Built (b1 #74): don't panic at the surprising …Nc3, ask what it costs them. True: d18 line gxf4 …Nxd1 Nge5 …Nd5 Rxd1 nets a knight."
+  },
+  "75": {
+   "ply": 48,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 49,
+    "computer": "habitMoments",
+    "text": "More than one move keeps an edge here, so look for the one that wins the most: Nge5 gains clearly more than Rxd1.",
+    "where": "ply 49"
+   },
+   "note": "Built (b1 #75): once winning, pick the line that wins the most (d18 Nge5 +5.14 vs Rxd1 +4.22)."
+  },
+  "76": {
+   "ply": 54,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 45,
+    "computer": "habitMoments",
+    "text": "g3 follows from Rxe6: Rxe6 took d6 away from their queen on f4, and g3 now hits it with no safe square left. Good moves follow one logic — none of them should look like a mystery.",
+    "where": "ply 45"
+   },
+   "note": "Same sentence in v2. the principle is computed in our words on the g3 board (good moves follow one logic, none a mystery); not on his board 54, so it fires earlier in the game than he says it"
+  },
+  "77": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: clock (time-use advice)"
+  },
+  "78": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — remark (history of the line, no board reason)"
+  },
+  "79": {
+   "ply": 20,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 19,
+    "computer": "habitMoments",
+    "text": "With development done, look back at the opening: h3 took …Bg4 away, and a4 takes …b5 away now. Quiet moves that take their ideas away are a plan too. Next, your pawn on d4 wants a pawn guard: once your knight on c3 moves, c3 secures it.",
+    "where": "ply 19"
+   },
+   "note": "Built in round 2: the recap now carries all three parts — development done, h3/a4 taking their ideas away, and c3 to secure d4 once the c3 knight moves. Checked on the board after a4: d4 is hit by Nc6 and Qd6 with no pawn guard."
+  },
+  "80": {
+   "ply": 26,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 27,
+    "computer": "computeMoveFundamentals",
+    "text": "You play Re1 — it lines up on their queen on e7 through e2 and e6: when those pieces move, the queen is hit.",
+    "where": "ply 27"
+   },
+   "note": "Unchanged (builder BLOCKED: a recap of later moves is review-only). Re1's x-ray is said with its why; the knights-to-central-squares half sits in separate sentences; no single middlegame recap joins them."
+  },
+  "81": {
+   "ply": 10,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 10,
+    "computer": "habitMoments",
+    "text": "Nc6 goes after your pawn on d4. Ask what they want next and how the rest of their pieces will develop. The engine's line has them follow with Nb4. Their bishop on c8 and bishop on f8 still have to come out, so ask where they go too.",
+    "where": "ply 10"
+   },
+   "note": "Same sentence in v2. the habit: ask what they want next and how their pieces will develop, said on the …Nc6 board"
+  },
+  "82": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "tryLines(probe:trades-poor)",
+    "text": "Nxd7 trades your knight for their bishop on d7, a piece with only c8 and e8 to go to: it rids them of a piece doing little.",
+    "where": "probe"
+   },
+   "note": "Built (b2 #82): the trade rids them of their bad bishop — his reason. Corrected, not whole: his 'your knight is the good piece' half is not borne out (the c5 knight is hit by …b6 and must move anyway); the bishop's poverty is the board fact."
+  },
+  "83": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 35,
+    "computer": "tryLines(probe:rooks-double)",
+    "text": "If Nxd7 …Rxd7, their other rook can join on d8: two rooks on the half-open d-file.",
+    "where": "probe"
+   },
+   "note": "Built (b2 #83): the recapture brings their rooks onto the d-file — his reason."
+  },
+  "84": {
+   "ply": 35,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "lineTactics",
+    "text": "Nd3 walks into …Nc3, which hits your queen on d1, which is nearly trapped: only d2 and c1 are left for it.",
+    "where": "ply 35"
+   },
+   "note": "Same sentence in v2. checkerFlag: Nd3 is not fine — d18 answers it with …Nc3 (-0.40), and Nxa6 was best. His true half (the knight heads for e5) is also computed: ply 35 planIdeas 'Your knight has a central square to go to: Nde5, where no pawn of theirs hits it.' The coach says the engine-true version: Nd3 runs into …Nc3."
+  },
+  "85": {
+   "ply": 36,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 37,
+    "computer": "tryLines(probe:verdict)",
+    "text": "Nfe5 is one of the engine's top moves here, with Nde5 just as good, and you stay a little better.",
+    "where": "probe"
+   },
+   "note": "Same sentence in v2. checkerFlag: the …b5 worry was unfounded — after Nfe5 …b5, Bxd5 is +3.57 (d18). Our sentence says the true version: Nfe5 was as good as the move played. Better still would be the concrete refutation 'If …b5, Bxd5 …' on the Nfe5 probe (tryLines probe of the try's reply); not computed."
+  },
+  "86": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "tryLines(probe:safe-grab)",
+    "text": "Nxa6 is a safe grab: nothing in the line wins the pawn on a6 back. In the middlegame one pawn counts for little: after it the engine has you only a little better.",
+    "where": "probe"
+   },
+   "note": "v2 extends the first-run sentence. His implied point (Black guards c7 and the knight is stuck) is not borne out: Nxa6 is d18's best (+0.85) and after …Bc8 the knight gets out with Bxd5 exd5 Nxc7. Our true sentence: the grab is safe."
+  },
+  "87": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "habitMoments",
+    "text": "Nd3 is the autopilot move: Nxa6 was about two pawns better. Unless time is short, always look for the strongest move.",
+    "where": "ply 35"
+   },
+   "note": "Same sentence in v2. On this board his practical advice is refuted by the engine: Nxa6 is the best move and a safe grab (d18 +0.85 against Nd3 then …Nc3 at -0.40), so it was not a messy pawn grab. Our true sentence says the stronger move and keeps the clock caveat. His general principle (do not take complications for one pawn in blitz) is not said as a principle anywhere; ply 47 habitMoments has the converse ('…not for a single pawn')."
+  },
+  "88": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 34,
+    "computer": "tryLines",
+    "text": "Nxa6 is a safe grab: nothing in the line wins the pawn on a6 back. In the middlegame one pawn counts for little: after it the engine has you only a little better.",
+    "where": "ply 34"
+   },
+   "note": "Built (b2 #88): one pawn counts for little in the middlegame, on the Nxa6 decision (d18 +0.85)."
+  },
+  "89": {
+   "ply": 40,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 40,
+    "computer": "evalWords",
+    "text": "…f6 is the turning point: before it the game was level; after it they are clearly worse. It gives up about a pawn.",
+    "where": "ply 40"
+   },
+   "note": "Same sentence in v2. checkerFlag: …f6 was not decisive — it cost about 0.8 (+0.42 to +1.23, d18); the move that lost was …Qf4 (ply 42 evalWords '…Qf4 is a real mistake. It gives up about a pawn and a half.'). Our sentence gives the true size of …f6 on the same move."
+  },
+  "90": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — remark (study advice, his own history)"
+  },
+  "91": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "92": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "93": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "94": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "95": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "96": {
+   "ply": 40,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "whyNotMove",
+    "text": "…f6 leaves their pawn on e6 with no pawn to guard it, on a file open to your rooks.",
+    "where": "ply 40"
+   },
+   "note": "Same sentence in v2. His caution about weakening a central pawn is said on this board with its reason: …f6 leaves e6 unguarded by a pawn on a file your rooks use (said)."
+  },
+  "97": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — what-if about a different position (Black playing …f6 at another moment; his words do not fix the board)"
+  },
+  "98": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — what-if about a different position (Black playing …f6 at another moment; his words do not fix the board)"
+  },
+  "99": {
+   "ply": 45,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 45,
+    "computer": "habitMoments",
+    "text": "Count the queen's squares: your pawn on g3 chases their queen on f4, and it has no safe square at all. Queens in the centre are easier to trap than people expect.",
+    "where": "ply 45"
+   },
+   "note": "Same sentence in v2. Queen trapped in the centre in the middlegame, with the why (no safe square), said on g3."
+  },
+  "100": {
+   "ply": 45,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 45,
+    "computer": "queenNet",
+    "text": "Your g-pawn hits their queen. It has no safe square left. Your rook on e6 covers e5, d6, h6, e3 and e4. Your knight on f3 covers g5 and d2. Your queen covers c1. With nine of your pieces bearing on its squares, the queen is short of air: count its squares.",
+    "where": "ply 45"
+   },
+   "note": "Built (b1 #100): the crowd of pieces bearing on the queen's squares is named as the sign to count them."
+  },
+  "101": {
+   "ply": 42,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 42,
+    "computer": "tryLines(probe:verdict)",
+    "text": "Re4 is a real mistake: the engine prefers Rxe6. The answer is …Qd6, and the engine rates Re4 about two pawns worse. After it, the game is about level.",
+    "where": "probe"
+   },
+   "note": "v2 extends the first-run verdict with the standing. Re4 does not trap the queen: …Qd6 is the answer (Rxe6 is the move that takes d6). Standing true: d18 after Re4 …Qd6 -0.28."
+  },
+  "102": {
+   "ply": 49,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 47,
+    "computer": "habitMoments",
+    "text": "gxf4 cashes in: by the end of the line you are a knight up. Turning pressure into material is worth it when it wins this much — not for a single pawn.",
+    "where": "ply 47"
+   },
+   "note": "Same sentence in v2. After …Nc3 the line ends a whole knight up for White: said on the gxf4 board (ply 47), two plies before the board he names."
+  },
+  "103": {
+   "ply": 43,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 44,
+    "computer": "tryLines(probe:verdict)",
+    "text": "…c5 is a real mistake: the engine prefers …Nc3. The answer is c4, and the engine rates …c5 about a pawn and a half worse. After it, you are winning.",
+    "where": "probe"
+   },
+   "note": "v2 extends the first-run verdict. …c5/…c6 do give the queen room but White stays winning (+4.12/+4.69, d18); Black's best was …Nc3. Our sentence says …c5 is still a mistake and you are winning."
+  },
+  "104": {
+   "ply": 43,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 44,
+    "computer": "tryLines(probe:verdict)",
+    "text": "…c5 is a real mistake: the engine prefers …Nc3. The answer is c4, and the engine rates …c5 about a pawn and a half worse. After it, you are winning.",
+    "where": "probe"
+   },
+   "note": "Built (b1 #104): the verdict now says the answer c4 and the standing after it (you are winning = Black still miserable; d18 +4.12). The knight hit by c4 is said beside it (break-reply: 'c4 strikes in the centre and hits their knight on d5')."
+  },
+  "105": {
+   "ply": 2,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 2,
+    "computer": "habitMoments",
+    "text": "g6 is a hypermodern start: let them build the centre with their pawn on e4, then strike at it from a distance — your bishop from g7, and a pawn break later.",
+    "where": "ply 2"
+   },
+   "note": "new in v2 (builder #167): on the …g6 board, hands them the centre and strikes at it with the g7 bishop and a pawn break later; pawnCentre on ply 3 adds the pieces and pawns that hit the centre"
+  },
+  "106": {
+   "ply": 8,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 8,
+    "computer": "boardPlanFacts",
+    "text": "The plan: bring your other knight and your light-squared bishop into the game, since development comes first.",
+    "where": "ply 8"
+   },
+   "note": "unchanged from run 1: finish developing (b8 knight, c8 bishop), development comes first"
+  },
+  "107": {
+   "ply": 12,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 12,
+    "computer": "tryLines",
+    "text": "If Nxe4, …d5 hits their units on c4 and e4 at once. That is the fork trick to look for: when one push of your pawn would hit both their bishop on c4 and the e4 square, a capture on e4 can be met by that fork.",
+    "where": "ply 12"
+   },
+   "note": "run-1 sentence now extended in v2 (the bare form is gone): …Nxe4 Nxe4 …d5 forks c4 and e4 and wins the piece back"
+  },
+  "108": {
+   "ply": 13,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 13,
+    "computer": "evalWords",
+    "text": "They play Bxf7+, you answer Rxf7 and they play Nxe4: the material is level, and the trades leave more than the count shows: you get the bishop pair and your rook on f7 gets the half-open f-file.",
+    "where": "ply 13"
+   },
+   "note": "unchanged from run 1"
+  },
+  "109": {
+   "ply": 13,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 13,
+    "computer": "moveAspects",
+    "text": "They play Bxf7+ — it prises open your king's cover.",
+    "where": "ply 13"
+   },
+   "note": "unchanged from run 1"
+  },
+  "110": {
+   "ply": 15,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 16,
+    "computer": "moveStops",
+    "text": "You play h6 — it stops Neg5, which would hit your rook on f7 and eye e6, a hole no pawn of yours can cover.",
+    "where": "ply 16"
+   },
+   "note": "built in v2: the knight's jump to g5 and on into the e6 hole now in one sentence; e6 is a hole on that board (d-pawn on d6, f-pawn gone)"
+  },
+  "111": {
+   "ply": 16,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 16,
+    "computer": "planIdeas",
+    "text": "…h6 takes g5 from their knight: a fair plan, worth the small loosening in front of your king on g8. The engine prefers …d5, a little better.",
+    "where": "ply 16"
+   },
+   "note": "built in v2: the trade-off in one sentence, stopping Ng5 is worth the small loosening of the king"
+  },
+  "112": {
+   "ply": 18,
+   "game": 1,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 18,
+    "computer": "computeMoveFundamentals",
+    "text": "Your d5 kicks their knight off e4, gaining time, and from d5 the pawn keeps it from coming back to e4.",
+    "where": "ply 18"
+   },
+   "note": "'For good' overstates it (c3-c4 can still challenge d5, builder's read); our sentence now says the true version: the kick gains time and the d5 pawn keeps the knight off e4 while it stands."
+  },
+  "113": {
+   "ply": 18,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 18,
+    "computer": "whyNotMove",
+    "text": "…d5 gives up the e5 square for good: no pawn of yours can cover it again, and their knight on f3 can get there. Your bishop on g7 still covers e5, though, and your pawn on e7 can still step up to e5 later to fill it.",
+    "where": "ply 18"
+   },
+   "note": "Built: the e5 hole is said together with his reassurance — the g7 bishop still covers e5 and …e5 can come later to fill it. True on the board (f6 empty, e6 empty, no black f-pawn)."
+  },
+  "114": {
+   "ply": 19,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "tryLines",
+    "text": "…b6 helps them: it drives their knight to d3, where it eyes e5, a hole no pawn can cover.",
+    "where": "probe"
+   },
+   "note": "run-1 sentence reworded in v2: now says outright that …b6 helps them, sending the knight to d3 to eye the e5 hole"
+  },
+  "115": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "breakPrep",
+    "text": "This gets the …e5 break ready. Now your knight guards e5, the square the break needs. Next, …Qd6 adds your queen as one more guard on e5.",
+    "where": "ply 20"
+   },
+   "note": "built in v2: the whole plan, …Nc6 then …Qd6, two guards on e5, in one sentence"
+  },
+  "116": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — remark (repertoire advice for his viewers)"
+  },
+  "117": {
+   "ply": 26,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 26,
+    "computer": "computeMoveFundamentals",
+    "text": "Your b6 kicks their knight off c5, gaining time, and its retreat to d3 is blocked by their own queen.",
+    "where": "ply 26"
+   },
+   "note": "built in v2: the kick and why it works now (d3 taken by their own queen on d3)"
+  },
+  "118": {
+   "ply": 25,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 25,
+    "computer": "situationLesson",
+    "text": "Bring the idle pieces into the game: your bishop on c8 and rook on a8 have not left their starting squares.",
+    "where": "ply 25"
+   },
+   "note": "unchanged from run 1"
+  },
+  "119": {
+   "ply": 28,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 29,
+    "computer": "whyNotMove",
+    "text": "Qd2 hits your rook on f4, but it is guarded: the queen on d6 covers it. Your rook can also step to e4 and stay just as far up the board.",
+    "where": "ply 29"
+   },
+   "note": "built in v2: the advanced rook is guarded and has e4 (safe there: d5 pawn and Bf5 guard it, nothing of theirs hits e4)"
+  },
+  "120": {
+   "ply": 30,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 30,
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "You play a5 — it prepares a4, which would kick their knight.",
+    "where": "ply 30"
+   },
+   "note": "unchanged from run 1"
+  },
+  "121": {
+   "ply": 30,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 30,
+    "computer": "tryLines",
+    "text": "a4 takes the last pawn guard off their knight on b3, and no pawn of theirs can ever cover b3 again: a weakness for good.",
+    "where": "probe"
+   },
+   "note": "built in v2: the try probe now names how a4 weakens their own queenside (b3 loses its last pawn guard for good); true: after a4 only the a-pawn could cover b3, c-pawn is on c3"
+  },
+  "122": {
+   "ply": 30,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 30,
+    "computer": "planIdeas",
+    "text": "Your rook on a8 has a road into the game: after …a4 it comes to a5 and swings to b5, where it hits their knight on b3.",
+    "where": "ply 30"
+   },
+   "note": "built in v2 (rookRoad): the a-pawn push against the b3 knight and the rook swing via a5 to b5 in one sentence; the …a3 step is not named, the plan's core is"
+  },
+  "123": {
+   "ply": 31,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 32,
+    "computer": "habitMoments",
+    "text": "Eleven captures are on the board for the two sides: go through each one for its tactics before you choose. Nxe5 is one that works.",
+    "where": "ply 32"
+   },
+   "note": "Built: the captures habit now fires on the …Nxe5 board. Checked: 7 Black captures + 4 White captures = eleven; …Nxe5 is the engine's best."
+  },
+  "124": {
+   "ply": 32,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 32,
+    "computer": "whyNotMove",
+    "text": "Qxf4 runs into …Nd3+, a check that also hits their queen on f4, which nothing guards. The engine prefers dxe5.",
+    "where": "ply 32"
+   },
+   "note": "unchanged from run 1"
+  },
+  "125": {
+   "ply": 31,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 32,
+    "computer": "habitMoments",
+    "text": "Nxe5 seems to drop your rook on f4 to Qxf4, yet Qxf4 runs into Nd3+. Look twice at a move that seems impossible: the plain capture is often the trap.",
+    "where": "ply 32"
+   },
+   "note": "built in v2 (looks-impossible): the habit of looking at the move that seems impossible, on …Nxe5 (true: Nd3+ hits Kc1 and the queen on f4). Wording: SAN lacks the … marks for Black's moves"
+  },
+  "126": {
+   "ply": 34,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 34,
+    "computer": "threatPurpose",
+    "text": "Your Bxe5 looks aimed at their pawn on e5, but its real point is trading queens into an ending you win.",
+    "where": "ply 34"
+   },
+   "note": "unchanged from run 1 (the side branch, another pawn if they avoid the trade, still not said)"
+  },
+  "127": {
+   "ply": 38,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 38,
+    "computer": "alsoGood",
+    "text": "…Bf6 and …Bd6 both hold here, and what separates them is that your bishop does more on f6, with 7 squares from there against 4 on d6, and from f6 it stands on the long diagonal, aimed at their pawn on c3.",
+    "where": "ply 38"
+   },
+   "note": "built in v2: the long diagonal and its target c3 now named; the contradicting granite sentence no longer fires on this board (F11)"
+  },
+  "128": {
+   "ply": 37,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 37,
+    "computer": "knownAttack",
+    "text": "This is a known attacking structure: kings on opposite wings, and their pawn on c3 is a hook. Your pawn from b6 reaches b4, and since your own king is on the other wing, the pawn storm simply works here.",
+    "where": "ply 37"
+   },
+   "note": "unchanged from run 1"
+  },
+  "129": {
+   "ply": 40,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "habitMoments",
+    "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+    "where": "ply 40"
+   },
+   "note": "Same sentence as run 2, now extended; …c5 takes d4 from the b3 knight before the queenside play."
+  },
+  "130": {
+   "ply": 40,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "habitMoments",
+    "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+    "where": "ply 40"
+   },
+   "note": "Same as run 2 (extended form): a quiet move that takes away their answer keeps the plan running."
+  },
+  "131": {
+   "ply": 40,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "habitMoments",
+    "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+    "where": "ply 40"
+   },
+   "note": "Same as run 2 (extended form): the square is taken in advance."
+  },
+  "132": {
+   "ply": 44,
+   "game": 1,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 44,
+    "computer": "whyNotMove",
+    "text": "b3 leaves their pawn on c3 with no pawn to guard it. The engine still rates it best, a little ahead of g4.",
+    "where": "ply 44"
+   },
+   "note": "unchanged from run 1"
+  },
+  "133": {
+   "ply": 47,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 47,
+    "computer": "habitMoments",
+    "text": "Kxb2 meets the check, but your bishop on f5 is still hit by their pawn on g4. It has only one safe square, c8. Once the checks stop, look back at what was hanging before them: save it first.",
+    "where": "ply 47"
+   },
+   "note": "built in v2: both facts, attacked and few squares (only c8 safe: e6 to Re1, d7/d3 to Rd5, c2/b1 to the king, e4 to f3) "
+  },
+  "134": {
+   "ply": 48,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 48,
+    "computer": "lineTactics",
+    "text": "Nb3 walks into a pin: your rook on b4 pins their knight on b3 to their king on b2.",
+    "where": "ply 48"
+   },
+   "note": "unchanged from run 1"
+  },
+  "135": {
+   "ply": 50,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 50,
+    "computer": "tryLines",
+    "text": "After gxf5 …cxb3 a3 …Rh4 fxg6 …Rxh3, every capture has been answered, and you are still 3 pawns' worth up, exactly as before. gxf5 wins nothing back. And …cxb3 opens the c-file onto their pawn on c3.",
+    "where": "ply 50"
+   },
+   "note": "built in v2: the trade costs nothing and opens the c-file onto c3, in one sentence"
+  },
+  "136": {
+   "ply": 54,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 55,
+    "computer": "moveJob",
+    "text": "They play Re3 — it adds a second guard to their pawn on c3, which your rook on c8 attacks, so their rook is tied to it: if it leaves, the pawn falls.",
+    "where": "ply 55"
+   },
+   "note": "built in v2: the tie-down, …Rc8 ties their rook to the passive defence of c3 (true: c3 is hit by Rc8 and Bf6, guarded by Kb2 and Re3); the 'then collect pawns' half is carried by boardPlanFacts' targets two boards later"
+  },
+  "137": {
+   "ply": 54,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 54,
+    "computer": "habitMoments",
+    "text": "This ending is won, so name your priorities and chart their order before you play: activate your king and rooks first, then go after their pawns. With the plan set in advance you can play quickly, trusting judgement over calculation.",
+    "where": "ply 54"
+   },
+   "note": "unchanged from run 1"
+  },
+  "138": {
+   "ply": 57,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 57,
+    "computer": "boardPlanFacts",
+    "text": "The plan from here is to win their weak pawn on f5. Their pawn on h3 is a second target: nothing of theirs guards it. Here's how: stack your rooks on its file. Count it: nothing of theirs guards it — the first attacker you bring wins it.",
+    "where": "ply 57"
+   },
+   "note": "built in v2: both targets, f5 and h3, on this board (true: the f3 pawn cuts the Re3 off from h3)"
+  },
+  "139": {
+   "ply": 62,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 62,
+    "computer": "boardPlanFacts",
+    "text": "Your passed pawn on h5 is the trump here — push it and make them deal with the promotion.",
+    "where": "ply 62"
+   },
+   "note": "unchanged from run 1"
+  },
+  "140": {
+   "ply": 62,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 62,
+    "computer": "habitMoments",
+    "text": "h5 sets your passed pawn running: four steps to h1, plus one more to clear your own rook on h3 out of its road, and their king on b2 is six moves from h1, too far to catch it. Count the king's moves before you react to their threats.",
+    "where": "ply 62"
+   },
+   "note": "Built (pawn-runs): on the …h5 board the race is counted — four steps plus clearing the h3 rook against the king six moves from h1 — and closed on counting before reacting to their threats. True: pawn on h5 needs h4-h3-h2-h1, Kb2 is six files from h1."
+  },
+  "141": {
+   "ply": 68,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 68,
+    "computer": "habitMoments",
+    "text": "Before reacting, ask whether it is really a threat: their rook on a6 eyes your bishop on f6, yet taking it wins them nothing. Your pawn on e7 is safe too: their rook on e3 hits it, but your bishop on f6 guards it. Still check what they can hit next: Ra8 or Rc6 would hit your rook on c8, Ra1 or Re1 your rook on h1, and each time your piece simply takes the one that hits it.",
+    "where": "ply 68"
+   },
+   "note": "Built: the not-a-threat habit now also checks what they can hit next, including the h1 rook (Ra1/Re1), and finds each hitter simply taken. His point is a habit (stay careful, check the rook), and the sentence does exactly that check. Verified with python-chess after …h3: Ra8/Rc6/Ra1/Re1 are each met by a rook capture."
+  },
+  "142": {
+   "ply": 72,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 72,
+    "computer": "lineTactics",
+    "text": "…Rxc3+ starts the trades that draw their king to c3: after Kxc3, …Rc1+ comes with check, and that gains the move for …h1=Q.",
+    "where": "ply 72"
+   },
+   "note": "built in v2: the decoy, the trades draw the king to c3 so …Rc1+ comes with check and gains the move for promotion"
+  },
+  "143": {
+   "ply": 78,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 79,
+    "computer": "allowedClause",
+    "text": "Their b5 walks into mate: you play Qe1+ and, three moves later, you play Rc5#, with your queen and rook taking turns to check: the ladder mate, each check taking another line from the king.",
+    "where": "ply 79"
+   },
+   "note": "built in v2: promote, check and finish with the queen-and-rook ladder mate (d18 line Qe1+ Kd3 Rc3+ Kd4 Qe3+ Kd5 Rc5#, alternating checks)"
+  },
+  "144": {
+   "ply": 12,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 12,
+    "computer": "evalWords",
+    "text": "…Nxe4 takes their pawn on e4 and breaks up their two-pawn centre, and it costs nothing.",
+    "where": "ply 12"
+   },
+   "note": "built in v2: the point of …Nxe4, it breaks up their centre at no cost (the Bc4/Nc3 fork geometry is the tryLines fork-trick sentence on the same board)"
+  },
+  "145": {
+   "ply": 10,
+   "game": 1,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 10,
+    "computer": "tryLines",
+    "text": "…Nxe4 is a real mistake: the engine prefers …c5. The answer is Bxe4, and the engine rates …Nxe4 far worse. After it, they are winning.",
+    "where": "probe"
+   },
+   "note": "run-1 sentence now extended in v2 with the verdict: against Bd3 the trick fails (d18 +4.11), …c5 is the engine's move; his …Nd7-…Nc5 plan is not said"
+  },
+  "146": {
+   "ply": 15,
+   "game": 1,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 15,
+    "computer": "tryLines",
+    "text": "…d5 is one of the engine's top moves here, with …h6 just as good, and the game stays about level.",
+    "where": "probe"
+   },
+   "note": "unchanged from run 1"
+  },
+  "147": {
+   "ply": 16,
+   "game": 1,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 16,
+    "computer": "planIdeas",
+    "text": "…h6 takes g5 from their knight: a fair plan, worth the small loosening in front of your king on g8. The engine prefers …d5, a little better.",
+    "where": "ply 16"
+   },
+   "note": "Unchanged (builder BLOCKED: practical-move read lacks a developing move in MultiPV 5). …h6 as a fair prophylactic plan with …d5 slightly better is said, not that a strong player could simply develop here."
+  },
+  "148": {
+   "ply": 18,
+   "game": 1,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 18,
+    "computer": "computeMoveFundamentals",
+    "text": "Your d5 kicks their knight off e4, gaining time, and from d5 the pawn keeps it from coming back to e4.",
+    "where": "ply 18"
+   },
+   "note": "Still short (builder BLOCKED): the kick is said, not that the knight lands on a worse square. The engine keeps Ng3 and Nc5 level and habitMoments on this board says Nc5 holds as well, so his 'worse square' is unproven rather than wrong; left no-why, not corrected."
+  },
+  "149": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 20,
+    "computer": "tryLines",
+    "text": "…g5 is one of the engine's top moves here, with …Qf8 just as good, and they stay a little better.",
+    "where": "probe"
+   },
+   "note": "unchanged from run 1"
+  },
+  "150": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 16,
+    "computer": "moveStops",
+    "text": "You played h6 — it takes g5 from their knight on f3, where it would hit your rook on f7.",
+    "where": "ply 16"
+   },
+   "note": "unchanged from run 1"
+  },
+  "151": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "moveStops",
+    "text": "You go Qd6, which takes f4 from their bishop on c1: Bf4 would now lose material to your rook on f7 and your queen on d6.",
+    "where": "line board r1bq2k1/ppp1prb1/2n3pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R b KQ - 3 11 Qd6"
+   },
+   "note": "built in v2: …Qd6 stops Bf4, which would now lose material (d18 after Bf4 …Rxf4 Nxf4 …Qxf4: -2.85); the e5 cover is the sister moveStops sentence on the same board ('takes e5 from their knight')"
+  },
+  "152": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "moveJob",
+    "text": "You go Qd6, which prepares e5: after it, your pawn can come to e5 and hold there, filling the hole on e5 that no pawn of yours could cover.",
+    "where": "line board r1bq2k1/ppp1prb1/2n3pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R b KQ - 3 11 Qd6"
+   },
+   "note": "built in v2: …Qd6 prepares …e5, which fills the hole …d5 left"
+  },
+  "153": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 23,
+    "computer": "moveOrder",
+    "text": "…b6 first — …Qd6 straight away would run into Qe3, and the engine rates it about half a pawn worse. Both moves belong in the plan; the order is what decides.",
+    "where": "ply 23"
+   },
+   "note": "Built (moveOrder now carries the principle): on the board after Qd3 the …Qd6 idea is right but its timing loses about half a pawn to Qe3 — 'both moves belong in the plan; the order is what decides'. Two boards after his (ply 20 line 2) but the same …Qd6 timing idea. Checked d18: …b6 +5.59 vs …Qd6 +5.29 for Black (about 0.3)."
+  },
+  "154": {
+   "ply": 32,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 32,
+    "computer": "lineTactics",
+    "text": "If Qxf4, …Nd3+ is a discovered attack: it gives check and uncovers your queen on d6 onto their queen on f4, so the queen on f4 falls.",
+    "where": "ply 32"
+   },
+   "note": "built in v2: the motif is now named, a discovered attack (Nd3+ uncovers d6 onto f4)"
+  },
+  "155": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "tryLines",
+    "text": "If Bf4 …Rxf4 Nxf4 …Qxf4, you come out a pawn up. That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so you stand better than a point says. Trade down to an ending, though, and the rook often catches up, picking off pawns.",
+    "where": "probe"
+   },
+   "note": "Same as run 2 (extended form)."
+  },
+  "156": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "tryLines",
+    "text": "If Bf4 …Rxf4 Nxf4 …Qxf4, you come out a pawn up. That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so you stand better than a point says. Trade down to an ending, though, and the rook often catches up, picking off pawns.",
+    "where": "probe"
+   },
+   "note": "Built: the Bf4 line's sentence now carries the ending half — traded down, the rook often catches up, picking off pawns."
+  },
+  "157": {
+   "ply": 40,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "habitMoments",
+    "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+    "where": "ply 40"
+   },
+   "note": "Built: the habit is now said with the prophylaxis act — before each move, ask where their pieces want to go next."
+  },
+  "158": {
+   "ply": 38,
+   "game": 1,
+   "verdict": "missing",
+   "note": "Still missing (builder BLOCKED: no bishop trade on offer on the …Bf6 board). Nearest: 'Your bishop on f6 is uncontested…sweeps seven squares' (quality, but no compare-before-trading)."
+  },
+  "159": {
+   "ply": 38,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 72,
+    "computer": "gameArcSteps",
+    "text": "…Rxc3+ works because of your bishop on f6: it has stood there since …Bf6, seventeen moves ago, and it covers c3.",
+    "where": "ply 72"
+   },
+   "note": "built in v2: the game-arc link, the bishop kept on f6 since ply 38 is what makes …Rxc3+ work and wins the game"
+  },
+  "160": {
+   "ply": 72,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 72,
+    "computer": "lineTactics",
+    "text": "…Rxc3+ works because the bishop on f6 guards c3: their king cannot take back on c3.",
+    "where": "ply 72"
+   },
+   "note": "unchanged from run 1"
+  },
+  "161": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "tryLines",
+    "text": "Nxa6 is a safe grab: nothing in the line wins the pawn on a6 back. In the middlegame one pawn counts for little: after it the engine has you only a little better.",
+    "where": "ply 35"
+   },
+   "note": "v2 extends the first-run sentence. The knight is not stuck: Nxa6 is d18's best (+0.85), and after …Bc8 it escapes with Bxd5 exd5 Nxc7. Our true sentence: the grab is safe."
+  },
+  "162": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "inBetweenMove",
+    "text": "Your knight on c5 is attacked, but instead of simply retreating it takes a pawn first: Nxa6. A piece that has to go spends itself on the way, and the engine rates that a little above any retreat.",
+    "where": "ply 35"
+   },
+   "note": "Same sentence in v2. His practical judgement (Nxa6 not worth the complications in blitz) is refuted on this board: Nxa6 is the engine's best and safe (d18 +0.85). Our true sentence says why Nxa6 is the right way to move the attacked knight. His blitz caution is not said as such."
+  },
+  "163": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "164": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — off-board: other game (his 2015 game against Jakovenko, a position not from this game; David 2026-12-07: example games from another board are cut)"
+  },
+  "165": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — what-if about a different position (Black playing …f6 at another moment; his words do not fix the board)"
+  },
+  "166": {
+   "ply": 45,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 45,
+    "computer": "queenNet",
+    "text": "Your g-pawn hits their queen. It has no safe square left. Your rook on e6 covers e5, d6, h6, e3 and e4. Your knight on f3 covers g5 and d2. Your queen covers c1. With nine of your pieces bearing on its squares, the queen is short of air: count its squares.",
+    "where": "ply 45"
+   },
+   "note": "Built (b1 #100/#166): queenNet now names the crowd of pieces on the queen's squares as the warning sign ('short of air: count its squares') — his general lesson. Checked with python-chess: every queen square after g3 is covered as said."
+  },
+  "167": {
+   "ply": 2,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 2,
+    "computer": "habitMoments",
+    "text": "g6 is a hypermodern start: let them build the centre with their pawn on e4, then strike at it from a distance — your bishop from g7, and a pawn break later.",
+    "where": "ply 2"
+   },
+   "note": "built in v2 (hypermodern): the principle exactly, let them build the centre and strike from a distance"
+  },
+  "168": {
+   "ply": 12,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 12,
+    "computer": "tryLines",
+    "text": "If Nxe4, …d5 hits their units on c4 and e4 at once. That is the fork trick to look for: when one push of your pawn would hit both their bishop on c4 and the e4 square, a capture on e4 can be met by that fork.",
+    "where": "ply 12"
+   },
+   "note": "built in v2: the pattern cue is now said, the fork trick to look for when their bishop on c4 and the e4 square sit on one pawn push"
+  },
+  "169": {
+   "ply": 13,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 13,
+    "computer": "evalWords",
+    "text": "They play Bxf7+, you answer Rxf7 and they play Nxe4: the material is level, and the trades leave more than the count shows: you get the bishop pair and your rook on f7 gets the half-open f-file.",
+    "where": "ply 13"
+   },
+   "note": "unchanged from run 1"
+  },
+  "170": {
+   "ply": 16,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 16,
+    "computer": "planIdeas",
+    "text": "…h6 takes g5 from their knight: a fair plan, worth the small loosening in front of your king on g8. The engine prefers …d5, a little better.",
+    "where": "ply 16"
+   },
+   "note": "built in v2 (same as #111): keeping the knight off g5 weighed against the small loosening, in one sentence"
+  },
+  "171": {
+   "ply": 19,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 19,
+    "computer": "planIdeas",
+    "text": "Nc5 centralises on c5, then Nd3 drops back: as good as the engine's Ng3.",
+    "where": "ply 19"
+   },
+   "note": "unchanged from run 1"
+  },
+  "172": {
+   "ply": 19,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "tryLines",
+    "text": "…b6 helps them: it drives their knight to d3, where it eyes e5, a hole no pawn can cover.",
+    "where": "probe"
+   },
+   "note": "built in v2: …b6 now helps them, said with its reason; the alternative (develop …Nc6) is the best-line plan on the same board. Note planIdeas there still offers '…b6 hits their knight on c5' as a good plan (within 50cp by d18, not false)"
+  },
+  "173": {
+   "ply": 28,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 28,
+    "computer": "computeMoveFundamentals",
+    "text": "You go Bf5, which completes your development — every minor piece is out, so the rooks come next.",
+    "where": "ply 28"
+   },
+   "note": "unchanged from run 1"
+  },
+  "174": {
+   "ply": 30,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 30,
+    "computer": "planIdeas",
+    "text": "Your rook on a8 has a road into the game: after …a4 it comes to a5 and swings to b5, where it hits their knight on b3.",
+    "where": "ply 30"
+   },
+   "note": "built in v2 (rookRoad): the rook enters via a5 and b5"
+  },
+  "175": {
+   "ply": 31,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 32,
+    "computer": "habitMoments",
+    "text": "Eleven captures are on the board for the two sides: go through each one for its tactics before you choose. Nxe5 is one that works.",
+    "where": "ply 32"
+   },
+   "note": "Built: same captures sentence as #123 — go through each capture for its tactics."
+  },
+  "176": {
+   "ply": 39,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "tryLines",
+    "text": "…a4 drives their knight to d4, where it hits your bishop on f5 and eyes e6 and c6, holes no pawn can cover.",
+    "where": "probe"
+   },
+   "note": "run-1 sentence reworded in v2 (the try probe's route read): …a4 at once lets the knight settle on d4 (true: no black pawn on b7/d7/f7 can cover c6 or e6)"
+  },
+  "177": {
+   "ply": 40,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 40,
+    "computer": "habitMoments",
+    "text": "c5 takes d4 away from their knight on b3: after Ra4, Nd4 was their answer. A quiet move that takes away their answer keeps your plan running. Before each move, ask where their pieces want to go next.",
+    "where": "ply 40"
+   },
+   "note": "Same as run 2 (extended form)."
+  },
+  "178": {
+   "ply": 76,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 76,
+    "computer": "purposeIdeas",
+    "text": "…Rc1+ clears h1 for your h-pawn. h1=Q comes next, and on h1 it guards your rook on c1.",
+    "where": "ply 76"
+   },
+   "note": "unchanged from run 1"
+  },
+  "179": {
+   "ply": 12,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 12,
+    "computer": "evalWords",
+    "text": "…Nxe4 takes their pawn on e4 and breaks up their two-pawn centre, and it costs nothing.",
+    "where": "ply 12"
+   },
+   "note": "built in v2 (same as #144): the trick clears their centre and Black is fine"
+  },
+  "180": {
+   "ply": 16,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 16,
+    "computer": "moveStops",
+    "text": "You play h6 — it stops Neg5, which would hit your rook on f7 and eye e6, a hole no pawn of yours can cover.",
+    "where": "ply 16"
+   },
+   "note": "run-1 sentence extended in v2: …h6 denies the knight g5"
+  },
+  "181": {
+   "ply": 20,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 20,
+    "computer": "tryLines",
+    "text": "If Bf4 …Rxf4 Nxf4 …Qxf4, you come out a pawn up. That is two minor pieces for a rook, and the count undersells it: in the middlegame two pieces usually beat a rook, so you stand better than a point says. Trade down to an ending, though, and the rook often catches up, picking off pawns.",
+    "where": "probe"
+   },
+   "note": "Same as run 2 (extended form): Bf4 allows …Rxf4 and two pieces for the rook."
+  },
+  "182": {
+   "ply": 1,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 1,
+    "computer": "openingTheoryFacts",
+    "text": "Your e4 is the main move here.",
+    "where": "ply 1"
+   },
+   "note": "Same sentence in v2. hasWhy false: the first move e4 is named"
+  },
+  "183": {
+   "ply": 34,
+   "game": 0,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 35,
+    "computer": "lineTactics",
+    "text": "If …Bc8, Bxd5 pins their knight on c6 to their rook on a8.",
+    "where": "ply 35"
+   },
+   "note": "Unchanged in the recording: the builder's escape sentence (Bxd5 …exd5 Nxc7 gets it out) lives on a bench read that is not in v3 — the Nxa6 probe carries no …Bc8 line. Still only Bxd5's pin."
+  },
+  "184": {
+   "ply": null,
+   "verdict": "set-aside",
+   "why": "NOT COUNTED — what-if about a different position (Black playing …f6 at another moment; his words do not fix the board)"
+  },
+  "185": {
+   "ply": 21,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 21,
+    "computer": "allowedClause",
+    "text": "They play Bf4 — it lets you play …Rxf4, winning a bishop.",
+    "where": "ply 21"
+   },
+   "note": "unchanged from run 1"
+  },
+  "186": {
+   "ply": 28,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 28,
+    "computer": "tryLines",
+    "text": "…Bf5 is the engine's own choice here: it develops your bishop to f5, and you stay winning.",
+    "where": "ply 28"
+   },
+   "note": "built in v2: sound (the engine's choice) because it develops, in one sentence"
+  },
+  "187": {
+   "ply": 30,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 31,
+    "computer": "tryLines",
+    "text": "g4 …Rxf3 gxf5 …Rxf5 wins their pawn on f5 for you.",
+    "where": "probe"
+   },
+   "note": "unchanged from run 1"
+  },
+  "188": {
+   "ply": 38,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 38,
+    "computer": "tryLines",
+    "text": "…Bf6 is about as good as …Bd6, and you stay winning.",
+    "where": "ply 38"
+   },
+   "note": "unchanged from run 1"
+  },
+  "189": {
+   "ply": 50,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 50,
+    "computer": "evalWords",
+    "text": "…c4 was not a big decision: four other moves were about equally good, …Rc4, …Bc8 and …Rba4 the closest.",
+    "where": "ply 50"
+   },
+   "note": "unchanged from run 1"
+  },
+  "190": {
+   "ply": 56,
+   "game": 1,
+   "verdict": "whole",
+   "coach": {
+    "ply": 56,
+    "computer": "buildReviewMoveTeachingFact",
+    "text": "You play g5 — it fixes their pawn on f5: it can no longer move or capture, and no pawn can come to guard it, so it stands there as a target.",
+    "where": "ply 56"
+   },
+   "note": "built in v2: …g5 fixes f5 as a lone target, in one sentence (true: the f6 bishop blocks it, g6/e6 are empty, no white pawn can reach e4/g4)"
+  },
+  "191": {
+   "ply": 10,
+   "game": 1,
+   "verdict": "no-why",
+   "coach": {
+    "ply": 9,
+    "computer": "openingEquivalence",
+    "text": "They play Nc3 — it transposes into the Pirc Defense: Classical Variation, Schlechter Variation.",
+    "where": "ply 9"
+   },
+   "note": "Unchanged (builder BLOCKED: no named line reaches the Bd3+h3 board in openings-lichess.json)."
+  },
+  "192": {
+   "ply": 18,
+   "game": 0,
+   "verdict": "whole",
+   "coach": {
+    "ply": 19,
+    "computer": "habitMoments",
+    "text": "With development done, look back at the opening: h3 took …Bg4 away, and a4 takes …b5 away now. Quiet moves that take their ideas away are a plan too. Next, your pawn on d4 wants a pawn guard: once your knight on c3 moves, c3 secures it.",
+    "where": "ply 19"
+   },
+   "note": "Same as run 2, now extended with the c3 plan; the h3/a4 prophylaxis thread is still its core."
+  },
+  "193": {
+   "ply": 35,
+   "game": 0,
+   "verdict": "corrected",
+   "coach": {
+    "ply": 35,
+    "computer": "inBetweenMove",
+    "text": "Your knight on c5 is attacked, but instead of simply retreating it takes a pawn first: Nxa6. A piece that has to go spends itself on the way, and the engine rates that a little above any retreat.",
+    "where": "ply 35"
+   },
+   "note": "Same sentence in v2. He says the c5 knight had nowhere else good; the engine disagrees: Nxa6 is best (+0.85) and Nxd7 / Ne4 are 'playable, a little below Nxa6' — all better than Nd3 (…Nc3). Our true sentence names the better square."
+  }
+ }
+}

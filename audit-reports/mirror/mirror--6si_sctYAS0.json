@@ -775,11 +775,11 @@
   "120": {
    "ply": 13,
    "verdict": "whole",
-   "note": "b3 first so …b4 cannot come [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place]",
+   "note": "b3 first so …b4 cannot come [v2: unchanged; coach text found word for word in the v2 recording at the same place] [v3: unchanged; coach text found word for word in the v3/builder recording at the same place] [v4 session 2: moveOrder now priced at their best reply (priceAtBest), so \"about a pawn\" became \"about half a pawn\"]",
    "coach": {
     "ply": 13,
     "computer": "moveOrder",
-    "text": "The order matters: b3 before a4. a4 at once would have met …b4, and the engine rates it about a pawn worse.",
+    "text": "The order matters: b3 before a4. a4 at once would have met …b4, and the engine rates it about half a pawn worse.",
     "where": "ply 13"
    }
   },
