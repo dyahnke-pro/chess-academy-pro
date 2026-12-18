@@ -836,19 +836,20 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     return { square: g.pawn, job: `aims two pieces at their pawn on ${g.pawn} beside their king`, failsPast: `left their pawn on ${g.pawn} with one piece of yours on it at most`, failsWould: `leave their pawn on ${g.pawn} with one piece of yours on it at most`, mechanism: true };
   },
   // THE X-RAY (`findXrays`, ready): the good move lines a long piece up on
-  // their queen or rook through one piece of theirs; the other does not.
+  // their queen, rook or king behind one piece of YOURS — the discovery that
+  // stands ready (the ready read's mask is always the side's own piece; the
+  // first draft asked for a piece of theirs and could never fire). The other
+  // move does not.
   'x-ray': (c) => {
     const big = (p: string): boolean => p === 'q' || p === 'r' || p === 'k';
     const xs = (b: Chess): ReturnType<typeof findXrays> => { const f = asIfToMove(b.fen(), c.mover); return f ? findXrays(f, c.mover, { ready: true }) : []; };
-    const g = xs(c.good.board).find((x) => x.slider === c.good.move.to && big(x.targetPiece) && c.good.board.get(x.blocker)?.color === c.them);
+    const g = xs(c.good.board).find((x) => x.slider === c.good.move.to && big(x.targetPiece) && c.good.board.get(x.blocker)?.color === c.mover);
     if (!g) return null;
     if (xs(c.other.board).some((x) => x.target === g.target)) return null;
     const r = c.goodLine[1] ? tryMove(c.good.board.fen(), { from: c.goodLine[1].slice(0, 2), to: c.goodLine[1].slice(2, 4) }) : null;
     if (r && !xs(r).some((x) => x.target === g.target && x.slider === g.slider)) return null;
-    // A blocker that walks off with a threat of its own answers it (the move
-    // is still forcing then — a capture or check on the line is the reason).
     const t = NAME[g.targetPiece]; const bl = NAME[c.good.board.get(g.blocker)?.type ?? 'p'];
-    return { square: g.target, job: `lines your ${NAME[g.sliderPiece]} up on their ${t} on ${g.target} through their ${bl}`, failsPast: `left their ${t} on ${g.target} off your lines`, failsWould: `leave their ${t} on ${g.target} off your lines`, mechanism: true };
+    return { square: g.target, job: `lines your ${NAME[g.sliderPiece]} up on their ${t} on ${g.target} behind your ${bl} on ${g.blocker}`, failsPast: `left their ${t} on ${g.target} off your lines`, failsWould: `leave their ${t} on ${g.target} off your lines`, mechanism: true };
   },
   // THEIR FORK TRICK (`trickSidestepped`): the good (quiet) move takes their
   // fork trick off the board; after the other move it still works.
@@ -903,6 +904,10 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     const gh = new Set(findPawnLeftHoles(c.good.board.fen()).map(key));
     const o = findPawnLeftHoles(c.other.board.fen()).find((h) => h.side === c.mover && h.file === c.other.move.from[0] && h.hit.length > 0 && !had.has(key(h)) && !gh.has(key(h)));
     if (!o) return null;
+    // With no bishop of that colour left the weakness is the colour complex's
+    // (its own reader): one board, one cause, never both.
+    const lightSq = (q: string): boolean => (q.charCodeAt(0) - 97 + Number(q[1])) % 2 === 0;
+    if (!c.other.board.board().some((row) => row.some((p) => !!p && p.type === 'b' && p.color === c.mover && lightSq(p.square) === (o.complex === 'light')))) return null;
     const sq = o.hit[0];
     return { square: sq, job: `keeps the square ${sq} covered by your pawns`, failsPast: `left a hole on ${sq} their bishop already hits`, failsWould: `leave a hole on ${sq} their bishop already hits`, mechanism: false };
   },
