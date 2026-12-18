@@ -8,9 +8,12 @@ const fenOf = (sans: string[]): string => { const c = new Chess(); for (const s 
 // Scholar's mate set up: White to play Qxf7#.
 const MATE = fenOf(['e4', 'e5', 'Bc4', 'Nc6', 'Qh5', 'Nf6']);
 const MATE_MOVE = { from: 'h5', to: 'f7' };
-// A free pawn: after 1.e4 d5, exd5 takes it.
-const TAKE = fenOf(['e4', 'd5']);
-const TAKE_MOVE = { from: 'e4', to: 'd5' };
+// A free pawn: after 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nd4, nothing guards e5 and Nxe5 takes it.
+const TAKE = fenOf(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Nd4']);
+const TAKE_MOVE = { from: 'f3', to: 'e5' };
+// A trade, not a free capture: after 1.e4 d5, exd5 is met by …Qxd5.
+const TRADE = fenOf(['e4', 'd5']);
+const TRADE_MOVE = { from: 'e4', to: 'd5' };
 // A quiet move: 1.e4, the knight comes out.
 const QUIET = fenOf(['e4', 'e5']);
 const QUIET_MOVE = { from: 'g1', to: 'f3' };
@@ -26,6 +29,9 @@ describe('the kid ladder', () => {
   it('each habit is read off the board: mate → king, capture → free, an attacked piece saved → safe', () => {
     expect(kidHabitFor(MATE, MATE_MOVE)).toBe('king');
     expect(kidHabitFor(TAKE, TAKE_MOVE)).toBe('free');
+    // Comb 15: a capture that only trades is not "something for free".
+    expect(kidHabitFor(TRADE, TRADE_MOVE)).toBeNull();
+    expect(kidPraise(TRADE, TRADE_MOVE, true, new Set())).toBeNull();
     expect(kidHabitFor(SAVE, SAVE_MOVE)).toBe('safe');
     expect(kidHabitFor(QUIET, { from: 'a1', to: 'a5' })).toBeNull();
   });
@@ -57,7 +63,7 @@ describe('the kid ladder', () => {
       expect(h.light).toEqual([mv.from]);
       expect(c.get(mv.from as never)?.color).toBe(c.turn());
     }
-    expect(kidShowMe(TAKE, TAKE_MOVE)!.text).toBe('Your pawn takes the pawn.');
+    expect(kidShowMe(TAKE, TAKE_MOVE)!.text).toBe('Your knight takes the pawn.');
     expect(kidShowMe(MATE, MATE_MOVE)!.text).toBe('Your queen goes here. Checkmate!');
     expect(kidShowMe(QUIET, QUIET_MOVE)!.text).toBe('Your knight moves here.');
     expect(kidShowMe(QUIET, QUIET_MOVE)!.light).toEqual(['g1', 'f3']);

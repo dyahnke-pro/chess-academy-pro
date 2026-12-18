@@ -88,10 +88,11 @@ const HAND_WHY: Record<string, { kind: string; direction: string; piece: string 
 // THE CONTRAST ADDS NEW INFORMATION (COACH-VOICE §9): the better move's own
 // mechanism, or what the played move did wrong — never the cause turned round
 // ("the better move kept your queen safe"). Written by hand from each board:
-// Re4 — g6 gives the king the flight square the back rank lacked; the other
-// three have only the inverse of their cause, so they say no contrast.
+// Re4 — the rook goes where their knight on g5 already hits it (g6's flight
+// square is not the job: the cause is the rook, not the king — comb fix 1);
+// the other three have only the inverse of their cause, so they say none.
 const HAND_CONTRAST: Record<string, string | null> = {
-  worked: 'A pawn move would give your king a flight square.',
+  worked: 'You put your rook on a square their knight hits.',
   Scandinavian: null,
   '…Qg5': null,
   '9.Bxf6': null,

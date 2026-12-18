@@ -69,7 +69,9 @@ describe('Review opens each correction with the why unit, naming the better move
       expect(seg.whyUnit).toBe('built');
       // The unit leads: the move, its grade, one cause, the better move named.
       expect(n.startsWith(`Your ${b.san} was ${b.cls === 'mistake' ? 'a mistake' : 'a blunder'}. It `)).toBe(true);
-      const unit = n.split(/(?<=\.)\s+/).slice(0, 3).join(' ');
+      // A contrast that is the played move's own mechanism ("You put your rook on a
+      // square their knight hits.") comes before the better move is named.
+      const unit = n.split(/(?<=\.)\s+/).slice(0, 4).join(' ');
       expect(unit).toContain(best);
       // Said once: the error computer's verdict and the line comparison, whose
       // claims the unit already says, step aside.
@@ -157,7 +159,7 @@ describe('the book in the why', { timeout: 30_000 }, () => {
     expect(w.text).toMatch(/Qa5 was the book move, the line from your lesson/);
     expect(w.text).not.toMatch(/before|again|last time/);
     // Learn never names it: the job is said instead.
-    const learn = bookDepartureWhy({ fenBefore: fen, playedSan: 'Bg4', book: theoryBookAt(SCANDI), worse: true, replyLineUci: ['c3d5'], bookLineUci: ['d5a5'], namesMoves: false, lesson: true })!;
+    const learn = bookDepartureWhy({ fenBefore: fen, playedSan: 'Bg4', book: theoryBookAt(SCANDI), worse: true, replyLineUci: ['c3d5', 'b8a6', 'f2f3'], bookLineUci: ['d5a5', 'd2d4', 'g8f6'], namesMoves: false, lesson: true })!;
     if (process.env.WHY_PRINT) appendFileSync('audit-reports/persona-why-print.txt', `## BOOK WHY with a lesson — …Bg4 (Learn wording)\n${learn.text}\n\n`);
     expect(learn.text).not.toMatch(/Qa5/);
   });

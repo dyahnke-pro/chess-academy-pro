@@ -306,7 +306,19 @@ export type LearnTurnTag = {
    *  null when no unit was asked (not a decision, or the focus owns the move).
    *  The door holds its own why lanes for the unit ONLY when it was built. */
   whyUnit: WhyUnitState | null;
+  /** REQUIRED: the correction's mistake ladder (`mistakeLadder`, built by the
+   *  mistake turn) — `built` (it has a rung-1 line, so it says their move,
+   *  what the move allowed and the habit), `none` (it was asked and came back
+   *  empty: no lesson slot, below the floor, a decided game), or null while
+   *  it is not known yet (the instant wave is decided before the reply's
+   *  reads). The door holds its own correction lanes for the ladder ONLY
+   *  when it was not ruled out — a `none` turn speaks the door's own lanes,
+   *  never silence (hand-walk 5.a3, held `ladder-owns` with nothing said). */
+  ladder: LadderState | null;
 };
+
+/** The correction's ladder on the door's tag (`LearnTurnTag.ladder`). */
+export type LadderState = 'built' | 'none';
 
 /** Why a why unit could not be built (`whyUnit.WhyMissing` is this list). */
 export type WhyMissingReason =

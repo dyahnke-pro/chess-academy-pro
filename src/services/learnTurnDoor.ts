@@ -33,7 +33,7 @@ import { cutMarksWithWords } from './markAnchors';
 import { fadeText, fadeLevelOf, type FadeLevels } from './fadeText';
 import { shortenLevel } from './recordShortening';
 import { isProof, type FactProof, type Proof } from './proof';
-import { emitLearnTurn, type LearnDecision, type LearnTurnTag, type PriceSearch, type WhyUnitState } from './coachDecisionEvents';
+import { emitLearnTurn, type LadderState, type LearnDecision, type LearnTurnTag, type PriceSearch, type WhyUnitState } from './coachDecisionEvents';
 import { emitEverything, everythingListening } from './everythingEvents';
 import { COMPUTER_ROLES, saidBeforeTheMove } from './computerRoles';
 import { buildVoicePackage, joinSpoken, type SpokenLine, type VoiceFact, type VoiceFactKind, type VoicePackage } from './voicePackage';
@@ -451,9 +451,13 @@ export type LearnSlot = 'frame' | 'turningPoint' | 'theirMove' | 'allowed' | 'da
  *  unit was actually built (`LearnTurnTag.whyUnit === 'built'`). A decision
  *  whose unit recorded a reason (no-cause, no-contrast, …) has no one else
  *  saying its why, so the door's own why lanes fill the slot as before. A lane
- *  that would fill an owned slot is held `ladder-owns` / `why-unit`. */
+ *  that would fill an owned slot is held `ladder-owns` / `why-unit`. The same
+ *  holds for the ladder: its slots are owned only while the ladder was not
+ *  ruled out (`LearnTurnTag.ladder !== 'none'`); `whyUnitBuilt` is the
+ *  moment's producer flag — the ladder on a correction, the unit on a
+ *  decision. */
 export function ownedSlots(moment: LearnMoment, whyUnitBuilt: boolean): ReadonlySet<LearnSlot> {
-  if (moment === 'correction') return new Set<LearnSlot>(['theirMove', 'allowed', 'habit']);
+  if (moment === 'correction' && whyUnitBuilt) return new Set<LearnSlot>(['theirMove', 'allowed', 'habit']);
   if (moment === 'decision' && whyUnitBuilt) return new Set<LearnSlot>(['why']);
   return new Set<LearnSlot>();
 }
@@ -1299,12 +1303,15 @@ export function decideTurn(
   const moment = learnMoment(turn, facts);
   // THE WHY UNIT OWNS THE DECISION'S WHY ONLY WHEN IT WAS BUILT (a unit that
   // recorded a reason says nothing, so the door's own why speaks).
-  const whyBuilt = turn?.whyUnit === 'built';
+  // THE LADDER OWNS THE CORRECTION'S SLOTS ONLY WHEN IT WAS NOT RULED OUT (a
+  // ladder that came back empty says nothing, so the door's own lanes speak).
+  // `ownerBuilt` is the one flag `ownedSlots` reads for the moment's producer.
+  const ownerBuilt = moment === 'correction' ? turn?.ladder !== 'none' : turn?.whyUnit === 'built';
   const priceUnsettled = !!turn && !turn.priceSettled;
   // ONE ANSWER PER HELD FACT: why it waits (the hold and its reason used to be
   // two computations, and a costly-move hold was reported as 'mate-turn').
   const baseHold = (x: Survivor): HoldReason | null => {
-    if (LEARN_MOMENT_LOCK && moment !== null && !speaksOnMoment(x.src, moment, whyBuilt)) return moment === 'quiet' ? 'quiet-turn' : ownedHold(x.src, moment, whyBuilt) ?? 'not-in-slot';
+    if (LEARN_MOMENT_LOCK && moment !== null && !speaksOnMoment(x.src, moment, ownerBuilt)) return moment === 'quiet' ? 'quiet-turn' : ownedHold(x.src, moment, ownerBuilt) ?? 'not-in-slot';
     // AN AFFIRM NEVER SPEAKS ON AN UNSETTLED PRICE: it can wait a turn; a
     // move praised at depth 14 and a mistake at 16 is the coach lying twice.
     if (priceUnsettled && DNA_BEAT[x.lane] === 'affirm') return 'price-unsettled';
@@ -1331,7 +1338,7 @@ export function decideTurn(
   // turn's shape or is held as not-in-slot; one fact a slot, the one worth most
   // by its own stakes among those no other rule holds.
   const slotWinner = new Map<LearnSlot, Survivor>();
-  const slotOfX = (x: Survivor): LearnSlot | null => (moment !== null ? learnSlotOf(x.src, moment, whyBuilt) : null);
+  const slotOfX = (x: Survivor): LearnSlot | null => (moment !== null ? learnSlotOf(x.src, moment, ownerBuilt) : null);
   if (LEARN_MOMENT_LOCK && moment !== null) {
     for (const x of survivors) {
       const sl = slotOfX(x);
@@ -1703,7 +1710,7 @@ export function decideTurn(
   };
   const slotsRow: Record<string, string> | undefined = moment && LEARN_MOMENT_LOCK ? Object.fromEntries(SLOTS_OF[moment].map((sl) => {
     const w = slotWinner.get(sl);
-    if (ownedSlots(moment, whyBuilt).has(sl)) return [sl, moment === 'correction' ? 'ladder' : 'why-unit'];
+    if (ownedSlots(moment, ownerBuilt).has(sl)) return [sl, moment === 'correction' ? 'ladder' : 'why-unit'];
     return [sl, w && spoke.includes(w.lane) ? `filled:${w.lane}` : w ? `empty:held:${heldWhy[w.lane] ?? 'later'}` : 'empty:no-candidate'];
   })) : undefined;
   const wordsSpoken = pkg.spoken.split(/\s+/).filter(Boolean).length;
@@ -1758,6 +1765,8 @@ export interface LiveTurn {
   decision: LearnDecision | null;
   /** The decision's why unit: built, or the reason it was not (`LearnTurnTag.whyUnit`). */
   whyUnit: WhyUnitState | null;
+  /** The correction's ladder: built, none, or not known yet (`LearnTurnTag.ladder`). */
+  ladder: LadderState | null;
   /** Everything the turn's earlier waves said out loud. */
   said: string;
   /** The turn's holds (`decideTurn`'s `turnHolds`). */
@@ -1785,7 +1794,7 @@ export function decidePhaseWave(
   return decideTurn(
     facts,
     live.said, ctx.priorKeys, ctx.priorLead ?? null, ctx.green ?? null, ctx.beginner,
-    { kind: 'phase', ply: live.ply, slipCp: live.slipCp, priceSettled: live.priceSettled, price: live.price, midExchange: live.midExchange, decision: live.decision, whyUnit: live.whyUnit },
+    { kind: 'phase', ply: live.ply, slipCp: live.slipCp, priceSettled: live.priceSettled, price: live.price, midExchange: live.midExchange, decision: live.decision, whyUnit: live.whyUnit, ladder: live.ladder },
     live.holds,
     ctx.owner,
     ctx.chance,

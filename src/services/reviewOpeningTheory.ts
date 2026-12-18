@@ -1009,6 +1009,11 @@ export function buildTheoryLectureBeats(
     const depWhy = own && b.leftBook && b.playedCost != null
       ? bookDepartureWhy({ fenBefore: b.fenBefore, playedSan: b.gameSan, book: { source: 'theory', moves: [b.mainline.san], lines: [[b.mainline.san]] }, worse: b.playedCost >= 100, replyLineUci: b.replyUci ?? [], bookLineUci: [], namesMoves: true, lesson: false })
       : null;
+    // The book move's job is the CONTRAST here, and `bookMoveWhy` (inside
+    // `bookDepartureWhy`) is the one computer that weighs it against the
+    // played move on its own board. When it names no job, the played move
+    // does the same work (2…f6 guards e5 as 2…Nc6 does): no plain reason of
+    // the book move is added as if it were the difference.
     if (depWhy) {
       beats.push({
         fenBefore: b.fenBefore,
@@ -1017,7 +1022,7 @@ export function buildTheoryLectureBeats(
         moveNumber: b.moveNumber,
         moverColor: b.moverColor,
         kind: 'departure',
-        fact: `Here's where you stepped out of book, with ${b.gameSan}. ${depWhy.text.replace(/^You left the book here, and it costs you\. /, '').replace(/^\S+ leaves the book, and it is playable\. /, 'It is playable. ')}${depWhy.kind === 'playable' && !/: it /.test(depWhy.text) ? whySentence : ''} ${share}${sidelineClause(b, lecture.openingName)}${b.mainlineDive.length >= 2 ? ' Let me show you how the book line runs.' : ''}`,
+        fact: `Here's where you stepped out of book, with ${b.gameSan}. ${depWhy.text.replace(/^You left the book here, and it costs you\. /, '').replace(/^\S+ leaves the book, and it is playable\. /, 'It is playable. ')} ${share}${sidelineClause(b, lecture.openingName)}${b.mainlineDive.length >= 2 ? ' Let me show you how the book line runs.' : ''}`,
         diveFromFen: b.diveFromFen ?? undefined,
         dive: b.mainlineDive.length >= 2 ? diveWithNotes(b) : undefined,
       });

@@ -317,9 +317,9 @@ import { stripDisprovenSentences } from '../../services/boardClaimValidator';
 import { parseBoardTags } from '../../services/boardAnnotationService';
 import { voiceService } from '../../services/voiceService';
 import { mateContext } from '../../utils/mateContext';
-import { learnMistakeTurns, turnDecisionWhy, type PendingTheirMistake } from '../../services/learnMistakeTurn';
+import { ladderState, learnMistakeTurns, turnDecisionWhy, type PendingTheirMistake } from '../../services/learnMistakeTurn';
 import { whyUnitState, type WhyResult } from '../../services/whyUnit';
-import type { WhyUnitState } from '../../services/coachDecisionEvents';
+import type { LadderState, WhyUnitState } from '../../services/coachDecisionEvents';
 import { speakLearn, registerLearnVoiceOwner, learnVoiceAllows, learnVoiceOwner } from '../../services/learnVoice';
 import { heldFoundText, heldVerdictText } from '../../services/deliberation';
 import { applyCoachSetting } from '../../services/coachSettingsAction';
@@ -8952,7 +8952,7 @@ export function CoachTeachPage({ mode }: {
   /** The student move's turn as its waves stand: the board they read, its
    *  cost, its trade and what they have said — read by the phase wave, which
    *  is one more wave of this turn, never a turn of its own. */
-  const liveTurnRef = useRef<{ fen: string; ply: number; midExchange: string | null; decision: LearnDecision | null; whyUnit: WhyUnitState | null; slip: () => number | null; settled: () => boolean; price: () => PriceSearch | null; said: () => string; owner: VoiceOwner } | null>(null);
+  const liveTurnRef = useRef<{ fen: string; ply: number; midExchange: string | null; decision: LearnDecision | null; whyUnit: WhyUnitState | null; ladder: () => LadderState | null; slip: () => number | null; settled: () => boolean; price: () => PriceSearch | null; said: () => string; owner: VoiceOwner } | null>(null);
   /** THE TURN'S HOLDS (`decideTurn`): one set per turn board, shared by the
    *  instant, late and phase waves; a new board starts a new turn and a fresh
    *  set, so a held claim is free again once the turn moves on. */
@@ -8988,7 +8988,7 @@ export function CoachTeachPage({ mode }: {
       // The turn the report was read on must still be the turn the student is
       // in: once they have moved, its board is gone and so is its wave.
       const live = t && samePosition(t.fen, liveFenRef.current ?? '')
-        ? { fen: t.fen, ply: t.ply, slipCp: t.slip(), priceSettled: t.settled(), price: t.price(), midExchange: t.midExchange, decision: t.decision, whyUnit: t.whyUnit, said: t.said(), holds: turnHoldsFor(t.fen) }
+        ? { fen: t.fen, ply: t.ply, slipCp: t.slip(), priceSettled: t.settled(), price: t.price(), midExchange: t.midExchange, decision: t.decision, whyUnit: t.whyUnit, ladder: t.ladder(), said: t.said(), holds: turnHoldsFor(t.fen) }
         : null;
       const d = decidePhaseWave(facts, fen, live, { priorKeys: learnMemRef.current.story.heard(live?.fen ?? fen).sentences, priorLead: prior, green: provenTagsRef.current, beginner: beginnerRef.current, owner: live && t ? t.owner : 'open', chance: live ? chanceHoldAt(live.fen) : null });
       // A pointer said in the phase wave prompts the move it points at.
@@ -10466,7 +10466,7 @@ export function CoachTeachPage({ mode }: {
         ]).map(({ f, lane }) => ({ namesStudentMove: f.namesStudentMove, lane, computer: f.computer, text: f.text, fen: f.fen, squares: f.squares, claims: f.claims, proof: f.proof }));
       } catch { return []; }
     })();
-    const instantDecision = coachTurn({ posture: 'learn', boards: { now: args.fenAfterReply, studentMove: args.fenBeforeReply }, turn: { kind: 'instant', ply: args.historyAfterReply.length - 1, slipCp: args.slipCp, priceSettled: args.priceSettled, price: args.priceSearch, midExchange: midExchangeOn, decision: args.decision, whyUnit: args.whyUnit }, facts: [
+    const instantDecision = coachTurn({ posture: 'learn', boards: { now: args.fenAfterReply, studentMove: args.fenBeforeReply }, turn: { kind: 'instant', ply: args.historyAfterReply.length - 1, slipCp: args.slipCp, priceSettled: args.priceSettled, price: args.priceSearch, midExchange: midExchangeOn, decision: args.decision, whyUnit: args.whyUnit, ladder: null }, facts: [
       ...(tacticLine ? [{ lane: 'tactic' as const, computer: tacticComputer, namesStudentMove: namesPlayableStudentMove(tacticLines?.[0] ? studentMovesInLine(tacticLines[0].fen, tacticLines[0].sans, studentCC, args.fenAfterReply) : NAMES_NO_MOVE), text: tacticLine, fen: args.fenAfterReply, squares: tacticSquares, stakes: tacticStakes, claims: tacticClaim || tacticLoose.length ? [...(tacticClaim ? [tacticClaim] : []), ...tacticLoose] : undefined, lines: tacticLines, proof: (isProof(tacticFactProof) ? tacticFactProof : null) ?? (tacticLines?.[0] ? lineProof(tacticLines[0], lineSeatAt(tacticLines[0].fen, studentCC)) : null) ?? squaresProof(tacticLine, tacticSquares) ?? tacticFactProof ?? NO_PROOF.withheld }] : []),
       ...(threatLine ? [{ namesStudentMove: namesPlayableStudentMove(threatNames), lane: 'threat' as const, computer: threatComputer, text: threatLine, fen: args.fenAfterReply, squares: threatSquares, ...(threatSkill ? { skill: threatSkill } : {}), claims: [...new Set([...(threatClaim ? [threatClaim] : []), ...threatClaims, ...(threatCostRead?.claims ?? [])])], stakes: threatCostRead?.stakes ?? undefined, proof: (isProof(threatFactProof) ? threatFactProof : null) ?? squaresProof(threatLine, threatSquares) ?? NO_PROOF.description }] : []),
       ...(countRead ? [{ namesStudentMove: false, lane: 'countMethod' as const, computer: countRead.computer, text: countRead.text, fen: args.fenAfterReply, squares: countRead.squares, claims: countRead.claims, stakes: countRead.stakes ?? undefined, role: countRead.role, proof: countRead.proof }] : []),
@@ -10856,6 +10856,11 @@ export function CoachTeachPage({ mode }: {
     // THE DECISION'S WHY UNIT, computed once for the turn (fix C): the mistake
     // turn says it, and the door holds its own why only when it was built.
     let turnWhy: WhyResult | null = null;
+    // THE CORRECTION'S LADDER on the door's tag (`LearnTurnTag.ladder`): null
+    // until the mistake turn has run (the instant wave is decided before the
+    // reply's reads), then built or none — a none turn speaks the door's own
+    // correction lanes instead of holding them for a ladder that says nothing.
+    let turnLadder: LadderState | null = null;
     // Whether the pre-move fan graded the move a fault (the early-read cue).
     let studentGradeFault = false;
     // A found move's earned praise, said inside the found-move lane's own
@@ -12224,7 +12229,7 @@ export function CoachTeachPage({ mode }: {
             // This turn, for the phase wave (`liveTurnRef`).
             liveTurnRef.current = {
               fen: fenAfterReply, ply: move.history.length, midExchange: pendingRecapture([...move.history, reply]),
-              slip: () => turnSlipCp, settled: () => studentPriceSettled, price: () => studentPriceSearch, said: () => instantSpokenText, decision: turnDecision, whyUnit: whyUnitState(turnWhy),
+              slip: () => turnSlipCp, settled: () => studentPriceSettled, price: () => studentPriceSearch, said: () => instantSpokenText, decision: turnDecision, whyUnit: whyUnitState(turnWhy), ladder: () => turnLadder,
               owner: turnOwner,
             };
             /** The claims of what this turn SPOKE — the book chip reads them. */
@@ -12659,7 +12664,7 @@ export function CoachTeachPage({ mode }: {
                   const lateDecision = coachTurn({
                     posture: 'learn',
                     boards: { now: fenAfterReply, studentMove: move.fen },
-                    turn: { kind: 'late', ply: move.history.length, slipCp: turnSlipCp, priceSettled: studentPriceSettled, price: studentPriceSearch, midExchange: pendingRecapture([...move.history, reply]), decision: turnDecision, whyUnit: whyUnitState(turnWhy) },
+                    turn: { kind: 'late', ply: move.history.length, slipCp: turnSlipCp, priceSettled: studentPriceSettled, price: studentPriceSearch, midExchange: pendingRecapture([...move.history, reply]), decision: turnDecision, whyUnit: whyUnitState(turnWhy), ladder: turnLadder },
                     facts: lines
                       // A threat alert already said a tactic is on the board;
                       // "it has turned sharp — there is a tactic" beside it is
@@ -12846,6 +12851,9 @@ export function CoachTeachPage({ mode }: {
                 // and the coach then moved from. `uciSanAt` turns either side's
                 // best move into something speakable.
                 const mid = await midTurnRead;
+                // The mistake turn runs below on these reads; until it builds a
+                // ladder there is none, and a turn it never reaches has none.
+                turnLadder = 'none';
                 // The student move's reads in the shape every surface's fact set takes
                 // (`IntentReads`), filled where the quiet-move read builds them.
                 let sharedReads: LearnTurnMove['reads'] | null = null;
@@ -12948,6 +12956,7 @@ export function CoachTeachPage({ mode }: {
                         habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []),
                         decisionWhy: turnWhy,
                       });
+                      turnLadder = ladderState(turn.ladder);
                       const ladderSaid = holdLadder(ladderRef, setLadderShowMe, turn.ladder, [fenAfterReply, fenBefore], ladderKindsRef, learnMemRef.current.gameId ?? null, { fenBefore, san: move.san }, holdOf);
                       const next = turn.memory;
                       const theirsText = turn.theirs;
@@ -13976,6 +13985,7 @@ export function CoachTeachPage({ mode }: {
               habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []),
               decisionWhy: turnWhy,
             });
+            turnLadder = ladderState(turn.ladder);
             learnMemRef.current.noteMistakes(move.history.length, turn.memory);
             const ladderSaid = holdLadder(ladderRef, setLadderShowMe, turn.ladder, [move.fen, fenBefore], ladderKindsRef, learnMemRef.current.gameId ?? null, { fenBefore, san: move.san }, (tag: string) => studentRecordRef.current.capabilities?.get(tag as MisconceptionTagId)?.hold);
             for (const line of [turn.theirs, turn.yours && ladderSaid ? `${turn.yours} ${ladderSaid}` : turn.yours]) {

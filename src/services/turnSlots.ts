@@ -7,7 +7,8 @@
 //
 //   correction — their move · what your move allowed (cause + line) · the
 //                better move's job (held for the Hint) · the habit (by kind)
-//   decision   — the move's why · process praise · their move
+//   decision   — process praise · the move's why · their move (SPOKEN_ORDER;
+//                COACH-PERSONA §3 names both, no order between them)
 //   quiet      — the turning point (phase, their plan, only-move) · their move
 //
 // PURE. No Dexie, no engine.
