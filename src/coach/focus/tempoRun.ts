@@ -34,6 +34,8 @@ import { newThreat } from '../../services/threatOut';
 import { costOf, studentCp } from './castlingWatch';
 import type { ReadLine } from './focusChances';
 import { positionKey } from '../../services/positionProvenance';
+import { legalSeeGain } from '../../services/positionReadingService';
+import { MATERIAL_VALUE } from '../../services/pieceValues';
 
 export const TEMPO_RUN_MIN = 2;
 /** Within this of the read's best (cp), a tempo move is sound. */
@@ -116,6 +118,19 @@ export interface RunEnd {
   letOff: boolean;
 }
 
+/** The move cashes the run in: a capture that keeps what it took — their best
+ *  answer on that square wins back less than the unit it took (hand walk
+ *  2026-12-17, L5: 11.Nxc7+ Ke7 12.Nxa8 took a rook and heard "you let them off
+ *  the hook"). Winning material is what a run is for, never a let-off. */
+function cashedIn(x: TempoMoveInput): boolean {
+  try {
+    const c = new Chess(x.fenBefore);
+    const m = c.move(x.san);
+    if (!m.captured) return false;
+    return legalSeeGain(c.fen(), m.to) < (MATERIAL_VALUE[m.captured] ?? 0);
+  } catch { return false; }
+}
+
 /** The run after a move that stood, and — when a run of `TEMPO_RUN_MIN` or
  *  more just ended — how it ended. */
 export function stepRun(run: TempoRun, x: TempoMoveInput): { run: TempoRun; ended: RunEnd | null } {
@@ -125,6 +140,6 @@ export function stepRun(run: TempoRun, x: TempoMoveInput): { run: TempoRun; ende
   }
   if (run.length < TEMPO_RUN_MIN) return { run: { ...run, length: 0 }, ended: null };
   const cost = costAgainstRead(x);
-  const letOff = bestWasForcing(x) && cost !== null && cost >= LET_OFF_CP;
+  const letOff = !cashedIn(x) && bestWasForcing(x) && cost !== null && cost >= LET_OFF_CP;
   return { run: { ...run, length: 0 }, ended: { length: run.length, letOff } };
 }
