@@ -60,7 +60,7 @@ import { extractMentionedSans } from './arrowEngine';
 import type { SpokenLine } from './voicePackage';
 import { lineProofFromUci, walkableLine, type Proof } from './proof';
 import type { WalkableLine } from '../types';
-import { signedLegalSeeFor, legalSeeGain } from './positionReadingService';
+import { signedLegalSeeFor, legalSeeGain, legalSeeGainFor } from './positionReadingService';
 import { positionOf } from '../utils/samePosition';
 import { routeOnward } from '../utils/routeWords';
 import { captureRunAfterMove } from './captureRun';
@@ -1958,6 +1958,35 @@ function moverLostOverLine(
   return proof.ledger.netPawns < 0;
 }
 
+/** MATERIAL THE MOVER WINS BACK IS NOT A PRICE THEY PAID (hand walk
+ *  2026-12-17, R5: 1.e4 d5 2.Nf3 dxe4 3.Ng5 e5 4.d3 Be7 5.a3?? — "Your a3 let
+ *  them win a piece for a pawn": the line …Bxg5 Bxg5 …Qxg5 dxe4 retakes the
+ *  e4 pawn, which stood en prise to d3 before a3 was played and was won back
+ *  whatever White played). The worth of the mover's captures in the line of
+ *  units that already stood on that square, winnable by the mover on the board
+ *  BEFORE the move — added back to what the move cost them. */
+function backAnyway(fenBefore: string, sans: readonly string[], moverColor: 'white' | 'black'): number {
+  const mover: 'w' | 'b' = moverColor === 'white' ? 'w' : 'b';
+  let before: Chess;
+  try { before = new Chess(fenBefore); } catch { return 0; }
+  const c = new Chess(fenBefore);
+  const seen = new Set<string>();
+  let back = 0;
+  for (let i = 0; i < sans.length; i += 1) {
+    let m;
+    try { m = c.move(sans[i]); } catch { break; }
+    if (!m) break;
+    if (i === 0 || m.color !== mover || !m.captured || m.flags.includes('e')) continue;
+    if (seen.has(m.to)) continue;
+    seen.add(m.to);
+    const was = before.get(m.to as never) as { type?: string; color?: string } | undefined;
+    if (!was || was.color === mover || was.type !== m.captured) continue;
+    if (legalSeeGainFor(fenBefore, m.to as never, mover) <= 0) continue;
+    back += MATERIAL_VALUE[m.captured] ?? 0;
+  }
+  return back;
+}
+
 /** The better move's own engine line avoids the mate the played move walked
  *  into (see the long note in `callInaccuracyDetailed`). */
 /** THE BETTER MOVE TAKES THE TARGET AWAY: the first capture their line makes
@@ -2094,7 +2123,7 @@ export function punishmentOf(
         sans.push(mv.san);
       }
       const proof = proofCut(fenBefore, sans, moverColor === 'white' ? 'w' : 'b');
-      const lost = proof && !proof.mate && proof.ledger ? -proof.ledger.netPawns : 0;
+      const lost = proof && !proof.mate && proof.ledger ? -proof.ledger.netPawns + backAnyway(fenBefore, proof.sans.slice(0, proof.plies), moverColor) : 0;
       if (lost >= MATERIAL_VALUE[m.captured]) {
         return { why: `take your ${NAME[m.captured]} on ${capturedSquare(m)}`, first, lostSquare: capturedSquare(m) };
       }
