@@ -4,15 +4,15 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**749 lines · 16 exports · 59 importers · 24 tests · 0 audits**
+**805 lines · 17 exports · 67 importers · 27 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **❤️ THE HEART OF THE APP — the coach THINKS OUT LOUD FOR the student (David 2026-10-07: "THIS IS THE HEART AND SOUL OF THE APP! THIS IS THE BEHAVIOR THAT TEACHES. THIS IS WHAT ALL THE COMPUTERS ARE BUILT FOR! SO WE CAN THINK OUT LOUD FOR THE USER!")** (CLAUDE.md:31) — names `coachFact`
-- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:437) — names `COMPUTER_CATALOG`
-- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1586) — names `coachFact`
-- **🔒🔒 THE WHY STANDARD — FOUR MEASURES, NOT ONE NUMBER (David 2026-10-14: "Do we need 90%?" → "I like both plans")** (CLAUDE.md:2887) — names `FACT_GROUP`
-- **The standard post-deploy ritual** (CLAUDE.md:7098) — names `coachFact`
+- **❤️ THE HEART OF THE APP — the coach THINKS OUT LOUD FOR the student (David 2026-10-07: "THIS IS THE HEART AND SOUL OF THE APP! THIS IS THE BEHAVIOR THAT TEACHES. THIS IS WHAT ALL THE COMPUTERS ARE BUILT FOR! SO WE CAN THINK OUT LOUD FOR THE USER!")** (CLAUDE.md:34) — names `coachFact`
+- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:443) — names `COMPUTER_CATALOG`
+- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1592) — names `coachFact`
+- **🔒🔒 THE WHY STANDARD — FOUR MEASURES, NOT ONE NUMBER (David 2026-10-14: "Do we need 90%?" → "I like both plans")** (CLAUDE.md:2893) — names `FACT_GROUP`
+- **The standard post-deploy ritual** (CLAUDE.md:7145) — names `coachFact`
 
 ## Who calls in
 
@@ -28,6 +28,9 @@
 - `src/services/coachFeatureService.ts`
 - `src/services/coachMoment.measure.test.ts`
 - `src/services/coachMoment.ts`
+- `src/services/danyaFiring.ts`
+- `src/services/danyaGoldFires.test.ts`
+- `src/services/danyaGoldFiresB5.test.ts`
 - `src/services/deciderWeights.test.ts`
 - `src/services/deciderWeights.ts`
 - `src/services/decisionStakes.test.ts`
@@ -43,9 +46,11 @@
 - `src/services/knownSlips.ts`
 - `src/services/learnBoardTeaching.ts`
 - `src/services/learnTurnDoor.ts`
+- `src/services/lineTactics.ts`
 - `src/services/methodComputers.chat.test.ts`
 - `src/services/moveInsight.ts`
 - `src/services/moveThoughtFacts.ts`
+- `src/services/mutualTie.test.ts`
 - `src/services/openingComputers.wired.test.ts`
 - `src/services/openingStory.ts`
 - `src/services/oppositeBishops.test.ts`
@@ -71,6 +76,9 @@
 - `src/services/tradeComputers.test.ts`
 - `src/services/trapLine.ts`
 - `src/services/trapWords.ts`
+- `src/services/tryLines.ts`
+- `src/services/turnSlots.ts`
+- `src/services/whyNotMove.ts`
 - `src/test/chatAnswersInFull.gate.test.ts`
 - `src/test/doorFact.ts`
 - `src/test/learnDoorFixtures.ts`
@@ -98,68 +106,73 @@
 
 ### `isCoachFactKind` (function) — 2 call sites
 - `src/services/coachMoment.measure.test.ts:43`
-- `src/services/learnTurnDoor.ts:811`
+- `src/services/learnTurnDoor.ts:896`
 
-### `stepOf` (function) — 19 call sites
+### `stepOf` (function) — 21 call sites
 - `src/services/boardComputers.test.ts:81`
 - `src/services/coachFact.test.ts:96`
 - `src/services/coachFact.test.ts:97`
 - `src/services/coachFact.test.ts:101`
 - `src/services/coachFact.test.ts:102`
-- `src/services/coachFeatureService.ts:2762`
-- `src/services/coachFeatureService.ts:3412`
-- `src/services/learnTurnDoor.ts:347`
-- `src/services/learnTurnDoor.ts:1107`
-- `src/services/learnTurnDoor.ts:1168`
-- `src/services/learnTurnDoor.ts:1191`
-- `src/services/learnTurnDoor.ts:1195`
-- `src/services/learnTurnDoor.ts:1249`
-- `src/services/learnTurnDoor.ts:1282`
-- `src/services/learnTurnDoor.ts:1444`
-- `src/services/learnTurnDoor.ts:1472`
-- `src/services/learnTurnDoor.ts:1530`
+- `src/services/coachFeatureService.ts:2931`
+- `src/services/coachFeatureService.ts:3612`
+- `src/services/learnTurnDoor.ts:378`
+- `src/services/learnTurnDoor.ts:909`
+- `src/services/learnTurnDoor.ts:1233`
+- `src/services/learnTurnDoor.ts:1294`
+- `src/services/learnTurnDoor.ts:1323`
+- `src/services/learnTurnDoor.ts:1327`
+- `src/services/learnTurnDoor.ts:1404`
+- `src/services/learnTurnDoor.ts:1437`
+- `src/services/learnTurnDoor.ts:1600`
+- `src/services/learnTurnDoor.ts:1628`
+- `src/services/learnTurnDoor.ts:1686`
 - `src/services/pictureVerdict.ts:180`
-- `src/services/pictureVerdict.ts:451`
+- `src/services/pictureVerdict.ts:455`
+- `src/services/pictureVerdict.ts:479`
 
 ### `placeFact` (function) — 16 call sites
-- `src/services/boardComputers.ts:3497`
-- `src/services/boardComputers.ts:8678`
-- `src/services/learnTurnDoor.ts:827`
-- `src/services/moveThoughtFacts.ts:361`
-- `src/services/moveThoughtFacts.ts:1528`
-- `src/services/moveThoughtFacts.ts:1545`
-- `src/services/openingStory.ts:422`
+- `src/services/boardComputers.ts:4270`
+- `src/services/boardComputers.ts:11409`
+- `src/services/learnTurnDoor.ts:912`
+- `src/services/moveThoughtFacts.ts:479`
+- `src/services/moveThoughtFacts.ts:2004`
+- `src/services/moveThoughtFacts.ts:2021`
+- `src/services/openingStory.ts:424`
 - `src/services/positionFacts.ts:504`
 - `src/services/reviewFacet.ts:101`
 - `src/services/reviewFacet.ts:129`
 - `src/services/reviewFacet.ts:141`
 - `src/services/teachingFact.ts:96`
-- `src/services/thoughtComposer.ts:209`
-- `src/services/thoughtReads.ts:128`
+- `src/services/thoughtComposer.ts:220`
+- `src/services/thoughtReads.ts:133`
 - `src/test/chatAnswersInFull.gate.test.ts:43`
 - `src/test/doorFact.ts:22`
 
 ### `stakesOf` (function) — 15 call sites
-- `src/services/boardComputers.ts:3498`
-- `src/services/boardComputers.ts:8678`
+- `src/services/boardComputers.ts:4271`
+- `src/services/boardComputers.ts:11409`
 - `src/services/coachFact.test.ts:128`
 - `src/services/coachFact.test.ts:134`
 - `src/services/coachFact.test.ts:135`
-- `src/services/learnTurnDoor.ts:828`
-- `src/services/moveThoughtFacts.ts:364`
-- `src/services/moveThoughtFacts.ts:1529`
-- `src/services/moveThoughtFacts.ts:1546`
-- `src/services/openingStory.ts:423`
+- `src/services/learnTurnDoor.ts:913`
+- `src/services/moveThoughtFacts.ts:482`
+- `src/services/moveThoughtFacts.ts:2005`
+- `src/services/moveThoughtFacts.ts:2022`
+- `src/services/openingStory.ts:425`
 - `src/services/positionFacts.ts:512`
 - `src/services/reviewFacet.ts:112`
 - `src/services/teachingFact.ts:98`
-- `src/services/thoughtReads.ts:128`
+- `src/services/thoughtReads.ts:133`
 - `src/test/doorFact.ts:24`
 
 ### `COMPUTER_CATALOG` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `ComputerName` (type) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `CandidateWhy` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `CoachFact` (interface) — 0 call sites
@@ -180,6 +193,8 @@
 - `src/services/boardComputers.test.ts`
 - `src/services/coachFact.test.ts`
 - `src/services/coachMoment.measure.test.ts`
+- `src/services/danyaGoldFires.test.ts`
+- `src/services/danyaGoldFiresB5.test.ts`
 - `src/services/deciderWeights.test.ts`
 - `src/services/decisionStakes.test.ts`
 - `src/services/defenceComputersChat.test.ts`
@@ -187,6 +202,7 @@
 - `src/services/futures.relations.test.ts`
 - `src/services/kingGroupReads.test.ts`
 - `src/services/methodComputers.chat.test.ts`
+- `src/services/mutualTie.test.ts`
 - `src/services/oneGroupTable.gate.test.ts`
 - `src/services/openingComputers.wired.test.ts`
 - `src/services/oppositeBishops.test.ts`

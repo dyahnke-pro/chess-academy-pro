@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**317 lines · 10 exports · 10 importers · 7 tests · 1 audits**
+**432 lines · 14 exports · 19 importers · 11 tests · 1 audits**
 
 ## Locked rules that govern this surface
 
@@ -12,27 +12,49 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ## Who calls in
 
+- `scripts/danya-gold/probe-c6-pirc.ts`
 - `src/components/Coach/CoachTeachPage.tsx`
 - `src/components/Openings/OpeningPlayMode.tsx`
+- `src/services/boardComputers.ts`
 - `src/services/coachFeatureService.ts`
 - `src/services/computedVoiceAudit.report.test.ts`
 - `src/services/fantasyName.test.ts`
+- `src/services/groundedAnswer.ts`
+- `src/services/lastSaidOpening.test.ts`
+- `src/services/mirror6siBuild13.test.ts`
+- `src/services/moveThoughtFacts.ts`
 - `src/services/openingAnnouncement.test.ts`
 - `src/services/openingPositions.test.ts`
 - `src/services/openingSlip.ts`
 - `src/services/openingStory.ts`
+- `src/services/roadNotTaken.ts`
+- `src/services/squareReads.test.ts`
+- `src/services/teachingSentence.ts`
 - `src/services/walkOct2a.test.ts`
 
 ## Exports and every call site
 
-### `spokenOpeningLabel` (function) — 7 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9608`
-- `src/components/Coach/CoachTeachPage.tsx:9616`
+### `spokenOpeningLabel` (function) — 8 call sites
+- `src/components/Coach/CoachTeachPage.tsx:9832`
+- `src/components/Coach/CoachTeachPage.tsx:9840`
 - `src/services/fantasyName.test.ts:9`
 - `src/services/fantasyName.test.ts:10`
 - `src/services/fantasyName.test.ts:15`
+- `src/services/groundedAnswer.ts:8161`
 - `src/services/openingAnnouncement.test.ts:156`
 - `src/services/openingAnnouncement.test.ts:159`
+
+### `openingInWords` (function) — 3 call sites
+- `src/services/boardComputers.ts:6063`
+- `src/services/openingStory.ts:498`
+- `src/services/teachingSentence.ts:5222`
+
+### `openingRoadsAhead` (function) — 5 call sites
+- `scripts/danya-gold/probe-c6-pirc.ts:11`
+- `src/services/boardComputers.ts:6062`
+- `src/services/squareReads.test.ts:97`
+- `src/services/squareReads.test.ts:101`
+- `src/services/squareReads.test.ts:102`
 
 ### `openingAnnouncement` (function) — 34 call sites
 - `src/services/computedVoiceAudit.report.test.ts:295`
@@ -71,40 +93,62 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/walkOct2a.test.ts:72`
 
 ### `leftBookSentence` (function) — 1 call site
-- `src/services/openingSlip.ts:451`
+- `src/services/openingSlip.ts:489`
 
 ### `departureAgainstPlan` (function) — 3 call sites
 - `src/services/openingAnnouncement.test.ts:228`
 - `src/services/openingAnnouncement.test.ts:233`
 - `src/services/openingAnnouncement.test.ts:238`
 
-### `openingAnnouncementForGame` (function) — 4 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9617`
-- `src/services/coachFeatureService.ts:2514`
+### `openingAnnouncementForGame` (function) — 7 call sites
+- `scripts/danya-gold/probe-c6-pirc.ts:10`
+- `src/components/Coach/CoachTeachPage.tsx:9841`
+- `src/services/boardComputers.ts:6061`
+- `src/services/lastSaidOpening.test.ts:22`
 - `src/services/openingAnnouncement.test.ts:173`
 - `src/services/openingAnnouncement.test.ts:174`
+- `src/services/squareReads.test.ts:107`
 
 ### `warmOpeningBook` (function) — 2 call sites
-- `src/components/Coach/CoachTeachPage.tsx:1082`
+- `src/components/Coach/CoachTeachPage.tsx:1179`
 - `src/components/Openings/OpeningPlayMode.tsx:435`
 
 ### `studentJustLeftBook` (function) — 6 call sites
-- `src/components/Coach/CoachTeachPage.tsx:12849`
-- `src/components/Coach/CoachTeachPage.tsx:12906`
+- `src/components/Coach/CoachTeachPage.tsx:13220`
+- `src/components/Coach/CoachTeachPage.tsx:13279`
 - `src/services/openingAnnouncement.test.ts:179`
 - `src/services/openingAnnouncement.test.ts:188`
 - `src/services/openingAnnouncement.test.ts:189`
 - `src/services/openingAnnouncement.test.ts:190`
 
-### `openingNameForBoard` (function) — 4 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9597`
-- `src/services/coachFeatureService.ts:2508`
+### `historyLengthReachesBoard` (function) — 2 call sites
+- `src/services/mirror6siBuild13.test.ts:47`
+- `src/services/mirror6siBuild13.test.ts:54`
+
+### `historyReachesBoard` (function) — 3 call sites
+- `src/services/moveThoughtFacts.ts:651`
+- `src/services/tryLines.b14.test.ts:154`
+- `src/services/tryLines.b14.test.ts:158`
+
+### `openingNameForBoard` (function) — 14 call sites
+- `scripts/danya-gold/probe-c6-pirc.ts:8`
+- `src/components/Coach/CoachTeachPage.tsx:9821`
+- `src/services/coachFeatureService.ts:2747`
+- `src/services/lastSaidOpening.test.ts:13`
+- `src/services/lastSaidOpening.test.ts:20`
+- `src/services/mirror6siBuild13.test.ts:48`
+- `src/services/mirror6siBuild13.test.ts:55`
+- `src/services/moveThoughtFacts.ts:267`
+- `src/services/moveThoughtFacts.ts:651`
 - `src/services/openingPositions.test.ts:30`
-- `src/services/openingStory.ts:191`
+- `src/services/openingStory.ts:194`
+- `src/services/roadNotTaken.ts:33`
+- `src/services/squareReads.test.ts:106`
+- `src/services/tryLines.b14.test.ts:155`
 
 ### `theirOpeningVerdict` (function) — 7 call sites
-- `src/components/Coach/CoachTeachPage.tsx:13354`
-- `src/services/coachFeatureService.ts:2825`
+- `src/components/Coach/CoachTeachPage.tsx:13728`
+- `src/services/boardComputers.ts:6048`
 - `src/services/openingAnnouncement.test.ts:211`
 - `src/services/openingAnnouncement.test.ts:212`
 - `src/services/openingAnnouncement.test.ts:216`
@@ -112,7 +156,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/openingAnnouncement.test.ts:218`
 
 ### `learnNameMaySpeak` (function) — 6 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9611`
+- `src/components/Coach/CoachTeachPage.tsx:9835`
 - `src/services/openingAnnouncement.test.ts:263`
 - `src/services/openingAnnouncement.test.ts:264`
 - `src/services/openingAnnouncement.test.ts:267`
@@ -123,9 +167,13 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 - `src/services/computedVoiceAudit.report.test.ts`
 - `src/services/fantasyName.test.ts`
+- `src/services/lastSaidOpening.test.ts`
+- `src/services/mirror6siBuild13.test.ts`
 - `src/services/openingAnnouncement.test.ts`
 - `src/services/openingAnnouncementIdea.test.ts`
 - `src/services/openingPositions.test.ts`
+- `src/services/squareReads.test.ts`
+- `src/services/tryLines.b14.test.ts`
 - `src/services/walkOct2a.test.ts`
 - `src/test/learnNamesNoMoveUnasked.gate.test.ts`
 

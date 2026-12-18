@@ -4,35 +4,37 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**278 lines · 2 exports · 5 importers · 1 tests · 0 audits**
+**277 lines · 2 exports · 6 importers · 1 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5852) — names `openingEquivalence`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6032) — names `openingEquivalence`
 
 ## Who calls in
 
-- `src/services/moveThoughtFacts.ts`
+- `src/services/boardComputers.ts`
 - `src/services/orderComputers.test.ts`
 - `src/services/orderReads.ts`
 - `src/services/orderTeaching.ts`
 - `src/services/reviewOpeningTheory.ts`
+- `src/services/theoryReads.ts`
 
 ## Exports and every call site
 
 ### `flipFen` (function) — 1 call site
-- `src/services/orderComputers.test.ts:249`
+- `src/services/orderComputers.test.ts:257`
 
-### `openingEquivalence` (function) — 9 call sites
-- `src/services/moveThoughtFacts.ts:439`
-- `src/services/orderComputers.test.ts:219`
+### `openingEquivalence` (function) — 10 call sites
+- `src/services/boardComputers.ts:7938`
 - `src/services/orderComputers.test.ts:227`
-- `src/services/orderComputers.test.ts:241`
-- `src/services/orderComputers.test.ts:245`
-- `src/services/orderComputers.test.ts:246`
+- `src/services/orderComputers.test.ts:235`
+- `src/services/orderComputers.test.ts:249`
+- `src/services/orderComputers.test.ts:253`
+- `src/services/orderComputers.test.ts:254`
 - `src/services/orderReads.ts:70`
 - `src/services/orderTeaching.ts:121`
-- `src/services/reviewOpeningTheory.ts:475`
+- `src/services/reviewOpeningTheory.ts:482`
+- `src/services/theoryReads.ts:279`
 
 ## Tests
 

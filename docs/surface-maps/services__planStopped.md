@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**148 lines · 2 exports · 2 importers · 1 tests · 0 audits**
+**150 lines · 2 exports · 2 importers · 1 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -20,14 +20,14 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ### `planStoppedProof` (function) — 3 call sites
 - `src/services/planStopped.test.ts:14`
 - `src/services/planStopped.test.ts:74`
-- `src/services/planThread.ts:183`
+- `src/services/planThread.ts:190`
 
 ### `planStoppedLine` (function) — 5 call sites
 - `src/services/planStopped.test.ts:50`
 - `src/services/planStopped.test.ts:53`
 - `src/services/planStopped.test.ts:61`
 - `src/services/planStopped.test.ts:65`
-- `src/services/planThread.ts:208`
+- `src/services/planThread.ts:215`
 
 ## Tests
 

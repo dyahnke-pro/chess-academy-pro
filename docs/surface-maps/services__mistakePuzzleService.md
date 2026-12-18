@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1672 lines · 25 exports · 38 importers · 27 tests · 5 audits**
+**1673 lines · 25 exports · 38 importers · 27 tests · 5 audits**
 
 ## Locked rules that govern this surface
 
-- **The standard post-deploy ritual** (CLAUDE.md:7061) — names `gradeMistakePuzzle`
+- **The standard post-deploy ritual** (CLAUDE.md:7160) — names `gradeMistakePuzzle`
 
 ## Who calls in
 
@@ -78,7 +78,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `mistakeProvenanceFromGame` (function) — 3 call sites
-- `src/services/autoAnalyzeGame.ts:720`
+- `src/services/autoAnalyzeGame.ts:722`
 - `src/services/mistakeProvenance.test.ts:81`
 - `src/services/mistakeProvenance.test.ts:88`
 
@@ -86,7 +86,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `provenanceForGameId` (function) — 5 call sites
-- `src/services/discussionPractice.ts:368`
+- `src/services/discussionPractice.ts:386`
 - `src/services/mistakeProvenance.test.ts:98`
 - `src/services/mistakeProvenance.test.ts:104`
 - `src/services/mistakeProvenance.test.ts:107`
@@ -108,25 +108,25 @@
 - `scripts/pro-repertoire/build-pro-sublines.mjs:63`
 - `scripts/pro-repertoire/build-pro-sublines.mjs:157`
 - `scripts/pro-repertoire/build-pro-sublines.mjs:178`
-- `src/components/Coach/CoachTeachPage.tsx:8705`
-- `src/components/Coach/CoachTeachPage.tsx:8729`
+- `src/components/Coach/CoachTeachPage.tsx:8837`
+- `src/components/Coach/CoachTeachPage.tsx:8861`
 - `src/components/Coach/MoveListPanel.tsx:18`
 - `src/components/Coach/MoveListPanel.tsx:98`
 - `src/hooks/useAcceptableMoves.ts:38`
 - `src/hooks/useAcceptableMoves.ts:88`
 - `src/hooks/useDiscussionPractice.ts:301`
 - `src/hooks/useDiscussionPractice.ts:487`
-- `src/hooks/usePracticePosition.ts:9`
-- `src/hooks/usePracticePosition.ts:104`
-- `src/services/autoAnalyzeGame.ts:471`
-- `src/services/autoAnalyzeGame.ts:628`
+- `src/hooks/usePracticePosition.ts:10`
+- `src/hooks/usePracticePosition.ts:105`
+- `src/services/autoAnalyzeGame.ts:473`
+- `src/services/autoAnalyzeGame.ts:630`
 - `src/services/computerAccuracy.audit.test.ts:107`
 - `src/services/deliberation.ts:162`
 - `src/services/deliberation.ts:275`
 - `src/services/deliberation.ts:282`
 - `src/services/deliberation.ts:314`
 - `src/services/deliberation.ts:316`
-- `src/services/deliberation.ts:365`
+- `src/services/deliberation.ts:369`
 - `src/services/endgameDrillService.ts:103`
 - `src/services/endgameDrillService.ts:139`
 - `src/services/endgameDrillService.ts:144`
@@ -138,43 +138,43 @@
 - `src/services/methodSignals.ts:93`
 - `src/services/mistakeNarration.ts:130`
 - `src/services/mistakeNarration.ts:598`
-- `src/services/openingGenerator.ts:3509`
-- `src/services/openingGenerator.ts:3697`
-- `src/services/openingGenerator.ts:3701`
-- `src/services/openingGenerator.ts:3706`
-- `src/services/opponentIntent.ts:39`
-- `src/services/opponentIntent.ts:70`
-- `src/services/opponentIntent.ts:77`
+- `src/services/openingGenerator.ts:3512`
+- `src/services/openingGenerator.ts:3700`
+- `src/services/openingGenerator.ts:3704`
+- `src/services/openingGenerator.ts:3709`
+- `src/services/opponentIntent.ts:43`
+- `src/services/opponentIntent.ts:74`
+- `src/services/opponentIntent.ts:81`
 - `src/services/opponentMoveReads.ts:79`
 - `src/services/opponentMoveReads.ts:194`
 - `src/services/opponentMoveReads.ts:378`
 - `src/services/opponentMoveReads.ts:462`
 - `src/services/opponentMoveReads.ts:502`
-- `src/services/opponentMoveReads.ts:569`
+- `src/services/opponentMoveReads.ts:573`
 - `src/services/principleQuiz.ts:47`
 - `src/services/principleQuiz.ts:70`
 - `src/services/principleQuiz.ts:125`
 - `src/services/principleQuiz.ts:147`
 - `src/services/tacticClassifierService.ts:422`
 - `src/services/tacticClassifierService.ts:539`
-- `src/services/wrongTryRefutation.ts:69`
-- `src/services/wrongTryRefutation.ts:94`
+- `src/services/wrongTryRefutation.ts:84`
+- `src/services/wrongTryRefutation.ts:115`
 - `src/test/everySurfaceSpeaks.test.ts:54`
 - `src/test/everySurfaceSpeaks.test.ts:99`
 
 ### `replayPgnToFens` (function) — 19 call sites
 - `src/components/Coach/CoachReviewSessionPage.oddsGame.test.ts:47`
 - `src/components/Coach/CoachReviewSessionPage.tsx:129`
-- `src/services/autoAnalyzeGame.ts:567`
-- `src/services/autoAnalyzeGame.ts:599`
-- `src/services/autoAnalyzeGame.ts:874`
-- `src/services/gameAnalysisService.ts:440`
-- `src/services/gameAnalysisService.ts:1604`
-- `src/services/gameAnalysisService.ts:1974`
-- `src/services/gameAnalysisService.ts:2577`
-- `src/services/gameAnalysisService.ts:2647`
-- `src/services/gameAnalysisService.ts:3293`
-- `src/services/gameAnalysisService.ts:3305`
+- `src/services/autoAnalyzeGame.ts:569`
+- `src/services/autoAnalyzeGame.ts:601`
+- `src/services/autoAnalyzeGame.ts:877`
+- `src/services/gameAnalysisService.ts:442`
+- `src/services/gameAnalysisService.ts:1649`
+- `src/services/gameAnalysisService.ts:2077`
+- `src/services/gameAnalysisService.ts:2688`
+- `src/services/gameAnalysisService.ts:2758`
+- `src/services/gameAnalysisService.ts:3442`
+- `src/services/gameAnalysisService.ts:3475`
 - `src/services/recordReprice.measure.test.ts:80`
 - `src/services/recordReprice.ts:76`
 - `src/services/reviewReadAhead.test.ts:43`
@@ -185,8 +185,8 @@
 
 ### `determinePlayerColor` (function) — 11 call sites
 - `src/components/Tactics/AnalysisPracticePage.tsx:119`
-- `src/services/autoAnalyzeGame.ts:597`
-- `src/services/autoAnalyzeGame.ts:872`
+- `src/services/autoAnalyzeGame.ts:599`
+- `src/services/autoAnalyzeGame.ts:875`
 - `src/services/determinePlayerColor.test.ts:15`
 - `src/services/determinePlayerColor.test.ts:18`
 - `src/services/determinePlayerColor.test.ts:21`
@@ -197,9 +197,9 @@
 - `src/test/seatResolversReadDeclaredSeat.test.ts:16`
 
 ### `generateMistakePuzzlesFromGame` (function) — 20 call sites
-- `src/services/autoAnalyzeGame.ts:344`
-- `src/services/autoAnalyzeGame.ts:361`
-- `src/services/gameAnalysisService.ts:2533`
+- `src/services/autoAnalyzeGame.ts:346`
+- `src/services/autoAnalyzeGame.ts:363`
+- `src/services/gameAnalysisService.ts:2642`
 - `src/services/mistakePuzzleService.test.ts:111`
 - `src/services/mistakePuzzleService.test.ts:164`
 - `src/services/mistakePuzzleService.test.ts:190`
@@ -231,11 +231,11 @@
 - `src/services/recordReprice.test.ts:117`
 
 ### `rerenderMistakeNarration` (function) — 2 call sites
-- `src/components/Puzzles/MistakePuzzleBoard.tsx:508`
+- `src/components/Puzzles/MistakePuzzleBoard.tsx:509`
 - `src/services/depthCount.measure.test.ts:88`
 
 ### `addMistakePuzzleFromCapture` (function) — 8 call sites
-- `src/services/discussionPractice.ts:369`
+- `src/services/discussionPractice.ts:387`
 - `src/services/mistakeProvenance.test.ts:117`
 - `src/services/mistakePuzzleCapture.test.ts:22`
 - `src/services/mistakePuzzleCapture.test.ts:35`
@@ -248,12 +248,12 @@
 - `src/services/takenBackPuzzles.ts:175`
 
 ### `puzzlePositionKey` (function) — 3 call sites
-- `src/services/autoAnalyzeGame.ts:1053`
-- `src/services/autoAnalyzeGame.ts:1057`
+- `src/services/autoAnalyzeGame.ts:1056`
+- `src/services/autoAnalyzeGame.ts:1060`
 - `src/services/mistakePuzzleService.test.ts:448`
 
 ### `attachCalcLines` (function) — 3 call sites
-- `src/services/coachFeatureService.ts:6561`
+- `src/services/coachFeatureService.ts:6821`
 - `src/services/gameCalculationPuzzleService.test.ts:126`
 - `src/services/gameCalculationPuzzleService.test.ts:144`
 
@@ -272,7 +272,7 @@
 - `src/services/mistakePuzzleService.sequence.test.ts:72`
 
 ### `buildMistakePuzzleFromCapture` (function) — 6 call sites
-- `src/services/autoAnalyzeGame.ts:1060`
+- `src/services/autoAnalyzeGame.ts:1063`
 - `src/services/misconceptionDrill.test.ts:22`
 - `src/services/misconceptionDrill.test.ts:24`
 - `src/services/misconceptionDrill.test.ts:33`
@@ -301,7 +301,7 @@
 - `src/services/recordReprice.test.ts:123`
 
 ### `gradeMistakePuzzle` (function) — 14 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3388`
+- `src/components/Coach/CoachTeachPage.tsx:3520`
 - `src/components/Puzzles/MyMistakesPage.tsx:289`
 - `src/components/Tactics/TacticCreatePage.tsx:201`
 - `src/services/conceptSchedule.test.ts:41`

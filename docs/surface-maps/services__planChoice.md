@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**383 lines · 9 exports · 8 importers · 7 tests · 0 audits**
+**387 lines · 9 exports · 8 importers · 7 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -24,11 +24,11 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ## Exports and every call site
 
 ### `methodRead` (function) — 19 call sites
-- `src/services/boardPlanFacts.ts:149`
+- `src/services/boardPlanFacts.ts:238`
 - `src/services/deferredAnswers.realGame.test.ts:12`
 - `src/services/deferredAnswers.realGame.test.ts:26`
-- `src/services/groundedAnswer.ts:3998`
-- `src/services/groundedAnswer.ts:7146`
+- `src/services/groundedAnswer.ts:4014`
+- `src/services/groundedAnswer.ts:7164`
 - `src/services/namesStudentMove.leaks.test.ts:28`
 - `src/services/namesStudentMove.leaks.test.ts:34`
 - `src/services/oneWorstPiece.test.ts:30`
@@ -41,19 +41,19 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/planChoice.test.ts:174`
 - `src/services/planChoice.test.ts:193`
 - `src/services/planChoice.test.ts:196`
-- `src/services/planThread.ts:256`
+- `src/services/planThread.ts:263`
 - `src/test/thinkMarkClosed.gate.test.ts:60`
 
 ### `planWorth` (function) — 3 call sites
 - `src/services/planChoice.test.ts:181`
-- `src/services/planThread.ts:267`
-- `src/services/planThread.ts:268`
+- `src/services/planThread.ts:274`
+- `src/services/planThread.ts:275`
 
 ### `whyThisPlan` (function) — 4 call sites
-- `src/services/boardPlanFacts.ts:153`
+- `src/services/boardPlanFacts.ts:242`
 - `src/services/planChoice.test.ts:20`
 - `src/services/planChoice.test.ts:26`
-- `src/services/planThread.ts:260`
+- `src/services/planThread.ts:267`
 
 ### `RouteArrow` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -65,12 +65,12 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/planChoice.test.ts:167`
 
 ### `methodPlanSentence` (function) — 2 call sites
-- `src/services/boardPlanFacts.ts:150`
-- `src/services/planThread.ts:257`
+- `src/services/boardPlanFacts.ts:239`
+- `src/services/planThread.ts:264`
 
 ### `methodLine` (function) — 9 call sites
 - `src/services/deferredAnswers.realGame.test.ts:12`
-- `src/services/groundedAnswer.ts:4000`
+- `src/services/groundedAnswer.ts:4016`
 - `src/services/namesStudentMove.leaks.test.ts:29`
 - `src/services/oneWorstPiece.test.ts:32`
 - `src/services/planChoice.test.ts:34`
@@ -83,7 +83,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/planChoice.test.ts:170`
 
 ### `weaknessLine` (function) — 1 call site
-- `src/services/groundedAnswer.ts:7147`
+- `src/services/groundedAnswer.ts:7165`
 
 ## Tests
 

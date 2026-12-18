@@ -4,43 +4,43 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**793 lines · 29 exports · 30 importers · 23 tests · 33 audits**
+**791 lines · 29 exports · 30 importers · 22 tests · 33 audits**
 
 ## Locked rules that govern this surface
 
-- **❤️ THE HEART OF THE APP — the coach THINKS OUT LOUD FOR the student (David 2026-10-07: "THIS IS THE HEART AND SOUL OF THE APP! THIS IS THE BEHAVIOR THAT TEACHES. THIS IS WHAT ALL THE COMPUTERS ARE BUILT FOR! SO WE CAN THINK OUT LOUD FOR THE USER!")** (CLAUDE.md:36) — names `decide`
-- **🔒🔒 EVERY FACT KNOWS ITS BOARD, AND ONE RENDERER WRITES THE TEACHING SENTENCE (David 2026-11-20: "We give it a rule to speak teaching sentences" → "we also need to mark the current board somehow with an identifier" → "Or past?" → "Lock these last two in")** (CLAUDE.md:48) — names `decide`
-- **🎯 § MISSIONS — CAMPAIGN TEACHES ONE HABIT PER PHASE (David 2026-10-21, WO-MISSIONS-01)** (CLAUDE.md:130) — names `decide`
-- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:233) — names `decide`
-- **Where it is going: the HEAT MAP (David 2026-09-18)** (CLAUDE.md:512) — names `decide`
-- **🔗 CAPABILITY PARITY — IF ONE SIGNAL CARRIES IT, THEY ALL DO (David 2026-09-16: "if tactics and puzzles have something so should everything else. The goal is one coach with the same structure and capabilities everywhere, just used differently depending on the tab or functions it's performing").** (CLAUDE.md:746) — names `decide`
-- **🧭 BEFORE ANY COACH BUILD — read the two coach docs first (David 2026-09-08, LOCKED: "I want you referring to the file every time you start a new build").** (CLAUDE.md:782) — names `decide`
-- **G2. Audit-stream pull on EVERY runtime-touching change.** (CLAUDE.md:1275) — names `decide`
-- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1381) — names `decide`
-- **G4.5.1 THE COMPUTER CUTS AT NARRATION TIME — never a branch in code (David 2026-09-16: "we don't make a cut on the code side, the computer that ranks the narrations does. At narrations time. If the battery is more important than the pin, then the pin stays quiet and the battery wins").** (CLAUDE.md:1491) — names `decide`
-- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1557) — names `FACT_ROLE`, `coachDecider`, `decide`
-- **G4.5.16 TEACH THE METHOD, NOT ONLY THE BOARD (David 2026-09-16: "Calling out pins and forks isn't teaching. Future moves, how to think, threat identification, that is teaching").** (CLAUDE.md:1636) — names `coachDecider`
-- **G6. Arrows on every step-by-step coach move — DRAWN BY CODE, never by the model, never validated after the fact.** (CLAUDE.md:1821) — names `decide`
-- **G8.5 NOTHING BUILT-BUT-UNWIRED, NO ORPHANS LEFT BEHIND (David 2026-09-29, LOCKED: "You need to FULLY understand ALL code related to your builds. No more leaving things built but not wired, or changes made but leaving orphan components." → "Yes. Lock that in").** (CLAUDE.md:1989) — names `decide`
-- **🔒🔒 THE WHY STANDARD — FOUR MEASURES, NOT ONE NUMBER (David 2026-10-14: "Do we need 90%?" → "I like both plans")** (CLAUDE.md:2887) — names `DNA_BEAT`, `decide`
-- **🔒🔒 EVERY SPOKEN CONCLUSION CARRIES ITS PROOF — the proof is the thinking out loud (David 2026-10-07: "Anything that gets proven is stated out loud?" → "Yes. I have a feeling it will backfire but I think a decent starting spot.")** (CLAUDE.md:2917) — names `decide`
-- **🚫🚫 NO YES-MAN — PUSH BACK, IMPROVE HIS LOGIC, EVERY TIME (David 2026-08-26, emphatic, ALL CAPS: "DO NOT BE A YES MAN! PUSH BACK! IMPROVE ON MY LOGIC, IDEA, OR TRAIN OF THOUGHT!").** (CLAUDE.md:2972) — names `decide`
-- **⏰ Standing notes** (CLAUDE.md:3637) — names `decide`
-- **🔒🔒 THE SEAT IS PART OF THE SELECTION — a position alone never identifies a teaching claim (found reading a real prod game, 2026-09-17).** (CLAUDE.md:4464) — names `decide`
-- **🔒🔒 ONE PERSPECTIVE ACROSS THE WHOLE APP — student = "you/your", opponent = "they/their", NEVER "we/our" (David 2026-08-28, LOCKED: "We should always have the coach narrate the same perspective across app." → "'They/their' for opponent speech. Because we do narrate their moves as well." → "Then yes. Lock in and make changes across entire app.").** (CLAUDE.md:4524) — names `decide`
-- **🔒🔒 THE COMPUTER DECIDES WHAT IS SPOKEN — importance is COMPUTED, not left to the LLM (David 2026-08-26, LOCKED). And DNA runs through BOTH the computer AND the LLM.** (CLAUDE.md:4565) — names `decide`
-- **🔒🔒 EVERYTHING IS ALGO-BASED AND TAILORS TO THE USER — supreme law for every decision the coach makes (David 2026-09-17: "we are ALL ALGO BASED! we teach based off of recorded mistakes. but if no information on player then i guess we should teach at their level" → "everything from now on is algo based so it tailors to the user. write that down").** (CLAUDE.md:4614) — names `decide`
-- **🔒🔒 EVERY ALGO-BASED BUILD SHIPS WITH AN AUDIT TOOL — the decision must be observable, not just its prose (David 2026-09-20: "I want audit tools on all algo based builds").** (CLAUDE.md:4668) — names `coachDecider`, `decide`
-- **🔒🔒 THE RATING IS ALGO-BASED AND TAILORED TO THE USER — there is no hand-set preset, and the teaching layer must READ THE ADAPTIVE ONE (David 2026-09-17: "we use algo based ratings now, tailered specifically to the user").** (CLAUDE.md:4819) — names `decide`
-- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4847) — names `decide`
-- **🔒🔒 THE APP'S COACH VOICE — LOCKED, SUPREME VOICE LAW (David 2026-07-06, emphatic: "LOCK ALL OF THIS IN!!! THIS IS THE NEW VOICE OF THE APP!!!")** (CLAUDE.md:5871) — names `decide`
-- **🔒🔒 SUPERSEDED 2026-08-05 — THE MID-GAME CARDS ARE GONE FROM LEARN. The RECORD stays; the INTERRUPTION does not.** (CLAUDE.md:5907) — names `decide`
-- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5942) — names `learnErrorBarCp`
-- **Deployment Policy** (CLAUDE.md:6294) — names `decide`
-- **🔒🔒 THE ACCURACY BAR IS 100% — every board claim true, no stopping short (David 2026-10-01: "We go until 100% accuracy. No reason to stop short. Set the new bar in memory")** (CLAUDE.md:6578) — names `decide`
-- **🔒🔒 AUDIT LIKE DAVID — PICTURE FIRST, INSTRUMENT SECOND, ENGINE ON EVERY CLAIM (David 2026-10-19: "learn from this audit … get as good as me. lets see some recursive self improvement")** (CLAUDE.md:6678) — names `decide`
-- **🔒🔒 TWO AUDITS EVERY RUN — ONE PER SURFACE (David 2026-09-16: "Have you ran a learn with coach session? I want two audits each run. One for each surface").** (CLAUDE.md:6977) — names `coachDecider`
-- **The standard post-deploy ritual** (CLAUDE.md:7096) — names `coachDecider`, `decide`
+- **❤️ THE HEART OF THE APP — the coach THINKS OUT LOUD FOR the student (David 2026-10-07: "THIS IS THE HEART AND SOUL OF THE APP! THIS IS THE BEHAVIOR THAT TEACHES. THIS IS WHAT ALL THE COMPUTERS ARE BUILT FOR! SO WE CAN THINK OUT LOUD FOR THE USER!")** (CLAUDE.md:39) — names `decide`
+- **🔒🔒 EVERY FACT KNOWS ITS BOARD, AND ONE RENDERER WRITES THE TEACHING SENTENCE (David 2026-11-20: "We give it a rule to speak teaching sentences" → "we also need to mark the current board somehow with an identifier" → "Or past?" → "Lock these last two in")** (CLAUDE.md:51) — names `decide`
+- **🎯 § MISSIONS — CAMPAIGN TEACHES ONE HABIT PER PHASE (David 2026-10-21, WO-MISSIONS-01)** (CLAUDE.md:133) — names `decide`
+- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:239) — names `decide`
+- **Where it is going: the HEAT MAP (David 2026-09-18)** (CLAUDE.md:518) — names `decide`
+- **🔗 CAPABILITY PARITY — IF ONE SIGNAL CARRIES IT, THEY ALL DO (David 2026-09-16: "if tactics and puzzles have something so should everything else. The goal is one coach with the same structure and capabilities everywhere, just used differently depending on the tab or functions it's performing").** (CLAUDE.md:752) — names `decide`
+- **🧭 BEFORE ANY COACH BUILD — read the two coach docs first (David 2026-09-08, LOCKED: "I want you referring to the file every time you start a new build").** (CLAUDE.md:788) — names `decide`
+- **G2. Audit-stream pull on EVERY runtime-touching change.** (CLAUDE.md:1281) — names `decide`
+- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1387) — names `decide`
+- **G4.5.1 THE COMPUTER CUTS AT NARRATION TIME — never a branch in code (David 2026-09-16: "we don't make a cut on the code side, the computer that ranks the narrations does. At narrations time. If the battery is more important than the pin, then the pin stays quiet and the battery wins").** (CLAUDE.md:1497) — names `decide`
+- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1563) — names `FACT_ROLE`, `coachDecider`, `decide`
+- **G4.5.16 TEACH THE METHOD, NOT ONLY THE BOARD (David 2026-09-16: "Calling out pins and forks isn't teaching. Future moves, how to think, threat identification, that is teaching").** (CLAUDE.md:1642) — names `coachDecider`
+- **G6. Arrows on every step-by-step coach move — DRAWN BY CODE, never by the model, never validated after the fact.** (CLAUDE.md:1827) — names `decide`
+- **G8.5 NOTHING BUILT-BUT-UNWIRED, NO ORPHANS LEFT BEHIND (David 2026-09-29, LOCKED: "You need to FULLY understand ALL code related to your builds. No more leaving things built but not wired, or changes made but leaving orphan components." → "Yes. Lock that in").** (CLAUDE.md:1995) — names `decide`
+- **🔒🔒 THE WHY STANDARD — FOUR MEASURES, NOT ONE NUMBER (David 2026-10-14: "Do we need 90%?" → "I like both plans")** (CLAUDE.md:2893) — names `DNA_BEAT`, `decide`
+- **🔒🔒 EVERY SPOKEN CONCLUSION CARRIES ITS PROOF — the proof is the thinking out loud (David 2026-10-07: "Anything that gets proven is stated out loud?" → "Yes. I have a feeling it will backfire but I think a decent starting spot.")** (CLAUDE.md:2923) — names `decide`
+- **🚫🚫 NO YES-MAN — PUSH BACK, IMPROVE HIS LOGIC, EVERY TIME (David 2026-08-26, emphatic, ALL CAPS: "DO NOT BE A YES MAN! PUSH BACK! IMPROVE ON MY LOGIC, IDEA, OR TRAIN OF THOUGHT!").** (CLAUDE.md:2978) — names `decide`
+- **⏰ Standing notes** (CLAUDE.md:3643) — names `decide`
+- **🔒🔒 THE SEAT IS PART OF THE SELECTION — a position alone never identifies a teaching claim (found reading a real prod game, 2026-09-17).** (CLAUDE.md:4492) — names `decide`
+- **🔒🔒 ONE PERSPECTIVE ACROSS THE WHOLE APP — student = "you/your", opponent = "they/their", NEVER "we/our" (David 2026-08-28, LOCKED: "We should always have the coach narrate the same perspective across app." → "'They/their' for opponent speech. Because we do narrate their moves as well." → "Then yes. Lock in and make changes across entire app.").** (CLAUDE.md:4552) — names `decide`
+- **🔒🔒 THE COMPUTER DECIDES WHAT IS SPOKEN — importance is COMPUTED, not left to the LLM (David 2026-08-26, LOCKED). And DNA runs through BOTH the computer AND the LLM.** (CLAUDE.md:4593) — names `decide`
+- **🔒🔒 EVERYTHING IS ALGO-BASED AND TAILORS TO THE USER — supreme law for every decision the coach makes (David 2026-09-17: "we are ALL ALGO BASED! we teach based off of recorded mistakes. but if no information on player then i guess we should teach at their level" → "everything from now on is algo based so it tailors to the user. write that down").** (CLAUDE.md:4642) — names `decide`
+- **🔒🔒 EVERY ALGO-BASED BUILD SHIPS WITH AN AUDIT TOOL — the decision must be observable, not just its prose (David 2026-09-20: "I want audit tools on all algo based builds").** (CLAUDE.md:4696) — names `coachDecider`, `decide`
+- **🔒🔒 THE RATING IS ALGO-BASED AND TAILORED TO THE USER — there is no hand-set preset, and the teaching layer must READ THE ADAPTIVE ONE (David 2026-09-17: "we use algo based ratings now, tailered specifically to the user").** (CLAUDE.md:4847) — names `decide`
+- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4875) — names `decide`
+- **🔒🔒 THE APP'S COACH VOICE — LOCKED, SUPREME VOICE LAW (David 2026-07-06, emphatic: "LOCK ALL OF THIS IN!!! THIS IS THE NEW VOICE OF THE APP!!!")** (CLAUDE.md:5899) — names `decide`
+- **🔒🔒 SUPERSEDED 2026-08-05 — THE MID-GAME CARDS ARE GONE FROM LEARN. The RECORD stays; the INTERRUPTION does not.** (CLAUDE.md:5935) — names `decide`
+- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5981) — names `learnErrorBarCp`
+- **Deployment Policy** (CLAUDE.md:6341) — names `decide`
+- **🔒🔒 THE ACCURACY BAR IS 100% — every board claim true, no stopping short (David 2026-10-01: "We go until 100% accuracy. No reason to stop short. Set the new bar in memory")** (CLAUDE.md:6625) — names `decide`
+- **🔒🔒 AUDIT LIKE DAVID — PICTURE FIRST, INSTRUMENT SECOND, ENGINE ON EVERY CLAIM (David 2026-10-19: "learn from this audit … get as good as me. lets see some recursive self improvement")** (CLAUDE.md:6725) — names `decide`
+- **🔒🔒 TWO AUDITS EVERY RUN — ONE PER SURFACE (David 2026-09-16: "Have you ran a learn with coach session? I want two audits each run. One for each surface").** (CLAUDE.md:7024) — names `coachDecider`
+- **The standard post-deploy ritual** (CLAUDE.md:7143) — names `coachDecider`, `decide`
 
 ## Who calls in
 
@@ -81,25 +81,25 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `coachTurn` (function) — 22 call sites
-- `src/components/Coach/CoachTeachPage.tsx:10335`
-- `src/components/Coach/CoachTeachPage.tsx:12458`
+- `src/components/Coach/CoachTeachPage.tsx:10469`
+- `src/components/Coach/CoachTeachPage.tsx:12664`
 - `src/services/coachFeatureService.cpLossSign.test.ts:68`
-- `src/services/coachFeatureService.ts:3298`
-- `src/services/learnTurnDoor.mission.test.ts:27`
-- `src/services/learnTurnDoor.mission.test.ts:35`
-- `src/services/learnTurnDoor.mission.test.ts:55`
-- `src/services/learnTurnDoor.mission.test.ts:68`
-- `src/services/learnTurnDoor.mission.test.ts:81`
-- `src/services/learnTurnDoor.mission.test.ts:83`
-- `src/services/learnTurnDoor.mission.test.ts:100`
+- `src/services/coachFeatureService.ts:3498`
+- `src/services/learnTurnDoor.mission.test.ts:31`
+- `src/services/learnTurnDoor.mission.test.ts:39`
+- `src/services/learnTurnDoor.mission.test.ts:59`
+- `src/services/learnTurnDoor.mission.test.ts:72`
+- `src/services/learnTurnDoor.mission.test.ts:85`
+- `src/services/learnTurnDoor.mission.test.ts:87`
 - `src/services/learnTurnDoor.mission.test.ts:106`
-- `src/services/learnTurnDoor.mission.test.ts:111`
-- `src/services/learnTurnDoor.phaseWave.test.ts:68`
-- `src/services/learnTurnDoor.phaseWave.test.ts:100`
-- `src/services/learnTurnDoor.phaseWave.test.ts:139`
-- `src/services/learnTurnDoor.test.ts:188`
-- `src/services/learnTurnDoor.test.ts:484`
-- `src/services/learnTurnDoor.test.ts:495`
+- `src/services/learnTurnDoor.mission.test.ts:112`
+- `src/services/learnTurnDoor.mission.test.ts:117`
+- `src/services/learnTurnDoor.phaseWave.test.ts:72`
+- `src/services/learnTurnDoor.phaseWave.test.ts:104`
+- `src/services/learnTurnDoor.phaseWave.test.ts:143`
+- `src/services/learnTurnDoor.test.ts:192`
+- `src/services/learnTurnDoor.test.ts:488`
+- `src/services/learnTurnDoor.test.ts:499`
 - `src/services/os11RootCauses5And6.replay.test.ts:56`
 - `src/services/positionFacts.ts:1384`
 - `src/services/puzzleMethod.ts:47`
@@ -124,7 +124,7 @@
 - `src/test/preGateSeesTheStudent.test.ts:70`
 - `src/test/preGateSeesTheStudent.test.ts:71`
 
-### `decide` (function) — 79 call sites
+### `decide` (function) — 81 call sites
 - `scripts/bench/fit-danya-prior.mjs:116`
 - `scripts/triage-traps.mjs:36`
 - `scripts/triage-traps.mjs:48`
@@ -184,7 +184,7 @@
 - `src/services/coachDecisionEmits.test.ts:106`
 - `src/services/coachGameEngine.ts:940`
 - `src/services/factStakes.test.ts:76`
-- `src/services/learnTurnDoor.test.ts:798`
+- `src/services/learnTurnDoor.test.ts:811`
 - `src/services/liveNeedGate.test.ts:50`
 - `src/services/liveNeedGate.test.ts:56`
 - `src/services/liveNeedGate.test.ts:65`
@@ -204,10 +204,15 @@
 - `src/services/teachingLayers.test.ts:111`
 - `src/services/teachingLayers.test.ts:113`
 - `src/services/teachingLayers.test.ts:120`
+- `src/services/whyUnit.boards.test.ts:104`
+- `src/services/whyUnit.boards.test.ts:110`
 
-### `habitNeedFrom` (function) — 13 call sites
-- `src/services/coachFeatureService.ts:2048`
-- `src/services/discussionPractice.ts:170`
+### `habitNeedFrom` (function) — 16 call sites
+- `src/components/Coach/CoachTeachPage.tsx:12956`
+- `src/components/Coach/CoachTeachPage.tsx:13985`
+- `src/services/coachFeatureService.ts:2192`
+- `src/services/discussionPractice.ts:173`
+- `src/services/discussionPractice.ts:187`
 - `src/services/habitJoin.test.ts:63`
 - `src/services/habitJoin.test.ts:66`
 - `src/services/habitJoin.test.ts:69`
@@ -217,7 +222,7 @@
 - `src/services/habitJoin.test.ts:92`
 - `src/services/habitJoin.test.ts:99`
 - `src/services/habitJoin.test.ts:100`
-- `src/services/learnBoardTeaching.ts:1016`
+- `src/services/learnBoardTeaching.ts:1195`
 - `src/services/positionFacts.ts:1181`
 
 ### `habitForCluster` (function) — 16 call sites
@@ -239,8 +244,8 @@
 - `src/services/thinkingSteps.test.ts:68`
 
 ### `instantWaitsForVerdict` (function) — 9 call sites
-- `src/components/Coach/CoachTeachPage.tsx:12234`
-- `src/components/Coach/CoachTeachPage.tsx:12274`
+- `src/components/Coach/CoachTeachPage.tsx:12439`
+- `src/components/Coach/CoachTeachPage.tsx:12480`
 - `src/services/verdictLeads.test.ts:15`
 - `src/services/verdictLeads.test.ts:16`
 - `src/services/verdictLeads.test.ts:19`
@@ -250,10 +255,10 @@
 - `src/services/verdictLeads.test.ts:28`
 
 ### `buildVoicePackage` (re-export) — 95 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9078`
+- `src/components/Coach/CoachTeachPage.tsx:9212`
 - `src/hooks/usePositionNarration.ts:342`
-- `src/services/coachFeatureService.ts:3555`
-- `src/services/coachFeatureService.ts:3568`
+- `src/services/coachFeatureService.ts:3778`
+- `src/services/coachFeatureService.ts:3791`
 - `src/services/coachSurfaceScorecard.report.test.ts:113`
 - `src/services/coachSurfaceScorecard.report.test.ts:135`
 - `src/services/computedVoiceAudit.report.test.ts:310`
@@ -263,7 +268,7 @@
 - `src/services/dnaDoor.test.ts:51`
 - `src/services/holeOneKey.test.ts:26`
 - `src/services/laneReachability.test.ts:97`
-- `src/services/learnTurnDoor.ts:1071`
+- `src/services/learnTurnDoor.ts:1187`
 - `src/services/openingStoryWholeBeat.test.ts:65`
 - `src/services/openingStoryWholeBeat.test.ts:70`
 - `src/services/outpostOneKey.test.ts:22`
@@ -272,9 +277,9 @@
 - `src/services/ruleGradeFen.test.ts:12`
 - `src/services/speedRunReads.scale.test.ts:41`
 - `src/services/theoryPlayback.ts:75`
-- `src/services/thoughtComposer.ts:668`
-- `src/services/thoughtComposer.ts:678`
-- `src/services/thoughtComposer.ts:859`
+- `src/services/thoughtComposer.ts:867`
+- `src/services/thoughtComposer.ts:877`
+- `src/services/thoughtComposer.ts:1090`
 - `src/services/voicePackage.bareGrade.test.ts:17`
 - `src/services/voicePackage.bareGrade.test.ts:24`
 - `src/services/voicePackage.dependentFact.test.ts:22`
@@ -344,69 +349,70 @@
 - `src/services/voicePackage.test.ts:559`
 - `src/services/voicePackage.test.ts:566`
 - `src/services/voicePackage.test.ts:596`
-- `src/services/voicePackage.ts:438`
+- `src/services/voicePackage.ts:443`
 
 ### `DANGER_LANES` (re-export) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `describeTurnDecision` (re-export) — 6 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8880`
-- `src/components/Coach/CoachTeachPage.tsx:8887`
-- `src/components/Coach/CoachTeachPage.tsx:10456`
-- `src/components/Coach/CoachTeachPage.tsx:12515`
-- `src/components/Coach/CoachTeachPage.tsx:12605`
-- `src/services/learnTurnDoor.ts:1632`
+- `src/components/Coach/CoachTeachPage.tsx:9012`
+- `src/components/Coach/CoachTeachPage.tsx:9019`
+- `src/components/Coach/CoachTeachPage.tsx:10590`
+- `src/components/Coach/CoachTeachPage.tsx:12722`
+- `src/components/Coach/CoachTeachPage.tsx:12812`
+- `src/services/learnTurnDoor.ts:1805`
 
 ### `describeVoicePackage` (re-export) — 4 call sites
-- `src/components/Coach/CoachTeachPage.tsx:12294`
-- `src/components/Coach/CoachTeachPage.tsx:12605`
+- `src/components/Coach/CoachTeachPage.tsx:12500`
+- `src/components/Coach/CoachTeachPage.tsx:12812`
 - `src/services/voicePackage.test.ts:38`
-- `src/services/voicePackage.ts:659`
+- `src/services/voicePackage.ts:664`
 
-### `keptLines` (re-export) — 5 call sites
-- `src/components/Coach/CoachTeachPage.tsx:1752`
-- `src/services/learnTurnDoor.test.ts:225`
-- `src/services/learnTurnDoor.test.ts:231`
-- `src/services/learnTurnDoor.test.ts:237`
-- `src/services/voicePackage.ts:754`
+### `keptLines` (re-export) — 6 call sites
+- `src/components/Coach/CoachTeachPage.tsx:1877`
+- `src/services/learnTurnDoor.test.ts:229`
+- `src/services/learnTurnDoor.test.ts:235`
+- `src/services/learnTurnDoor.test.ts:241`
+- `src/services/voicePackage.test.ts:654`
+- `src/services/voicePackage.ts:766`
 
 ### `markableSquares` (re-export) — 9 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8908`
-- `src/components/Coach/CoachTeachPage.tsx:12549`
+- `src/components/Coach/CoachTeachPage.tsx:9040`
+- `src/components/Coach/CoachTeachPage.tsx:12756`
 - `src/services/voicePackage.test.ts:293`
 - `src/services/voicePackage.test.ts:302`
 - `src/services/voicePackage.test.ts:312`
 - `src/services/voicePackage.test.ts:319`
 - `src/services/voicePackage.test.ts:326`
 - `src/services/voicePackage.test.ts:385`
-- `src/services/voicePackage.ts:178`
+- `src/services/voicePackage.ts:183`
 
 ### `spokenSentenceKeys` (re-export) — 25 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8897`
-- `src/components/Coach/CoachTeachPage.tsx:10908`
-- `src/components/Coach/CoachTeachPage.tsx:10912`
-- `src/components/Coach/CoachTeachPage.tsx:10936`
-- `src/components/Coach/CoachTeachPage.tsx:12307`
-- `src/components/Coach/CoachTeachPage.tsx:12528`
+- `src/components/Coach/CoachTeachPage.tsx:9029`
+- `src/components/Coach/CoachTeachPage.tsx:11057`
+- `src/components/Coach/CoachTeachPage.tsx:11061`
+- `src/components/Coach/CoachTeachPage.tsx:11085`
+- `src/components/Coach/CoachTeachPage.tsx:12513`
+- `src/components/Coach/CoachTeachPage.tsx:12735`
 - `src/services/claimKeysLooseCount.test.ts:34`
-- `src/services/coachFeatureService.ts:3571`
+- `src/services/coachFeatureService.ts:3801`
 - `src/services/holeOneKey.test.ts:26`
-- `src/services/learnTurnDoor.phaseWave.test.ts:143`
-- `src/services/learnTurnDoor.test.ts:667`
-- `src/services/learnTurnDoor.test.ts:690`
+- `src/services/learnTurnDoor.phaseWave.test.ts:149`
+- `src/services/learnTurnDoor.test.ts:678`
+- `src/services/learnTurnDoor.test.ts:702`
 - `src/services/looseStill.test.ts:45`
 - `src/services/looseStill.test.ts:48`
 - `src/services/os11RootCauses5And6.replay.test.ts:34`
 - `src/services/os11RootCauses5And6.replay.test.ts:47`
 - `src/services/outpostOneKey.test.ts:20`
-- `src/services/thoughtComposer.ts:679`
-- `src/services/thoughtComposer.ts:865`
-- `src/services/thoughtComposer.ts:870`
+- `src/services/thoughtComposer.ts:878`
+- `src/services/thoughtComposer.ts:1096`
+- `src/services/thoughtComposer.ts:1101`
 - `src/services/voicePackage.test.ts:399`
 - `src/services/voicePackage.test.ts:408`
 - `src/services/voicePackage.test.ts:420`
 - `src/services/voicePackage.test.ts:498`
-- `src/services/voicePackage.ts:630`
+- `src/services/voicePackage.ts:635`
 
 ### `STORY_LANE` (re-export) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -418,43 +424,43 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `decidePhaseWave` (re-export) — 16 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8861`
-- `src/services/learnTurnDoor.mission.test.ts:48`
-- `src/services/learnTurnDoor.mission.test.ts:49`
-- `src/services/learnTurnDoor.phaseWave.test.ts:46`
-- `src/services/learnTurnDoor.phaseWave.test.ts:56`
-- `src/services/learnTurnDoor.phaseWave.test.ts:62`
-- `src/services/learnTurnDoor.phaseWave.test.ts:78`
-- `src/services/learnTurnDoor.phaseWave.test.ts:115`
-- `src/services/learnTurnDoor.phaseWave.test.ts:120`
-- `src/services/learnTurnDoor.phaseWave.test.ts:134`
-- `src/services/learnTurnDoor.phaseWave.test.ts:144`
-- `src/services/learnTurnDoor.ts:1612`
+- `src/components/Coach/CoachTeachPage.tsx:8993`
+- `src/services/learnTurnDoor.mission.test.ts:52`
+- `src/services/learnTurnDoor.mission.test.ts:53`
+- `src/services/learnTurnDoor.phaseWave.test.ts:50`
+- `src/services/learnTurnDoor.phaseWave.test.ts:60`
+- `src/services/learnTurnDoor.phaseWave.test.ts:66`
+- `src/services/learnTurnDoor.phaseWave.test.ts:82`
+- `src/services/learnTurnDoor.phaseWave.test.ts:119`
+- `src/services/learnTurnDoor.phaseWave.test.ts:124`
+- `src/services/learnTurnDoor.phaseWave.test.ts:138`
+- `src/services/learnTurnDoor.phaseWave.test.ts:150`
+- `src/services/learnTurnDoor.ts:1785`
 - `src/services/os11RootCauses5And6.replay.test.ts:31`
 - `src/services/os11RootCauses5And6.replay.test.ts:61`
 - `src/services/os11RootCauses5And6.replay.test.ts:65`
 - `src/test/learnDoorFixtures.ts:72`
 
 ### `learnFact` (re-export) — 5 call sites
-- `src/components/Coach/CoachTeachPage.tsx:10387`
-- `src/components/Coach/CoachTeachPage.tsx:10539`
+- `src/components/Coach/CoachTeachPage.tsx:10521`
+- `src/components/Coach/CoachTeachPage.tsx:10673`
 - `src/hooks/usePhaseNarration.ts:238`
-- `src/services/learnTurnDoor.ts:822`
+- `src/services/learnTurnDoor.ts:907`
 - `src/test/learnDoorFixtures.ts:36`
 
 ### `learnThoughtTurn` (re-export) — 3 call sites
-- `src/components/Coach/CoachTeachPage.tsx:13632`
-- `src/services/learnSharedFacts.ts:98`
+- `src/components/Coach/CoachTeachPage.tsx:13850`
+- `src/services/learnSharedFacts.ts:99`
 - `src/services/picturePerSurface.test.ts:77`
 
 ### `FACT_ROLE` (re-export) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `looseClaim` (re-export) — 12 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9527`
-- `src/components/Coach/CoachTeachPage.tsx:9590`
-- `src/services/boardComputers.ts:3255`
-- `src/services/conceptKey.ts:83`
+- `src/components/Coach/CoachTeachPage.tsx:9661`
+- `src/components/Coach/CoachTeachPage.tsx:9724`
+- `src/services/boardComputers.ts:3941`
+- `src/services/conceptKey.ts:102`
 - `src/services/looseStill.test.ts:24`
 - `src/services/looseStill.test.ts:35`
 - `src/services/looseStill.test.ts:44`
@@ -465,28 +471,33 @@
 - `src/services/looseStill.test.ts:70`
 
 ### `nextLooseSpells` (re-export) — 7 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9243`
-- `src/services/conceptKey.ts:70`
+- `src/components/Coach/CoachTeachPage.tsx:9377`
+- `src/services/conceptKey.ts:89`
 - `src/services/looseStill.test.ts:31`
 - `src/services/looseStill.test.ts:32`
 - `src/services/looseStill.test.ts:51`
 - `src/services/looseStill.test.ts:66`
 - `src/services/looseStill.test.ts:67`
 
-### `plyOfFen` (re-export) — 37 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8663`
-- `src/components/Coach/CoachTeachPage.tsx:8670`
-- `src/components/Coach/CoachTeachPage.tsx:8673`
-- `src/components/Coach/CoachTeachPage.tsx:8680`
-- `src/components/Coach/CoachTeachPage.tsx:8703`
-- `src/components/Coach/CoachTeachPage.tsx:9130`
-- `src/services/autoAnalyzeGame.ts:200`
-- `src/services/boardComputers.ts:3255`
+### `plyOfFen` (re-export) — 44 call sites
+- `src/components/Coach/CoachTeachPage.tsx:8795`
+- `src/components/Coach/CoachTeachPage.tsx:8802`
+- `src/components/Coach/CoachTeachPage.tsx:8805`
+- `src/components/Coach/CoachTeachPage.tsx:8812`
+- `src/components/Coach/CoachTeachPage.tsx:8835`
+- `src/components/Coach/CoachTeachPage.tsx:9264`
+- `src/services/autoAnalyzeGame.ts:201`
+- `src/services/boardComputers.ts:3941`
 - `src/services/capabilityDateRepair.test.ts:17`
 - `src/services/capabilityDateRepair.test.ts:18`
 - `src/services/capabilityDateRepair.test.ts:19`
 - `src/services/capabilityDateRepair.ts:27`
 - `src/services/capabilityDateRepair.ts:78`
+- `src/services/composerGold.measure.test.ts:131`
+- `src/services/danyaBenchmark.measure.test.ts:223`
+- `src/services/danyaGoldFiresB5.test.ts:68`
+- `src/services/habitMoments.ts:500`
+- `src/services/habitMoments.ts:508`
 - `src/services/holdRate.ts:146`
 - `src/services/holdRate.ts:151`
 - `src/services/liveStrength.ts:139`
@@ -505,15 +516,18 @@
 - `src/services/looseStill.test.ts:67`
 - `src/services/looseStill.test.ts:68`
 - `src/services/looseStill.test.ts:70`
-- `src/services/misconceptionService.ts:113`
-- `src/services/moveThoughtFacts.ts:1250`
-- `src/services/moveThoughtFacts.ts:1271`
-- `src/services/moveThoughtFacts.ts:1386`
+- `src/services/misconceptionService.ts:116`
+- `src/services/moveThoughtFacts.ts:1697`
+- `src/services/moveThoughtFacts.ts:1725`
+- `src/services/moveThoughtFacts.ts:1862`
 - `src/services/threatProof.ts:141`
+- `src/test/danyaFactsOn.ts:305`
+- `src/test/danyaFactsOn.ts:392`
 - `src/utils/plyOfFen.ts:3`
 
-### `learnErrorBarCp` (re-export) — 6 call sites
-- `src/components/Coach/CoachTeachPage.tsx:12830`
+### `learnErrorBarCp` (re-export) — 7 call sites
+- `src/components/Coach/CoachTeachPage.tsx:13048`
+- `src/components/Openings/PlayableLinePlayer.tsx:127`
 - `src/services/backwardLook.ts:544`
 - `src/services/learnErrorBar.test.ts:8`
 - `src/services/learnErrorBar.test.ts:9`
@@ -521,16 +535,16 @@
 - `src/services/slipDetector.ts:152`
 
 ### `answerShown` (re-export) — 4 call sites
-- `src/hooks/usePracticePosition.ts:104`
-- `src/services/discussionPractice.ts:173`
-- `src/services/discussionPractice.ts:183`
+- `src/hooks/usePracticePosition.ts:105`
+- `src/services/discussionPractice.ts:190`
+- `src/services/discussionPractice.ts:200`
 - `src/test/oneCoachSurfaces.gate.test.ts:79`
 
 ### `liveMovePrice` (re-export) — 22 call sites
-- `src/components/Coach/CoachTeachPage.tsx:13508`
-- `src/components/Coach/CoachTeachPage.tsx:13527`
+- `src/components/Coach/CoachTeachPage.tsx:13726`
+- `src/components/Coach/CoachTeachPage.tsx:13745`
 - `src/hooks/useDiscussionPractice.ts:477`
-- `src/hooks/usePracticePosition.ts:90`
+- `src/hooks/usePracticePosition.ts:91`
 - `src/services/exploredMoveGrade.ts:42`
 - `src/services/moveRating.ts:412`
 - `src/services/onePrice.test.ts:53`
@@ -571,7 +585,6 @@
 - `src/services/teachingLayers.test.ts`
 - `src/services/thinkingSteps.test.ts`
 - `src/services/verdictLeads.test.ts`
-- `src/test/hisVoice.gate.test.ts`
 - `src/test/latentForkOpensTheDoor.test.ts`
 - `src/test/oneShortener.gate.test.ts`
 - `src/test/preGateSeesTheStudent.test.ts`

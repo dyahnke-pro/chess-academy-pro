@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**109 lines · 6 exports · 8 importers · 2 tests · 0 audits**
+**125 lines · 9 exports · 10 importers · 3 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5637) — names `dnaRules`
+- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5761) — names `dnaRules`
 
 ## Who calls in
 
@@ -16,6 +16,8 @@
 - `src/services/deliberation.ts`
 - `src/services/dnaRules.test.ts`
 - `src/services/learnReward.ts`
+- `src/services/processPraise.test.ts`
+- `src/services/processPraise.ts`
 - `src/services/strongChoice.test.ts`
 - `src/services/strongChoice.ts`
 - `src/services/voicePackage.ts`
@@ -35,12 +37,21 @@
 - `src/services/learnReward.ts:127`
 
 ### `affirmMove` (function) — 6 call sites
-- `src/services/deliberation.ts:890`
+- `src/services/deliberation.ts:978`
 - `src/services/dnaRules.test.ts:62`
 - `src/services/dnaRules.test.ts:64`
 - `src/services/dnaRules.test.ts:69`
 - `src/services/strongChoice.test.ts:18`
 - `src/services/strongChoice.ts:41`
+
+### `ProcessKind` (type) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `PROCESS_PRAISE` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `processPraiseLine` (function) — 1 call site
+- `src/services/processPraise.ts:80`
 
 ### `stripMoveNumbers` (function) — 12 call sites
 - `scripts/convert-lichess-tsv.mjs:19`
@@ -53,10 +64,10 @@
 - `src/services/dnaDoor.test.ts:13`
 - `src/services/dnaRules.test.ts:45`
 - `src/services/dnaRules.test.ts:48`
-- `src/services/voicePackage.ts:315`
-- `src/services/voicePackage.ts:512`
+- `src/services/voicePackage.ts:327`
+- `src/services/voicePackage.ts:522`
 
-### `dnaPass` (function) — 9 call sites
+### `dnaPass` (function) — 10 call sites
 - `src/coach/coachService.ts:2466`
 - `src/services/dnaRules.test.ts:8`
 - `src/services/dnaRules.test.ts:13`
@@ -65,11 +76,13 @@
 - `src/services/dnaRules.test.ts:20`
 - `src/services/dnaRules.test.ts:53`
 - `src/services/dnaRules.test.ts:54`
-- `src/services/voiceService.ts:1469`
+- `src/services/processPraise.test.ts:31`
+- `src/services/voiceService.ts:1530`
 
 ## Tests
 
 - `src/services/dnaRules.test.ts`
+- `src/services/processPraise.test.ts`
 - `src/services/strongChoice.test.ts`
 
 ## Audits that reach it

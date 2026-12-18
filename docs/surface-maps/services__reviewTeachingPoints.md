@@ -4,12 +4,12 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**889 lines · 21 exports · 15 importers · 7 tests · 0 audits**
+**899 lines · 21 exports · 17 importers · 8 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **G4.5.2 NEVER TELL A STUDENT TO FIND A MOVE THEY PLAYED (found reading the shipped register, 2026-09-16).** (CLAUDE.md:1622) — names `buildReviewDeepestLookahead`
-- **G4.5.3 NEVER HAND OUT AN INSTRUCTION YOU HAVE NOT TESTED — and two plans only RACE when they run the same kind of plan (found reading the code, 2026-09-17).** (CLAUDE.md:1649) — names `deriveNextPlans`
+- **G4.5.2 NEVER TELL A STUDENT TO FIND A MOVE THEY PLAYED (found reading the shipped register, 2026-09-16).** (CLAUDE.md:1653) — names `buildReviewDeepestLookahead`
+- **G4.5.3 NEVER HAND OUT AN INSTRUCTION YOU HAVE NOT TESTED — and two plans only RACE when they run the same kind of plan (found reading the code, 2026-09-17).** (CLAUDE.md:1680) — names `deriveNextPlans`
 
 ## Who calls in
 
@@ -20,11 +20,13 @@
 - `src/services/concessionInFlux.test.ts`
 - `src/services/learnMoveTeaching.ts`
 - `src/services/moveInsight.ts`
+- `src/services/ownThreat.ts`
 - `src/services/planPrescriptions.test.ts`
 - `src/services/plyFactsDialing.test.ts`
 - `src/services/queenGrabTrap.ts`
 - `src/services/reviewNarrationDefects.test.ts`
 - `src/services/reviewNarrationFidelity.test.ts`
+- `src/services/reviewTeachingPoints.royalPawn.b15.test.ts`
 - `src/services/reviewTeachingPoints.test.ts`
 - `src/services/theirMoveCost.ts`
 - `src/services/theirWorstPiece.ts`
@@ -35,7 +37,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `attackerDefenderCount` (function) — 8 call sites
-- `src/services/boardComputers.ts:4449`
+- `src/services/boardComputers.ts:5848`
 - `src/services/capSweep2.test.ts:27`
 - `src/services/reviewNarrationDefects.test.ts:96`
 - `src/services/reviewNarrationDefects.test.ts:105`
@@ -44,27 +46,37 @@
 - `src/services/reviewTeachingPoints.test.ts:430`
 - `src/services/reviewTeachingPoints.test.ts:437`
 
-### `countSaid` (function) — 1 call site
-- `src/services/boardComputers.ts:4452`
+### `countSaid` (function) — 8 call sites
+- `src/services/boardComputers.ts:5851`
+- `src/services/teachingSentence.ts:8134`
+- `src/services/teachingSentence.ts:8136`
+- `src/services/teachingSentence.ts:8143`
+- `src/services/teachingSentence.ts:8153`
+- `src/services/teachingSentence.ts:8154`
+- `src/services/teachingSentence.ts:8161`
+- `src/services/teachingSentence.ts:8181`
 
 ### `pieceHasSafeEscape` (function) — 3 call sites
 - `src/services/reviewTeachingPoints.test.ts:442`
 - `src/services/reviewTeachingPoints.test.ts:445`
 - `src/services/reviewTeachingPoints.test.ts:455`
 
-### `royalDefenderTarget` (function) — 3 call sites
-- `src/services/boardComputers.ts:4478`
+### `royalDefenderTarget` (function) — 6 call sites
+- `src/services/boardComputers.ts:5877`
 - `src/services/reviewNarrationFidelity.test.ts:69`
+- `src/services/reviewTeachingPoints.royalPawn.b15.test.ts:11`
+- `src/services/reviewTeachingPoints.royalPawn.b15.test.ts:14`
+- `src/services/reviewTeachingPoints.royalPawn.b15.test.ts:17`
 - `src/services/reviewTeachingPoints.test.ts:39`
 
 ### `rookOnSeventh` (function) — 4 call sites
-- `src/services/boardComputers.ts:4495`
+- `src/services/boardComputers.ts:5894`
 - `src/services/reviewTeachingPoints.test.ts:47`
 - `src/services/reviewTeachingPoints.test.ts:517`
 - `src/services/reviewTeachingPoints.test.ts:521`
 
 ### `badEnemyBishop` (function) — 6 call sites
-- `src/services/boardComputers.ts:4512`
+- `src/services/boardComputers.ts:5911`
 - `src/services/reviewTeachingPoints.test.ts:52`
 - `src/services/reviewTeachingPoints.test.ts:53`
 - `src/services/reviewTeachingPoints.test.ts:482`
@@ -72,7 +84,7 @@
 - `src/services/theirWorstPiece.ts:31`
 
 ### `passedPawnPush` (function) — 8 call sites
-- `src/services/boardComputers.ts:5747`
+- `src/services/boardComputers.ts:7153`
 - `src/services/reviewTeachingPoints.test.ts:57`
 - `src/services/reviewTeachingPoints.test.ts:63`
 - `src/services/reviewTeachingPoints.test.ts:66`
@@ -82,7 +94,7 @@
 - `src/services/reviewTeachingPoints.test.ts:535`
 
 ### `buildReviewDeepestLookahead` (function) — 13 call sites
-- `src/services/coachFeatureService.ts:4008`
+- `src/services/coachFeatureService.ts:4267`
 - `src/services/reviewTeachingPoints.test.ts:295`
 - `src/services/reviewTeachingPoints.test.ts:298`
 - `src/services/reviewTeachingPoints.test.ts:299`
@@ -97,7 +109,7 @@
 - `src/services/reviewTeachingPoints.test.ts:415`
 
 ### `buildMissedShotSignal` (function) — 8 call sites
-- `src/services/coachFeatureService.ts:3767`
+- `src/services/coachFeatureService.ts:4026`
 - `src/services/reviewTeachingPoints.test.ts:367`
 - `src/services/reviewTeachingPoints.test.ts:380`
 - `src/services/reviewTeachingPoints.test.ts:394`
@@ -121,17 +133,17 @@
 - `src/services/reviewTeachingPoints.test.ts:506`
 
 ### `temptingCaptureRead` (function) — 1 call site
-- `src/services/boardComputers.ts:4430`
+- `src/services/boardComputers.ts:5829`
 
 ### `describeNotableMove` (function) — 5 call sites
-- `src/services/coachFeatureService.ts:4301`
+- `src/services/coachFeatureService.ts:4560`
 - `src/services/reviewTeachingPoints.test.ts:179`
 - `src/services/reviewTeachingPoints.test.ts:186`
 - `src/services/reviewTeachingPoints.test.ts:200`
 - `src/services/reviewTeachingPoints.test.ts:210`
 
 ### `describeSimplifyingTrade` (function) — 7 call sites
-- `src/services/coachFeatureService.ts:4027`
+- `src/services/coachFeatureService.ts:4286`
 - `src/services/plyFactsDialing.test.ts:75`
 - `src/services/plyFactsDialing.test.ts:81`
 - `src/services/plyFactsDialing.test.ts:82`
@@ -140,12 +152,12 @@
 - `src/services/plyFactsDialing.test.ts:91`
 
 ### `describeTradeConsequence` (function) — 1 call site
-- `src/services/coachFeatureService.ts:4036`
+- `src/services/coachFeatureService.ts:4295`
 
 ### `describeConcessions` (function) — 8 call sites
 - `src/services/backwardLook.ts:483`
-- `src/services/coachFeatureService.ts:3684`
-- `src/services/coachFeatureService.ts:3780`
+- `src/services/coachFeatureService.ts:3943`
+- `src/services/coachFeatureService.ts:4039`
 - `src/services/concessionInFlux.test.ts:13`
 - `src/services/concessionInFlux.test.ts:18`
 - `src/services/reviewTeachingPoints.test.ts:214`
@@ -153,12 +165,12 @@
 - `src/services/reviewTeachingPoints.test.ts:230`
 
 ### `concessionParts` (function) — 1 call site
-- `src/services/theirMoveCost.ts:158`
+- `src/services/theirMoveCost.ts:176`
 
 ### `findTrappedPiece` (function) — 10 call sites
-- `src/services/boardComputers.ts:5699`
-- `src/services/boardComputers.ts:5706`
-- `src/services/moveInsight.ts:419`
+- `src/services/boardComputers.ts:7105`
+- `src/services/boardComputers.ts:7112`
+- `src/services/moveInsight.ts:422`
 - `src/services/reviewTeachingPoints.test.ts:256`
 - `src/services/reviewTeachingPoints.test.ts:262`
 - `src/services/reviewTeachingPoints.test.ts:273`
@@ -167,21 +179,23 @@
 - `src/services/reviewTeachingPoints.test.ts:289`
 - `src/services/reviewTeachingPoints.test.ts:291`
 
-### `trappedOnBoard` (function) — 3 call sites
-- `src/services/boardComputers.ts:2750`
+### `trappedOnBoard` (function) — 5 call sites
+- `src/services/boardComputers.ts:3278`
+- `src/services/ownThreat.ts:47`
+- `src/services/ownThreat.ts:52`
 - `src/services/queenGrabTrap.ts:57`
 - `src/services/reviewTeachingPoints.test.ts:288`
 
 ### `findWorstPlacedPiece` (re-export) — 27 call sites
 - `src/services/badPieceOncePerPly.test.ts:15`
-- `src/services/coachFeatureService.ts:5848`
+- `src/services/coachFeatureService.ts:6108`
 - `src/services/groundedAnswer.ts:1508`
-- `src/services/moveInsight.ts:359`
+- `src/services/moveInsight.ts:362`
 - `src/services/nextPlans.test.ts:10`
 - `src/services/nextPlans.test.ts:34`
 - `src/services/nextPlans.ts:117`
 - `src/services/nextPlans.ts:232`
-- `src/services/nextPlans.ts:565`
+- `src/services/nextPlans.ts:642`
 - `src/services/oneWorstPiece.test.ts:22`
 - `src/services/outpostOneTest.test.ts:19`
 - `src/services/pieceQuality.ts:191`
@@ -193,7 +207,7 @@
 - `src/services/pieceWish.ts:50`
 - `src/services/planChoice.ts:107`
 - `src/services/planOfTheBoard.ts:505`
-- `src/services/planStopped.ts:135`
+- `src/services/planStopped.ts:137`
 - `src/services/principleAttribution.ts:1561`
 - `src/services/reviewNarrationDefects.test.ts:34`
 - `src/services/reviewNarrationDefects.test.ts:45`
@@ -201,11 +215,13 @@
 - `src/services/reviewNarrationDefects.test.ts:61`
 - `src/services/theirWorstPiece.ts:24`
 
-### `deriveNextPlans` (re-export) — 28 call sites
-- `src/services/learnBoardTruth.realGame.test.ts:48`
-- `src/services/learnBoardTruth.realGame.test.ts:81`
+### `deriveNextPlans` (re-export) — 30 call sites
+- `src/services/learnBoardTruth.realGame.test.ts:49`
 - `src/services/learnBoardTruth.realGame.test.ts:82`
+- `src/services/learnBoardTruth.realGame.test.ts:83`
 - `src/services/learnMoveTeaching.ts:148`
+- `src/services/nextPlans.secondTarget.v4.test.ts:11`
+- `src/services/nextPlans.secondTarget.v4.test.ts:16`
 - `src/services/nextPlans.test.ts:16`
 - `src/services/nextPlans.test.ts:24`
 - `src/services/nextPlans.test.ts:45`
@@ -239,6 +255,7 @@
 - `src/services/plyFactsDialing.test.ts`
 - `src/services/reviewNarrationDefects.test.ts`
 - `src/services/reviewNarrationFidelity.test.ts`
+- `src/services/reviewTeachingPoints.royalPawn.b15.test.ts`
 - `src/services/reviewTeachingPoints.test.ts`
 
 ## Audits that reach it

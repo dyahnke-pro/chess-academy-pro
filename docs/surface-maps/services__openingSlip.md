@@ -4,18 +4,21 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**473 lines · 6 exports · 4 importers · 4 tests · 0 audits**
+**493 lines · 7 exports · 7 importers · 5 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5960) — names `openingSlip`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6031) — names `openingSlip`
 
 ## Who calls in
 
 - `src/components/Openings/OpeningPlayMode.tsx`
 - `src/services/boardComputers.ts`
+- `src/services/coachFeatureService.ts`
 - `src/services/openingAnnouncement.ts`
 - `src/services/openingSlip.test.ts`
+- `src/services/reviewWhyUnit.boards.test.ts`
+- `src/services/whyUnit.ts`
 
 ## Exports and every call site
 
@@ -26,7 +29,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `openingSlip` (function) — 5 call sites
-- `src/services/boardComputers.ts:2428`
+- `src/services/boardComputers.ts:2925`
 - `src/services/openingSlip.measure.test.ts:39`
 - `src/services/openingSlip.test.ts:26`
 - `src/services/openingSlip.test.ts:128`
@@ -38,8 +41,13 @@
 - `src/services/openingSlip.test.ts:125`
 
 ### `mastersBook` (function) — 2 call sites
-- `src/services/boardComputers.ts:2426`
+- `src/services/boardComputers.ts:2923`
 - `src/services/openingSlip.measure.test.ts:37`
+
+### `theoryBookAt` (function) — 3 call sites
+- `src/services/coachFeatureService.ts:1696`
+- `src/services/reviewWhyUnit.boards.test.ts:160`
+- `src/services/reviewWhyUnit.boards.test.ts:165`
 
 ### `bookMoveRead` (function) — 5 call sites
 - `src/components/Openings/OpeningPlayMode.tsx:445`
@@ -53,6 +61,7 @@
 - `src/services/openingSlip.measure.test.ts`
 - `src/services/openingSlip.test.ts`
 - `src/services/openingSlipTurn.test.ts`
+- `src/services/reviewWhyUnit.boards.test.ts`
 - `src/test/learnNamesNoMoveUnasked.gate.test.ts`
 
 ## Audits that reach it

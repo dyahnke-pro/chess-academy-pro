@@ -4,12 +4,12 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**426 lines · 15 exports · 32 importers · 22 tests · 4 audits**
+**431 lines · 15 exports · 32 importers · 22 tests · 4 audits**
 
 ## Locked rules that govern this surface
 
-- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:368) — names `takebackWeight`
-- **The standard post-deploy ritual** (CLAUDE.md:7091) — names `misconceptionService`
+- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:376) — names `takebackWeight`
+- **The standard post-deploy ritual** (CLAUDE.md:7190) — names `misconceptionService`
 
 ## Who calls in
 
@@ -56,10 +56,10 @@
 - `src/services/heatMap.ts:73`
 - `src/services/misconceptionService.test.ts:114`
 - `src/services/misconceptionService.test.ts:149`
-- `src/services/weaknessSpine.ts:492`
+- `src/services/weaknessSpine.ts:493`
 
 ### `newMisconceptionId` (function) — 1 call site
-- `src/services/autoAnalyzeGame.ts:1008`
+- `src/services/autoAnalyzeGame.ts:1011`
 
 ### `logMisconception` (function) — 62 call sites
 - `src/components/Coach/FundamentalsPage.test.tsx:93`
@@ -69,8 +69,8 @@
 - `src/components/Coach/FundamentalsPage.test.tsx:142`
 - `src/services/bucketPipelineAudit.test.ts:65`
 - `src/services/bucketPipelineAudit.test.ts:93`
-- `src/services/discussionPractice.ts:350`
-- `src/services/discussionPractice.ts:353`
+- `src/services/discussionPractice.ts:368`
+- `src/services/discussionPractice.ts:371`
 - `src/services/drillJoinDivergence.test.ts:47`
 - `src/services/drillJoinDivergence.test.ts:56`
 - `src/services/drillJoinDivergence.test.ts:63`
@@ -113,7 +113,7 @@
 - `src/services/misconceptionService.test.ts:139`
 - `src/services/misconceptionService.test.ts:160`
 - `src/services/misconceptionService.test.ts:168`
-- `src/services/puzzleMissService.ts:104`
+- `src/services/puzzleMissService.ts:112`
 - `src/services/recordSeat.test.ts:69`
 - `src/services/weaknessSpine.fundamentals.test.ts:46`
 - `src/services/weaknessSpine.fundamentals.test.ts:61`
@@ -123,16 +123,16 @@
 - `src/services/weaknessSpine.fundamentals.test.ts:116`
 - `src/services/weaknessSpine.test.ts:279`
 - `src/services/weaknessSpine.test.ts:329`
-- `src/services/wrongTapTag.ts:86`
+- `src/services/wrongTapTag.ts:87`
 
 ### `markSlipTakenBack` (function) — 1 call site
-- `src/services/discussionPractice.ts:413`
+- `src/services/discussionPractice.ts:431`
 
 ### `markSlipHinted` (function) — 1 call site
-- `src/services/discussionPractice.ts:423`
+- `src/services/discussionPractice.ts:441`
 
 ### `getMisconceptionsForGame` (function) — 1 call site
-- `src/services/thinkingLessonStart.ts:690`
+- `src/services/thinkingLessonStart.ts:691`
 
 ### `hasCountedMisconceptionsForGame` (function) — 1 call site
 - `src/components/Coach/GameReviewWeaknessCapture.tsx:154`
@@ -161,7 +161,7 @@
 - `src/services/weaknessesReadOnce.test.ts:66`
 
 ### `aggregateMisconceptions` (function) — 3 call sites
-- `src/services/weaknessSpine.ts:1034`
+- `src/services/weaknessSpine.ts:1035`
 - `src/services/weaknessesMemory.measure.test.ts:50`
 - `src/services/weaknessesReadOnce.test.ts:65`
 
@@ -171,8 +171,8 @@
 - `src/components/Puzzles/WeaknessTagDrillPage.quit.test.tsx:6`
 - `src/components/Puzzles/WeaknessTagDrillPage.tsx:69`
 - `src/components/Puzzles/WeaknessTagDrillPage.tsx:77`
-- `src/services/answerRecord.ts:55`
 - `src/services/answerRecord.ts:56`
+- `src/services/answerRecord.ts:57`
 - `src/services/misconceptionService.test.ts:107`
 - `src/services/misconceptionService.test.ts:124`
 - `src/services/misconceptionService.test.ts:130`
@@ -185,8 +185,8 @@
 - `src/services/ownTakeback.test.ts:76`
 - `src/services/ownTakeback.test.ts:79`
 - `src/services/ownTakeback.test.ts:82`
-- `src/services/weaknessSpine.ts:494`
-- `src/services/weaknessSpine.ts:505`
+- `src/services/weaknessSpine.ts:495`
+- `src/services/weaknessSpine.ts:506`
 
 ### `OWN_TAKEBACK_WEIGHT` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_

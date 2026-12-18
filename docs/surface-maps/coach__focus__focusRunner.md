@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1020 lines · 19 exports · 8 importers · 6 tests · 1 audits**
+**1048 lines · 20 exports · 9 importers · 7 tests · 1 audits**
 
 ## Locked rules that govern this surface
 
-- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:211) — names `FocusResult`
+- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:216) — names `ASK_SPACING_PLIES`, `FocusResult`
 
 ## Who calls in
 
@@ -16,6 +16,7 @@
 - `src/coach/focus/focusRotation.test.ts`
 - `src/coach/focus/focusRunner.test.ts`
 - `src/coach/focus/kingAttackJudge.test.ts`
+- `src/coach/focus/processCue.test.ts`
 - `src/coach/focus/useFocusRunner.ts`
 - `src/components/Coach/CoachTeachPage.tsx`
 - `src/components/Coach/TeachGameOverCard.tsx`
@@ -33,6 +34,9 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `MissedChance` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `ASK_SPACING_PLIES` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `FocusRunState` (interface) — 0 call sites
@@ -80,30 +84,30 @@
 - `src/coach/focus/kingAttackJudge.test.ts:53`
 - `src/coach/focus/kingAttackJudge.test.ts:55`
 - `src/coach/focus/kingAttackJudge.test.ts:59`
-- `src/coach/focus/useFocusRunner.ts:137`
+- `src/coach/focus/useFocusRunner.ts:140`
 
 ### `focusPlantAsk` (function) — 11 call sites
-- `src/coach/focus/focusRunner.test.ts:539`
-- `src/coach/focus/focusRunner.test.ts:540`
-- `src/coach/focus/focusRunner.test.ts:587`
-- `src/coach/focus/focusRunner.test.ts:588`
-- `src/coach/focus/focusRunner.test.ts:594`
-- `src/coach/focus/focusRunner.test.ts:636`
-- `src/coach/focus/focusRunner.test.ts:649`
-- `src/coach/focus/focusRunner.test.ts:650`
-- `src/coach/focus/focusRunner.test.ts:667`
-- `src/coach/focus/focusRunner.test.ts:689`
-- `src/coach/focus/useFocusRunner.ts:251`
+- `src/coach/focus/focusRunner.test.ts:549`
+- `src/coach/focus/focusRunner.test.ts:550`
+- `src/coach/focus/focusRunner.test.ts:597`
+- `src/coach/focus/focusRunner.test.ts:598`
+- `src/coach/focus/focusRunner.test.ts:604`
+- `src/coach/focus/focusRunner.test.ts:646`
+- `src/coach/focus/focusRunner.test.ts:659`
+- `src/coach/focus/focusRunner.test.ts:660`
+- `src/coach/focus/focusRunner.test.ts:677`
+- `src/coach/focus/focusRunner.test.ts:699`
+- `src/coach/focus/useFocusRunner.ts:263`
 
 ### `focusAttackAsk` (function) — 5 call sites
 - `src/coach/focus/kingAttackJudge.test.ts:57`
 - `src/coach/focus/kingAttackJudge.test.ts:64`
 - `src/coach/focus/kingAttackJudge.test.ts:65`
 - `src/coach/focus/kingAttackJudge.test.ts:67`
-- `src/coach/focus/useFocusRunner.ts:252`
+- `src/coach/focus/useFocusRunner.ts:264`
 
 ### `focusOwnsGame` (function) — 1 call site
-- `src/coach/focus/useFocusRunner.ts:246`
+- `src/coach/focus/useFocusRunner.ts:258`
 
 ## Tests
 
@@ -111,6 +115,7 @@
 - `src/coach/focus/focusRotation.test.ts`
 - `src/coach/focus/focusRunner.test.ts`
 - `src/coach/focus/kingAttackJudge.test.ts`
+- `src/coach/focus/processCue.test.ts`
 - `src/components/Coach/TeachGameOverCard.test.tsx`
 - `src/test/algoAuditContract.test.ts`
 

@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**194 lines · 7 exports · 4 importers · 2 tests · 1 audits**
+**226 lines · 11 exports · 4 importers · 2 tests · 1 audits**
 
 ## Locked rules that govern this surface
 
@@ -22,10 +22,12 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ### `TurningPointSegmentLike` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `moveLabel` (function) — 3 call sites
-- `src/services/teachingSelector.ts:226`
-- `src/services/teachingSelector.ts:256`
-- `src/services/teachingSelector.ts:270`
+### `moveLabel` (function) — 5 call sites
+- `src/services/gamesCourse.ts:343`
+- `src/services/gamesCourse.ts:404`
+- `src/services/teachingSelector.ts:218`
+- `src/services/teachingSelector.ts:248`
+- `src/services/teachingSelector.ts:374`
 
 ### `spokenMoveLabel` (function) — 6 call sites
 - `src/services/reviewRegister.test.ts:14`
@@ -33,7 +35,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/reviewRegister.test.ts:18`
 - `src/services/reviewRegister.test.ts:21`
 - `src/services/reviewRegister.test.ts:25`
-- `src/services/teachingSelector.ts:385`
+- `src/services/teachingSelector.ts:388`
 
 ### `CriticalMomentRegister` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -41,30 +43,67 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ### `CriticalMomentQuestion` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `buildCriticalMomentQuestion` (function) — 17 call sites
-- `src/components/Coach/CoachGameReview.tsx:951`
-- `src/services/reviewTurningPoint.test.ts:33`
-- `src/services/reviewTurningPoint.test.ts:41`
-- `src/services/reviewTurningPoint.test.ts:47`
-- `src/services/reviewTurningPoint.test.ts:56`
-- `src/services/reviewTurningPoint.test.ts:65`
-- `src/services/reviewTurningPoint.test.ts:68`
-- `src/services/reviewTurningPoint.test.ts:72`
-- `src/services/reviewTurningPoint.test.ts:77`
-- `src/services/reviewTurningPoint.test.ts:78`
+### `buildCriticalMomentQuestion` (function) — 19 call sites
+- `src/components/Coach/CoachGameReview.tsx:1003`
+- `src/services/reviewTurningPoint.test.ts:35`
+- `src/services/reviewTurningPoint.test.ts:43`
+- `src/services/reviewTurningPoint.test.ts:49`
+- `src/services/reviewTurningPoint.test.ts:58`
+- `src/services/reviewTurningPoint.test.ts:67`
+- `src/services/reviewTurningPoint.test.ts:70`
+- `src/services/reviewTurningPoint.test.ts:74`
 - `src/services/reviewTurningPoint.test.ts:79`
-- `src/services/reviewTurningPoint.test.ts:83`
-- `src/services/reviewTurningPoint.test.ts:113`
-- `src/services/reviewTurningPoint.test.ts:120`
-- `src/services/reviewTurningPoint.test.ts:130`
-- `src/services/reviewTurningPoint.test.ts:137`
-- `src/services/reviewTurningPoint.test.ts:146`
+- `src/services/reviewTurningPoint.test.ts:80`
+- `src/services/reviewTurningPoint.test.ts:81`
+- `src/services/reviewTurningPoint.test.ts:85`
+- `src/services/reviewTurningPoint.test.ts:115`
+- `src/services/reviewTurningPoint.test.ts:122`
+- `src/services/reviewTurningPoint.test.ts:132`
+- `src/services/reviewTurningPoint.test.ts:139`
+- `src/services/reviewTurningPoint.test.ts:148`
+- `src/services/reviewTurningPoint.test.ts:179`
+- `src/services/reviewTurningPoint.test.ts:182`
+
+### `NO_STEER` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `boardKey` (function) — 21 call sites
+- `scripts/all-openings/build-model-games.mjs:133`
+- `scripts/all-openings/mine-club-gems.mjs:149`
+- `scripts/all-openings/mine-club-gems.mjs:285`
+- `scripts/all-openings/mine-club-gems.mjs:370`
+- `src/missions/checks/kpEndings.ts:268`
+- `src/missions/checks/kpEndings.ts:269`
+- `src/missions/checks/kpTriangulation.ts:156`
+- `src/missions/checks/kpTriangulation.ts:158`
+- `src/services/exchangeIdeas.ts:868`
+- `src/services/exchangeIdeas.ts:871`
+- `src/services/famousTraps.ts:56`
+- `src/services/gameStory.ts:661`
+- `src/services/gameStory.ts:734`
+- `src/services/knownSlips.ts:81`
+- `src/services/knownSlips.ts:108`
+- `src/services/knownSlips.ts:122`
+- `src/services/lessonFacts.measure.test.ts:121`
+- `src/services/lessonFacts.measure.test.ts:122`
+- `src/services/mistakeTurnLine.ts:76`
+- `src/services/tacticsContextIdentity.ts:38`
+- `src/services/tacticsContextIdentity.ts:52`
+
+### `SteerRow` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `reviewSteerBoards` (function) — 4 call sites
+- `src/components/Coach/CoachGameReview.tsx:1001`
+- `src/services/reviewTurningPoint.test.ts:173`
+- `src/services/reviewTurningPoint.test.ts:175`
+- `src/services/reviewTurningPoint.test.ts:176`
 
 ### `judgeCriticalMomentPick` (function) — 4 call sites
-- `src/components/Coach/CoachGameReview.tsx:1592`
-- `src/services/reviewTurningPoint.test.ts:84`
-- `src/services/reviewTurningPoint.test.ts:85`
-- `src/services/reviewTurningPoint.test.ts:125`
+- `src/components/Coach/CoachGameReview.tsx:1667`
+- `src/services/reviewTurningPoint.test.ts:86`
+- `src/services/reviewTurningPoint.test.ts:87`
+- `src/services/reviewTurningPoint.test.ts:127`
 
 ## Tests
 

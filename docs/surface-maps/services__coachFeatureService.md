@@ -4,18 +4,20 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**6879 lines · 35 exports · 79 importers · 97 tests · 4 audits**
+**7112 lines · 37 exports · 84 importers · 100 tests · 4 audits**
 
 ## Locked rules that govern this surface
 
-- **Why determinism** (CLAUDE.md:471) — names `coachFeatureService`
-- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4875) — names `coachFeatureService`
-- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5961) — names `dropHeardInLearn`
-- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5996) — names `coachFeatureService`
-- **The standard post-deploy ritual** (CLAUDE.md:7083) — names `coachFeatureService`
+- **Why determinism** (CLAUDE.md:477) — names `coachFeatureService`
+- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4903) — names `coachFeatureService`
+- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:6007) — names `dropHeardInLearn`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6042) — names `coachFeatureService`
+- **The standard post-deploy ritual** (CLAUDE.md:7130) — names `coachFeatureService`
 
 ## Who calls in
 
+- `scripts/danya-gold/remark.ts`
+- `scripts/danya-gold/walk-marks.ts`
 - `src/components/Coach/CoachGameReview.tsx`
 - `src/components/Coach/ReviewCitationPreviews.test.tsx`
 - `src/components/Coach/ReviewCitationPreviews.tsx`
@@ -35,6 +37,7 @@
 - `src/services/coachFeatureService.planChange.test.ts`
 - `src/services/coachFeatureService.reviewNoise.test.ts`
 - `src/services/coachFeatureService.segmentMarks.test.ts`
+- `src/services/coachFeatureService.spokenLineNamed.test.ts`
 - `src/services/coachFeatureService.studentJob.test.ts`
 - `src/services/coachFeatureService.test.ts`
 - `src/services/coachFeatureService.trade.test.ts`
@@ -87,9 +90,11 @@
 - `src/services/reviewUnpinOnce.test.ts`
 - `src/services/reviewWalk1500.test.ts`
 - `src/services/reviewWalk900.test.ts`
+- `src/services/reviewWhyUnit.boards.test.ts`
 - `src/services/reviewZugzwang.test.ts`
 - `src/services/whyItFailed.test.ts`
 - `src/test/computedOrderWired.test.ts`
+- `src/test/danyaFactsOn.ts`
 - `src/test/everySurfaceSpeaks.test.ts`
 - `src/test/marksSweep.gate.test.ts`
 - `src/test/mateSaidOnce.gate.test.ts`
@@ -102,20 +107,20 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `detectBadHabitsFromGame` (function) — 8 call sites
-- `src/services/autoAnalyzeGame.ts:343`
+- `src/services/autoAnalyzeGame.ts:345`
 - `src/services/coachFeatureService.test.ts:205`
 - `src/services/coachFeatureService.test.ts:220`
 - `src/services/coachFeatureService.test.ts:243`
 - `src/services/coachFeatureService.test.ts:262`
 - `src/services/coachFeatureService.test.ts:282`
 - `src/services/coachFeatureService.test.ts:294`
-- `src/services/gameAnalysisService.ts:2540`
+- `src/services/gameAnalysisService.ts:2649`
 
 ### `NarrativeMoveData` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `generateNarrativeSummary` (function) — 4 call sites
-- `src/components/Coach/CoachGameReview.tsx:585`
+- `src/components/Coach/CoachGameReview.tsx:613`
 - `src/services/moveCost.keyMoments.test.ts:43`
 - `src/services/moveCost.keyMoments.test.ts:45`
 - `src/services/recapSeat.test.ts:17`
@@ -137,13 +142,20 @@
 ### `SegmentMarks` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `segmentMarks` (function) — 4 call sites
-- `src/components/Coach/CoachGameReview.tsx:2306`
-- `src/components/Coach/CoachGameReview.tsx:3096`
+### `segmentMarks` (function) — 7 call sites
+- `scripts/danya-gold/remark.ts:27`
+- `scripts/danya-gold/walk-marks.ts:74`
+- `src/components/Coach/CoachGameReview.tsx:2368`
+- `src/components/Coach/CoachGameReview.tsx:3158`
 - `src/services/coachFeatureService.segmentMarks.test.ts:19`
+- `src/services/coachFeatureService.spokenLineNamed.test.ts:105`
 - `src/test/marksSweep.gate.test.ts:206`
 
-### `segmentNamedArrows` (function) — 2 call sites
+### `spokenLineNamedPlies` (function) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `segmentNamedArrows` (function) — 3 call sites
+- `scripts/danya-gold/remark.ts:31`
 - `src/services/namedMoveArrows.test.ts:67`
 - `src/services/namedMoveArrows.test.ts:71`
 
@@ -153,7 +165,7 @@
 - `src/services/reviewReadsLearn.test.ts:32`
 
 ### `foldReviewRefrains` (function) — 4 call sites
-- `src/components/Coach/CoachGameReview.tsx:1864`
+- `src/components/Coach/CoachGameReview.tsx:1926`
 - `src/services/reviewLedgerCounters.test.ts:77`
 - `src/services/reviewLedgerCounters.test.ts:89`
 - `src/services/reviewRepeats.measure.test.ts:35`
@@ -171,7 +183,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `buildReviewCitations` (function) — 8 call sites
-- `src/components/Coach/CoachGameReview.tsx:645`
+- `src/components/Coach/CoachGameReview.tsx:674`
 - `src/services/coachFeatureService.test.ts:734`
 - `src/services/coachFeatureService.test.ts:742`
 - `src/services/coachFeatureService.test.ts:774`
@@ -187,7 +199,11 @@
 ### `STORY_PROVEN_GAMES` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `buildReviewSegmentsForTests` (function) — 122 call sites
+### `reviewWhyUnit` (function) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `buildReviewSegmentsForTests` (function) — 127 call sites
+- `scripts/danya-gold/walk-marks.ts:70`
 - `src/services/batch2Wiring.test.ts:75`
 - `src/services/benchReviewWalk.measure.test.ts:138`
 - `src/services/coachFeatureService.causalChain.test.ts:30`
@@ -223,6 +239,7 @@
 - `src/services/coachFeatureService.openingStory.test.ts:183`
 - `src/services/coachFeatureService.openingStory.test.ts:207`
 - `src/services/coachFeatureService.openingStory.test.ts:225`
+- `src/services/coachFeatureService.openingStory.test.ts:252`
 - `src/services/coachFeatureService.planChange.test.ts:14`
 - `src/services/coachFeatureService.planChange.test.ts:36`
 - `src/services/coachFeatureService.planChange.test.ts:48`
@@ -257,7 +274,7 @@
 - `src/services/coachFeatureService.trade.test.ts:19`
 - `src/services/coachNoRecall.test.ts:47`
 - `src/services/coachNoRecall.test.ts:59`
-- `src/services/danyaBench.measure.test.ts:526`
+- `src/services/danyaBench.measure.test.ts:548`
 - `src/services/gradeGatesTeachingCost.test.ts:31`
 - `src/services/gradeGatesTeachingCost.test.ts:36`
 - `src/services/habitBothSeats.test.ts:46`
@@ -303,16 +320,19 @@
 - `src/services/reviewTeachesOpening.test.ts:37`
 - `src/services/reviewTheirHabit.test.ts:24`
 - `src/services/reviewUnpinOnce.test.ts:19`
+- `src/services/reviewWhyUnit.boards.test.ts:57`
+- `src/services/reviewWhyUnit.boards.test.ts:140`
 - `src/services/reviewZugzwang.test.ts:22`
 - `src/services/shallowLinesNotNarrated.test.ts:35`
 - `src/test/computedOrderWired.test.ts:59`
+- `src/test/danyaFactsOn.ts:436`
 - `src/test/everySurfaceSpeaks.test.ts:101`
-- `src/test/replayGame.ts:190`
+- `src/test/replayGame.ts:197`
 - `src/test/reviewExplore.continuity.test.ts:50`
 - `src/test/reviewExplore.continuity.test.ts:62`
 
 ### `buildReviewSegmentsYielding` (function) — 2 call sites
-- `src/components/Coach/CoachGameReview.tsx:1863`
+- `src/components/Coach/CoachGameReview.tsx:1925`
 - `src/services/reviewBuildYields.test.ts:35`
 
 ### `defaultIntroText` (function) — 4 call sites
@@ -334,7 +354,7 @@
 - `src/test/mateSaidOnce.gate.test.ts:69`
 
 ### `frameOpeningForStudent` (function) — 9 call sites
-- `src/components/Coach/CoachGameReview.tsx:4145`
+- `src/components/Coach/CoachGameReview.tsx:4252`
 - `src/services/coachFeatureService.test.ts:804`
 - `src/services/coachFeatureService.test.ts:807`
 - `src/services/coachFeatureService.test.ts:814`
@@ -369,7 +389,7 @@
 - `src/services/reviewStemVariety.test.ts:28`
 
 ### `openingNameForKey` (function) — 2 call sites
-- `src/components/Coach/CoachGameReview.tsx:276`
+- `src/components/Coach/CoachGameReview.tsx:300`
 - `src/services/reviewOpeningTheory.davidGames.measure.test.ts:42`
 
 ### `generateReviewNarration` (function) — 20 call sites
@@ -389,7 +409,7 @@
 - `src/services/reviewDepth.eval.measure.test.ts:233`
 - `src/services/reviewFullGameNarration.harness.test.ts:157`
 - `src/services/reviewHabitClosesTurn.test.ts:53`
-- `src/services/reviewNarrationBuild.ts:130`
+- `src/services/reviewNarrationBuild.ts:131`
 - `src/services/reviewRealSweep.test.ts:187`
 - `src/services/reviewRefuted.test.ts:28`
 - `src/services/reviewRefuted.test.ts:34`
@@ -414,12 +434,13 @@
 - `src/services/replyAnswersAttack.test.ts:14`
 - `src/services/replyAnswersAttack.test.ts:17`
 
-### `advantageWasMissed` (re-export) — 6 call sites
+### `advantageWasMissed` (re-export) — 7 call sites
 - `src/services/advantageWasMissed.test.ts:8`
 - `src/services/advantageWasMissed.test.ts:11`
 - `src/services/advantageWasMissed.test.ts:14`
 - `src/services/advantageWasMissed.test.ts:15`
-- `src/services/reviewFullData.ts:594`
+- `src/services/boardComputers.ts:4625`
+- `src/services/reviewFullData.ts:601`
 - `src/services/reviewWithholding.ts:13`
 
 ### `detectBadHabits` (re-export) — 7 call sites
@@ -454,6 +475,7 @@
 - `src/services/coachFeatureService.planChange.test.ts`
 - `src/services/coachFeatureService.reviewNoise.test.ts`
 - `src/services/coachFeatureService.segmentMarks.test.ts`
+- `src/services/coachFeatureService.spokenLineNamed.test.ts`
 - `src/services/coachFeatureService.studentJob.test.ts`
 - `src/services/coachFeatureService.test.ts`
 - `src/services/coachFeatureService.trade.test.ts`
@@ -516,6 +538,7 @@
 - `src/services/reviewUnpinOnce.test.ts`
 - `src/services/reviewWalk1500.test.ts`
 - `src/services/reviewWalk900.test.ts`
+- `src/services/reviewWhyUnit.boards.test.ts`
 - `src/services/reviewZugzwang.test.ts`
 - `src/services/shallowLinesNotNarrated.test.ts`
 - `src/services/studentMomentBoost.test.ts`
@@ -526,6 +549,7 @@
 - `src/test/everySurfaceSpeaks.test.ts`
 - `src/test/marksSweep.gate.test.ts`
 - `src/test/mateSaidOnce.gate.test.ts`
+- `src/test/oneCoachSurfaces.gate.test.ts`
 - `src/test/oneCoachUnlocked.gate.test.ts`
 - `src/test/oneStoryState.gate.test.ts`
 - `src/test/reviewExplore.continuity.test.ts`

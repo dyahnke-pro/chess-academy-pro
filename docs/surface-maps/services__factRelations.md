@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**119 lines · 4 exports · 4 importers · 2 tests · 0 audits**
+**131 lines · 5 exports · 3 importers · 2 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -15,7 +15,6 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/coachDecider.ts`
 - `src/services/danyaBench.measure.test.ts`
 - `src/services/factRelations.test.ts`
-- `src/services/thoughtComposer.ts`
 
 ## Exports and every call site
 
@@ -26,15 +25,17 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `factRelations` (function) — 4 call sites
-- `src/services/danyaBench.measure.test.ts:931`
+- `src/services/danyaBench.measure.test.ts:1359`
 - `src/services/factRelations.test.ts:19`
 - `src/services/factRelations.test.ts:25`
 - `src/services/factRelations.test.ts:29`
 
-### `causeEffect` (function) — 3 call sites
-- `src/services/coachDecider.ts:349`
+### `causeDirection` (function) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `causeEffect` (function) — 2 call sites
+- `src/services/coachDecider.ts:374`
 - `src/services/factRelations.test.ts:26`
-- `src/services/thoughtComposer.ts:236`
 
 ## Tests
 

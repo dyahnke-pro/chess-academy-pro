@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**159 lines · 6 exports · 6 importers · 2 tests · 3 audits**
+**476 lines · 16 exports · 10 importers · 5 tests · 3 audits**
 
 ## Locked rules that govern this surface
 
@@ -12,10 +12,14 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ## Who calls in
 
+- `src/services/b1FireRates.measure.test.ts`
+- `src/services/boardComputers.ts`
+- `src/services/boardTeachConcepts.ts`
 - `src/services/moveFundamentals.ts`
 - `src/services/pinBreak.test.ts`
+- `src/services/pinLine.b1.test.ts`
+- `src/services/pinPressure.danyaGold.test.ts`
 - `src/services/pinPressure.test.ts`
-- `src/services/positionFacts.ts`
 - `src/services/principleAttribution.ts`
 - `src/services/thinkingTargetsStep.ts`
 
@@ -31,7 +35,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `findPinPressure` (function) — 15 call sites
-- `src/services/moveFundamentals.ts:425`
+- `src/services/boardTeachConcepts.ts:32`
+- `src/services/moveFundamentals.ts:491`
 - `src/services/pinBreak.test.ts:46`
 - `src/services/pinPressure.test.ts:18`
 - `src/services/pinPressure.test.ts:27`
@@ -40,7 +45,6 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/pinPressure.test.ts:44`
 - `src/services/pinPressure.test.ts:64`
 - `src/services/pinPressure.test.ts:69`
-- `src/services/positionFacts.ts:2135`
 - `src/services/principleAttribution.ts:948`
 - `src/services/principleAttribution.ts:957`
 - `src/services/principleAttribution.ts:982`
@@ -50,15 +54,16 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ### `PIN_PRESSURE_WARNING` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `pieceName` (function) — 16 call sites
+### `pieceName` (function) — 17 call sites
 - `scripts/pro-repertoire/build-all-naroditsky-plans.mjs:279`
 - `scripts/pro-repertoire/build-all-naroditsky-plans.mjs:284`
 - `scripts/pro-repertoire/build-all-naroditsky-plans.mjs:292`
 - `scripts/pro-repertoire/build-all-naroditsky-plans.mjs:294`
-- `src/services/positionFacts.ts:2136`
-- `src/services/positionFacts.ts:2143`
-- `src/services/positionFacts.ts:2180`
-- `src/services/positionFacts.ts:2181`
+- `src/services/boardTeachConcepts.ts:33`
+- `src/services/boardTeachConcepts.ts:40`
+- `src/services/boardTeachConcepts.ts:76`
+- `src/services/boardTeachConcepts.ts:77`
+- `src/services/boardTeachConcepts.ts:110`
 - `src/services/tacticClassifier.ts:36`
 - `src/services/tacticClassifier.ts:166`
 - `src/services/tacticClassifier.ts:168`
@@ -68,9 +73,50 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/tacticClassifier.ts:349`
 - `src/services/tacticClassifier.ts:407`
 
+### `PinLine` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `findPinLines` (function) — 4 call sites
+- `src/services/b1FireRates.measure.test.ts:28`
+- `src/services/boardComputers.ts:4112`
+- `src/services/pinLine.b1.test.ts:8`
+- `src/services/pinLine.b1.test.ts:16`
+
+### `PinnedDuties` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `pinnedDuties` (function) — 1 call site
+- `src/services/pinPressure.danyaGold.test.ts:24`
+
+### `pinStrain` (function) — 4 call sites
+- `src/services/boardComputers.ts:9948`
+- `src/services/danyaFiring.ts:335`
+- `src/services/pinPressure.danyaGold.test.ts:20`
+- `src/services/pinPressure.danyaGold.test.ts:27`
+
+### `PinComing` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `pinComing` (function) — 1 call site
+- `src/services/pinPressure.danyaGold.test.ts:43`
+
+### `pinComingAfter` (function) — 3 call sites
+- `src/services/boardComputers.ts:10036`
+- `src/services/pinPressure.danyaGold.test.ts:37`
+- `src/services/pinPressure.danyaGold.test.ts:46`
+
+### `FrozenPin` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `frozenPins` (function) — 1 call site
+- `src/services/boardComputers.ts:9963`
+
 ## Tests
 
+- `src/services/b1FireRates.measure.test.ts`
 - `src/services/pinBreak.test.ts`
+- `src/services/pinLine.b1.test.ts`
+- `src/services/pinPressure.danyaGold.test.ts`
 - `src/services/pinPressure.test.ts`
 
 ## Audits that reach it

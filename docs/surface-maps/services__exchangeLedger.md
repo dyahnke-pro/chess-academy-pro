@@ -4,19 +4,25 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**792 lines · 25 exports · 69 importers · 18 tests · 0 audits**
+**834 lines · 26 exports · 80 importers · 24 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1415) — names `exchangeLedger`
+- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1438) — names `exchangeLedger`
 
 ## Who calls in
 
 - `src/coach/boardTurnAnswer.ts`
 - `src/coach/chatTurnAnswers.ts`
 - `src/services/boardComputers.ts`
+- `src/services/bookMoveWhy.anchorForNow.test.ts`
+- `src/services/bookMoveWhy.fillsHole.test.ts`
 - `src/services/bookMoveWhy.keepPin.test.ts`
+- `src/services/bookMoveWhy.tiedRook.v4.test.ts`
+- `src/services/bookMoveWhy.tradePoint.b15.test.ts`
 - `src/services/bookMoveWhy.ts`
+- `src/services/choiceTurn.measure.test.ts`
+- `src/services/choiceTurn.ts`
 - `src/services/coachFeatureService.ts`
 - `src/services/costReason.ts`
 - `src/services/countedWhenTradeEnds.test.ts`
@@ -24,6 +30,7 @@
 - `src/services/decisiveReason.ts`
 - `src/services/deepCombination.ts`
 - `src/services/deliberation.ts`
+- `src/services/evalWords.ts`
 - `src/services/exchangeIdeas.ts`
 - `src/services/exchangeLedger.continuation.test.ts`
 - `src/services/exchangeLedger.horizon.test.ts`
@@ -37,10 +44,12 @@
 - `src/services/gemCrushLines.ts`
 - `src/services/giftedMaterialIsNotWon.test.ts`
 - `src/services/groundedAnswer.ts`
+- `src/services/habitMoments.ts`
 - `src/services/hardWalk.mates.test.ts`
 - `src/services/ifTheyPlay.ts`
 - `src/services/inaccuracyCall.ts`
 - `src/services/knownSlips.ts`
+- `src/services/leadUpWords.test.ts`
 - `src/services/lineCalc.ts`
 - `src/services/lineProof.test.ts`
 - `src/services/liveTacticsContext.ts`
@@ -70,6 +79,7 @@
 - `src/services/reviewMoveBriefing.ts`
 - `src/services/reviewPositionalAssessment.ts`
 - `src/services/reviewWalkOct2a.test.ts`
+- `src/services/simplifyAhead.ts`
 - `src/services/slipDepth.ts`
 - `src/services/tacticGeometry.ts`
 - `src/services/theoryComposer.ts`
@@ -78,6 +88,7 @@
 - `src/services/thoughtReads.ts`
 - `src/services/threatProof.ts`
 - `src/services/threeFacts.ts`
+- `src/services/tryLines.ts`
 - `src/services/weighedMoves.ts`
 - `src/services/whyItFailed.ts`
 - `src/utils/hasRook.test.ts`
@@ -90,7 +101,7 @@
 ### `ExchangeLedger` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `computeExchangeLedger` (function) — 30 call sites
+### `computeExchangeLedger` (function) — 33 call sites
 - `src/coach/boardTurnAnswer.ts:441`
 - `src/coach/chatTurnAnswers.ts:492`
 - `src/coach/chatTurnAnswers.ts:662`
@@ -115,12 +126,15 @@
 - `src/services/famousTraps.ts:78`
 - `src/services/gambitIdea.ts:126`
 - `src/services/gemCrushLines.ts:172`
+- `src/services/habitMoments.ts:927`
+- `src/services/habitMoments.ts:1986`
 - `src/services/knownSlips.ts:202`
 - `src/services/moveThreat.ts:115`
 - `src/services/patternFails.ts:129`
 - `src/services/planChoice.ts:162`
 - `src/services/threatProof.ts:61`
-- `src/services/weighedMoves.ts:964`
+- `src/services/weighedMoves.ts:1015`
+- `src/services/weighedMoves.ts:1090`
 
 ### `netPieceWords` (function) — 12 call sites
 - `src/coach/chatTurnAnswers.ts:494`
@@ -131,10 +145,26 @@
 - `src/services/knownSlips.ts:207`
 - `src/services/patternFails.ts:130`
 - `src/services/principleAttribution.ts:848`
-- `src/services/reviewMoveBriefing.ts:399`
+- `src/services/reviewMoveBriefing.ts:410`
 - `src/services/reviewPositionalAssessment.ts:147`
-- `src/services/tacticGeometry.ts:552`
+- `src/services/tacticGeometry.ts:585`
 - `src/services/whyItFailed.ts:271`
+
+### `leadUpWords` (function) — 14 call sites
+- `src/services/evalWords.ts:126`
+- `src/services/habitMoments.ts:799`
+- `src/services/habitMoments.ts:805`
+- `src/services/habitMoments.ts:987`
+- `src/services/habitMoments.ts:1535`
+- `src/services/leadUpWords.test.ts:11`
+- `src/services/leadUpWords.test.ts:14`
+- `src/services/leadUpWords.test.ts:17`
+- `src/services/leadUpWords.test.ts:20`
+- `src/services/leadUpWords.test.ts:23`
+- `src/services/leadUpWords.test.ts:26`
+- `src/services/simplifyAhead.ts:37`
+- `src/services/tryLines.ts:2754`
+- `src/services/tryLines.ts:2927`
 
 ### `gainWords` (function) — 7 call sites
 - `src/services/deepCombination.ts:222`
@@ -145,10 +175,13 @@
 - `src/services/exchangeLedger.test.ts:283`
 - `src/services/lineCalc.ts:231`
 
-### `materialGainWords` (function) — 3 call sites
+### `materialGainWords` (function) — 6 call sites
 - `src/services/gambitIdea.ts:127`
+- `src/services/habitMoments.ts:928`
+- `src/services/habitMoments.ts:1989`
 - `src/services/moveThreat.ts:116`
-- `src/services/weighedMoves.ts:964`
+- `src/services/weighedMoves.ts:1015`
+- `src/services/weighedMoves.ts:1090`
 
 ### `promotedIn` (function) — 4 call sites
 - `src/services/costReason.ts:327`
@@ -171,7 +204,7 @@
 - `src/services/exchangeLedger.test.ts:208`
 - `src/services/punishCountsPlayedMove.test.ts:19`
 
-### `settledNetForLine` (function) — 18 call sites
+### `settledNetForLine` (function) — 20 call sites
 - `src/services/decisiveReason.ts:104`
 - `src/services/decisiveReason.ts:342`
 - `src/services/decisiveReason.ts:343`
@@ -179,17 +212,19 @@
 - `src/services/deepCombination.ts:193`
 - `src/services/exchangeSacrifice.ts:202`
 - `src/services/gambitIdea.ts:122`
+- `src/services/habitMoments.ts:926`
+- `src/services/habitMoments.ts:1985`
 - `src/services/moveComparison.ts:183`
 - `src/services/moveComparison.ts:184`
 - `src/services/moveInsight.lineAudit.test.ts:49`
-- `src/services/moveInsight.ts:415`
+- `src/services/moveInsight.ts:418`
 - `src/services/moveThreat.ts:97`
 - `src/services/moveThreat.ts:105`
 - `src/services/moveThreat.ts:111`
-- `src/services/pictureVerdict.ts:456`
-- `src/services/thinkAloud.ts:99`
-- `src/services/weighedMoves.ts:745`
-- `src/services/weighedMoves.ts:949`
+- `src/services/pictureVerdict.ts:466`
+- `src/services/thinkAloud.ts:101`
+- `src/services/weighedMoves.ts:791`
+- `src/services/weighedMoves.ts:1000`
 
 ### `GAIN_HOLDS_PLIES` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -201,27 +236,29 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `gainHoldsInLine` (function) — 2 call sites
-- `src/services/bookMoveWhy.ts:716`
-- `src/services/reviewMoveBriefing.ts:381`
+- `src/services/bookMoveWhy.ts:735`
+- `src/services/reviewMoveBriefing.ts:392`
 
 ### `materialDeficit` (function) — 3 call sites
-- `src/services/bookMoveWhy.ts:720`
-- `src/services/moveIntent.ts:502`
-- `src/services/reviewMoveBriefing.ts:395`
+- `src/services/bookMoveWhy.ts:739`
+- `src/services/moveIntent.ts:591`
+- `src/services/reviewMoveBriefing.ts:406`
 
 ### `settledExchange` (function) — 5 call sites
-- `src/services/boardComputers.ts:2239`
+- `src/services/boardComputers.ts:2720`
 - `src/services/playCommentary.ts:899`
 - `src/services/reviewConcepts.ts:94`
 - `src/services/reviewWalkOct2a.test.ts:15`
-- `src/services/tacticGeometry.ts:551`
+- `src/services/tacticGeometry.ts:584`
 
 ### `LineProof` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `proofCut` (function) — 45 call sites
-- `src/services/coachFeatureService.ts:4897`
-- `src/services/coachFeatureService.ts:4900`
+### `proofCut` (function) — 48 call sites
+- `src/services/choiceTurn.measure.test.ts:16`
+- `src/services/choiceTurn.ts:29`
+- `src/services/coachFeatureService.ts:5157`
+- `src/services/coachFeatureService.ts:5160`
 - `src/services/costReason.ts:142`
 - `src/services/costReason.ts:180`
 - `src/services/costReason.ts:183`
@@ -235,18 +272,19 @@
 - `src/services/inaccuracyCall.ts:484`
 - `src/services/inaccuracyCall.ts:1108`
 - `src/services/inaccuracyCall.ts:1956`
-- `src/services/inaccuracyCall.ts:2096`
-- `src/services/inaccuracyCall.ts:2191`
-- `src/services/inaccuracyCall.ts:2242`
+- `src/services/inaccuracyCall.ts:2125`
+- `src/services/inaccuracyCall.ts:2220`
+- `src/services/inaccuracyCall.ts:2271`
 - `src/services/lineProof.test.ts:13`
 - `src/services/lineProof.test.ts:24`
 - `src/services/lineProof.test.ts:32`
 - `src/services/lineProof.test.ts:37`
 - `src/services/liveTacticsContext.ts:457`
-- `src/services/lookaheadPlan.ts:676`
-- `src/services/lookaheadPlan.ts:758`
-- `src/services/moveOrder.ts:150`
-- `src/services/openingGenerator.ts:3621`
+- `src/services/lookaheadPlan.ts:679`
+- `src/services/lookaheadPlan.ts:761`
+- `src/services/moveOrder.ts:292`
+- `src/services/moveOrder.ts:338`
+- `src/services/openingGenerator.ts:3624`
 - `src/services/pieceOptions.ts:124`
 - `src/services/playedMoveGrade.ts:117`
 - `src/services/principleAttribution.ts:507`
@@ -275,8 +313,8 @@
 ### `describeProofResult` (function) — 12 call sites
 - `src/coach/boardTurnAnswer.ts:442`
 - `src/coach/chatTurnAnswers.ts:705`
-- `src/services/coachFeatureService.ts:4869`
-- `src/services/coachFeatureService.ts:4925`
+- `src/services/coachFeatureService.ts:5129`
+- `src/services/coachFeatureService.ts:5185`
 - `src/services/decisiveReason.ts:141`
 - `src/services/exchangeLedger.promotion.test.ts:12`
 - `src/services/exchangeLedger.promotion.test.ts:16`
@@ -293,7 +331,7 @@
 - `src/services/decisiveReason.ts:103`
 - `src/services/decisiveReason.ts:123`
 
-### `heardProofCut` (function) — 9 call sites
+### `heardProofCut` (function) — 10 call sites
 - `src/services/decisiveReason.ts:114`
 - `src/services/decisiveReason.ts:129`
 - `src/services/decisiveReason.ts:291`
@@ -302,6 +340,7 @@
 - `src/services/exchangeLedger.continuation.test.ts:29`
 - `src/services/exchangeLedger.continuation.test.ts:36`
 - `src/services/factStakes.ts:257`
+- `src/services/habitMoments.ts:1983`
 - `src/services/lineCalc.ts:69`
 
 ### `refutationProof` (function) — 8 call sites
@@ -316,8 +355,8 @@
 
 ### `moverLineProof` (function) — 12 call sites
 - `src/coach/boardTurnAnswer.ts:368`
-- `src/services/boardComputers.ts:2315`
-- `src/services/boardComputers.ts:3092`
+- `src/services/boardComputers.ts:2796`
+- `src/services/boardComputers.ts:3903`
 - `src/services/countedWhenTradeEnds.test.ts:69`
 - `src/services/countedWhenTradeEnds.test.ts:70`
 - `src/services/deliberation.ts:352`
@@ -330,7 +369,12 @@
 
 ## Tests
 
+- `src/services/bookMoveWhy.anchorForNow.test.ts`
+- `src/services/bookMoveWhy.fillsHole.test.ts`
 - `src/services/bookMoveWhy.keepPin.test.ts`
+- `src/services/bookMoveWhy.tiedRook.v4.test.ts`
+- `src/services/bookMoveWhy.tradePoint.b15.test.ts`
+- `src/services/choiceTurn.measure.test.ts`
 - `src/services/countedWhenTradeEnds.test.ts`
 - `src/services/exchangeLedger.continuation.test.ts`
 - `src/services/exchangeLedger.horizon.test.ts`
@@ -339,6 +383,7 @@
 - `src/services/exchangeNotFinished.test.ts`
 - `src/services/giftedMaterialIsNotWon.test.ts`
 - `src/services/hardWalk.mates.test.ts`
+- `src/services/leadUpWords.test.ts`
 - `src/services/lineProof.test.ts`
 - `src/services/moveInsight.lineAudit.test.ts`
 - `src/services/projectedLineVoice.report.test.ts`

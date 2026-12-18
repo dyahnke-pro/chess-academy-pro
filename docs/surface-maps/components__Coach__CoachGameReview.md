@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**4200 lines · 2 exports · 3 importers · 22 tests · 6 audits**
+**4307 lines · 4 exports · 3 importers · 22 tests · 6 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 TWO DISTINCT NARRATION REGISTERS — POST-GAME REVIEW ≠ IN-GAME/WATCH/LEARN. Do NOT conflate them (David 2026-07-19, LOCKED, said heading to bed: "his post game review is different from his in game narrations. Don't just copy everything post game review has into watch and learn narrations").** (CLAUDE.md:4520) — names `CoachGameReview`
+- **🔒🔒 TWO DISTINCT NARRATION REGISTERS — POST-GAME REVIEW ≠ IN-GAME/WATCH/LEARN. Do NOT conflate them (David 2026-07-19, LOCKED, said heading to bed: "his post game review is different from his in game narrations. Don't just copy everything post game review has into watch and learn narrations").** (CLAUDE.md:4559) — names `CoachGameReview`
 
 ## Who calls in
 
@@ -19,6 +19,12 @@
 ## Exports and every call site
 
 ### `REVIEW_ASKS_QUESTIONS` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `REVIEW_ASKS_CRITICAL_CARD` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `REVIEW_TRIES_PER_QUESTION` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `CoachGameReview` (function) — 0 call sites

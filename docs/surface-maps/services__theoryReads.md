@@ -41,10 +41,12 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/theoryReads.test.ts:12`
 - `src/services/theorySheets.measure.test.ts:79`
 
-### `gambitRead` (function) — 3 call sites
+### `gambitRead` (function) — 5 call sites
 - `src/services/theoryReads.test.ts:15`
 - `src/services/theoryReads.test.ts:17`
 - `src/services/theorySheets.measure.test.ts:80`
+- `src/services/tryLines.ts:2310`
+- `src/services/tryLines.ts:3253`
 
 ### `endgameRead` (function) — 9 call sites
 - `src/services/theoryReads.roads.test.ts:89`
@@ -57,7 +59,9 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/theoryReads.test.ts:21`
 - `src/services/theorySheets.measure.test.ts:81`
 
-### `moveOrderRead` (function) — 1 call site
+### `moveOrderRead` (function) — 3 call sites
+- `src/services/planIdeas.ts:1343`
+- `src/services/planIdeas.ts:1347`
 - `src/services/theorySheets.measure.test.ts:82`
 
 ### `transpositionRead` (function) — 3 call sites
@@ -103,8 +107,10 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/theoryReads.roads.test.ts:166`
 - `src/services/theorySheets.measure.test.ts:80`
 
-### `centreRead` (function) — 1 call site
+### `centreRead` (function) — 3 call sites
 - `src/services/theorySheets.measure.test.ts:79`
+- `src/services/tryLines.ts:886`
+- `src/services/tryLines.ts:3204`
 
 ### `planAheadRead` (function) — 2 call sites
 - `src/services/theoryReads.roads.test.ts:208`
@@ -119,16 +125,16 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ### `theoryExtras` (function) — 6 call sites
 - `src/services/planOf.surfaces.test.ts:13`
-- `src/services/reviewOpeningTheory.ts:819`
+- `src/services/reviewOpeningTheory.ts:822`
 - `src/services/theoryReads.roads.test.ts:212`
 - `src/services/theoryReads.roads.test.ts:292`
 - `src/services/theoryReads.test.ts:54`
 - `src/services/theoryReads.test.ts:56`
 
 ### `nameRelativeTo` (function) — 5 call sites
-- `src/services/reviewOpeningTheory.ts:695`
-- `src/services/reviewOpeningTheory.ts:794`
-- `src/services/reviewOpeningTheory.ts:1037`
+- `src/services/reviewOpeningTheory.ts:698`
+- `src/services/reviewOpeningTheory.ts:797`
+- `src/services/reviewOpeningTheory.ts:1065`
 - `src/services/theoryReads.roads.test.ts:43`
 - `src/services/theoryReads.roads.test.ts:45`
 

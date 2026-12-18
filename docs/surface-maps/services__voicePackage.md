@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**772 lines · 15 exports · 29 importers · 19 tests · 2 audits**
+**785 lines · 15 exports · 29 importers · 19 tests · 2 audits**
 
 ## Locked rules that govern this surface
 
@@ -12,7 +12,6 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ## Who calls in
 
-- `src/components/Coach/CoachGameReview.tsx`
 - `src/hooks/usePositionNarration.ts`
 - `src/services/coachFact.ts`
 - `src/services/coachFeatureService.ts`
@@ -35,6 +34,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/reviewFacet.ts`
 - `src/services/ruleGradeFen.test.ts`
 - `src/services/speedRunReads.scale.test.ts`
+- `src/services/theoryPlayback.ts`
 - `src/services/thoughtComposer.ts`
 - `src/services/thoughtReads.ts`
 - `src/services/voicePackage.bareGrade.test.ts`
@@ -54,8 +54,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `markableSquares` (function) — 8 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8865`
-- `src/components/Coach/CoachTeachPage.tsx:12481`
+- `src/components/Coach/CoachTeachPage.tsx:9040`
+- `src/components/Coach/CoachTeachPage.tsx:12756`
 - `src/services/voicePackage.test.ts:293`
 - `src/services/voicePackage.test.ts:302`
 - `src/services/voicePackage.test.ts:312`
@@ -67,11 +67,10 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `buildVoicePackage` (function) — 94 call sites
-- `src/components/Coach/CoachGameReview.tsx:1964`
-- `src/components/Coach/CoachTeachPage.tsx:9035`
-- `src/hooks/usePositionNarration.ts:339`
-- `src/services/coachFeatureService.ts:3528`
-- `src/services/coachFeatureService.ts:3541`
+- `src/components/Coach/CoachTeachPage.tsx:9212`
+- `src/hooks/usePositionNarration.ts:342`
+- `src/services/coachFeatureService.ts:3778`
+- `src/services/coachFeatureService.ts:3791`
 - `src/services/coachSurfaceScorecard.report.test.ts:113`
 - `src/services/coachSurfaceScorecard.report.test.ts:135`
 - `src/services/computedVoiceAudit.report.test.ts:310`
@@ -81,7 +80,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/dnaDoor.test.ts:51`
 - `src/services/holeOneKey.test.ts:26`
 - `src/services/laneReachability.test.ts:97`
-- `src/services/learnTurnDoor.ts:1050`
+- `src/services/learnTurnDoor.ts:1187`
 - `src/services/openingStoryWholeBeat.test.ts:65`
 - `src/services/openingStoryWholeBeat.test.ts:70`
 - `src/services/outpostOneKey.test.ts:22`
@@ -89,9 +88,10 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/ruleGradeFen.test.ts:9`
 - `src/services/ruleGradeFen.test.ts:12`
 - `src/services/speedRunReads.scale.test.ts:41`
-- `src/services/thoughtComposer.ts:496`
-- `src/services/thoughtComposer.ts:506`
-- `src/services/thoughtComposer.ts:613`
+- `src/services/theoryPlayback.ts:75`
+- `src/services/thoughtComposer.ts:867`
+- `src/services/thoughtComposer.ts:877`
+- `src/services/thoughtComposer.ts:1090`
 - `src/services/voicePackage.bareGrade.test.ts:17`
 - `src/services/voicePackage.bareGrade.test.ts:24`
 - `src/services/voicePackage.dependentFact.test.ts:22`
@@ -163,63 +163,66 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/voicePackage.test.ts:596`
 
 ### `spokenSentenceKeys` (function) — 24 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8854`
-- `src/components/Coach/CoachTeachPage.tsx:10862`
-- `src/components/Coach/CoachTeachPage.tsx:10866`
-- `src/components/Coach/CoachTeachPage.tsx:10890`
-- `src/components/Coach/CoachTeachPage.tsx:12246`
-- `src/components/Coach/CoachTeachPage.tsx:12460`
+- `src/components/Coach/CoachTeachPage.tsx:9029`
+- `src/components/Coach/CoachTeachPage.tsx:11057`
+- `src/components/Coach/CoachTeachPage.tsx:11061`
+- `src/components/Coach/CoachTeachPage.tsx:11085`
+- `src/components/Coach/CoachTeachPage.tsx:12513`
+- `src/components/Coach/CoachTeachPage.tsx:12735`
 - `src/services/claimKeysLooseCount.test.ts:34`
-- `src/services/coachFeatureService.ts:3544`
+- `src/services/coachFeatureService.ts:3801`
 - `src/services/holeOneKey.test.ts:26`
-- `src/services/learnTurnDoor.phaseWave.test.ts:134`
-- `src/services/learnTurnDoor.test.ts:667`
-- `src/services/learnTurnDoor.test.ts:690`
+- `src/services/learnTurnDoor.phaseWave.test.ts:149`
+- `src/services/learnTurnDoor.test.ts:678`
+- `src/services/learnTurnDoor.test.ts:702`
 - `src/services/looseStill.test.ts:45`
 - `src/services/looseStill.test.ts:48`
 - `src/services/os11RootCauses5And6.replay.test.ts:34`
 - `src/services/os11RootCauses5And6.replay.test.ts:47`
 - `src/services/outpostOneKey.test.ts:20`
-- `src/services/thoughtComposer.ts:507`
-- `src/services/thoughtComposer.ts:619`
-- `src/services/thoughtComposer.ts:623`
+- `src/services/thoughtComposer.ts:878`
+- `src/services/thoughtComposer.ts:1096`
+- `src/services/thoughtComposer.ts:1101`
 - `src/services/voicePackage.test.ts:399`
 - `src/services/voicePackage.test.ts:408`
 - `src/services/voicePackage.test.ts:420`
 - `src/services/voicePackage.test.ts:498`
 
 ### `heardSentenceKeys` (function) — 1 call site
-- `src/services/coachFeatureService.ts:629`
+- `src/services/coachFeatureService.ts:715`
 
 ### `withoutHeard` (function) — 1 call site
-- `src/services/coachFeatureService.ts:632`
+- `src/services/coachFeatureService.ts:718`
 
 ### `describeVoicePackage` (function) — 3 call sites
-- `src/components/Coach/CoachTeachPage.tsx:12233`
-- `src/components/Coach/CoachTeachPage.tsx:12537`
+- `src/components/Coach/CoachTeachPage.tsx:12500`
+- `src/components/Coach/CoachTeachPage.tsx:12812`
 - `src/services/voicePackage.test.ts:38`
 
 ### `joinSpoken` (function) — 4 call sites
-- `src/services/learnTurnDoor.ts:1451`
-- `src/services/thoughtComposer.ts:635`
+- `src/services/learnTurnDoor.ts:1633`
+- `src/services/thoughtComposer.ts:1113`
 - `src/services/voicePackage.test.ts:578`
 - `src/services/voicePackage.test.ts:587`
 
-### `nameOnce` (function) — 8 call sites
+### `nameOnce` (function) — 10 call sites
 - `src/services/voicePackage.test.ts:609`
 - `src/services/voicePackage.test.ts:610`
 - `src/services/voicePackage.test.ts:617`
 - `src/services/voicePackage.test.ts:623`
 - `src/services/voicePackage.test.ts:627`
-- `src/services/voicePackage.test.ts:629`
 - `src/services/voicePackage.test.ts:632`
-- `src/services/voicePackage.test.ts:635`
+- `src/services/voicePackage.test.ts:637`
+- `src/services/voicePackage.test.ts:639`
+- `src/services/voicePackage.test.ts:642`
+- `src/services/voicePackage.test.ts:645`
 
-### `keptLines` (function) — 4 call sites
-- `src/components/Coach/CoachTeachPage.tsx:1741`
-- `src/services/learnTurnDoor.test.ts:225`
-- `src/services/learnTurnDoor.test.ts:231`
-- `src/services/learnTurnDoor.test.ts:237`
+### `keptLines` (function) — 5 call sites
+- `src/components/Coach/CoachTeachPage.tsx:1877`
+- `src/services/learnTurnDoor.test.ts:229`
+- `src/services/learnTurnDoor.test.ts:235`
+- `src/services/learnTurnDoor.test.ts:241`
+- `src/services/voicePackage.test.ts:654`
 
 ### `stripMoveNumbers` (re-export) — 12 call sites
 - `scripts/convert-lichess-tsv.mjs:19`
@@ -232,17 +235,19 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/dnaDoor.test.ts:13`
 - `src/services/dnaRules.test.ts:45`
 - `src/services/dnaRules.test.ts:48`
-- `src/services/dnaRules.ts:81`
-- `src/services/dnaRules.ts:98`
+- `src/services/dnaRules.ts:97`
+- `src/services/dnaRules.ts:114`
 
-### `claimKey` (re-export) — 7 call sites
+### `claimKey` (re-export) — 9 call sites
+- `src/services/coachFeatureService.ts:3005`
+- `src/services/coachFeatureService.ts:3008`
 - `src/services/everythingEvents.test.ts:55`
-- `src/services/learnTurnDoor.factId.test.ts:44`
-- `src/services/learnTurnDoor.test.ts:997`
-- `src/services/methodBeat.ts:350`
+- `src/services/learnTurnDoor.factId.test.ts:48`
+- `src/services/learnTurnDoor.test.ts:1010`
+- `src/services/methodBeat.ts:387`
 - `src/services/slipQuestion.test.ts:53`
-- `src/services/thoughtComposer.ts:512`
-- `src/services/thoughtComposer.ts:518`
+- `src/services/thoughtComposer.ts:883`
+- `src/services/thoughtComposer.ts:889`
 
 ## Tests
 
