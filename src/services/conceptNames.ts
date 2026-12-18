@@ -26,7 +26,7 @@ export type MaterialConceptId = `hanging-${MaterialPiece}` | `free-${MaterialPie
 export type BoardConceptId = 'losing-exchange' | 'bishop-pair' | 'king-safety' | 'their-threat' | 'counting' | 'stalemate' | 'passed-pawn' | 'tempo'
   | 'pawn-break' | 'piece-activity' | 'development' | 'king-shield' | 'king-in-centre' | 'open-file' | 'active-king' | 'space' | 'back-rank' | 'cut-off' | 'weak-pawn' | 'infiltration' | 'counter-threat' | 'colour-complex'
   | 'prophylaxis' | 'blockade' | 'key-defender' | 'outpost' | 'minor-matchup' | 'simplify' | 'piece-route' | 'loose-piece' | 'pawn-majority' | 'trapped-piece' | 'bad-bishop'
-  | 'pawn-centre' | 'seventh-rank' | 'opposition' | 'breakthrough' | 'outside-passer' | MaterialConceptId;
+  | 'pawn-centre' | 'seventh-rank' | 'opposition' | 'breakthrough' | 'outside-passer' | 'promotion' | MaterialConceptId;
 
 export type ConceptId = `motif:${MotifId}` | `fundamental:${FundamentalId}` | `board:${BoardConceptId}`;
 
@@ -81,6 +81,7 @@ const BOARD_CONCEPT_NAME: Readonly<Record<BoardConceptId, string>> = {
   opposition: 'the opposition',
   breakthrough: 'the breakthrough',
   'outside-passer': 'the outside passed pawn',
+  promotion: 'promotion',
 };
 
 /** THE ONE NAME OF A CONCEPT. Never rotated. */
@@ -160,6 +161,7 @@ export function conceptAddsName(id: ConceptId, cause: string): boolean {
  *  castling" IS king safety — ": king safety" after it adds no name. */
 const SAID_AS: Partial<Record<ConceptId, RegExp>> = {
   'board:king-safety': /\b(king|castl\w*)\b/i,
+  'board:promotion': /\bpromot\w*/i,
 };
 
 /** THE CONCEPT OF A POSITIONAL CAUSE, by the tag the positional reader filed

@@ -15,32 +15,43 @@ let buf = ''; let waiter = null;
 sf.stdout.on('data', (d) => { buf += d; if (waiter) waiter(); });
 const send = (s) => sf.stdin.write(s + '\n');
 async function until(re) { for (;;) { const m = buf.match(re); if (m) { const out = buf; buf = ''; return out; } await new Promise((r) => { waiter = r; }); waiter = null; } }
-send('uci'); await until(/uciok/); send('setoption name Threads value 1'); send('setoption name Hash value 32'); send('isready'); await until(/readyok/);
+send('uci'); await until(/uciok/); send('setoption name Threads value 1'); send('setoption name Hash value 32'); send('setoption name UCI_ShowWDL value true'); send('isready'); await until(/readyok/);
 
 function parse(out, mp) {
   const lines = new Map();
   for (const l of out.split('\n')) {
     if (!l.startsWith('info') || !l.includes(' pv ')) continue;
     const d = Number(l.match(/ depth (\d+)/)?.[1]); const k = Number(l.match(/ multipv (\d+)/)?.[1] ?? 1);
-    const cp = l.match(/score cp (-?\d+)/); const mt = l.match(/score mate (-?\d+)/);
+    const cp = l.match(/score cp (-?\d+)/); const mt = l.match(/score mate (-?\d+)/); const wd = l.match(/ wdl (\d+) (\d+) (\d+)/);
     const pv = l.split(' pv ')[1].trim().split(/\s+/);
-    lines.set(k, { d, cp: cp ? Number(cp[1]) : null, mate: mt ? Number(mt[1]) : null, pv });
+    lines.set(k, { d, cp: cp ? Number(cp[1]) : null, mate: mt ? Number(mt[1]) : null, wdl: wd ? [Number(wd[1]), Number(wd[2]), Number(wd[3])] : null, pv });
   }
   return [...lines.entries()].sort((a, b) => a[0] - b[0]).slice(0, mp).map(([, v]) => v);
 }
 // Stockfish scores are side-to-move; turn into White's view.
-const white = (fen, l) => { const s = fen.split(' ')[1] === 'w' ? 1 : -1; return { evaluation: l.cp === null ? (Math.sign(l.mate) * 2000) * s : l.cp * s, mate: l.mate === null ? null : l.mate * s, moves: l.pv.slice(0, 10) }; };
+// WDL turned to White's view too: { win, draw, loss } per mille.
+const white = (fen, l) => { const s = fen.split(' ')[1] === 'w' ? 1 : -1; const w = l.wdl ? (s === 1 ? l.wdl : [l.wdl[2], l.wdl[1], l.wdl[0]]) : null; return { evaluation: l.cp === null ? (Math.sign(l.mate) * 2000) * s : l.cp * s, mate: l.mate === null ? null : l.mate * s, wdl: w ? { win: w[0], draw: w[1], loss: w[2] } : null, moves: l.pv.slice(0, 10) }; };
 async function search(fen, mp, only) {
   send(`setoption name MultiPV value ${mp}`); send(`position fen ${fen}`);
   send(`go depth ${DEPTH}${only ? ` searchmoves ${only}` : ''}`);
   const out = await until(/bestmove/); return parse(out, mp).map((l) => white(fen, l));
 }
 
-const moments = []; let games = 0;
+// RESUME: the moments already read are kept (their WDL backfilled where the
+// first run had none), and their games are skipped.
+const OUT = 'audit-reports/why-real.reads.json';
+let moments = []; let games = 0;
+try { const prev = JSON.parse(readFileSync(OUT, 'utf8')); moments = prev.moments; games = prev.games; } catch { /* fresh */ }
+const done = new Set(moments.map((m) => m.game));
+for (const m of moments) {
+  if (m.lines[0] && m.lines[0].wdl === undefined) { const t = await search(m.fen, 1, m.lines[0].moves[0]); m.lines[0].wdl = t[0]?.wdl ?? null; }
+}
+writeFileSync(OUT, JSON.stringify({ depth: DEPTH, games, moments }, null, 1));
+process.stderr.write(`resumed ${moments.length} moments from ${done.size} games (WDL backfilled)\n`);
 const files = readdirSync(dir).filter((f) => f.endsWith('.jsonl')).sort().reverse();
 outer: for (const f of files) {
   for (const row of readFileSync(`${dir}/${f}`, 'utf8').split('\n').filter(Boolean)) {
-    const g = JSON.parse(row); if (!g.pgn || g.rules && g.rules !== 'chess') continue;
+    const g = JSON.parse(row); if (!g.pgn || g.rules && g.rules !== 'chess' || done.has(g.url)) continue;
     const c = new Chess(); try { c.loadPgn(g.pgn); } catch { continue; }
     const hist = c.history({ verbose: true });
     const seat = (g.pgn.match(/\[White "([^"]+)"/)?.[1] ?? '').toLowerCase() === ME ? 'w' : 'b';
@@ -69,9 +80,9 @@ outer: for (const f of files) {
       if (moments.length >= MAX) break outer;
     }
     process.stderr.write(`game ${games} moments ${moments.length}\n`);
-    writeFileSync('audit-reports/why-real.reads.json', JSON.stringify({ depth: DEPTH, games, moments }, null, 1));
+    writeFileSync(OUT, JSON.stringify({ depth: DEPTH, games, moments }, null, 1));
   }
 }
-writeFileSync('audit-reports/why-real.reads.json', JSON.stringify({ depth: DEPTH, games, moments }, null, 1));
+writeFileSync(OUT, JSON.stringify({ depth: DEPTH, games, moments }, null, 1));
 send('quit');
 console.log(`games ${games} moments ${moments.length} (${moments.filter((m) => m.kind === 'decision').length} decisions)`);
