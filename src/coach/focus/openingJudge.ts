@@ -15,6 +15,8 @@ import { Chess, type Color } from 'chess.js';
 import type { MisconceptionTagId } from '../../data/misconceptionTags';
 import { breaksDevelopRule, CASTLING_LOST_PHRASE, DEVELOP_MISS_PHRASE } from '../../missions/checks/developAndCastle';
 import { homeSquaresOf } from '../../services/development';
+import { INACCURACY_CP } from '../../services/engineConstants';
+import { pov, type ReadLine } from './focusChances';
 
 export interface OpeningJudgeState {
   /** Skills already scored this game (a held is said once; a miss stops the held). */
@@ -46,7 +48,27 @@ function allMinorsOut(fen: string, me: Color): boolean {
 }
 
 /** The verdicts one opening move earns, and the state after it. */
-export function judgeOpeningMove(fenBefore: string, san: string, st: OpeningJudgeState): { verdicts: SkillVerdict[]; state: OpeningJudgeState } {
+/** The engine's own read says the move is within the inaccuracy floor of the
+ *  best (hand walk 2026-12-17, L4: 8.Nd5, the engine's best move at −3.26
+ *  against −3.81 for the next, heard "One move per piece — bring out a new
+ *  one."). A rule of thumb never scolds a move the board itself prefers.
+ *  False when the read is missing or does not list the move. */
+function nearBest(fenBefore: string, uci: string, lines: readonly ReadLine[] | null): boolean {
+  if (!lines || lines.length === 0) return false;
+  const side: Color = fenBefore.split(' ')[1] === 'b' ? 'b' : 'w';
+  const ranked = lines.filter((l) => l.moves.length > 0);
+  const listed = ranked.find((l) => l.moves[0] === uci);
+  if (!listed) return false;
+  const best = Math.max(...ranked.map((l) => pov(l, side)));
+  return best - pov(listed, side) < INACCURACY_CP;
+}
+
+export function judgeOpeningMove(
+  fenBefore: string, san: string, st: OpeningJudgeState,
+  /** REQUIRED (null = no read yet): the engine's lines on `fenBefore`. A move
+   *  within the inaccuracy floor of the best never breaks the rule. */
+  lines: readonly ReadLine[] | null,
+): { verdicts: SkillVerdict[]; state: OpeningJudgeState } {
   let c: Chess;
   let mv;
   try { c = new Chess(fenBefore); mv = c.move(san); } catch { return { verdicts: [], state: st }; }
@@ -55,7 +77,7 @@ export function judgeOpeningMove(fenBefore: string, san: string, st: OpeningJudg
   const verdicts: SkillVerdict[] = [];
   const missed = new Set(st.missed);
   const held = new Set(st.held);
-  const broke = breaksDevelopRule(fenBefore, uci);
+  const broke = nearBest(fenBefore, uci, lines) ? null : breaksDevelopRule(fenBefore, uci);
   if (broke) {
     const tag: 'neglected-development' | 'king-stuck-center' = broke === 'repeat-move' ? 'neglected-development' : 'king-stuck-center';
     missed.add(tag);

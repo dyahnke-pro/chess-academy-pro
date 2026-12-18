@@ -971,11 +971,11 @@ function onMoved(s0: FocusRunState, m: FocusMove): FocusStep {
 /** THE PHASE'S OWN JUDGE (`focusRotation`): the opening's develop rule; in
  *  the middlegame the attack on the king; in the endgame its technique. */
 function judgePhase(s: FocusRunState, m: FocusMove): { verdicts: SkillVerdict[]; state: Partial<FocusRunState> } {
+  const lines = m.lines ?? (s.board && sameBoard(s.board.fen, m.fenBefore) ? s.board.lines : null);
   if (s.phase === 'opening') {
-    const r = judgeOpeningMove(m.fenBefore, m.san, s.opening);
+    const r = judgeOpeningMove(m.fenBefore, m.san, s.opening, lines);
     return { verdicts: r.verdicts, state: { opening: r.state } };
   }
-  const lines = m.lines ?? (s.board && sameBoard(s.board.fen, m.fenBefore) ? s.board.lines : null);
   if (s.phase === 'endgame') return { verdicts: judgeEndgameMove(m.fenBefore, m.san, lines), state: {} };
   if (s.phase === 'middlegame') return { verdicts: judgeKingAttackMove(m.fenBefore, m.san, lines), state: {} };
   return { verdicts: [], state: {} };
