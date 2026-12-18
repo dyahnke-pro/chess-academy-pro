@@ -587,6 +587,27 @@ function unguardedAt(fen: string, line: readonly string[]): (sq: string) => bool
   };
 }
 
+/** A LESSON BOOK MOVE ON THE WHY UNIT (fix P, the lessons): where the
+ *  refuted alternative already holds the popular other move and its punishing
+ *  line (`refutedAlternative`), the unit is built from those two lines — the
+ *  taught move, and the alternative followed by its refutation — by the same
+ *  `decisionWhy` every surface uses. No new engine read: the costs are the
+ *  alternative's own (`costCp`, the mover's view). A missing reason is
+ *  returned as the unit's own (`no-cause`, …), and the caller keeps its old
+ *  wording. */
+export function lessonBookWhy(i: { fenBefore: string; taughtSan: string; altSan: string; altLineUci: readonly string[]; costCp: number; rating: number }): WhyResult {
+  let mover: Color;
+  try { mover = new Chess(i.fenBefore).turn(); } catch { return { unit: null, missing: 'contrast-illegal' }; }
+  const taught = uciOfSan(i.fenBefore, i.taughtSan);
+  const alt = uciOfSan(i.fenBefore, i.altSan);
+  if (!taught || !alt) return { unit: null, missing: 'contrast-illegal' };
+  const sign = mover === 'w' ? 1 : -1;
+  return decisionWhy({ fenBefore: i.fenBefore, playedSan: i.taughtSan, rating: i.rating, lines: [
+    { evaluation: 0, moves: [taught] },
+    { evaluation: -i.costCp * sign, moves: [alt, ...i.altLineUci] },
+  ] });
+}
+
 /** The unit's state for the turn row: built, or its named reason. */
 export function whyUnitState(r: WhyResult | null): WhyUnitState | null {
   return r === null ? null : r.unit ? 'built' : r.missing;

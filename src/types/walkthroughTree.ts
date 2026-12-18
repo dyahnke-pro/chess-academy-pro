@@ -182,7 +182,7 @@ export interface WalkthroughTreeTeaching {
   /** The refuted alternatives baked into the line (unified-coach N3): per
    *  student ply, the DB-popular sibling, its engine cost and the concept the
    *  punishment lands (null = positional). Absent before N3. */
-  refuted?: Array<{ ply: number; alt: string; pct: number | null; costCp: number; concept: string | null }>;
+  refuted?: Array<{ ply: number; alt: string; pct: number | null; costCp: number; concept: string | null; /** The why unit's state (`lessonBookWhy`): 'built' = the beat says the unit; else the named reason the old wording stayed. */ whyUnit?: string }>;
 }
 
 export interface WalkthroughTree {

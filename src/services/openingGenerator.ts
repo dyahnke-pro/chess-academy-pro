@@ -22,6 +22,7 @@
  * voice and supplies a sample node so the LLM mimics the pattern.
  * Style drift is the main risk; that's why we anchor on a sample.
  */
+import { lessonBookWhy, whyUnitState } from './whyUnit';
 import { followFirstBoard } from './swappedOrder';
 import { Chess, type Move } from 'chess.js';
 import { openingKeyFromSans } from './openingKey';
@@ -2041,8 +2042,12 @@ async function generateOpeningFromDbNarration(
       try {
         const r = await refutedAlternative({ fenBefore: preFen, taughtSan: positions[i].san, candidates, studentColor: studentSide, depth: 12 });
         if (r) {
-          refutedByPly[i] = r;
-          refutedFacts.push({ ply: i + 1, alt: r.alt, pct: r.pct, costCp: r.costCp, concept: r.concept?.id ?? null });
+          // THE ONE WHY (fix P): the beat says the why unit built from the
+          // alternative and its refutation; with no unit the old refuted
+          // wording stays and the reason is recorded on the tree.
+          const w = lessonBookWhy({ fenBefore: preFen, taughtSan: positions[i].san, altSan: r.alt, altLineUci: r.line?.plies.slice(1).map((x) => x.uci) ?? [], costCp: r.costCp, rating });
+          refutedByPly[i] = w.unit ? { ...r, text: w.text } : r;
+          refutedFacts.push({ ply: i + 1, alt: r.alt, pct: r.pct, costCp: r.costCp, concept: r.concept?.id ?? null, whyUnit: whyUnitState(w) ?? 'no-contrast' });
         }
       } catch { /* the alternative is a bonus on this ply — never block generation */ }
     }

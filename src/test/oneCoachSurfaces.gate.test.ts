@@ -5,7 +5,7 @@
 // private templates before it asked the one error computer. Both now speak
 // through the one computer; this fails if either drifts back.
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const code = (p: string): string => readFileSync(p, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
 
@@ -112,7 +112,7 @@ describe('the puzzle boards wear the one board bar', () => {
 // `offLineWhy`) or reaches it through the one reader that does
 // (`refuteWrongTry`). A `Record`: a new surface fails to compile until it says
 // where its why comes from. Its own wording ahead of the unit is a second coach.
-type WhySurface = 'learn-correction' | 'review-move' | 'puzzle-wrong-try' | 'play-rung-slip' | 'chat-why-best' | 'openings-off-line' | 'practice-wrong-try';
+type WhySurface = 'learn-correction' | 'review-move' | 'puzzle-wrong-try' | 'play-rung-slip' | 'chat-why-best' | 'openings-off-line' | 'practice-wrong-try' | 'lesson-book-move';
 const WHY_SOURCES: Record<WhySurface, { file: string; from: string; calls: RegExp }> = {
   'learn-correction': { file: 'src/services/mistakeLadder.ts', from: '', calls: /correctionWhy\(/ },
   'review-move': { file: 'src/services/coachFeatureService.ts', from: 'export function reviewWhyUnit', calls: /bookDepartureWhy\([\s\S]*correctionWhy\([\s\S]*decisionWhy\(/ },
@@ -121,6 +121,17 @@ const WHY_SOURCES: Record<WhySurface, { file: string; from: string; calls: RegEx
   'chat-why-best': { file: 'src/services/movePurposeEngine.ts', from: 'export async function askedMoveThought', calls: /decisionWhy\(/ },
   'openings-off-line': { file: 'src/components/Openings/PlayableLinePlayer.tsx', from: '', calls: /useOffLineWhy\(/ },
   'practice-wrong-try': { file: 'src/hooks/usePracticePosition.ts', from: '', calls: /refuteWrongTry\(/ },
+  // The lessons and walkthroughs ("teach me X"): a book move whose refuted
+  // alternative is already computed says the unit built from it.
+  'lesson-book-move': { file: 'src/services/openingGenerator.ts', from: '', calls: /lessonBookWhy\(/ },
+};
+
+// SURFACES THAT SPEAK ABOUT THE BOARD BUT DO NOT EXPLAIN A MOVE'S WHY — named,
+// each with its reason, so a new one cannot slip by unrecorded.
+const WHY_EXEMPT: Record<string, string> = {
+  'src/hooks/usePhaseNarration.ts': 'the phase change: says what the game became (a turning point), never why a move was right or wrong',
+  'src/services/thinkingLesson.ts': 'How to Think: held from release (heldSurfaces); its step answer is the one composer\'s step facts on a board question, not a move\'s correction or decision — the unit is owed when it is released',
+  'src/services/openingGenerator.ts#no-refuted': 'a lesson book move with no refuted alternative has no contrast and no line to build a unit from; its computed beat stays, and the tree records each built/missing unit (teaching.refuted[].whyUnit)',
 };
 
 describe('every surface that explains a move speaks the one why', () => {
@@ -132,6 +143,13 @@ describe('every surface that explains a move speaks the one why', () => {
       expect(body).toMatch(w.calls);
     });
   }
+  it('every exemption names a real file and a reason', () => {
+    for (const [f, why] of Object.entries(WHY_EXEMPT)) {
+      const path = f.split('#')[0];
+      expect(existsSync(path), path).toBe(true);
+      expect(why.length).toBeGreaterThan(20);
+    }
+  });
   it('the unit comes before the older computers it replaces', () => {
     const pt = code('src/services/puzzleTeaching.ts');
     const rt = pt.slice(pt.indexOf('export async function refuteWrongTry'));
