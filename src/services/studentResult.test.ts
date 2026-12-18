@@ -15,7 +15,10 @@ describe("relativeResult — the student's outcome from either score form (D-13)
     expect(relativeResult('loss', 'white')).toBe('loss');
   });
   it('never claims a win for an unrecognised score', () => {
-    expect(relativeResult('*', 'white')).toBe('draw');
     expect(RESULT_LABEL[relativeResult('', 'black')]).toBe('Draw');
+  });
+  it('a game ended with no result is unfinished, never a draw (hand walk L11)', () => {
+    expect(relativeResult('*', 'white')).toBe('unfinished');
+    expect(RESULT_LABEL[relativeResult('*', 'black')]).toBe('Unfinished');
   });
 });
