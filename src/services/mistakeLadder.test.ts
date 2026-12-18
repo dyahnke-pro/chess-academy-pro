@@ -5,7 +5,7 @@ vi.mock('./appAuditor', () => ({ logAppAudit: () => Promise.resolve() }));
 import { learnMistakeTurn, type LearnMistakeInput, type TurnRead } from './learnMistakeTurn';
 import { NEW_GAME_MEMORY } from './mistakeLesson';
 const GREY = { tagState: 'grey' as const, tagSeenThisGame: false };
-import { chanceSlipped, cueUnasked, mistakeKind, namesAnswer, nextRung, rungOf, whereToLook } from './mistakeLadder';
+import { betterMoveFallback, chanceSlipped, cueUnasked, mistakeKind, namesAnswer, nextRung, rungOf, whereToLook } from './mistakeLadder';
 
 const read = (evaluation: number, lines: string[][]): TurnRead => ({
   isMate: false, mateIn: null, evaluation, topLines: lines.map((moves) => ({ evaluation, mate: null, moves })),
@@ -95,6 +95,16 @@ describe('the mistake ladder', () => {
     // 5.Ne6?? in the Sicilian: …dxe6 Qxd8+ Kxd8 nets the knight (queens trade).
     const HUNG = 'r1bqkbnr/pp1p1ppp/2n1N3/4p3/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 1 5';
     expect(chanceSlipped(HUNG, ['d7e6', 'd1d8', 'e8d8', 'c1e3', 'f7f5', 'f1b5', 'f5f4', 'e3d2', 'c8d7', 'b5c6'])).toMatch(/a knight to win/);
+  });
+
+  it('rung 2 never calls a capture or a check calm (comb 14)', () => {
+    // 1.e4 d5 2.Nc3 d4: the knight on c3 is attacked. 3.Nd5 is quiet; on the
+    // board after 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nd4, Nxe5 is a capture and Bxf7+ a check.
+    const QUIET = 'rnbqkbnr/ppp1pppp/8/8/3pP3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3';
+    expect(betterMoveFallback('their-threat', QUIET, 'Nd5')).toMatch(/calm move/);
+    const SHOT = 'r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
+    expect(betterMoveFallback('their-threat', SHOT, 'Nxe5')).not.toMatch(/calm/);
+    expect(betterMoveFallback('their-threat', SHOT, 'Bxf7+')).not.toMatch(/calm/);
   });
 });
 

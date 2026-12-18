@@ -310,6 +310,16 @@ export function whereToLook(fenBefore: string, bestSan: string | null, bestLineU
   return cands.find((x) => !namesAnswer(x.text, bestSan, fenBefore) && !(x.piece && notAbout.includes(x.piece))) ?? null;
 }
 
+/** RUNG 2 WHEN NOTHING NAMES THE BETTER MOVE'S JOB: what kind of move it
+ *  was, never its name. "Calm" only for a quiet move — a capture or a check
+ *  is not calm (comb 14). */
+export function betterMoveFallback(direction: MistakeLadder['direction'], fenBefore: string, bestSan: string): string {
+  if (direction === 'own-chance') return 'There was a move that cashed in on what they left.';
+  let forcing = false;
+  try { const m = new Chess(fenBefore).move(bestSan); forcing = !!m && (!!m.captured || /[+#]/.test(m.san)); } catch { /* quiet by default */ }
+  return forcing ? 'There was a move that met it and kept everything you had.' : 'There was a calm move that met it and kept everything you had.';
+}
+
 /** THE LADDER, all its rungs, for the student's mistake. Null when the lesson
  *  said nothing (no cause, below the floor) — there is nothing to climb. */
 export function mistakeLadder(i: LadderInput): MistakeLadder | null {
@@ -376,7 +386,7 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
     // Rung 1's contrast says what the better move does only where the board
     // shows a mechanism (`whyUnit.contrastMechanism`); rung 2 is its job from
     // the lesson or the error computer, held for the Hint.
-    const text = pick ?? (direction === 'own-chance' ? 'There was a move that cashed in on what they left.' : 'There was a calm move that met it and kept everything you had.');
+    const text = pick ?? betterMoveFallback(direction, a.fenBefore, a.bestSan);
     rungs.push({ rung: 2, text, board: pastBoard, squares: [] });
   }
   // 3 — WHERE TO LOOK.
