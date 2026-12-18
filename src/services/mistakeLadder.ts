@@ -26,6 +26,7 @@ import type { MistakeLesson } from './mistakeLesson';
 import { threatsFor, threatsOn, } from './processPraise';
 import { legalSeeGain } from './positionReadingService';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import type { BoardRead } from './whyCauses';
 import { betterJobOfCause, correctionWhy, kingCauseOf, lineOutcome, type WhyResult, type WhyStanding } from './whyUnit';
 import { CAUSE_CONCEPT, POSITIONAL_TAG_CONCEPT, conceptOfTactic } from './conceptNames';
 import type { HeatState } from './holdRate';
@@ -109,6 +110,9 @@ export interface LadderInput {
   /** REQUIRED (null = unknown): where the game stands before the move — in a
    *  decided game the why says no positional cause (`standingDecided`). */
   standing: WhyStanding | null;
+  /** REQUIRED (null = none): the read's lines on the board before the move,
+   *  best first (White's view) — the board causes that need them read them. */
+  reads: readonly BoardRead[] | null;
 }
 
 const NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
@@ -413,7 +417,7 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
   // 1 — WHAT YOUR MOVE ALLOWED (or let slip): ONE cause and its line (the
   // slot, fix A) — the error computer's own sentence first; the lesson's
   // recipe (its first sentence) only where the error computer has no words.
-  const why = correctionWhy({ fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, replyLineUci: a.replyLineUci ?? [], bestLineUci: a.bestLineUci ?? [], namedSquares: rungs.find((r) => r.rung === 0)?.squares ?? [], costCp: a.costCp, standing: i.standing,
+  const why = correctionWhy({ fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, replyLineUci: a.replyLineUci ?? [], bestLineUci: a.bestLineUci ?? [], namedSquares: rungs.find((r) => r.rung === 0)?.squares ?? [], costCp: a.costCp, standing: i.standing, context: { reads: i.reads, prior: i.priorMove },
     // The cause the positional reader or the error computer proved, priced at
     // the move's cost (CAUSE_CONCEPT names it, or the line's own difference).
     computedCause: correctionComputedCause(i.ew, a, i.lesson.slots.lesson ?? null) });
@@ -439,7 +443,7 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
   // job ("it would keep both your bishops") where it is a job, not the loss
   // turned round.
   const worseLine = (() => { try { const m = new Chess(a.fenBefore).move(a.playedSan); return m ? [`${m.from}${m.to}${m.promotion ?? ''}`, ...(a.replyLineUci ?? [])] : []; } catch { return []; } })();
-  const boardWhy = correctionWhy({ fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, replyLineUci: a.replyLineUci ?? [], bestLineUci: a.bestLineUci ?? [], namedSquares: [], costCp: a.costCp, standing: i.standing, computedCause: null });
+  const boardWhy = correctionWhy({ fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, replyLineUci: a.replyLineUci ?? [], bestLineUci: a.bestLineUci ?? [], namedSquares: [], costCp: a.costCp, standing: i.standing, context: { reads: i.reads, prior: i.priorMove }, computedCause: null });
   const kingCause = KING_CAUSES.has(causeKind) || (!!boardWhy.unit && kingCauseOf(a.fenBefore, worseLine, boardWhy.unit.cause));
   const jobOk = (x: string): boolean => !namesAnswer(x, a.bestSan, a.fenBefore) && !bareDestination(x) && (kingCause || !FLIGHT_CLAIM.test(x));
   const boardJob = boardWhy.unit ? betterJobOfCause(boardWhy.unit.cause) : null;

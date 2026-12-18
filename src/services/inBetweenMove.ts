@@ -150,6 +150,9 @@ export function takesFirst(fenBefore: string, san: string, bestUci: string | nul
   if (legalSeeGainFor(fenBefore.replace(/ [wb] /, ` ${them} `).replace(/ [a-h][36] /, ' - '), best.from, them) <= 0) return null;
   const check = /[+#]$/.test(best.san);
   if (!best.captured && !check) return null;
+  // TAKING THE ATTACKER IS A TRADE, never an in-between move (real games:
+  // …Qxe6 against the queen hitting it, …Nxc3 against the knight hitting it).
+  if (best.captured && !check && c.attackers(best.from, them).includes(best.to)) return null;
   // its best retreat (a quiet move of the same piece) in the lines, or none
   const retreats = lines.slice(1).filter((l) => { const u = l.moves[0]; if (!u || u.slice(0, 2) !== best.from) return false; try { const m = new Chess(fenBefore).move({ from: u.slice(0, 2), to: u.slice(2, 4) }); return !m.captured && !/[+#]$/.test(m.san); } catch { return false; } });
   const top = lineCp(lines[0], me);

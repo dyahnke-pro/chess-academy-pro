@@ -5,7 +5,7 @@
 // said it. The fixes live in the readers and the shared guard, never here.
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
-import { boardCauses } from './whyCauses';
+import { boardCauses, NO_BOARD_CONTEXT } from './whyCauses';
 import { correctionWhy, lineOutcome } from './whyUnit';
 
 interface Real { played: string; fen: string; best: string[]; own: string[]; cost: number }
@@ -28,8 +28,8 @@ const R: Record<string, Real> = {
   Nxd4: { played: 'Nxd4', fen: 'r1bqkbnr/pppp2pp/2n5/5p2/3NP3/2P5/PP3PPP/RNBQKB1R b KQkq - 0 5', best: ['f5e4', 'd4c6', 'b7c6', 'd1h5', 'e8e7', 'c1g5', 'g8f6', 'g5f6', 'g7f6'], own: ['c6d4', 'c3d4', 'f8b4', 'c1d2', 'b4d2', 'b1d2', 'f5e4', 'd1h5', 'e8f8', 'f1c4'], cost: 60 },
 };
 const san = (fen: string, u: string): string => new Chess(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san;
-const why = (r: Real) => correctionWhy({ fenBefore: r.fen, playedSan: r.played, bestSan: san(r.fen, r.best[0]), replyLineUci: r.own.slice(1), bestLineUci: r.best, namedSquares: [], costCp: r.cost, standing: null, computedCause: null });
-const readers = (r: Real): string[] => boardCauses(r.fen, r.best, r.own, null).map((b) => b.reader);
+const why = (r: Real) => correctionWhy({ fenBefore: r.fen, playedSan: r.played, bestSan: san(r.fen, r.best[0]), replyLineUci: r.own.slice(1), bestLineUci: r.best, namedSquares: [], costCp: r.cost, standing: null, computedCause: null, context: NO_BOARD_CONTEXT });
+const readers = (r: Real): string[] => boardCauses(r.fen, r.best, r.own, null, NO_BOARD_CONTEXT).map((b) => b.reader);
 const boardOf = (r: Real): string | null => { const w = why(r); return w.unit?.cause.board?.reader ?? null; };
 
 describe('false board causes, gone at their reader', () => {
@@ -39,9 +39,9 @@ describe('false board causes, gone at their reader', () => {
   });
   it('king shelter: a shield pawn pushed with nothing coming at the king in the line (…Kf7, …g5)', () => {
     const kf7 = '4r1k1/4q1pp/5p2/pr3P2/3B4/1PP2Q2/P3pKPP/4R3 b - - 2 27';
-    expect(boardCauses(kf7, ['e7a3', 'e1e2', 'e8e2', 'f3e2', 'b5f5', 'f2e3'], ['g8f7', 'h2h3', 'a5a4', 'b3b4', 'e7d7', 'g2g4'], null).some((b) => b.reader === 'king-shelter')).toBe(false);
+    expect(boardCauses(kf7, ['e7a3', 'e1e2', 'e8e2', 'f3e2', 'b5f5', 'f2e3'], ['g8f7', 'h2h3', 'a5a4', 'b3b4', 'e7d7', 'g2g4'], null, NO_BOARD_CONTEXT).some((b) => b.reader === 'king-shelter')).toBe(false);
     const g5 = '2qr2k1/R6p/4p1p1/2p2p2/6P1/3PKQ2/7P/8 b - - 0 32';
-    expect(boardCauses(g5, ['c5c4', 'd3d4', 'c4c3', 'f3h3', 'h7h5', 'g4h5', 'c3c2'], ['g6g5', 'g4f5', 'c5c4', 'f3g4', 'c8c5', 'd3d4'], null).some((b) => b.reader === 'king-shelter')).toBe(false);
+    expect(boardCauses(g5, ['c5c4', 'd3d4', 'c4c3', 'f3h3', 'h7h5', 'g4h5', 'c3c2'], ['g6g5', 'g4f5', 'c5c4', 'f3g4', 'c8c5', 'd3d4'], null, NO_BOARD_CONTEXT).some((b) => b.reader === 'king-shelter')).toBe(false);
   });
   it('king shelter under a cost of two pawns the line does not show (…f5 against …Rf8, Qb7 forcing a lost rook ending)', () => {
     expect(boardOf(R.f5k)).toBeNull();
@@ -60,7 +60,7 @@ describe('false board causes, gone at their reader', () => {
     expect(readers(R.Nxd4)).not.toContain('space');
   });
   it('open file: a file half-open for you is never "left to them" (…f5 against …Ra8)', () => {
-    const b = boardCauses(R.f5a.fen, R.f5a.best, R.f5a.own, null).find((x) => x.reader === 'open-file');
+    const b = boardCauses(R.f5a.fen, R.f5a.best, R.f5a.own, null, NO_BOARD_CONTEXT).find((x) => x.reader === 'open-file');
     expect(b?.failsPast).toBe('kept your rook off the half-open a-file');
   });
   it('the endgame king: a king one step off the centre is not "far" (…Re7 against …Kd5)', () => {
@@ -69,7 +69,7 @@ describe('false board causes, gone at their reader', () => {
   it('break stopped: the line must play their break (…h6 against …c5)', () => {
     expect(readers(R.h6)).not.toContain('break-stopped');
     // The same board, with a line where White does push c4-c5: said.
-    expect(boardCauses(R.h6.fen, R.h6.best, ['h7h6', 'g5e3', 'b8a6', 'c4c5'], null).some((b) => b.reader === 'break-stopped')).toBe(true);
+    expect(boardCauses(R.h6.fen, R.h6.best, ['h7h6', 'g5e3', 'b8a6', 'c4c5'], null, NO_BOARD_CONTEXT).some((b) => b.reader === 'break-stopped')).toBe(true);
   });
   it('a guard taken away only when the piece then loses (…c6: d6 still held by the king and the queen)', () => {
     expect(readers(R.c6)).not.toContain('guard-thinned');
@@ -100,7 +100,7 @@ describe('a contrast where the board shows how the better move does it', () => {
     expect(why(R.Be6).unit?.cause.board?.job).toBe('pushes your c-pawn to take space');
   });
   it('…e5 against …Ne5: the pawn steps off the bishop\'s line', () => {
-    const b = boardCauses(R.Ne5.fen, R.Ne5.best, R.Ne5.own, null).find((x) => x.reader === 'piece-activity');
+    const b = boardCauses(R.Ne5.fen, R.Ne5.best, R.Ne5.own, null, NO_BOARD_CONTEXT).find((x) => x.reader === 'piece-activity');
     expect(b?.job).toBe('opens the line for your bishop');
     expect(b?.mechanism).toBe(true);
   });
@@ -109,16 +109,16 @@ describe('a contrast where the board shows how the better move does it', () => {
 describe('the two round-2 readers with no test', () => {
   it('minor-piece matchup: Ba3 frees the bishop on an open board against their knight; a3 does not', () => {
     const fen = '6k1/pp3ppp/4n3/8/8/2P1P3/PB3PPP/6K1 w - - 0 30';
-    const b = boardCauses(fen, ['b2a3'], ['a2a3'], null).find((x) => x.reader === 'minor-matchup');
+    const b = boardCauses(fen, ['b2a3'], ['a2a3'], null, NO_BOARD_CONTEXT).find((x) => x.reader === 'minor-matchup');
     expect(b?.job).toBe('leaves your bishop against their knight on an open board');
   });
   it('minor-piece matchup is read after the trade: exd5 …exd5 locks the d-file, no open board', () => {
     const fen = '6k1/pp2nppp/4p3/3p4/3PP3/2B5/PP3PPP/6K1 w - - 0 20';
-    expect(boardCauses(fen, ['e4d5', 'e6d5'], ['a2a3'], null).some((x) => x.reader === 'minor-matchup')).toBe(false);
+    expect(boardCauses(fen, ['e4d5', 'e6d5'], ['a2a3'], null, NO_BOARD_CONTEXT).some((x) => x.reader === 'minor-matchup')).toBe(false);
   });
   it('piece out before the pawn: Caro-Kann …Bf5 before …e6; …e6 first shuts it in', () => {
     const c = new Chess(); for (const m of ['e4', 'c6', 'd4', 'd5', 'e5']) c.move(m);
-    const b = boardCauses(c.fen(), ['c8f5', 'g1f3', 'e7e6'], ['e7e6', 'g1f3', 'c8d7'], null).find((x) => x.reader === 'piece-out-first');
+    const b = boardCauses(c.fen(), ['c8f5', 'g1f3', 'e7e6'], ['e7e6', 'g1f3', 'c8d7'], null, NO_BOARD_CONTEXT).find((x) => x.reader === 'piece-out-first');
     expect(b?.job).toBe('gets your bishop out before your pawn shuts it in');
     expect(b?.failsPast).toBe('left your bishop to be shut in behind your pawns');
   });

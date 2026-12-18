@@ -5,6 +5,7 @@
 // Opt-in: WHY_FULL=1 writes audit-reports/why-full.json. Uses only the why
 // unit's public calls, so the same file runs on an older tree for the before.
 import { it } from 'vitest';
+import { NO_BOARD_CONTEXT } from './whyCauses';
 import { writeFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { decisionWhy, correctionWhy } from './whyUnit';
@@ -28,11 +29,11 @@ const CORRECTIONS = [
 it.runIf(process.env.WHY_FULL)('why units reaching full on the why boards', () => {
   const rows: Array<{ name: string; kind: string; state: string }> = [];
   for (const d of DECISIONS) {
-    const r = decisionWhy({ fenBefore: d.fen, playedSan: san(d.fen, d.good[0]), bar: { rating: 1200, conversion: 'grey' }, lines: [{ evaluation: 0, moves: d.good }, ...d.others.map((m) => ({ evaluation: 0, moves: m }))] });
+    const r = decisionWhy({ fenBefore: d.fen, playedSan: san(d.fen, d.good[0]), bar: { rating: 1200, conversion: 'grey' }, lines: [{ evaluation: 0, moves: d.good }, ...d.others.map((m) => ({ evaluation: 0, moves: m }))], prior: null });
     rows.push({ name: d.name, kind: 'decision', state: r.unit ? 'full' : r.missing });
   }
   for (const c of CORRECTIONS) {
-    const r = correctionWhy({ fenBefore: c.fen, playedSan: c.played, bestSan: c.best, replyLineUci: c.reply, bestLineUci: c.bestLine, namedSquares: [], costCp: null, standing: null, computedCause: null });
+    const r = correctionWhy({ fenBefore: c.fen, playedSan: c.played, bestSan: c.best, replyLineUci: c.reply, bestLineUci: c.bestLine, namedSquares: [], costCp: null, standing: null, computedCause: null, context: NO_BOARD_CONTEXT });
     rows.push({ name: c.name, kind: 'correction', state: r.unit ? (r.contrast ? 'full' : 'cause-no-contrast') : r.missing });
   }
   const full = rows.filter((r) => r.state === 'full').length;

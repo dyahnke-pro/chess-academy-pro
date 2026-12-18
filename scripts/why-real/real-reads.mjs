@@ -46,6 +46,18 @@ const done = new Set(moments.map((m) => m.game));
 for (const m of moments) {
   if (m.lines[0] && m.lines[0].wdl === undefined) { const t = await search(m.fen, 1, m.lines[0].moves[0]); m.lines[0].wdl = t[0]?.wdl ?? null; }
 }
+// THEIR LAST MOVE (round 5): moments read before it was kept get it from
+// the game itself — no engine needed.
+if (moments.some((m) => m.prior === undefined)) {
+  const byUrl = new Map();
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.jsonl'))) for (const row of readFileSync(`${dir}/${f}`, 'utf8').split('\n').filter(Boolean)) { const g = JSON.parse(row); if (g.url && g.pgn) byUrl.set(g.url, g.pgn); }
+  for (const m of moments) {
+    if (m.prior !== undefined) continue;
+    const c = new Chess(); try { c.loadPgn(byUrl.get(m.game) ?? ''); } catch { m.prior = null; continue; }
+    const h = c.history({ verbose: true }); const p = h[m.ply - 1];
+    m.prior = p && h[m.ply]?.before === m.fen ? { fenBefore: p.before, san: p.san } : null;
+  }
+}
 writeFileSync(OUT, JSON.stringify({ depth: DEPTH, games, moments }, null, 1));
 process.stderr.write(`resumed ${moments.length} moments from ${done.size} games (WDL backfilled)\n`);
 const files = readdirSync(dir).filter((f) => f.endsWith('.jsonl')).sort().reverse();
@@ -75,7 +87,7 @@ outer: for (const f of files) {
       if (best.moves[0] === uci && gap >= 60) kind = 'decision';
       else if (best.moves[0] !== uci && cost >= 50) kind = 'correction';
       if (!kind) continue;
-      moments.push({ game: g.url, ply: i, seat, elo, fen, played: m.san, playedUci: uci, cost, gap, kind, lines: top, own });
+      moments.push({ game: g.url, ply: i, seat, elo, fen, prior: i > 0 ? { fenBefore: hist[i - 1].before, san: hist[i - 1].san } : null, played: m.san, playedUci: uci, cost, gap, kind, lines: top, own });
       taken += 1;
       if (moments.length >= MAX) break outer;
     }

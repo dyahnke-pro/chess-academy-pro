@@ -4,10 +4,10 @@
 // where one exists; the endgame techniques on their own computers' boards.
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
-import { boardCauses } from './whyCauses';
+import { boardCauses, NO_BOARD_CONTEXT } from './whyCauses';
 
 const job = (fen: string, good: string[], other: string[], reader: string, cost: number | null = null) =>
-  boardCauses(fen, good, other, cost).find((b) => b.reader === reader);
+  boardCauses(fen, good, other, cost, NO_BOARD_CONTEXT).find((b) => b.reader === reader);
 const play = (fen: string, sans: string): string => { const c = new Chess(fen); for (const s of sans.split(' ')) c.move(s); return c.fen(); };
 
 describe('tactics', () => {

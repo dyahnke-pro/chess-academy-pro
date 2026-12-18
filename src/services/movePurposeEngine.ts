@@ -181,7 +181,7 @@ export async function askedMoveThought(
     const rating = (await db.profiles.get('main').catch(() => undefined))?.currentRating ?? DEFAULT_STUDENT_RATING;
     const best = reads.before.find((l) => l.rank === 1) ?? reads.before[0] ?? null;
     const weigh = await temptingReads(fenBefore, rating, best ? { evaluation: best.evaluation, mate: best.mate ?? null, moves: best.moves } : null).catch(() => null);
-    const w = weigh ? decisionWhy({ fenBefore, playedSan: san, lines: weigh, bar: await loadContestedBar(rating) }) : null;
+    const w = weigh ? decisionWhy({ fenBefore, playedSan: san, lines: weigh, bar: await loadContestedBar(rating), prior: null }) : null;
     if (w?.unit) { lead = askedDecisionText(w.unit); saidClaims = new Set(whyUnitClaims(w.unit, fenBefore)); }
   }
   const answer = answerQuestionThought(q, { fen: board.fen, history: board.history, studentColor: board.studentColor, bestUci: uci, reads, reason, saidClaims });

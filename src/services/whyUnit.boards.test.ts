@@ -35,7 +35,7 @@ const turns = (b: typeof QG5, decision: boolean) => learnMistakeTurns({
   pending: null, pendingOnBoard: false,
   yours: { fenBefore: b.fen, playedSan: b.played, moverColor: b.fen.split(' ')[1] === 'w' ? 'white' : 'black', before: b.read, after: b.read, costCp: 0, bestSan: b.played, priorMove: null, theirReplySan: null, ply: 6 },
   fenAfterReply: b.fen, student: b.fen.split(' ')[1] as 'w' | 'b', holdOf: () => undefined, memory: null, focusOwnsMove: false, habitNeed: {}, rating: 1200,
-  decisionWhy: turnDecisionWhy({ decision, focusOwnsMove: false, fenBefore: b.fen, playedSan: b.played, before: b.read, bar: { rating: 1200, conversion: 'grey' } }),
+  decisionWhy: turnDecisionWhy({ decision, focusOwnsMove: false, fenBefore: b.fen, playedSan: b.played, before: b.read, bar: { rating: 1200, conversion: 'grey' }, prior: null }),
 });
 const QUIET_FEN = 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
 /** Two king steps the same distance from the centre: nothing differs. */
@@ -86,7 +86,7 @@ describe('the decision\'s why unit, on two real boards', () => {
   // mate, so nothing said why castling beats the natural c3 / Nc3. The king
   // shelter computer (`kingSafetyRead`, via `whyCauses`) now proves it.
   it('a quiet opening board: castling gets the king out of the centre, the move a 1200 weighs leaves it there', () => {
-    const r = decisionWhy({ fenBefore: QUIET_FEN, playedSan: 'O-O', lines: QUIET.topLines!, bar: { rating: 1200, conversion: 'grey' } });
+    const r = decisionWhy({ fenBefore: QUIET_FEN, playedSan: 'O-O', lines: QUIET.topLines!, bar: { rating: 1200, conversion: 'grey' }, prior: null });
     const u = r.unit!;
     expect(u.cause.board?.reader).toBe('king-shelter');
     expect(u.concept).toBe('board:king-in-centre');
@@ -98,7 +98,7 @@ describe('the decision\'s why unit, on two real boards', () => {
     expect(text).not.toMatch(/\d{2,}/);
   });
   it('a board with no difference between the two moves records its reason, never a number', () => {
-    const r = decisionWhy({ fenBefore: NO_DIFF_FEN, playedSan: 'Kd3', lines: NO_DIFF.topLines!, bar: { rating: 1200, conversion: 'grey' } });
+    const r = decisionWhy({ fenBefore: NO_DIFF_FEN, playedSan: 'Kd3', lines: NO_DIFF.topLines!, bar: { rating: 1200, conversion: 'grey' }, prior: null });
     expect(r.unit).toBeNull();
     expect((r as { missing: string }).missing).toBe('no-cause');
   });
@@ -118,7 +118,7 @@ describe('a decision whose why unit is missing still says its why', () => {
     return { spoke, row: rows.at(-1)! };
   };
   it('a board with no cause: no unit (no-cause), so the door\'s own why speaks and the row says why', () => {
-    const r = turnDecisionWhy({ decision: true, focusOwnsMove: false, fenBefore: NO_DIFF_FEN, playedSan: 'Kd3', before: NO_DIFF, bar: { rating: 1200, conversion: 'grey' } });
+    const r = turnDecisionWhy({ decision: true, focusOwnsMove: false, fenBefore: NO_DIFF_FEN, playedSan: 'Kd3', before: NO_DIFF, bar: { rating: 1200, conversion: 'grey' }, prior: null });
     expect(whyUnitState(r)).toBe('no-cause');
     const { spoke, row } = decide(whyUnitState(r));
     expect(spoke).toContain('heldMove');

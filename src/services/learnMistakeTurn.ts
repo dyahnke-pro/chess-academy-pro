@@ -116,7 +116,8 @@ export function learnMistakeTurn(i: LearnMistakeInput): MistakeLesson & { proof:
   const threwDecision = out.silentWhy === 'decided-game' && Math.abs(evalAfterCp) < DECIDED_EVAL_CP;
   const ladder = i.seat === 'you' && (out.silentWhy !== 'decided-game' || threwDecision) && out.silentWhy !== 'below-floor'
     ? mistakeLadder({ errorArgs, ew, lesson: out, priorMove: i.priorMove, candidateUci: (i.before.topLines ?? []).map((l) => l.moves[0]).filter((u): u is string => !!u), habitNeed: i.habitNeed,
-      standing: { evalCpWhitePov: i.before.isMate ? (i.before.mateIn !== null && i.before.mateIn > 0 ? 2000 : -2000) : i.before.evaluation, wdl: null, bar: i.bar } })
+      standing: { evalCpWhitePov: i.before.isMate ? (i.before.mateIn !== null && i.before.mateIn > 0 ? 2000 : -2000) : i.before.evaluation, wdl: null, bar: i.bar },
+      reads: (i.before.topLines ?? []).map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })) })
     : null;
   const text = ladder ? correctionTurnText(ladder) : out.text;
   // The line the turn is marked with: the why unit's proof when it holds (the
@@ -176,9 +177,11 @@ export function turnDecisionWhy(i: {
   before: { topLines?: ReadonlyArray<{ evaluation: number; mate?: number | null; moves: readonly string[] }> } | null;
   /** REQUIRED: the student's contested bar (`learnContestedBar`). */
   bar: ContestedBar;
+  /** REQUIRED (null = unknown): their last move, the one that made the board. */
+  prior: PriorMove;
 }): WhyResult | null {
   if (!i.decision || i.focusOwnsMove || !i.before) return null;
-  return decisionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, lines: (i.before.topLines ?? []).map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })), bar: i.bar });
+  return decisionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, lines: (i.before.topLines ?? []).map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })), bar: i.bar, prior: i.prior });
 }
 
 export function learnMistakeTurns(i: {

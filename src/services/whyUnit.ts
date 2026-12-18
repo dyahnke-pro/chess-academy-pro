@@ -25,7 +25,7 @@ import { humanMoveProbabilities } from './humanMove';
 import { conceptAddsName, conceptPhrase, isMaterialMark, type ConceptId, type MaterialMark, type MaterialPiece } from './conceptNames';
 import type { WhyMissingReason, WhyUnitState } from './coachDecisionEvents';
 import { bookMoveWhy } from './bookMoveWhy';
-import { boardCauses, pastOf, BOARD_CAUSE_COST_CAP, COST_EXEMPT_READERS, MATERIAL_STORY_READERS, READER_KIND, type WhyCauseReader } from './whyCauses';
+import { boardCauses, NO_BOARD_CONTEXT, type BoardContext, pastOf, BOARD_CAUSE_COST_CAP, COST_EXEMPT_READERS, MATERIAL_STORY_READERS, READER_KIND, type WhyCauseReader } from './whyCauses';
 import { isContested } from './engineConstants';
 import { DEFAULT_STUDENT_RATING } from './ratingBands';
 import type { HeatState } from './holdRate';
@@ -302,7 +302,9 @@ interface Candidate { cause: WhyCause; line: readonly string[]; lineFen: string;
  *  seat, each with its stakes and the line that proves it. */
 function differences(fen: string, worse: readonly string[], better: readonly string[], student: Color, costCp: number | null,
   /** The game is already decided (`isContested` false): no positional cause. */
-  decided: boolean): Candidate[] {
+  decided: boolean,
+  /** The read's other lines and their last move, for the board causes. */
+  context: BoardContext): Candidate[] {
   const them: Color = student === 'w' ? 'b' : 'w';
   // Both lines are read to the same settled horizon (fixes 2 and 3).
   const h = horizon(fen, worse, better);
@@ -395,7 +397,7 @@ function differences(fen: string, worse: readonly string[], better: readonly str
   const lineExplains = out.some((x) => x.cause.kind === 'material' || x.cause.kind === 'mate' || x.cause.kind === 'promotion');
   const materialUnexplained = !lineExplains && (diff >= 1 || fullNet(fen, better, student) - fullNet(fen, worse, student) >= 2);
   const costly = !lineExplains && costCp !== null && costCp >= BOARD_CAUSE_COST_CAP;
-  if (settled) for (const bc of boardCauses(fen, better, worse, costCp)) {
+  if (settled) for (const bc of boardCauses(fen, better, worse, costCp, context)) {
     if (materialUnexplained && !MATERIAL_STORY_READERS.has(bc.reader)) continue;
     if (costly && !COST_EXEMPT_READERS.has(bc.reader)) continue;
     // THE CONTESTED GATE: inside a decided game only a tactic speaks.
@@ -502,6 +504,10 @@ export function correctionWhy(i: {
   /** REQUIRED (null = unknown, read as contested): where the game stands
    *  before the move. In a decided game no positional cause is said. */
   standing: WhyStanding | null;
+  /** REQUIRED: the read's lines on the board before the move and their last
+   *  move (`NO_BOARD_CONTEXT` where the surface has neither) — the board
+   *  causes that need them read them. */
+  context: BoardContext;
   /** REQUIRED (null = none): a cause another computer proved, in its words,
    *  priced at the move's cost. It outranks the line's softer differences (the
    *  king, the bishop pair) — never a mate or material the line shows. */
@@ -520,7 +526,7 @@ export function correctionWhy(i: {
   if (!playedUci || !bestUci) return { unit: null, missing: 'contrast-illegal' };
   if (playedUci === bestUci) return { unit: null, missing: 'no-contrast' };
   const bestLine = i.bestLineUci[0] === bestUci ? i.bestLineUci : [bestUci];
-  const diffs = differences(i.fenBefore, [playedUci, ...i.replyLineUci], bestLine, student, i.costCp, standingDecided(i.standing));
+  const diffs = differences(i.fenBefore, [playedUci, ...i.replyLineUci], bestLine, student, i.costCp, standingDecided(i.standing), i.context);
   const p = provenCause(diffs, student);
   const hard = typeof p !== 'string' && lineShows(p.cand.cause.kind);
   const cc = i.computedCause;
@@ -682,6 +688,9 @@ export function decisionWhy(i: {
   /** REQUIRED: the student's rating and conversion record — the rating weighs
    *  the moves a player like them considers, the bar decides a decided game. */
   bar: ContestedBar;
+  /** REQUIRED (null = unknown): their last move, the one that made this
+   *  board — the board causes that need it read it. */
+  prior: { fenBefore: string; san: string } | null;
 }): WhyResult {
   let student: Color;
   try { student = new Chess(i.fenBefore).turn(); } catch { return { unit: null, missing: 'contrast-illegal' }; }
@@ -710,7 +719,7 @@ export function decisionWhy(i: {
     // What the other move costs against the student's, from the read's own
     // scores: the bar a board cause is held to (`BOARD_CAUSE_COST_CAP`).
     const gap = own && their ? asCp(own) - asCp(their) : null;
-    const all = differences(i.fenBefore, theirLine, ownLine, student, gap, decided);
+    const all = differences(i.fenBefore, theirLine, ownLine, student, gap, decided, { reads: i.lines, prior: i.prior });
     // A line cause here was looked for in the first pass and not proven: a
     // board cause beside it is its side effect.
     if (board && all.some((d) => lineShows(d.cause.kind))) continue;
@@ -899,7 +908,7 @@ export function bookDepartureWhy(i: {
       : `${i.namesMoves ? i.playedSan : 'Your move'} leaves the book, and it is playable.`;
     return { kind: 'playable', bookSan, unit: null, text: `${lead} ${job ? bookJob(theBook, job, i.namesMoves) : `${theBook}.`}` };
   }
-  const r = correctionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, bestSan: bookSan, replyLineUci: i.replyLineUci, bestLineUci: i.bookLineUci[0] === bookUci ? i.bookLineUci : [bookUci], namedSquares: [], costCp: i.costCp, standing: null, computedCause: null });
+  const r = correctionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, bestSan: bookSan, replyLineUci: i.replyLineUci, bestLineUci: i.bookLineUci[0] === bookUci ? i.bookLineUci : [bookUci], namedSquares: [], costCp: i.costCp, standing: null, context: NO_BOARD_CONTEXT, computedCause: null });
   if (!r.unit) return null;
   const cause = withConcept(`${i.namesMoves ? `Your ${i.playedSan}` : 'Your move'} ${causeWords(r.unit.cause, 'past')}`, r.unit.concept);
   // Where the surface names the move, "Qa5 was the book move: it takes …";
@@ -947,7 +956,7 @@ export function lessonBookWhy(i: { fenBefore: string; taughtSan: string; altSan:
   const sign = mover === 'w' ? 1 : -1;
   // The taught line is scored level (0): no bar can call it decided, so the
   // conversion record has nothing to raise.
-  return decisionWhy({ fenBefore: i.fenBefore, playedSan: i.taughtSan, bar: { rating: i.rating, conversion: 'grey' }, lines: [
+  return decisionWhy({ fenBefore: i.fenBefore, playedSan: i.taughtSan, bar: { rating: i.rating, conversion: 'grey' }, prior: null, lines: [
     { evaluation: 0, moves: [taught] },
     { evaluation: -i.costCp * sign, moves: [alt, ...i.altLineUci] },
   ] });

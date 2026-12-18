@@ -6,7 +6,7 @@
 // that colour is gone (the colour complex's case, said once).
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
-import { boardCauses } from './whyCauses';
+import { boardCauses, NO_BOARD_CONTEXT } from './whyCauses';
 
 const legal = (fen: string, line: readonly string[]): boolean => {
   const c = new Chess(fen);
@@ -15,7 +15,7 @@ const legal = (fen: string, line: readonly string[]): boolean => {
 };
 const find = (fen: string, good: string[], other: string[], reader: string) => {
   expect(legal(fen, good) && legal(fen, other)).toBe(true);
-  return boardCauses(fen, good, other, null).find((b) => b.reader === reader) ?? null;
+  return boardCauses(fen, good, other, null, NO_BOARD_CONTEXT).find((b) => b.reader === reader) ?? null;
 };
 
 describe('round 4 readers: each the cause on its own board', () => {

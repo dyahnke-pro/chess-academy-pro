@@ -12,7 +12,7 @@ import { boardCauses } from './whyCauses';
 import { namesAnswer } from './mistakeLadder';
 
 interface Line { evaluation: number; mate: number | null; wdl?: { win: number; draw: number; loss: number } | null; moves: string[] }
-interface Moment { game: string; ply: number; seat: 'w' | 'b'; elo: number; fen: string; played: string; playedUci: string; cost: number; gap: number; kind: 'decision' | 'correction'; lines: Line[]; own: Line }
+interface Moment { game: string; ply: number; seat: 'w' | 'b'; elo: number; fen: string; played: string; playedUci: string; cost: number; gap: number; kind: 'decision' | 'correction'; lines: Line[]; own: Line; prior?: { fenBefore: string; san: string } | null }
 const READS = process.env.WHY_REAL_READS ?? 'audit-reports/why-real.reads.json';
 const san = (fen: string, u: string): string | null => { try { return new Chess(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })?.san ?? null; } catch { return null; } };
 
@@ -34,12 +34,12 @@ it.runIf(process.env.WHY_REAL && existsSync(READS))('the why on real moments', (
     const bar = open ? { rating: 0, conversion: 'red' as const } : { rating: Number(process.env.WHY_REAL_RATING ?? m.elo), conversion: 'grey' as const };
     const standing = { evalCpWhitePov: best.mate ? Math.sign(best.mate) * 2000 : best.evaluation, wdl: best.wdl ?? null, bar };
     let r;
-    if (m.kind === 'decision') r = decisionWhy({ fenBefore: m.fen, playedSan: m.played, bar, lines: m.lines });
-    else r = correctionWhy({ fenBefore: m.fen, playedSan: m.played, bestSan: san(m.fen, best.moves[0]), replyLineUci: m.own.moves.slice(1), bestLineUci: best.moves, namedSquares: [], costCp: m.cost, standing: open ? null : standing, computedCause: null });
+    if (m.kind === 'decision') r = decisionWhy({ fenBefore: m.fen, playedSan: m.played, bar, lines: m.lines, prior: m.prior ?? null });
+    else r = correctionWhy({ fenBefore: m.fen, playedSan: m.played, bestSan: san(m.fen, best.moves[0]), replyLineUci: m.own.moves.slice(1), bestLineUci: best.moves, namedSquares: [], costCp: m.cost, standing: open ? null : standing, computedCause: null, context: { reads: m.lines, prior: m.prior ?? null } });
     const key = r.unit ? (r.unit.cause.board ? `board:${r.unit.cause.board.reader}` : r.unit.cause.kind) : `missing:${r.missing}`;
     fires[key] = (fires[key] ?? 0) + 1;
     // Every reader that fires on the correction's pair (good = best, other = played), chosen or not.
-    const all = m.kind === 'correction' ? boardCauses(m.fen, best.moves, [m.playedUci, ...m.own.moves.slice(1)], m.cost) : [];
+    const all = m.kind === 'correction' ? boardCauses(m.fen, best.moves, [m.playedUci, ...m.own.moves.slice(1)], m.cost, { reads: m.lines, prior: m.prior ?? null }) : [];
     for (const b of all) anyFires[b.reader] = (anyFires[b.reader] ?? 0) + 1;
     const leak = m.kind === 'correction' && r.unit ? namesAnswer(r.text, san(m.fen, best.moves[0]), m.fen) : false;
     if (leak) fires['leak'] = (fires['leak'] ?? 0) + 1;

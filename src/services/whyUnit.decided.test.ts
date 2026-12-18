@@ -5,10 +5,10 @@
 // Stockfish WDL 0/0/1000 for Black.
 import { describe, expect, it } from 'vitest';
 import { contestedBarCp, correctionWhy, decisionWhy, type ContestedBar } from './whyUnit';
-import { READER_KIND } from './whyCauses';
+import { READER_KIND, NO_BOARD_CONTEXT } from './whyCauses';
 
 const F5 = '1r1r4/1p2qp1k/1Qb1p1pp/8/4N3/5B2/PP3PPP/3RR1K1 b - - 6 22';
-const f5 = (standing: Parameters<typeof correctionWhy>[0]['standing']) => correctionWhy({ fenBefore: F5, playedSan: 'f5', bestSan: 'Ra8', replyLineUci: ['e4c3', 'e6e5', 'b6e3', 'e5e4', 'f3e2'], bestLineUci: ['b8a8', 'd1d8', 'a8d8', 'b6b3', 'd8d4', 'b3c3'], namedSquares: [], costCp: 53, computedCause: null, standing });
+const f5 = (standing: Parameters<typeof correctionWhy>[0]['standing']) => correctionWhy({ fenBefore: F5, playedSan: 'f5', bestSan: 'Ra8', replyLineUci: ['e4c3', 'e6e5', 'b6e3', 'e5e4', 'f3e2'], bestLineUci: ['b8a8', 'd1d8', 'a8d8', 'b6b3', 'd8d4', 'b3c3'], namedSquares: [], costCp: 53, computedCause: null, standing, context: NO_BOARD_CONTEXT });
 
 describe('board causes in a decided position', () => {
   const R1200: ContestedBar = { rating: 1200, conversion: 'grey' };
@@ -44,7 +44,7 @@ describe('board causes in a decided position', () => {
       { evaluation: -534, mate: null, moves: ['a1b1', 'a6d3', 'g2f1', 'e2f2', 'f1d3', 'd8d3', 'b2d4', 'c5d4', 'b1e1', 'd3f3'] },
     ];
     expect(READER_KIND['counter-threat']).toBe('tactical');
-    const r = decisionWhy({ fenBefore: fen, playedSan: 'Bf1', lines, bar: { rating: 2250, conversion: 'grey' } });
+    const r = decisionWhy({ fenBefore: fen, playedSan: 'Bf1', lines, bar: { rating: 2250, conversion: 'grey' }, prior: null });
     expect(r.unit?.cause.board?.reader).toBe('counter-threat');
   });
   it('the decision reads its standing off its own lines (and the bar)', () => {
@@ -52,7 +52,7 @@ describe('board causes in a decided position', () => {
       { evaluation: -462, mate: null, wdl: { win: 0, draw: 0, loss: 1000 }, moves: ['b8a8', 'd1d8', 'a8d8', 'b6b3', 'd8d4', 'b3c3'] },
       { evaluation: -515, mate: null, wdl: { win: 0, draw: 0, loss: 1000 }, moves: ['f7f5', 'e4c3', 'e6e5', 'b6e3', 'e5e4', 'f3e2'] },
     ];
-    const r = decisionWhy({ fenBefore: F5, playedSan: 'Ra8', lines, bar: { rating: 1500, conversion: 'grey' } });
+    const r = decisionWhy({ fenBefore: F5, playedSan: 'Ra8', lines, bar: { rating: 1500, conversion: 'grey' }, prior: null });
     expect(r.unit?.cause.board ?? null).toBeNull();
   });
 });

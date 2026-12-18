@@ -1711,7 +1711,7 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
     // …and the lesson's recipe where the error computer has no words (the
     // positional reader's cause, e.g. a colour conceded), as Learn reads it.
     const lesson = composeMistakeLesson({ ew, fenBefore, playedSan: m.san, replyLineUci: m.pv?.afterPlayed ?? [], bestSan, bestLineUci, seat: 'you', costCp: m.costCp ?? null, surface: 'review', holdOf: () => undefined, log: false, ply: rot, memory: NEW_GAME_MEMORY });
-    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci, namedSquares: [], costCp: m.costCp ?? null, standing: typeof m.bestMoveEval === 'number' ? { evalCpWhitePov: m.bestMoveEval, wdl: null, bar } : null, computedCause: correctionComputedCause(ew, { fenBefore, bestLineUci, costCp: m.costCp ?? null }, lesson.slots.lesson ?? null) });
+    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci, namedSquares: [], costCp: m.costCp ?? null, standing: typeof m.bestMoveEval === 'number' ? { evalCpWhitePov: m.bestMoveEval, wdl: null, bar } : null, context: { reads: m.weighed?.reads ?? null, prior }, computedCause: correctionComputedCause(ew, { fenBefore, bestLineUci, costCp: m.costCp ?? null }, lesson.slots.lesson ?? null) });
     if (!r.unit) return { text: null, claims: [], state: r.missing };
     // THE MISTAKE KIND, with its fix (COACH-PERSONA §4): one fixed line after
     // the why; its habit closes the move (said last, `habitTail`).
@@ -1723,7 +1723,7 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
   // PROCESS PRAISE (COACH-PERSONA §5): which step of the thought found the
   // move, only where a computer proves it — the same table Learn uses.
   const praise = processPraise({ prior, fenBefore, san: m.san, reason: critical?.isOnlyMove ? 'only-move' : critical?.isCritical ? 'clear-best' : null, rot });
-  const r = decisionWhy({ fenBefore, playedSan: m.san, lines: m.weighed.reads, bar });
+  const r = decisionWhy({ fenBefore, playedSan: m.san, lines: m.weighed.reads, bar, prior });
   if (!r.unit) return praise ? { text: praise.text, claims: [], state: r.missing } : { text: null, claims: [], state: r.missing };
   return { text: `${praise ? `${praise.text} ` : ''}${reviewDecisionText(r.unit)}`, claims: whyUnitClaims(r.unit, fenBefore), state: 'built' };
 }

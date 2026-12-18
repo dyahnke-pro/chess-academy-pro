@@ -2,11 +2,11 @@
 // (2026-12-18): each board a real moment; the first three fail on the first
 // draft of the readers.
 import { describe, expect, it } from 'vitest';
-import { boardCauses } from './whyCauses';
+import { boardCauses, NO_BOARD_CONTEXT } from './whyCauses';
 import { conceptPhrase } from './conceptNames';
 import { Chess } from 'chess.js';
 
-const find = (fen: string, good: string[], other: string[], cost: number | null, reader: string) => boardCauses(fen, good, other, cost).find((b) => b.reader === reader) ?? null;
+const find = (fen: string, good: string[], other: string[], cost: number | null, reader: string) => boardCauses(fen, good, other, cost, NO_BOARD_CONTEXT).find((b) => b.reader === reader) ?? null;
 
 describe('round 4 readers on real boards', () => {
   it('…c6 does not "double" c-pawns that were doubled already (c7 and c5)', () => {

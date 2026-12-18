@@ -27,7 +27,8 @@ export type BoardConceptId = 'losing-exchange' | 'bishop-pair' | 'king-safety' |
   | 'pawn-break' | 'piece-activity' | 'development' | 'king-shield' | 'king-in-centre' | 'open-file' | 'active-king' | 'space' | 'back-rank' | 'cut-off' | 'weak-pawn' | 'infiltration' | 'counter-threat' | 'colour-complex'
   | 'prophylaxis' | 'blockade' | 'key-defender' | 'outpost' | 'minor-matchup' | 'simplify' | 'piece-route' | 'loose-piece' | 'pawn-majority' | 'trapped-piece' | 'bad-bishop'
   | 'pawn-centre' | 'seventh-rank' | 'opposition' | 'breakthrough' | 'outside-passer'
-  | 'hole' | 'minority-attack' | 'rook-lift' | MaterialConceptId;
+  | 'hole' | 'minority-attack' | 'rook-lift'
+  | 'move-order' | 'false-alarm' | 'pattern-fails' | 'desperado' | 'poisoned-piece' | 'pawn-chain' | MaterialConceptId;
 
 export type ConceptId = `motif:${MotifId}` | `fundamental:${FundamentalId}` | `board:${BoardConceptId}`;
 
@@ -85,6 +86,12 @@ const BOARD_CONCEPT_NAME: Readonly<Record<BoardConceptId, string>> = {
   hole: 'the hole',
   'minority-attack': 'the minority attack',
   'rook-lift': 'the rook lift',
+  'move-order': 'the order of captures',
+  'false-alarm': 'the threat that can wait',
+  'pattern-fails': 'the stock shot that fails here',
+  desperado: 'the desperado',
+  'poisoned-piece': 'the poisoned piece',
+  'pawn-chain': 'the base of the pawn chain',
 };
 
 /** THE ONE NAME OF A CONCEPT. Never rotated. */

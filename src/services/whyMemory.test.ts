@@ -2,6 +2,7 @@
 // by its piece, and the ladder writes to and reads from the record
 // (COACH-PERSONA §6b). Written failing on a7bc23fa.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { NO_BOARD_CONTEXT } from './whyCauses';
 vi.mock('./appAuditor', () => ({ logAppAudit: () => Promise.resolve() }));
 import { db } from '../db/schema';
 import { learnMistakeTurn, type LearnMistakeInput, type TurnRead } from './learnMistakeTurn';
@@ -65,7 +66,7 @@ describe('a cause another computer proved is named by its piece', () => {
   it('Bg4: the computed cause (no reply line) names the hanging queen off its own line', () => {
     const fenAfter = 'rn2kbnr/ppp1pppp/8/3q4/6b1/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4';
     const r = correctionWhy({ fenBefore: SCANDI_FEN, playedSan: 'Bg4', bestSan: 'Qa5', replyLineUci: [], bestLineUci: ['d5a5'], namedSquares: [], costCp: null, standing: null,
-      computedCause: { text: 'Your move left your queen on d5 hanging.', stakesCp: 900, concept: CAUSE_CONCEPT['left-hanging'], line: { fen: fenAfter, uci: ['c3d5'] } } });
+      computedCause: { text: 'Your move left your queen on d5 hanging.', stakesCp: 900, concept: CAUSE_CONCEPT['left-hanging'], line: { fen: fenAfter, uci: ['c3d5'] } }, context: NO_BOARD_CONTEXT });
     expect(r.unit?.concept).toBe('board:hanging-queen');
   });
 });

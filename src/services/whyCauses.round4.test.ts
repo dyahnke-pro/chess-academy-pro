@@ -1,9 +1,9 @@
 // THE BOARD CAUSES ON 400 OF DAVID'S MOMENTS (wiring round 4, 2026-12-18):
 // each board is a real moment where a chosen cause was false or a side effect.
 import { describe, expect, it } from 'vitest';
-import { boardCauses } from './whyCauses';
+import { boardCauses, NO_BOARD_CONTEXT } from './whyCauses';
 
-const readers = (fen: string, good: string[], other: string[], cost: number | null = null): string[] => boardCauses(fen, good, other, cost).map((b) => b.reader);
+const readers = (fen: string, good: string[], other: string[], cost: number | null = null): string[] => boardCauses(fen, good, other, cost, NO_BOARD_CONTEXT).map((b) => b.reader);
 
 describe('round 4: board causes read on 400 real moments', () => {
   it('"let their king castle short" only when they could castle there (…Bb7: their bishop still on f1)', () => {
