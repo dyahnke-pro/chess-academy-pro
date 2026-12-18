@@ -21,7 +21,8 @@ import { lineProofFromUci, type Proof } from './proof';
 import { lineSeatAt } from '../utils/andList';
 import { BLUNDER_CP, DECIDED_EVAL_CP, INACCURACY_CP, MISTAKE_CP, type SpokenGradeLabel } from './engineConstants';
 import type { HoldRecord } from './holdRate';
-import { correctionTurnText, mistakeLadder, type MistakeLadder } from './mistakeLadder';
+import { correctionTurnText, mistakeLadder, rungOf, type MistakeLadder } from './mistakeLadder';
+import type { LadderState } from './coachDecisionEvents';
 import type { HabitNeed } from './methodBeat';
 import { decisionWhy, type WhyResult } from './whyUnit';
 
@@ -124,6 +125,13 @@ function proofOf(i: LearnMistakeInput, line: { fen: string; uci: readonly string
     try { const c = new Chess(i.fenBefore); return c.move(i.playedSan) && reply.length ? { fen: c.fen(), uci: reply } : null; } catch { return null; }
   })();
   return l ? lineProofFromUci(l.fen, l.uci, lineSeatAt(l.fen, student)) : null;
+}
+
+/** THE LADDER'S STATE ON THE DOOR'S TAG (`LearnTurnTag.ladder`): built only
+ *  when it has a rung-1 line — what the move allowed — so the correction's
+ *  slots are the ladder's; else `none`, and the door's own lanes speak. */
+export function ladderState(l: MistakeLadder | null): LadderState {
+  return l !== null && rungOf(l, 1) !== null ? 'built' : 'none';
 }
 
 /** Is a cost a fault (an inaccuracy or worse)? */
