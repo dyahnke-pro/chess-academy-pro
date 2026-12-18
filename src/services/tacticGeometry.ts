@@ -607,7 +607,7 @@ export function kickFails(ctx: GeometryContext): GeometryRead | null {
     // pieces has a post here that their pawn can't kick it off" named nothing
     // and did not parse): the board fact is THEIR pawn, which the student can
     // look at; the piece and its square stay held, since they are the move.
-    idea: `Their pawn on ${shown.kick.from} looks like it can chase a piece you post here, but the kick costs them ${net}. Before you post a piece, always check that kick.`,
+    idea: `Their ${NAME[shown.kick.piece]} on ${shown.kick.from} is the one that could kick a piece of yours, but going there costs them ${net}. Before you post a piece, check what the kick would cost.`,
     ideaSquares: [shown.kick.from],
     squares: [mv.to, shown.kick.to, shown.punish.to], proof, motif: null, claim: `geo:kick-fails:${mv.to}`,
   };

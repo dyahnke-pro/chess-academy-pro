@@ -148,7 +148,8 @@ describe('9. their usual reply is unavailable', () => {
   });
   it('held, it says whose piece and names no move (prod walk 2026-10-19)', () => {
     const r = proven(kickFails(live(fen, ['d1a4'])));
-    expect(r.idea).toMatch(/^Their pawn on b6 looks like it can chase a piece you post here, but the kick costs them a pawn\./);
+    expect(r.idea).toMatch(/^Their pawn on b6 is the one that could kick a piece of yours, but going there costs them a pawn\./);
+    expect(r.idea).not.toMatch(/\bhere\b/);
     expect(r.idea).not.toMatch(/a4|b5|queen/);
   });
   it('silent when the kick works (the punishment was there before it)', () => {
