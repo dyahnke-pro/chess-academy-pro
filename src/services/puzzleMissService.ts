@@ -21,9 +21,14 @@ import type { TacticType } from '../types';
 import { logMisconception } from './misconceptionService';
 import { COMPUTER_ROLES } from './computerRoles';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
+import { activeRecordProfile } from './recordProfile';
 
 export interface PuzzleMissRecord {
   id: string;
+  /** WHOSE record (`recordProfile`, PLAN-KIDS-PERSONA): REQUIRED at the writer so
+   *  a new writer cannot compile without naming the profile. Rows older than
+   *  v49 are stamped with the main profile by the upgrade. */
+  profileId: string;
   puzzleId: string;
   /** The motif, from the puzzle's own themes; null when none maps. */
   tacticType: TacticType | null;
@@ -44,6 +49,8 @@ export const PUZZLE_MISS_SEVERITY_CAP = 50;
 const newId = (): string => `pm-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 export async function recordPuzzleMiss(args: {
+  /** REQUIRED — whose record the row joins (`recordProfile`). */
+  profileId: string;
   puzzleId: string;
   themes: string[];
   fen: string;
@@ -53,6 +60,7 @@ export async function recordPuzzleMiss(args: {
   try {
     await db.puzzleMisses.add({
       id: newId(),
+      profileId: args.profileId,
       puzzleId: args.puzzleId,
       tacticType: getTacticTypeFromThemes(args.themes),
       themes: args.themes,
@@ -101,7 +109,7 @@ export async function logPuzzleMisconception(args: {
   const tag = puzzleMisconceptionTag(args.themes);
   if (!tag) return false;
   try {
-    const rec = await logMisconception({
+    const rec = await logMisconception({ profileId: activeRecordProfile(),
       tag,
       source: 'puzzle',
       fen: args.fen,

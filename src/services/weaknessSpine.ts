@@ -46,6 +46,7 @@ import { MOTIFS, MOTIF_OF_TACTIC, tacticTypesOf } from '../data/tacticMotifs';
 import { DEFAULT_STUDENT_RATING } from './ratingBands';
 import { PUZZLE_MISS_SEVERITY, PUZZLE_MISS_SEVERITY_CAP, type PuzzleMissRecord } from './puzzleMissService';
 import { positionOf } from '../utils/samePosition';
+import { ofActiveProfile } from './recordProfile';
 
 /** A weak spot not re-drilled within this window is "open" again. */
 const WEAKSPOT_STALE_MS = 3 * 24 * 60 * 60 * 1000;
@@ -1017,7 +1018,7 @@ async function computeUnifiedWeaknessProfile(): Promise<UnifiedWeakness[]> {
       [db.misconceptionTags, db.mistakePuzzles, db.openingWeakSpots, db.classifiedTactics],
       async () => {
         const [rawMis, rawMistakes, weakSpots, rawTactics] = await Promise.all([
-          db.misconceptionTags.toArray(),
+          db.misconceptionTags.toArray().then(ofActiveProfile),
           db.mistakePuzzles.toArray(),
           db.openingWeakSpots.toArray(),
           db.classifiedTactics.toArray(),
@@ -1062,7 +1063,7 @@ async function computeUnifiedWeaknessProfile(): Promise<UnifiedWeakness[]> {
   const failedGames = scanned.filter((r) => r.pgn !== null).map((r) => ({ id: r.game.id, pgn: r.pgn as string }));
   // Its own store, read on its own (like the heatmap) — never inside the
   // shared transaction above, and never the 15k-row puzzles table.
-  const puzzleMisses = await db.puzzleMisses.toArray().catch(() => [] as PuzzleMissRecord[]);
+  const puzzleMisses = await db.puzzleMisses.toArray().then(ofActiveProfile).catch(() => [] as PuzzleMissRecord[]);
   const { misAgg, allMis, mistakes, weakSpots, tactics } = direct;
 
   const prefs = useAppStore.getState().activeProfile?.preferences;

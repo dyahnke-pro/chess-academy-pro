@@ -23,6 +23,7 @@ import {
   MISCONCEPTION_RULES_REV,
   type MisconceptionTagDef,
 } from '../data/misconceptionTags';
+import { ofActiveProfile } from './recordProfile';
 
 /** SRS spacing intervals (ms) indexed by masteryHits level. A misconception
  *  NEVER graduates out (David 2026-05-21: "it should never graduate out!
@@ -62,6 +63,8 @@ export function newMisconceptionId(): string {
 }
 
 interface LogMisconceptionInput {
+  /** REQUIRED — whose record the row joins (`recordProfile`). */
+  profileId: string;
   tag: string;
   source: MisconceptionSource;
   fen: string;
@@ -134,6 +137,7 @@ export async function logMisconception(
 
   const record: MisconceptionTagRecord = {
     id: newMisconceptionId(),
+    profileId: input.profileId,
     tag: input.tag,
     fundamentalId: input.fundamentalId,
     customLabel: input.tag === 'other' ? input.customLabel?.trim() : undefined,
@@ -282,7 +286,7 @@ function phaseToBucket(
 export async function getMisconceptionProfile(
   opts?: { countedOnly?: boolean },
 ): Promise<MisconceptionAggregate[]> {
-  return aggregateMisconceptions(await db.misconceptionTags.toArray(), opts);
+  return aggregateMisconceptions(await db.misconceptionTags.toArray().then(ofActiveProfile), opts);
 }
 
 /** The profile from rows already read — so a caller that holds the store's

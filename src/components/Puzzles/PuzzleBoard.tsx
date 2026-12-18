@@ -45,6 +45,7 @@ import { rewardSeed } from '../../services/rewardEvents';
 import { PuzzleHeader } from './PuzzleHeader';
 import { useBoardFit } from '../../hooks/useBoardFit';
 import { shownSolution } from '../../services/proof';
+import { activeRecordProfile } from '../../services/recordProfile';
 
 type PuzzleState = 'loading' | 'playing' | 'correct' | 'incorrect';
 
@@ -514,7 +515,7 @@ export function PuzzleBoard({
           if (first) c.move({ from: first.from, to: first.to, promotion: first.promotion });
           solveFen = c.fen();
         } catch { /* the setup FEN is the honest fallback */ }
-        void recordPuzzleMiss({ puzzleId: puzzle.id, themes: puzzle.themes, fen: solveFen, rating: puzzle.rating, surface });
+        void recordPuzzleMiss({ profileId: activeRecordProfile(), puzzleId: puzzle.id, themes: puzzle.themes, fen: solveFen, rating: puzzle.rating, surface });
         // …and into the misconception bucket the moment it fails, as Game
         // Review logs a fall-off (display row; the spine weight is the miss).
         void logPuzzleMisconception({ puzzleId: puzzle.id, themes: puzzle.themes, fen: solveFen, bestSan: solverFirstSan, solverSeat: userColor });
@@ -590,7 +591,7 @@ export function PuzzleBoard({
     const firstAnswer = !answeredRef.current;
     answeredRef.current = true;
     if (firstAnswer && isCorrect) {
-      void recordCapabilityEvidence({
+      void recordCapabilityEvidence({ profileId: activeRecordProfile(),
         fenBefore: fenBeforeAttempt, playedSan: move.san, moverColor: userColor, studentSeat: userColor,
         cpLoss: 0, origin: 'puzzle', prompted: hintUsedRef.current,
         // Both ways: what the insight computer says this position asked.
@@ -686,7 +687,7 @@ export function PuzzleBoard({
         // A first answer that is genuinely wrong breaks the capability; one
         // that still wins ("also good") is not a failure and is not recorded.
         if (firstAnswer && read?.kind !== 'also-good') {
-          void recordCapabilityEvidence({
+          void recordCapabilityEvidence({ profileId: activeRecordProfile(),
             fenBefore: fenBeforeAttempt, playedSan: move.san, moverColor: userColor, studentSeat: userColor,
             cpLoss: cpFromThemes(puzzle.themes) ?? MISTAKE_CP, origin: 'puzzle', prompted: hintUsedRef.current,
             alsoPosed: positionPosed(fenBeforeAttempt, { bestSan: expectedSan, lastMove: moveIndex > 0 ? lastMoveAlong(puzzle.fen, allMoves.slice(0, moveIndex)) ?? undefined : undefined }),

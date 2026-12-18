@@ -36,6 +36,7 @@ import { useBoardFit } from '../../hooks/useBoardFit';
 import { useThinkingLesson } from '../../hooks/useThinkingLesson';
 import { FIRST_CHECK_STEPS } from '../../services/thinkingLessonStart';
 import { ThinkingLessonBoard } from '../Coach/ThinkingLessonBoard';
+import { activeRecordProfile } from '../../services/recordProfile';
 
 type BoardState = 'thinking' | 'incorrect' | 'solved' | 'revealing';
 
@@ -386,7 +387,7 @@ export function TacticSetupBoard({ puzzle, sequence, onComplete }: TacticSetupBo
     answeredRef.current = true;
     const isCorrect = move.from === expected.from && move.to === expected.to;
     if (firstAnswer && isCorrect) {
-      void recordCapabilityEvidence({
+      void recordCapabilityEvidence({ profileId: activeRecordProfile(),
         fenBefore: fenBeforeAttempt, playedSan: move.san, moverColor: orientation, studentSeat: orientation,
         cpLoss: 0, origin: 'puzzle', prompted: promptedRef.current,
         alsoPosed: positionPosed(fenBeforeAttempt, { bestSan: move.san }),
@@ -445,7 +446,7 @@ export function TacticSetupBoard({ puzzle, sequence, onComplete }: TacticSetupBo
       // keeps an edge (`not-best`) is not a failure and is not recorded — the
       // same honesty gate PuzzleBoard applies to an also-good try.
       if (firstAnswer && r?.kind !== 'not-best') {
-        void recordCapabilityEvidence({
+        void recordCapabilityEvidence({ profileId: activeRecordProfile(),
           fenBefore, playedSan: move.san, moverColor: orientation, studentSeat: orientation,
           cpLoss: MISTAKE_CP, origin: 'puzzle', prompted: promptedAtTry,
           alsoPosed: positionPosed(fenBefore, { bestSan: (() => { try { return new Chess(fenBefore).move({ from: expected.from, to: expected.to, promotion: 'q' })?.san; } catch { return undefined; } })() }),

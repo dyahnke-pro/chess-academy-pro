@@ -23,6 +23,7 @@ import { signedLegalSeeFor } from './positionReadingService';
 import { CAPTURE_VALUE, MATERIAL_VALUE } from './pieceValues';
 import { flipSideToMove, hasMateThreat } from './threatOut';
 import { detectTactics } from './tacticsDetector';
+import { activeRecordProfile } from './recordProfile';
 
 /** A threat worth a piece or more is a sharp question (clears the green bar,
  *  `PROVEN_MIN_IMPORTANCE`); less than a piece is routine (half credit). */
@@ -246,7 +247,7 @@ export async function recordThreatAnswer(args: ThreatAnswerArgs & {
 }): Promise<ThreatAnswer | null> {
   const verdict = threatAnswerOutcome(args);
   if (!verdict) return null;
-  await recordLaneEvidence({
+  await recordLaneEvidence({ profileId: activeRecordProfile(),
     lane: 'threat-answer',
     studentSeat: args.studentSeat,
     tag: verdict.tag,

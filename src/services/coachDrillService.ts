@@ -53,7 +53,7 @@ export function recordDrillEvidence(args: {
   const cpLoss = args.clean ? 0 : MISTAKE_CP_DRILL;
   const posed = positionPosed(args.fenBefore, { bestSan: args.bestSan, played: { san: args.playedSan, cpLoss } });
   if (args.missTag && !posed.some((p) => p.tag === args.missTag)) posed.push({ tag: args.missTag, posedImportance: 80 });
-  void recordCapabilityEvidence({
+  void recordCapabilityEvidence({ profileId: activeRecordProfile(),
     fenBefore: args.fenBefore, playedSan: args.playedSan, moverColor: args.moverColor, studentSeat: args.studentSeat,
     cpLoss, origin: 'drill', prompted: args.prompted, alsoPosed: posed,
   });
@@ -67,6 +67,7 @@ import type { MistakePuzzle, TacticType } from '../types';
 import { themesForTactic, bucketForMistake } from './weaknessSpine';
 import { DEFAULT_STUDENT_RATING } from './ratingBands';
 import { positionOf } from '../utils/samePosition';
+import { activeRecordProfile } from './recordProfile';
 
 interface RawPuzzle {
   id: string;

@@ -45,6 +45,7 @@ import type {
 import { positionOf } from '../utils/samePosition';
 import { oneAtATime, type KeyedQueue } from '../utils/oneAtATime';
 import { isStudentsMove, moverOf, type StudentSeat } from './recordSeat';
+import { ofActiveProfile } from './recordProfile';
 
 // ─── Game context helpers ──────────────────────────────────────────────────
 
@@ -1427,7 +1428,7 @@ export async function getMisconceptionDrillPuzzles(
   customLabel?: string,
 ): Promise<MistakePuzzle[]> {
   const now = Date.now();
-  let records = await db.misconceptionTags.where('tag').equals(tag).toArray();
+  let records = await db.misconceptionTags.where('tag').equals(tag).toArray().then(ofActiveProfile);
   if (tag === 'other' && customLabel) {
     records = records.filter((r) => (r.customLabel ?? '') === customLabel);
   }

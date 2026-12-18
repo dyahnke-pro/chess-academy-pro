@@ -32,6 +32,7 @@ import { BOOK_DEPARTURE_PREFIX } from './bookDepartureWeakness';
 import { asOpeningKey, openingEntryForKey } from './openingKey';
 import type { UnifiedWeakness } from './weaknessSpine';
 import type { OpeningHole } from './upNextPicker';
+import { ofActiveProfile } from './recordProfile';
 
 export interface UpNextState {
   ring: UpNextPick[];
@@ -113,8 +114,8 @@ export function thinkingSignalFrom(choice: StepChoice | null, tiles: readonly He
 async function loadThinkingSignal(): Promise<ThinkingSignal | null> {
   if (!THINKING_LESSON_LIVE) return null;
   const [evidence, slips] = await Promise.all([
-    db.capabilityEvidence.toArray().catch(() => []),
-    db.misconceptionTags.toArray().catch(() => []),
+    db.capabilityEvidence.toArray().then(ofActiveProfile).catch(() => []),
+    db.misconceptionTags.toArray().then(ofActiveProfile).catch(() => []),
   ]);
   const tiles = heatMap(evidence, slips);
   const transfer = await loadThinkingTransfer();

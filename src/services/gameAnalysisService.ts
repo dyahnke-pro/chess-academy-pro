@@ -233,6 +233,7 @@ import { moveScoresOneSearch, uciOfSan } from './moveCost';
 import { detectBrilliancy, verifySacrificeDeep, SAC_VERIFY_DEPTH } from './brilliancy';
 import { reviewPassFens } from './reviewMoveIntent';
 import { lookupPositionEvals, storePositionEvals, prunePositionEvalCache, evalCacheKey, type EvalToStore } from './positionEvalCache';
+import { profileForWrite } from './recordProfile';
 
 /**
  * True when the engine's deep best-move (UCI) for `fenBefore` is the very move
@@ -1261,6 +1262,7 @@ export async function recordPromptedFind(args: {
   sourceGameId?: string;
 }): Promise<number> {
   return recordCapabilityEvidence({
+    profileId: profileForWrite(args.sourceGameId),
     fenBefore: args.fenBefore,
     playedSan: args.playedSan,
     moverColor: args.moverColor,

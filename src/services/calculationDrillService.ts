@@ -23,6 +23,7 @@ import puzzlesData from '../data/puzzles.json';
 import { recordCapabilityEvidence } from './capabilityEvidence';
 import { cpFromThemes } from './puzzleMethod';
 import { MISTAKE_CP } from './engineConstants';
+import { activeRecordProfile } from './recordProfile';
 
 interface RawPuzzle {
   id: string;
@@ -325,7 +326,7 @@ export async function recordCalculationFirstAnswer(answer: CalculationAnswer): P
   } catch {
     return 0;
   }
-  return recordCapabilityEvidence({
+  return recordCapabilityEvidence({ profileId: activeRecordProfile(),
     fenBefore: answer.fen,
     playedSan: san,
     moverColor,

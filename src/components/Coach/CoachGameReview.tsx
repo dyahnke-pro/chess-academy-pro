@@ -108,6 +108,7 @@ import type { BoardArrow, WalkableLine } from '../../types';
 import { registerCoachHands, actionForCommand, actuate } from '../../services/coachActuator';
 import { tryRouteIntent } from '../../services/coachSessionRouter';
 import type { CoachGameMove, KeyMoment, ReviewState, GameAccuracy, MoveClassificationCounts, PhaseAccuracy, MissedTactic, ChatMessage as ChatMessageType, MoveClassification, StockfishAnalysis } from '../../types';
+import { ofActiveProfile } from '../../services/recordProfile';
 
 /** THE REGISTER IS BACK ON, AND THE COMPUTER CUTS IT (David 2026-09-16:
  *  "we don't make a cut on the code side, the computer that ranks the
@@ -997,7 +998,7 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
         }
         // The record steers which moment is asked first (§6b): this game's
         // slips of the kind the record shows most. Never said aloud.
-        const steer = reviewSteerBoards(await db.misconceptionTags.toArray().catch(() => []), props.gameId ?? '');
+        const steer = reviewSteerBoards(await db.misconceptionTags.toArray().then(ofActiveProfile).catch(() => []), props.gameId ?? '');
         if (ac.signal.aborted) return;
         const q = buildCriticalMomentQuestion(walkNarration.segments, reads, playerColor, steer);
         if (!q) return;   // none yet — a later narration rebuild may still find one

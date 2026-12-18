@@ -26,6 +26,7 @@ import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { AnswerHelp } from './capabilityEvidence';
 import { logMisconception } from './misconceptionService';
 import type { MisconceptionSource } from '../types';
+import { activeRecordProfile } from './recordProfile';
 
 /** Question tags that ask "what can be won" — where an attacked-but-defended
  *  tap means the defenders were not counted. */
@@ -83,7 +84,7 @@ export async function recordWrongTapMisconceptions(args: {
   const written: MisconceptionTagId[] = [];
   for (const tag of new Set(args.tags)) {
     try {
-      const rec = await logMisconception({
+      const rec = await logMisconception({ profileId: activeRecordProfile(),
         tag,
         source: args.source,
         fen: args.fen,

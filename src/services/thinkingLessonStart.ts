@@ -42,6 +42,7 @@ import {
   type StepTransfer, type TransferGame, type TransferSlip,
 } from './thinkingTransfer';
 import { emitThinkingTransfer } from './thinkingTransferEvents';
+import { ofActiveProfile } from './recordProfile';
 
 export type { StepKit, LessonUsernames, LessonPositionCandidate };
 export type { LessonView } from './thinkingLessonSession';
@@ -97,7 +98,7 @@ export function mixedRoundKit(): StepKit {
 /** Every evidence row — a step's standing reads its OWN answers out of these
  *  (`stepStanding`), never the shared tag profile. */
 async function evidenceRows(): Promise<CapabilityEvidenceRecord[]> {
-  try { return await db.capabilityEvidence.toArray(); } catch { return []; }
+  try { return await db.capabilityEvidence.toArray().then(ofActiveProfile); } catch { return []; }
 }
 
 /** The one standing reader every chooser here uses. */
@@ -114,7 +115,7 @@ export async function planThinkingLesson(opts: { usernames: LessonUsernames; rat
     getThinkingLessonMemory(),
     loadThinkingTransfer(),
   ]);
-  const slips = await db.misconceptionTags.toArray().catch(() => []);
+  const slips = await db.misconceptionTags.toArray().then(ofActiveProfile).catch(() => []);
   const pending = habitPendingFrom(transfer);
   // What the student's GAMES say (the heat map Up next reads): which steps
   // they keep failing, and the boards they failed them on.
@@ -570,8 +571,8 @@ export function resetTransferReportForTests(): void {
 export async function loadThinkingTransfer(): Promise<StepTransfer[]> {
   try {
     const [evidence, slipRows] = await Promise.all([
-      db.capabilityEvidence.toArray(),
-      db.misconceptionTags.toArray(),
+      db.capabilityEvidence.toArray().then(ofActiveProfile),
+      db.misconceptionTags.toArray().then(ofActiveProfile),
     ]);
     const analysed = new Set<string>();
     const slips: TransferSlip[] = [];

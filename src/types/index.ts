@@ -1869,6 +1869,10 @@ export type MisconceptionStatus = 'open' | 'improving' | 'mastered';
 
 export interface MisconceptionTagRecord {
   id: string;
+  /** WHOSE record (`recordProfile`, PLAN-KIDS-PERSONA): REQUIRED at the writer so
+   *  a new writer cannot compile without naming the profile. Rows older than
+   *  v49 are stamped with the main profile by the upgrade. */
+  profileId: string;
   /** Closed-set id from MISCONCEPTION_TAGS (incl. 'other'). */
   tag: string;
   /** The specific fundamental the attributor proved (a FundamentalId), when the

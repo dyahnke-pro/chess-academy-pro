@@ -11,6 +11,7 @@
  * pre-commit rows, is thrown away too).
  */
 import type { Table, Transaction } from 'dexie';
+import { onRecordProfileChange } from './recordProfile';
 
 export interface TableMemo<T> {
   /** The memoised value, computing it on the first read after a write. */
@@ -33,6 +34,9 @@ export function memoOverTable<T>(table: () => Table | readonly Table[], compute:
   const hook = (): void => {
     if (hooked) return;
     hooked = true;
+    // The record is per profile: a switch of whose record is read is a new
+    // value, exactly like a write.
+    onRecordProfileChange(() => { clear(); });
     const picked = table();
     const tables: readonly Table[] = Array.isArray(picked) ? picked : [picked as Table];
     for (const t of tables) {

@@ -754,7 +754,7 @@ export function recordHeld(tag: MisconceptionTagId, posedImportance: number, ctx
  *  before they moved (the critical-moment announcement). */
 export function recordTeachingEvidence(h: Pick<TeachingFact, 'evidence'>, ctx: { fen: string; playedSan: string; prompted: boolean; gameId: string | null; studentSeat: StudentSeat }): void {
   if (!h.evidence) return;
-  void recordLaneEvidence({
+  void recordLaneEvidence({ profileId: activeRecordProfile(),
     lane: 'teaching', studentSeat: ctx.studentSeat, tag: h.evidence.tag, outcome: 'held', fen: ctx.fen, playedSan: ctx.playedSan,
     posedImportance: h.evidence.posedImportance, origin: 'learn', prompted: ctx.prompted,
     ...(ctx.gameId ? { sourceGameId: ctx.gameId } : {}),
@@ -770,7 +770,7 @@ export function recordPlanAnswer(ctx: { fen: string; playedSan: string; lines: r
     const m = new Chess(ctx.fen).move(ctx.playedSan);
     const ans = planKindAnswer({ fen: ctx.fen, lines: ctx.lines, student: ctx.studentSeat === 'white' ? 'w' : 'b', playedUci: `${m.from}${m.to}${m.promotion ?? ''}`, cpLoss: ctx.cpLoss });
     if (!ans) return;
-    void recordLaneEvidence({
+    void recordLaneEvidence({ profileId: activeRecordProfile(),
       lane: 'plan', studentSeat: ctx.studentSeat, tag: ans.tag, outcome: ans.outcome, fen: ctx.fen, playedSan: ctx.playedSan,
       posedImportance: ans.posedImportance, origin: 'learn', prompted: ctx.prompted,
       ...(ctx.gameId ? { sourceGameId: ctx.gameId } : {}),
@@ -1030,6 +1030,7 @@ import { positionOf } from '../utils/samePosition';
 import { captureRunOfMoves, type PrevCaptureContext } from './captureRun';
 import { NAMES_NO_MOVE, namesMoves, boardAfterSans } from './studentMoveNaming';
 import type { UnpricedCredit } from './engineConstants';
+import { activeRecordProfile } from './recordProfile';
 
 export type { GamePromise } from './gameStory';
 

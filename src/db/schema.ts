@@ -36,6 +36,7 @@ import type { StudentMemoryRecord } from '../services/studentMemory';
 import type { DemotedRowRecord } from '../services/demotedRows';
 import type { BossAttemptRecord, DialStateRecord, MissionResultRecord, PatternStatRecord } from '../missions/missionCard';
 import type { DataFileRecord } from '../services/dataFile';
+import { MAIN_PROFILE_ID } from '../services/recordProfile';
 
 /** A cached LLM-generated opening walkthrough tree. Once an opening
  *  is requested via "Teach me [opening]" and successfully generated,
@@ -211,6 +212,9 @@ export interface CoachCurriculumRecord {
   /** Unix ms of the last reconcile/write. */
   updatedAt: number;
 }
+
+/** The stores that hold the student record, keyed per profile since v49. */
+export const RECORD_TABLES = ['misconceptionTags', 'capabilityEvidence', 'learnFocusResults', 'puzzleMisses', 'missionResults'] as const;
 
 class ChessAcademyDB extends Dexie {
   puzzles!: EntityTable<PuzzleRecord, 'id'>;
@@ -1107,6 +1111,25 @@ class ChessAcademyDB extends Dexie {
       misconceptionTags: 'id, tag, source, status, createdAt, openingId, sourceGameId, rulesRev',
     }).upgrade(async () => {
       // Index only: nothing to migrate.
+    });
+
+    // v49 — WHOSE RECORD (PLAN-KIDS-PERSONA, David 2026-12-17: the kid keeps the
+    // same record as main, keyed PER PERSON). Every record row now carries a
+    // `profileId` (`recordProfile`), required at the writer; the readers see
+    // only the active profile's rows. Every row stored before this build was
+    // the one profile the device had, so it is stamped with the main profile.
+    this.version(49).stores({
+      misconceptionTags: 'id, tag, source, status, createdAt, openingId, sourceGameId, rulesRev, profileId',
+      capabilityEvidence: 'id, tag, outcome, recordedAt, origin, sourceGameId, [tag+outcome], profileId',
+      learnFocusResults: 'id, gameId, focus, at, profileId',
+      puzzleMisses: 'id, tacticType, recordedAt, puzzleId, profileId',
+      missionResults: 'id, gameId, missionId, at, [missionId+outcome], profileId',
+    }).upgrade(async (tx) => {
+      for (const name of RECORD_TABLES) {
+        await tx.table(name).toCollection().modify((row: { profileId?: string }) => {
+          if (row.profileId === undefined) row.profileId = MAIN_PROFILE_ID;
+        });
+      }
     });
   }
 }

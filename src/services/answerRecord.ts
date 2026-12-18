@@ -28,6 +28,7 @@ import { recordWrongTapMisconceptions } from './wrongTapTag';
 import { recordTagDrillResult } from './misconceptionService';
 import { positionPosed } from './moveInsight';
 import { Chess } from 'chess.js';
+import { activeRecordProfile } from './recordProfile';
 
 interface AnswerRecordResult {
   outcome: CapabilityOutcome;
@@ -50,7 +51,7 @@ export async function recordAnswer(a: {
   const { outcome, prompted } = answerEvidenceOutcome({ solved: a.solved, answer: a.answer });
   let evidence = false;
   if (a.questionTag) {
-    evidence = await recordAnswerEvidence({ tag: a.questionTag, outcome, fen: a.fen, origin: a.origin, prompted, answer: a.answer });
+    evidence = await recordAnswerEvidence({ profileId: activeRecordProfile(), tag: a.questionTag, outcome, fen: a.fen, origin: a.origin, prompted, answer: a.answer });
     try {
       if (outcome === 'held' && !prompted) await recordTagDrillResult(a.questionTag, true);
       else if (!a.solved) await recordTagDrillResult(a.questionTag, false);

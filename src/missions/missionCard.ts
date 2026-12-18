@@ -330,6 +330,10 @@ export interface MissionResultRecord {
   /** `${gameId}:${missionId}` — one row per mission per game; a second write
    *  for the same pair overwrites rather than duplicates. */
   id: string;
+  /** WHOSE record (`recordProfile`, PLAN-KIDS-PERSONA): REQUIRED at the writer so
+   *  a new writer cannot compile without naming the profile. Rows older than
+   *  v49 are stamped with the main profile by the upgrade. */
+  profileId: string;
   gameId: string;
   missionId: MissionId;
   level: number;

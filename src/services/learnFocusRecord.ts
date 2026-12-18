@@ -25,9 +25,14 @@ import type { SeatTally } from '../coach/focus/focusRunner';
 import { LEFT_LOOSE_TAG, type ChanceDifficulty } from '../coach/focus/focusChances';
 import type { RungGame, TacticsRung } from '../coach/focus/focusRung';
 import type { MissionPhase } from '../missions/missionCard';
+import { activeRecordProfile, ofActiveProfile } from './recordProfile';
 
 export interface LearnFocusResultRecord {
   id: string;
+  /** WHOSE record (`recordProfile`, PLAN-KIDS-PERSONA): REQUIRED at the writer so
+   *  a new writer cannot compile without naming the profile. Rows older than
+   *  v49 are stamped with the main profile by the upgrade. */
+  profileId: string;
   gameId: string;
   /** 'tactics'; a row an older build wrote may hold one of the three
    *  lessons it had (BRIDGED: read, never written). */
@@ -87,7 +92,7 @@ export function lastPicksOf(rows: readonly LearnFocusResultRecord[]): Partial<Re
 export async function loadFocusSetupInput(): Promise<Omit<FocusSetupInput, 'rand'>> {
   const [profile, results] = await Promise.all([
     getCapabilityProfile('use').catch((): CapabilityProfile => new Map()),
-    db.learnFocusResults.orderBy('at').toArray().catch(() => [] as LearnFocusResultRecord[]),
+    db.learnFocusResults.orderBy('at').toArray().then(ofActiveProfile).catch(() => [] as LearnFocusResultRecord[]),
   ]);
   const holds = new Map([...profile.entries()].map(([tag, e]) => [tag, e.hold] as const));
   // What the newest game left owed (a tag a later build retired carries
@@ -110,7 +115,7 @@ export function recordFocusAnswer(r: {
   /** REQUIRED — the student's seat (`recordSeat`). */
   studentSeat: StudentSeat;
 }): void {
-  void recordLaneEvidence({
+  void recordLaneEvidence({ profileId: activeRecordProfile(),
     lane: 'focus', studentSeat: r.studentSeat, tag: r.tag, outcome: r.outcome, fen: r.fen, playedSan: r.san,
     posedImportance: FOCUS_POSED_IMPORTANCE, origin: 'learn', prompted: r.prompted, steered: r.steered,
     takenBack: r.takenBack, ...(r.gameId ? { sourceGameId: r.gameId } : {}),

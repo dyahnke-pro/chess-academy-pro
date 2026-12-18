@@ -12,6 +12,7 @@ import { logAppAudit } from './appAuditor';
 import { captureEvent } from './analytics';
 import { isFixtureGame } from './fixtureGames';
 import { teachingEffects, type EffectGame, type EffectRow, type TeachingEffect } from './teachingEffect';
+import { ofActiveProfile } from './recordProfile';
 
 /** A game's own time: PGN dates use dots ("2026.10.01"), coach games ISO. */
 export function gameTime(date: string | undefined | null): number | null {
@@ -21,7 +22,7 @@ export function gameTime(date: string | undefined | null): number | null {
 }
 
 export async function reportTeachingEffects(trigger: 'game-finished' | 'review-opened'): Promise<TeachingEffect[]> {
-  const [tagRows, gameRows] = await Promise.all([db.misconceptionTags.toArray(), db.games.toArray()]);
+  const [tagRows, gameRows] = await Promise.all([db.misconceptionTags.toArray().then(ofActiveProfile), db.games.toArray()]);
   const games: EffectGame[] = [];
   const timeById = new Map<string, number>();
   for (const g of gameRows) {

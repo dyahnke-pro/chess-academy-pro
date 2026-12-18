@@ -70,6 +70,7 @@ import {
 } from './holdRate';
 import type { MisconceptionTagRecord } from '../types';
 import type { MistakeKind } from './mistakeLadder';
+import { ofActiveProfile } from './recordProfile';
 
 /** How live the fundamental had to be on THIS board before answering it counts
  *  as evidence. `importance` is 0-100 and already rates the board, not the move,
@@ -164,6 +165,10 @@ export interface AnswerDetail {
 
 export interface CapabilityEvidenceRecord {
   id: string;
+  /** WHOSE record (`recordProfile`, PLAN-KIDS-PERSONA): REQUIRED at the writer so
+   *  a new writer cannot compile without naming the profile. Rows older than
+   *  v49 are stamped with the main profile by the upgrade. */
+  profileId: string;
   /** The capability, named in the app's closed vocabulary. */
   tag: MisconceptionTagId;
   outcome: CapabilityOutcome;
@@ -400,8 +405,8 @@ export function standingFromEvidence(
  *  when nothing was ever asked — absent is never proven. */
 export async function capabilityStanding(tag: MisconceptionTagId): Promise<CapabilityStanding> {
   try {
-    const rows = await db.capabilityEvidence.where('tag').equals(tag).toArray();
-    const slips = await db.misconceptionTags.where('tag').equals(tag).toArray();
+    const rows = await db.capabilityEvidence.where('tag').equals(tag).toArray().then(ofActiveProfile);
+    const slips = await db.misconceptionTags.where('tag').equals(tag).toArray().then(ofActiveProfile);
     return standingFromEvidence(rows, slips).get(tag) ?? { know: false, use: false };
   } catch {
     return { know: false, use: false };
@@ -772,6 +777,8 @@ export function capabilityOutcomes(args: CapabilityMoveArgs): Array<{ tag: Misco
 }
 
 export async function recordCapabilityEvidence(args: CapabilityMoveArgs & {
+  /** REQUIRED — whose record the row joins (`recordProfile`). */
+  profileId: string;
   /** REQUIRED — the seat the student played (in a puzzle, the solver's). A
    *  move by the other side is refused (`recordSeat`): evidence is about the
    *  student's own moves only. */
@@ -796,6 +803,7 @@ export async function recordCapabilityEvidence(args: CapabilityMoveArgs & {
     const now = args.playedAt ?? Date.now();
     const rows: CapabilityEvidenceRecord[] = shown.map((s) => ({
       id: newId(),
+      profileId: args.profileId,
       tag: s.tag,
       outcome: s.outcome,
       fen: args.fenBefore,
@@ -844,6 +852,8 @@ export async function recordCapabilityEvidence(args: CapabilityMoveArgs & {
  *  correct broken threat answer. */
 type EvidenceLane = 'teaching' | 'threat-answer' | 'focus' | 'plan' | 'ladder';
 type LaneEvidenceArgs = {
+  /** REQUIRED — whose record the row joins (`recordProfile`). */
+  profileId: string;
   lane: EvidenceLane;
   /** REQUIRED — the seat the student played; a row for the other side's move
    *  (the one played from `fen`) is refused (`recordSeat`). */
@@ -895,7 +905,7 @@ async function writeLaneEvidence(raw: LaneEvidenceArgs): Promise<boolean> {
       if (dup > 0) return false;
     }
     await db.capabilityEvidence.add({
-      id: newId(), tag: args.tag, outcome: args.outcome, fen: args.fen, playedSan: args.playedSan,
+      id: newId(), profileId: args.profileId, tag: args.tag, outcome: args.outcome, fen: args.fen, playedSan: args.playedSan,
       posedImportance: args.posedImportance, recordedAt: Date.now(), origin: args.origin, prompted: args.prompted,
       ...(args.sourceGameId ? { sourceGameId: args.sourceGameId } : {}),
       ...(args.steered ? { steered: true as const } : {}),
@@ -929,12 +939,13 @@ async function writeLaneEvidence(raw: LaneEvidenceArgs): Promise<boolean> {
  *  own decision), so it clears the green bar the way an asked question does.
  *  No new store: the row is a `capabilityEvidence` row, read by the hold rate. */
 export function ladderEvidenceArgs(i: {
+  profileId: string;
   tag: MisconceptionTagId | null; fenBefore: string; playedSan: string; studentSeat: StudentSeat;
   outcome: CapabilityOutcome; prompted: boolean; mistakeKind: MistakeKind; sourceGameId: string | null;
 }): LaneEvidenceArgs | null {
   if (!i.tag) return null;
   return {
-    lane: 'ladder', studentSeat: i.studentSeat, tag: i.tag, outcome: i.outcome, fen: i.fenBefore, playedSan: i.playedSan,
+    profileId: i.profileId, lane: 'ladder', studentSeat: i.studentSeat, tag: i.tag, outcome: i.outcome, fen: i.fenBefore, playedSan: i.playedSan,
     posedImportance: ASKED_IMPORTANCE, origin: 'learn', prompted: i.prompted,
     ...(i.sourceGameId ? { sourceGameId: i.sourceGameId } : {}),
     ...(i.outcome === 'broken' ? { mistakeKind: i.mistakeKind } : {}),
@@ -993,6 +1004,8 @@ export function answerEvidenceOutcome(a: {
  * construction (`recordSeat` guards the move writers).
  */
 export async function recordAnswerEvidence(args: {
+  /** REQUIRED — whose record the row joins (`recordProfile`). */
+  profileId: string;
   tag: MisconceptionTagId;
   outcome: CapabilityOutcome;
   fen: string;
@@ -1005,7 +1018,7 @@ export async function recordAnswerEvidence(args: {
     const playedSan = args.answer.typed?.trim()
       || args.answer.taps.map((t) => t.square).join(' ');
     await db.capabilityEvidence.add({
-      id: newId(), tag: args.tag, outcome: args.outcome, fen: args.fen, playedSan,
+      id: newId(), profileId: args.profileId, tag: args.tag, outcome: args.outcome, fen: args.fen, playedSan,
       posedImportance: args.posedImportance ?? ASKED_IMPORTANCE, recordedAt: Date.now(),
       origin: args.origin, prompted: args.prompted, answer: args.answer,
     });

@@ -22,6 +22,7 @@ import { db } from '../db/schema';
 // tab both teach from. Re-declaring those four strings here would be the
 // duplicated-constant rot the project bans — import the one union instead.
 import type { FundamentalsTopic } from './groundedAnswer';
+import { ofActiveProfile } from './recordProfile';
 
 /** The 7 phase sections of the Fundamentals tab. The ORDER is the render order.
  *  Derived as a const tuple so every consumer (the page, the tests) iterates the
@@ -341,7 +342,7 @@ export async function getFundamentalCounts(): Promise<Partial<Record<Fundamental
   const out: Partial<Record<FundamentalId, FundamentalStat>> = {};
   let rows: { fundamentalId?: string; createdAt: number }[] = [];
   try {
-    rows = await db.misconceptionTags.toArray();
+    rows = await db.misconceptionTags.toArray().then(ofActiveProfile);
   } catch {
     return out;
   }

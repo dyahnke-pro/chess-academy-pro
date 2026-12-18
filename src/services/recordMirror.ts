@@ -26,6 +26,7 @@ import { cmp, type IndexableType, type Table, type Transaction } from 'dexie';
 import { db } from '../db/schema';
 import type { CapabilityEvidenceRecord } from './capabilityEvidence';
 import type { MisconceptionTagRecord } from '../types';
+import { activeRecordProfile, ofProfile } from './recordProfile';
 
 export interface TableMirror<T> {
   /** Every row, in primary-key order (the order `toArray()` gives). */
@@ -175,7 +176,26 @@ export function mirrorTable<T>(pick: () => Table<T, IndexableType>): TableMirror
   };
 }
 
+/** ONE PROFILE'S ROWS (PLAN-KIDS-PERSONA): the record is per person, so every
+ *  reader of a mirror sees only the active profile's rows. The filtered array
+ *  is kept per (snapshot, profile), so its identity still works as a memo key:
+ *  the same snapshot read for the same profile is the same array. */
+export function profileScoped<T extends { profileId?: string }>(inner: TableMirror<T>): TableMirror<T> {
+  let last: { all: readonly T[]; profile: string; rows: readonly T[] } | null = null;
+  return {
+    async rows(): Promise<readonly T[]> {
+      const all = await inner.rows();
+      const profile = activeRecordProfile();
+      if (last && last.all === all && last.profile === profile) return last.rows;
+      const picked = ofProfile(all, profile);
+      last = { all, profile, rows: picked === all ? all : Object.freeze([...picked]) };
+      return last.rows;
+    },
+    clear(): void { last = null; inner.clear(); },
+  };
+}
+
 /** The positive half of the record: every answer the board posed. */
-export const evidenceMirror: TableMirror<CapabilityEvidenceRecord> = mirrorTable(() => db.capabilityEvidence as unknown as Table<CapabilityEvidenceRecord, IndexableType>);
+export const evidenceMirror: TableMirror<CapabilityEvidenceRecord> = profileScoped(mirrorTable(() => db.capabilityEvidence as unknown as Table<CapabilityEvidenceRecord, IndexableType>));
 /** The negative half: every recorded slip. */
-export const slipMirror: TableMirror<MisconceptionTagRecord> = mirrorTable(() => db.misconceptionTags as unknown as Table<MisconceptionTagRecord, IndexableType>);
+export const slipMirror: TableMirror<MisconceptionTagRecord> = profileScoped(mirrorTable(() => db.misconceptionTags as unknown as Table<MisconceptionTagRecord, IndexableType>));

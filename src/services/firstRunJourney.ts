@@ -19,6 +19,7 @@
  * anyone with games, a record, or free-tier use already knows the app.
  */
 import { db } from '../db/schema';
+import { activeRecordProfile, profileOfRow } from './recordProfile';
 
 export type FirstRunStep = 'learn' | 'import' | 'opening' | 'done';
 
@@ -54,8 +55,8 @@ async function isEstablishedInstall(): Promise<boolean> {
     // write it on a brand-new install's first boot.)
     const [games, evidence, tags] = await Promise.all([
       db.games.filter((g) => !g.id.startsWith('sample-')).count(),
-      db.capabilityEvidence.count(),
-      db.misconceptionTags.count(),
+      db.capabilityEvidence.filter((r) => profileOfRow(r) === activeRecordProfile()).count(),
+      db.misconceptionTags.filter((r) => profileOfRow(r) === activeRecordProfile()).count(),
     ]);
     return games > 0 || evidence > 0 || tags > 0;
   } catch {

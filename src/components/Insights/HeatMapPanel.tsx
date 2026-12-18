@@ -14,6 +14,7 @@ import { SkillMetersStrip } from './SkillMetersStrip';
 import { meterOfTag, type SkillMeterId } from '../../services/skillMeters';
 import { gameDatesById } from '../../services/gameDates';
 import { buildSkillTimelines, currentStrength, relativeDay, TIMELINE_WEEKS, type SkillTimeline } from '../../services/skillTimeline';
+import { ofActiveProfile } from '../../services/recordProfile';
 
 /**
  * The HEAT MAP on Weaknesses → Overview (David 2026-10-01, redrawn
@@ -110,10 +111,10 @@ export function HeatMapPanel(): JSX.Element | null {
     let cancelled = false;
     void (async () => {
       const [allEvidence, weaknesses, seen, slips, gameDates] = await Promise.all([
-        db.capabilityEvidence.toArray().catch(() => []),
+        db.capabilityEvidence.toArray().then(ofActiveProfile).catch(() => []),
         getUnifiedWeaknessProfile().catch((): UnifiedWeakness[] => []),
         db.meta.get(SEEN_KEY).catch(() => undefined),
-        db.misconceptionTags.toArray().catch(() => []),
+        db.misconceptionTags.toArray().then(ofActiveProfile).catch(() => []),
         gameDatesById().catch(() => new Map<string, number>()),
       ]);
       // The timeline is the USE reading — a lesson tap is not a game week.

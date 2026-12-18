@@ -8,6 +8,7 @@ import { mirrorHeatMap } from './heatMapMirror';
 import { heatMap } from './heatMap';
 import { weekStartKey, dayKey } from './trainingWeek';
 import { voiceService } from './voiceService';
+import { ofActiveProfile } from './recordProfile';
 
 const WEEK_SNAPSHOT_KEY = 'heatmap_week_snapshot_v1';
 
@@ -20,8 +21,8 @@ interface WhatGotBetter {
 
 export async function loadWhatGotBetter(now: Date = new Date()): Promise<WhatGotBetter> {
   const [evidence, slips, snap] = await Promise.all([
-    db.capabilityEvidence.toArray().catch(() => []),
-    db.misconceptionTags.toArray().catch(() => []),
+    db.capabilityEvidence.toArray().then(ofActiveProfile).catch(() => []),
+    db.misconceptionTags.toArray().then(ofActiveProfile).catch(() => []),
     db.meta.get(WEEK_SNAPSHOT_KEY).catch(() => undefined),
   ]);
   const tiles = heatMap(evidence, slips);

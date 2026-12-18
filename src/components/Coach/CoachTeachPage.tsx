@@ -381,6 +381,7 @@ import { usePieceSound } from '../../hooks/usePieceSound';
 import { actionForCommand, actuate } from '../../services/coachActuator';
 import { readSpokenSquares } from '../../services/spokenSquares';
 import { isCounterRepertoireQuestion, isCandidateMoveQuestion, isLastGameMistakeQuestion, isBestMoveQuestion, isWhyBestMoveQuestion, isTacticsQuestion, isOpponentMoveQuestion, isNameOpeningQuestion, isTheoryQuestion, isEndgameQuestion, isTeachingMethodQuestion, isPlayerGamesQuestion, isPositionAssessmentQuestion, positionalTopic, looksLikeQuestionNotAnOpeningName, looksLikeConversationalReply, isStopCommand, LETS_PLAY_RE } from '../../coach/questionIntents';
+import { activeRecordProfile } from '../../services/recordProfile';
 
 const STARTING_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
@@ -978,7 +979,7 @@ type LadderGame = { gameId: string | null; kinds: MistakeKind[]; tags: string[] 
 function recordLadderEnd(held: LadderHeld, end: LadderEnd, playedSan: string, gameId: string | null): void {
   const w = ladderOutcome(end);
   const seat = held.ladder.fenBefore.split(' ')[1] === 'b' ? 'black' as const : 'white' as const;
-  const args = ladderEvidenceArgs({ tag: held.ladder.tag, fenBefore: held.ladder.fenBefore, playedSan, studentSeat: seat, outcome: w.outcome, prompted: w.prompted, mistakeKind: held.ladder.kind, sourceGameId: gameId });
+  const args = ladderEvidenceArgs({ profileId: activeRecordProfile(), tag: held.ladder.tag, fenBefore: held.ladder.fenBefore, playedSan, studentSeat: seat, outcome: w.outcome, prompted: w.prompted, mistakeKind: held.ladder.kind, sourceGameId: gameId });
   if (args) void recordLaneEvidence(args);
 }
 
@@ -2424,7 +2425,7 @@ export function CoachTeachPage({ mode }: {
       // An easier shot than the dial asked (the fallback) was played a step down.
       const played = r.easierShot ? { ...card.coachDials, plantDepth: Math.max(1, card.coachDials.plantDepth - 1) as typeof card.coachDials.plantDepth } : card.coachDials;
       const { easierShot: _easier, ...row } = r;
-      const written = writeMissionResult({ gameId: learnMemRef.current.gameId, missionId: card.id, level: card.level, phase: card.phase, color: playerColorRef.current, ...row, harder: dialLevel(MISSIONS[card.id], played), at: Date.now() });
+      const written = writeMissionResult({ profileId: activeRecordProfile(), gameId: learnMemRef.current.gameId, missionId: card.id, level: card.level, phase: card.phase, color: playerColorRef.current, ...row, harder: dialLevel(MISSIONS[card.id], played), at: Date.now() });
       // An active game may turn one of the card's dials (never a watcher's).
       if (!r.watcher) void written.then(() => stepDialsAfterGame(MISSIONS[card.id]));
       // The mission has resolved: a skill proven while it ran shows now, a

@@ -47,6 +47,7 @@ import { lookupPositionEvals } from './positionEvalCache';
 import type { GameRecord, MisconceptionTagRecord, MistakePuzzle, MoveAnnotation, UserProfile } from '../types';
 import { oneAtATime, type KeyedQueue } from '../utils/oneAtATime';
 import { NO_PREV_CAPTURE, afterCapture, type PrevCaptureContext } from './captureRun';
+import { MAIN_PROFILE_ID } from './recordProfile';
 
 export interface BlunderForAnalysis {
   /** Position BEFORE the move (FEN). */
@@ -232,6 +233,7 @@ export async function autoAnalyzeBlunders(
     for (const [plyIndex, ply] of opts.capabilityPlies.entries()) {
       if (plyIndex > 0 || blunders.length > 0) await opts.betweenRows?.();
       capabilitiesHeld += await recordCapabilityEvidence({
+        profileId: MAIN_PROFILE_ID,
         ...plyScoringArgs(ply, opts.playerColor),
         studentSeat: opts.playerColor,
         origin: 'review',
@@ -842,6 +844,7 @@ async function recordThreatHalf(game: GameRecord, playerColor: 'white' | 'black'
     if (answers.length > 0) {
       await db.capabilityEvidence.bulkAdd(answers.map((a, i) => ({
         id: `threat-${game.id}-${a.ply}-${i}`,
+        profileId: MAIN_PROFILE_ID,
         tag: a.tag,
         outcome: a.outcome,
         fen: a.fen,

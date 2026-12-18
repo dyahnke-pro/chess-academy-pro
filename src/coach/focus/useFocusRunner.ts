@@ -28,6 +28,7 @@ import type { FocusId } from './focusCard';
 import { RUNG_TIERS, type TacticsRung } from './focusRung';
 import type { MotifLevel } from '../../data/tacticMotifs';
 import { loadFocusSetupInput, recordDecidingMiss, recordFocusAnswer, writeLearnFocusResult } from '../../services/learnFocusRecord';
+import { activeRecordProfile } from '../../services/recordProfile';
 
 export interface FocusRunnerHands {
   say: (text: string, line: SayLine) => void;
@@ -129,6 +130,7 @@ export function useFocusRunner(hands: FocusRunnerHands): FocusRunner {
 
   const writeResult = useCallback((result: FocusResult) => {
     void writeLearnFocusResult({
+      profileId: activeRecordProfile(),
       gameId: handsRef.current.gameId() ?? `learn-${Date.now()}`, focus: result.focus, rung: result.rung,
       tally: result.tally, atRung: result.atRung, presented: result.presented, tempoRun: result.tempo.longest, carry: result.carry, phases: result.phases, at: Date.now(),
     });

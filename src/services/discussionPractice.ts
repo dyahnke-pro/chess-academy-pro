@@ -34,6 +34,7 @@ import type { MisconceptionSource, MisconceptionTagRecord } from '../types';
 import { markEvidenceHinted, markEvidenceTakenBack, recordCapabilityEvidence, type CapabilityEvidenceRecord } from './capabilityEvidence';
 import { positionPosed, planPosed } from './moveInsight';
 import { withArticle } from '../utils/andList';
+import { profileForWrite } from './recordProfile';
 
 /** Decide whether a played move warrants the "why?" prompt. Thin
  *  re-export so callers import one module. */
@@ -337,6 +338,7 @@ export async function captureMisconception(
   // which is why Thinking Errors sat empty after bulk import. We're not removing
   // the LLM call; we're keeping the result we already paid for.)
   const slip = {
+    profileId: profileForWrite(args.context.sourceGameId),
     tag: classification.tag,
     fundamentalId: classification.fundamentalId,
     customLabel: classification.customLabel,
@@ -535,6 +537,7 @@ export async function recordMoveEvidence(args: {
   const plan = everyMoveLines && playedUci ? planPosed(args.fenBefore, playedUci, args.cpLoss, everyMoveLines) : [];
   return recordCapabilityEvidence({
     ...rest,
+    profileId: profileForWrite(rest.sourceGameId),
     takenBack: rest.takenBack || ownTakenBack(rest.sourceGameId, rest.fenBefore, rest.playedSan),
     ownTakeback: ownTakenBack(rest.sourceGameId, rest.fenBefore, rest.playedSan),
     ...(bestSan ? { bestSan } : {}),

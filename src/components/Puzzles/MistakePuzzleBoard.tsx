@@ -45,6 +45,7 @@ import { useThinkingLesson, type StepKit } from '../../hooks/useThinkingLesson';
 import { ThinkingLessonBoard } from '../Coach/ThinkingLessonBoard';
 import { shownSolution } from '../../services/proof';
 import { spotForPuzzle } from '../../services/spotCue';
+import { activeRecordProfile } from '../../services/recordProfile';
 
 type PuzzleState = 'loading' | 'replay' | 'playing' | 'correct' | 'incorrect' | 'freeplay';
 
@@ -856,7 +857,7 @@ export function MistakePuzzleBoard({ puzzle, onResolved, onComplete, skipReplayC
         // [show me] first -> prompted -> grey; found-after-told is not evidence.
         // This is the ONE door every drill surface shares (five consumers), so
         // capability parity holds by construction.
-        void recordCapabilityEvidence({
+        void recordCapabilityEvidence({ profileId: activeRecordProfile(),
           fenBefore: puzzle.fen,
           playedSan: puzzle.bestMoveSan,
           moverColor: puzzle.playerColor,
