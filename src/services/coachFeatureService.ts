@@ -85,7 +85,7 @@ import { voiceFacts } from './coachApi';
 // `voiceFacts` — no coachService.ask / free-LLM prose, no per-move segment
 // LLM call (those are deterministic via `buildReviewSegments`).
 import { logAppAudit } from './appAuditor';
-import { errorWhyFor, recordSecondReads } from './inaccuracyCall';
+import { errorWhy, errorWhyFor, recordSecondReads } from './inaccuracyCall';
 import { attachCalcLines } from './mistakePuzzleService';
 import { betterMoveReason, priorMoveLeadingTo } from './inaccuracyCall';
 import { toOtherSeat } from '../utils/seatPronouns';
@@ -96,7 +96,8 @@ import { renderPvEvidence, renderFundamentalsRecap, isMethodSentence } from './p
 import { fundamentalReply, sameReplyAsGrade } from './mistakeTurnLine';
 import { resolveCoachNarration } from '../utils/coachNarration';
 import { theoryBookAt } from './openingSlip';
-import { KIND_HABIT, MISTAKE_KIND_LINE, mistakeKind } from './mistakeLadder';
+import { KIND_HABIT, MISTAKE_KIND_LINE, correctionComputedCause, mistakeKind } from './mistakeLadder';
+import { NEW_GAME_MEMORY, composeMistakeLesson } from './mistakeLesson';
 import { processPraise } from './processPraise';
 import type { PriorMove } from './inaccuracyCall';
 import { bookDepartureWhy, correctionWhy, decisionWhy, reviewCorrectionText, reviewDecisionText, whyUnitClaims } from './whyUnit';
@@ -1697,11 +1698,22 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
   }
   if (fault) {
     const bestUci = m.bestMove ?? null;
-    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci: bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [], namedSquares: [], computedCause: null });
+    const bestLineUci = bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [];
+    // THE SAME CAUSE LEARN SAYS: the error computer's proven cause, built by
+    // the ladder's one builder (`correctionComputedCause`), so one move has one
+    // why on every surface — never the line's softer difference here and the
+    // positional reader's cause in Learn.
+    let moverColor: 'white' | 'black' = 'white';
+    try { moverColor = new Chess(fenBefore).turn() === 'w' ? 'white' : 'black'; } catch { /* white */ }
+    const ew = errorWhy({ secondReads: recordSecondReads(m.pv), costCp: m.costCp ?? null, fenBefore, playedSan: m.san, moverColor, bestSan, bestLineUci, replyLineUci: m.pv?.afterPlayed ?? [], missedMate: null, allowedMate: null, bestMate: null, quality: c === 'miss' ? 'mistake' : c, priorMove: prior, namesBetterMove: false });
+    // …and the lesson's recipe where the error computer has no words (the
+    // positional reader's cause, e.g. a colour conceded), as Learn reads it.
+    const lesson = composeMistakeLesson({ ew, fenBefore, playedSan: m.san, replyLineUci: m.pv?.afterPlayed ?? [], bestSan, bestLineUci, seat: 'you', costCp: m.costCp ?? null, surface: 'review', holdOf: () => undefined, log: false, ply: rot, memory: NEW_GAME_MEMORY });
+    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci, namedSquares: [], computedCause: correctionComputedCause(ew, { fenBefore, bestLineUci, costCp: m.costCp ?? null }, lesson.slots.lesson ?? null) });
     if (!r.unit) return { text: null, claims: [], state: r.missing };
     // THE MISTAKE KIND, with its fix (COACH-PERSONA §4): one fixed line after
     // the why; its habit closes the move (said last, `habitTail`).
-    const kind = mistakeKind({ fenBefore, playedSan: m.san, bestSan, bestLineUci: bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [], replyLineUci: m.pv?.afterPlayed ?? [], candidateUci: (m.weighed?.reads ?? []).map((x) => x.moves[0]).filter(Boolean), costCp: m.costCp ?? null, causeKind: r.unit.cause.direction === 'loss' ? (r.unit.cause.kind === 'mate' ? 'allowed-mate' : 'allowed-capture') : 'missed-win' });
+    const kind = mistakeKind({ fenBefore, playedSan: m.san, bestSan, bestLineUci: bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [], replyLineUci: m.pv?.afterPlayed ?? [], candidateUci: (m.weighed?.reads ?? []).map((x) => x.moves[0]).filter(Boolean), costCp: m.costCp ?? null, causeKind: ew.cause.kind });
     const habit = KIND_HABIT[kind];
     return { text: `${reviewCorrectionText(r, c)} ${MISTAKE_KIND_LINE[kind]}`, claims: whyUnitClaims(r.unit, fenBefore), state: 'built', ...(habit ? { habit } : {}) };
   }

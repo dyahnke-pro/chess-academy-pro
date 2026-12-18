@@ -25,7 +25,7 @@ import type { MistakeLesson } from './mistakeLesson';
 import { threatsFor, threatsOn, } from './processPraise';
 import { legalSeeGain } from './positionReadingService';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
-import { correctionWhy, lineOutcome, type WhyResult } from './whyUnit';
+import { betterJobOfCause, correctionWhy, kingCauseOf, lineOutcome, type WhyResult } from './whyUnit';
 import { CAUSE_CONCEPT, conceptOfTactic } from './conceptNames';
 import type { HeatState } from './holdRate';
 import { classifyMisconceptionNow } from './misconceptionClassifier';
@@ -118,6 +118,8 @@ function cap(s: string): string { return s && !/^[a-h][1-8x]/.test(s) ? s.charAt
 /** Learn names the student's move "your move", never "it" at a sentence start. */
 function yourMove(s: string): string { return s.replace(/^It\b/, 'Your move'); }
 
+/** Causes about the king: a flight square may be the better move's job. */
+const KING_CAUSES = new Set(['allowed-mate', 'missed-mate', 'king-hunt', 'answered-by-check']);
 const OWN_CHANCE = new Set(['missed-win', 'missed-mate', 'compensation-lost', 'technique-broken', 'passer-handed', 'stalemate']);
 const ALLOWED = new Set(['allowed-mate', 'allowed-tactic', 'allowed-capture', 'allowed-threat', 'left-hanging', 'abandoned-defender',
   'abandoned-fork-square', 'walks-into-fork', 'answered-by-check', 'ignored-threat', 'king-hunt', 'took-guarded', 'eyed-guarded']);
@@ -150,11 +152,21 @@ export function mistakeKind(i: {
   const forcing = !!played && (!!played.captured || /[+#]/.test(played.san));
   const lossPly = played ? firstStudentLossPly(i.fenBefore, i.playedSan, i.replyLineUci, mover) : Infinity;
   const refutedLate = forcing && Number.isFinite(lossPly) && lossPly >= 2;
+  // THE COUNT INCLUDES THE MOVE ITSELF: a capture's own gain is part of the
+  // trade (Bxf6 …Bxf6 is a bishop for a knight, not a bishop lost).
+  const withMove = played && afterFen ? [uciOf(played), ...i.replyLineUci] : null;
   // PUNISHED AT ONCE: their first reply takes, and the settled count says the
   // material stays lost (a recaptured trade is not a loss).
-  const settled = afterFen && lossPly === 0 ? lineOutcome(afterFen, i.replyLineUci, mover) : null;
+  const settled = withMove && lossPly === 0 ? lineOutcome(i.fenBefore, withMove, mover) : null;
   const lostAtOnce = !!settled && settled.legal && settled.settled && settled.net <= -1;
-  if (lostAtOnce || (ALLOWED.has(i.causeKind) && !refutedLate)) return 'didnt-check';
+  // AN ALLOWED CAUSE IS A CHECK SKIPPED only when what it allowed costs: the
+  // move and the reply line, read to the settled board (or to the end of the
+  // line the surface has), lose material or are mated. A positional slip (a
+  // guard given up, ~70cp, nothing lost) is not hope chess — it falls through
+  // to the kinds below.
+  const reply = withMove ? lineOutcome(i.fenBefore, withMove, mover) : null;
+  const replyCosts = !!reply && reply.legal && (reply.net <= -1 || reply.events.some((e) => e.kind === 'mate' && e.color !== mover));
+  if (lostAtOnce || (ALLOWED.has(i.causeKind) && replyCosts && !refutedLate)) return 'didnt-check';
   if (played && best) {
     // WRONG SQUARE: the same piece, the same job's road, a different landing.
     if (played.from === best.from && played.to !== best.to && played.piece !== 'p' && !played.captured && !best.captured) return 'wrong-order';
@@ -317,11 +329,33 @@ export function betterMoveFallback(direction: MistakeLadder['direction'], fenBef
   if (direction === 'own-chance') return 'There was a move that cashed in on what they left.';
   let forcing = false;
   try { const m = new Chess(fenBefore).move(bestSan); forcing = !!m && (!!m.captured || /[+#]/.test(m.san)); } catch { /* quiet by default */ }
-  return forcing ? 'There was a move that met it and kept everything you had.' : 'There was a calm move that met it and kept everything you had.';
+  // "Met" only when there was a threat to meet (the board's own threat against
+  // the mover, `threatsOn`), and never an orphan "it". Its piece is not named:
+  // rung 3's cue may be about a piece of that name (it adds, never repeats).
+  const t = threatsOn(fenBefore)[0];
+  const met = t ? (t.mate ? ' that met their mate threat' : ' that met their threat') : '';
+  return `There was a ${forcing ? '' : 'calm '}move${met} and kept everything you had.`;
 }
+
+/** A JOB THE BOARD DOES NOT SHOW is not said: a flight square ("luft") is the
+ *  better move's job only when the cause is about the king (`kingCauseOf`, the
+ *  rule the why unit's contrast follows). */
+const FLIGHT_CLAIM = /\bluft\b|flight square/i;
 
 /** THE LADDER, all its rungs, for the student's mistake. Null when the lesson
  *  said nothing (no cause, below the floor) — there is nothing to climb. */
+/** THE CAUSE ANOTHER COMPUTER PROVED for a correction, as the why unit takes
+ *  it: the error computer's sentence (or the chance slipped), else the lesson's
+ *  recipe; priced at the move's cost, named by CAUSE_CONCEPT. ONE builder, so
+ *  Learn's ladder and Review's correction carry the same cause (one unit, one
+ *  cause on every surface). Null when no computer proved one. */
+export function correctionComputedCause(ew: ErrorWhy, a: Pick<ErrorArgs, 'fenBefore' | 'bestLineUci' | 'costCp'>, lessonText: string | null): Parameters<typeof correctionWhy>[0]['computedCause'] {
+  const fallback1 = errorWhySentence(ew, 'past') ?? chanceSlipped(a.fenBefore, a.bestLineUci ?? []);
+  const text = fallback1 ? yourMove(fallback1) : lessonText;
+  if (!text) return null;
+  return { text, stakesCp: a.costCp ?? 0, concept: CAUSE_CONCEPT[ew.cause.kind] ?? conceptOfTactic(ew.cause.motif), line: ew.allowedReasonLine ?? ew.missedReasonLine ?? ew.line ?? null };
+}
+
 export function mistakeLadder(i: LadderInput): MistakeLadder | null {
   const a = i.errorArgs;
   const fallback1 = errorWhySentence(i.ew, 'past') ?? chanceSlipped(a.fenBefore, a.bestLineUci ?? []);
@@ -358,7 +392,7 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
   const why = correctionWhy({ fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, replyLineUci: a.replyLineUci ?? [], bestLineUci: a.bestLineUci ?? [], namedSquares: rungs.find((r) => r.rung === 0)?.squares ?? [],
     // The cause the positional reader or the error computer proved, priced at
     // the move's cost (CAUSE_CONCEPT names it, or the line's own difference).
-    computedCause: fallback1 || i.lesson.slots.lesson ? { text: fallback1 ? yourMove(fallback1) : i.lesson.slots.lesson!, stakesCp: a.costCp ?? 0, concept: CAUSE_CONCEPT[causeKind] ?? conceptOfTactic(i.ew.cause.motif), line: i.ew.allowedReasonLine ?? i.ew.missedReasonLine ?? i.ew.line ?? null } : null });
+    computedCause: correctionComputedCause(i.ew, a, i.lesson.slots.lesson ?? null) });
   const whyOk = why.unit && !namesAnswer(why.text, a.bestSan, a.fenBefore) ? why : null;
   if (whyOk && whyOk.unit) {
     const u = whyOk.unit;
@@ -376,12 +410,21 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
   // better move's job (a flight square, taking the attacker), the Hint has
   // nothing new to add here and goes on to where to look.
   const jobSaid = !!(whyOk?.contrast?.betterJob && rungs.some((r) => r.rung === 1 && r.text === whyOk.text));
+  // The jobs the board can stand behind: a flight square only when the cause
+  // is about the king; the line's own difference turned into the better move's
+  // job ("it would keep both your bishops") where it is a job, not the loss
+  // turned round.
+  const worseLine = (() => { try { const m = new Chess(a.fenBefore).move(a.playedSan); return m ? [`${m.from}${m.to}${m.promotion ?? ''}`, ...(a.replyLineUci ?? [])] : []; } catch { return []; } })();
+  const boardWhy = correctionWhy({ fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, replyLineUci: a.replyLineUci ?? [], bestLineUci: a.bestLineUci ?? [], namedSquares: [], computedCause: null });
+  const kingCause = KING_CAUSES.has(causeKind) || (!!boardWhy.unit && kingCauseOf(a.fenBefore, worseLine, boardWhy.unit.cause));
+  const jobOk = (x: string): boolean => !namesAnswer(x, a.bestSan, a.fenBefore) && !bareDestination(x) && (kingCause || !FLIGHT_CLAIM.test(x));
+  const boardJob = boardWhy.unit ? betterJobOfCause(boardWhy.unit.cause) : null;
   if (!jobSaid) {
     const job = i.lesson.slots.better;
     const named = errorWhy({ ...a, namesBetterMove: true });
     const reason = named.reason ? `There was a better move here: ${named.reason.replace(/^it\b/, 'it').replace(/\.?$/, '.')}` : null;
     // A JOB WITH ITS WHY ("it would head on to b2" is a destination, not a why).
-    const pick = [job, reason, i.ew.positional].find((x): x is string => !!x && !namesAnswer(x, a.bestSan, a.fenBefore) && !bareDestination(x));
+    const pick = [job, reason, i.ew.positional, boardJob ? `There was a better move here: it would ${boardJob}.` : null].find((x): x is string => !!x && jobOk(x));
     // Never a number as the reason (COACH-VOICE.md, the why).
     // Rung 1's contrast says what the better move does only where the board
     // shows a mechanism (`whyUnit.contrastMechanism`); rung 2 is its job from
@@ -399,7 +442,12 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
   // 5 — THE ANSWER AND ITS LINE (only on Show me, or a second miss).
   {
     const named = errorWhy({ ...a, namesBetterMove: true });
-    const text = named.better ?? `${a.bestSan} was the move.`;
+    // The answer with its job — never a bare destination ("it would head on
+    // to b2") nor a job the board does not show; else the board's own job.
+    const [head, ...tail] = (named.better ?? '').split(' — ');
+    const why = tail.join(' — ').replace(/\.$/, '');
+    const said = why && jobOk(why) ? why : boardJob ? `it would ${boardJob}` : null;
+    const text = named.better ? (said ? `${head.replace(/\.$/, '')} — ${said}.` : `${head.replace(/\.$/, '')}.`) : `${a.bestSan} was the move${said ? ` — ${said}` : ''}.`;
     const line = a.bestLineUci && a.bestLineUci.length > 0 ? { fen: a.fenBefore, uci: [...a.bestLineUci] } : undefined;
     rungs.push({ rung: 5, text: cap(text), board: { fen: a.fenBefore, relation: 'line' }, squares: [], ...(line ? { line } : {}) });
   }

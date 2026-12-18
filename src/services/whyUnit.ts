@@ -49,6 +49,10 @@ export interface WhyCause {
   /** A material loss whose piece is traded off on the better line too: the
    *  better move keeps the count level, not the piece. */
   tradedOnBetter: boolean;
+  /** A `computed` cause: the proving computer's own sentence (past tense,
+   *  "Your move …" or a fact about the board), so every surface says the SAME
+   *  cause. Null for a cause the line shows (it is worded from its fields). */
+  words: string | null;
 }
 export interface WhyContrast { san: string; role: 'better' | 'played' | 'human' }
 export interface WhyProof { fen: string; uci: string[]; sans: string[]; trust: LineTrustWhy }
@@ -70,9 +74,9 @@ export interface ContrastSaid {
   text: string; betterJob: boolean;
   /** What the mechanism is, so another surface can word it in its own tense
    *  and name the better move (Review): a flight square, the attacker taken,
-   *  the played piece the only guard, the piece put on the square it is hit on. */
-  kind: 'flight' | 'takes-attacker' | 'only-guard' | 'into-attack';
-  /** The piece the mechanism is about (the attacker taken, the guard, the piece put en prise). */
+   *  the played piece the only guard. */
+  kind: 'flight' | 'takes-attacker' | 'only-guard';
+  /** The piece the mechanism is about (the attacker taken, the guard). */
   piece: PieceSymbol | null;
 }
 export type WhyResult =
@@ -235,10 +239,10 @@ function differences(fen: string, worse: readonly string[], better: readonly str
   const has = (o: Outcome, kind: WhyCauseKind, color: Color): Event | undefined => o.events.find((e) => e.kind === kind && e.color === color && inside(e));
   // Mate against the student on the worse line, not the better.
   const mA = has(a, 'mate', them);
-  if (mA && !has(b, 'mate', them)) out.push({ cause: { kind: 'mate', direction: 'loss', piece: null, by: mA.by, square: mA.square, stakesCp: 100_000, pair: null, capture: mA.capture, tradedOnBetter: false }, line: worse, lineFen: fen, ply: mA.ply, concept: 'motif:mate' });
+  if (mA && !has(b, 'mate', them)) out.push({ cause: { kind: 'mate', direction: 'loss', piece: null, by: mA.by, square: mA.square, stakesCp: 100_000, pair: null, capture: mA.capture, tradedOnBetter: false, words: null }, line: worse, lineFen: fen, ply: mA.ply, concept: 'motif:mate' });
   // Mate for the student on the better line, not the worse.
   const mB = has(b, 'mate', student);
-  if (mB && !has(a, 'mate', student)) out.push({ cause: { kind: 'mate', direction: 'gain', piece: null, by: mB.by, square: mB.square, stakesCp: 100_000, pair: null, capture: mB.capture, tradedOnBetter: false }, line: better, lineFen: fen, ply: mB.ply, concept: 'motif:mate' });
+  if (mB && !has(a, 'mate', student)) out.push({ cause: { kind: 'mate', direction: 'gain', piece: null, by: mB.by, square: mB.square, stakesCp: 100_000, pair: null, capture: mB.capture, tradedOnBetter: false, words: null }, line: better, lineFen: fen, ply: mB.ply, concept: 'motif:mate' });
   // Material: what the settled count says (a pawn is enough — the most common
   // reason a coach gives). Only when both lines were read to a settled board.
   const diff = b.net - a.net;
@@ -261,21 +265,21 @@ function differences(fen: string, worse: readonly string[], better: readonly str
     if (e && e.piece) {
       const exchange = direction === 'loss' && e.piece === 'r' && wonA.some((w) => w.piece === 'n' || w.piece === 'b');
       const concept: ConceptId = exchange ? 'board:losing-exchange' : pieceConcept(fen, direction === 'loss' ? worse : better, e, direction);
-      out.push({ cause: { kind: 'material', direction, piece: e.piece, by: e.by, square: e.square, stakesCp: diff * 100, pair: null, capture: true, tradedOnBetter: direction === 'loss' && !onlyA.includes(e) }, line: direction === 'loss' ? worse : better, lineFen: fen, ply: settleFrom(fen, direction === 'loss' ? worse : better, e.ply, (direction === 'loss' ? h.endA : h.endB) ?? h.plies), concept });
+      out.push({ cause: { kind: 'material', direction, piece: e.piece, by: e.by, square: e.square, stakesCp: diff * 100, pair: null, capture: true, tradedOnBetter: direction === 'loss' && !onlyA.includes(e), words: null }, line: direction === 'loss' ? worse : better, lineFen: fen, ply: settleFrom(fen, direction === 'loss' ? worse : better, e.ply, (direction === 'loss' ? h.endA : h.endB) ?? h.plies), concept });
     }
   }
   // The king loses castling to a check on the worse line only.
   const kA = has(a, 'king', them);
-  if (kA && !has(b, 'king', them)) out.push({ cause: { kind: 'king', direction: 'loss', piece: 'k', by: kA.by, square: kA.square, stakesCp: 150, pair: null, capture: kA.capture, tradedOnBetter: false }, line: worse, lineFen: fen, ply: kA.ply, concept: 'board:king-safety' });
+  if (kA && !has(b, 'king', them)) out.push({ cause: { kind: 'king', direction: 'loss', piece: 'k', by: kA.by, square: kA.square, stakesCp: 150, pair: null, capture: kA.capture, tradedOnBetter: false, words: null }, line: worse, lineFen: fen, ply: kA.ply, concept: 'board:king-safety' });
   // The bishop pair, read on the settled boards. Its proof runs to the ply
   // where the student's bishop leaves the board (fix 5).
   if (settled) {
     const bishopTaken = a.events.filter((e) => e.kind === 'material' && e.color === them && e.piece === 'b' && inside(e)).at(-1);
     const pairPly = bishopTaken ? settleFrom(fen, worse, bishopTaken.ply, h.endA ?? h.plies) : null;
     if (pairPly !== null && a.bishops[them] >= 2 && a.bishops[student] < 2 && !(b.bishops[them] >= 2 && b.bishops[student] < 2)) {
-      out.push({ cause: { kind: 'bishop-pair', direction: 'loss', piece: 'b', by: null, square: null, stakesCp: 50, pair: 'theirs', capture: false, tradedOnBetter: false }, line: worse, lineFen: fen, ply: pairPly, concept: 'board:bishop-pair' });
+      out.push({ cause: { kind: 'bishop-pair', direction: 'loss', piece: 'b', by: null, square: null, stakesCp: 50, pair: 'theirs', capture: false, tradedOnBetter: false, words: null }, line: worse, lineFen: fen, ply: pairPly, concept: 'board:bishop-pair' });
     } else if (pairPly !== null && b.bishops[student] >= 2 && a.bishops[student] < 2) {
-      out.push({ cause: { kind: 'bishop-pair', direction: 'loss', piece: 'b', by: null, square: null, stakesCp: 50, pair: 'yours', capture: false, tradedOnBetter: false }, line: worse, lineFen: fen, ply: pairPly, concept: 'board:bishop-pair' });
+      out.push({ cause: { kind: 'bishop-pair', direction: 'loss', piece: 'b', by: null, square: null, stakesCp: 50, pair: 'yours', capture: false, tradedOnBetter: false, words: null }, line: worse, lineFen: fen, ply: pairPly, concept: 'board:bishop-pair' });
     }
   }
   return out.sort((x, y) => y.cause.stakesCp - x.cause.stakesCp);
@@ -385,7 +389,7 @@ export function correctionWhy(i: {
     const c = new Chess(i.fenBefore);
     for (const u of uci) { const m = play(c, u); if (!m) break; sans.push(m.san); }
     if (sans.length !== uci.length) return { unit: null, missing: 'no-proof' };
-    const cause: WhyCause = { kind: 'computed', direction: 'loss', piece: null, by: null, square: null, stakesCp: cc.stakesCp, pair: null, capture: false, tradedOnBetter: false };
+    const cause: WhyCause = { kind: 'computed', direction: 'loss', piece: null, by: null, square: null, stakesCp: cc.stakesCp, pair: null, capture: false, tradedOnBetter: false, words: cc.text.trim().replace(/\.$/, '') };
     const unit: WhyUnit = { move: i.playedSan, cause, contrast: { san: i.bestSan, role: 'better' }, proof: { fen: i.fenBefore, uci, sans, trust: 'board-proven' }, concept };
     const contrast = contrastMechanism(i.fenBefore, playedUci, bestUci, cause, worseLine);
     const text = contrast ? `${cc.text.trim().replace(/\.$/, '')}. ${contrast.text}` : `${cc.text.trim().replace(/\.$/, '')}.`;
@@ -422,7 +426,7 @@ export function contrastMechanism(fen: string, playedUci: string, bestUci: strin
   //    and it gives the king a square to step to that it did not have — said
   //    only when the cause is about the king: a mate on the worse line, or a
   //    back-rank check there (fix 1: never beside an unrelated loss).
-  const kingCause = (cause.kind === 'mate' && cause.direction === 'loss') || backRankCheck(fen, worse, student);
+  const kingCause = kingCauseOf(fen, worse, cause);
   if (kingCause && bm.piece === 'p' && k && adjacent(bm.from, k) && flights(best, student) > flights(before, student)) return { text: 'A pawn move would give your king a flight square.', betterJob: true, kind: 'flight', piece: 'p' };
   // 2. IT TAKES THE ATTACKER: the better move captures the piece that does the
   //    damage on the worse line — the same piece, which made no move before it
@@ -439,16 +443,28 @@ export function contrastMechanism(fen: string, playedUci: string, bestUci: strin
     const onlyGuard = guards.length === 1 && guards[0] === pm.from && before.get(sq)?.color === student;
     if (onlyGuard && played.get(sq)?.color === student && played.attackers(sq, student).length === 0) return { text: `Your ${NAME[pm.piece]} was its only guard.`, betterJob: false, kind: 'only-guard', piece: pm.piece };
   }
-  // 4. INTO THE ATTACK: the played move put the lost piece on a square their
-  //    piece hits RIGHT AFTER the move (fix 6: not a piece that arrives later
-  //    in the line), said once: the square is not named again.
-  if (cause.direction === 'loss' && cause.square && pm.to === cause.square && cause.piece === pm.piece && cause.by) {
-    const them: Color = student === 'w' ? 'b' : 'w';
-    const hitBy = played.attackers(pm.to, them).some((s) => played.get(s)?.type === cause.by);
-    if (hitBy) return { text: `You put your ${NAME[pm.piece]} on a square their ${NAME[cause.by]} hits.`, betterJob: false, kind: 'into-attack', piece: pm.piece };
-  }
+  // (No "you put your piece on a square their piece hits": the cause already
+  // names the piece taken, by what, and where — said again it adds nothing.)
   return null;
 }
+/** IS THE CAUSE ABOUT THE KING? A mate against the student on the worse
+ *  line, the king losing castling, or a back-rank check there — the one test
+ *  for saying a flight square is the better move's job (fix 1). */
+export function kingCauseOf(fen: string, worse: readonly string[], cause: WhyCause): boolean {
+  let student: Color;
+  try { student = new Chess(fen).turn(); } catch { return false; }
+  return (cause.kind === 'mate' && cause.direction === 'loss') || cause.kind === 'king' || backRankCheck(fen, worse, student);
+}
+
+/** THE BETTER MOVE'S JOB from a cause the line shows, where it is a job and
+ *  not the loss turned round ("keep both your bishops", "keep your king able
+ *  to castle"). Null for material and computed causes (their inverse — "keep
+ *  your rook safe" — adds nothing to the cause). Present tense, no subject. */
+export function betterJobOfCause(c: WhyCause): string | null {
+  if (c.kind === 'bishop-pair' || c.kind === 'king' || (c.kind === 'mate' && c.direction === 'loss')) return keptWords(c).replace(/^kept/, 'keep');
+  return null;
+}
+
 /** A check by them along the student's back rank, on the worse line, while
  *  the student's king stands on it. */
 function backRankCheck(fen: string, worse: readonly string[], student: Color): boolean {
@@ -553,9 +569,12 @@ function reviewContrast(best: string, c: ContrastSaid | null): string {
  *  their knight take your queen on d5. Qa5 was the better move." */
 export function reviewCorrectionText(r: { unit: WhyUnit; contrast: ContrastSaid | null }, grade: ReviewGrade): string {
   const u = r.unit;
-  // Review builds its unit off the board alone (no computed cause is handed
-  // in), so its cause is always one the line shows.
-  const cause = withConcept(`It ${causeWords(u.cause, 'past')}`, u.concept);
+  // A cause another computer proved is said in its own words — the same
+  // cause Learn says (one unit, one cause on every surface); a cause the line
+  // shows is worded from its fields.
+  const cause = u.cause.kind === 'computed' && u.cause.words
+    ? `${u.cause.words.replace(/^Your move\b/, 'It')}.`
+    : withConcept(`It ${causeWords(u.cause, 'past')}`, u.concept);
   return `Your ${u.move} was ${GRADE_WORDS[grade]}. ${cause} ${reviewContrast(u.contrast.san, r.contrast)}`;
 }
 
@@ -679,7 +698,7 @@ export function bookDepartureWhy(i: {
   // A course's own line (the Openings tab's lesson) is "this lesson's line",
   // never "the book" (`openingSlip.BookSource`).
   const course = b.source === 'course';
-  const ofLesson = i.lesson && !course ? ', the line from your lesson' : '';
+  const ofLesson = i.lesson && !course ? (i.namesMoves ? ', the line from your lesson' : ' from your lesson') : '';
   const theBook = course
     ? (i.namesMoves ? `${bookSan} is this lesson's move` : "This lesson's move")
     : i.namesMoves ? `${bookSan} was the book move${ofLesson}` : `The book move${ofLesson}`;
@@ -687,13 +706,22 @@ export function bookDepartureWhy(i: {
     const lead = course
       ? `${i.namesMoves ? i.playedSan : 'Your move'} is playable, but it leaves this lesson's line.`
       : `${i.namesMoves ? i.playedSan : 'Your move'} leaves the book, and it is playable.`;
-    return { kind: 'playable', bookSan, unit: null, text: `${lead} ${theBook}${job ? `: it ${job}` : ''}.` };
+    return { kind: 'playable', bookSan, unit: null, text: `${lead} ${job ? bookJob(theBook, job, i.namesMoves) : `${theBook}.`}` };
   }
   const r = correctionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, bestSan: bookSan, replyLineUci: i.replyLineUci, bestLineUci: i.bookLineUci[0] === bookUci ? i.bookLineUci : [bookUci], namedSquares: [], computedCause: null });
   if (!r.unit) return null;
   const cause = withConcept(`${i.namesMoves ? `Your ${i.playedSan}` : 'Your move'} ${causeWords(r.unit.cause, 'past')}`, r.unit.concept);
-  const contrast = job ? `${theBook}: it ${job}.` : r.contrast ? (i.namesMoves ? reviewContrast(bookSan, r.contrast) : r.contrast.text) : `${theBook}.`;
+  // Where the surface names the move, "Qa5 was the book move: it takes …";
+  // where it does not, the book move is the subject ("The book move from your
+  // lesson takes …") — never a fragment.
+  const contrast = job ? bookJob(theBook, job, i.namesMoves) : r.contrast ? (i.namesMoves ? reviewContrast(bookSan, r.contrast) : r.contrast.text) : `${theBook}.`;
   return { kind: 'worse', bookSan, unit: { ...r.unit, contrast: { san: bookSan, role: 'better' } }, text: `${course ? "You left this lesson's line here, and it costs you." : 'You left the book here, and it costs you.'} ${cause} ${contrast}` };
+}
+
+/** The book move's job as a sentence: named ("Qa5 was the book move: it
+ *  takes …"), or as its subject ("The book move takes …"). */
+function bookJob(theBook: string, job: string, namesMoves: boolean): string {
+  return namesMoves ? `${theBook}: it ${job}.` : `${theBook} ${job}.`;
 }
 
 /** A square whose piece, taken on the line, stood with no guard on the board

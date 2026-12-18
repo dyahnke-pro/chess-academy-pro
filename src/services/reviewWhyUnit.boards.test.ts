@@ -68,7 +68,10 @@ describe('Review opens each correction with the why unit, naming the better move
       const best = seg.bestMoveSan!;
       expect(seg.whyUnit).toBe('built');
       // The unit leads: the move, its grade, one cause, the better move named.
-      expect(n.startsWith(`Your ${b.san} was ${b.cls === 'mistake' ? 'a mistake' : 'a blunder'}. It `)).toBe(true);
+      // (A cause another computer proved is said in its own words, as Learn
+      // says it: "Your last dark-squared bishop held d4.")
+      const lead = `Your ${b.san} was ${b.cls === 'mistake' ? 'a mistake' : 'a blunder'}. `;
+      expect(n.startsWith(`${lead}It `) || n.startsWith(`${lead}Your `)).toBe(true);
       // A contrast that is the played move's own mechanism ("You put your rook on a
       // square their knight hits.") comes before the better move is named.
       const unit = n.split(/(?<=\.)\s+/).slice(0, 4).join(' ');
@@ -106,7 +109,7 @@ describe('Review opens each decision with the why unit, when the board refutes t
   it('…d5: the quiet move a 1200 weighs lets Bxf7+ and the king loses castling', () => {
     const seg = review(DECISIONS[1]);
     expect(seg.whyUnit).toBe('built');
-    expect(seg.narration).toMatch(/^[^.]*candidates[^.]*\. Your d5 kept your king able to castle: king safety\. \S+ would have let their bishop take on f7 with check, and your king loses castling\./);
+    expect(seg.narration).toMatch(/^[^.]*candidates[^.]*\. Your d5 kept your king able to castle\. \S+ would have let their bishop take on f7 with check, and your king loses castling\./);
   });
   it('O-O: no tempting move is refuted — the reason is recorded and the deep dive is said as before', () => {
     const seg = review(DECISIONS[2]);
@@ -162,5 +165,19 @@ describe('the book in the why', { timeout: 30_000 }, () => {
     const learn = bookDepartureWhy({ fenBefore: fen, playedSan: 'Bg4', book: theoryBookAt(SCANDI), worse: true, replyLineUci: ['c3d5', 'b8a6', 'f2f3'], bookLineUci: ['d5a5', 'd2d4', 'g8f6'], namesMoves: false, lesson: true })!;
     if (process.env.WHY_PRINT) appendFileSync('audit-reports/persona-why-print.txt', `## BOOK WHY with a lesson — …Bg4 (Learn wording)\n${learn.text}\n\n`);
     expect(learn.text).not.toMatch(/Qa5/);
+    // A sentence, never a fragment: the book move is the subject (comb 17.7).
+    expect(learn.text).toMatch(/The book move from your lesson takes /);
+    expect(learn.text).not.toMatch(/The book move, the line from your lesson:/);
+  });
+});
+
+// ONE UNIT, ONE CAUSE ON EVERY SURFACE (comb 17.2): Review's Bxf6 says the
+// cause Learn says — the positional reader's proven one (the last dark-squared
+// bishop held d4), never the line's softer bishop-pair difference.
+describe('Bxf6: Review says the cause Learn says', { timeout: 30_000 }, () => {
+  it('the d4 guard, not the bishop pair, and no hope-chess kind for a guard given up', () => {
+    const n = review(CORRECTIONS[3]).narration ?? '';
+    expect(n).toMatch(/^Your Bxf6 was a mistake\. Your last dark-squared bishop held d4\. Now nothing guards it\. Bc1 was the better move\./);
+    expect(n).not.toMatch(/That was hope chess/);
   });
 });

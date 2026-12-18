@@ -119,5 +119,11 @@ export const isMaterialConcept = (id: ConceptId): boolean => /^board:(hanging|fr
 export function conceptAddsName(id: ConceptId, cause: string): boolean {
   if (isMaterialConcept(id)) return false;
   const name = conceptName(id).replace(/^the /, '');
-  return !new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(cause);
+  if (new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(cause)) return false;
+  return !SAID_AS[id]?.test(cause);
 }
+/** A cause that already says the concept in other words: "your king loses
+ *  castling" IS king safety — ": king safety" after it adds no name. */
+const SAID_AS: Partial<Record<ConceptId, RegExp>> = {
+  'board:king-safety': /\b(king|castl\w*)\b/i,
+};

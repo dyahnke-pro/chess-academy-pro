@@ -4,6 +4,7 @@
 // hand, never invented theory.
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
+import { conceptAddsName } from './conceptNames';
 import { contrastMechanism, correctionWhy, decisionWhy, lineOutcome, type WhyCause } from './whyUnit';
 
 const legal = (fen: string, line: readonly string[]): boolean => {
@@ -11,7 +12,7 @@ const legal = (fen: string, line: readonly string[]): boolean => {
   for (const u of line) { try { c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return false; } }
   return true;
 };
-const material = (o: Partial<WhyCause>): WhyCause => ({ kind: 'material', direction: 'loss', piece: 'p', by: 'p', square: null, stakesCp: 300, pair: null, capture: true, tradedOnBetter: false, ...o });
+const material = (o: Partial<WhyCause>): WhyCause => ({ kind: 'material', direction: 'loss', piece: 'p', by: 'p', square: null, stakesCp: 300, pair: null, capture: true, tradedOnBetter: false, words: null, ...o });
 
 // …Re4 (video 3): the rook goes where their knight takes it. g6 is a pawn move
 // beside the king that adds a flight — but the cause is the rook, not the king.
@@ -123,5 +124,12 @@ describe('8. "its only guard" only when it was the only guard', () => {
     const fen = '4k3/8/8/8/3P4/5N2/8/3QK3 w - - 0 1';
     const c = contrastMechanism(fen, 'f3d2', 'e1e2', material({ piece: 'p', by: 'q', square: 'd4' }), ['f3d2']);
     expect(c?.kind).not.toBe('only-guard');
+  });
+});
+
+describe('17.6 a concept the cause already says in other words is not added', () => {
+  it('"keeps your king able to castle" is king safety', () => {
+    expect(conceptAddsName('board:king-safety', 'Your move keeps your king able to castle')).toBe(false);
+    expect(conceptAddsName('board:losing-exchange', 'Your move let their knight take your rook on e4')).toBe(true);
   });
 });

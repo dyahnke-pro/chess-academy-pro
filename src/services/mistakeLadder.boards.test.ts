@@ -92,7 +92,7 @@ const HAND_WHY: Record<string, { kind: string; direction: string; piece: string 
 // square is not the job: the cause is the rook, not the king — comb fix 1);
 // the other three have only the inverse of their cause, so they say none.
 const HAND_CONTRAST: Record<string, string | null> = {
-  worked: 'You put your rook on a square their knight hits.',
+  worked: null,   // the cause names the rook, the knight and e4 — "you put your rook on a square their knight hits" said it again (comb 17)
   Scandinavian: null,
   '…Qg5': null,
   '9.Bxf6': null,
@@ -125,4 +125,24 @@ it('every correction gives the contrast: the move played against the better one,
     expect(text).not.toMatch(/\d{2,}|centipawn|points? of/);
     expect(namesAnswer(text, c.bestSan, c.fenBefore)).toBe(false);
   }
+});
+
+// COMB 17 (the reprint, 2026-12-17): what the ladder still said wrong.
+const rung = (n: string, id: number): string => learnMistakeTurn(byName(n)).ladder!.rungs.find((r) => r.rung === id)?.text ?? '';
+it('Bxf6: a guard given up with nothing lost at once is not a check skipped (17.1)', () => {
+  const l = learnMistakeTurn(byName('9.Bxf6')).ladder!;
+  expect(l.kind).not.toBe('didnt-check');
+  expect(rung('9.Bxf6', 6)).not.toMatch(/Blunder check|run CCT/);
+});
+it('Bxf6: rungs 2 and 5 give the better move a job — no bare destination, no threat it met (17.3)', () => {
+  expect(rung('9.Bxf6', 2)).not.toMatch(/met it/);
+  expect(rung('9.Bxf6', 2)).toBe('There was a better move here: it would keep both your bishops.');
+  expect(rung('9.Bxf6', 5)).toBe('Bc1 was the move — it would keep both your bishops.');
+});
+it('…Re4: no flight-square job when the cause is the rook (17.4)', () => {
+  expect(rung('worked', 2)).not.toMatch(/luft|flight/);
+  expect(rung('worked', 5)).not.toMatch(/luft|flight/);
+});
+it('…Re4: rung 1 says its cause once — no "you put your rook on a square their knight hits" (17.5)', () => {
+  expect(rung('worked', 1)).toBe('Your move let their knight take your rook on e4: losing the exchange.');
 });
