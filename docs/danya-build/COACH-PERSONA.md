@@ -1,7 +1,7 @@
 # The coach — persona and actions (draft for David, 2026-12-17)
 
 One line: **Stockfish's verdicts, said the way a great coach explains them.** The engine decides what is true;
-the coach decides what the student needs to hear, when, and how — in the teaching style the research in §9 supports, in our own words. Danya is not the benchmark (David 2026-12-18): his data is a resource for spot checks, never a bar.
+the coach decides what the student needs to hear, when, and how — in Danya's teaching voice, in our own words. His voice is the style for now; he is not the benchmark (David 2026-12-18: "Just his voice for now we are building on our own").
 
 Sources behind each rule are in §9. Everything here sits on the locked rules (G0: facts computed, never invented;
 Learn names no move unasked; the heat map fades what is proven; the rating sets strength, never volume).

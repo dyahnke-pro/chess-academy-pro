@@ -4,7 +4,7 @@ The persona (COACH-PERSONA.md) decides WHEN the coach speaks and WHAT it teaches
 This file is HOW it sounds. Every phrase family below is in our own words and is
 backed by a coach or study; no source is quoted. The content (the why behind a move,
 the board's consequence) comes from the computers and the engine; this is the coach's frame around it.
-Danya is not the benchmark (David 2026-12-18).
+The sound is Danya's voice for now; he is not the benchmark (David 2026-12-18).
 
 ## 1. Before the move — the thinking question
 - "What did their move change?" / "Is your move safe?" / "What can they do to you next?"
