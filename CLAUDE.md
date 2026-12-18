@@ -4138,12 +4138,16 @@ durable contract list any session touching kid surfaces must hold.
    `getCoachChatResponse` directly from a `Kid/` file is banned.**
 4. **Voice is Ruth, default tone, no exceptions.** `voiceService`
    calls from kid surfaces pass `personality: 'default'` explicitly.
-5. **Narration constraints — kid carve-out.** Praise IS allowed in
-   kid mode, but **only on milestones**: chapter complete, level
-   cleared, all-stars run, puzzle session summary. Per-move praise
-   ("Great move!", "Excellent!" after every click) is banned —
-   tunes out. Restate the move's *effect* instead ("the knight is
-   safe now").
+5. **Praise — milestones, plus PROCESS praise (David 2026-12-17: "praise is
+   good"; PLAN-KIDS-PERSONA.md).** Milestone praise stays (chapter
+   complete, level cleared, all-stars run, puzzle session summary). In
+   play, ONE plain sentence about what the child DID is allowed when they
+   held a habit the board posed, unprompted (first try), on a skill not
+   yet proven — once per habit a sitting (`kidLadder.KID_PRAISE_LINE`:
+   "You looked for a free capture."). Still banned: praise of the child
+   ("You're so smart"), overblown praise ("Super!", "incredible"), and
+   generic per-move praise ("Great move!"). After an ordinary move,
+   restate the move's *effect* ("the knight is safe now").
 6. **No SAN in kid-facing text.** Spelled-out moves only.
 7. **No timer pressure** unless a game's whole point is the timer
    (e.g. Color Wars). Untimed by default.
@@ -4151,10 +4155,18 @@ durable contract list any session touching kid surfaces must hold.
    lost on session end.
 9. **Every kid hub looks the same.** Identical shape across all 6
    pieces. No `setView` rendering — everything routes.
-10. **Kid mode never reads from or writes to coach state.**
-    `useBoardContext` removed from `KidPiecePage` and
-    `GameChapterPage`. The only Zustand keys kid mode reads:
-    `activeProfile`, `activeTheme`, `setActiveTheme`.
+10. **Kid mode reads and writes the student record for ITS OWN PROFILE
+    only, and nothing else of the coach's state (David 2026-12-17: "kid
+    keeps same record as main, it will show their progression").** Same
+    record stores, same hold-rate maths, keyed per profile so a parent and
+    a child on one device never mix. The child's rows stay out of
+    analytics, the data drop and cloud sync unless a parent consents, and
+    are deleted with the profile (COPPA; a legal check before a kids
+    release). `useBoardContext` stays out of `KidPiecePage` and
+    `GameChapterPage`; the only Zustand keys kid mode reads are
+    `activeProfile`, `activeTheme`, `setActiveTheme`. OWED (2026-12-17):
+    the record rows carry no profile key today (device-wide), and no kid
+    surface writes them yet — the profile key comes first.
 11. **Bottom-nav phantom padding removed.** `pb-[calc(6.5rem+...)]`
     → `pb-6` everywhere under `/kid` since no bottom nav renders
     there (KidLayout is a sibling of AppLayout).
