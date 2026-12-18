@@ -7,7 +7,7 @@
 //   compared       — an only move / clear-best found at a real decision.
 // Null when no process is provable: the page falls back to the plain earned
 // praise. PURE.
-import { Chess, type Square } from 'chess.js';
+import { Chess } from 'chess.js';
 import { legalSeeGain } from './positionReadingService';
 import { processPraiseLine, type ProcessKind } from './dnaRules';
 import type { PriorMove } from './inaccuracyCall';

@@ -5,7 +5,7 @@
 // that the check also attacked. A block by a piece still at home develops it.
 // Pure (chess.js and the legal exchange read). Data only; `teachingSentence`
 // words it.
-import { Chess, type Color, type Square } from 'chess.js';
+import { Chess, type Color } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
 import { seatCp } from './winChance';
 import type { ReplyLine } from './bothSaved';
@@ -134,8 +134,8 @@ function kickReads(fenBefore: string, san: string): KickRead[] {
   const defender: Color = mover === 'w' ? 'b' : 'w';
   // The squares the moved piece hit before: only its new targets count.
   const before = new Chess(fenBefore);
-  const hitBefore = new Set(before.board().flat().filter((x) => x && x.color === defender && x.type !== 'k')
-    .filter((x) => before.attackers(x!.square, mover).includes(m.from)).map((x) => x!.square));
+  const hitBefore = new Set(before.board().flat().filter((x): x is NonNullable<typeof x> => !!x && x.color === defender && x.type !== 'k')
+    .filter((x) => before.attackers(x.square, mover).includes(m.from)).map((x) => x.square));
   const out: KickRead[] = [];
   for (const x of c.board().flat()) {
     if (!x || x.color !== defender || x.type === 'k' || x.type === 'p') continue;
@@ -204,8 +204,8 @@ export function harmlessAttack(fenBefore: string, san: string, replies: readonly
   try { const c = new Chess(fenBefore); c.move(san); fenAfter = c.fen(); } catch { return null; }
   for (const k of kickReads(fenBefore, san)) {
     const steps = k.steps.filter((st) => { const cost = stepCost(fenAfter, st, k.defender, replies); return cost === null || cost < STEP_COST_CP; });
-    const bishops = new Chess(fenAfter).board().flat().filter((x) => x && x.color === k.defender && x.type === 'b');
-    const givesPair = k.targetType === 'b' && bishops.length === 2 && new Set(bishops.map((x) => ((x!.square.charCodeAt(0) + Number(x!.square[1])) % 2))).size === 2;
+    const bishops = new Chess(fenAfter).board().flat().filter((x): x is NonNullable<typeof x> => !!x && x.color === k.defender && x.type === 'b');
+    const givesPair = k.targetType === 'b' && bishops.length === 2 && new Set(bishops.map((x) => ((x.square.charCodeAt(0) + Number(x.square[1])) % 2))).size === 2;
     if (steps.length > 0) return { defender: k.defender, attacker: k.attacker, attackerType: k.attackerType, target: k.target, targetType: k.targetType, steps, trades: k.trades, givesPair: givesPair && k.trades.length > 0 };
   }
   return null;

@@ -20,6 +20,7 @@ import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'che
 import { legalSeeGainFor } from './positionReadingService';
 import { materialBalance } from './pieceValues';
 import { kingRing } from './kingSafety';
+import { occupant } from '../utils/occupant';
 
 export interface Deflection {
   /** The side that deflects (the side to move on the board read). */
@@ -138,7 +139,7 @@ export function decoyToKingZone(fenBefore: string, san: string): KingZoneDecoy |
       const occ = d.get(z);
       if (occ && occ.color === owner) continue;
       if (atk.length < 2 || atk.length <= def.length) continue;
-      return { owner, unit: { square: m.to, piece: m.piece }, guard: { square: x.from, piece: x.piece }, take: x.san, square: z, attackers: atk.map((q) => ({ square: q, piece: d.get(q)!.type })), king };
+      return { owner, unit: { square: m.to, piece: m.piece }, guard: { square: x.from, piece: x.piece }, take: x.san, square: z, attackers: atk.map((q) => ({ square: q, piece: occupant(d, q).type })), king };
     }
   }
   return null;

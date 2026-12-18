@@ -25,7 +25,6 @@ import { buildReviewSegmentsForTests, type ReviewMoveInput } from '../services/c
 import { isReviewUncapped } from '../services/reviewNarrationBuild';
 import { onEverything } from '../services/everythingEvents';
 import { DEFAULT_STUDENT_RATING } from '../services/ratingBands';
-import { leadingBookPlies } from '../services/bookDeparture';
 import { orderFollowUps, followFirstBoard } from '../services/swappedOrder';
 
 const DIR = process.env.DANYA_FACTS_DIR ?? 'data/danya-build-benchmark';
@@ -35,7 +34,7 @@ type Raw = { uci: string[]; cp: number | null; mate: number | null };
 const toRead = (x: Raw): EngineRead => ({ uci: x.uci[0], cp: x.cp, mate: x.mate, pv: x.uci });
 
 type TryRead = { wide: EngineRead[]; fan: EngineRead[] };
-// The reads the walk reads NOW (`useSurface` points them at one surface's reads).
+// The reads the walk reads NOW (`pointAtSurface` points them at one surface's reads).
 let READS: Map<string, EngineRead[]> | null = null;
 let TRIES: Map<string, TryRead> | null = null;
 // DANYA_SURFACE_READS=1: EACH SURFACE READS AT THE APP'S DEPTH (David 2026-12-16:
@@ -51,6 +50,10 @@ const SURFACE_READS = !!process.env.DANYA_SURFACE_READS;
 type Surface = 'learn' | 'review';
 let BASE: { reads: Map<string, EngineRead[]>; tries: Map<string, TryRead> } | null = null;
 let BY_SURFACE: Record<Surface, { reads: Map<string, EngineRead[]>; tries: Map<string, TryRead> }> | null = null;
+/** The maps `load` filled; read before `load` ran is a broken walk, said by name. */
+function loadedBase(): NonNullable<typeof BASE> { if (!BASE) throw new Error('danyaFactsOn: reads not loaded'); return BASE; }
+function loadedReads(): Map<string, EngineRead[]> { if (!READS) throw new Error('danyaFactsOn: reads not loaded'); return READS; }
+function loadedTries(): Map<string, TryRead> { if (!TRIES) throw new Error('danyaFactsOn: tries not loaded'); return TRIES; }
 function readLines(name: string, into: Map<string, EngineRead[]>): void {
   if (!existsSync(`${DIR}/${name}`)) return;
   for (const l of readFileSync(`${DIR}/${name}`, 'utf8').split('\n')) {
@@ -66,9 +69,9 @@ function readTries(name: string, into: Map<string, TryRead>): void {
   }
 }
 /** Point READS/TRIES at one surface's reads (no-op unless DANYA_SURFACE_READS). */
-function useSurface(s: Surface): void {
+function pointAtSurface(s: Surface): void {
   load();
-  const r = BY_SURFACE ? BY_SURFACE[s] : BASE!;
+  const r = BY_SURFACE ? BY_SURFACE[s] : loadedBase();
   READS = r.reads; TRIES = r.tries;
 }
 function load(): void {
@@ -95,8 +98,8 @@ function load(): void {
   BASE = { reads: READS, tries: TRIES };
   if (SURFACE_READS) {
     const surface = (reads: string[], tries: string): { reads: Map<string, EngineRead[]>; tries: Map<string, TryRead> } => {
-      const m = new Map(BASE!.reads); for (const n of reads) readLines(n, m);
-      const t = new Map(BASE!.tries); readTries(tries, t);
+      const m = new Map(loadedBase().reads); for (const n of reads) readLines(n, m);
+      const t = new Map(loadedBase().tries); readTries(tries, t);
       return { reads: m, tries: t };
     };
     BY_SURFACE = { learn: surface(['reads-learn.jsonl'], 'try-reads-learn.jsonl'), review: surface(['reads-review.jsonl', 'reads-cost.jsonl'], 'try-reads-review.jsonl') };
@@ -165,7 +168,7 @@ function candidates(fen: string, san: string | null): IntentReads['weigh'] {
   // engine's top three plus the moves he looks at on that board, and nothing else (the full
   // all-move weighing takes minutes a ply; which lines to explore is fitted later from the keys).
   if (TRY_KEY) {
-    const t0 = TRIES!.get(key(fen));
+    const t0 = loadedTries().get(key(fen));
     if (!t0) return undefined;
     const white = fen.split(' ')[1] === 'w';
     const ranked = [...linesOf(t0.fan)].sort((a, b) => (white ? 1 : -1) * ((b.evaluation ?? 0) - (a.evaluation ?? 0)));
@@ -173,7 +176,7 @@ function candidates(fen: string, san: string | null): IntentReads['weigh'] {
     const picked = [...ranked.slice(0, 3), ...ranked.slice(3).filter((l) => want.has(l.moves[0]))];
     return picked.length >= 2 ? picked.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) : undefined;
   }
-  const t = TRIES!.get(key(fen));
+  const t = loadedTries().get(key(fen));
   if (!t) return undefined;
   const wide = linesOf(t.wide).map((l) => ({ uci: l.moves[0], evaluation: l.evaluation, mate: l.mate }));
   const picks = new Set(weighCandidateUcis(fen, san, wide, foldScore));
@@ -210,8 +213,9 @@ function arcFacts(video: string, fen: string, san: string, student: 'w' | 'b'): 
       try { c.move(sans[i]); } catch { return; }
       if (here !== key(fen) || sans[i] !== san) continue;
       const k = `${video}#${gi}#${student}`;
-      if (!ARCS.has(k)) ARCS.set(k, gameArcs(sans, student === 'w' ? 'white' : 'black'));
-      for (const e of ARCS.get(k)!.get(i) ?? []) out.push({ computer: 'gameArcSteps', text: e.text, squares: e.squares } as unknown as ThoughtFact);
+      const arcs = ARCS.get(k) ?? gameArcs(sans, student === 'w' ? 'white' : 'black');
+      ARCS.set(k, arcs);
+      for (const e of arcs.get(i) ?? []) out.push({ computer: 'gameArcSteps', text: e.text, squares: e.squares } as unknown as ThoughtFact);
       return;
     }
   });
@@ -230,9 +234,9 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
   // One surface's reads of the move (Learn's for the live register, Review's for
   // the review register; the same base reads for both when surface reads are off).
   const readsOn = (surface: Surface): { reads: IntentReads | null; costCp: number | null; line: string[] | null } => {
-  useSurface(surface);
-  const before = READS!.get(key(fen)) ?? [];
-  const after = READS!.get(key(fenAfter)) ?? [];
+  pointAtSurface(surface);
+  const before = loadedReads().get(key(fen)) ?? [];
+  const after = loadedReads().get(key(fenAfter)) ?? [];
   const weigh = candidates(fen, san);
   const inner = weigh ? innerBoards(fen, san, weigh).flatMap((b) => { const w = candidates(b.fen, null); return w ? [{ path: b.path, reads: w }] : []; }) : [];
   // THE SWAPPED ORDER (`moveOrder`): the mover's follow-up played first — the
@@ -249,7 +253,7 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
     try {
       const c = new Chess(fen);
       c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
-      const r = READS!.get(key(c.fen()));
+      const r = loadedReads().get(key(c.fen()));
       const l = r && r.length ? linesOf(r)[0] : undefined;
       return l ? [{ uci: u, line: l }] : [];
     } catch { return []; }
@@ -262,7 +266,7 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
     try {
       const c = new Chess(fenAfter);
       if (!c.move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] })) return null;
-      const r = READS!.get(key(c.fen()));
+      const r = loadedReads().get(key(c.fen()));
       return r && r.length ? { uci: y, line: linesOf(r)[0] } : null;
     } catch { return null; }
   })();
@@ -274,11 +278,11 @@ export function factsOn(fen: string, san: string, student: 'w' | 'b', opts: { hi
     let legal = false; let sw = '';
     try { const c = new Chess(fen); legal = !!c.move({ from: y.slice(0, 2), to: y.slice(2, 4), promotion: y[4] }); sw = c.fen(); } catch { legal = false; }
     if (!legal) return [{ uci: y, line: xl, xLine: xl }];
-    const r = READS!.get(key(sw)); return r && r.length ? [{ uci: y, line: linesOf(r)[0], xLine: xl }] : [];
+    const r = loadedReads().get(key(sw)); return r && r.length ? [{ uci: y, line: linesOf(r)[0], xLine: xl }] : [];
   }));
   const reads: IntentReads | null = before.length || after.length ? {
     before: linesOf(before), after: linesOf(after),
-    passBefore: linesOf(READS!.get(passKey(fen)) ?? []), passAfter: linesOf(READS!.get(passKey(fenAfter)) ?? []),
+    passBefore: linesOf(loadedReads().get(passKey(fen)) ?? []), passAfter: linesOf(loadedReads().get(passKey(fenAfter)) ?? []),
     ...(weigh ? { weigh } : {}), ...(inner.length ? { inner } : {}),
     ...(firsts.length ? { followFirst: firsts[0], followFirstAlts: firsts.slice(1) } : {}), ...(nextFollowFirst ? { nextFollowFirst } : {}), ...(followFirstMore.length ? { followFirstMore } : {}),
   } : null;
@@ -342,11 +346,11 @@ type WalkPly = { said: ThoughtFact[]; held: Array<{ fact: ThoughtFact; why: stri
 // app's record has one there. The bench's own MultiPV read of the board is
 // that fan (danya unfired fixer, 2026-12-10: 33 of 39 rows computed and
 // absent from the walk sat on boards without try-reads).
-function plyInput(ply: number, fen: string, san: string, first: boolean, video: string | null = null, inBook = false, gameNextOwn: string | null = null): ReviewMoveInput | null {
+function plyInput(ply: number, fen: string, san: string, first: boolean, video: string | null = null, gameNextOwn: string | null = null): ReviewMoveInput | null {
   let fenAfter: string; let mover: 'w' | 'b'; let uci: string;
   try { const c = new Chess(fen); const m = c.move(san); fenAfter = c.fen(); mover = m.color; uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
-  const before = READS!.get(key(fen)) ?? [];
-  const after = READS!.get(key(fenAfter)) ?? [];
+  const before = loadedReads().get(key(fen)) ?? [];
+  const after = loadedReads().get(key(fenAfter)) ?? [];
   const top = before[0];
   const evalBefore = top ? evalOf(top) : null;
   const evalAfter = after[0] ? evalOf(after[0]) : null;
@@ -376,7 +380,7 @@ function plyInput(ply: number, fen: string, san: string, first: boolean, video: 
       const follows = orderFollowUps(fen, san, lineAfter, gameNextOwn, bestLine, new Set((weigh ?? []).map((r) => r.moves[0]).filter((u): u is string => !!u)));
       const reads = follows.filter((f) => f.read).flatMap((f) => {
         const b = followFirstBoard(fen, f.uci);
-        const r = b ? READS!.get(key(b.fen))?.[0] : undefined;
+        const r = b ? loadedReads().get(key(b.fen))?.[0] : undefined;
         return r && r.pv.length ? [{ moves: [f.uci, ...r.pv], evaluation: evalOf(r), mate: r.mate }] : [];
       });
       const gameNext = follows.find((f) => f.role === 'game')?.uci ?? null;
@@ -386,14 +390,12 @@ function plyInput(ply: number, fen: string, san: string, first: boolean, video: 
 }
 /** The walk over a run of moves: each ply's said and held, by the board after it. */
 function walk(start: string, sans: readonly string[], student: 'w' | 'b', video: string | null = null): Map<string, WalkPly> {
-  useSurface('review');
+  pointAtSurface('review');
   const inputs: ReviewMoveInput[] = [];
   const c = new Chess(start);
   const ply0 = plyOfFen(start);
-  const fromStart = start.split(' ')[0] === 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
-  const book = fromStart ? leadingBookPlies(sans) : 0;
   for (let k = 0; k < sans.length; k += 1) {
-    const inp = plyInput(ply0 + k + 1, c.fen(), sans[k], k === 0, video, k < book, sans[k + 2] ?? null);
+    const inp = plyInput(ply0 + k + 1, c.fen(), sans[k], k === 0, video, sans[k + 2] ?? null);
     if (!inp) break;
     inputs.push(inp);
     c.move(sans[k]);
@@ -441,16 +443,18 @@ const WALKS = new Map<string, Map<string, WalkPly>>();
  *  the video's game moves (its story, its need, the moves before it), else the
  *  move walked from its own board. */
 function reviewWalkOn(fen: string, san: string, student: 'w' | 'b', fenAfter: string, video: string | null): WalkPly {
-  const game = video ? GAME_PLIES.get(video)?.find((g) => g.some((p) => key(p.fen) === key(fen) && p.san === san)) : undefined;
-  if (game) {
-    const id = `${video}|${student}|${GAME_PLIES.get(video!)!.indexOf(game)}`;
-    if (!WALKS.has(id)) WALKS.set(id, walk(game[0].fen, game.map((p) => p.san), student, video));
-    return WALKS.get(id)!.get(key(fenAfter)) ?? { said: [], held: [] };
+  const games = video ? GAME_PLIES.get(video) : undefined;
+  const game = games?.find((g) => g.some((p) => key(p.fen) === key(fen) && p.san === san));
+  if (games && game) {
+    const id = `${video ?? ''}|${student}|${games.indexOf(game)}`;
+    const walked = WALKS.get(id) ?? walk(game[0].fen, game.map((p) => p.san), student, video);
+    WALKS.set(id, walked);
+    return walked.get(key(fenAfter)) ?? { said: [], held: [] };
   }
   // A board off the game (a board inside his line): the record's next move is the engine's reply, so
   // the move's record reads the other side's choices on the board after it (`storedIntentReads`'s
   // next fan), as a game move's does — with one move walked, the tries there were never read.
-  const reply = ((): string | null => { const u = READS!.get(key(fenAfter))?.[0]?.pv?.[0]; if (!u) return null; try { return new Chess(fenAfter).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san; } catch { return null; } })();
+  const reply = ((): string | null => { const u = loadedReads().get(key(fenAfter))?.[0]?.pv?.[0]; if (!u) return null; try { return new Chess(fenAfter).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san; } catch { return null; } })();
   return walk(fen, reply ? [san, reply] : [san], student, video).get(key(fenAfter)) ?? { said: [], held: [] };
 }
 

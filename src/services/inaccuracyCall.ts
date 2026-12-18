@@ -1976,7 +1976,7 @@ function backAnyway(fenBefore: string, sans: readonly string[], moverColor: 'whi
     let m;
     try { m = c.move(sans[i]); } catch { break; }
     if (!m) break;
-    if (i === 0 || m.color !== mover || !m.captured || m.flags.includes('e')) continue;
+    if (i === 0 || m.color !== mover || !m.captured || m.isEnPassant()) continue;
     if (seen.has(m.to)) continue;
     seen.add(m.to);
     const was = before.get(m.to as never) as { type?: string; color?: string } | undefined;

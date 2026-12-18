@@ -22,7 +22,7 @@ describe('danya gold: every record agrees with itself', () => {
       doc.ideas.forEach((i, n) => {
         const path = i.path as string[] | undefined;
         if (!Array.isArray(path) || typeof i.fen !== 'string' || i.boardCheck === 'misfit') return;
-        const m = /ply (\d+)/.exec(String(i.pathFrom ?? ''));
+        const m = /ply (\d+)/.exec(typeof i.pathFrom === 'string' ? i.pathFrom : '');
         let start: string | undefined;
         if (m) {
           start = bank.find((g) => !i.boardGame || g.gameId === i.boardGame)?.moves.find((x) => x.ply === Number(m[1]))?.fen;

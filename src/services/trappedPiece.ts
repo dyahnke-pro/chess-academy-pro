@@ -94,7 +94,7 @@ export function pawnHit(fenAfter: string, mv: { piece: string; to: string; color
   // pieces again.
   // TAKEN EN PASSANT (3nyxVHwDCTY#239: …f5 "hits" the bishop on e4, but exf6
   // e.p. takes the hitter away): the pawn is simply taken, from behind.
-  if (after.turn() !== mv.color && after.moves({ verbose: true }).some((m) => m.flags.includes('e'))) return null;
+  if (after.turn() !== mv.color && after.moves({ verbose: true }).some((m) => m.isEnPassant())) return null;
   if (after.turn() !== mv.color) {
     const takes = after.moves({ verbose: true }).filter((m) => m.to === mv.to && !!m.captured);
     if (takes.length > 0 && signedLegalSeeFor(fenAfter, mv.to as Square, after.turn()) >= 0) {

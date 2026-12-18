@@ -64,7 +64,7 @@ export function coordinationGap(fen: string, lines: readonly EngineLine[], stude
         ? 'Your pieces work together: every one is guarded and in the game.'
         : 'Their pieces work together: every one is guarded and in the game.';
       // The squares are the army the fact is about.
-      const own = c.board().flat().filter((x) => x && x.color === good && 'nbrq'.includes(x.type)).map((x) => x!.square);
+      const own = c.board().flat().filter((x): x is NonNullable<typeof x> => !!x && x.color === good && 'nbrq'.includes(x.type)).map((x) => x.square);
       return { side: good, loose: [], idle: [], text, squares: own, alone: true };
     }
     const whose = good === student ? 'the' : 'your';

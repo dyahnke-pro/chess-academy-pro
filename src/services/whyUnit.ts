@@ -98,6 +98,8 @@ function uciOfSan(fen: string, san: string): string | null {
 }
 
 interface Event { ply: number; kind: WhyCauseKind; color: Color; piece: PieceSymbol | null; by: PieceSymbol | null; square: string | null; capture: boolean }
+/** What the event's piece is worth; an event with no piece is worth nothing. */
+const worthOf = (e: Event): number => (e.piece ? VALUE[e.piece] : 0);
 interface Outcome {
   events: Event[]; net: number; plies: number; legal: boolean; bishops: Record<Color, number>;
   /** The line was read to a settled point (`settledAt`): its material and
@@ -216,7 +218,7 @@ export function materialConceptOn(fen: string, line: readonly string[], mark: Ma
   const direction = mark === 'material:loss' ? 'loss' as const : 'gain' as const;
   const o = lineOutcome(fen, line, student);
   const es = o.events.filter((e) => e.kind === 'material' && e.color === (direction === 'loss' ? them : student) && e.piece);
-  const e = es.reduce<Event | null>((x, y) => (!x || VALUE[y.piece!] > VALUE[x.piece!] ? y : x), null);
+  const e = es.reduce<Event | null>((x, y) => (!x || worthOf(y) > worthOf(x) ? y : x), null);
   return e ? pieceConcept(fen, line, e, direction) : null;
 }
 
@@ -256,7 +258,7 @@ function differences(fen: string, worse: readonly string[], better: readonly str
     const lostB = mat(b, them);
     const wonA = mat(a, student);
     const wonB = mat(b, student).filter(inside);
-    const big = (es: Event[]): Event | null => es.reduce<Event | null>((x, e) => (!x || VALUE[e.piece!] > VALUE[x.piece!] ? e : x), null);
+    const big = (es: Event[]): Event | null => es.reduce<Event | null>((x, e) => (!x || worthOf(e) > worthOf(x) ? e : x), null);
     /** `xs` less one match per piece type in `ys` (a multiset difference). */
     const minus = (xs: Event[], ys: Event[]): Event[] => { const left = ys.map((y) => y.piece); return xs.filter((x) => { const i = left.indexOf(x.piece); if (i < 0) return true; left.splice(i, 1); return false; }); };
     const direction = a.net < 0 && lostA.length > 0 ? 'loss' as const : 'gain' as const;
@@ -488,7 +490,7 @@ function adjacent(a: string, b: string): boolean {
 function flights(c: Chess, student: Color): number {
   const parts = c.fen().split(' ');
   parts[1] = student; parts[3] = '-';
-  try { return new Chess(parts.join(' ')).moves({ verbose: true }).filter((m) => m.piece === 'k' && !m.flags.includes('k') && !m.flags.includes('q')).length; } catch { return 0; }
+  try { return new Chess(parts.join(' ')).moves({ verbose: true }).filter((m) => m.piece === 'k' && !m.isKingsideCastle() && !m.isQueensideCastle()).length; } catch { return 0; }
 }
 /** The move on the worse line that does the cause's damage: the piece that
  *  makes it, and the square it stood on when the line began (its origin). */
@@ -733,7 +735,8 @@ function unguardedAt(fen: string, line: readonly string[]): (sq: string) => bool
   return (sq: string) => {
     const at = before.find((b) => b.to === sq && b.board.get(sq as Square));
     if (!at) return false;
-    const p = at.board.get(sq as Square)!;
+    const p = at.board.get(sq as Square);
+    if (!p) return false;
     return at.board.attackers(sq as Square, p.color).length === 0;
   };
 }

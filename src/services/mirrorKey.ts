@@ -74,8 +74,9 @@ export function setMirrorBoard(board: { fenBefore: string; fenAfter: string } | 
 
 const onBoard = (boards: readonly MirrorBoard[] | null): boolean => {
   if (boards === null) return true;
-  if (!here) return false;
-  return boards.some((b) => b.after === here!.after || (b.at !== undefined && (b.at === here!.before || b.at === here!.after)));
+  const at = here;
+  if (!at) return false;
+  return boards.some((b) => b.after === at.after || (b.at !== undefined && (b.at === at.before || b.at === at.after)));
 };
 /** His order for a normalized sentence on the board on screen, or undefined. */
 const keyed = (k: string): number | undefined => {

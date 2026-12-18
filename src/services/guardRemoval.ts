@@ -25,6 +25,7 @@ import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'che
 import { legalSeeGainFor, pressureCount } from './positionReadingService';
 import { CAPTURE_VALUE as VALUE } from './pieceValues';
 import { withMover } from '../utils/sideToMove';
+import { occupant } from '../utils/occupant';
 
 type GuardRemovalKind = 'capture' | 'chase';
 
@@ -192,7 +193,7 @@ function unitsOf(c: Chess, col: Color): Array<{ square: Square; piece: PieceSymb
 function bearers(c: Chess, sq: Square, by: Color): Array<{ square: Square; piece: PieceSymbol }> {
   const pc = pressureCount(c.fen(), sq, { layered: true });
   if (!pc) return [];
-  return (by === pc.color ? pc.defenderSquares : pc.attackerSquares).map((s) => ({ square: s, piece: c.get(s)!.type }));
+  return (by === pc.color ? pc.defenderSquares : pc.attackerSquares).map((s) => ({ square: s, piece: occupant(c, s).type }));
 }
 
 /** The move played CAPTURES a guard (not a pawn) of a unit the mover already
@@ -251,7 +252,7 @@ export function guardChasedBy(fenBefore: string, san: string): { owner: Color; g
       if (!take) { const t = d.moves({ verbose: true }).filter((x) => x.to === y.square).sort((a, z) => UNIT_VAL[a.piece] - UNIT_VAL[z.piece])[0]; if (t) take = t.san; }
     }
     if (!all || !take) continue;
-    return { owner, guard: { square: g, piece: b0.get(g)!.type }, target: { square: y.square, piece: y.piece }, take };
+    return { owner, guard: { square: g, piece: occupant(b0, g).type }, target: { square: y.square, piece: y.piece }, take };
   }
   return null;
 }

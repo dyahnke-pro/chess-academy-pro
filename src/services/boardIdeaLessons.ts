@@ -35,6 +35,7 @@ import { sideToMoveAs, checkThenMateAgainst } from './threatOut';
 import { legalSeeGainFor, asIfToMove } from './positionReadingService';
 import { isOutpost } from './outpost';
 import { rawFiring } from './firingSwitch';
+import { occupant } from '../utils/occupant';
 
 export interface IdeaPiece { square: Square; piece: PieceSymbol }
 
@@ -115,6 +116,7 @@ const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const FILES = 'abcdefgh';
 const fileOf = (s: string): number => FILES.indexOf(s[0]);
 const rankOf = (s: string): number => Number(s[1]) - 1;
+const occupiedAt = (b: Chess, s: Square | null): boolean => !!s && !!b.get(s);
 const sqAt = (f: number, r: number): Square | null => (f < 0 || f > 7 || r < 0 || r > 7 ? null : `${FILES[f]}${r + 1}` as Square);
 /** The rank counted from `col`'s own back rank (0 = home rank). */
 const relRank = (col: Color, s: string): number => (col === 'w' ? rankOf(s) : 7 - rankOf(s));
@@ -142,7 +144,7 @@ function between(a: string, b: string): Square[] | null {
   if (!(df === 0 || dr === 0 || Math.abs(df) === Math.abs(dr)) || (df === 0 && dr === 0)) return null;
   const sf = Math.sign(df); const sr = Math.sign(dr);
   const out: Square[] = [];
-  for (let f = fileOf(a) + sf, r = rankOf(a) + sr; f !== fileOf(b) || r !== rankOf(b); f += sf, r += sr) out.push(sqAt(f, r)!);
+  for (let f = fileOf(a) + sf, r = rankOf(a) + sr; f !== fileOf(b) || r !== rankOf(b); f += sf, r += sr) { const s = sqAt(f, r); if (!s) return null; out.push(s); }
   return out;
 }
 const isDiagonal = (a: string, b: string): boolean => a !== b && Math.abs(fileOf(a) - fileOf(b)) === Math.abs(rankOf(a) - rankOf(b));
@@ -277,7 +279,8 @@ function fLeverFor(c: Chess, owner: Color): BoardIdeaLesson | null {
   // A rook of the owner on the f-file behind the pawn, nothing between; or the right to castle short.
   let rook: Square | null = null;
   for (let r = rankOf(pawn) - fwd(owner); r >= 0 && r <= 7; r -= fwd(owner)) {
-    const s = sqAt(5, r)!;
+    const s = sqAt(5, r);
+    if (!s) break;
     const q = c.get(s);
     if (!q) continue;
     if (q.type === 'r' && q.color === owner) rook = s;
@@ -299,8 +302,8 @@ function hPawnSacFor(c: Chess, owner: Color): BoardIdeaLesson | null {
   const foe = other(owner);
   const king = kingAt(c, foe);
   if (!king || relRank(foe, king) !== 0 || fileOf(king) < 6) return null;
-  const pawn = sqAt(7, foe === 'b' ? 5 : 2)!;
-  const guard = sqAt(6, foe === 'b' ? 6 : 1)!;
+  const pawn: Square = foe === 'b' ? 'h6' : 'h3';
+  const guard: Square = foe === 'b' ? 'g7' : 'g2';
   const hp = c.get(pawn); const gp = c.get(guard);
   if (!hp || hp.type !== 'p' || hp.color !== foe || !gp || gp.type !== 'p' || gp.color !== foe) return null;
   // The g-pawn alone guards it (the king may stand beside it on h7/h2: then it is no sacrifice target).
@@ -445,13 +448,13 @@ function unmaskBishopFor(c: Chess, owner: Color): BoardIdeaLesson | null {
     for (const [df, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
       // walk to the first unit on this diagonal: an own pawn, pointing toward the king's side.
       let f = fileOf(b.square) + df; let r = rankOf(b.square) + dr; let pawn: Square | null = null;
-      for (; f >= 0 && f <= 7 && r >= 0 && r <= 7; f += df, r += dr) { const s = sqAt(f, r)!; if (c.get(s)) { pawn = s; break; } }
+      for (; f >= 0 && f <= 7 && r >= 0 && r <= 7; f += df, r += dr) { const s = sqAt(f, r); if (!s) break; if (c.get(s)) { pawn = s; break; } }
       if (!pawn) continue;
       const pp = c.get(pawn);
       if (!pp || pp.type !== 'p' || pp.color !== owner) continue;
       // squares the bishop would see past the pawn, stopping at the first unit
       const sees: Square[] = [];
-      for (let g = f + df, q = r + dr; g >= 0 && g <= 7 && q >= 0 && q <= 7; g += df, q += dr) { const s = sqAt(g, q)!; sees.push(s); if (c.get(s)) break; }
+      for (let g = f + df, q = r + dr; g >= 0 && g <= 7 && q >= 0 && q <= 7; g += df, q += dr) { const s = sqAt(g, q); if (!s) break; sees.push(s); if (c.get(s)) break; }
       const near = sees.filter((s) => ring.has(s) || s === king);
       if (!near.length) continue;
       const push = sqAt(fileOf(pawn), rankOf(pawn) + fwd(owner));
@@ -518,7 +521,7 @@ function kickRouteLesson(fenBefore: string, san: string, c: Chess): BoardIdeaLes
       try { e.move({ from: r.to, to: t }); } catch { return false; }
       return legalSeeGainFor(e.fen(), t, owner) <= 0;
     };
-    const reaches = knightFrom(r.to).filter((t) => t !== hit && dist(t, king) <= 2 && !pawnHits(d, t) && (!d.get(t) || d.get(t)!.color === owner) && safeOn(t));
+    const reaches = knightFrom(r.to).filter((t) => t !== hit && dist(t, king) <= 2 && !pawnHits(d, t) && (d.get(t)?.color ?? owner) === owner && safeOn(t));
     if (reaches.length && (!best || reaches.length > best.reaches.length)) best = { via: r.to, reaches };
   }
   if (!best) return null;
@@ -640,7 +643,7 @@ function knightOutpostLesson(fenBefore: string): BoardIdeaLesson | null {
         const from = sqAt(fileOf(g), rankOf(g) - back * fwd(owner));
         if (!from) continue;
         const p = b.get(from);
-        if (p && p.type === 'p' && p.color === owner && (back === 1 || (relRank(owner, from) === 1 && !b.get(sqAt(fileOf(g), rankOf(g) - fwd(owner))!)))) { cement.push(`${owner === 'b' ? '…' : ''}${g}`); break; }
+        if (p && p.type === 'p' && p.color === owner && (back === 1 || (relRank(owner, from) === 1 && !occupiedAt(b, sqAt(fileOf(g), rankOf(g) - fwd(owner)))))) { cement.push(`${owner === 'b' ? '…' : ''}${g}`); break; }
         if (p) break;
       }
     }
@@ -717,7 +720,7 @@ function homePieceBlocksLesson(c: Chess): BoardIdeaLesson | null {
     const d = new Chess(c.fen()); d.move(x.san);
     const units = line.filter((s2) => !!d.get(s2));
     if (units.length !== 1) continue;
-    const bp = d.get(units[0])!;
+    const bp = occupant(d, units[0]);
     if (bp.color !== foe || (bp.type !== 'n' && bp.type !== 'b')) continue;
     for (const home of MINOR_HOMES[foe][bp.type]) {
       if (c.get(home)) continue;
@@ -774,9 +777,9 @@ function pawnOnBishopColourLesson(fenBefore: string, san: string, c: Chess): Boa
   const b0 = new Chess(fenBefore);
   const m = b0.move(san);
   if (!m || m.piece !== 'p' || m.captured) return null;
-  const bishops = c.board().flat().filter((x) => x && x.type === 'b' && x.color === m.color);
+  const bishops = c.board().flat().filter((x): x is NonNullable<typeof x> => !!x && x.type === 'b' && x.color === m.color);
   if (bishops.length !== 1) return null;
-  const bishop = bishops[0]!.square;
+  const bishop = bishops[0].square;
   const dark = (s: string): boolean => (fileOf(s) + rankOf(s)) % 2 === 0;
   if (dark(bishop) !== dark(m.to)) return null;
   const reach = (fen: string): Set<string> => {
@@ -943,7 +946,7 @@ function diagonalOpenedLesson(boards: Array<{ fen: string; san: string; color: C
     if (!bp || bp.type !== 'b' || bp.color !== m.color) continue;
     let reach: Square | null = null;
     for (let f = fileOf(door.bishop) + door.df, r = rankOf(door.bishop) + door.dr; f >= 0 && f <= 7 && r >= 0 && r <= 7; f += door.df, r += door.dr) {
-      const s = sqAt(f, r)!; reach = s;
+      const s = sqAt(f, r); if (!s) break; reach = s;
       if (c.get(s)) break;
     }
     if (!reach || dist(reach, door.bishop) < 4) continue;

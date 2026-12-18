@@ -6,7 +6,7 @@
 // (src/test/fixtures/whynot-gold-reads.json, scripts/danya-gold/whynot-reads.py).
 // Run: WHYNOT_GOLD=1 npx vitest run src/services/whyNotGold.measure.test.ts
 import { describe, it, expect } from 'vitest';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { moveThoughtFacts } from './moveThoughtFacts';
 import { readBoardAll } from './boardComputers';

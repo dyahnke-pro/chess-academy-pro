@@ -3,7 +3,6 @@
 // best central square"), on the boards with their stored engine reads.
 import { describe, it, expect } from 'vitest';
 import { planIdeas } from './planIdeas';
-import { renderPlanIdea } from './teachingSentence';
 
 const uci = (s: string): string[] => s.split(' ');
 describe('central-squares', () => {

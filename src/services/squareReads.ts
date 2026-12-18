@@ -27,6 +27,7 @@
 //   kingStuck       a king left in the middle with its pieces at home
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { noPawnCanChallenge, isOutpost, relativeRank } from './outpost';
+import { occupant } from '../utils/occupant';
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const fileOf = (s: string): number => s.charCodeAt(0) - 97;
@@ -226,7 +227,7 @@ export function vacatedFor(fenBefore: string, san: string, line: readonly string
   const p = played(fenBefore, san);
   if (!p) return null;
   const { before, after, m } = p;
-  if (m.captured || m.flags.includes('k') || m.flags.includes('q')) return null;
+  if (m.captured || m.isKingsideCastle() || m.isQueensideCastle()) return null;
   const left = m.from;
   // The engine half: the first of the mover's next moves that lands a piece
   // (not a pawn, not the king) on the square, by a piece that has not moved since.
@@ -522,7 +523,7 @@ export function kingGuard(fenBefore: string, san: string): KingGuardRead | null 
   const p = played(fenBefore, san);
   if (!p) return null;
   const { before, after, m } = p;
-  if (m.piece !== 'k' || m.flags.includes('k') || m.flags.includes('q')) return null;
+  if (m.piece !== 'k' || m.isKingsideCastle() || m.isQueensideCastle()) return null;
   const me = m.color;
   const gains: KingGuardRead['gains'] = []; const loses: KingGuardRead['loses'] = [];
   for (const c of cells(after)) {
@@ -735,7 +736,7 @@ export function outpostWatch(fen: string, side: Color): OutpostWatchRead | null 
       if (!pawn) continue;
       const ws = b.attackers(to, them).filter((a) => { const t = b.get(a)?.type; return t === 'n' || t === 'b'; });
       const w = ws[0];
-      const read: OutpostWatchRead = { side, knight: c.square, square: to, pawn, watcher: w ? { square: w, piece: b.get(w)!.type } : null, alsoWatch: ws.slice(1).map((x) => ({ square: x, piece: b.get(x)!.type })) };
+      const read: OutpostWatchRead = { side, knight: c.square, square: to, pawn, watcher: w ? { square: w, piece: occupant(b, w).type } : null, alsoWatch: ws.slice(1).map((x) => ({ square: x, piece: occupant(b, x).type })) };
       if (!best || (read.watcher && !best.watcher)) best = read;
     }
   }
@@ -775,7 +776,7 @@ export function pawnClamp(fen: string, side: Color): PawnClampRead | null {
       if (d) taken.push({ square: t, piece: d.piece, from: d.from });
     }
     if (taken.length >= 2) {
-      const units = (sqs: Square[]): Array<{ square: Square; piece: PieceSymbol }> => sqs.map((q) => ({ square: q, piece: b.get(q)!.type }));
+      const units = (sqs: Square[]): Array<{ square: Square; piece: PieceSymbol }> => sqs.map((q) => ({ square: q, piece: occupant(b, q).type }));
       const by = b.attackers(c.square, them);
       return { side, pawn: c.square, taken, hit: by.length ? { by: units(by), guards: units(b.attackers(c.square, side)) } : null };
     }

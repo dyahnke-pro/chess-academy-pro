@@ -6,7 +6,6 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { replayPlies, linesOf, type ReplayGame } from '../test/replayGame';
 import { moveThoughtFacts } from './moveThoughtFacts';
-import { writerFor } from './writerRegister';
 import { proofCut } from './exchangeLedger';
 const STOCK = /stakes out the center and grabs space|tucks (your|their) king into safety|opens the diagonal for the bishop|^(You|They) (go|play) \S+(,| —| which)? ?(it |which )?develops into the game|clears the way to castle|prepares to fianchetto|completes (your|their) development|can come to [a-h][1-8] and hold there|fights for [a-h][1-8] from the side|half-opens the [a-h]-file/;
 
@@ -109,16 +108,6 @@ const said = (san: string, f: ThoughtFact): string => {
 };
 const score = (f: ThoughtFact): number => (FORCING.has(f.idea) ? 2 : 0) + (f.idea === 'threat' || f.idea === 'win-material' ? 2 : 0) + (MOVE_LED.test((f.alsoText ?? f.text).trim()) ? 1 : 0) - ((f.alsoText ?? f.text).length > 140 ? 3 : 0);
 const ranked = (fs: ThoughtFact[]): ThoughtFact[] => [...fs].sort((a, b) => score(b) - score(a));
-const clause = (f: ThoughtFact): string => {
-  // The fact's own words, the move's name taken off: "It also attacks …" /
-  // "You go d5, which attacks …" → "attacks …".
-  const t = (f.alsoText ?? f.text).trim();
-  return t
-    .replace(/^It also /, '')
-    .replace(/^(?:You|They) (?:go|play|went for|played|take on [a-h][1-8]|castle)[^,—]*?(?:, which | — it | — )/, '')
-    .replace(/^(?:Your|Their) [^ ]+ /, '')
-    .replace(/\.$/, '');
-};
 
 (RUN ? it : it.skip)('the Sicilian 1200 game, told as choices', () => {
   const games = (JSON.parse(readFileSync('src/test/fixtures/learn-replay-games.json', 'utf8')) as { games: (ReplayGame & { id: string })[] }).games;
@@ -129,7 +118,6 @@ const clause = (f: ThoughtFact): string => {
   let ownCalm = 0;
   let lastPlanQ = -99;
   const saidOnce = new Set<string>();
-  const named = false;
   /** Every computer's facts on the move played, with both reads — the tries,
    *  the verdict, the plan, the name — as the app's own walk reads them. */
   const fullFacts = (p: ReturnType<typeof replayPlies>[number]): ThoughtFact[] => moveThoughtFacts({
@@ -143,7 +131,7 @@ const clause = (f: ThoughtFact): string => {
   let lastBalance = '';
   const balanceAt = (fen: string): string => {
     const b = fen.split(' ')[0];
-    const n = (ch: string): number => [...b].filter((x) => x === ch).length;
+    const n = (ch: string): number => b.split(ch).length - 1;
     const minors = (n('N') + n('B')) - (n('n') + n('b'));
     const rooks = n('R') - n('r'); const queens = n('Q') - n('q');
     const pawns = n('P') - n('p');
@@ -336,8 +324,6 @@ const clause = (f: ThoughtFact): string => {
     const missed = playedCand.san !== best.san && (p.costCp ?? 0) >= missBar;
     const other = (missed || playedCand.san !== best.san) ? playedCand : (cands.find((c) => c.san !== best.san) ?? cands[1]);
     const diff = differingFacts(p.fenBefore, best, other, factsFor);
-    const gapPawns = (best.cp - other.cp) / 100;
-    const sayTwo = (san: string, fs: ThoughtFact[]): string => [...new Set(ranked(fs).slice(0, 2).map((f) => said(san, f)))].join(' ');
     // WHY THE OTHER FALLS SHORT: what the reply to it FORCES — a mate, a
     // win, a threat, a hit on a big or loose piece — and only when the same
     // reply does not do the same thing after the better move (the difference

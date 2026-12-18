@@ -130,8 +130,8 @@ export function guardMade(fenBefore: string, san: string, history: readonly stri
  *  already out when the chain forms. */
 export function bishopBeforeChain(c: Chess): { owner: Color; bishop: Square; pawn: Square; shut: Square } | null {
   if (c.moveNumber() > 12) return null;
-  const queens = c.board().flat().filter((p) => p && p.type === 'q');
-  if (!queens.some((p) => p!.color === 'w') || !queens.some((p) => p!.color === 'b')) return null;
+  const queens = c.board().flat().filter((p): p is NonNullable<typeof p> => !!p && p.type === 'q');
+  if (!queens.some((p) => p.color === 'w') || !queens.some((p) => p.color === 'b')) return null;
   const owner = c.turn();
   const [bishop, other, pawn, dSq, shut] = (owner === 'b' ? ['c8', 'f8', 'e7', 'd7', 'e6'] : ['c1', 'f1', 'e2', 'd2', 'e3']) as Square[];
   const is = (sq: Square, t: string): boolean => { const p = c.get(sq); return !!p && p.type === t && p.color === owner; };

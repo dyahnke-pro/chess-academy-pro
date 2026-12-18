@@ -3550,7 +3550,7 @@ export const BOARD_COMPUTERS = {
       const bl = findBlockades(fen, student)[0];
       if (bl) {
         add(`blockade:${bl.blocker}`,
-          renderManeuver({ kind: 'blockade', piece: name(bl.blocker), blocker: bl.blocker, pawn: bl.pawn, passed: !!bl.passed }),
+          renderManeuver({ kind: 'blockade', piece: name(bl.blocker), blocker: bl.blocker, pawn: bl.pawn, passed: bl.passed }),
           [bl.blocker, bl.pawn]);
       }
       return out.length > 0 ? out : null;

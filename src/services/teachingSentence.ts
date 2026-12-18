@@ -2968,7 +2968,7 @@ export function renderStandingColour(d: { tier: 'crushing' | 'driver' | 'pleasan
       'Neither side is under any immediate duress: both positions are solid.',
     ], k);
   }
-  const S = d.favoursStudent ? 'You' : 'They'; const poss = d.favoursStudent ? 'your' : 'their'; const owns = d.favoursStudent ? 'yours' : 'theirs';
+  const S = d.favoursStudent ? 'You' : 'They'; const owns = d.favoursStudent ? 'yours' : 'theirs';
   switch (d.tier) {
     case 'crushing': {
       const lead = d.attack ? `The attack is crushing: ${S.toLowerCase()} are winning, and there is really not much to discuss.` : `${S} are totally crushing here.`;
@@ -3930,7 +3930,7 @@ export function renderKingGuard(d: { mine: boolean; to: string; gains: ReadonlyA
   const out: string[] = [];
   if (d.gains.length) out.push(`${subject} also guards ${list(d.gains)}: from ${d.to} the king covers ${d.gains.length === 1 ? 'it' : 'them'}, and nothing did before.`);
   if (d.loses.length) {
-    const cuts = d.loses.filter((x) => x.cut).map((x) => ` On ${d.to} the king also stands between ${own} ${PIECE_NAMES[x.cut!.piece] ?? 'piece'} on ${x.cut!.square} and ${x.square}.`).join('');
+    const cuts = d.loses.map((x) => (x.cut ? ` On ${d.to} the king also stands between ${own} ${PIECE_NAMES[x.cut.piece] ?? 'piece'} on ${x.cut.square} and ${x.square}.` : '')).join('');
     out.push(`${d.gains.length ? 'It' : subject} takes the king away from ${list(d.loses)}, which the king guarded: ${d.loses.length === 1 ? 'it has' : 'they have'} no guard now.${cuts}`);
   }
   for (const x of d.thins) {
@@ -5236,7 +5236,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `${san} takes the game out of the book: ${m.games === 0 ? `none of the ${m.total} master games here played it` : `the master database follows none of its ${m.games} games past this move`}, so from now on both sides are on their own. After the game, look this position up in an opening explorer.`;
     case 'study-pointer': {
       const shelf = STUDY_SHELF[m.theme];
-      const chapter = shelf.heading.split(' — ').pop()!.replace(/^\d+\.\s*/, '');
+      const chapter = shelf.heading.split(' — ').slice(-1)[0].replace(/^\d+\.\s*/, '');
       const what = m.theme === 'isolated-pawns' ? `Their pawns on ${andList(m.squares)} are isolated and none of yours are: an edge like that is won slowly, and mostly in the ending.`
         : m.theme === 'rook-ending' ? 'This is a rook ending, the ending you will meet most often.'
         : 'This is a pawn ending: every tempo counts, and it can be worked out exactly.';
@@ -5282,8 +5282,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const whose = m.mine ? 'your' : 'their';
       const theirs = m.mine ? 'their' : 'your';
       const pc = (u: { piece: string }): string => PIECE_NAMES[u.piece];
+      // The first wording names the slider already on the king's line; with
+      // none there (`again` null) only the second can be said.
+      const again = m.again;
       return rotateStem([
-        `${whose.charAt(0).toUpperCase() + whose.slice(1)} king on ${m.king} already stands on a line with ${theirs} ${pc(m.again!)} on ${m.again!.square}, and ${m.flight} is no way out of it: there it would sit on the line of ${theirs} ${pc(m.slider)} on ${m.slider.square}, with pieces in between that can step aside.`,
+        ...(again ? [`${whose.charAt(0).toUpperCase() + whose.slice(1)} king on ${m.king} already stands on a line with ${theirs} ${pc(again)} on ${again.square}, and ${m.flight} is no way out of it: there it would sit on the line of ${theirs} ${pc(m.slider)} on ${m.slider.square}, with pieces in between that can step aside.`] : []),
         `If ${whose} king steps from ${m.king} to ${m.flight}, it is x-rayed again — this time by ${theirs} ${pc(m.slider)} on ${m.slider.square}. A king on a line with a queen, rook or bishop is one moved piece away from a discovered check.`,
       ], stemKeyOf(key));
     }
@@ -6329,11 +6332,12 @@ export function renderGuardedCapture(g: GuardedCaptureRead, student: 'w' | 'b'):
   const mv = `${g.mover === 'b' ? '…' : ''}${g.san}`;
   const guard = g.guards[0];
   const king = g.deterred.find((u) => u.piece === 'k');
+  const odd = g.deterred.find((u) => u.piece !== g.capturer.piece);
   const why = king
     ? `${king.color === student ? 'your' : 'their'} king cannot take back on ${g.taken.square}`
-    : g.deterred.every((u) => u.piece === g.capturer.piece)
+    : !odd
       ? `taking back with the ${STRIKE_PIECE[g.deterred[0].piece]} only trades, and the ${STRIKE_PIECE[g.taken.piece]} stays won`
-      : `taking back with the ${STRIKE_PIECE[g.deterred.find((u) => u.piece !== g.capturer.piece)!.piece]} would lose it`;
+      : `taking back with the ${STRIKE_PIECE[odd.piece]} would lose it`;
   return closeSentence(`${mv} works because the ${STRIKE_PIECE[guard.piece]} on ${guard.square} guards ${g.taken.square}: ${why}`);
 }
 
@@ -6381,7 +6385,7 @@ export function renderShotStopped(x: ShotStopped, student: 'w' | 'b'): string {
     : x.kind === 'fork' ? `which would fork ${andList(t)}`
     : `which would take ${t[0]}`;
   const how = x.how === 'gone' ? `${shot} is no longer possible`
-    : x.how === 'moved' ? `the ${STRIKE_PIECE[x.targets.find((u) => u.piece !== 'k')!.piece]} has stepped away`
+    : x.how === 'moved' ? `the ${STRIKE_PIECE[(x.targets.find((u) => u.piece !== 'k') ?? x.targets[0]).piece]} has stepped away`
     : x.how === 'covered' ? `${x.by ? `the ${STRIKE_PIECE[x.by.piece]} on ${x.by.square}` : 'a guard'} would take the piece that lands there`
     : `${x.by ? `the ${STRIKE_PIECE[x.by.piece]} on ${x.by.square}` : 'a new guard'} now guards it`;
   return closeSentence(`${mv} stops ${shot}, ${what}: ${how}`);
@@ -7631,10 +7635,11 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
           `With the pawn gone from ${l.pawn}, ${b} looks at ${sees}, right by ${poss(foe)} king on ${l.king}. That is what the push was for.`,
         ], k);
       }
-      if (l.event === 'when-free') {
+      if (l.event === 'when-free' && l.blocker) {
+        const blocker = l.blocker;
         return rotateStem([
-          `${Poss(l.owner)} pawn on ${l.pawn} blocks ${b}. When ${poss(foe)} ${piece(l.blocker!)} moves, ${mv(l.owner, l.push)} opens the bishop onto ${sees}, next to the king on ${l.king}.`,
-          `Once ${poss(foe)} ${PIECE_WORD[l.blocker!.piece]} leaves ${l.push}, the push ${mv(l.owner, l.push)} opens ${b} onto ${sees}, by the king on ${l.king}.`,
+          `${Poss(l.owner)} pawn on ${l.pawn} blocks ${b}. When ${poss(foe)} ${piece(blocker)} moves, ${mv(l.owner, l.push)} opens the bishop onto ${sees}, next to the king on ${l.king}.`,
+          `Once ${poss(foe)} ${PIECE_WORD[blocker.piece]} leaves ${l.push}, the push ${mv(l.owner, l.push)} opens ${b} onto ${sees}, by the king on ${l.king}.`,
         ], k);
       }
       return rotateStem([
@@ -8133,7 +8138,7 @@ export function renderRarePiece(v: { mine: boolean; piece: string; square: strin
   if (v.usual) {
     return `${ownCap} ${P(v.piece)} on ${v.square} stands where a ${P(v.usual.piece)} usually stands in ${v.title}: a ${P(v.usual.piece)} is on ${v.square} in ${countSaid(v.usual.count)} of ${countSaid(v.games)} master games with it, a ${P(v.piece)} in only ${countSaid(v.count)}.`;
   }
-  return `${ownCap} ${P(v.piece)} on ${v.square} is rare in ${v.title}: a ${P(v.piece)} stands there in only ${countSaid(v.count)} of ${countSaid(v.games)} master games with it, because ${other} pawn usually stands on ${v.cover!.square} by then (${countSaid(v.cover!.count)} of them), covering ${v.square}.`;
+  return `${ownCap} ${P(v.piece)} on ${v.square} is rare in ${v.title}: a ${P(v.piece)} stands there in only ${countSaid(v.count)} of ${countSaid(v.games)} master games with it${v.cover ? `, because ${other} pawn usually stands on ${v.cover.square} by then (${countSaid(v.cover.count)} of them), covering ${v.square}` : ''}.`;
 }
 
 /** WHERE A STRUCTURE USUALLY COMES FROM (`structureStats.shapeOrigin`). */
