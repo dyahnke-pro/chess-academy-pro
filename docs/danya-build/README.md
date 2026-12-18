@@ -194,16 +194,24 @@ His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 bei
 - The grader pins each gold idea to the moment on screen at its time (it used exact-time
   then first-occurrence of the board, which sent review ideas to the live moment).
 
-## In flight
-Tagger v10 on bank-full for the 8 gold videos (Mac, `gold-tags-full/`), then the
-reasoner-judge grade per register.
+## In flight — none (state at 2026-12-17 23:30 CT, branch `danya-finish`)
+The build changed direction on 2026-12-17: the coach is a research-based PERSONA
+(`COACH-PERSONA.md`, `COACH-VOICE.md`, `PLAN-WHY-DECIDER.md`), no longer a mirror of Danya.
+His data is a resource for ranking and spot checks, never a gate. Built and on the branch:
+the persona, the why unit (`whyUnit.ts`), the mistake ladder, process praise and cue, turn
+slots, Review/chat/puzzles/Openings/kids on the same why, the profile-keyed record, the
+kids ladder. Combed line by line twice (23 why defects + 6 hand-walk + 5 voice-check
+defects fixed, each with a failing-first test).
 
-## Next
-1. v10 + reasoner judge >= 95/95 per register → tag all 438 (12 workers, caffeinate).
-2. The lead checks the Alapin gold (third check), commits it; measure it held out.
-3. Merge habits3/plans3/composer2; fit the "when he says what" table per register.
-4. Train composer + Learn decider; held-out >= 95%. Then replay a game for David.
-5. Main only when David says.
+## Next (week of 2026-12-21)
+1. Wire existing computers into the why unit with a CONTRAST — the order and the exact
+   gaps are in `reason-tags/SUMMARY.md`, `reason-tags/cause-specs/VERIFIED.md` and
+   `reason-tags/build-briefs/` (piece activity first, then pawn structure, plans, king
+   safety beyond castling). Few new computers needed (e.g. the …Re4 diagonal block).
+2. Held for David: what Review does after the find card (PLAN-WHY-DECIDER, HELD).
+3. Your call (David): statistics are still said in lessons and chat (CLAUDE.md allows it;
+   Review is clean). One value per row in `writerRegister.ts` if you want them gone.
+4. Device / browser check, full ship-check, then main only when David says.
 
 ## Composer re-measured on all 7 gold games (danya-build-composer2, 2026-12-07)
 Tools: `scripts/danya-gold/gold-moves.py` (ties each gold idea to its game move; 864 of
