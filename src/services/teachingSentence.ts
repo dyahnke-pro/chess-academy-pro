@@ -8239,3 +8239,70 @@ export function ladderBoardJob(boardJob: string): string {
 export function ladderWasTheMove(san: string, said: string | null): string {
   return `${san} was the move${said ? ` — ${said}` : ''}.`;
 }
+
+// ── MOVE ORDER (moveOrder.ts finds the order point and its reason; these are
+// its sentences). `who`: the held student seat (the moves not named), the
+// student, or their side. ──
+export type OrderSeat = 'held' | 'student' | 'their';
+/** Y was not possible before X: X answers the check, or makes Y possible. */
+export function orderMakesPossible(v: { check: boolean; who: OrderSeat; X: string; Y: string; from: string; whose: string; piece: string; later: string }): string {
+  if (v.check) {
+    const lead = v.who === 'student' ? v.X : `Their ${v.X}`;
+    return `${lead} answers the check and clears ${v.from} for ${v.whose} ${v.piece}: ${v.Y} comes next in the engine's line.`;
+  }
+  return v.who === 'held'
+    ? `${v.X} first: it clears the way for your ${v.later}, which could not go there before.`
+    : v.who === 'student'
+    ? `${v.X} comes first because it makes ${v.Y} possible: before it, ${v.Y} could not be played.`
+    : `Their ${v.X} comes first because it makes ${v.Y} possible: before it, ${v.Y} could not be played.`;
+}
+/** What Y is for, after X made it possible: a pawn it unblocks, or a check its king steps out of. */
+export function orderWhatYIsFor(v: { kind: 'freed'; Y: string; own: string; foe: string; pawn: string; push: string; target: string } | { kind: 'dodge'; Y: string; own: string; san: string; from: string; mate: boolean }): string {
+  return v.kind === 'freed'
+    ? ` ${v.Y} in turn unblocks ${v.own} pawn on ${v.pawn}, so ${v.push} can come against ${v.foe} pawn on ${v.target}.`
+    : ` ${v.Y} in turn takes ${v.own} king out of the way of ${v.san}: with the king still on ${v.from}, that move would be ${v.mate ? 'mate' : 'check'}.`;
+}
+/** Why X comes before Y, by the reason the board shows (`reason`, decided by moveOrder). */
+export function orderReason(v: {
+  reason: 'square-ready' | 'removes-taker' | 'later-loss' | 'readies' | 'pins' | 'plain';
+  who: OrderSeat; X: string; Y: string; R: string; cost: string; heldCost: string; key: string;
+  yPiece: string; yTo: string; rPiece: string; rFrom: string; rTo: string; xTo: string; xPiece: string;
+  laterLoss: string; readyMove: string; readyPiece: string; readySquare: string;
+}): string {
+  const { X, Y, R, cost, yPiece, rPiece } = v;
+  const plain = v.who === 'held'
+    ? `${X} first, and the order matters: moving your ${yPiece} straight away ${v.heldCost}.`
+    : v.who === 'student'
+    ? rotateStem([
+      `${X} first — ${Y} straight away would have run into ${R}, ${cost}.`,
+      `The order matters: ${X} before ${Y}. ${Y} at once would have met ${R}, ${cost}.`,
+    ], v.key)
+    : rotateStem([
+      `Their ${X} comes first for a reason — ${Y} straight away would have run into your ${R}, ${cost}.`,
+      `They get the order right: ${X} before ${Y}, because ${Y} at once would have walked into your ${R}, ${cost}.`,
+    ], v.key);
+  switch (v.reason) {
+    case 'square-ready': return v.who === 'held'
+      ? `${X} has to come first: it makes the square safe for your ${yPiece}, which would be lost there right now.`
+      : v.who === 'student'
+      ? `${X} has to come first: it makes ${v.yTo} safe for your ${yPiece}. ${Y} straight away would lose it to ${R}.`
+      : `Their ${X} has to come first: it makes ${v.yTo} safe for their ${yPiece}. ${Y} straight away would lose it to your ${R}.`;
+    case 'removes-taker': return v.who === 'held'
+      ? `${X} first: it removes the piece that would take your ${yPiece} if it went first.`
+      : v.who === 'student'
+      ? `${X} first: it removes their ${rPiece} on ${v.rFrom}, the piece that would meet ${Y} with ${R}.`
+      : `Their ${X} comes first: it removes your ${rPiece} on ${v.rFrom}, which would meet ${Y} with ${R}.`;
+    case 'later-loss': return v.who === 'held'
+      ? `${X} has to come first: it guards the square your ${yPiece} goes to next, which would be lost there right now.`
+      : v.who === 'student'
+      ? `${X} has to come first: it guards ${v.yTo}, so ${Y} can follow safely. ${Y} straight away would lose the ${yPiece} to ${R} and ${v.laterLoss}.`
+      : `Their ${X} has to come first: it guards ${v.yTo}, so ${Y} can follow safely. ${Y} straight away would lose the ${yPiece} to your ${R} and ${v.laterLoss}.`;
+    case 'readies': return v.who === 'student'
+      ? `${X} first: it gets ${Y} ready to meet ${v.readyMove} by keeping their ${v.readyPiece} out of ${v.readySquare}, since from ${v.xTo} your ${v.xPiece} guards ${v.rTo}. ${Y} straight away would have run into ${R}, ${cost}.`
+      : `Their ${X} comes first: it gets ${Y} ready to meet your ${v.readyMove} by keeping your ${v.readyPiece} out of ${v.readySquare}, since from ${v.xTo} their ${v.xPiece} guards ${v.rTo}. ${Y} straight away would have run into your ${R}, ${cost}.`;
+    case 'pins': return v.who === 'student'
+      ? `${X} first: it pins their ${rPiece} on ${v.rFrom} to their king, so after it ${Y} can no longer be met by ${R}. ${Y} straight away would have run into ${R}, ${cost}.`
+      : `Their ${X} comes first: it pins your ${rPiece} on ${v.rFrom} to your king, so after it ${Y} can no longer be met by your ${R}. ${Y} straight away would have run into your ${R}, ${cost}.`;
+    default: return plain;
+  }
+}

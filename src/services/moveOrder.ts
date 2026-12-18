@@ -25,7 +25,8 @@ import { proofCut } from './exchangeLedger';
 import { MATERIAL_VALUE } from './pieceValues';
 import { sideToMoveAs } from './threatOut';
 import { legalSeeGainFor } from './positionReadingService';
-import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import { stemKeyOf } from '../utils/rotateStem';
+import { orderMakesPossible, orderReason, orderWhatYIsFor } from './teachingSentence';
 
 const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
 const MATE = 100_000;
@@ -190,17 +191,11 @@ export function moveOrder(
         // Y is the mover's next move in the engine's own line after X (the
         // caller's `followUpUci`), so "comes next" is the engine's word.
         if (held || (xLine.moves ?? [])[1] !== followUpUci) return null;
-        const whose = seat === 'student' ? 'your' : 'their';
-        const lead = seat === 'student' ? X : `Their ${X}`;
-        const text = `${lead} answers the check and clears ${x.from} for ${whose} ${later.piece === 'k' ? 'king' : NAME[later.piece] ?? 'piece'}: ${Y} comes next in the engine's line.`;
+        const text = orderMakesPossible({ check: true, who: seat === 'student' ? 'student' : 'their', X, Y, from: x.from, whose: seat === 'student' ? 'your' : 'their', piece: later.piece === 'k' ? 'king' : NAME[later.piece] ?? 'piece', later: '' });
         return { text, squares: [...new Set([x.to, x.from, later.from])],
           followUp: { san: later.san, uci: followUpUci }, answer: { san: '', uci: '' }, costCp: 0, about: seat, held: false };
       }
-      const text = held
-        ? `${X} first: it clears the way for your ${NAME[later.piece] ?? 'piece'}, which could not go there before.`
-        : seat === 'student'
-        ? `${X} comes first because it makes ${Y} possible: before it, ${Y} could not be played.`
-        : `Their ${X} comes first because it makes ${Y} possible: before it, ${Y} could not be played.`;
+      const text = orderMakesPossible({ check: false, who: held ? 'held' : seat === 'student' ? 'student' : 'their', X, Y, from: x.from, whose: '', piece: '', later: NAME[later.piece] ?? 'piece' });
       // WHAT Y IS FOR (mirror build 6, -FRuD #39: the king step makes the
       // knight's retreat possible, and the retreat is what lets the f-pawn
       // go): Y leaves a square right in front of its own pawn, and that pawn's
@@ -215,9 +210,9 @@ export function moveOrder(
       // still where it stood, and is no check once Y is played.
       const dodge = held || freed || later.piece !== 'k' ? null : kingDodges(c.fen(), xLine, followUpUci);
       const tail = freed
-        ? ` ${Y} in turn unblocks ${who[0]} pawn on ${freed.pawn}, so ${dotx(freed.push, x.color)} can come against ${who[1]} pawn on ${freed.target}.`
+        ? orderWhatYIsFor({ kind: 'freed', Y, own: who[0], foe: who[1], pawn: freed.pawn, push: dotx(freed.push, x.color), target: freed.target })
         : dodge
-        ? ` ${Y} in turn takes ${who[0]} king out of the way of ${dotx(dodge.san, x.color === 'w' ? 'b' : 'w')}: with the king still on ${later.from}, that move would be ${dodge.mate ? 'mate' : 'check'}.`
+        ? orderWhatYIsFor({ kind: 'dodge', Y, own: who[0], san: dotx(dodge.san, x.color === 'w' ? 'b' : 'w'), from: later.from, mate: dodge.mate })
         : '';
       const base = ahead ? text.replace('could not be played', 'cannot be played') : text;
       return { text: base + tail, squares: held ? [x.to, later.from] : [...new Set([x.to, later.from, later.to, ...(freed ? [freed.pawn, freed.push, freed.target] : [])])],
@@ -440,45 +435,13 @@ export function moveOrder(
   // without the square it lands on (the square would name the move). The
   // two-sentence stem lost its reason sentence on the live board.
   const heldCost = mates ? 'would have run into mate' : tempoHit ? 'would have been hit with tempo' : drops && r.captured ? `${DROPPED} your ${NAME[r.captured] ?? 'piece'}` : evalOnly ? 'would have been worse' : tempoOnly ? 'would have handed them a move with gain of time' : 'would have cost material';
-  const text = held
-    ? `${X} first, and the order matters: moving your ${NAME[y.piece] ?? 'piece'} straight away ${heldCost}.`
-    : seat === 'student'
-    ? rotateStem([
-      `${X} first — ${Y} straight away would have run into ${R}, ${cost}.`,
-      `The order matters: ${X} before ${Y}. ${Y} at once would have met ${R}, ${cost}.`,
-    ], key)
-    : rotateStem([
-      `Their ${X} comes first for a reason — ${Y} straight away would have run into your ${R}, ${cost}.`,
-      `They get the order right: ${X} before ${Y}, because ${Y} at once would have walked into your ${R}, ${cost}.`,
-    ], key);
-  // X removes the piece that would take Y: said as the reason for the order.
-  const said = squareReady
-    ? (held
-      ? `${X} has to come first: it makes the square safe for your ${NAME[y.piece] ?? 'piece'}, which would be lost there right now.`
-      : seat === 'student'
-      ? `${X} has to come first: it makes ${y.to} safe for your ${NAME[y.piece] ?? 'piece'}. ${Y} straight away would lose it to ${R}.`
-      : `Their ${X} has to come first: it makes ${y.to} safe for their ${NAME[y.piece] ?? 'piece'}. ${Y} straight away would lose it to your ${R}.`)
-    : removesTaker && cost === 'removes-taker'
-    ? (held
-      ? `${X} first: it removes the piece that would take your ${NAME[y.piece] ?? 'piece'} if it went first.`
-      : seat === 'student'
-      ? `${X} first: it removes their ${NAME[r.piece] ?? 'piece'} on ${r.from}, the piece that would meet ${Y} with ${R}.`
-      : `Their ${X} comes first: it removes your ${NAME[r.piece] ?? 'piece'} on ${r.from}, which would meet ${Y} with ${R}.`)
-    : laterLoss
-    ? (held
-      ? `${X} has to come first: it guards the square your ${NAME[y.piece] ?? 'piece'} goes to next, which would be lost there right now.`
-      : seat === 'student'
-      ? `${X} has to come first: it guards ${y.to}, so ${Y} can follow safely. ${Y} straight away would lose the ${NAME[y.piece] ?? 'piece'} to ${R} and ${dot(laterLoss, opp)}.`
-      : `Their ${X} has to come first: it guards ${y.to}, so ${Y} can follow safely. ${Y} straight away would lose the ${NAME[y.piece] ?? 'piece'} to your ${R} and ${dot(laterLoss, opp)}.`)
-    : readies && !held
-    ? (seat === 'student'
-      ? `${X} first: it gets ${Y} ready to meet ${dot(readies.split('|')[0], opp)} by keeping their ${readies.split('|')[2]} out of ${readies.split('|')[1]}, since from ${x.to} your ${x.piece === 'k' ? 'king' : NAME[x.piece] ?? 'piece'} guards ${r.to}. ${Y} straight away would have run into ${R}, ${cost}.`
-      : `Their ${X} comes first: it gets ${Y} ready to meet your ${dot(readies.split('|')[0], opp)} by keeping your ${readies.split('|')[2]} out of ${readies.split('|')[1]}, since from ${x.to} their ${x.piece === 'k' ? 'king' : NAME[x.piece] ?? 'piece'} guards ${r.to}. ${Y} straight away would have run into your ${R}, ${cost}.`)
-    : pinned && !held
-    ? (seat === 'student'
-      ? `${X} first: it pins their ${NAME[r.piece] ?? 'piece'} on ${r.from} to their king, so after it ${Y} can no longer be met by ${R}. ${Y} straight away would have run into ${R}, ${cost}.`
-      : `Their ${X} comes first: it pins your ${NAME[r.piece] ?? 'piece'} on ${r.from} to your king, so after it ${Y} can no longer be met by your ${R}. ${Y} straight away would have run into your ${R}, ${cost}.`)
-    : text;
+  const said = orderReason({
+    reason: squareReady ? 'square-ready' : removesTaker && cost === 'removes-taker' ? 'removes-taker' : laterLoss ? 'later-loss' : readies && !held ? 'readies' : pinned && !held ? 'pins' : 'plain',
+    who: held ? 'held' : seat === 'student' ? 'student' : 'their', X, Y, R, cost, heldCost, key,
+    yPiece: NAME[y.piece] ?? 'piece', yTo: y.to, rPiece: NAME[r.piece] ?? 'piece', rFrom: r.from, rTo: r.to, xTo: x.to,
+    xPiece: x.piece === 'k' ? 'king' : NAME[x.piece] ?? 'piece', laterLoss: laterLoss ? dot(laterLoss, opp) : '',
+    readyMove: readies ? dot(readies.split('|')[0], opp) : '', readyPiece: readies ? readies.split('|')[2] : '', readySquare: readies ? readies.split('|')[1] : '',
+  });
   const tensed = ahead
     ? said.replace(/would have been/g, 'would be').replace(/would simply have dropped/g, 'would simply drop').replace(/would have met/g, 'would meet').replace(/would have walked into/g, 'would walk into').replace(/would have /g, 'would ').replace(/^Their (\S+) comes first for a reason/, 'For them, $1 comes first')
       // the order is ahead of them, not one they played: not "they get it right"
