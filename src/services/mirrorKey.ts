@@ -85,11 +85,6 @@ const keyed = (k: string): number | undefined => {
   return best;
 };
 
-/** Whether a key is loaded. */
-export function mirrorKeyOn(): boolean {
-  return key !== null;
-}
-
 /** His order for a keyed sentence, or null when the sentence is not one of his ideas. */
 export function mirrorOrder(text: string): number | null {
   if (!key) return null;

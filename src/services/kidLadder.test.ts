@@ -2,7 +2,10 @@
 // true on the board, the three habits in fixed words, process praise only.
 import { describe, it, expect } from 'vitest';
 import { Chess } from 'chess.js';
-import { KID_HABIT_LINE, KID_LOOK_LINE, KID_PRAISE_LINE, KID_WORD_LIMIT, kidHabitFor, kidHint, kidPraise, kidShowMe, kidSolveOf } from './kidLadder';
+import { KID_HABIT_LINE, KID_LOOK_LINE, KID_PRAISE_LINE, kidHabitFor, kidHint, kidPraise, kidShowMe, kidSolveOf } from './kidLadder';
+
+/** The kid register's word limit a line is held to (rule 6 of the kid section). */
+const KID_WORD_LIMIT = 8;
 
 const fenOf = (sans: string[]): string => { const c = new Chess(); for (const s of sans) c.move(s); return c.fen(); };
 // Scholar's mate set up: White to play Qxf7#.

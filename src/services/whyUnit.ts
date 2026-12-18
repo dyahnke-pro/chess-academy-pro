@@ -768,6 +768,3 @@ export function lessonBookWhy(i: { fenBefore: string; taughtSan: string; altSan:
 export function whyUnitState(r: WhyResult | null): WhyUnitState | null {
   return r === null ? null : r.unit ? 'built' : r.missing;
 }
-
-/** Words in a why: the brief cap (2 sentences, 30 words) holds by construction. */
-export function whyWords(text: string): number { return text.split(/\s+/).filter(Boolean).length; }

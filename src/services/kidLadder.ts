@@ -27,7 +27,6 @@ export const KID_PRAISE_LINE: Record<KidHabit, string> = {
   free: 'You looked for a free capture.',
   king: 'You checked where the king could go.',
 };
-export const KID_WORD_LIMIT = 8;
 const PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 
 export interface KidStep { text: string; light: string[] }

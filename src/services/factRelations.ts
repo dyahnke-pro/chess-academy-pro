@@ -107,18 +107,6 @@ export function factRelations(f: RelationBasisInput): FactRelations {
   return out;
 }
 
-/** WHICH WAY THE CAUSE RUNS between two facts said one after the other:
- *  the first's line changes what the second stands on ('first-causes'), the
- *  reverse ('second-causes'), or no computed link (null). The composer picks
- *  the word that joins them from this (his habit: "so", "because"). */
-export function causeDirection(a: RelationBasisInput, b: RelationBasisInput): 'first-causes' | 'second-causes' | null {
-  const ra = factRelations(a);
-  const rb = factRelations(b);
-  for (const k of ra.causes) if (rb.needs.has(k)) return 'first-causes';
-  for (const k of rb.causes) if (ra.needs.has(k)) return 'second-causes';
-  return null;
-}
-
 /** CAUSE → EFFECT (the strongest link, strength 3 in the plan): one fact's
  *  line changes a relation the other's claim stands on. */
 export function causeEffect(a: RelationBasisInput, b: RelationBasisInput): boolean {

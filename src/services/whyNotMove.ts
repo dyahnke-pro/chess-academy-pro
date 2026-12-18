@@ -37,10 +37,6 @@ import { namedMovePrice } from './namedMovePrice';
 import { occupant } from '../utils/occupant';
 import { withMover } from '../utils/sideToMove';
 
-/** A cost under this (cp, the mover's seat) is the engine calling the try
- *  about as good as its best: the reason is still the board's, and the
- *  sentence says the engine rates it close. */
-export const WHY_NOT_CLOSE_CP = 30;
 /** How many of the engine's next-best moves a player weighs beside its best. */
 export const WHY_NOT_ENGINE_RANKS = 3;
 /** How many of the eye's picks a player weighs. */

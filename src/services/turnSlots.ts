@@ -66,18 +66,6 @@ export function spokenText(t: TurnSlots): string {
   return order.map((k) => slots[k]?.text).filter((x): x is string => !!x).join(' ');
 }
 
-/** The slot row for the turn's record (fix K): each slot filled or why empty. */
-export function slotRow(t: TurnSlots): Record<string, string> {
-  const out: Record<string, string> = { kind: t.kind };
-  for (const [k, v] of Object.entries(t.slots as unknown as Record<string, SlotFill>)) out[k] = v.text ? `filled:${v.computer ?? '?'}` : `empty:${v.empty}`;
-  return out;
-}
-
-/** FIX B — stakes rank INSIDE a slot only: the best candidate for one slot. */
-export function bestInSlot<T extends { stakes: number }>(candidates: readonly T[]): T | null {
-  return candidates.reduce<T | null>((b, c) => (!b || c.stakes > b.stakes ? c : b), null);
-}
-
 /** A JOB WITH NO WHY: the better move's reason only names where a piece
  *  goes ("it would head on to b2") — a destination, not what it is for. */
 export function bareDestination(text: string): boolean {

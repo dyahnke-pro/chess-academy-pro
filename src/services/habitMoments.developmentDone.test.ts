@@ -3,16 +3,16 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { habitMoments } from './habitMoments';
 import { renderHabitMoment } from './teachingSentence';
-import { setRawFiring } from './firingSwitch';
+import { setRawFiringForTests } from './firingSwitch';
 
 // The game board before White's move 12 (Kh2 was played).
 const FEN = 'r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 w - - 2 12';
 const run = (fen: string, san: string, history: string[] = []) => habitMoments({ fenBefore: fen, san, history, student: 'w', before: [], after: [], every: null, clock: null }).find((x) => x.kind === 'development-done');
-afterEach(() => { setRawFiring(false); });
+afterEach(() => { setRawFiringForTests(false); });
 
 describe('development-done', () => {
   it('the row board (WHEN rules lifted): the plan starts on the kingside, f4 against e5, because c5 is held', () => {
-    setRawFiring(true);
+    setRawFiringForTests(true);
     const m = run(FEN, 'Kh2');
     expect(m).toBeDefined();
     if (!m) return;
@@ -29,11 +29,11 @@ describe('development-done', () => {
     expect(run('r1bq1rk1/ppp2pp1/1bnp1n1p/4p3/2B1P3/2NPBN1P/PPP2PP1/R2Q1RK1 w - - 0 9', 'Qd2', [...history, 'h3', 'h6'])).toBeUndefined();
   });
   it('control: a bishop still at home — not said', () => {
-    setRawFiring(true);
+    setRawFiringForTests(true);
     expect(run('r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3B1N1P/P1P2PP1/R1BQ1RK1 w - - 2 12', 'Kh2')).toBeUndefined();
   });
   it('control: the king not castled — not said', () => {
-    setRawFiring(true);
+    setRawFiringForTests(true);
     expect(run('r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2QK2R w KQ - 2 12', 'Qd2')).toBeUndefined();
   });
   it('control: no game record and the switch off — not said', () => {

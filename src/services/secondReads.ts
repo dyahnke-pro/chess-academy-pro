@@ -36,7 +36,3 @@ export function addSecondRead(fen: string, read: SecondRead): void {
 export function secondReadsOf(fen: string): readonly SecondRead[] {
   return STORE.get(key(fen)) ?? [];
 }
-
-export function clearSecondReads(): void {
-  STORE.clear();
-}

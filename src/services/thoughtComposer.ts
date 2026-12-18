@@ -767,7 +767,7 @@ const MOVE_STEPS: ReadonlySet<ThoughtStep> = new Set<ThoughtStep>(['yours', 'the
 /** WHEN ANOTHER LINE ALREADY LEADS THE MOVE'S STEP (Review's rule or point
  *  on the same move), a fact here speaks unless it restates the board or says
  *  that line's squares again — a hidden consequence always speaks. */
-export function speaksBehindLead(f: ThoughtFact, leadSquares: ReadonlySet<string>): boolean {
+function speaksBehindLead(f: ThoughtFact, leadSquares: ReadonlySet<string>): boolean {
   if (f.restates === true) return false;
   const depth = factDepth(f);
   // Behind a line that already teaches the move, what anyone sees adds nothing

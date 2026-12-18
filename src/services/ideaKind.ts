@@ -104,11 +104,6 @@ export function depthClaim(kind: string, squares: readonly string[], fen: string
   return `pf:${kind}:${where}@${fen.split(' ').slice(0, 2).join(' ')}`;
 }
 
-/** Does a fact claim a file opened (`fileClaim`)? */
-export function claimsFile(claims: readonly string[] | undefined): boolean {
-  return (claims ?? []).some((c) => c.startsWith('opens-file:'));
-}
-
 /** 🔴 TWO LABELS, ONE CLAIM (2026-12-03). "This move hits their pawn on c2" is
  *  the same claim whether the producer called it a `threat` or `pressure` — the
  *  words are a register choice, not a different fact. Keyed on the exact kind,

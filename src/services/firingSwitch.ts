@@ -6,7 +6,7 @@
  * truth, the move existing) are untouched. Default OFF: the app is unchanged.
  *
  * Read once: `DANYA_RAW_FIRING=1` in the environment (node, vitest), or
- * `setRawFiring(true)` from a bench script.
+ * `setRawFiringForTests(true)` from a bench script.
  */
 let raw: boolean | null = null;
 
@@ -25,6 +25,6 @@ export function rawFiring(): boolean {
 }
 
 /** Turn the switch on or off from code (a bench run); `null` re-reads the env. */
-export function setRawFiring(on: boolean | null): void {
+export function setRawFiringForTests(on: boolean | null): void {
   raw = on;
 }

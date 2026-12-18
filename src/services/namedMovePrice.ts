@@ -49,19 +49,3 @@ export function namedMovePrice(fen: string, san: string, pools: ReadonlyArray<Re
   for (const pool of pools) for (const l of pool ?? []) if (l.moves[0] === mv.uci) return priced(mv, l);
   return null;
 }
-
-/** The price of `san` on `fen` from one engine search; with `against`, that
- *  move scored in the SAME search (index 1 of the result). */
-export async function namedMovePriceByEngine(fen: string, san: string, scorer: MoveScorer, depth: number, against: string | null = null): Promise<NamedMovePrice[]> {
-  const mv = moveOf(fen, san);
-  const other = against ? moveOf(fen, against) : null;
-  if (!mv) return [];
-  const ucis = other && other.uci !== mv.uci ? [mv.uci, other.uci] : [mv.uci];
-  const scored = await scorer.scoreMoves(fen, ucis, depth);
-  const out: NamedMovePrice[] = [];
-  for (const target of other && other.uci !== mv.uci ? [mv, other] : [mv]) {
-    const s = scored.find((x) => x.moves[0] === target.uci);
-    if (s) out.push(priced(target, s));
-  }
-  return out;
-}

@@ -31,6 +31,10 @@ const TEST_SUPPORT: Record<string, string> = {
   'src/data/narrationBoardClaims.sources.ts': 'source collector for the narration board-claims gate',
   'src/data/narrationSources.ts': 'the narration sources[] resolver the content gates call',
   'src/data/openingWalkthroughs/auditMoveQuality.ts': 'offline Stockfish move-quality audit of the walkthrough data',
+  'src/services/danyaDecider.ts': 'the fitted decider the Danya bench measures against his notes — set aside, unwired (CLAUDE.md: the build no longer depends on Danya, 2026-12-17)',
+  'src/services/danyaFiring.ts': 'the Danya bench\'s firing record (measurement only, set aside 2026-12-17)',
+  'src/services/danyaSelect.ts': 'the fitted selector (COMPOSER_SELECT) the bench measures — set aside, unwired (CLAUDE.md, 2026-12-17)',
+  'src/services/mirrorKey.ts': 'the mirror key, a test tool (CLAUDE.md: "mirrorKey stays a test tool", 2026-12-17)',
   'src/services/memoryLifetimes.ts': 'the memory-lifetimes table its gate test checks (ship-check lists it)',
   'src/utils/dbAnchor.ts': 'the G3 DB-anchor rule the gem and lesson gates apply (mirrored in mine-punish-gems)',
 };

@@ -9,7 +9,9 @@ import { writeFileSync } from 'node:fs';
 vi.mock('./appAuditor', () => ({ logAppAudit: () => Promise.resolve() }));
 import { learnMistakeTurns, learnMistakeTurn, turnDecisionWhy, type TurnRead, type LearnMistakeInput } from './learnMistakeTurn';
 import { NEW_GAME_MEMORY } from './mistakeLesson';
-import { decisionWhy, whyWords, whyUnitState } from './whyUnit';
+import { decisionWhy, whyUnitState } from './whyUnit';
+
+const whyWords = (text: string): number => text.split(/\s+/).filter(Boolean).length;
 import { NO_PROOF } from './proof';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
 import { onLearnTurn, type LearnTurnRow, type WhyUnitState } from './coachDecisionEvents';
