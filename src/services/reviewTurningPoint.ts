@@ -130,17 +130,25 @@ export function buildCriticalMomentQuestion(
   segments: ReadonlyArray<TurningPointSegmentLike>,
   reads: ReadonlyMap<number, CriticalMomentRead>,
   playerColor: 'white' | 'black',
+  /** THE RECORD STEERS (COACH-PERSONA §6b, David 2026-12-17: "Review asks
+   *  first about the game's biggest slip, of the kind the record shows most"):
+   *  the boards of THIS game where the student slipped in the kind their record
+   *  shows most (`reviewSteerBoards`). A candidate on one of them is asked
+   *  first; inside the steered set, and with no steer, the criticality order
+   *  below decides. Nothing about the record is said — it only chooses.
+   *  REQUIRED, so a caller decides; `NO_STEER` = no record yet. */
+  steer: ReadonlySet<string>,
 ): CriticalMomentQuestion | null {
-  let best: { seg: TurningPointSegmentLike & { fenBefore: string }; read: SpeakingCriticalMoment } | null = null;
+  let best: { seg: TurningPointSegmentLike & { fenBefore: string }; read: SpeakingCriticalMoment; steered: boolean } | null = null;
   for (const seg of segments) {
     if (seg.playerColor !== playerColor) continue;   // only the student's own decisions
     if (!seg.fenBefore) continue;
     const fenBefore = seg.fenBefore;
     const read = reads.get(seg.ply) ?? null;
     if (!criticalMomentSpeaks(read)) continue;
-    const here = { seg: { ...seg, fenBefore }, read };
+    const here = { seg: { ...seg, fenBefore }, read, steered: steer.has(boardKey(fenBefore)) };
     if (!best) { best = here; continue; }
-    const better = read.count !== best.read.count
+    const better = here.steered !== best.steered ? here.steered : read.count !== best.read.count
       ? read.count < best.read.count
       : read.gapCp !== best.read.gapCp
         ? read.gapCp > best.read.gapCp
@@ -185,6 +193,30 @@ export function buildCriticalMomentQuestion(
     gapCp: read.gapCp,
     revealLines: [...(read.bestReason?.line ? [read.bestReason.line] : []), ...(read.discardedProofs ?? []).map((d) => d.line)],
   };
+}
+
+/** No record to steer by: pure criticality. */
+export const NO_STEER: ReadonlySet<string> = new Set();
+
+/** A board's identity for the steer: pieces, side, castling, en passant. */
+export function boardKey(fen: string): string { return fen.split(' ').slice(0, 4).join(' '); }
+
+/** One mistake row of the student's record, as the steer reads it. */
+export interface SteerRow { tag: string; fen: string; sourceGameId?: string | null; setup?: true }
+
+/** THE BOARDS REVIEW ASKS FIRST: this game's slips of the kind the record
+ *  shows most. The kind is the row's tag, counted over the whole record (every
+ *  game, set-up halves and 'other' left out — 'other' is no kind); a tie goes to
+ *  the kind this game has (so the steer lands), then by name. Empty when the
+ *  record is empty or this game holds no slip of that kind. */
+export function reviewSteerBoards(record: readonly SteerRow[], gameId: string): ReadonlySet<string> {
+  const counts = new Map<string, number>();
+  for (const r of record) if (!r.setup && r.tag !== 'other') counts.set(r.tag, (counts.get(r.tag) ?? 0) + 1);
+  const inGame = record.filter((r) => r.sourceGameId === gameId && !r.setup && r.tag !== 'other');
+  const hasInGame = new Set(inGame.map((r) => r.tag));
+  const top = [...counts.entries()].sort((a, b) => (b[1] - a[1]) || (Number(hasInGame.has(b[0])) - Number(hasInGame.has(a[0]))) || a[0].localeCompare(b[0]))[0]?.[0];
+  if (!top) return NO_STEER;
+  return new Set(inGame.filter((r) => r.tag === top).map((r) => boardKey(r.fen)));
 }
 
 /** Grade the student's pick against the moves that actually held. */

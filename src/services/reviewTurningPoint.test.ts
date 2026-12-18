@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
   buildCriticalMomentQuestion,
   judgeCriticalMomentPick,
+  reviewSteerBoards,
+  NO_STEER,
   type TurningPointSegmentLike,
   type CriticalMomentRead,
 } from './reviewTurningPoint';
@@ -30,7 +32,7 @@ describe('the critical moment, asked — review’s second register', () => {
   it('asks at a ply the SWING card can never reach — a found only-move costs nothing', () => {
     const segments = [seg()];                     // evalBefore === evalAfter → zero swing
     expect(rankTurns(segments)).toHaveLength(0);
-    const q = buildCriticalMomentQuestion(segments, new Map([[21, readAt(1)]]), 'white');
+    const q = buildCriticalMomentQuestion(segments, new Map([[21, readAt(1)]]), 'white', NO_STEER);
     expect(q?.ply).toBe(21);
     expect(q?.found).toBe(true);
     expect(q?.register).toBe('credit');
@@ -38,13 +40,13 @@ describe('the critical moment, asked — review’s second register', () => {
   });
 
   it('NEVER asks a student to find a move they played (\u00a7G4.5.2)', () => {
-    const credit = buildCriticalMomentQuestion([seg({ san: 'e4' })], new Map([[21, readAt(1)]]), 'white');
+    const credit = buildCriticalMomentQuestion([seg({ san: 'e4' })], new Map([[21, readAt(1)]]), 'white', NO_STEER);
     expect(credit?.register).toBe('credit');
     expect(credit?.question).toBeNull();
   });
 
   it('withholds the move in the question and names it only in the reveal', () => {
-    const q = buildCriticalMomentQuestion([seg({ san: 'd4' })], new Map([[21, readAt(1)]]), 'white');
+    const q = buildCriticalMomentQuestion([seg({ san: 'd4' })], new Map([[21, readAt(1)]]), 'white', NO_STEER);
     expect(q?.register).toBe('ask');
     expect(q?.question).toContain('?');
     expect(q?.question).not.toContain('e4');
@@ -53,7 +55,7 @@ describe('the critical moment, asked — review’s second register', () => {
   });
 
   it('names what they actually played when their move did not hold', () => {
-    const q = buildCriticalMomentQuestion([seg({ san: 'd4' })], new Map([[21, readAt(1)]]), 'white');
+    const q = buildCriticalMomentQuestion([seg({ san: 'd4' })], new Map([[21, readAt(1)]]), 'white', NO_STEER);
     expect(q?.found).toBe(false);
     expect(q?.reveal).toContain('You played d4');
     expect(q?.reveal).toContain('Only one move kept you level here, and it was e4');
@@ -62,25 +64,25 @@ describe('the critical moment, asked — review’s second register', () => {
   it('selects by CRITICALITY — one-move before two-move, then the widest gap', () => {
     const segs = [seg({ ply: 11 }), seg({ ply: 21 }), seg({ ply: 31 })];
     const reads = new Map([[11, readAt(2)], [21, readAt(1, 300)], [31, readAt(1, 900)]]);
-    expect(buildCriticalMomentQuestion(segs, reads, 'white')?.ply).toBe(31);
+    expect(buildCriticalMomentQuestion(segs, reads, 'white', NO_STEER)?.ply).toBe(31);
     // Drop the widest one-move ply → the other one-move ply still beats the fork.
     reads.delete(31);
-    expect(buildCriticalMomentQuestion(segs, reads, 'white')?.ply).toBe(21);
+    expect(buildCriticalMomentQuestion(segs, reads, 'white', NO_STEER)?.ply).toBe(21);
   });
 
   it('never asks about the OPPONENT’s decision', () => {
-    const q = buildCriticalMomentQuestion([seg({ playerColor: 'black' })], new Map([[21, readAt(1)]]), 'white');
+    const q = buildCriticalMomentQuestion([seg({ playerColor: 'black' })], new Map([[21, readAt(1)]]), 'white', NO_STEER);
     expect(q).toBeNull();
   });
 
   it('NEGATIVE CONTROL — an unresolved read asks nothing, and no reads asks nothing', () => {
-    expect(buildCriticalMomentQuestion([seg()], new Map([[21, readAt(3)]]), 'white')).toBeNull();
-    expect(buildCriticalMomentQuestion([seg()], new Map(), 'white')).toBeNull();
-    expect(buildCriticalMomentQuestion([], new Map([[21, readAt(1)]]), 'white')).toBeNull();
+    expect(buildCriticalMomentQuestion([seg()], new Map([[21, readAt(3)]]), 'white', NO_STEER)).toBeNull();
+    expect(buildCriticalMomentQuestion([seg()], new Map(), 'white', NO_STEER)).toBeNull();
+    expect(buildCriticalMomentQuestion([], new Map([[21, readAt(1)]]), 'white', NO_STEER)).toBeNull();
   });
 
   it('grades a pick against the moves that actually held', () => {
-    const q = buildCriticalMomentQuestion([seg()], new Map([[21, readAt(1)]]), 'white')!;
+    const q = buildCriticalMomentQuestion([seg()], new Map([[21, readAt(1)]]), 'white', NO_STEER)!;
     expect(judgeCriticalMomentPick(q, 'e4')).toBe(true);
     expect(judgeCriticalMomentPick(q, 'Nf3')).toBe(false);
   });
@@ -110,14 +112,14 @@ describe('the critical moment — the three registers', () => {
   });
 
   it('CREDIT — they held it: stated, never asked, no chips', () => {
-    const q = buildCriticalMomentQuestion([seg('e4')], new Map([[21, readOne]]), 'white')!;
+    const q = buildCriticalMomentQuestion([seg('e4')], new Map([[21, readOne]]), 'white', NO_STEER)!;
     expect(q.register).toBe('credit');
     expect(q.question).toBeNull();
     expect(q.choices).toEqual([]);
   });
 
   it('ASK — they missed the ONLY move: a real question, chips from the fan itself', () => {
-    const q = buildCriticalMomentQuestion([seg('d4')], new Map([[21, readOne]]), 'white')!;
+    const q = buildCriticalMomentQuestion([seg('d4')], new Map([[21, readOne]]), 'white', NO_STEER)!;
     expect(q.register).toBe('ask');
     expect(q.question).toBeTruthy();
     expect([...q.choices].sort()).toEqual(['Nf3', 'd4', 'e4']);
@@ -127,14 +129,14 @@ describe('the critical moment — the three registers', () => {
 
   it('ASK — the chip order rotates on the ply, so the answer is not always first', () => {
     const at = (ply: number): readonly string[] =>
-      buildCriticalMomentQuestion([{ ...seg('d4'), ply }], new Map([[ply, readOne]]), 'white')!.choices;
+      buildCriticalMomentQuestion([{ ...seg('d4'), ply }], new Map([[ply, readOne]]), 'white', NO_STEER)!.choices;
     const orders = new Set([at(21).join(), at(22).join(), at(23).join()]);
     expect(orders.size).toBeGreaterThan(1);
     expect(at(21)).toEqual(at(21));   // deterministic, never Math.random
   });
 
   it('NOTE — they missed a TWO-move fork: stated, because two right chips is not a question', () => {
-    const q = buildCriticalMomentQuestion([seg('Nf3')], new Map([[21, readTwo]]), 'white')!;
+    const q = buildCriticalMomentQuestion([seg('Nf3')], new Map([[21, readTwo]]), 'white', NO_STEER)!;
     expect(q.register).toBe('note');
     expect(q.question).toBeNull();
     expect(q.choices).toEqual([]);
@@ -143,7 +145,44 @@ describe('the critical moment — the three registers', () => {
   });
 
   it('the chips always include what they actually played, even off the fan', () => {
-    const q = buildCriticalMomentQuestion([seg('h3')], new Map([[21, readOne]]), 'white')!;
+    const q = buildCriticalMomentQuestion([seg('h3')], new Map([[21, readOne]]), 'white', NO_STEER)!;
     expect([...q.choices].sort()).toEqual(['Nf3', 'd4', 'e4', 'h3']);
+  });
+});
+
+// COACH-PERSONA §6b (David 2026-12-17): Review asks first about the game's
+// biggest slip OF THE KIND THE RECORD SHOWS MOST. The record steers which
+// moment is asked; it is never read back.
+describe('the record steers the first question', () => {
+  const A = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+  const B = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
+  const fan = (gap: number): CriticalMomentRead =>
+    readCriticalMoment({ topLines: [0, -gap, -900].map((evaluation, i) => ({ rank: i + 1, evaluation, mate: null, bound: null, moves: ['g1f3'] })), moverColor: 'w', fen: B })!;
+  const segs: TurningPointSegmentLike[] = [
+    { ply: 3, moveNumber: 2, san: 'a3', playerColor: 'white', evalBefore: 0, evalAfter: -300, classification: 'mistake', fenBefore: B },
+    { ply: 5, moveNumber: 3, san: 'h3', playerColor: 'white', evalBefore: 0, evalAfter: -500, classification: 'blunder', fenBefore: B.replace(' 0 2', ' 0 3') },
+  ];
+  const reads = new Map([[3, fan(300)], [5, fan(600)]]);
+  const record = [
+    { tag: 'hanging-piece', fen: A, sourceGameId: 'old1' },
+    { tag: 'hanging-piece', fen: A, sourceGameId: 'old2' },
+    { tag: 'hanging-piece', fen: B, sourceGameId: 'g' },
+    { tag: 'missed-tactic', fen: B.replace(' 0 2', ' 0 3'), sourceGameId: 'g' },
+  ];
+  it('picks the kind the record shows most, across games, and returns this game\'s boards of it', () => {
+    const steer = reviewSteerBoards(record, 'g');
+    expect([...steer]).toEqual([B.split(' ').slice(0, 4).join(' ')]);
+    expect(reviewSteerBoards([], 'g')).toBe(NO_STEER);
+    expect(reviewSteerBoards([{ tag: 'other', fen: A, sourceGameId: 'g' }], 'g').size).toBe(0);
+  });
+  it('the steered slip is asked first, ahead of a wider gap elsewhere', () => {
+    const plain = buildCriticalMomentQuestion(segs, reads, 'white', NO_STEER);
+    expect(plain?.ply).toBe(5);                  // no record: the widest gap
+    const s3 = { ...segs[0], fenBefore: A.replace(' b ', ' w ') };
+    const steered = buildCriticalMomentQuestion([s3, segs[1]], new Map([[3, fan(300)], [5, fan(600)]]), 'white', new Set([A.replace(' b ', ' w ').split(' ').slice(0, 4).join(' ')]));
+    expect(steered?.ply).toBe(3);                // the record's kind is asked first
+    expect(steered?.register).toBe('ask');       // still a question, before any reveal
+    expect(steered?.question).toBeTruthy();
+    expect(steered?.reveal.startsWith('You played a3.')).toBe(true);
   });
 });

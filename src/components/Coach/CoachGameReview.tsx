@@ -52,7 +52,7 @@ import { gradeExploredMove } from '../../services/exploredMoveGrade';
 import { holdBatchAnalysis, scanCriticalMoments, recordPromptedFind, recordFreeBoardFind } from '../../services/gameAnalysisService';
 import { classifyGameTheme, type GameThemeResult } from '../../services/gameThemeClassifier';
 import { findRewindTarget, type RewindTarget } from '../../services/blunderRewind';
-import { buildCriticalMomentQuestion, judgeCriticalMomentPick, type CriticalMomentQuestion } from '../../services/reviewTurningPoint';
+import { buildCriticalMomentQuestion, judgeCriticalMomentPick, reviewSteerBoards, type CriticalMomentQuestion } from '../../services/reviewTurningPoint';
 import { computeTurningPointHinge } from '../../services/reviewHinge';
 import { DEFAULT_STUDENT_RATING } from '../../services/ratingBands';
 import { renderThesis } from '../../services/teachingSelector';
@@ -995,7 +995,11 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
           if (ac.signal.aborted) return;
           criticalReadsRef.current = { gameId: props.gameId, reads };
         }
-        const q = buildCriticalMomentQuestion(walkNarration.segments, reads, playerColor);
+        // The record steers which moment is asked first (§6b): this game's
+        // slips of the kind the record shows most. Never said aloud.
+        const steer = reviewSteerBoards(await db.misconceptionTags.toArray().catch(() => []), props.gameId ?? '');
+        if (ac.signal.aborted) return;
+        const q = buildCriticalMomentQuestion(walkNarration.segments, reads, playerColor, steer);
         if (!q) return;   // none yet — a later narration rebuild may still find one
         criticalScanGameRef.current = props.gameId;
         setCriticalMoment(q);
@@ -1003,7 +1007,7 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
           kind: 'coach-surface-migrated',
           category: 'subsystem',
           source: 'CoachGameReview.criticalMoment',
-          summary: `critical moment @ply ${q.ply} register=${q.register} count=${q.count} stake=${q.stake} gap=${q.gapCp}cp played=${q.playedSan} held=${q.found}`,
+          summary: `critical moment @ply ${q.ply} steered=${steer.size > 0} register=${q.register} count=${q.count} stake=${q.stake} gap=${q.gapCp}cp played=${q.playedSan} held=${q.found}`,
           fen: q.fenBefore,
         });
       } catch { /* no engine, no question — the honest outcome */ }
