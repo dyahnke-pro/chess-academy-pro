@@ -17,7 +17,12 @@ const READS = process.env.WHY_REAL_READS ?? 'audit-reports/why-real.reads.json';
 const san = (fen: string, u: string): string | null => { try { return new Chess(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })?.san ?? null; } catch { return null; } };
 
 it.runIf(process.env.WHY_REAL && existsSync(READS))('the why on real moments', () => {
-  const { moments } = JSON.parse(readFileSync(READS, 'utf8')) as { moments: Moment[] };
+  const { moments: raw } = JSON.parse(readFileSync(READS, 'utf8')) as { moments: Moment[] };
+  // WHY_REAL_OPEN=1: read every board without its WDL (the reads stop at six
+  // pawns, so the eval alone never decides one), to see
+  // what the decided gate holds back.
+  const open = !!process.env.WHY_REAL_OPEN;
+  const moments = open ? raw.map((m) => ({ ...m, lines: m.lines.map((l) => ({ ...l, wdl: null })) })) : raw;
   const rows: Array<Record<string, unknown>> = [];
   const fires: Record<string, number> = {};
   const anyFires: Record<string, number> = {};

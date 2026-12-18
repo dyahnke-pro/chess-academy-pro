@@ -193,6 +193,11 @@ const tryMove = (fen: string, m: { from: string; to: string }): Chess | null => 
  *  room, space or freedom read after it is its side effect (real games:
  *  Nxd5, …Nxd4 against …fxe4, …f6 against …Rxh4). */
 const eitherCaptures = (c: Ctx): boolean => !!c.good.move.captured || !!c.other.move.captured;
+/** `color` could castle on `wing` with the move, on this board. */
+function castlesNow(b: Chess, color: Color, wing: 'k' | 'q'): boolean {
+  const f = b.fen().split(' '); f[1] = color; f[3] = '-';
+  try { return new Chess(f.join(' ')).moves({ verbose: true }).some((m) => (wing === 'k' ? m.isKingsideCastle() : m.isQueensideCastle())); } catch { return false; }
+}
 /** The legal moves of the piece on `sq`, as if its side were to move. */
 function movesOf(b: Chess, sq: Square): number {
   const p = b.get(sq);
@@ -288,6 +293,10 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     const o = castlingTakenAway(c.fen, c.other.san, c.mover);
     if (o && o.key === t.key) return null;
     const wing = t.wing === 'k' ? 'short' : 'long';
+    // "Let their king castle" only where it could, on their move after the
+    // other one: nothing of theirs still between king and rook (real games:
+    // …Bb7, "let their king castle short" with their bishop on f1).
+    if (!castlesNow(c.other.board, c.them, t.wing)) return null;
     return { square: t.squares[t.squares.length - 1] ?? null, job: 'covers a square their king must cross to castle', failsPast: `let their king castle ${wing}`, failsWould: `let their king castle ${wing}`, mechanism: true };
   },
   // A ROOK TO THE OPEN FILE (`findOpenFiles`): the good move puts a rook on an
@@ -323,6 +332,8 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
   // the centre; after the other the king stands further out.
   'endgame-king': (c) => {
     if (c.phase !== 'endgame' || c.good.move.piece !== 'k') return null;
+    // Beside a capture the trade is the reason (real games: …Bxe4 against …Kc7).
+    if (eitherCaptures(c)) return null;
     const kg = kingOf(c.good.board, c.mover); const ko = kingOf(c.other.board, c.mover);
     if (!kg || !ko || centreDistance(ko) - centreDistance(kg) < 1) return null;
     // "Far from the centre" only when it is: a king one step off it (d6) is
@@ -847,8 +858,15 @@ export function boardCauses(fen: string, goodLine: readonly string[], otherLine:
   // ("Bd3 left your queen shut in" where …Qg5+ is the point). A check against
   // the king is still the king shelter's own story.
   const tactic = forcingContinuation(fen, otherLine, 1) ?? forcingContinuation(fen, goodLine, 2);
+  // THE OTHER LINE PLAYS THE GOOD MOVE NEXT: the difference is the move in
+  // between, never the good move's own job, which the other line gets a move
+  // later (real games: …exd3 Bxd3 Nc6 "left a minor piece at home"; …Qe4+
+  // Ka1 Kd7 "left your king less sheltered"). A positional edge then speaks
+  // for nothing; a tactic may still be what the tempo gave away.
+  const goodNext = c.otherLine[2] === goodLine[0];
   const out: BoardCause[] = [];
   for (const reader of Object.keys(READERS) as WhyCauseReader[]) {
+    if (goodNext && READER_KIND[reader] === 'positional') continue;
     if (forcing && !THREAT_READERS.has(reader)) continue;
     if (tactic && !THREAT_READERS.has(reader) && !(tactic === 'check' && reader === 'king-shelter')) continue;
     let r: ReturnType<Reader> = null;
