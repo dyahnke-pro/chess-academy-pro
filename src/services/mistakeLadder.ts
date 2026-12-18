@@ -192,18 +192,25 @@ function firstStudentLossPly(fenBefore: string, playedSan: string, reply: readon
 }
 
 /** RUNG 1 FOR A CHANCE WALKED PAST, when the error computer has no words for
- *  it: what the best line would have won, by the piece, never its square. */
+ *  it: what the best line would have won, by the piece, never its square.
+ *  Read on the line's SETTLED count (`whyUnit.lineOutcome`, the one settled
+ *  reading): a trade (Bxf6 gxf6) wins nothing, and a piece is named only when
+ *  the line nets it (comb 13). */
 export function chanceSlipped(fenBefore: string, bestLineUci: readonly string[]): string | null {
   try {
     const c = new Chess(fenBefore); const me = c.turn();
     for (const u of bestLineUci) {
       const m = playUci(c, u);
       if (!m) return null;
-      if (m.color === me && m.captured && VALUE[m.captured] >= 3) {
-        return `Your move let a chance slip: there was ${m.captured === 'q' ? 'their queen' : `a ${NAME[m.captured]}`} to win.`;
-      }
       if (m.color === me && c.isCheckmate()) return 'Your move let a chance slip: there was a mate on the board.';
     }
+    const o = lineOutcome(fenBefore, bestLineUci, me);
+    if (!o.legal || !o.settled || o.net < 1) return null;
+    const won = o.events
+      .filter((e) => e.kind === 'material' && e.color === me && e.piece !== null && VALUE[e.piece] >= 3 && VALUE[e.piece] <= o.net)
+      .sort((a, b) => VALUE[b.piece as PieceSymbol] - VALUE[a.piece as PieceSymbol])[0];
+    if (won?.piece) return `Your move let a chance slip: there was ${won.piece === 'q' ? 'their queen' : `a ${NAME[won.piece]}`} to win.`;
+    return `Your move let a chance slip: there was ${o.net === 1 ? 'a pawn' : 'material'} to win.`;
   } catch { /* unreadable */ }
   return null;
 }

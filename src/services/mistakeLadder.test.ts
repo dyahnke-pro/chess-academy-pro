@@ -5,7 +5,7 @@ vi.mock('./appAuditor', () => ({ logAppAudit: () => Promise.resolve() }));
 import { learnMistakeTurn, type LearnMistakeInput, type TurnRead } from './learnMistakeTurn';
 import { NEW_GAME_MEMORY } from './mistakeLesson';
 const GREY = { tagState: 'grey' as const, tagSeenThisGame: false };
-import { cueUnasked, mistakeKind, namesAnswer, nextRung, rungOf, whereToLook } from './mistakeLadder';
+import { chanceSlipped, cueUnasked, mistakeKind, namesAnswer, nextRung, rungOf, whereToLook } from './mistakeLadder';
 
 const read = (evaluation: number, lines: string[][]): TurnRead => ({
   isMate: false, mateIn: null, evaluation, topLines: lines.map((moves) => ({ evaluation, mate: null, moves })),
@@ -86,4 +86,15 @@ describe('the mistake ladder', () => {
     expect(cueUnasked(['didnt-check', 'didnt-know'], 'didnt-check', GREY)).toBe(false);
     expect(cueUnasked(['didnt-know', 'didnt-know'], 'didnt-check', GREY)).toBe(false);
   });
+
+  it('a chance slipped is read on the settled count: a trade wins nothing, a won piece is named (comb 13)', () => {
+    // 1.d4 Nf6 2.Bg5 g6: Bxf6 exf6 is a trade (depth 14, −0.03) — never "a knight to win".
+    const TRADE = 'rnbqkb1r/pppppp1p/5np1/6B1/3P4/8/PPP1PPPP/RN1QKBNR w KQkq - 0 3';
+    const trade = chanceSlipped(TRADE, ['g5f6', 'e7f6', 'e2e3', 'f8g7', 'h2h4', 'f6f5', 'h4h5', 'e8g8', 'g1h3', 'c7c6']);
+    expect(trade ?? '').not.toMatch(/knight|bishop/);
+    // 5.Ne6?? in the Sicilian: …dxe6 Qxd8+ Kxd8 nets the knight (queens trade).
+    const HUNG = 'r1bqkbnr/pp1p1ppp/2n1N3/4p3/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 1 5';
+    expect(chanceSlipped(HUNG, ['d7e6', 'd1d8', 'e8d8', 'c1e3', 'f7f5', 'f1b5', 'f5f4', 'e3d2', 'c8d7', 'b5c6'])).toMatch(/a knight to win/);
+  });
 });
+
