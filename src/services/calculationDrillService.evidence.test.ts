@@ -7,6 +7,7 @@ vi.mock('./capabilityEvidence', () => ({
 
 import { isLegalMove, recordCalculationFirstAnswer } from './calculationDrillService';
 import { MISTAKE_CP } from './engineConstants';
+import { MAIN_PROFILE_ID } from './recordProfile';
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const BLACK_TO_MOVE = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
@@ -17,6 +18,7 @@ describe('recordCalculationFirstAnswer — the Calculation drill writes the stud
   it('an accepted first answer is a clean (held) puzzle row with the played SAN', async () => {
     await recordCalculationFirstAnswer({ fen: START, from: 'e2', to: 'e4', accepted: true, themes: ['mateIn2'], prompted: false });
     expect(recordCapabilityEvidence).toHaveBeenCalledWith({
+      profileId: MAIN_PROFILE_ID,
       fenBefore: START, playedSan: 'e4', moverColor: 'white', studentSeat: 'white', cpLoss: 0, origin: 'puzzle', prompted: false,
     });
   });
