@@ -21,8 +21,8 @@ for where that data lives and how it was made.
 ## Rules for the Danya data (David, 2026-12-06 — the data only, not a bar)
 - **WORD BY WORD (David 2026-12-07).** Gold is built and checked over his FULL original
   captions, cut into ~30-word pieces; every piece is accounted for (its gold ideas, or one
-  allowed no-teaching reason) and the lead reads every no-teaching piece. Brief:
-  `docs/danya-build/briefs/WORDBYWORD.md`, tool `scripts/danya-gold/build-ledger.py`.
+  allowed no-teaching reason) and the lead reads every no-teaching piece. Tool:
+  `scripts/danya-gold/build-ledger.py`.
   The tagger for the table is graded against gold built this way.
 - **Exclusions are reviewed BY HAND by the lead.** Valid only if: false on the board /
   refuted by the engine; the board truly does not exist; not chess teaching at all.
@@ -79,162 +79,25 @@ for where that data lives and how it was made.
 - Agent work inputs (regenerate if /tmp is gone): `/tmp/tgold/input/<id>.json` =
   bank moments + bench-dump notes (`scripts/` bench: `DANYA_BENCH=1 DANYA_BENCH_READS=…
   DANYA_BENCH_IDS=… DANYA_BENCH_DUMP=… npx vitest run src/services/danyaBench.measure.test.ts`).
-- Agent briefs: `docs/danya-build/briefs/` (BRIEF = label a game, BRIEF2 = label a new
-  game, CHECK = second-pass checker, SWEEP = dropped-idea sweep, BUILD = builder rules
-  incl. the old 95% bar, superseded 2026-12-18). Copy to /tmp/tgold/ when re-launching agents.
 - Engine reads of every bank position (for the table): `scripts/danya-gold/bank-reads.py`
   → `/tmp/bankreads/reads.jsonl` (16,652 positions, depth 14, MultiPV 5, resumable).
 
-## Baseline (before the build, on the 5 first games)
-His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 being his.
 
-## Merged into the branch (2026-12-06/07)
-- Lesson composer: a fact on the move's own squares leads (`thoughtComposer.touchesMove`);
-  Learn door: the fact on their reply's squares leads (`learnTurnDoor.squaresChanged`).
-- `opponentIntent` reads the seat. Lessons name the opening on the move that makes it,
-  once a game (`lastSaidOpening`).
-- Computers: `evalWords`, `planIdeas` (owns the structure plan), `lineTactics` (no
-  self-capturing pins, grouped repeats/mates), `whyNotMove` (king-walk only when forced,
-  grouped check-king, drops a "loses" temptingRefuted owns), `squareReads`,
-  `purposeIdeas`, `boardJudgements`, `habitMoments`, `tryLines` (60/63 tries),
-  deeper opening book (`masters-explorer-book.json`, 42/43 theory ideas; QGD #11/#140/#141
-  excluded as refuted by master games: lead to hand-review).
-- Coverage: tries 95%, book 98%, purpose 100%, squares 100%, tactics 96%, why-not 88%,
-  plans 56%, habits 38%, evalWords 52/136 on the reviewer's count.
+## In flight (2026-12-18 16:50 CT) — on the API credits (they expire 2026-12-19)
+- **Ship-ready fixer** — `wt-finish`, branch `danya-finish`, brief `/root/apirun/brief.md`, log `/root/apirun/run.jsonl`, report `/root/apirun/REPORT.md`. Fixing the 73 content-gate failures (one-source copies, robotic wording / repeats / first person / spoken move lists, version bumps last), merging `danya-wire`, then ONE full ship-check to READY TO PUSH. Lint 0, fast gates + prod build already green. Never main — David decides.
+- **Wiring agent** — `wt-wire`, branch `danya-wire`, brief `/root/apirun/brief-wire.md`, report `/root/apirun/REPORT-wire.md` ($7 batch).
+- A machine restart kills both; restart them from their last commit (same briefs).
 
-## Gold set (2026-12-07)
-- 7 games + 5 ideas the lead restored (the adjudicator called them noise); KID's 36
-  mid-game ideas are `live` with `boardMissing`. Every idea has a register.
-- The 16 ideas the adjudicator disputed: the lead checked all 16 by hand, all stand.
-- KNwKz9Ssi8c (Alapin theory speedrun, David's pick) — HELD OUT. First tagger:
-  `/tmp/tgold/out/KNwKz9Ssi8c.final.json` (119 ideas, 34 computed, 15 said); a blind
-  second tagger writes `.blind.json`; the LEAD is the third check, then commits it.
+## Where the why stands
+69 board causes wired into the why unit (`whyCauses.ts` → `whyUnit.ts`), reaching 67 computers. Every cause: the good move does it, the other move does not; a fixed concept; a contrast; shared guards (forcing / unsettled lines, a 2-point-plus cost the line can't show). Contested bar for board causes = the student's rating (under 1200: 4 points, 1200–1800: 3, 1800–2200: 2, above: 1.5), raised only by a red/amber `botched-conversion` record. Checked on 801 of David's real moments; every chosen cause hand-read true except one known side effect (piece-cage on …Rf6).
 
-## The table (scripts/danya-table/, runs on David's Mac)
-- Runs via Desktop Commander on David's Mac, `~/danya-speedrun/dtpack` (venv inside);
-  key in `~/.deepseek.env`, loaded with `set -a; . ~/.deepseek.env; set +a` — never
-  printed, never on a command line. DeepSeek stays (David 2026-12-07: keep the weekly
-  Claude limit for coding; the Haiku test was stopped).
-- v8 on 6 videos: recall 98.8%, precision 94.1% (live 95.6, review 91.6) by the chat
-  judge. The lead's hand check of all 78 "false": ~35 are the judge's error, ~33 real,
-  ~10 undecidable => real precision ~97%, review ~94-95%. Real error classes: moves
-  refitted to the board on screen when he talks about another board; sides in review;
-  added reasons. v9 tagger fixes all three; the judge now gets the streamer's side and a
-  board check, and `DANYA_JUDGE_MODEL=deepseek-reasoner` is being calibrated against the
-  lead's hand count. Tag all 438 only after v9 clears 95/95 per register.
-- tag.py retries a failed window 3 times and varies the temperature after bad JSON.
+## The plan (David 2026-12-18)
+1. Fixer green → David decides main → prod audits (Learn, Review, chat), reading the spoken lines.
+2. **COMPLETENESS CHECK (owed — David: "make sure that's written down").** The list of needed computers is NOT proven complete. Patterns were drawn from samples of his ideas, matched to computers by their one-line descriptions; only the 67 "exists" rows were read in code. Not covered: the "other" buckets (1,880 tactic + 1,206 pawn-structure ideas), opening theory (2,058 — the why only says "you left the book"), space (133), and the 159 "partly" rows never code-read. The check: a large sample from every type incl. the "other" buckets, each idea matched to a named computer or named as a gap, counted; the 31 readers David's games never chose read on his positions. Run it after David's usage resets or on next month's API credits (~$10–20), not on the last of a week's data.
+3. Keep wiring: the census's remaining readers (`docs/danya-build/why-cause-census.md`), accuracy before coverage — each batch re-checked on the real moments and hand-read. Open: the two "took no space" corrections without a contrast; movePurposeEngine and the puzzle board pass no last move / other lines; zugzwang (async tablebase); the …Re4 diagonal-block computer; Learn's instant wave passes no ladder.
+4. Full real-game test of every cause at the end of the wiring.
+5. Old failing tests to look at: whyMemory "Re4 flight square", lessonBookWhy ×2, bookMoveWhy ×2, coachFeatureService.reviewNoise (5).
 
-
-## 🔴 THE BANK LOST MOST OF HIS WORDS — fixed before the table (2026-12-07, David: "These are the mistakes that NEED to be avoided")
-- Measured on 283 videos against the full YouTube transcript: the bank kept **43% of his
-  words** (164 videos under half). Cause: the bank (scripts/video-align/) reads the board
-  from the video's pixels and keeps the captions near tracked moves; where tracking is lost
-  the boards stop and the rest of the game AND most of the review were dropped. This is
-  why review looked thinner than play — it is not; it was lost.
-- Some YouTube "en" captions are machine translations from a dubbed audio track ("tower"
-  for rook, 153x in 475QvJRimkI). Use ONLY the **en-orig** track (his real speech).
-  `dtpack/scripts/get-orig.sh` on David's Mac downloads en-orig for all bank videos
-  (paced, resumable) into `dtpack/orig/`.
-- `scripts/danya-table/fullbank.py` rebuilds the bank's `said` from the full transcript:
-  every word goes to the board on screen when he said it. Boards past tracking loss come
-  from the real game (chess.com PGN + clock fit, agent `danya-build-boards`).
-- The gold set was built from the old bank: it must be EXTENDED over the recovered talk
-  (Scandinavian, Caro, Alapin, QGD lost the most), with the lead's check, before grading.
-- No table run on the old bank. Order: en-orig captions → boards recovered → bank-full →
-  gold extended → tagger graded per register → tag all videos.
-
-## Gold after the word-by-word pass (2026-12-07)
-- 8 videos (KNwKz9Ssi8c held out), every caption piece accounted for (1,635 pieces); the
-  lead read every no-teaching piece, every add, a sample of mappings. ~1,600 ideas.
-- Every idea is re-timed from the ledger (the caption clock: the first piece that says it,
-  `tSource: ledger`, old time kept as `tOld`) and its register recomputed from the REAL
-  game end (from the transcript: "gg", "resigns", mate): Italian 898, Scandinavian 535
-  (second game to 1565, `game: second game`), KID 1090, Caro 1804, French 900, Scotch 1052,
-  QGD 1395, Alapin 1209.6. The old ends were the bank's last tracked board.
-- Done (2026-12-07): every board and try idea checked against the VIDEO FRAME at its time
-  (David: "pull up the actual video … take a screen shot"). `dtpack/grab.sh` pulls one
-  frame per idea time (yt-dlp stream URL + `ffmpeg -nostdin -ss`, one process per video);
-  `scripts/danya-gold/frame-board.py` reads white/black/empty on all 64 squares (white
-  pieces are graded to the light squares' cream, so a white piece on a light square shows
-  only its outline; his orange analysis arrows are excluded by saturation) and
-  `screen-boards.py` + `apply-screen.py` match it to the bank (64/64 on hand-checked
-  frames). Result: 731 matched; 367 set from the screen (289 carried a stale board — the
-  old gold piled ideas on one board, e.g. "h5 stops Ng4" on a board 11 moves earlier — 78
-  had none); 43 kept as the board before the move they name; 183 show a board outside the
-  game (review analysis), flagged `screenCheck: screen not in bank`.
-- Analysis boards (David: "The analysis positions are important … other lines … traps"):
-  `analysis-boards.py` searches legal lines from the game positions (his named moves lead
-  the beam) until the board matches the frame PIECE BY PIECE (`piece-reader.py`, nearest
-  examples learnt from the matched frames; 99.6% of squares on two held-out videos — a
-  colour-only read once swapped a queen and a pawn and scored 63/64). 161 ideas carry
-  `screenFen` (the analysis board), `screenBase` (the game position) and `screenLine` (a
-  legal ROUTE between them — the board is exact, the route is not always his move order);
-  22 left, most side examples from other games.
-- Opening theory: an idea whose board (analysis board first) is a position of the opening
-  database gets `surface: theory` — saved for the Theory tab (David: "another category").
-- Scandinavian game 2 is LIVE (11 ideas re-registered).
-
-## Boards and registers in the full bank (2026-12-07)
-- Recovered games are added only when their timing is real: a map hint, or a clock fit with
-  slope within 0.15 of 1 and under 3 s error. 46 of 622 games fail — games he only REVIEWS
-  (the Two Knights video shows a 2022 game of his at 23:26–34:36 with no clocks running; its
-  fit had slope 0.39). Their plies were being called live play.
-- Each live game is a span (`bank.spans`); `common.register_of(t, game_spans(bank))`:
-  intro and in-game talk live, after a game's end review until the next game starts.
-  Agrees with 1,477 of 1,516 gold labels (97.4%); the misses sit within a minute or two of
-  a game's end, where recovered timing is fuzzy (475Q and KN run 30–60 s late on the
-  frames). A frame clock check (running clocks = live) would close it if needed.
-- The grader pins each gold idea to the moment on screen at its time (it used exact-time
-  then first-occurrence of the board, which sent review ideas to the live moment).
-
-## In flight — none (state at 2026-12-17 23:30 CT, branch `danya-finish`)
-The build changed direction on 2026-12-17: the coach is a research-based PERSONA
-(`COACH-PERSONA.md`, `COACH-VOICE.md`, `PLAN-WHY-DECIDER.md`), no longer a mirror of Danya.
-His data is a resource for ranking and spot checks, never a gate. Built and on the branch:
-the persona, the why unit (`whyUnit.ts`), the mistake ladder, process praise and cue, turn
-slots, Review/chat/puzzles/Openings/kids on the same why, the profile-keyed record, the
-kids ladder. Combed line by line twice (23 why defects + 6 hand-walk + 5 voice-check
-defects fixed, each with a failing-first test).
-
-## Next (week of 2026-12-21)
-1. Wire existing computers into the why unit with a CONTRAST — the order and the exact
-   gaps are in `reason-tags/SUMMARY.md`, `reason-tags/cause-specs/VERIFIED.md` and
-   `reason-tags/build-briefs/` (piece activity first, then pawn structure, plans, king
-   safety beyond castling). Few new computers needed (e.g. the …Re4 diagonal block).
-2. Held for David: what Review does after the find card (PLAN-WHY-DECIDER, HELD).
-3. Your call (David): statistics are still said in lessons and chat (CLAUDE.md allows it;
-   Review is clean). One value per row in `writerRegister.ts` if you want them gone.
-4. Device / browser check, full ship-check, then main only when David says.
-
-## Composer re-measured on all 7 gold games (danya-build-composer2, 2026-12-07)
-Tools: `scripts/danya-gold/gold-moves.py` (ties each gold idea to its game move; 864 of
-920 have a board in the game), `src/services/composerGold.measure.test.ts` (walks every
-move of the 7 games as a lesson does, one memory a game; LIVE = lesson writer + lesson
-composer, REVIEW = Review writer + the 'review' composer surface; reads from
-`scripts/bench/danya-reads.mjs`, depth 14), `scripts/danya-gold/judge-claims.py`
-(offline deepseek-reasoner: which facts state the SAME CLAIM as each idea; hand check
-of 30 matches: ~25 right, so "computed" is inflated by ~15%), `fit-composer.py`.
-- Computed: LIVE 402/643 = 62.5% (judge), REVIEW 84/221 = 38%.
-- Before: LIVE old door P .09 R .55; shipped selector (old facts) P .20 R .38 (held-out
-  2: P .15 R .39). REVIEW door P .07 R .77.
-- After refit on today's facts (k3/2), real composer, held out: LIVE leave-one-game-out
-  P .26 R .32; 5-train/2-held-out P .23 R .35. REVIEW (own table, flag REVIEW_SELECT
-  still 'order'): LOO P .13 R .33; 5/2 P .09 R .36.
-- Why it stops there: a per-fact score over (computer, idea, about-the-move, mover,
-  new) tops out near P .3 held out at any k (python sweep; stake/weight ranks and
-  line-length/played-move features add 1–2 points). Recall is lost at the selector
-  (252 of 402 computed live ideas held as not-his-idea), 200 of those in tryLines:
-  ~39 try lines a move, each his at 1–2% whatever its claim kind or engine rank, except
-  lines about the move actually played (15%). Noise said: evalWords grades, and the
-  move-job family (moveJob / boardTeacher / fundamentals / moveAspects) saying one
-  claim several ways. Review has too few labels (84) to fit.
-
-## Known open issues
-- `oneRenderer` gate counts templates in statusBand / wrongTryRefutation /
-  CoachGameReview (pre-existing). Pre-existing failing tests: moveThoughtFacts ×2,
-  planThread ×3, outcomeSentences, captureSaidOnce, chatAnswersEveryComputer, others —
-  all fixed before main.
-- 7 moveThoughtFacts tests fail (habits3 owns the fix).
-- `setUpChance` says "their queen is lost" where the queen escapes (26ZX 21.Ng4).
-- Our opening book stops ~15 plies: "book move" / "heavy theory" ideas need deeper data.
-- Learn line "Take your pawn chain apart with their own pawns" reads wrong (seat).
+## Held for David
+- What the Review walk does after the "find it" card is answered (PLAN-WHY-DECIDER, HELD).
+- Statistics still said in lessons and chat (`writerRegister.ts`, one value per row if you want them gone).
