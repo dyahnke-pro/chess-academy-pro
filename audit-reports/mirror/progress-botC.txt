@@ -19,3 +19,5 @@
 12:32 PM #18 | ALREADY (unchanged) | tryLines | d3 is playable, a little below d4, and the game stays about level.
 12:32 PM #364 cause: the follow-on read is made (after Nd6 …Bxd6: Ra1 …Rxc3), but no registry computer can read a board past a try's own line without a new read input in danyaFactsOn (coordinator file) | BLOCKED | - | -
 12:33 PM false-check structureStats over r3/r8 boards: video 1 Benoni fired 7 placements late in the game, two with a home-square cause (f7 pawn, queen on d8) — fixed at the source: opening boards only (move 15 or less), no home-square cover or usual piece. Now fires only on video 6's own boards. lineTradeOff sample: 5 fires over 1,773 boards, all true. altMoveRoads: first moves excluded.
+12:37 PM bot C: worker restart; resumed — only my video-1 key-on regression walk running (no duplicate)
+1:51 PM regression video 1 key-on (bench r3, raw firing, my env): his 127 / extra 0 (said 154). The 7 missing ideas are computed and held as not-his-idea or not said by computers I did not touch; running the same walk on the base commit 5ceb3ee0 to see whether 127 is the base's own number
