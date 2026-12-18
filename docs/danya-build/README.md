@@ -12,7 +12,7 @@ contrast + proof + a fixed concept name) is the most important part (`PLAN-WHY-D
 One coach on every surface.
 
 🔴 **DANYA IS NOT THE BENCHMARK (David 2026-12-18: "Danya is no longer our bench mark").**
-This build began on 2026-12-06 as a mirror of GM Naroditsky; that goal is deleted. His
+This build began on 2026-12-06 as a mirror of GM Naroditsky; that goal is deleted. **He is our GUIDE (David 2026-12-18: "Danya is our guide. We will follow him to success"):** his voice is the coach's style and his reasons show what to build — but nothing grades the coach against him. His
 transcripts, gold, tags and the table are a RESOURCE: a checklist of possible reasons and a
 place for spot checks. Nothing is fitted to him, gated on him, ordered or rate-matched by
 him, or graded against him. The rules below that are about building his gold are kept only
