@@ -86,6 +86,10 @@ interface Register { full: string; short: string; }
  *  sentence with no dash: it is said after "Remember — " and held to the fact
  *  before it (`voicePackage` DEPENDENT), so a dash inside it made a chain
  *  (prod Learn audit 2026-11-09, the overloaded queen). */
+/** The mate the side to move gives: its own invariant, never "answer it". */
+const MATE_TO_GIVE: Register = { full: 'a mate in one ends the game on the spot, so it comes before any capture.', short: 'Mate first.' };
+const sideToMoveOf = (fen: string): 'w' | 'b' | null => { const t = fen.split(' ')[1]; return t === 'w' || t === 'b' ? t : null; };
+
 const TACTIC_INVARIANT: Record<Exclude<TacticPatternType, 'none'>, Register> = {
   fork: { full: 'a fork hits two targets at once, and only one can escape, so the other falls.', short: 'Fork — two targets, one falls.' },
   pin: { full: 'a pin freezes the piece in front: it can\'t move without exposing the more valuable piece behind it, so it can be piled on.', short: 'Pin — it can\'t move.' },
@@ -187,7 +191,12 @@ function oppositionConcept(fen: string, student: 'w' | 'b'): ComputedConcept {
  */
 export function renderTacticConcept(pattern: TacticPattern, boardFen: string): ComputedConcept | null {
   if (pattern.type === 'none') return null;
-  const inv = TACTIC_INVARIANT[pattern.type];
+  // A MATE THE SIDE TO MOVE CAN GIVE is a chance, not a threat to answer
+  // (voice check 2026-12-17: "You have mate in one with your queen — a forced
+  // checkmate is coming unless it is answered right now"). The invariant is
+  // read against its own board: who has the mate, and whose move it is.
+  const inv = pattern.type === 'mate_threat' && pattern.beneficiary && sideToMoveOf(boardFen) === pattern.beneficiary
+    ? MATE_TO_GIVE : TACTIC_INVARIANT[pattern.type];
   const desc = pattern.description.trim().replace(/[.!?]$/, '');
   return {
     id: pattern.type,

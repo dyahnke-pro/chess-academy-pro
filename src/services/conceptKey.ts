@@ -1,3 +1,4 @@
+import { Chess, type Square } from 'chess.js';
 /**
  * THE KEY FOR ONE TACTIC CLAIM — a pattern on a set of squares. One leaf so
  * every lane that can state a tactic (the instant tactic line, the composer's
@@ -7,6 +8,24 @@
  * 2026-09-27).
  */
 import { plyOfFen } from '../utils/plyOfFen';
+
+/** ONE MATE ON THE BOARD, ONE CLAIM (voice check 2026-12-17: "There is a
+ *  mate on the board — look for it" and "You have mate in one with your
+ *  queen" in one turn). The side that can mate is the idea, whichever mating
+ *  move a computer happened to find first, on this board: the king read and
+ *  the tactic concept carry this one key, so the decider keeps one of them. */
+export function mateOnBoardKey(side: 'w' | 'b', fen: string): string {
+  // keyed on the board too, so a second mating chance later in the game is a new idea
+  return `mate-on-board:${side}:${fen.split(' ')[0]}`;
+}
+
+/** The mate-in-one concept's claim: the side whose piece on the first square
+ *  mates, on its own board — the same key as the king read's mate. Null for
+ *  any other concept. */
+export function mateConceptKey(id: string, squares: readonly string[], fen: string): string | null {
+  if (id !== 'mate_threat' || squares.length === 0) return null;
+  try { const p = new Chess(fen).get(squares[0] as Square); return p ? mateOnBoardKey(p.color, fen) : null; } catch { return null; }
+}
 
 export function conceptInstanceKey(id: string, squares: readonly string[]): string {
   // A BATTERY IS ITS TARGET (hand walk 2026-09-27, Alekhine: "your rooks on e1

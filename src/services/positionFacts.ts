@@ -19,7 +19,7 @@ import { fadeLevelsFrom, fadeText } from './fadeText';
 import { cutMarksWithWords } from './markAnchors';
 import { continueSentence } from '../utils/openSentence';
 import { lastMoveFromSan, lastMoveFromHistory } from './material';
-import { conceptInstanceKey, tacticGeometryKey, outpostKey, kickKey, type LooseSpells } from './conceptKey';
+import { conceptInstanceKey, tacticGeometryKey, outpostKey, kickKey, mateConceptKey, type LooseSpells } from './conceptKey';
 import { OPPOSITE_WINGS_CLAIM } from './planRace';
 import { layerStandings } from './teachingLayers';
 import { seatBare } from '../utils/seatPieces';
@@ -1815,7 +1815,7 @@ function buildClauses(a: {
       squares: concept.squares,
       // What the idea wins on its own targets (agent first, then targets).
       stakes: concept.source === 'tactic' ? (exchangeStakes(a.fen, concept.squares.slice(1)) ?? undefined) : undefined,
-      claim: concept.source === 'tactic' ? conceptInstanceKey(concept.id, concept.squares) : undefined,
+      claim: concept.source === 'tactic' ? (mateConceptKey(concept.id, concept.squares, concept.boardFen ?? a.fen) ?? conceptInstanceKey(concept.id, concept.squares)) : undefined,
       // The line `afterLine` names is the one drawn — only when it named one.
       // A pile-on names its move, so the move is drawn (G6).
       lines: concept.pinMove ? [{ fen: concept.pinMove.fen, sans: [concept.pinMove.san] }] : (concept.source === 'tactic' || concept.source === 'technique') && concept.line && concept.line.length > 0 && concept.boardFen && !samePlacementFen(concept.boardFen, a.fen) ? [{ fen: a.fen, sans: concept.line }] : undefined,

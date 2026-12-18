@@ -37,6 +37,7 @@ import { Chess, type Square, type Move, type PieceSymbol } from 'chess.js';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { MATERIAL_VALUE } from './pieceValues';
 import { sayMoveClause } from './spokenMove';
+import { mateOnBoardKey } from './conceptKey';
 import { legalLineProof, squaresProof, type Proof } from './proof';
 import { mateStakes, piecePoints, type FactStakes } from './factStakes';
 import { legalSeeGain, legalSeeGainFor } from './positionReadingService';
@@ -162,7 +163,7 @@ export function mateOrMaterial(fen: string, me: Color, lines: Lines): KingRead |
         text: `${rot(fen, `Leave ${leave}`, `Don't take ${leave}`, `Skip ${leave}`)} — ${sayMoveClause(first.san, fen)} starts a mate they can't stop, and mate beats any material.${division ? ` ${division}` : ''}`,
         idea: `There is a mate on the board — look for it before you take ${leave}.`,
         squares: [grab.to, first.from, first.to, run.played[run.played.length - 1].to],
-        proof, stakes, namesMove: true, claim: `kr:mate:${sans.join('')}`, lines: lineArr,
+        proof, stakes, namesMove: true, claim: mateOnBoardKey(me, fen), lines: lineArr,
       };
     }
     if (division && studentMoves.length >= 2) {
@@ -171,7 +172,7 @@ export function mateOrMaterial(fen: string, me: Color, lines: Lines): KingRead |
         text: `There's a mate here, and it takes teamwork: ${continueSentence(division)}`,
         idea: 'There is a mate here that needs several of your pieces working together — find what each one does.',
         squares: studentMoves.map((m) => m.to),
-        proof, stakes, namesMove: true, claim: `kr:mate:${sans.join('')}`, lines: lineArr,
+        proof, stakes, namesMove: true, claim: mateOnBoardKey(me, fen), lines: lineArr,
       };
     }
     return null;
