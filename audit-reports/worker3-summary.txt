@@ -1,0 +1,6 @@
+worker3 — spoken dumps (base: danya-build-r1 @ ac8e735f)
+Input: audit-reports/danya-match-named-boards.json, rows named=true.
+r4: 250/250 boards dumped (bulk-r4-0.jsonl 125, bulk-r4-1.jsonl 125; 2 shards, DANYA_FACTS_DIR=data/danya-build-benchmark-r4). 0 missing, 0 unparseable lines.
+r5: 54/54 boards dumped (bulk-r5.jsonl; resumed from 52, DANYA_FACTS_DIR=data/danya-build-benchmark-r5). 0 missing.
+Failures: none. Errors in logs: none. No process restarts needed.
+Machine: 2 cores, 8 GB. Boards ran ~5-10 s each.
