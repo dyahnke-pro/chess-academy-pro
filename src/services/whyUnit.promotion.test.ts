@@ -16,7 +16,7 @@ describe('the promotion cause', () => {
   it('…Rb8 lets their pawn promote: said as the promotion, with its line', () => {
     const r = decisionWhy({ fenBefore: FEN, playedSan: 'hxg6', lines: LINES, rating: 1500 });
     expect(r.unit?.cause.kind).toBe('promotion');
-    expect(r.unit?.concept).toBe('board:promotion');
+    expect(r.unit?.concept).toBe('motif:promotion');
     if (!r.unit) return;
     expect(r.unit.contrast.san).toBe('Rb8');
     expect(r.text).toBe('Your move keeps their pawn from promoting. Rb8 would let their pawn take on h7, a step from promoting.');
@@ -41,5 +41,15 @@ describe('the promotion cause', () => {
     const r = correctionWhy({ fenBefore: fen, playedSan: 'Kf4', bestSan: 'b8=Q', replyLineUci: ['c8b8', 'f4e5', 'b8b7'], bestLineUci: ['b7b8q', 'c8b8', 'g3f4', 'g7f6'], namedSquares: [], costCp: 900, computedCause: null, standing: null });
     expect(r.unit?.cause.kind ?? null).not.toBe('promotion');
     expect(r.unit === null || r.unit.cause.kind !== 'promotion').toBe(true);
+  });
+  it('a promotion that takes their queen is the capture\'s story, not "promote on d1" (f4 against Nf4)', () => {
+    const fen = 'r2qk2r/ppp2ppp/5nb1/3pn3/1P4P1/P2pP2P/2PNNP2/R2QKB1R w KQkq - 0 11';
+    const r = correctionWhy({ fenBefore: fen, playedSan: 'f4', bestSan: 'Nf4', replyLineUci: ['d3c2', 'f4e5', 'c2d1n', 'e5f6', 'd8f6'], bestLineUci: ['e2f4', 'd3c2', 'd1c1', 'd5d4', 'c1b2', 'e5c6'], namedSquares: [], costCp: 425, computedCause: null, standing: null });
+    expect(r.unit?.cause.kind).not.toBe('promotion');
+  });
+  it('a promoted piece taken straight back is no promotion (…Kf8: Rxg8, hxg8=Q, Kxg8)', () => {
+    const fen = '4k1Br/7P/4Kp2/4p1p1/4P1P1/1P3P2/8/8 b - - 2 71';
+    const r = correctionWhy({ fenBefore: fen, playedSan: 'Kf8', bestSan: 'f5', replyLineUci: ['e6f6', 'h8g8', 'h7g8q', 'f8g8', 'f6e5'], bestLineUci: ['f6f5', 'e4f5', 'e8f8', 'f5f6', 'f8e8', 'b3b4'], namedSquares: [], costCp: 129, computedCause: null, standing: null });
+    expect(r.unit?.cause.kind ?? null).not.toBe('promotion');
   });
 });

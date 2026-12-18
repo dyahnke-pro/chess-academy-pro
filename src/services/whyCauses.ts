@@ -61,6 +61,13 @@ import { cPawnShut } from './cPawnShut';
 import { rookOnSeventh } from './reviewTeachingPoints';
 import { oppositionTaken } from './oppositionRead';
 import { kingCourse, outsidePasserDecoy, findBreakthrough, spareTempoWasted } from './endgamePawnReads';
+import { shieldAim } from './shieldAim';
+import { trickSidestepped, forkTrickFor } from './forkTrick';
+import { findQueenGrabTraps } from './queenGrabTrap';
+import { detectCentralKingDanger } from './kingSafety';
+import { findWeakPawns, findPawnLeftHoles, findColorComplexWeakness, findMinorityAttack, findPawnBreaks, findRookLift, findKnightReroute, findXrays, asIfToMove } from './positionReadingService';
+import { recaptureRookJoins } from './tradeQuality';
+import { pieceWish } from './pieceWish';
 
 /** The readers, one row each: a new reader fails to compile until it has its
  *  concept and its stakes. */
@@ -75,7 +82,11 @@ export type WhyCauseReader =
   // Round 3 (the census, patterns by name first: tactics, structure, endgame technique).
   | 'queen-net' | 'boxed-piece' | 'tied-defender' | 'pin-break' | 'opens-check' | 'latent-pin' | 'kick'
   | 'capture-choice' | 'c-pawn-shut' | 'rook-seventh' | 'opposition' | 'king-course' | 'outside-decoy'
-  | 'breakthrough' | 'spare-tempo';
+  | 'breakthrough' | 'spare-tempo'
+  // Round 4 (the census in the persona's order: patterns by name, the why
+  // behind the move — structure, squares, plans — and technique).
+  | 'shield-aim' | 'x-ray' | 'fork-trick' | 'queen-grab-trap' | 'central-king' | 'pawn-damage' | 'hole' | 'colour-complex'
+  | 'minority-attack' | 'own-break' | 'rook-lift' | 'knight-reroute' | 'piece-wish' | 'recapture-file' | 'rook-joins';
 
 export const READER_CONCEPT: Readonly<Record<WhyCauseReader, ConceptId>> = {
   development: 'board:development',
@@ -123,6 +134,21 @@ export const READER_CONCEPT: Readonly<Record<WhyCauseReader, ConceptId>> = {
   'outside-decoy': 'board:outside-passer',
   breakthrough: 'board:breakthrough',
   'spare-tempo': 'board:tempo',
+  'shield-aim': 'motif:x-ray',
+  'x-ray': 'motif:x-ray',
+  'fork-trick': 'motif:fork',
+  'queen-grab-trap': 'board:trapped-piece',
+  'central-king': 'board:king-in-centre',
+  'pawn-damage': 'board:weak-pawn',
+  hole: 'board:hole',
+  'colour-complex': 'board:colour-complex',
+  'minority-attack': 'board:minority-attack',
+  'own-break': 'board:pawn-break',
+  'rook-lift': 'board:rook-lift',
+  'knight-reroute': 'board:piece-route',
+  'piece-wish': 'board:piece-activity',
+  'recapture-file': 'board:open-file',
+  'rook-joins': 'board:piece-activity',
 };
 /** WHAT KIND OF FACT EACH READER STATES: a TACTIC (a piece hit, a threat, a
  *  pin, a mating net, a pawn that queens) or a POSITIONAL edge. In a decided
@@ -138,6 +164,9 @@ export const READER_KIND: Readonly<Record<WhyCauseReader, 'tactical' | 'position
   'queen-net': 'tactical', 'boxed-piece': 'tactical', 'tied-defender': 'tactical', 'pin-break': 'tactical', 'opens-check': 'tactical', 'latent-pin': 'tactical',
   kick: 'positional', 'capture-choice': 'positional', 'c-pawn-shut': 'positional', 'rook-seventh': 'positional', opposition: 'positional',
   'king-course': 'positional', 'outside-decoy': 'positional', breakthrough: 'tactical', 'spare-tempo': 'positional',
+  'shield-aim': 'tactical', 'x-ray': 'tactical', 'fork-trick': 'tactical', 'queen-grab-trap': 'tactical',
+  'central-king': 'positional', 'pawn-damage': 'positional', hole: 'positional', 'colour-complex': 'positional', 'minority-attack': 'positional',
+  'own-break': 'positional', 'rook-lift': 'positional', 'knight-reroute': 'positional', 'piece-wish': 'positional', 'recapture-file': 'positional', 'rook-joins': 'positional',
 };
 /** Below a pawn (100): never above what the line's material proves. */
 export const READER_STAKES: Readonly<Record<WhyCauseReader, number>> = {
@@ -150,6 +179,8 @@ export const READER_STAKES: Readonly<Record<WhyCauseReader, number>> = {
   'queen-net': 95, breakthrough: 95, 'boxed-piece': 85, opposition: 85, 'tied-defender': 80, 'pin-break': 80, 'opens-check': 80,
   'outside-decoy': 80, 'latent-pin': 75, 'spare-tempo': 75, 'king-course': 70, 'capture-choice': 65, 'rook-seventh': 65, kick: 60,
   'c-pawn-shut': 55,
+  'queen-grab-trap': 95, 'fork-trick': 85, 'central-king': 80, 'shield-aim': 75, 'x-ray': 70, 'pawn-damage': 65, 'hole': 60, 'colour-complex': 60,
+  'minority-attack': 60, 'own-break': 60, 'recapture-file': 55, 'rook-joins': 55, 'rook-lift': 50, 'knight-reroute': 50, 'piece-wish': 45,
 };
 
 export interface BoardCause {
@@ -197,6 +228,24 @@ const eitherCaptures = (c: Ctx): boolean => !!c.good.move.captured || !!c.other.
 function castlesNow(b: Chess, color: Color, wing: 'k' | 'q'): boolean {
   const f = b.fen().split(' '); f[1] = color; f[3] = '-';
   try { return new Chess(f.join(' ')).moves({ verbose: true }).some((m) => (wing === 'k' ? m.isKingsideCastle() : m.isQueensideCastle())); } catch { return false; }
+}
+/** The double aim at their king's pawn, read with your side to move. */
+function aimOf(b: Chess, mover: Color): ReturnType<typeof shieldAim> {
+  const f = asIfToMove(b.fen(), mover);
+  const a = f ? shieldAim(f) : null;
+  return a && a.attacker === mover ? a : null;
+}
+/** Their pawn the pawn on `sq` hits (diagonally ahead), if any. */
+function diagonalPawnTarget(b: Chess, sq: Square, mover: Color): string | null {
+  const dir = mover === 'w' ? 1 : -1;
+  for (const df of [-1, 1]) {
+    const f = sq.charCodeAt(0) + df; const r = Number(sq[1]) + dir;
+    if (f < 97 || f > 104 || r < 1 || r > 8) continue;
+    const t = `${String.fromCharCode(f)}${r}` as Square;
+    const p = b.get(t);
+    if (p && p.type === 'p' && p.color !== mover) return t;
+  }
+  return null;
 }
 /** The legal moves of the piece on `sq`, as if its side were to move. */
 function movesOf(b: Chess, sq: Square): number {
@@ -770,6 +819,173 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
   'spare-tempo': (c) => {
     if (!spareTempoWasted(c.fen, c.other.san, c.good.san, c.costCp ?? 0)) return null;
     return { square: null, job: 'pushes the pawn one square and keeps a spare move', failsPast: 'threw away a spare pawn move with the two-square push', failsWould: 'throw away a spare pawn move with the two-square push', mechanism: true };
+  },
+  // ── ROUND 4 ──
+  // TWO PIECES AT THEIR KING'S PAWN (`shieldAim`): after the good move a
+  // pawn beside their king is hit by one piece of yours and x-rayed by
+  // another through a piece in front; after the other move it is not.
+  'shield-aim': (c) => {
+    const g = aimOf(c.good.board, c.mover);
+    if (!g || !c.good.board.attackers(g.pawn as Square, c.mover).concat([g.behind.square as Square]).includes(c.good.move.to)) return null;
+    const o = aimOf(c.other.board, c.mover);
+    if (o && o.pawn === g.pawn) return null;
+    // Their reply must leave it standing: an aim they block or break at once
+    // is not the reason (real games: …Bf5, g4).
+    const r = c.goodLine[1] ? tryMove(c.good.board.fen(), { from: c.goodLine[1].slice(0, 2), to: c.goodLine[1].slice(2, 4) }) : null;
+    if (r && aimOf(r, c.mover)?.pawn !== g.pawn) return null;
+    return { square: g.pawn, job: `aims two pieces at their pawn on ${g.pawn} beside their king`, failsPast: `left their pawn on ${g.pawn} with one piece of yours on it at most`, failsWould: `leave their pawn on ${g.pawn} with one piece of yours on it at most`, mechanism: true };
+  },
+  // THE X-RAY (`findXrays`, ready): the good move lines a long piece up on
+  // their queen or rook through one piece of theirs; the other does not.
+  'x-ray': (c) => {
+    const big = (p: string): boolean => p === 'q' || p === 'r' || p === 'k';
+    const xs = (b: Chess): ReturnType<typeof findXrays> => { const f = asIfToMove(b.fen(), c.mover); return f ? findXrays(f, c.mover, { ready: true }) : []; };
+    const g = xs(c.good.board).find((x) => x.slider === c.good.move.to && big(x.targetPiece) && c.good.board.get(x.blocker)?.color === c.them);
+    if (!g) return null;
+    if (xs(c.other.board).some((x) => x.target === g.target)) return null;
+    const r = c.goodLine[1] ? tryMove(c.good.board.fen(), { from: c.goodLine[1].slice(0, 2), to: c.goodLine[1].slice(2, 4) }) : null;
+    if (r && !xs(r).some((x) => x.target === g.target && x.slider === g.slider)) return null;
+    // A blocker that walks off with a threat of its own answers it (the move
+    // is still forcing then — a capture or check on the line is the reason).
+    const t = NAME[g.targetPiece]; const bl = NAME[c.good.board.get(g.blocker)?.type ?? 'p'];
+    return { square: g.target, job: `lines your ${NAME[g.sliderPiece]} up on their ${t} on ${g.target} through their ${bl}`, failsPast: `left their ${t} on ${g.target} off your lines`, failsWould: `leave their ${t} on ${g.target} off your lines`, mechanism: true };
+  },
+  // THEIR FORK TRICK (`trickSidestepped`): the good (quiet) move takes their
+  // fork trick off the board; after the other move it still works.
+  'fork-trick': (c) => {
+    const g = trickSidestepped(c.fen, c.good.san, c.mover, 'their');
+    if (!g) return null;
+    if (trickSidestepped(c.fen, c.other.san, c.mover, 'their')) return null;
+    if (!forkTrickFor(c.other.board.fen(), c.them)) return null;
+    return { square: null, job: 'takes away their fork trick', failsPast: 'left them their fork trick', failsWould: 'leave them their fork trick', mechanism: false };
+  },
+  // THE POISONED GRAB (`findQueenGrabTraps`): the other move grabs with the
+  // queen where one reply leaves it no safe square; the good move does not.
+  'queen-grab-trap': (c) => {
+    const t = findQueenGrabTraps(c.fen).find((x) => x.from === c.other.move.from && x.to === c.other.move.to);
+    if (!t || (t.from === c.good.move.from && t.to === c.good.move.to)) return null;
+    return { square: t.to, job: 'leaves the poisoned grab alone', failsPast: `grabbed with your queen on ${t.to}, where ${t.replySan} traps it`, failsWould: `grab with your queen on ${t.to}, where ${t.replySan} traps it`, mechanism: false };
+  },
+  // THE KING IN THE OPENING CENTRE (`detectCentralKingDanger`): after the
+  // other move your king sits on a file their rook or queen is aimed down,
+  // with the centre about to open; the good move castles or steps off it.
+  'central-king': (c) => {
+    const o = detectCentralKingDanger(c.other.board.fen(), c.mover);
+    if (!o || detectCentralKingDanger(c.good.board.fen(), c.mover)) return null;
+    if (c.good.move.piece !== 'k') return null;
+    const p = NAME[c.other.board.get(o.aimedFrom as Square)?.type ?? 'r'];
+    const job = /^O-O/.test(c.good.san) ? `castles your king off the file their ${p} on ${o.aimedFrom} aims down` : `steps your king off the file their ${p} on ${o.aimedFrom} aims down`;
+    return { square: o.kingSquare, job, failsPast: `left your king on ${o.kingSquare}, on the file their ${p} aims down, with the centre about to open`, failsWould: `leave your king on ${o.kingSquare} on the file their ${p} aims down`, mechanism: true };
+  },
+  // A PAWN WEAKNESS MADE (`findWeakPawns`): once the trades on the line are
+  // over, the other move leaves you a doubled or isolated pawn the good move
+  // does not, and the board before had none there.
+  'pawn-damage': (c) => {
+    const before = findWeakPawns(c.fen, c.mover);
+    const gb = findWeakPawns(afterTrade(c.good, c.goodLine), c.mover);
+    const ob = findWeakPawns(afterTrade(c.other, c.otherLine), c.mover);
+    // By FILE: a pawn that moves keeps its weakness on a new square (real
+    // games: …c6 "doubled" c-pawns that were doubled on c7 and c5 already).
+    const files = (sqs: readonly string[]): Set<string> => new Set(sqs.map((q) => q[0]));
+    const fresh = (k: 'doubled' | 'isolated'): string | undefined => ob[k].find((q) => !files(before[k]).has(q[0]) && !files(gb[k]).has(q[0]));
+    const d = fresh('doubled');
+    if (d) return { square: d, job: 'keeps your pawns undoubled', failsPast: `doubled your pawns on the ${d[0]}-file`, failsWould: `double your pawns on the ${d[0]}-file`, mechanism: false };
+    const i = fresh('isolated');
+    if (i) return { square: i, job: 'keeps your pawns together', failsPast: `left your pawn on ${i} isolated`, failsWould: `leave your pawn on ${i} isolated`, mechanism: false };
+    return null;
+  },
+  // HOLES LEFT BY A PAWN (`findPawnLeftHoles`): the other move pushes a pawn
+  // and leaves holes in your camp their bishop of that colour already hits.
+  hole: (c) => {
+    if (c.other.move.piece !== 'p') return null;
+    const key = (h: { side: Color; file: string }): string => `${h.side}${h.file}`;
+    const had = new Set(findPawnLeftHoles(c.fen).map(key));
+    const gh = new Set(findPawnLeftHoles(c.good.board.fen()).map(key));
+    const o = findPawnLeftHoles(c.other.board.fen()).find((h) => h.side === c.mover && h.file === c.other.move.from[0] && h.hit.length > 0 && !had.has(key(h)) && !gh.has(key(h)));
+    if (!o) return null;
+    const sq = o.hit[0];
+    return { square: sq, job: `keeps the square ${sq} covered by your pawns`, failsPast: `left a hole on ${sq} their bishop already hits`, failsWould: `leave a hole on ${sq} their bishop already hits`, mechanism: false };
+  },
+  // A COLOUR COMPLEX GIVEN UP (`findColorComplexWeakness`): after the other
+  // move (a trade read to its end) your camp has holes of one colour their
+  // knight or bishop reaches, which the good move does not leave.
+  'colour-complex': (c) => {
+    const mine = (fen: string): ReturnType<typeof findColorComplexWeakness>[number] | undefined => findColorComplexWeakness(fen).find((w) => w.side === c.mover);
+    if (mine(c.fen)) return null;
+    const o = mine(afterTrade(c.other, c.otherLine));
+    if (!o || mine(afterTrade(c.good, c.goodLine))) return null;
+    return { square: o.squares[0] ?? null, job: `keeps your ${o.complex} squares covered`, failsPast: `gave up your ${o.complex} squares, holes their ${o.by} can reach`, failsWould: `give up your ${o.complex} squares to their ${o.by}`, mechanism: false };
+  },
+  // THE MINORITY ATTACK (`findMinorityAttack`): the good move is the lever
+  // push of your minority at their pawn; the other move is not.
+  'minority-attack': (c) => {
+    const m = findMinorityAttack(c.fen, c.mover);
+    if (!m || c.good.move.from !== m.leverFrom || c.good.move.to !== m.leverTo) return null;
+    if (c.other.move.from === m.leverFrom) return null;
+    if (legalSeeGainFor(c.good.board.fen(), c.good.move.to, c.them) > 0) return null;
+    return { square: m.target, job: `starts the minority attack against their pawn on ${m.target}`, failsPast: `put off the minority attack against their pawn on ${m.target}`, failsWould: `put off the minority attack against their pawn on ${m.target}`, mechanism: true };
+  },
+  // YOUR OWN PAWN BREAK (`findPawnBreaks`): the good move is a pawn push that
+  // strikes their chain and stands safe; the other move breaks nothing, and
+  // their reply does not simply lock it (the line keeps the contact).
+  'own-break': (c) => {
+    if (c.good.move.piece !== 'p' || c.good.move.captured) return null;
+    if (!findPawnBreaks(c.fen).includes(c.good.move.to)) return null;
+    if (c.other.move.piece === 'p' && findPawnBreaks(c.fen).includes(c.other.move.to)) return null;
+    if (legalSeeGainFor(c.good.board.fen(), c.good.move.to, c.them) > 0) return null;
+    // Their pawn it hits (the break's target), named.
+    const hit = diagonalPawnTarget(c.good.board, c.good.move.to, c.mover);
+    if (!hit) return null;
+    return { square: hit, job: `strikes at their pawn on ${hit} with a pawn break`, failsPast: `left their pawn on ${hit} unchallenged`, failsWould: `leave their pawn on ${hit} unchallenged`, mechanism: true };
+  },
+  // THE ROOK LIFT (`findRookLift`): the good move lifts the rook to the
+  // square from which it swings at their castled king; the other does not.
+  'rook-lift': (c) => {
+    const l = findRookLift(c.fen, c.mover);
+    if (!l || c.good.move.from !== l.rook || c.good.move.to !== l.to) return null;
+    if (c.other.move.from === l.rook) return null;
+    if (legalSeeGainFor(c.good.board.fen(), c.good.move.to, c.them) > 0) return null;
+    return { square: l.to, job: `lifts your rook to ${l.to}, to swing it at their king`, failsPast: 'kept your rook out of the attack on their king', failsWould: 'keep your rook out of the attack on their king', mechanism: true };
+  },
+  // THE KNIGHT'S ROUTE (`findKnightReroute`): the good move is the first hop
+  // of your passive knight toward its outpost; the other move is not.
+  'knight-reroute': (c) => {
+    const r = findKnightReroute(c.fen, c.mover);
+    if (!r || c.good.move.from !== r.from || c.good.move.to !== (r.via ?? r.to)) return null;
+    if (c.other.move.from === r.from) return null;
+    if (legalSeeGainFor(c.good.board.fen(), c.good.move.to, c.them) > 0) return null;
+    return { square: r.to, job: `starts your knight on ${r.from} toward the outpost on ${r.to}`, failsPast: `left your knight on ${r.from} out of play`, failsWould: `leave your knight on ${r.from} out of play`, mechanism: true };
+  },
+  // YOUR WORST PIECE (`pieceWish`): the good move takes your worst piece a
+  // step toward the square it wants; the other move leaves it where it is.
+  'piece-wish': (c) => {
+    const w = pieceWish(c.fen, c.mover, null);
+    if (!w || c.good.move.from !== w.square) return null;
+    if (c.good.move.to !== w.target && !w.via.includes(c.good.move.to)) return null;
+    if (c.other.move.from === w.square) return null;
+    if (legalSeeGainFor(c.good.board.fen(), c.good.move.to, c.them) > 0) return null;
+    const pn = NAME[w.piece];
+    return { square: w.square, job: `brings your ${pn} toward ${w.target}, where it does more`, failsPast: `left your ${pn} on ${w.square}, your worst piece`, failsWould: `leave your ${pn} on ${w.square}, your worst piece`, mechanism: true };
+  },
+  // THE RECAPTURE THAT OPENS A FILE (`findOpenFiles`, the shape of
+  // `recaptureOpensFile`): both moves take back on the same square; the good
+  // one is the pawn whose file is left half-open with your rook already on
+  // it, the other a piece that opens nothing.
+  'recapture-file': (c) => {
+    if (c.good.move.piece !== 'p' || !c.good.move.captured || !c.other.move.captured || c.other.move.to !== c.good.move.to || c.other.move.piece === 'p') return null;
+    const f = c.good.move.from[0];
+    const semi = (b: Chess): boolean => { const o = findOpenFiles(b.fen()); return o.open.includes(f) || (c.mover === 'w' ? o.whiteSemiOpen : o.blackSemiOpen).includes(f); };
+    const rookOn = c.good.board.board().some((row) => row.some((p) => !!p && p.type === 'r' && p.color === c.mover && p.square[0] === f));
+    if (!rookOn || !semi(c.good.board) || semi(c.other.board)) return null;
+    return { square: null, job: `takes back with the pawn and opens the ${f}-file for your rook`, failsPast: `kept the ${f}-file shut for your rook`, failsWould: `keep the ${f}-file shut for your rook`, mechanism: true };
+  },
+  // THE RECAPTURE THAT BRINGS THE ROOK IN (`recaptureRookJoins`): both moves
+  // take back on the same square; the good one is the rook, which lands
+  // next to their king.
+  'rook-joins': (c) => {
+    if (c.good.move.piece !== 'r' || !c.good.move.captured || !c.other.move.captured || c.other.move.to !== c.good.move.to) return null;
+    if (recaptureRookJoins(new Chess(c.fen), c.good.move.to) !== c.good.move.from) return null;
+    return { square: c.good.move.to, job: 'takes back with the rook and brings it next to their king', failsPast: 'kept your rook away from their king', failsWould: 'keep your rook away from their king', mechanism: true };
   },
 };
 /** A UCI move as SAN on `fen`. */

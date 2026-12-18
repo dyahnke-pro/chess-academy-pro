@@ -191,7 +191,12 @@ export function lineOutcome(fen: string, uci: readonly string[], student: Color,
     // …cxd1=N counted as a pawn taking a queen and nothing more).
     if (m.promotion) {
       net += (m.color === student ? 1 : -1) * (VALUE[m.promotion] - VALUE.p);
-      events.push({ ply: k, kind: 'promotion', color: m.color, piece: m.promotion, by: 'p', square: m.to, capture: !!m.captured });
+      // The promotion is the story only where the new piece stays: a pawn that
+      // takes a piece as it promotes is the capture's story (real games: f4,
+      // …cxd1=N taking the queen), and a piece taken straight back is no
+      // promotion (…Rxg8, hxg8=Q, Kxg8).
+      const next = uci[k + 1];
+      if (!m.captured && !(next && next.slice(2, 4) === m.to)) events.push({ ply: k, kind: 'promotion', color: m.color, piece: m.promotion, by: 'p', square: m.to, capture: false });
     }
     if (c.isCheckmate()) { events.push({ ply: k, kind: 'mate', color: m.color, piece: null, by: m.piece, square: m.to, capture: !!m.captured }); k += 1; break; }
     // THE KING LOSES CASTLING TO A CHECK: a check the king must answer by
@@ -318,13 +323,13 @@ function differences(fen: string, worse: readonly string[], better: readonly str
     const pA = has(a, 'promotion', them);
     const pB = has(b, 'promotion', student);
     if (pA && !has(b, 'promotion', them) && diff >= 1) {
-      out.push({ cause: { kind: 'promotion', direction: 'loss', piece: pA.piece, by: 'p', square: pA.square, stakesCp: diff * 100 + 2, pair: null, capture: pA.capture, tradedOnBetter: false, words: null, board: null }, line: worse, lineFen: fen, ply: pA.ply, concept: 'board:promotion' });
+      out.push({ cause: { kind: 'promotion', direction: 'loss', piece: pA.piece, by: 'p', square: pA.square, stakesCp: diff * 100 + 2, pair: null, capture: pA.capture, tradedOnBetter: false, words: null, board: null }, line: worse, lineFen: fen, ply: pA.ply, concept: 'motif:promotion' });
       // Its near half: the pawn's arrival on the seventh, a board fact the
       // line's first moves prove when the promotion itself is too far to name.
       const run = runToSeventh(fen, worse, pA.ply);
-      if (run) out.push({ cause: { kind: 'promotion', direction: 'loss', piece: 'p', by: 'p', square: run.square, stakesCp: diff * 100 + 1, pair: null, capture: run.capture, tradedOnBetter: false, words: null, board: null }, line: worse, lineFen: fen, ply: run.ply, concept: 'board:promotion' });
+      if (run) out.push({ cause: { kind: 'promotion', direction: 'loss', piece: 'p', by: 'p', square: run.square, stakesCp: diff * 100 + 1, pair: null, capture: run.capture, tradedOnBetter: false, words: null, board: null }, line: worse, lineFen: fen, ply: run.ply, concept: 'motif:promotion' });
     } else if (pB && !has(a, 'promotion', student) && diff >= 1) {
-      out.push({ cause: { kind: 'promotion', direction: 'gain', piece: pB.piece, by: 'p', square: pB.square, stakesCp: diff * 100 + 1, pair: null, capture: pB.capture, tradedOnBetter: false, words: null, board: null }, line: better, lineFen: fen, ply: pB.ply, concept: 'board:promotion' });
+      out.push({ cause: { kind: 'promotion', direction: 'gain', piece: pB.piece, by: 'p', square: pB.square, stakesCp: diff * 100 + 1, pair: null, capture: pB.capture, tradedOnBetter: false, words: null, board: null }, line: better, lineFen: fen, ply: pB.ply, concept: 'motif:promotion' });
     }
   }
   // The king loses castling to a check on the worse line only.

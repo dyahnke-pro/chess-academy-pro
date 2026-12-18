@@ -26,7 +26,8 @@ export type MaterialConceptId = `hanging-${MaterialPiece}` | `free-${MaterialPie
 export type BoardConceptId = 'losing-exchange' | 'bishop-pair' | 'king-safety' | 'their-threat' | 'counting' | 'stalemate' | 'passed-pawn' | 'tempo'
   | 'pawn-break' | 'piece-activity' | 'development' | 'king-shield' | 'king-in-centre' | 'open-file' | 'active-king' | 'space' | 'back-rank' | 'cut-off' | 'weak-pawn' | 'infiltration' | 'counter-threat' | 'colour-complex'
   | 'prophylaxis' | 'blockade' | 'key-defender' | 'outpost' | 'minor-matchup' | 'simplify' | 'piece-route' | 'loose-piece' | 'pawn-majority' | 'trapped-piece' | 'bad-bishop'
-  | 'pawn-centre' | 'seventh-rank' | 'opposition' | 'breakthrough' | 'outside-passer' | 'promotion' | MaterialConceptId;
+  | 'pawn-centre' | 'seventh-rank' | 'opposition' | 'breakthrough' | 'outside-passer'
+  | 'hole' | 'minority-attack' | 'rook-lift' | MaterialConceptId;
 
 export type ConceptId = `motif:${MotifId}` | `fundamental:${FundamentalId}` | `board:${BoardConceptId}`;
 
@@ -81,7 +82,9 @@ const BOARD_CONCEPT_NAME: Readonly<Record<BoardConceptId, string>> = {
   opposition: 'the opposition',
   breakthrough: 'the breakthrough',
   'outside-passer': 'the outside passed pawn',
-  promotion: 'promotion',
+  hole: 'the hole',
+  'minority-attack': 'the minority attack',
+  'rook-lift': 'the rook lift',
 };
 
 /** THE ONE NAME OF A CONCEPT. Never rotated. */
@@ -140,7 +143,7 @@ export const CAUSE_CONCEPT: Readonly<Record<MistakeCauseKind, ConceptId | Materi
 export function conceptPhrase(id: ConceptId): string {
   const name = conceptName(id);
   if (!id.startsWith('motif:') || id === 'motif:mate' || id === 'motif:removing-the-guard') return name;
-  return `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
+  return `${/^([aeiou]|x-)/.test(name) ? 'an' : 'a'} ${name}`;
 }
 
 /** A MATERIAL CONCEPT RESTATES ITS CAUSE: the cause already names the piece and
@@ -161,7 +164,7 @@ export function conceptAddsName(id: ConceptId, cause: string): boolean {
  *  castling" IS king safety — ": king safety" after it adds no name. */
 const SAID_AS: Partial<Record<ConceptId, RegExp>> = {
   'board:king-safety': /\b(king|castl\w*)\b/i,
-  'board:promotion': /\bpromot\w*/i,
+  'motif:promotion': /\bpromot\w*/i,
 };
 
 /** THE CONCEPT OF A POSITIONAL CAUSE, by the tag the positional reader filed
