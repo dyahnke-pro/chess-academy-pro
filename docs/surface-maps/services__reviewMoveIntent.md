@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**123 lines · 6 exports · 7 importers · 5 tests · 0 audits**
+**131 lines · 6 exports · 8 importers · 6 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -18,14 +18,17 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/gameAnalysisService.ts`
 - `src/services/reviewFullData.ts`
 - `src/services/reviewMoveIntent.test.ts`
+- `src/services/reviewMoveIntent.wentOn.test.ts`
 - `src/services/reviewOneClaimOnce.test.ts`
 
 ## Exports and every call site
 
-### `lineOf` (const) — 16 call sites
+### `lineOf` (const) — 26 call sites
 - `scripts/catalog-sweep/gated-skeleton-scan.mjs:28`
 - `scripts/catalog-sweep/gated-skeleton-scan.mjs:38`
-- `src/services/groundedAnswer.ts:7645`
+- `src/services/factRelations.ts:52`
+- `src/services/factRelations.ts:90`
+- `src/services/groundedAnswer.ts:7953`
 - `src/services/linePickerPopularity.ts:110`
 - `src/services/linePickerPopularity.ts:112`
 - `src/services/linePickerPopularity.ts:113`
@@ -35,25 +38,33 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/reviewMoveIntent.test.ts:96`
 - `src/services/reviewMoveIntent.test.ts:97`
 - `src/services/reviewMoveIntent.test.ts:98`
-- `src/services/threatPurpose.test.ts:7`
-- `src/services/threatPurpose.test.ts:25`
-- `src/services/threatPurpose.test.ts:30`
-- `src/services/threatPurpose.test.ts:36`
+- `src/services/spotCue.ts:243`
+- `src/services/spotCue.ts:267`
+- `src/services/spotCue.ts:274`
+- `src/services/threatPurpose.test.ts:8`
+- `src/services/threatPurpose.test.ts:26`
+- `src/services/threatPurpose.test.ts:31`
+- `src/services/threatPurpose.test.ts:37`
+- `src/services/threatPurpose.test.ts:47`
+- `src/services/threatPurpose.test.ts:62`
+- `src/services/threatPurpose.test.ts:67`
+- `src/services/threatPurpose.test.ts:108`
+- `src/services/threatPurpose.test.ts:117`
 
 ### `ReviewIntent` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `reviewIntentOf` (function) — 1 call site
-- `src/components/Coach/CoachGameReview.tsx:1808`
+- `src/components/Coach/CoachGameReview.tsx:1906`
 
 ### `reviewPassFens` (function) — 5 call sites
 - `src/components/Coach/CoachReviewSessionPage.tsx:139`
-- `src/services/gameAnalysisService.ts:2410`
+- `src/services/gameAnalysisService.ts:2689`
 - `src/services/reviewMoveIntent.test.ts:89`
 - `src/services/reviewMoveIntent.test.ts:90`
 - `src/services/reviewReadAhead.test.ts:77`
 
-### `intentsFromReads` (function) — 8 call sites
+### `intentsFromReads` (function) — 10 call sites
 - `src/services/reviewMoveIntent.prevent.test.ts:30`
 - `src/services/reviewMoveIntent.prevent.test.ts:37`
 - `src/services/reviewMoveIntent.test.ts:18`
@@ -62,14 +73,17 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/reviewMoveIntent.test.ts:57`
 - `src/services/reviewMoveIntent.test.ts:83`
 - `src/services/reviewMoveIntent.test.ts:87`
+- `src/services/reviewMoveIntent.wentOn.test.ts:21`
+- `src/services/reviewMoveIntent.wentOn.test.ts:25`
 
 ### `moveIntentsForGame` (function) — 1 call site
-- `src/services/coachFeatureService.ts:5553`
+- `src/services/coachFeatureService.ts:6742`
 
 ## Tests
 
 - `src/services/reviewMoveIntent.prevent.test.ts`
 - `src/services/reviewMoveIntent.test.ts`
+- `src/services/reviewMoveIntent.wentOn.test.ts`
 - `src/services/reviewOneClaimOnce.test.ts`
 - `src/services/reviewReadAhead.test.ts`
 - `src/test/moveIntentReads.gate.test.ts`

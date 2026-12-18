@@ -4,17 +4,18 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**75 lines · 5 exports · 3 importers · 0 tests · 1 audits**
+**97 lines · 5 exports · 4 importers · 1 tests · 1 audits**
 
 ## Locked rules that govern this surface
 
-- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:207) — names `openingJudge`
+- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:212) — names `openingJudge`
 
 ## Who calls in
 
 - `src/coach/focus/endgameTechniqueJudge.ts`
 - `src/coach/focus/focusRunner.ts`
 - `src/coach/focus/kingAttackJudge.ts`
+- `src/coach/focus/openingJudgeNearBest.test.ts`
 
 ## Exports and every call site
 
@@ -30,12 +31,14 @@
 ### `OPENING_MISS_LINE` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `judgeOpeningMove` (function) — 1 call site
-- `src/coach/focus/focusRunner.ts:947`
+### `judgeOpeningMove` (function) — 3 call sites
+- `src/coach/focus/focusRunner.ts:976`
+- `src/coach/focus/openingJudgeNearBest.test.ts:16`
+- `src/coach/focus/openingJudgeNearBest.test.ts:21`
 
 ## Tests
 
-_No test file references this module. A change here is unguarded._
+- `src/coach/focus/openingJudgeNearBest.test.ts`
 
 ## Audits that reach it
 

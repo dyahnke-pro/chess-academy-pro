@@ -4,22 +4,26 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**181 lines · 9 exports · 3 importers · 2 tests · 0 audits**
+**584 lines · 39 exports · 7 importers · 6 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **The standard post-deploy ritual** (CLAUDE.md:7083) — names `openingTheory`
+- **The standard post-deploy ritual** (CLAUDE.md:7130) — names `openingTheory`
 
 ## Who calls in
 
+- `src/services/b1GoldDecision.measure.test.ts`
 - `src/services/boardComputers.ts`
+- `src/services/openingTheory.b1.test.ts`
+- `src/services/openingTheory.bookDepth.test.ts`
+- `src/services/openingTheory.offMainRoad.test.ts`
 - `src/services/openingTheory.test.ts`
 - `src/services/theorySheets.measure.test.ts`
 
 ## Exports and every call site
 
-### `THEORY_MIN_GAMES` (const) — 0 call sites
-- _no call sites outside this file — unused, or reached only through a re-export_
+### `THEORY_MIN_GAMES` (const) — 1 call site
+- `src/services/danyaFiring.ts:339`
 
 ### `MAIN_SHARE` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -27,8 +31,8 @@
 ### `ALT_SHARE` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `RARE_SHARE` (const) — 0 call sites
-- _no call sites outside this file — unused, or reached only through a re-export_
+### `RARE_SHARE` (const) — 1 call site
+- `src/services/danyaFiring.ts:339`
 
 ### `SCORE_EDGE` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -39,25 +43,145 @@
 ### `TheoryFactKind` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
+### `DEPTH_MIN_GAMES` (const) — 1 call site
+- `src/services/danyaFiring.ts:339`
+
+### `HEAVY_NAMED_LINES` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `HEAVY_SHARE_RATIO` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `BOOK_LINE_PLIES` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `FIRM_SHARE` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `ROAD_MIN_PLY` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `SAY_DEPTH_PLIES` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `TREND_MIN_GAMES` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `TREND_MIN_MOVE_GAMES` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `TREND_RISE` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `TREND_FALL` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `TREND_MIN_SHARE` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
 ### `TheoryFact` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `openingTheoryFacts` (function) — 12 call sites
-- `src/services/boardComputers.ts:2527`
-- `src/services/boardComputers.ts:2545`
+### `openingTheoryFacts` (function) — 17 call sites
+- `src/services/boardComputers.ts:2957`
+- `src/services/boardComputers.ts:2990`
+- `src/services/openingTheory.b1.test.ts:15`
+- `src/services/openingTheory.b1.test.ts:32`
+- `src/services/openingTheory.b1.test.ts:38`
+- `src/services/openingTheory.bookDepth.test.ts:98`
+- `src/services/openingTheory.bookDepth.test.ts:102`
 - `src/services/openingTheory.test.ts:17`
 - `src/services/openingTheory.test.ts:23`
-- `src/services/openingTheory.test.ts:29`
 - `src/services/openingTheory.test.ts:30`
-- `src/services/openingTheory.test.ts:33`
-- `src/services/openingTheory.test.ts:39`
-- `src/services/openingTheory.test.ts:47`
-- `src/services/openingTheory.test.ts:55`
-- `src/services/openingTheory.test.ts:67`
+- `src/services/openingTheory.test.ts:32`
+- `src/services/openingTheory.test.ts:35`
+- `src/services/openingTheory.test.ts:41`
+- `src/services/openingTheory.test.ts:49`
+- `src/services/openingTheory.test.ts:57`
+- `src/services/openingTheory.test.ts:69`
 - `src/services/theorySheets.measure.test.ts:93`
+
+### `namedLinesAhead` (function) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `forcingReplyOf` (function) — 2 call sites
+- `src/services/openingTheory.b1.test.ts:13`
+- `src/services/openingTheory.b1.test.ts:14`
+
+### `NEXT_ROAD_SHARE` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `NEXT_CLEAR_SHARE` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `CLUB_MIN_GAMES` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `SOUND_SHARE` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `SOUND_CP` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `soundMasterRoads` (function) — 4 call sites
+- `src/services/b1GoldDecision.measure.test.ts:31`
+- `src/services/boardComputers.ts:8310`
+- `src/services/openingTheory.b1.test.ts:24`
+- `src/services/openingTheory.b1.test.ts:27`
+
+### `soundRoadsText` (function) — 1 call site
+- `src/services/boardComputers.ts:8312`
+
+### `bookDepth` (function) — 1 call site
+- `src/services/openingTheory.bookDepth.test.ts:63`
+
+### `LineTrend` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `lineTrend` (function) — 5 call sites
+- `src/services/openingTheory.bookDepth.test.ts:23`
+- `src/services/openingTheory.bookDepth.test.ts:31`
+- `src/services/openingTheory.bookDepth.test.ts:39`
+- `src/services/openingTheory.bookDepth.test.ts:45`
+- `src/services/openingTheory.bookDepth.test.ts:49`
+
+### `lineTrendFact` (function) — 3 call sites
+- `src/services/boardComputers.ts:2965`
+- `src/services/boardComputers.ts:3005`
+- `src/services/openingTheory.bookDepth.test.ts:28`
+
+### `heavyTheory` (function) — 4 call sites
+- `src/services/openingTheory.bookDepth.test.ts:71`
+- `src/services/openingTheory.bookDepth.test.ts:74`
+- `src/services/openingTheory.bookDepth.test.ts:88`
+- `src/services/openingTheory.bookDepth.test.ts:89`
+
+### `heavyTheoryFacts` (function) — 5 call sites
+- `src/services/boardComputers.ts:2971`
+- `src/services/boardComputers.ts:2999`
+- `src/services/openingTheory.bookDepth.test.ts:75`
+- `src/services/openingTheory.bookDepth.test.ts:80`
+- `src/services/openingTheory.bookDepth.test.ts:85`
+
+### `firmMainLine` (function) — 2 call sites
+- `src/services/openingTheory.bookDepth.test.ts:111`
+- `src/services/openingTheory.bookDepth.test.ts:114`
+
+### `OffMainRoad` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `offMainRoad` (function) — 4 call sites
+- `src/services/boardComputers.ts:10098`
+- `src/services/openingTheory.offMainRoad.test.ts:38`
+- `src/services/openingTheory.offMainRoad.test.ts:48`
+- `src/services/openingTheory.offMainRoad.test.ts:49`
 
 ## Tests
 
+- `src/services/b1GoldDecision.measure.test.ts`
+- `src/services/openingTheory.b1.test.ts`
+- `src/services/openingTheory.bookDepth.test.ts`
+- `src/services/openingTheory.offMainRoad.test.ts`
 - `src/services/openingTheory.test.ts`
 - `src/services/theorySheets.measure.test.ts`
 

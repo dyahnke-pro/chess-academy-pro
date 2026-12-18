@@ -4,16 +4,16 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**8144 lines · 124 exports · 110 importers · 87 tests · 8 audits**
+**8164 lines · 124 exports · 111 importers · 88 tests · 8 audits**
 
 ## Locked rules that govern this surface
 
-- **🔗 CAPABILITY PARITY — IF ONE SIGNAL CARRIES IT, THEY ALL DO (David 2026-09-16: "if tactics and puzzles have something so should everything else. The goal is one coach with the same structure and capabilities everywhere, just used differently depending on the tab or functions it's performing").** (CLAUDE.md:731) — names `describeThreatRecognition`
-- **G0. THE LLM DECIDES NOTHING — it voices facts computed in code (David 2026-06-10, LOCKED, supreme law).** (CLAUDE.md:814) — names `explainBestMoveGrounded`, `groundedAnswer`
-- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1424) — names `groundedAnswer`
-- **🔒🔒 THE SEAT IS PART OF THE SELECTION — a position alone never identifies a teaching claim (found reading a real prod game, 2026-09-17).** (CLAUDE.md:4441) — names `describeThreatRecognition`
-- **🔒🔒 TWO DISTINCT NARRATION REGISTERS — POST-GAME REVIEW ≠ IN-GAME/WATCH/LEARN. Do NOT conflate them (David 2026-07-19, LOCKED, said heading to bed: "his post game review is different from his in game narrations. Don't just copy everything post game review has into watch and learn narrations").** (CLAUDE.md:4532) — names `explainBestMoveGrounded`
-- **🔒🔒 TWO AUDITS EVERY RUN — ONE PER SURFACE (David 2026-09-16: "Have you ran a learn with coach session? I want two audits each run. One for each surface").** (CLAUDE.md:6933) — names `describeThreatRecognition`
+- **🔗 CAPABILITY PARITY — IF ONE SIGNAL CARRIES IT, THEY ALL DO (David 2026-09-16: "if tactics and puzzles have something so should everything else. The goal is one coach with the same structure and capabilities everywhere, just used differently depending on the tab or functions it's performing").** (CLAUDE.md:753) — names `describeThreatRecognition`
+- **G0. THE LLM DECIDES NOTHING — it voices facts computed in code (David 2026-06-10, LOCKED, supreme law).** (CLAUDE.md:836) — names `explainBestMoveGrounded`, `groundedAnswer`
+- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1446) — names `groundedAnswer`
+- **🔒🔒 THE SEAT IS PART OF THE SELECTION — a position alone never identifies a teaching claim (found reading a real prod game, 2026-09-17).** (CLAUDE.md:4494) — names `describeThreatRecognition`
+- **🔒🔒 TWO DISTINCT NARRATION REGISTERS — POST-GAME REVIEW ≠ IN-GAME/WATCH/LEARN. Do NOT conflate them (David 2026-07-19, LOCKED, said heading to bed: "his post game review is different from his in game narrations. Don't just copy everything post game review has into watch and learn narrations").** (CLAUDE.md:4585) — names `explainBestMoveGrounded`
+- **🔒🔒 TWO AUDITS EVERY RUN — ONE PER SURFACE (David 2026-09-16: "Have you ran a learn with coach session? I want two audits each run. One for each surface").** (CLAUDE.md:7025) — names `describeThreatRecognition`
 
 ## Who calls in
 
@@ -117,6 +117,7 @@
 - `src/services/reviewMoveBriefing.ts`
 - `src/services/reviewNarrationFidelity.test.ts`
 - `src/services/reviewTeachingPoints.ts`
+- `src/services/standingThreat.test.ts`
 - `src/services/tacticsContextIdentity.test.ts`
 - `src/services/temptingOnBoard.test.ts`
 - `src/services/theirIdeasOneOwner.os1.test.ts`
@@ -284,9 +285,9 @@
 - `src/services/temptingOnBoard.test.ts:130`
 - `src/services/temptingOnBoard.test.ts:133`
 - `src/services/theoreticalEnding.test.ts:73`
-- `src/services/verdictWithReasons.test.ts:79`
+- `src/services/verdictWithReasons.test.ts:82`
 - `src/services/winningVerdictTradeDown.test.ts:9`
-- `src/test/everySurfaceSpeaks.test.ts:127`
+- `src/test/everySurfaceSpeaks.test.ts:134`
 
 ### `assembleAttackAssessment` (function) — 7 call sites
 - `src/services/attackAssessment.test.ts:30`
@@ -310,7 +311,7 @@
 - `src/services/groundedAnswer.test.ts:1204`
 - `src/services/groundedAnswer.test.ts:1217`
 - `src/services/groundedAnswer.test.ts:1218`
-- `src/services/kidGameCoach.ts:302`
+- `src/services/kidGameCoach.ts:305`
 
 ### `assembleCapabilitiesOverview` (function) — 2 call sites
 - `src/services/coachApi.ts:2239`
@@ -322,7 +323,7 @@
 - `src/services/groundedAnswer.teaching.test.ts:38`
 - `src/services/groundedAnswer.teaching.test.ts:49`
 - `src/services/groundedAnswer.teaching.test.ts:57`
-- `src/services/kidGameCoach.ts:287`
+- `src/services/kidGameCoach.ts:290`
 
 ### `assembleMoveEvalAnswer` (function) — 23 call sites
 - `src/coach/questionWalk.sicilian1200.test.ts:78`
@@ -418,8 +419,8 @@
 - `src/services/coachFeatureService.test.ts:70`
 - `src/services/coachFeatureService.test.ts:85`
 - `src/services/coachFeatureService.test.ts:92`
-- `src/services/coachFeatureService.ts:3697`
-- `src/services/coachFeatureService.ts:3729`
+- `src/services/coachFeatureService.ts:3956`
+- `src/services/coachFeatureService.ts:3988`
 - `src/services/computerAccuracy.audit.test.ts:111`
 - `src/services/explainBestMoveLines.test.ts:15`
 - `src/services/explainBestMoveLines.test.ts:19`
@@ -436,17 +437,17 @@
 - `src/services/whyBestMove.ts:99`
 
 ### `captureHasCounterTactic` (function) — 2 call sites
-- `src/services/inaccuracyCall.ts:1161`
+- `src/services/inaccuracyCall.ts:1219`
 - `src/services/reviewTeachingPoints.ts:117`
 
 ### `describeMoveGeometry` (function) — 21 call sites
 - `src/coach/chatTurnAnswers.ts:748`
-- `src/components/Puzzles/PuzzleBoard.tsx:253`
-- `src/components/Tactics/TacticSetupBoard.tsx:166`
+- `src/components/Puzzles/PuzzleBoard.tsx:254`
+- `src/components/Tactics/TacticSetupBoard.tsx:167`
 - `src/hooks/useHintSystem.ts:357`
 - `src/services/computedVoiceGrounding.test.ts:53`
 - `src/services/computedVoiceGrounding.test.ts:111`
-- `src/services/deliberation.ts:662`
+- `src/services/deliberation.ts:687`
 - `src/services/groundedAnswer.test.ts:1093`
 - `src/services/groundedAnswer.test.ts:1100`
 - `src/services/groundedAnswer.test.ts:1108`
@@ -463,11 +464,11 @@
 - `src/services/reviewBoardAwareness.test.ts:22`
 
 ### `quietPurposePhrase` (function) — 2 call sites
-- `src/services/deliberation.ts:668`
+- `src/services/deliberation.ts:693`
 - `src/services/quietPurposeSquares.test.ts:22`
 
 ### `describeMoveMerit` (function) — 7 call sites
-- `src/services/coachFeatureService.ts:1294`
+- `src/services/coachFeatureService.ts:1388`
 - `src/services/keySquares.test.ts:85`
 - `src/services/keySquares.test.ts:94`
 - `src/services/keySquares.test.ts:98`
@@ -480,7 +481,7 @@
 - `src/services/brilliancy.ts:130`
 - `src/services/coachFeatureService.test.ts:101`
 - `src/services/coachFeatureService.test.ts:107`
-- `src/services/coachFeatureService.ts:1294`
+- `src/services/coachFeatureService.ts:1388`
 
 ### `describeEscape` (function) — 4 call sites
 - `src/services/describeEscape.test.ts:10`
@@ -508,7 +509,7 @@
 - `src/services/hardWalk.mates.test.ts:84`
 
 ### `explainMoveOrder` (function) — 8 call sites
-- `src/services/coachFeatureService.ts:1156`
+- `src/services/coachFeatureService.ts:1250`
 - `src/services/groundedAnswer.test.ts:1045`
 - `src/services/groundedAnswer.test.ts:1053`
 - `src/services/groundedAnswer.test.ts:1060`
@@ -572,7 +573,7 @@
 - `src/services/tacticsContextIdentity.test.ts:103`
 - `src/services/tacticsContextIdentity.test.ts:105`
 - `src/services/tacticsContextIdentity.test.ts:114`
-- `src/test/everySurfaceSpeaks.test.ts:129`
+- `src/test/everySurfaceSpeaks.test.ts:136`
 
 ### `assembleMasterPlayAnswer` (function) — 4 call sites
 - `src/services/coachApi.ts:6627`
@@ -636,7 +637,7 @@
 - `src/services/groundedAnswer.test.ts:865`
 - `src/services/groundedAnswer.test.ts:869`
 - `src/services/groundedAnswer.test.ts:874`
-- `src/services/kidGameCoach.ts:267`
+- `src/services/kidGameCoach.ts:270`
 
 ### `FundamentalsTopic` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -660,8 +661,8 @@
 - `src/services/fundamentalsAndWeaknessTeaching.test.ts:70`
 - `src/services/fundamentalsAndWeaknessTeaching.test.ts:71`
 - `src/services/fundamentalsAndWeaknessTeaching.test.ts:72`
-- `src/services/fundamentalsCatalog.test.ts:86`
-- `src/services/fundamentalsCatalog.test.ts:108`
+- `src/services/fundamentalsCatalog.test.ts:87`
+- `src/services/fundamentalsCatalog.test.ts:109`
 - `src/services/groundedAnswer.test.ts:827`
 - `src/services/groundedAnswer.test.ts:840`
 
@@ -1070,11 +1071,12 @@
 ### `DetectedThreat` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `detectNewThreat` (function) — 24 call sites
+### `detectNewThreat` (function) — 26 call sites
 - `src/data/patternRegistry.ts:43`
 - `src/data/patternRegistry.ts:123`
 - `src/services/bluffDetector.ts:79`
-- `src/services/boardComputers.ts:6093`
+- `src/services/boardComputers.ts:7518`
+- `src/services/boardComputers.ts:10216`
 - `src/services/captureThreatAnswerable.test.ts:13`
 - `src/services/captureThreatAnswerable.test.ts:29`
 - `src/services/engineDeltaLines.ts:53`
@@ -1083,17 +1085,18 @@
 - `src/services/forkTradedOff.test.ts:8`
 - `src/services/forkTradedOff.test.ts:17`
 - `src/services/learnMoveTeaching.ts:128`
-- `src/services/moveInsight.ts:616`
-- `src/services/moveInsight.ts:792`
+- `src/services/moveInsight.ts:619`
+- `src/services/moveInsight.ts:795`
 - `src/services/opponentMovePurpose.ts:64`
 - `src/services/replyJob.ts:111`
 - `src/services/replyJob.ts:193`
-- `src/services/reviewMoveBriefing.ts:356`
+- `src/services/reviewMoveBriefing.ts:367`
 - `src/services/reviewNarrationFidelity.test.ts:141`
 - `src/services/reviewNarrationFidelity.test.ts:150`
 - `src/services/reviewNarrationFidelity.test.ts:162`
 - `src/services/reviewNarrationFidelity.test.ts:176`
-- `src/services/reviewTeachingPoints.ts:398`
+- `src/services/reviewTeachingPoints.ts:408`
+- `src/services/standingThreat.test.ts:7`
 - `src/test/captureSaidOnce.gate.test.ts:226`
 
 ### `captureThreatIsAnswerable` (function) — 2 call sites
@@ -1101,13 +1104,13 @@
 - `src/services/captureThreatAnswerable.test.ts:18`
 
 ### `describeStudentThreat` (function) — 4 call sites
-- `src/services/coachFeatureService.ts:3976`
+- `src/services/coachFeatureService.ts:4235`
 - `src/services/reviewNarrationFidelity.test.ts:107`
 - `src/services/reviewNarrationFidelity.test.ts:119`
 - `src/services/reviewNarrationFidelity.test.ts:127`
 
 ### `forkAlignmentClause` (function) — 1 call site
-- `src/services/reviewTeachingPoints.ts:443`
+- `src/services/reviewTeachingPoints.ts:453`
 
 ### `describeThreatRecognition` (function) — 4 call sites
 - `src/services/learnMoveTeaching.ts:131`
@@ -1117,7 +1120,7 @@
 
 ### `describeThreatPrevention` (function) — 3 call sites
 - `src/data/patternRegistry.ts:103`
-- `src/services/boardComputers.ts:6096`
+- `src/services/boardComputers.ts:7521`
 - `src/services/reviewNarrationFidelity.test.ts:177`
 
 ### `ComparedMove` (interface) — 0 call sites
@@ -1155,8 +1158,8 @@
 - `src/services/coachApi.ts:6313`
 
 ### `askedLineLeft` (function) — 9 call sites
-- `src/components/Coach/CoachGamePage.tsx:3056`
-- `src/components/Coach/CoachTeachPage.tsx:9732`
+- `src/components/Coach/CoachGamePage.tsx:3070`
+- `src/components/Coach/CoachTeachPage.tsx:9909`
 - `src/services/askedLineDeparture.test.ts:43`
 - `src/services/askedLineDeparture.test.ts:53`
 - `src/services/askedLineDeparture.test.ts:54`
@@ -1166,16 +1169,16 @@
 - `src/services/askedLineDeparture.test.ts:80`
 
 ### `seatPieceReferences` (re-export) — 40 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9411`
-- `src/services/boardComputers.ts:2092`
-- `src/services/boardComputers.ts:2153`
-- `src/services/boardComputers.ts:2290`
-- `src/services/coachFeatureService.ts:5475`
-- `src/services/coachFeatureService.ts:5564`
-- `src/services/coachFeatureService.ts:6608`
+- `src/components/Coach/CoachTeachPage.tsx:9588`
+- `src/services/boardComputers.ts:2589`
+- `src/services/boardComputers.ts:2650`
+- `src/services/boardComputers.ts:2787`
+- `src/services/coachFeatureService.ts:5735`
+- `src/services/coachFeatureService.ts:5824`
+- `src/services/coachFeatureService.ts:6868`
 - `src/services/liveTacticsContext.ts:484`
 - `src/services/liveTacticsContext.ts:493`
-- `src/services/lookaheadPlan.ts:141`
+- `src/services/lookaheadPlan.ts:144`
 - `src/services/playedConcept.ts:78`
 - `src/services/reviewBoardAwareness.test.ts:32`
 - `src/services/reviewBoardAwareness.test.ts:36`
@@ -1184,8 +1187,8 @@
 - `src/services/reviewBoardAwareness.test.ts:55`
 - `src/services/reviewBoardAwareness.test.ts:56`
 - `src/services/reviewBoardAwareness.test.ts:57`
-- `src/services/reviewFullData.ts:560`
-- `src/services/reviewFullData.ts:581`
+- `src/services/reviewFullData.ts:572`
+- `src/services/reviewFullData.ts:593`
 - `src/services/reviewNarrationFidelity.test.ts:22`
 - `src/services/reviewNarrationFidelity.test.ts:30`
 - `src/services/reviewNarrationFidelity.test.ts:36`
@@ -1281,6 +1284,7 @@
 - `src/services/reviewBoardAwareness.test.ts`
 - `src/services/reviewNarrationFidelity.test.ts`
 - `src/services/searchDepth.test.ts`
+- `src/services/standingThreat.test.ts`
 - `src/services/tacticsContextIdentity.test.ts`
 - `src/services/temptingOnBoard.test.ts`
 - `src/services/theirIdeasOneOwner.os1.test.ts`

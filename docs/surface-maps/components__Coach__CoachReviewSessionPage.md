@@ -28,7 +28,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/components/Coach/CoachReviewSessionPage.oddsGame.test.ts:97`
 - `src/services/reviewGameAdapter.ts:72`
 - `src/services/reviewGameAdapter.ts:88`
-- `src/services/reviewNarrationBuild.ts:168`
+- `src/services/reviewNarrationBuild.ts:169`
 
 ### `adaptGameRecord` (re-export) — 4 call sites
 - `src/components/Coach/CoachReviewSessionPage.oddsGame.test.ts:39`

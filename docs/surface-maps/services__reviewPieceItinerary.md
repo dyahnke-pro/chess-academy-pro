@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**152 lines · 4 exports · 2 importers · 1 tests · 0 audits**
+**322 lines · 13 exports · 2 importers · 1 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -32,10 +32,53 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/reviewPieceItinerary.test.ts:102`
 
 ### `itineraryAt` (function) — 1 call site
-- `src/services/boardComputers.ts:4377`
+- `src/services/boardComputers.ts:5722`
 
 ### `itineraryLine` (function) — 1 call site
-- `src/services/boardComputers.ts:4380`
+- `src/services/boardComputers.ts:5755`
+
+### `VacatedTarget` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `vacatedTargetAt` (function) — 5 call sites
+- `src/services/boardComputers.ts:5725`
+- `src/services/reviewPieceItinerary.test.ts:117`
+- `src/services/reviewPieceItinerary.test.ts:124`
+- `src/services/reviewPieceItinerary.test.ts:127`
+- `src/services/reviewPieceItinerary.test.ts:130`
+
+### `vacatedTargetLine` (function) — 2 call sites
+- `src/services/boardComputers.ts:5748`
+- `src/services/reviewPieceItinerary.test.ts:119`
+
+### `TempoSpent` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `tempoSpentAt` (function) — 7 call sites
+- `src/services/boardComputers.ts:5728`
+- `src/services/reviewPieceItinerary.test.ts:140`
+- `src/services/reviewPieceItinerary.test.ts:145`
+- `src/services/reviewPieceItinerary.test.ts:146`
+- `src/services/reviewPieceItinerary.test.ts:147`
+- `src/services/reviewPieceItinerary.test.ts:151`
+- `src/services/reviewPieceItinerary.test.ts:153`
+
+### `tempoSpentLine` (function) — 2 call sites
+- `src/services/boardComputers.ts:5741`
+- `src/services/reviewPieceItinerary.test.ts:142`
+
+### `GoneBishop` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `goneBishopAt` (function) — 4 call sites
+- `src/services/boardComputers.ts:5731`
+- `src/services/reviewPieceItinerary.test.ts:163`
+- `src/services/reviewPieceItinerary.test.ts:170`
+- `src/services/reviewPieceItinerary.test.ts:171`
+
+### `goneBishopLine` (function) — 2 call sites
+- `src/services/boardComputers.ts:5734`
+- `src/services/reviewPieceItinerary.test.ts:165`
 
 ## Tests
 

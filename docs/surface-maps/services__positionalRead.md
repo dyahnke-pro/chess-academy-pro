@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**957 lines · 9 exports · 22 importers · 18 tests · 1 audits**
+**986 lines · 9 exports · 24 importers · 19 tests · 1 audits**
 
 ## Locked rules that govern this surface
 
@@ -12,6 +12,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ## Who calls in
 
+- `scripts/danya-gold/fire-b20.ts`
 - `src/coach/chatTurnAnswers.ts`
 - `src/components/Coach/CoachTeachPage.tsx`
 - `src/services/boardComputers.ts`
@@ -23,6 +24,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/nextPlans.structureIdeaKey.test.ts`
 - `src/services/passerSentence.test.ts`
 - `src/services/positionalRead.danyaBoards.test.ts`
+- `src/services/positionalRead.fileLater.b15.test.ts`
 - `src/services/positionalRead.fileStep.test.ts`
 - `src/services/positionalRead.ideaKey.test.ts`
 - `src/services/positionalRead.justMoved.test.ts`
@@ -38,9 +40,9 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ## Exports and every call site
 
 ### `rookReachesFile` (function) — 3 call sites
-- `src/services/boardComputers.ts:5406`
+- `src/services/boardComputers.ts:6817`
 - `src/services/danyaBehaviors.ts:722`
-- `src/services/recaptureChoice.ts:63`
+- `src/services/recaptureChoice.ts:61`
 
 ### `castleIsOneMoveAway` (function) — 4 call sites
 - `src/services/danyaBehaviors.ts:302`
@@ -52,13 +54,14 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/positionalRead.danyaBoards.test.ts:27`
 - `src/services/positionalRead.danyaBoards.test.ts:29`
 
-### `readPosition` (function) — 69 call sites
+### `readPosition` (function) — 72 call sites
+- `scripts/danya-gold/fire-b20.ts:14`
 - `src/coach/chatTurnAnswers.ts:271`
-- `src/services/boardComputers.ts:5614`
+- `src/services/boardComputers.ts:7025`
 - `src/services/capSweep2.test.ts:15`
-- `src/services/lookaheadPlan.ts:1264`
-- `src/services/lookaheadPlan.ts:1533`
-- `src/services/lookaheadPlan.ts:1610`
+- `src/services/lookaheadPlan.ts:1267`
+- `src/services/lookaheadPlan.ts:1536`
+- `src/services/lookaheadPlan.ts:1613`
 - `src/services/narrationAdversarial.test.ts:85`
 - `src/services/narrationAdversarial.test.ts:176`
 - `src/services/nextPlans.structureIdeaKey.test.ts:13`
@@ -80,6 +83,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/positionalRead.danyaBoards.test.ts:121`
 - `src/services/positionalRead.danyaBoards.test.ts:128`
 - `src/services/positionalRead.danyaBoards.test.ts:132`
+- `src/services/positionalRead.fileLater.b15.test.ts:9`
+- `src/services/positionalRead.fileLater.b15.test.ts:14`
 - `src/services/positionalRead.race.test.ts:10`
 - `src/services/positionalRead.test.ts:28`
 - `src/services/positionalRead.test.ts:43`
@@ -121,10 +126,10 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/replayFence.najdorf1500.test.ts:27`
 - `src/services/replayFence.najdorf1500.test.ts:38`
 - `src/services/rimKnightWords.test.ts:13`
-- `src/test/everySurfaceSpeaks.test.ts:123`
+- `src/test/everySurfaceSpeaks.test.ts:130`
 
 ### `buildPositionalRead` (function) — 17 call sites
-- `src/components/Coach/CoachTeachPage.tsx:10025`
+- `src/components/Coach/CoachTeachPage.tsx:10231`
 - `src/services/claimChecker.measure.test.ts:134`
 - `src/services/learnWalkBlumenfeld.test.ts:129`
 - `src/services/learnWalkNimzo.test.ts:38`
@@ -169,6 +174,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/nextPlans.structureIdeaKey.test.ts`
 - `src/services/passerSentence.test.ts`
 - `src/services/positionalRead.danyaBoards.test.ts`
+- `src/services/positionalRead.fileLater.b15.test.ts`
 - `src/services/positionalRead.fileStep.test.ts`
 - `src/services/positionalRead.ideaKey.test.ts`
 - `src/services/positionalRead.justMoved.test.ts`

@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**127 lines · 15 exports · 25 importers · 12 tests · 0 audits**
+**146 lines · 17 exports · 27 importers · 15 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -22,10 +22,10 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/holeKey.test.ts`
 - `src/services/kickKey.test.ts`
 - `src/services/kingAttackReads.ts`
-- `src/services/learnBoardTeaching.ts`
 - `src/services/learnMemory.ts`
 - `src/services/looseClaim.test.ts`
 - `src/services/looseStill.test.ts`
+- `src/services/mateToGive.test.ts`
 - `src/services/openingStory.ts`
 - `src/services/outpostOneTest.test.ts`
 - `src/services/pawnJudgement.ts`
@@ -35,41 +35,52 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/replayFence.sicilianClosed1000.test.ts`
 - `src/services/reviewMoveTeaching.ts`
 - `src/services/tacticClaimOneKey.test.ts`
+- `src/services/temptingOnBoard.test.ts`
 - `src/services/threatProof.ts`
 - `src/services/weighedMoves.ts`
+- `src/services/whyNotMove.ts`
 
 ## Exports and every call site
 
+### `mateOnBoardKey` (function) — 3 call sites
+- `src/services/kingAttackReads.ts:166`
+- `src/services/kingAttackReads.ts:175`
+- `src/services/mateToGive.test.ts:36`
+
+### `mateConceptKey` (function) — 2 call sites
+- `src/services/mateToGive.test.ts:37`
+- `src/services/positionFacts.ts:1818`
+
 ### `conceptInstanceKey` (function) — 18 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9351`
-- `src/components/Coach/CoachTeachPage.tsx:9490`
+- `src/components/Coach/CoachTeachPage.tsx:9584`
+- `src/components/Coach/CoachTeachPage.tsx:9723`
+- `src/services/boardComputers.ts:6505`
 - `src/services/claimKeyParity.test.ts:27`
 - `src/services/claimKeyParity.test.ts:30`
 - `src/services/claimKeysLooseCount.test.ts:31`
 - `src/services/conceptKey.test.ts:6`
 - `src/services/conceptKey.test.ts:9`
 - `src/services/danyaBehaviors.ts:530`
-- `src/services/kingAttackReads.ts:662`
-- `src/services/learnBoardTeaching.ts:517`
+- `src/services/kingAttackReads.ts:695`
 - `src/services/looseStill.test.ts:37`
-- `src/services/positionFacts.ts:1490`
-- `src/services/positionFacts.ts:1943`
-- `src/services/positionFacts.ts:1964`
+- `src/services/positionFacts.ts:1441`
+- `src/services/positionFacts.ts:1793`
+- `src/services/positionFacts.ts:1818`
 - `src/services/replayFence.alekhine1500.test.ts:25`
 - `src/services/replayFence.alekhine1500.test.ts:26`
 - `src/services/replayFence.sicilianClosed1000.test.ts:26`
 - `src/services/tacticClaimOneKey.test.ts:15`
 
 ### `tacticGeometryKey` (function) — 4 call sites
-- `src/services/coachFeatureService.ts:2981`
+- `src/services/boardComputers.ts:6505`
+- `src/services/coachFeatureService.ts:3356`
 - `src/services/danyaBehaviors.ts:530`
-- `src/services/learnBoardTeaching.ts:517`
-- `src/services/positionFacts.ts:1490`
+- `src/services/positionFacts.ts:1441`
 
 ### `forkThreatKey` (function) — 4 call sites
+- `src/services/boardComputers.ts:3473`
+- `src/services/boardComputers.ts:3486`
 - `src/services/danyaBehaviors.ts:384`
-- `src/services/positionFacts.ts:1787`
-- `src/services/positionFacts.ts:1802`
 - `src/services/replayFence.bowdler1000.rewalk.test.ts:51`
 
 ### `looseKey` (function) — 7 call sites
@@ -79,7 +90,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/looseClaim.test.ts:20`
 - `src/services/looseClaim.test.ts:23`
 - `src/services/looseClaim.test.ts:27`
-- `src/services/threatProof.ts:130`
+- `src/services/threatProof.ts:141`
 
 ### `looseStillKey` (function) — 1 call site
 - `src/services/claimKeysLooseCount.test.ts:42`
@@ -91,7 +102,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `nextLooseSpells` (function) — 6 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9146`
+- `src/components/Coach/CoachTeachPage.tsx:9377`
 - `src/services/looseStill.test.ts:31`
 - `src/services/looseStill.test.ts:32`
 - `src/services/looseStill.test.ts:51`
@@ -99,8 +110,9 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/looseStill.test.ts:67`
 
 ### `looseClaim` (function) — 11 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9428`
-- `src/components/Coach/CoachTeachPage.tsx:9491`
+- `src/components/Coach/CoachTeachPage.tsx:9661`
+- `src/components/Coach/CoachTeachPage.tsx:9724`
+- `src/services/boardComputers.ts:3941`
 - `src/services/looseStill.test.ts:24`
 - `src/services/looseStill.test.ts:35`
 - `src/services/looseStill.test.ts:44`
@@ -109,50 +121,66 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/looseStill.test.ts:61`
 - `src/services/looseStill.test.ts:68`
 - `src/services/looseStill.test.ts:70`
-- `src/services/positionFacts.ts:1849`
 
-### `countKey` (function) — 6 call sites
-- `src/services/boardComputers.test.ts:48`
-- `src/services/boardComputers.test.ts:50`
-- `src/services/boardComputers.ts:368`
-- `src/services/boardComputers.ts:457`
+### `countKey` (function) — 7 call sites
+- `src/services/boardComputers.test.ts:53`
+- `src/services/boardComputers.test.ts:55`
+- `src/services/boardComputers.ts:2862`
+- `src/services/boardComputers.ts:3206`
+- `src/services/boardComputers.ts:6875`
 - `src/services/claimKeysLooseCount.test.ts:58`
 - `src/services/claimKeysLooseCount.test.ts:59`
 
 ### `outpostKey` (function) — 3 call sites
 - `src/services/outpostOneTest.test.ts:33`
-- `src/services/positionFacts.ts:1909`
-- `src/services/reviewMoveTeaching.ts:644`
+- `src/services/positionFacts.ts:1762`
+- `src/services/reviewMoveTeaching.ts:770`
 
 ### `holeKey` (function) — 6 call sites
+- `src/services/boardComputers.ts:7276`
 - `src/services/holeKey.test.ts:17`
 - `src/services/holeKey.test.ts:21`
-- `src/services/learnBoardTeaching.ts:436`
-- `src/services/openingStory.ts:496`
-- `src/services/openingStory.ts:576`
-- `src/services/pawnJudgement.ts:329`
+- `src/services/openingStory.ts:544`
+- `src/services/openingStory.ts:624`
+- `src/services/pawnJudgement.ts:418`
 
 ### `kickKey` (function) — 3 call sites
 - `src/services/kickKey.test.ts:17`
-- `src/services/playCommentary.ts:925`
-- `src/services/positionFacts.ts:1909`
+- `src/services/playCommentary.ts:935`
+- `src/services/positionFacts.ts:1762`
 
-### `temptingKey` (function) — 2 call sites
-- `src/services/playCommentary.ts:452`
-- `src/services/weighedMoves.ts:287`
+### `temptingKey` (function) — 11 call sites
+- `src/services/boardComputers.ts:67`
+- `src/services/boardComputers.ts:4464`
+- `src/services/boardComputers.ts:4833`
+- `src/services/ifTheyPlay.test.ts:108`
+- `src/services/temptingOnBoard.test.ts:49`
+- `src/services/temptingOnBoard.test.ts:143`
+- `src/services/weighedMoves.ts:604`
+- `src/services/weighedMoves.ts:1107`
+- `src/services/whyNotMove.ts:1553`
+- `src/services/whyNotMove.ts:1603`
+- `src/services/whyNotMove.ts:1748`
 
-### `plyOfFen` (re-export) — 35 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8587`
-- `src/components/Coach/CoachTeachPage.tsx:8590`
-- `src/components/Coach/CoachTeachPage.tsx:8597`
-- `src/components/Coach/CoachTeachPage.tsx:8619`
-- `src/components/Coach/CoachTeachPage.tsx:9032`
-- `src/services/autoAnalyzeGame.ts:193`
+### `plyOfFen` (re-export) — 44 call sites
+- `src/components/Coach/CoachTeachPage.tsx:8795`
+- `src/components/Coach/CoachTeachPage.tsx:8802`
+- `src/components/Coach/CoachTeachPage.tsx:8805`
+- `src/components/Coach/CoachTeachPage.tsx:8812`
+- `src/components/Coach/CoachTeachPage.tsx:8835`
+- `src/components/Coach/CoachTeachPage.tsx:9264`
+- `src/services/autoAnalyzeGame.ts:201`
+- `src/services/boardComputers.ts:3941`
 - `src/services/capabilityDateRepair.test.ts:17`
 - `src/services/capabilityDateRepair.test.ts:18`
 - `src/services/capabilityDateRepair.test.ts:19`
 - `src/services/capabilityDateRepair.ts:27`
 - `src/services/capabilityDateRepair.ts:78`
+- `src/services/composerGold.measure.test.ts:131`
+- `src/services/danyaBenchmark.measure.test.ts:223`
+- `src/services/danyaGoldFiresB5.test.ts:68`
+- `src/services/habitMoments.ts:500`
+- `src/services/habitMoments.ts:508`
 - `src/services/holdRate.ts:146`
 - `src/services/holdRate.ts:151`
 - `src/services/liveStrength.ts:139`
@@ -171,11 +199,13 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/looseStill.test.ts:67`
 - `src/services/looseStill.test.ts:68`
 - `src/services/looseStill.test.ts:70`
-- `src/services/misconceptionService.ts:107`
-- `src/services/moveThoughtFacts.ts:532`
-- `src/services/moveThoughtFacts.ts:547`
-- `src/services/positionFacts.ts:1849`
-- `src/services/threatProof.ts:130`
+- `src/services/misconceptionService.ts:116`
+- `src/services/moveThoughtFacts.ts:1697`
+- `src/services/moveThoughtFacts.ts:1725`
+- `src/services/moveThoughtFacts.ts:1862`
+- `src/services/threatProof.ts:141`
+- `src/test/danyaFactsOn.ts:305`
+- `src/test/danyaFactsOn.ts:392`
 - `src/utils/plyOfFen.ts:3`
 
 ## Tests
@@ -184,14 +214,17 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/claimKeysLooseCount.test.ts`
 - `src/services/conceptKey.test.ts`
 - `src/services/holeKey.test.ts`
+- `src/services/ifTheyPlay.test.ts`
 - `src/services/kickKey.test.ts`
 - `src/services/looseClaim.test.ts`
 - `src/services/looseStill.test.ts`
+- `src/services/mateToGive.test.ts`
 - `src/services/outpostOneTest.test.ts`
 - `src/services/replayFence.alekhine1500.test.ts`
 - `src/services/replayFence.bowdler1000.rewalk.test.ts`
 - `src/services/replayFence.sicilianClosed1000.test.ts`
 - `src/services/tacticClaimOneKey.test.ts`
+- `src/services/temptingOnBoard.test.ts`
 
 ## Audits that reach it
 

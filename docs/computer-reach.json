@@ -1,8 +1,8 @@
 {
  "about": "Which teaching computer reaches which surface, by a static call path from each surface root (scripts/computer-reach.mjs; the list is scripts/computer-reach/computers.json). learn: yes = through the focus runner, door = computed in a Learn turn and decided by Learn's turn door (spoken when the door keeps it); a door-only row says why in `door` (an adapter of computers the other surfaces read, or Learn-only by design).",
  "graph": {
-  "files": 1818,
-  "nodes": 18666
+  "files": 1909,
+  "nodes": 20606
  },
  "totals": {
   "computers": 343,
@@ -19,24 +19,24 @@
     "no": 79
    },
    "review": {
-    "yes": 248,
-    "no": 95
+    "yes": 249,
+    "no": 94
    },
    "lesson": {
-    "yes": 197,
-    "no": 146
+    "yes": 201,
+    "no": 142
    },
    "chat": {
-    "yes": 229,
-    "no": 114
+    "yes": 231,
+    "no": 112
    },
    "tapped": {
-    "yes": 193,
-    "no": 150
+    "yes": 195,
+    "no": 148
    },
    "tactics": {
-    "yes": 212,
-    "no": 131
+    "yes": 215,
+    "no": 128
    }
   }
  },
@@ -453,15 +453,18 @@
    "origin": "map",
    "learn": "door",
    "review": "yes",
-   "lesson": "no",
+   "lesson": "yes",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "no",
+   "tactics": "yes",
    "app": true,
    "other": [
+    "openingsPage",
     "kid",
     "campaign",
-    "playSilent"
+    "playSilent",
+    "insights",
+    "endgame"
    ]
   },
   {
@@ -490,7 +493,7 @@
    "origin": "map",
    "learn": "door",
    "review": "yes",
-   "lesson": "no",
+   "lesson": "yes",
    "chat": "yes",
    "tapped": "yes",
    "tactics": "no",
@@ -3923,13 +3926,18 @@
    "origin": "map",
    "learn": "door",
    "review": "yes",
-   "lesson": "no",
-   "chat": "no",
-   "tapped": "no",
-   "tactics": "no",
+   "lesson": "yes",
+   "chat": "yes",
+   "tapped": "yes",
+   "tactics": "yes",
    "app": true,
    "other": [
-    "playSilent"
+    "openingsPage",
+    "kid",
+    "campaign",
+    "playSilent",
+    "insights",
+    "endgame"
    ]
   },
   {
@@ -3941,13 +3949,18 @@
    "origin": "map",
    "learn": "door",
    "review": "yes",
-   "lesson": "no",
-   "chat": "no",
-   "tapped": "no",
-   "tactics": "no",
+   "lesson": "yes",
+   "chat": "yes",
+   "tapped": "yes",
+   "tactics": "yes",
    "app": true,
    "other": [
-    "playSilent"
+    "openingsPage",
+    "kid",
+    "campaign",
+    "playSilent",
+    "insights",
+    "endgame"
    ]
   },
   {
@@ -5045,6 +5058,7 @@
     "kid",
     "campaign",
     "playSilent",
+    "insights",
     "endgame"
    ]
   },
@@ -5551,13 +5565,14 @@
    "says": "Why a wrong try fails: their best reply line read by the engine, said as mate (mateLine) or material (lineWins), or a geometry/chance-gone r",
    "origin": "map",
    "learn": "no",
-   "review": "no",
+   "review": "yes",
    "lesson": "no",
    "chat": "no",
    "tapped": "no",
    "tactics": "yes",
    "app": true,
    "other": [
+    "playSilent",
     "endgame"
    ]
   },

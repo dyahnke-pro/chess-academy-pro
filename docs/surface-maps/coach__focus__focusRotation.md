@@ -8,8 +8,8 @@
 
 ## Locked rules that govern this surface
 
-- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:205) — names `focusRotation`
-- **The standard post-deploy ritual** (CLAUDE.md:7025) — names `PHASES`
+- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:210) — names `focusRotation`
+- **The standard post-deploy ritual** (CLAUDE.md:7124) — names `PHASES`
 
 ## Who calls in
 

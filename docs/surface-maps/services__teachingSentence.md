@@ -4,60 +4,195 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**2643 lines · 127 exports · 44 importers · 11 tests · 431 audits**
+**8183 lines · 324 exports · 267 importers · 206 tests · 431 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 EVERY FACT KNOWS ITS BOARD, AND ONE RENDERER WRITES THE TEACHING SENTENCE (David 2026-11-20: "We give it a rule to speak teaching sentences" → "we also need to mark the current board somehow with an identifier" → "Or past?" → "Lock these last two in")** (CLAUDE.md:48) — names `HABIT`
-- **🎯 § MISSIONS — CAMPAIGN TEACHES ONE HABIT PER PHASE (David 2026-10-21, WO-MISSIONS-01)** (CLAUDE.md:76) — names `HABIT`, `Surface`
-- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:245) — names `HABIT`
-- **🔗 CAPABILITY PARITY — IF ONE SIGNAL CARRIES IT, THEY ALL DO (David 2026-09-16: "if tactics and puzzles have something so should everything else. The goal is one coach with the same structure and capabilities everywhere, just used differently depending on the tab or functions it's performing").** (CLAUDE.md:747) — names `HABIT`
-- **🧭 BEFORE ANY COACH BUILD — read the two coach docs first (David 2026-09-08, LOCKED: "I want you referring to the file every time you start a new build").** (CLAUDE.md:792) — names `Surface`
-- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1590) — names `HABIT`
-- **G4.5.16 TEACH THE METHOD, NOT ONLY THE BOARD (David 2026-09-16: "Calling out pins and forks isn't teaching. Future moves, how to think, threat identification, that is teaching").** (CLAUDE.md:1639) — names `HABIT`
-- **G7. Playwright audits MUST be INTERACTIVE. No exceptions.** (CLAUDE.md:1883) — names `Surface`
-- **STEP 12 — Add common-mistakes entries (pitfalls)** (CLAUDE.md:2662) — names `Surface`
-- **🔒🔒 EVERY SPOKEN CONCLUSION CARRIES ITS PROOF — the proof is the thinking out loud (David 2026-10-07: "Anything that gets proven is stated out loud?" → "Yes. I have a feeling it will backfire but I think a decent starting spot.")** (CLAUDE.md:2924) — names `Rendered`
-- **🧠 Operate at full depth (non-negotiable)** (CLAUDE.md:3022) — names `Surface`
-- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3888) — names `Surface`
-- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4879) — names `Surface`
-- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5539) — names `Surface`
-- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5959) — names `Surface`
-- **Shared types / services** (CLAUDE.md:6192) — names `fenAfter`
+- **🔒🔒 EVERY FACT KNOWS ITS BOARD, AND ONE RENDERER WRITES THE TEACHING SENTENCE (David 2026-11-20: "We give it a rule to speak teaching sentences" → "we also need to mark the current board somehow with an identifier" → "Or past?" → "Lock these last two in")** (CLAUDE.md:51) — names `HABIT`
+- **🎯 § MISSIONS — CAMPAIGN TEACHES ONE HABIT PER PHASE (David 2026-10-21, WO-MISSIONS-01)** (CLAUDE.md:79) — names `HABIT`, `Surface`
+- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:251) — names `HABIT`
+- **🔗 CAPABILITY PARITY — IF ONE SIGNAL CARRIES IT, THEY ALL DO (David 2026-09-16: "if tactics and puzzles have something so should everything else. The goal is one coach with the same structure and capabilities everywhere, just used differently depending on the tab or functions it's performing").** (CLAUDE.md:753) — names `HABIT`
+- **🧭 BEFORE ANY COACH BUILD — read the two coach docs first (David 2026-09-08, LOCKED: "I want you referring to the file every time you start a new build").** (CLAUDE.md:798) — names `Surface`
+- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1596) — names `HABIT`
+- **G4.5.16 TEACH THE METHOD, NOT ONLY THE BOARD (David 2026-09-16: "Calling out pins and forks isn't teaching. Future moves, how to think, threat identification, that is teaching").** (CLAUDE.md:1645) — names `HABIT`
+- **G7. Playwright audits MUST be INTERACTIVE. No exceptions.** (CLAUDE.md:1889) — names `Surface`
+- **STEP 12 — Add common-mistakes entries (pitfalls)** (CLAUDE.md:2668) — names `Surface`
+- **🔒🔒 EVERY SPOKEN CONCLUSION CARRIES ITS PROOF — the proof is the thinking out loud (David 2026-10-07: "Anything that gets proven is stated out loud?" → "Yes. I have a feeling it will backfire but I think a decent starting spot.")** (CLAUDE.md:2930) — names `Rendered`
+- **🧠 Operate at full depth (non-negotiable)** (CLAUDE.md:3028) — names `Surface`
+- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3894) — names `Surface`
+- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4907) — names `Surface`
+- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5567) — names `Surface`
+- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:6005) — names `Surface`
+- **Shared types / services** (CLAUDE.md:6239) — names `fenAfter`
 
 ## Who calls in
 
+- `scripts/danya-gold/_hc.ts`
+- `scripts/danya-gold/_quickA.ts`
+- `scripts/danya-gold/_tq.ts`
+- `scripts/danya-gold/cmp-b19.ts`
+- `scripts/danya-gold/judge-b19.ts`
+- `scripts/danya-gold/lesson-ba7.ts`
+- `scripts/danya-gold/probe-b3-inner.ts`
+- `scripts/danya-gold/probe-b3-new.ts`
+- `scripts/danya-gold/probe-b3-r1.ts`
+- `scripts/danya-gold/probe-b3-tries.ts`
+- `scripts/danya-gold/probe-map.ts`
+- `scripts/danya-gold/probe-tries-b19.ts`
+- `scripts/danya-gold/probe-try.ts`
+- `scripts/danya-gold/slh-b19.ts`
+- `src/services/altMoveRoads.test.ts`
 - `src/services/askedLineDeparture.test.ts`
 - `src/services/attackReads.ts`
 - `src/services/boardComputers.ts`
+- `src/services/boardIdeaLessons.guardFirst.v6b.test.ts`
+- `src/services/boardJudgements.opensLag.b15.test.ts`
+- `src/services/boardJudgements.queenShut.test.ts`
+- `src/services/boardJudgements.v5b1.test.ts`
 - `src/services/boardReadFacts.ts`
+- `src/services/boardTeachConcepts.kingHeldOff.b15.test.ts`
 - `src/services/boardUrgency.ts`
+- `src/services/bookStatisticsProducers.test.ts`
+- `src/services/breakReady.test.ts`
 - `src/services/butLineWhy.test.ts`
+- `src/services/chainLever.ts`
 - `src/services/checkRun.ts`
+- `src/services/choiceTurn.block.test.ts`
+- `src/services/choiceTurn.measure.test.ts`
+- `src/services/choiceTurn.test.ts`
+- `src/services/closedCentreKick.ts`
 - `src/services/coachFeatureService.ts`
+- `src/services/compensation.ts`
+- `src/services/costReason.ladder.v4.test.ts`
 - `src/services/costReason.ts`
+- `src/services/danyaBenchmarkDelta2.measure.test.ts`
+- `src/services/deflection.guardFrom.test.ts`
 - `src/services/deliberation.ts`
+- `src/services/doublePawnHitCount.test.ts`
 - `src/services/endgameVerdict.ts`
+- `src/services/engineJudgementPronoun.test.ts`
+- `src/services/evalWords.centreGrab.test.ts`
+- `src/services/evalWords.gold.measure.test.ts`
+- `src/services/evalWords.test.ts`
+- `src/services/evalWords.turning.test.ts`
+- `src/services/factLinks.ts`
 - `src/services/falseAlarm.ts`
+- `src/services/frozenTarget.ts`
 - `src/services/futures.ts`
+- `src/services/gameBreakthrough.test.ts`
 - `src/services/groundedAnswer.ts`
+- `src/services/guardLostKing.test.ts`
+- `src/services/habitMoments.attackerTraded.test.ts`
+- `src/services/habitMoments.cageAfterCheck.v4.test.ts`
+- `src/services/habitMoments.capturesBudget.test.ts`
+- `src/services/habitMoments.colourGone.test.ts`
+- `src/services/habitMoments.developmentDone.test.ts`
+- `src/services/habitMoments.grabLetsAttack.test.ts`
+- `src/services/habitMoments.hurryShield.test.ts`
+- `src/services/habitMoments.hypermodern.test.ts`
+- `src/services/habitMoments.initiative.test.ts`
+- `src/services/habitMoments.liquidation.test.ts`
+- `src/services/habitMoments.looksImpossible.test.ts`
+- `src/services/habitMoments.luft.b21.test.ts`
+- `src/services/habitMoments.metInPractice.b17.test.ts`
+- `src/services/habitMoments.missedLift.test.ts`
+- `src/services/habitMoments.need.test.ts`
+- `src/services/habitMoments.nextHit.test.ts`
+- `src/services/habitMoments.notOnlyBack.test.ts`
+- `src/services/habitMoments.notThreatGuard.b15.test.ts`
+- `src/services/habitMoments.openingRecap.test.ts`
+- `src/services/habitMoments.pawnRuns.test.ts`
+- `src/services/habitMoments.practicalStop.test.ts`
+- `src/services/habitMoments.prophylaxis.test.ts`
+- `src/services/habitMoments.punishMany.test.ts`
+- `src/services/habitMoments.pushFailsMate.test.ts`
+- `src/services/habitMoments.round3.test.ts`
+- `src/services/habitMoments.squareFirst.v4.test.ts`
+- `src/services/habitMoments.test.ts`
+- `src/services/habitMoments.thereAndBack.test.ts`
+- `src/services/habitMoments.think.b1.test.ts`
+- `src/services/habitMoments.threatCost.test.ts`
+- `src/services/habitMoments.uncover.test.ts`
+- `src/services/habitMoments.unseen.measure.test.ts`
+- `src/services/habitMoments.winMostQuiet.test.ts`
+- `src/services/habitMoments.wonMany.b1.test.ts`
+- `src/services/habitMoments.wonNotSimple.b1.test.ts`
+- `src/services/habitNeed.measure.test.ts`
+- `src/services/harmlessCheck.trade.v6b.test.ts`
+- `src/services/keepQueens.wing.test.ts`
+- `src/services/kingDefender.ts`
+- `src/services/kingGuard.test.ts`
+- `src/services/knightRoadWeakPawn.test.ts`
 - `src/services/latentDanger.ts`
+- `src/services/leadUpWords.test.ts`
+- `src/services/lineBlocker.test.ts`
 - `src/services/lineEnds.measure.test.ts`
 - `src/services/lineEnds.test.ts`
+- `src/services/lineTactics.decoy.v4.test.ts`
+- `src/services/lineTactics.discoveryBehindFork.v4.test.ts`
+- `src/services/lineTactics.dropCutOff.b15.test.ts`
+- `src/services/lineTactics.motifs.test.ts`
+- `src/services/lineTactics.test.ts`
+- `src/services/lineTradeOff.test.ts`
+- `src/services/lineVerdict.b1.test.ts`
+- `src/services/longBacker.v4.test.ts`
+- `src/services/lookaheadPlan.ts`
+- `src/services/mateChainThreat.test.ts`
 - `src/services/mateThreatLever.ts`
 - `src/services/methodBeat.ts`
+- `src/services/mirror6siBuild13.test.ts`
 - `src/services/mistakeCause.ts`
 - `src/services/mistakeLesson.ts`
+- `src/services/moveOrder.timing.test.ts`
 - `src/services/moveThreat.ts`
+- `src/services/nextPlans.passerRoad.test.ts`
+- `src/services/openCentre.ts`
+- `src/services/openingStory.ts`
+- `src/services/openingTheory.bookDepth.test.ts`
+- `src/services/openingTheory.ts`
 - `src/services/passThreat.ts`
+- `src/services/pawnLeftHoles.b21.test.ts`
+- `src/services/perpetualEscapes.test.ts`
+- `src/services/pictureLedger.kingShield.b15.test.ts`
 - `src/services/pictureLedger.ts`
 - `src/services/pictureVerdict.ts`
+- `src/services/pinKick.test.ts`
+- `src/services/pinLine.b1.test.ts`
+- `src/services/pinnedCaptures.test.ts`
+- `src/services/planIdeas.backedPush.test.ts`
+- `src/services/planIdeas.central.test.ts`
+- `src/services/planIdeas.clearQueening.test.ts`
+- `src/services/planIdeas.deadLever.test.ts`
+- `src/services/planIdeas.developFirst.test.ts`
+- `src/services/planIdeas.developHome.test.ts`
+- `src/services/planIdeas.kicked.test.ts`
+- `src/services/planIdeas.lineRegain.v6b.test.ts`
+- `src/services/planIdeas.loosens.test.ts`
+- `src/services/planIdeas.moveOrder.test.ts`
+- `src/services/planIdeas.planHeld.test.ts`
+- `src/services/planIdeas.rookRoad.test.ts`
+- `src/services/planIdeas.sequence.test.ts`
+- `src/services/planIdeas.storm.test.ts`
+- `src/services/planIdeas.tension.test.ts`
+- `src/services/planIdeas.test.ts`
+- `src/services/planIdeas.whyFirst.b15.test.ts`
 - `src/services/planOf.ts`
 - `src/services/planOfTheBoard.test.ts`
 - `src/services/planSteps.ts`
 - `src/services/positionReadingService.ts`
 - `src/services/positionalRead.ts`
+- `src/services/practicalRead.scan.measure.test.ts`
+- `src/services/practicalRead.test.ts`
 - `src/services/practicalReads.ts`
+- `src/services/preparedOrder.guardMade.test.ts`
+- `src/services/prophylaxis.ts`
+- `src/services/purposeIdeas.b2.test.ts`
+- `src/services/purposeIdeas.seventh.test.ts`
+- `src/services/purposeIdeas.stopsPassers.test.ts`
+- `src/services/purposeIdeas.test.ts`
+- `src/services/purposeIdeas.v4.test.ts`
+- `src/services/queenFirstStep.test.ts`
+- `src/services/queenNet.ts`
 - `src/services/readDecider.picture.test.ts`
 - `src/services/readDecider.speaks.test.ts`
 - `src/services/readDecider.test.ts`
@@ -65,12 +200,100 @@
 - `src/services/replyJob.ts`
 - `src/services/reviewMoveBriefing.ts`
 - `src/services/reviewTeachingPoints.ts`
+- `src/services/situationLesson.exchangeNoFiles.test.ts`
+- `src/services/situationLesson.kingGuard.test.ts`
+- `src/services/situationLesson.leadFrom.b23.test.ts`
+- `src/services/speedRunReads.ts`
+- `src/services/squareReads.boxedRook.test.ts`
+- `src/services/squareReads.outpostWatchers.test.ts`
+- `src/services/structureRules.test.ts`
+- `src/services/structureStats.test.ts`
 - `src/services/tacticalRead.ts`
 - `src/services/teachingSentence.test.ts`
+- `src/services/tempoCount.ts`
 - `src/services/temptingHope.test.ts`
+- `src/services/timeTroubleDetector.clock.b1.test.ts`
+- `src/services/tradeCompare.test.ts`
+- `src/services/tradeQuality.ts`
+- `src/services/trappedPiece.captureEscape.v6b.test.ts`
+- `src/services/tryLines.b14.test.ts`
+- `src/services/tryLines.b18.test.ts`
+- `src/services/tryLines.b4gold.test.ts`
+- `src/services/tryLines.badVerdictStanding.test.ts`
+- `src/services/tryLines.badVerdictWhy.test.ts`
+- `src/services/tryLines.bestAlone.test.ts`
+- `src/services/tryLines.checkConnects.b15.test.ts`
+- `src/services/tryLines.checkFirst.test.ts`
+- `src/services/tryLines.checkOneWayOut.test.ts`
+- `src/services/tryLines.checkTempo.test.ts`
+- `src/services/tryLines.cutsGuard.v6b.test.ts`
+- `src/services/tryLines.developsVerdict.test.ts`
+- `src/services/tryLines.discoveryDodged.b15.test.ts`
+- `src/services/tryLines.drivenRoute.test.ts`
+- `src/services/tryLines.equalNoMargin.test.ts`
+- `src/services/tryLines.forkTrick.test.ts`
+- `src/services/tryLines.freesQueen.test.ts`
+- `src/services/tryLines.givesHole.v6b.test.ts`
+- `src/services/tryLines.gold.measure.test.ts`
+- `src/services/tryLines.guardGone.v4.test.ts`
+- `src/services/tryLines.hitEscapes.test.ts`
+- `src/services/tryLines.kingKeepsOut.test.ts`
+- `src/services/tryLines.knightJobs.b15.test.ts`
+- `src/services/tryLines.landsWorse.test.ts`
+- `src/services/tryLines.leavesEntry.v6b.test.ts`
+- `src/services/tryLines.leavesTaken.test.ts`
+- `src/services/tryLines.letsEscape.test.ts`
+- `src/services/tryLines.mateThreat.b21.test.ts`
+- `src/services/tryLines.mirrorBuild6.test.ts`
+- `src/services/tryLines.mirrorBuild8c.test.ts`
+- `src/services/tryLines.mirrorLines3.test.ts`
+- `src/services/tryLines.mirrorLines5.test.ts`
+- `src/services/tryLines.mirrorLines5b.test.ts`
+- `src/services/tryLines.noThreatGivesUp.v6b.test.ts`
+- `src/services/tryLines.opensOnto.v6b.test.ts`
+- `src/services/tryLines.otherCapture.test.ts`
+- `src/services/tryLines.outpostWatchOff.test.ts`
+- `src/services/tryLines.pawnAhead.test.ts`
+- `src/services/tryLines.pinnedPressure.test.ts`
+- `src/services/tryLines.pushFrees.test.ts`
+- `src/services/tryLines.queenOutOfPlay.test.ts`
+- `src/services/tryLines.recaptureFork.v6b.test.ts`
+- `src/services/tryLines.recaptureGuard.test.ts`
+- `src/services/tryLines.recaptureHits.test.ts`
+- `src/services/tryLines.recaptureLineToo.v6b.test.ts`
+- `src/services/tryLines.recaptureLoses.v6b.test.ts`
+- `src/services/tryLines.replyGrabHits.v6b.test.ts`
+- `src/services/tryLines.replyPinsBehind.test.ts`
+- `src/services/tryLines.replyRegains.test.ts`
+- `src/services/tryLines.replyTakesBackHits.v6b.test.ts`
+- `src/services/tryLines.retreatsInto.b23.test.ts`
+- `src/services/tryLines.rooksDouble.test.ts`
+- `src/services/tryLines.roomUnused.test.ts`
+- `src/services/tryLines.runsThrough.test.ts`
+- `src/services/tryLines.sacNotBack.test.ts`
+- `src/services/tryLines.safeGrabFollow.v6b.test.ts`
+- `src/services/tryLines.safeGrabPin.test.ts`
+- `src/services/tryLines.safeGrabSmall.test.ts`
+- `src/services/tryLines.settlesOpens.v4.test.ts`
+- `src/services/tryLines.stopsKick.v6b.test.ts`
+- `src/services/tryLines.test.ts`
+- `src/services/tryLines.trapShut.test.ts`
+- `src/services/tryLines.tryCost.test.ts`
+- `src/services/tryLines.twoMinors.test.ts`
+- `src/services/tryLines.twoMinorsEnding.test.ts`
+- `src/services/tryLines.winsBackFor.v6b.test.ts`
+- `src/services/tryLines.winsPaid.test.ts`
+- `src/services/tryLines.xrayFront.test.ts`
+- `src/services/tryPriceSecondRead.test.ts`
+- `src/services/vacatedRelieved.test.ts`
 - `src/services/verdictWithReasons.ts`
 - `src/services/weighedMoves.ts`
 - `src/services/whyItFailed.ts`
+- `src/services/whyNotMove.canWaitDirection.test.ts`
+- `src/services/whyNotMove.holeCover.test.ts`
+- `src/services/whyNotMove.pieceGuard.test.ts`
+- `src/services/whyNotMove.waitCentral.b1.test.ts`
+- `src/services/wingWithoutPieces.quietWing.test.ts`
 
 ## Exports and every call site
 
@@ -93,9 +316,9 @@
 - `scripts/rewrite-trap-pgns-from-start.mjs:61`
 - `scripts/rewrite-trap-pgns-from-start.mjs:64`
 - `scripts/rewrite-trap-pgns-from-start.mjs:85`
-- `src/coach/focus/focusRunner.ts:576`
+- `src/coach/focus/focusRunner.ts:604`
 - `src/coach/focus/tempoRun.measure.test.ts:58`
-- `src/coach/focus/tempoRun.ts:97`
+- `src/coach/focus/tempoRun.ts:99`
 - `src/coach/tools/cerebrum/setBoardPosition.provenance.test.ts:67`
 - `src/services/futures.ts:255`
 - `src/services/futures.ts:256`
@@ -112,7 +335,7 @@
 - `src/services/positionProvenance.ts:69`
 - `src/services/positionProvenance.ts:84`
 
-### `fenAfter` (function) — 347 call sites
+### `fenAfter` (function) — 360 call sites
 - `scripts/_gen-dragon-models.mjs:29`
 - `scripts/_gen-dragon-models.mjs:47`
 - `scripts/_gen-dragon-models.mjs:54`
@@ -206,8 +429,13 @@
 - `src/services/boardState.test.ts:16`
 - `src/services/boardState.test.ts:22`
 - `src/services/bookMoveWhy.keepPin.test.ts:15`
+- `src/services/bookStatisticsProducers.test.ts:18`
+- `src/services/bookStatisticsProducers.test.ts:30`
 - `src/services/capabilityEvidence.cPawn.test.ts:10`
 - `src/services/capabilityEvidence.cPawn.test.ts:23`
+- `src/services/chainLever.test.ts:10`
+- `src/services/chainLever.test.ts:18`
+- `src/services/chainLever.test.ts:21`
 - `src/services/computedPlan.ts:65`
 - `src/services/computedPlan.ts:103`
 - `src/services/computedPlan.ts:156`
@@ -235,6 +463,8 @@
 - `src/services/forkTrick.test.ts:30`
 - `src/services/forkTrick.test.ts:34`
 - `src/services/forkTrick.test.ts:72`
+- `src/services/habitMoments.thereAndBack.test.ts:13`
+- `src/services/habitMoments.thereAndBack.test.ts:18`
 - `src/services/hisPlayLookup.test.ts:24`
 - `src/services/hisPlayLookup.test.ts:27`
 - `src/services/hisPlayLookup.test.ts:45`
@@ -269,6 +499,8 @@
 - `src/services/learnThreeFacts.test.ts:57`
 - `src/services/learnThreeFacts.test.ts:64`
 - `src/services/learnThreeFacts.test.ts:65`
+- `src/services/lessonBookWhy.test.ts:13`
+- `src/services/lessonBookWhy.test.ts:22`
 - `src/services/lineCut.test.ts:10`
 - `src/services/lineProof.test.ts:11`
 - `src/services/lineProof.test.ts:22`
@@ -318,8 +550,8 @@
 - `src/services/moveStops.test.ts:49`
 - `src/services/moveStops.test.ts:51`
 - `src/services/moveStops.test.ts:58`
-- `src/services/moveThoughtFacts.test.ts:110`
-- `src/services/moveThoughtFacts.test.ts:114`
+- `src/services/moveThoughtFacts.test.ts:115`
+- `src/services/moveThoughtFacts.test.ts:119`
 - `src/services/narrationArrows.test.ts:24`
 - `src/services/narrationArrows.test.ts:35`
 - `src/services/narrationArrows.test.ts:48`
@@ -330,24 +562,28 @@
 - `src/services/noteAnchorDerivation.test.ts:99`
 - `src/services/noteAnchorDerivation.test.ts:132`
 - `src/services/noteAnchorDerivation.test.ts:158`
-- `src/services/openingStory.ts:165`
-- `src/services/openingStory.ts:172`
-- `src/services/openingStory.ts:181`
-- `src/services/openingStory.ts:191`
-- `src/services/openingStory.ts:335`
-- `src/services/openingStory.ts:456`
-- `src/services/openingStory.ts:516`
-- `src/services/openingStory.ts:535`
-- `src/services/openingStory.ts:536`
-- `src/services/openingStory.ts:599`
-- `src/services/openingStory.ts:633`
+- `src/services/openingStory.ts:167`
+- `src/services/openingStory.ts:174`
+- `src/services/openingStory.ts:183`
+- `src/services/openingStory.ts:193`
+- `src/services/openingStory.ts:337`
+- `src/services/openingStory.ts:458`
+- `src/services/openingStory.ts:534`
+- `src/services/openingStory.ts:553`
+- `src/services/openingStory.ts:554`
+- `src/services/openingStory.ts:617`
+- `src/services/openingStory.ts:651`
+- `src/services/openingTheory.b1.test.ts:12`
+- `src/services/openingTheory.b1.test.ts:22`
+- `src/services/openingTheory.b1.test.ts:31`
+- `src/services/openingTheory.b1.test.ts:37`
 - `src/services/openingTheory.test.ts:23`
-- `src/services/openingTheory.test.ts:29`
 - `src/services/openingTheory.test.ts:30`
-- `src/services/openingTheory.test.ts:33`
-- `src/services/openingTheory.test.ts:39`
-- `src/services/openingTheory.test.ts:47`
-- `src/services/openingTheory.test.ts:67`
+- `src/services/openingTheory.test.ts:32`
+- `src/services/openingTheory.test.ts:35`
+- `src/services/openingTheory.test.ts:41`
+- `src/services/openingTheory.test.ts:49`
+- `src/services/openingTheory.test.ts:69`
 - `src/services/pawnJudgement.formationChoice.test.ts:9`
 - `src/services/pawnJudgement.formationChoice.test.ts:11`
 - `src/services/pawnJudgement.formationChoice.test.ts:17`
@@ -453,8 +689,8 @@
 - `src/services/threeFacts.test.ts:146`
 - `src/services/walk3.test.ts:13`
 - `src/services/walk3.test.ts:18`
-- `src/services/weighedMoves.ts:567`
-- `src/services/weighedMoves.ts:1048`
+- `src/services/weighedMoves.ts:608`
+- `src/services/weighedMoves.ts:1101`
 - `src/utils/legalMoveFor.test.ts:13`
 - `src/utils/legalMoveFor.test.ts:16`
 - `src/utils/legalMoveFor.test.ts:24`
@@ -470,9 +706,9 @@
 - `src/services/readDecider.speaks.test.ts:18`
 - `src/services/readDecider.test.ts:6`
 
-### `boardAfter` (function) — 133 call sites
-- `src/coach/focus/focusRunner.ts:253`
-- `src/coach/focus/focusRunner.ts:575`
+### `boardAfter` (function) — 219 call sites
+- `src/coach/focus/focusRunner.ts:261`
+- `src/coach/focus/focusRunner.ts:603`
 - `src/missions/checks/wrongRookPawn.test.ts:41`
 - `src/missions/checks/wrongRookPawn.test.ts:77`
 - `src/missions/checks/wrongRookPawn.test.ts:103`
@@ -481,121 +717,156 @@
 - `src/missions/checks/wrongRookPawn.test.ts:251`
 - `src/missions/scorers/steer.test.ts:8`
 - `src/missions/scorers/steer.test.ts:15`
-- `src/services/boardComputers.ts:1665`
-- `src/services/boardComputers.ts:1712`
-- `src/services/boardComputers.ts:1879`
-- `src/services/boardComputers.ts:2244`
-- `src/services/boardComputers.ts:2497`
-- `src/services/boardComputers.ts:2542`
-- `src/services/boardComputers.ts:2619`
-- `src/services/boardComputers.ts:2660`
-- `src/services/boardComputers.ts:2689`
-- `src/services/boardComputers.ts:2717`
-- `src/services/boardComputers.ts:2780`
-- `src/services/boardComputers.ts:2878`
-- `src/services/boardComputers.ts:3185`
-- `src/services/boardComputers.ts:3435`
-- `src/services/boardComputers.ts:3540`
-- `src/services/boardComputers.ts:3560`
-- `src/services/boardComputers.ts:3577`
-- `src/services/boardComputers.ts:3592`
-- `src/services/boardComputers.ts:3839`
-- `src/services/boardComputers.ts:3856`
-- `src/services/boardComputers.ts:3878`
-- `src/services/boardComputers.ts:4047`
-- `src/services/boardComputers.ts:4070`
-- `src/services/boardComputers.ts:4094`
-- `src/services/boardComputers.ts:4133`
-- `src/services/boardComputers.ts:4155`
-- `src/services/boardComputers.ts:4187`
-- `src/services/boardComputers.ts:4218`
-- `src/services/boardComputers.ts:4236`
-- `src/services/boardComputers.ts:4268`
-- `src/services/boardComputers.ts:4296`
-- `src/services/boardComputers.ts:4384`
-- `src/services/boardComputers.ts:4416`
-- `src/services/boardComputers.ts:4440`
-- `src/services/boardComputers.ts:4463`
-- `src/services/boardComputers.ts:4483`
-- `src/services/boardComputers.ts:4508`
-- `src/services/boardComputers.ts:4537`
-- `src/services/boardComputers.ts:4562`
-- `src/services/boardComputers.ts:4588`
-- `src/services/boardComputers.ts:4610`
-- `src/services/boardComputers.ts:5023`
-- `src/services/boardComputers.ts:5046`
-- `src/services/boardComputers.ts:5065`
-- `src/services/boardComputers.ts:5078`
-- `src/services/boardComputers.ts:5094`
-- `src/services/boardComputers.ts:5110`
-- `src/services/boardComputers.ts:5134`
-- `src/services/boardComputers.ts:5146`
-- `src/services/boardComputers.ts:5159`
-- `src/services/boardComputers.ts:5174`
-- `src/services/boardComputers.ts:5184`
-- `src/services/boardComputers.ts:5201`
-- `src/services/boardComputers.ts:5217`
-- `src/services/boardComputers.ts:5240`
-- `src/services/boardComputers.ts:5261`
-- `src/services/boardComputers.ts:5277`
-- `src/services/boardComputers.ts:5289`
-- `src/services/boardComputers.ts:5311`
-- `src/services/boardComputers.ts:5335`
-- `src/services/boardComputers.ts:5459`
-- `src/services/boardComputers.ts:5522`
-- `src/services/boardComputers.ts:5680`
+- `src/services/boardComputers.ts:1985`
+- `src/services/boardComputers.ts:2032`
+- `src/services/boardComputers.ts:2309`
+- `src/services/boardComputers.ts:2674`
+- `src/services/boardComputers.ts:2927`
+- `src/services/boardComputers.ts:2987`
+- `src/services/boardComputers.ts:3079`
+- `src/services/boardComputers.ts:3120`
+- `src/services/boardComputers.ts:3149`
+- `src/services/boardComputers.ts:3177`
+- `src/services/boardComputers.ts:3240`
+- `src/services/boardComputers.ts:3373`
+- `src/services/boardComputers.ts:3871`
+- `src/services/boardComputers.ts:4208`
+- `src/services/boardComputers.ts:4318`
+- `src/services/boardComputers.ts:4325`
+- `src/services/boardComputers.ts:4345`
+- `src/services/boardComputers.ts:4362`
+- `src/services/boardComputers.ts:4377`
+- `src/services/boardComputers.ts:4718`
+- `src/services/boardComputers.ts:4735`
+- `src/services/boardComputers.ts:4757`
+- `src/services/boardComputers.ts:4926`
+- `src/services/boardComputers.ts:4949`
+- `src/services/boardComputers.ts:4973`
+- `src/services/boardComputers.ts:5012`
+- `src/services/boardComputers.ts:5034`
+- `src/services/boardComputers.ts:5067`
+- `src/services/boardComputers.ts:5098`
+- `src/services/boardComputers.ts:5116`
+- `src/services/boardComputers.ts:5407`
+- `src/services/boardComputers.ts:5435`
+- `src/services/boardComputers.ts:5523`
+- `src/services/boardComputers.ts:5555`
+- `src/services/boardComputers.ts:5579`
+- `src/services/boardComputers.ts:5602`
+- `src/services/boardComputers.ts:5622`
+- `src/services/boardComputers.ts:5647`
+- `src/services/boardComputers.ts:5676`
+- `src/services/boardComputers.ts:5701`
+- `src/services/boardComputers.ts:5735`
+- `src/services/boardComputers.ts:5742`
+- `src/services/boardComputers.ts:5749`
 - `src/services/boardComputers.ts:5757`
-- `src/services/boardComputers.ts:6081`
-- `src/services/boardComputers.ts:6223`
-- `src/services/boardComputers.ts:6242`
-- `src/services/boardComputers.ts:6261`
-- `src/services/boardComputers.ts:6312`
-- `src/services/boardComputers.ts:6458`
-- `src/services/boardComputers.ts:6492`
-- `src/services/boardComputers.ts:6574`
-- `src/services/boardComputers.ts:6684`
-- `src/services/boardComputers.ts:6741`
-- `src/services/boardComputers.ts:6820`
-- `src/services/boardComputers.ts:6842`
-- `src/services/boardComputers.ts:6863`
-- `src/services/boardComputers.ts:6959`
-- `src/services/boardComputers.ts:6983`
-- `src/services/boardComputers.ts:7008`
-- `src/services/boardComputers.ts:7062`
-- `src/services/boardComputers.ts:7083`
-- `src/services/boardComputers.ts:7104`
-- `src/services/boardComputers.ts:7122`
-- `src/services/boardComputers.ts:7145`
-- `src/services/boardComputers.ts:7169`
-- `src/services/boardComputers.ts:7198`
-- `src/services/boardComputers.ts:7224`
-- `src/services/boardComputers.ts:7240`
-- `src/services/boardComputers.ts:7257`
-- `src/services/boardComputers.ts:7275`
-- `src/services/boardComputers.ts:7298`
-- `src/services/boardComputers.ts:7322`
-- `src/services/boardComputers.ts:7350`
-- `src/services/boardComputers.ts:7368`
-- `src/services/boardComputers.ts:7550`
-- `src/services/boardComputers.ts:7572`
-- `src/services/boardComputers.ts:7592`
-- `src/services/boardComputers.ts:7612`
-- `src/services/boardComputers.ts:7715`
-- `src/services/boardComputers.ts:8404`
+- `src/services/boardComputers.ts:5779`
+- `src/services/boardComputers.ts:6195`
+- `src/services/boardComputers.ts:6218`
+- `src/services/boardComputers.ts:6237`
+- `src/services/boardComputers.ts:6250`
+- `src/services/boardComputers.ts:6266`
+- `src/services/boardComputers.ts:6282`
+- `src/services/boardComputers.ts:6306`
+- `src/services/boardComputers.ts:6318`
+- `src/services/boardComputers.ts:6331`
+- `src/services/boardComputers.ts:6346`
+- `src/services/boardComputers.ts:6356`
+- `src/services/boardComputers.ts:6373`
+- `src/services/boardComputers.ts:6389`
+- `src/services/boardComputers.ts:6412`
+- `src/services/boardComputers.ts:6433`
+- `src/services/boardComputers.ts:6449`
+- `src/services/boardComputers.ts:6461`
+- `src/services/boardComputers.ts:6483`
+- `src/services/boardComputers.ts:6507`
+- `src/services/boardComputers.ts:6631`
+- `src/services/boardComputers.ts:6694`
+- `src/services/boardComputers.ts:6852`
+- `src/services/boardComputers.ts:6929`
+- `src/services/boardComputers.ts:7273`
+- `src/services/boardComputers.ts:7415`
+- `src/services/boardComputers.ts:7434`
+- `src/services/boardComputers.ts:7453`
+- `src/services/boardComputers.ts:7504`
+- `src/services/boardComputers.ts:7650`
+- `src/services/boardComputers.ts:7684`
+- `src/services/boardComputers.ts:7929`
+- `src/services/boardComputers.ts:8191`
+- `src/services/boardComputers.ts:8248`
+- `src/services/boardComputers.ts:8269`
+- `src/services/boardComputers.ts:8291`
+- `src/services/boardComputers.ts:8399`
+- `src/services/boardComputers.ts:8423`
+- `src/services/boardComputers.ts:8447`
+- `src/services/boardComputers.ts:8516`
+- `src/services/boardComputers.ts:8772`
+- `src/services/boardComputers.ts:8873`
+- `src/services/boardComputers.ts:8895`
+- `src/services/boardComputers.ts:8916`
+- `src/services/boardComputers.ts:9012`
+- `src/services/boardComputers.ts:9036`
+- `src/services/boardComputers.ts:9061`
+- `src/services/boardComputers.ts:9115`
+- `src/services/boardComputers.ts:9136`
+- `src/services/boardComputers.ts:9157`
+- `src/services/boardComputers.ts:9175`
+- `src/services/boardComputers.ts:9198`
+- `src/services/boardComputers.ts:9226`
+- `src/services/boardComputers.ts:9241`
+- `src/services/boardComputers.ts:9293`
+- `src/services/boardComputers.ts:9317`
+- `src/services/boardComputers.ts:9355`
+- `src/services/boardComputers.ts:9372`
+- `src/services/boardComputers.ts:9456`
+- `src/services/boardComputers.ts:9482`
+- `src/services/boardComputers.ts:9498`
+- `src/services/boardComputers.ts:9515`
+- `src/services/boardComputers.ts:9533`
+- `src/services/boardComputers.ts:9556`
+- `src/services/boardComputers.ts:9580`
+- `src/services/boardComputers.ts:9608`
+- `src/services/boardComputers.ts:9626`
+- `src/services/boardComputers.ts:9844`
+- `src/services/boardComputers.ts:9866`
+- `src/services/boardComputers.ts:9886`
+- `src/services/boardComputers.ts:9904`
+- `src/services/boardComputers.ts:9931`
+- `src/services/boardComputers.ts:9949`
+- `src/services/boardComputers.ts:9961`
+- `src/services/boardComputers.ts:9988`
+- `src/services/boardComputers.ts:10016`
+- `src/services/boardComputers.ts:10038`
+- `src/services/boardComputers.ts:10067`
+- `src/services/boardComputers.ts:10074`
+- `src/services/boardComputers.ts:10213`
+- `src/services/boardComputers.ts:11082`
 - `src/services/boardReadFacts.ts:144`
+- `src/services/habitMoments.ts:519`
+- `src/services/habitMoments.ts:1108`
+- `src/services/habitMoments.ts:1142`
+- `src/services/habitMoments.ts:1146`
+- `src/services/habitMoments.ts:1163`
+- `src/services/habitMoments.ts:1450`
+- `src/services/habitMoments.ts:1472`
 - `src/services/movePurposeEngine.tempting.test.ts:22`
 - `src/services/openingRoads.ts:39`
 - `src/services/openingRoads.ts:75`
 - `src/services/openingRoads.ts:160`
 - `src/services/openingRoads.ts:180`
-- `src/services/openingStory.ts:180`
-- `src/services/openingStory.ts:243`
-- `src/services/openingStory.ts:300`
-- `src/services/openingStory.ts:387`
+- `src/services/openingStory.ts:182`
+- `src/services/openingStory.ts:245`
+- `src/services/openingStory.ts:302`
+- `src/services/openingStory.ts:389`
+- `src/services/planIdeas.planHeld.test.ts:15`
+- `src/services/planIdeas.planHeld.test.ts:21`
+- `src/services/planIdeas.planHeld.test.ts:25`
+- `src/services/planIdeas.planHeld.test.ts:26`
 - `src/services/positionalReason.ts:58`
 - `src/services/positionalReason.ts:154`
 - `src/services/positionalReason.ts:155`
-- `src/services/positionalReason.ts:216`
+- `src/services/positionalReason.ts:218`
 - `src/services/slipCause.ts:56`
 - `src/services/slipCause.ts:87`
 - `src/services/slipCause.ts:105`
@@ -604,6 +875,57 @@
 - `src/services/teachingSourceSelection.test.ts:71`
 - `src/services/teachingSourceSelection.test.ts:90`
 - `src/services/teachingSourceSelection.test.ts:153`
+- `src/services/whyNotMove.ts:260`
+- `src/services/whyNotMove.ts:291`
+- `src/services/whyNotMove.ts:292`
+- `src/services/whyNotMove.ts:297`
+- `src/services/whyNotMove.ts:327`
+- `src/services/whyNotMove.ts:341`
+- `src/services/whyNotMove.ts:430`
+- `src/services/whyNotMove.ts:431`
+- `src/services/whyNotMove.ts:432`
+- `src/services/whyNotMove.ts:522`
+- `src/services/whyNotMove.ts:565`
+- `src/services/whyNotMove.ts:566`
+- `src/services/whyNotMove.ts:586`
+- `src/services/whyNotMove.ts:587`
+- `src/services/whyNotMove.ts:611`
+- `src/services/whyNotMove.ts:612`
+- `src/services/whyNotMove.ts:628`
+- `src/services/whyNotMove.ts:634`
+- `src/services/whyNotMove.ts:678`
+- `src/services/whyNotMove.ts:684`
+- `src/services/whyNotMove.ts:729`
+- `src/services/whyNotMove.ts:730`
+- `src/services/whyNotMove.ts:749`
+- `src/services/whyNotMove.ts:764`
+- `src/services/whyNotMove.ts:801`
+- `src/services/whyNotMove.ts:823`
+- `src/services/whyNotMove.ts:824`
+- `src/services/whyNotMove.ts:876`
+- `src/services/whyNotMove.ts:877`
+- `src/services/whyNotMove.ts:890`
+- `src/services/whyNotMove.ts:902`
+- `src/services/whyNotMove.ts:916`
+- `src/services/whyNotMove.ts:929`
+- `src/services/whyNotMove.ts:932`
+- `src/services/whyNotMove.ts:949`
+- `src/services/whyNotMove.ts:952`
+- `src/services/whyNotMove.ts:962`
+- `src/services/whyNotMove.ts:969`
+- `src/services/whyNotMove.ts:974`
+- `src/services/whyNotMove.ts:984`
+- `src/services/whyNotMove.ts:993`
+- `src/services/whyNotMove.ts:1001`
+- `src/services/whyNotMove.ts:1026`
+- `src/services/whyNotMove.ts:1027`
+- `src/services/whyNotMove.ts:1056`
+- `src/services/whyNotMove.ts:1057`
+- `src/services/whyNotMove.ts:1074`
+- `src/services/whyNotMove.ts:1075`
+- `src/services/whyNotMove.ts:1076`
+- `src/services/whyNotMove.ts:1094`
+- `src/services/whyNotMove.ts:1399`
 
 ### `sanWords` (function) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -620,7 +942,7 @@
 - `src/services/teachingSentence.test.ts:17`
 
 ### `pathWords` (function) — 1 call site
-- `src/services/weighedMoves.ts:1048`
+- `src/services/weighedMoves.ts:1101`
 
 ### `Rendered` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -633,33 +955,33 @@
 - `src/services/teachingSentence.test.ts:26`
 - `src/services/teachingSentence.test.ts:32`
 - `src/services/teachingSentence.test.ts:33`
-- `src/services/weighedMoves.ts:1055`
+- `src/services/weighedMoves.ts:1108`
 
 ### `renderTry` (function) — 3 call sites
 - `src/services/teachingSentence.test.ts:40`
 - `src/services/teachingSentence.test.ts:44`
-- `src/services/weighedMoves.ts:1053`
+- `src/services/weighedMoves.ts:1106`
 
 ### `renderTryGroup` (function) — 1 call site
 - `src/services/boardReadFacts.ts:374`
 
 ### `jobClause` (function) — 1 call site
-- `src/services/readDecider.ts:530`
+- `src/services/readDecider.ts:531`
 
 ### `renderMoveJobs` (function) — 1 call site
-- `src/services/readDecider.ts:539`
+- `src/services/readDecider.ts:540`
 
 ### `AskedTry` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderAskedTry` (function) — 7 call sites
-- `src/services/deliberation.ts:393`
-- `src/services/deliberation.ts:398`
-- `src/services/deliberation.ts:399`
-- `src/services/deliberation.ts:408`
-- `src/services/deliberation.ts:417`
 - `src/services/deliberation.ts:418`
-- `src/services/deliberation.ts:420`
+- `src/services/deliberation.ts:423`
+- `src/services/deliberation.ts:424`
+- `src/services/deliberation.ts:433`
+- `src/services/deliberation.ts:442`
+- `src/services/deliberation.ts:443`
+- `src/services/deliberation.ts:445`
 
 ### `renderReturnTry` (function) — 1 call site
 - `src/services/pictureVerdict.ts:284`
@@ -681,7 +1003,8 @@
 ### `AllowedData` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `renderAllowedClause` (function) — 1 call site
+### `renderAllowedClause` (function) — 2 call sites
+- `src/services/costReason.ladder.v4.test.ts:21`
 - `src/services/costReason.ts:346`
 
 ### `MoveThreatData` (type) — 0 call sites
@@ -695,26 +1018,26 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderNewThreat` (function) — 1 call site
-- `src/services/boardComputers.ts:6330`
+- `src/services/boardComputers.ts:7522`
 
 ### `MustDefendData` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderMustDefendHit` (function) — 1 call site
-- `src/services/boardComputers.ts:3269`
+- `src/services/boardComputers.ts:3955`
 
 ### `renderMustDefend` (function) — 1 call site
-- `src/services/boardComputers.ts:3265`
+- `src/services/boardComputers.ts:3951`
 
 ### `ThreatAnswerData` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderThreatAnswer` (function) — 5 call sites
-- `src/services/groundedAnswer.ts:7816`
-- `src/services/groundedAnswer.ts:7825`
-- `src/services/groundedAnswer.ts:7834`
-- `src/services/groundedAnswer.ts:7840`
-- `src/services/groundedAnswer.ts:7851`
+- `src/services/groundedAnswer.ts:7836`
+- `src/services/groundedAnswer.ts:7845`
+- `src/services/groundedAnswer.ts:7854`
+- `src/services/groundedAnswer.ts:7860`
+- `src/services/groundedAnswer.ts:7871`
 
 ### `LatentPinData` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -736,14 +1059,14 @@
 - `src/services/positionReadComposer.staged.test.ts:134`
 
 ### `renderAspectThreat` (function) — 1 call site
-- `src/services/reviewMoveBriefing.ts:368`
+- `src/services/reviewMoveBriefing.ts:370`
 
 ### `renderMateLever` (function) — 1 call site
 - `src/services/mateThreatLever.ts:52`
 
 ### `renderMateThreatTwoJobs` (function) — 2 call sites
-- `src/services/practicalReads.ts:253`
-- `src/services/practicalReads.ts:266`
+- `src/services/practicalReads.ts:268`
+- `src/services/practicalReads.ts:281`
 
 ### `renderCheckCensus` (function) — 1 call site
 - `src/services/attackReads.ts:105`
@@ -751,8 +1074,9 @@
 ### `renderAttackLeader` (function) — 1 call site
 - `src/services/attackReads.ts:221`
 
-### `renderDeflection` (function) — 1 call site
-- `src/services/boardComputers.ts:8334`
+### `renderDeflection` (function) — 2 call sites
+- `src/services/boardComputers.ts:11012`
+- `src/services/deflection.guardFrom.test.ts:11`
 
 ### `renderDefenderArrival` (function) — 1 call site
 - `src/services/attackReads.ts:274`
@@ -771,24 +1095,24 @@
 - `src/services/pictureVerdict.ts:310`
 
 ### `renderStanding` (function) — 1 call site
-- `src/services/reviewMoveBriefing.ts:178`
+- `src/services/reviewMoveBriefing.ts:180`
 
 ### `StandingReasonData` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderStandingReason` (function) — 9 call sites
-- `src/services/verdictWithReasons.ts:393`
-- `src/services/verdictWithReasons.ts:413`
-- `src/services/verdictWithReasons.ts:431`
-- `src/services/verdictWithReasons.ts:457`
-- `src/services/verdictWithReasons.ts:471`
-- `src/services/verdictWithReasons.ts:492`
-- `src/services/verdictWithReasons.ts:512`
-- `src/services/verdictWithReasons.ts:595`
-- `src/services/verdictWithReasons.ts:597`
+- `src/services/verdictWithReasons.ts:421`
+- `src/services/verdictWithReasons.ts:441`
+- `src/services/verdictWithReasons.ts:459`
+- `src/services/verdictWithReasons.ts:485`
+- `src/services/verdictWithReasons.ts:499`
+- `src/services/verdictWithReasons.ts:520`
+- `src/services/verdictWithReasons.ts:540`
+- `src/services/verdictWithReasons.ts:623`
+- `src/services/verdictWithReasons.ts:625`
 
 ### `renderSwing` (function) — 1 call site
-- `src/services/reviewMoveBriefing.ts:214`
+- `src/services/reviewMoveBriefing.ts:216`
 
 ### `PieceReadData` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -804,14 +1128,15 @@
 ### `renderLedger` (function) — 1 call site
 - `src/services/pictureLedger.ts:1048`
 
-### `renderTarget` (function) — 1 call site
-- `src/services/pictureLedger.ts:1081`
+### `renderTarget` (function) — 2 call sites
+- `src/services/pictureLedger.kingShield.b15.test.ts:13`
+- `src/services/pictureLedger.ts:1109`
 
 ### `renderPlanTarget` (function) — 1 call site
-- `src/services/pictureLedger.ts:1095`
+- `src/services/pictureLedger.ts:1149`
 
 ### `renderCounterplay` (function) — 3 call sites
-- `src/services/pictureLedger.ts:1137`
+- `src/services/pictureLedger.ts:1191`
 - `src/services/teachingSentence.test.ts:53`
 - `src/services/teachingSentence.test.ts:56`
 
@@ -841,23 +1166,23 @@
 - `src/services/checkRun.ts:96`
 
 ### `renderChecksRepeat` (function) — 1 call site
-- `src/services/endgameVerdict.ts:74`
+- `src/services/endgameVerdict.ts:89`
 
 ### `TryLoss` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderTryLoss` (function) — 4 call sites
-- `src/services/weighedMoves.ts:811`
-- `src/services/weighedMoves.ts:815`
-- `src/services/weighedMoves.ts:816`
-- `src/services/weighedMoves.ts:834`
+- `src/services/weighedMoves.ts:855`
+- `src/services/weighedMoves.ts:859`
+- `src/services/weighedMoves.ts:860`
+- `src/services/weighedMoves.ts:878`
 
 ### `renderCountingOnLead` (function) — 1 call site
-- `src/services/weighedMoves.ts:550`
+- `src/services/weighedMoves.ts:591`
 
 ### `renderEasyToMiss` (function) — 2 call sites
 - `src/services/temptingHope.test.ts:31`
-- `src/services/weighedMoves.ts:569`
+- `src/services/weighedMoves.ts:610`
 
 ### `renderAimWhy` (function) — 1 call site
 - `src/services/planSteps.ts:465`
@@ -866,7 +1191,7 @@
 - `src/services/planSteps.ts:471`
 
 ### `oneMoveHead` (function) — 7 call sites
-- `src/services/coachFeatureService.ts:655`
+- `src/services/coachFeatureService.ts:735`
 - `src/services/teachingSentence.test.ts:63`
 - `src/services/teachingSentence.test.ts:64`
 - `src/services/teachingSentence.test.ts:66`
@@ -876,7 +1201,7 @@
 
 ### `renderAskedLineLeft` (function) — 2 call sites
 - `src/services/askedLineDeparture.test.ts:60`
-- `src/services/groundedAnswer.ts:8141`
+- `src/services/groundedAnswer.ts:8161`
 
 ### `renderBreakHits` (function) — 1 call site
 - `src/services/planSteps.ts:499`
@@ -886,7 +1211,7 @@
 - `src/services/reviewTeachingPoints.ts:150`
 
 ### `renderLineEnd` (function) — 5 call sites
-- `src/services/boardComputers.ts:7887`
+- `src/services/boardComputers.ts:10398`
 - `src/services/lineEnds.measure.test.ts:62`
 - `src/services/lineEnds.test.ts:39`
 - `src/services/lineEnds.test.ts:54`
@@ -898,10 +1223,10 @@
 ### `renderLineEndClause` (function) — 3 call sites
 - `src/services/lineEnds.test.ts:129`
 - `src/services/lineEnds.test.ts:134`
-- `src/services/weighedMoves.ts:1014`
+- `src/services/weighedMoves.ts:1063`
 
 ### `renderAnswersThreats` (function) — 1 call site
-- `src/services/weighedMoves.ts:1294`
+- `src/services/weighedMoves.ts:1374`
 
 ### `renderWalkedIntoFork` (function) — 1 call site
 - `src/services/whyItFailed.ts:433`
@@ -954,7 +1279,9 @@
 ### `MISTAKE_NUMBER_WORDS` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `materialWords` (function) — 3 call sites
+### `materialWords` (function) — 5 call sites
+- `src/services/habitMoments.ts:407`
+- `src/services/habitMoments.ts:894`
 - `src/services/lineCalc.ts:116`
 - `src/services/lineCalc.ts:230`
 - `src/services/mistakeLesson.ts:296`
@@ -968,7 +1295,9 @@
 ### `TECHNIQUE_RULE` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `tradeWords` (function) — 1 call site
+### `tradeWords` (function) — 3 call sites
+- `src/services/choiceTurn.measure.test.ts:392`
+- `src/services/choiceTurn.measure.test.ts:396`
 - `src/services/mistakeLesson.ts:269`
 
 ### `MISSED_MOTIF` (const) — 0 call sites
@@ -1019,38 +1348,1152 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `structurePlanWords` (function) — 3 call sites
-- `src/services/planOf.ts:194`
-- `src/services/planOf.ts:201`
-- `src/services/planOf.ts:239`
+- `src/services/planOf.ts:197`
+- `src/services/planOf.ts:204`
+- `src/services/planOf.ts:242`
 
 ### `mastersBreakPlanWords` (function) — 1 call site
-- `src/services/planOf.ts:220`
+- `src/services/planOf.ts:223`
 
 ### `discoveredAttackWords` (function) — 1 call site
-- `src/services/boardComputers.ts:7660`
+- `src/services/boardComputers.ts:10158`
 
 ### `answeringMoveWords` (function) — 1 call site
-- `src/services/boardComputers.ts:7689`
+- `src/services/boardComputers.ts:10187`
+
+### `renderPasserRoad` (function) — 2 call sites
+- `src/services/boardComputers.ts:4073`
+- `src/services/nextPlans.passerRoad.test.ts:11`
 
 ### `ownThreatWords` (function) — 1 call site
-- `src/services/boardComputers.ts:7722`
+- `src/services/boardComputers.ts:10220`
 
 ### `renderPassThreat` (function) — 1 call site
 - `src/services/passThreat.ts:91`
 
+### `ManeuverWords` (type) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `renderManeuver` (function) — 7 call sites
+- `src/services/boardComputers.ts:3528`
+- `src/services/boardComputers.ts:3534`
+- `src/services/boardComputers.ts:3536`
+- `src/services/boardComputers.ts:3541`
+- `src/services/boardComputers.ts:3543`
+- `src/services/boardComputers.ts:3549`
+- `src/services/boardComputers.ts:3553`
+
+### `renderStop` (function) — 1 call site
+- `src/services/boardComputers.ts:8222`
+
+### `IqpRuleWords` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `renderIqpRule` (function) — 2 call sites
+- `src/services/boardComputers.ts:9271`
+- `src/services/structureRules.test.ts:7`
+
+### `renderLostSquare` (function) — 1 call site
+- `src/services/boardComputers.ts:9299`
+
+### `renderBreakNotReady` (function) — 2 call sites
+- `src/services/boardComputers.ts:9320`
+- `src/services/breakReady.test.ts:13`
+
+### `renderRoadNotTaken` (function) — 1 call site
+- `src/services/openingStory.ts:498`
+
+### `renderQueenGrab` (function) — 1 call site
+- `src/services/boardComputers.ts:9352`
+
+### `renderTradeRunHabit` (function) — 1 call site
+- `src/services/boardComputers.ts:9370`
+
+### `renderLineCompare` (function) — 4 call sites
+- `src/services/boardComputers.ts:9400`
+- `src/services/choiceTurn.block.test.ts:20`
+- `src/services/choiceTurn.block.test.ts:28`
+- `src/services/choiceTurn.test.ts:19`
+
+### `renderFrozenStuck` (function) — 1 call site
+- `src/services/frozenTarget.ts:208`
+
+### `renderTradeCompare` (function) — 2 call sites
+- `src/services/boardComputers.ts:9396`
+- `src/services/tradeCompare.test.ts:24`
+
+### `renderMoveOrder` (function) — 4 call sites
+- `src/services/boardComputers.ts:9430`
+- `src/services/choiceTurn.test.ts:34`
+- `src/services/moveOrder.timing.test.ts:7`
+- `src/services/moveOrder.timing.test.ts:13`
+
+### `renderTheirIdea` (function) — 1 call site
+- `src/services/prophylaxis.ts:329`
+
+### `renderTempo` (function) — 1 call site
+- `src/services/tempoCount.ts:106`
+
+### `renderChainLever` (function) — 1 call site
+- `src/services/chainLever.ts:103`
+
+### `renderOpenCentre` (function) — 1 call site
+- `src/services/openCentre.ts:89`
+
+### `renderKeepClosed` (function) — 1 call site
+- `src/services/openCentre.ts:132`
+
+### `renderClosedCentreKick` (function) — 1 call site
+- `src/services/closedCentreKick.ts:58`
+
+### `renderKingDefender` (function) — 1 call site
+- `src/services/kingDefender.ts:45`
+
+### `renderStandingWords` (function) — 3 call sites
+- `src/services/boardComputers.ts:8319`
+- `src/services/evalWords.gold.measure.test.ts:57`
+- `src/services/evalWords.test.ts:81`
+
+### `renderStandingColour` (function) — 1 call site
+- `src/services/boardComputers.ts:8276`
+
+### `renderMoveVerdict` (function) — 5 call sites
+- `src/services/boardComputers.ts:8299`
+- `src/services/evalWords.centreGrab.test.ts:9`
+- `src/services/evalWords.test.ts:69`
+- `src/services/evalWords.test.ts:70`
+- `src/services/evalWords.turning.test.ts:28`
+
+### `renderDecisionWeight` (function) — 8 call sites
+- `src/services/boardComputers.ts:8304`
+- `src/services/evalWords.gold.measure.test.ts:59`
+- `src/services/evalWords.test.ts:113`
+- `src/services/evalWords.test.ts:155`
+- `src/services/evalWords.test.ts:162`
+- `src/services/evalWords.test.ts:168`
+- `src/services/speedRunReads.ts:93`
+- `src/services/speedRunReads.ts:99`
+
+### `renderDecisionWeightIdea` (function) — 2 call sites
+- `src/services/speedRunReads.ts:93`
+- `src/services/speedRunReads.ts:99`
+
+### `renderPlanIdea` (function) — 31 call sites
+- `src/services/boardComputers.ts:10613`
+- `src/services/planIdeas.backedPush.test.ts:20`
+- `src/services/planIdeas.clearQueening.test.ts:20`
+- `src/services/planIdeas.deadLever.test.ts:8`
+- `src/services/planIdeas.developFirst.test.ts:20`
+- `src/services/planIdeas.developHome.test.ts:29`
+- `src/services/planIdeas.developHome.test.ts:30`
+- `src/services/planIdeas.kicked.test.ts:14`
+- `src/services/planIdeas.kicked.test.ts:28`
+- `src/services/planIdeas.lineRegain.v6b.test.ts:14`
+- `src/services/planIdeas.loosens.test.ts:13`
+- `src/services/planIdeas.moveOrder.test.ts:17`
+- `src/services/planIdeas.planHeld.test.ts:17`
+- `src/services/planIdeas.rookRoad.test.ts:12`
+- `src/services/planIdeas.sequence.test.ts:14`
+- `src/services/planIdeas.sequence.test.ts:50`
+- `src/services/planIdeas.storm.test.ts:15`
+- `src/services/planIdeas.storm.test.ts:21`
+- `src/services/planIdeas.tension.test.ts:13`
+- `src/services/planIdeas.test.ts:68`
+- `src/services/planIdeas.test.ts:224`
+- `src/services/planIdeas.test.ts:235`
+- `src/services/planIdeas.test.ts:242`
+- `src/services/planIdeas.test.ts:251`
+- `src/services/planIdeas.test.ts:253`
+- `src/services/planIdeas.test.ts:255`
+- `src/services/planIdeas.test.ts:259`
+- `src/services/planIdeas.whyFirst.b15.test.ts:22`
+- `src/services/planIdeas.whyFirst.b15.test.ts:26`
+- `src/services/tryLines.b14.test.ts:196`
+- `src/services/tryLines.b14.test.ts:205`
+
+### `renderLongBacker` (function) — 2 call sites
+- `src/services/longBacker.v4.test.ts:14`
+- `src/services/lookaheadPlan.ts:1822`
+
+### `renderLineTactic` (function) — 13 call sites
+- `scripts/danya-gold/probe-b3-inner.ts:40`
+- `scripts/danya-gold/probe-b3-new.ts:23`
+- `scripts/danya-gold/probe-b3-r1.ts:35`
+- `scripts/danya-gold/probe-b3-tries.ts:34`
+- `src/services/boardComputers.ts:10644`
+- `src/services/lineTactics.decoy.v4.test.ts:16`
+- `src/services/lineTactics.discoveryBehindFork.v4.test.ts:20`
+- `src/services/lineTactics.motifs.test.ts:104`
+- `src/services/lineTactics.motifs.test.ts:131`
+- `src/services/lineTactics.test.ts:65`
+- `src/services/lineTactics.test.ts:103`
+- `src/services/lineTactics.test.ts:141`
+- `src/services/tryLines.b14.test.ts:85`
+
+### `renderHitPin` (function) — 2 call sites
+- `src/services/boardComputers.ts:10660`
+- `src/services/lineTactics.test.ts:41`
+
+### `renderTakeBackDrop` (function) — 2 call sites
+- `src/services/boardComputers.ts:10733`
+- `src/services/lineTactics.test.ts:48`
+
+### `renderLeverBeforeGuard` (function) — 1 call site
+- `src/services/boardComputers.ts:10738`
+
+### `renderDropCutOff` (function) — 3 call sites
+- `src/services/boardComputers.ts:10745`
+- `src/services/lineTactics.dropCutOff.b15.test.ts:10`
+- `src/services/lineTactics.dropCutOff.b15.test.ts:15`
+
+### `renderPinnedCapture` (function) — 3 call sites
+- `src/services/boardComputers.ts:10669`
+- `src/services/danyaBenchmarkDelta2.measure.test.ts:56`
+- `src/services/pinnedCaptures.test.ts:7`
+
+### `renderGuardOnPaper` (function) — 1 call site
+- `src/services/boardComputers.ts:10727`
+
+### `WhyNotData` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `renderWhyNot` (function) — 5 call sites
+- `src/services/boardComputers.ts:4627`
+- `src/services/whyNotMove.canWaitDirection.test.ts:20`
+- `src/services/whyNotMove.holeCover.test.ts:12`
+- `src/services/whyNotMove.pieceGuard.test.ts:11`
+- `src/services/whyNotMove.waitCentral.b1.test.ts:22`
+
+### `renderSquareGuards` (function) — 1 call site
+- `src/services/boardComputers.ts:8464`
+
+### `renderOwnSquareTaken` (function) — 1 call site
+- `src/services/boardComputers.ts:8467`
+
+### `renderSquareSatOn` (function) — 1 call site
+- `src/services/boardComputers.ts:8499`
+
+### `renderVacatedFor` (function) — 2 call sites
+- `src/services/boardComputers.ts:8469`
+- `src/services/vacatedRelieved.test.ts:9`
+
+### `renderRimSquare` (function) — 1 call site
+- `src/services/boardComputers.ts:8471`
+
+### `renderKnightReroute` (function) — 1 call site
+- `src/services/boardComputers.ts:8473`
+
+### `renderQueenAdrift` (function) — 2 call sites
+- `src/services/boardComputers.ts:8492`
+- `src/services/squareReads.boxedRook.test.ts:8`
+
+### `renderBishopLeft` (function) — 1 call site
+- `src/services/boardComputers.ts:8475`
+
+### `renderGuardLost` (function) — 2 call sites
+- `src/services/boardComputers.ts:8477`
+- `src/services/guardLostKing.test.ts:9`
+
+### `renderKingGuard` (function) — 2 call sites
+- `src/services/boardComputers.ts:8479`
+- `src/services/kingGuard.test.ts:10`
+
+### `renderPawnClamp` (function) — 2 call sites
+- `src/services/boardComputers.ts:8500`
+- `src/services/tryLines.b14.test.ts:141`
+
+### `renderOutpostWatch` (function) — 2 call sites
+- `src/services/boardComputers.ts:8494`
+- `src/services/squareReads.outpostWatchers.test.ts:10`
+
+### `renderCastleShorn` (function) — 1 call site
+- `src/services/boardComputers.ts:8495`
+
+### `renderOverextended` (function) — 1 call site
+- `src/services/boardComputers.ts:8481`
+
+### `renderChainRelief` (function) — 1 call site
+- `src/services/boardComputers.ts:8485`
+
+### `renderLuft` (function) — 1 call site
+- `src/services/boardComputers.ts:8502`
+
+### `renderKingStuck` (function) — 1 call site
+- `src/services/boardComputers.ts:8493`
+
+### `renderOpeningRoads` (function) — 1 call site
+- `src/services/boardComputers.ts:6063`
+
+### `renderFileTarget` (function) — 1 call site
+- `src/services/boardComputers.ts:8483`
+
+### `renderPurposeIdea` (function) — 12 call sites
+- `src/services/boardComputers.ts:8623`
+- `src/services/purposeIdeas.b2.test.ts:14`
+- `src/services/purposeIdeas.b2.test.ts:28`
+- `src/services/purposeIdeas.b2.test.ts:39`
+- `src/services/purposeIdeas.b2.test.ts:51`
+- `src/services/purposeIdeas.b2.test.ts:63`
+- `src/services/purposeIdeas.b2.test.ts:75`
+- `src/services/purposeIdeas.b2.test.ts:88`
+- `src/services/purposeIdeas.seventh.test.ts:17`
+- `src/services/purposeIdeas.stopsPassers.test.ts:15`
+- `src/services/purposeIdeas.test.ts:22`
+- `src/services/purposeIdeas.v4.test.ts:39`
+
+### `renderTryLine` (function) — 97 call sites
+- `scripts/danya-gold/_tq.ts:13`
+- `scripts/danya-gold/cmp-b19.ts:14`
+- `scripts/danya-gold/probe-map.ts:42`
+- `scripts/danya-gold/probe-tries-b19.ts:34`
+- `scripts/danya-gold/probe-try.ts:37`
+- `src/services/boardComputers.ts:4659`
+- `src/services/mirror6siBuild13.test.ts:146`
+- `src/services/mirror6siBuild13.test.ts:158`
+- `src/services/mirror6siBuild19.test.ts:31`
+- `src/services/trappedPiece.captureEscape.v6b.test.ts:20`
+- `src/services/tryLines.b14.test.ts:10`
+- `src/services/tryLines.b14.test.ts:52`
+- `src/services/tryLines.b14.test.ts:57`
+- `src/services/tryLines.b18.test.ts:11`
+- `src/services/tryLines.b4gold.test.ts:15`
+- `src/services/tryLines.badVerdictStanding.test.ts:19`
+- `src/services/tryLines.badVerdictStanding.test.ts:25`
+- `src/services/tryLines.badVerdictWhy.test.ts:19`
+- `src/services/tryLines.badVerdictWhy.test.ts:25`
+- `src/services/tryLines.bestAlone.test.ts:13`
+- `src/services/tryLines.checkConnects.b15.test.ts:15`
+- `src/services/tryLines.checkFirst.test.ts:11`
+- `src/services/tryLines.checkOneWayOut.test.ts:11`
+- `src/services/tryLines.checkOneWayOut.test.ts:26`
+- `src/services/tryLines.checkTempo.test.ts:11`
+- `src/services/tryLines.cutsGuard.v6b.test.ts:10`
+- `src/services/tryLines.developsVerdict.test.ts:11`
+- `src/services/tryLines.discoveryDodged.b15.test.ts:21`
+- `src/services/tryLines.drivenRoute.test.ts:10`
+- `src/services/tryLines.equalNoMargin.test.ts:27`
+- `src/services/tryLines.forkTrick.test.ts:10`
+- `src/services/tryLines.freesQueen.test.ts:18`
+- `src/services/tryLines.givesHole.v6b.test.ts:10`
+- `src/services/tryLines.gold.measure.test.ts:40`
+- `src/services/tryLines.guardGone.v4.test.ts:22`
+- `src/services/tryLines.hitEscapes.test.ts:20`
+- `src/services/tryLines.kingKeepsOut.test.ts:17`
+- `src/services/tryLines.knightJobs.b15.test.ts:21`
+- `src/services/tryLines.landsWorse.test.ts:11`
+- `src/services/tryLines.leavesEntry.v6b.test.ts:10`
+- `src/services/tryLines.leavesTaken.test.ts:19`
+- `src/services/tryLines.letsEscape.test.ts:20`
+- `src/services/tryLines.mateThreat.b21.test.ts:10`
+- `src/services/tryLines.mirrorBuild6.test.ts:13`
+- `src/services/tryLines.mirrorBuild8c.test.ts:11`
+- `src/services/tryLines.mirrorBuild8c.test.ts:39`
+- `src/services/tryLines.mirrorLines3.test.ts:11`
+- `src/services/tryLines.mirrorLines5.test.ts:11`
+- `src/services/tryLines.mirrorLines5b.test.ts:11`
+- `src/services/tryLines.noThreatGivesUp.v6b.test.ts:10`
+- `src/services/tryLines.opensOnto.v6b.test.ts:10`
+- `src/services/tryLines.otherCapture.test.ts:15`
+- `src/services/tryLines.outpostWatchOff.test.ts:23`
+- `src/services/tryLines.outpostWatchOff.test.ts:46`
+- `src/services/tryLines.outpostWatchOff.test.ts:69`
+- `src/services/tryLines.outpostWatchOff.test.ts:93`
+- `src/services/tryLines.pawnAhead.test.ts:10`
+- `src/services/tryLines.pinnedPressure.test.ts:11`
+- `src/services/tryLines.pushFrees.test.ts:8`
+- `src/services/tryLines.queenOutOfPlay.test.ts:12`
+- `src/services/tryLines.recaptureFork.v6b.test.ts:10`
+- `src/services/tryLines.recaptureGuard.test.ts:12`
+- `src/services/tryLines.recaptureGuard.test.ts:27`
+- `src/services/tryLines.recaptureHits.test.ts:10`
+- `src/services/tryLines.recaptureLineToo.v6b.test.ts:11`
+- `src/services/tryLines.recaptureLoses.v6b.test.ts:10`
+- `src/services/tryLines.replyGrabHits.v6b.test.ts:10`
+- `src/services/tryLines.replyPinsBehind.test.ts:13`
+- `src/services/tryLines.replyRegains.test.ts:9`
+- `src/services/tryLines.replyTakesBackHits.v6b.test.ts:10`
+- `src/services/tryLines.retreatsInto.b23.test.ts:14`
+- `src/services/tryLines.rooksDouble.test.ts:18`
+- `src/services/tryLines.rooksDouble.test.ts:29`
+- `src/services/tryLines.roomUnused.test.ts:11`
+- `src/services/tryLines.runsThrough.test.ts:9`
+- `src/services/tryLines.sacNotBack.test.ts:10`
+- `src/services/tryLines.safeGrabFollow.v6b.test.ts:10`
+- `src/services/tryLines.safeGrabPin.test.ts:14`
+- `src/services/tryLines.safeGrabSmall.test.ts:18`
+- `src/services/tryLines.safeGrabSmall.test.ts:22`
+- `src/services/tryLines.settlesOpens.v4.test.ts:21`
+- `src/services/tryLines.settlesOpens.v4.test.ts:29`
+- `src/services/tryLines.stopsKick.v6b.test.ts:10`
+- `src/services/tryLines.test.ts:12`
+- `src/services/tryLines.test.ts:105`
+- `src/services/tryLines.trapShut.test.ts:11`
+- `src/services/tryLines.tryCost.test.ts:14`
+- `src/services/tryLines.twoMinors.test.ts:21`
+- `src/services/tryLines.twoMinorsEnding.test.ts:18`
+- `src/services/tryLines.twoMinorsEnding.test.ts:22`
+- `src/services/tryLines.winsBackFor.v6b.test.ts:10`
+- `src/services/tryLines.winsPaid.test.ts:18`
+- `src/services/tryLines.winsPaid.test.ts:22`
+- `src/services/tryLines.winsPaid.test.ts:27`
+- `src/services/tryLines.xrayFront.test.ts:22`
+- `src/services/tryPriceSecondRead.test.ts:46`
+- `src/services/tryPriceSecondRead.test.ts:50`
+
+### `renderCPawnShut` (function) — 1 call site
+- `src/services/boardComputers.ts:8640`
+
+### `renderKickWaits` (function) — 1 call site
+- `src/services/boardComputers.ts:8658`
+
+### `renderForkDetour` (function) — 1 call site
+- `src/services/boardComputers.ts:8674`
+
+### `renderOnlyActive` (function) — 1 call site
+- `src/services/boardComputers.ts:8695`
+
+### `renderBackingGone` (function) — 1 call site
+- `src/services/boardComputers.ts:8704`
+
+### `renderFileKeptOpen` (function) — 1 call site
+- `src/services/boardComputers.ts:8724`
+
+### `renderRoutePileOn` (function) — 1 call site
+- `src/services/boardComputers.ts:8741`
+
+### `renderNoRookEntry` (function) — 1 call site
+- `src/services/boardComputers.ts:8759`
+
+### `renderDevelopmentLag` (function) — 2 call sites
+- `src/services/boardComputers.ts:8533`
+- `src/services/boardJudgements.opensLag.b15.test.ts:16`
+
+### `renderWingAtHome` (function) — 1 call site
+- `src/services/boardComputers.ts:8538`
+
+### `renderPassiveTurn` (function) — 1 call site
+- `src/services/boardComputers.ts:8542`
+
+### `renderCastleByHandStanding` (function) — 1 call site
+- `src/services/boardComputers.ts:4319`
+
+### `renderRuinedStructure` (function) — 1 call site
+- `src/services/boardComputers.ts:8544`
+
+### `renderSoundStructure` (function) — 1 call site
+- `src/services/boardComputers.ts:8545`
+
+### `renderKingSafe` (function) — 1 call site
+- `src/services/boardComputers.ts:8549`
+
+### `renderDecisiveThreat` (function) — 1 call site
+- `src/services/boardComputers.ts:8551`
+
+### `renderWingPressure` (function) — 1 call site
+- `src/services/boardComputers.ts:8554`
+
+### `renderCastleHard` (function) — 1 call site
+- `src/services/boardComputers.ts:8562`
+
+### `renderKingLeftCentre` (function) — 1 call site
+- `src/services/boardComputers.ts:8564`
+
+### `renderKingUnderFire` (function) — 1 call site
+- `src/services/boardComputers.ts:8567`
+
+### `renderKingGuarded` (function) — 1 call site
+- `src/services/boardComputers.ts:8571`
+
+### `renderCastlesToo` (function) — 1 call site
+- `src/services/boardComputers.ts:8573`
+
+### `renderTensionOpensFile` (function) — 1 call site
+- `src/services/boardComputers.ts:8576`
+
+### `renderBishopBoxed` (function) — 1 call site
+- `src/services/boardComputers.ts:8582`
+
+### `renderQueenLineShut` (function) — 3 call sites
+- `src/services/boardComputers.ts:8601`
+- `src/services/boardJudgements.queenShut.test.ts:10`
+- `src/services/boardJudgements.queenShut.test.ts:15`
+
+### `renderGuardPulled` (function) — 2 call sites
+- `src/services/boardComputers.ts:8598`
+- `src/services/boardJudgements.v5b1.test.ts:13`
+
+### `renderCheckTrip` (function) — 2 call sites
+- `src/services/boardComputers.ts:8594`
+- `src/services/boardJudgements.v5b1.test.ts:26`
+
+### `renderCentreGivenUp` (function) — 3 call sites
+- `src/services/boardComputers.ts:8590`
+- `src/services/boardJudgements.v5b1.test.ts:39`
+- `src/services/boardJudgements.v5b1.test.ts:43`
+
+### `renderGambitSidestepped` (function) — 2 call sites
+- `src/services/boardComputers.ts:8586`
+- `src/services/boardJudgements.v5b1.test.ts:56`
+
+### `renderFianchettoBlunted` (function) — 1 call site
+- `src/services/boardComputers.ts:8578`
+
+### `renderFianchettoNoVeto` (function) — 1 call site
+- `src/services/boardComputers.ts:8579`
+
+### `renderHabitMoment` (function) — 53 call sites
+- `src/services/boardComputers.ts:8779`
+- `src/services/habitMoments.attackerTraded.test.ts:20`
+- `src/services/habitMoments.cageAfterCheck.v4.test.ts:18`
+- `src/services/habitMoments.cageAfterCheck.v4.test.ts:22`
+- `src/services/habitMoments.capturesBudget.test.ts:21`
+- `src/services/habitMoments.colourGone.test.ts:18`
+- `src/services/habitMoments.developmentDone.test.ts:19`
+- `src/services/habitMoments.developmentDone.test.ts:27`
+- `src/services/habitMoments.grabLetsAttack.test.ts:21`
+- `src/services/habitMoments.hurryShield.test.ts:29`
+- `src/services/habitMoments.hypermodern.test.ts:13`
+- `src/services/habitMoments.initiative.test.ts:20`
+- `src/services/habitMoments.liquidation.test.ts:18`
+- `src/services/habitMoments.liquidation.test.ts:39`
+- `src/services/habitMoments.looksImpossible.test.ts:24`
+- `src/services/habitMoments.luft.b21.test.ts:21`
+- `src/services/habitMoments.metInPractice.b17.test.ts:19`
+- `src/services/habitMoments.missedLift.test.ts:25`
+- `src/services/habitMoments.missedLift.test.ts:44`
+- `src/services/habitMoments.need.test.ts:21`
+- `src/services/habitMoments.need.test.ts:36`
+- `src/services/habitMoments.need.test.ts:52`
+- `src/services/habitMoments.need.test.ts:68`
+- `src/services/habitMoments.need.test.ts:83`
+- `src/services/habitMoments.nextHit.test.ts:13`
+- `src/services/habitMoments.notOnlyBack.test.ts:18`
+- `src/services/habitMoments.notOnlyBack.test.ts:24`
+- `src/services/habitMoments.notThreatGuard.b15.test.ts:16`
+- `src/services/habitMoments.openingRecap.test.ts:23`
+- `src/services/habitMoments.pawnRuns.test.ts:13`
+- `src/services/habitMoments.practicalStop.test.ts:22`
+- `src/services/habitMoments.prophylaxis.test.ts:23`
+- `src/services/habitMoments.prophylaxis.test.ts:32`
+- `src/services/habitMoments.punishMany.test.ts:20`
+- `src/services/habitMoments.pushFailsMate.test.ts:20`
+- `src/services/habitMoments.round3.test.ts:26`
+- `src/services/habitMoments.round3.test.ts:129`
+- `src/services/habitMoments.round3.test.ts:173`
+- `src/services/habitMoments.squareFirst.v4.test.ts:14`
+- `src/services/habitMoments.test.ts:26`
+- `src/services/habitMoments.thereAndBack.test.ts:21`
+- `src/services/habitMoments.think.b1.test.ts:14`
+- `src/services/habitMoments.threatCost.test.ts:20`
+- `src/services/habitMoments.threatCost.test.ts:25`
+- `src/services/habitMoments.threatCost.test.ts:39`
+- `src/services/habitMoments.uncover.test.ts:15`
+- `src/services/habitMoments.uncover.test.ts:22`
+- `src/services/habitMoments.unseen.measure.test.ts:42`
+- `src/services/habitMoments.winMostQuiet.test.ts:25`
+- `src/services/habitMoments.winMostQuiet.test.ts:41`
+- `src/services/habitMoments.wonMany.b1.test.ts:13`
+- `src/services/habitMoments.wonNotSimple.b1.test.ts:13`
+- `src/services/habitNeed.measure.test.ts:43`
+
+### `shareFraction` (function) — 2 call sites
+- `src/services/openingTheory.bookDepth.test.ts:120`
+- `src/services/openingTheory.bookDepth.test.ts:121`
+
+### `renderHeavyTheory` (function) — 2 call sites
+- `src/services/openingTheory.ts:496`
+- `src/services/openingTheory.ts:508`
+
+### `renderLineTrend` (function) — 2 call sites
+- `src/services/openingTheory.bookDepth.test.ts:122`
+- `src/services/openingTheory.ts:463`
+
+### `renderSoundRoads` (function) — 1 call site
+- `src/services/openingTheory.ts:356`
+
+### `renderNextDecision` (function) — 1 call site
+- `src/services/openingTheory.ts:246`
+
+### `renderFewerTrickyLines` (function) — 1 call site
+- `src/services/openingTheory.ts:177`
+
+### `renderKnownAlternative` (function) — 1 call site
+- `src/services/openingTheory.ts:152`
+
+### `renderBookLine` (function) — 1 call site
+- `src/services/openingTheory.ts:253`
+
+### `renderQueenExposed` (function) — 1 call site
+- `src/services/boardComputers.ts:9236`
+
+### `renderPracticalRead` (function) — 3 call sites
+- `src/services/boardComputers.ts:3769`
+- `src/services/practicalRead.scan.measure.test.ts:18`
+- `src/services/practicalRead.test.ts:22`
+
+### `renderSideStuck` (function) — 1 call site
+- `src/services/boardComputers.ts:3312`
+
+### `renderThinAttack` (function) — 1 call site
+- `src/services/boardComputers.ts:5376`
+
+### `renderCastleFirst` (function) — 1 call site
+- `src/services/boardComputers.ts:3579`
+
+### `renderHarmlessCheck` (function) — 1 call site
+- `src/services/boardComputers.ts:5274`
+
+### `renderKingTuck` (function) — 1 call site
+- `src/services/boardComputers.ts:3713`
+
+### `renderComplexMoot` (function) — 1 call site
+- `src/services/boardComputers.ts:5154`
+
+### `renderRookBlocked` (function) — 1 call site
+- `src/services/boardComputers.ts:5128`
+
+### `renderFileLocked` (function) — 1 call site
+- `src/services/boardComputers.ts:5137`
+
+### `renderFileOpener` (function) — 1 call site
+- `src/services/boardComputers.ts:5144`
+
+### `renderBreakWaits` (function) — 1 call site
+- `src/services/boardComputers.ts:3590`
+
+### `renderUncastledTarget` (function) — 1 call site
+- `src/services/boardComputers.ts:3599`
+
+### `renderGoodForBad` (function) — 1 call site
+- `src/services/boardComputers.ts:3703`
+
+### `renderSimplifyAhead` (function) — 2 call sites
+- `src/services/boardComputers.ts:3691`
+- `src/services/leadUpWords.test.ts:35`
+
+### `renderDevelopOverGrab` (function) — 1 call site
+- `src/services/boardComputers.ts:8349`
+
+### `renderLineComesTo` (function) — 1 call site
+- `src/services/boardComputers.ts:8360`
+
+### `renderLineGoesDry` (function) — 2 call sites
+- `src/services/boardComputers.ts:8371`
+- `src/services/lineVerdict.b1.test.ts:26`
+
+### `renderMoveTradesLeave` (function) — 2 call sites
+- `src/services/boardComputers.ts:8381`
+- `src/services/lineVerdict.b1.test.ts:45`
+
+### `renderPinLine` (function) — 2 call sites
+- `src/services/boardComputers.ts:4115`
+- `src/services/pinLine.b1.test.ts:12`
+
+### `renderPieceCornered` (function) — 1 call site
+- `src/services/boardComputers.ts:3301`
+
+### `renderClockRead` (function) — 4 call sites
+- `src/services/timeTroubleDetector.clock.b1.test.ts:21`
+- `src/services/timeTroubleDetector.clock.b1.test.ts:27`
+- `src/services/timeTroubleDetector.clock.b1.test.ts:36`
+- `src/services/timeTroubleDetector.clock.b1.test.ts:44`
+
+### `renderNoMateYet` (function) — 1 call site
+- `src/services/boardComputers.ts:3682`
+
+### `renderQueenCornered` (function) — 1 call site
+- `src/services/boardComputers.ts:3290`
+
+### `renderUncontestedBishop` (function) — 1 call site
+- `src/services/boardComputers.ts:3640`
+
+### `renderKingQueenLine` (function) — 1 call site
+- `src/services/boardComputers.ts:3649`
+
+### `renderDevelopWhenAhead` (function) — 1 call site
+- `src/services/boardComputers.ts:3656`
+
+### `renderQueenGuardsMinor` (function) — 1 call site
+- `src/services/boardComputers.ts:3662`
+
+### `renderBishopsVsKnights` (function) — 1 call site
+- `src/services/boardComputers.ts:3675`
+
+### `renderRookVsMinors` (function) — 1 call site
+- `src/services/boardComputers.ts:3669`
+
+### `renderPawnShutsKing` (function) — 1 call site
+- `src/services/boardComputers.ts:5166`
+
+### `renderRetreatMade` (function) — 1 call site
+- `src/services/boardComputers.ts:5179`
+
+### `renderRepeatForTime` (function) — 1 call site
+- `src/services/boardComputers.ts:5192`
+
+### `renderPassantHold` (function) — 1 call site
+- `src/services/boardComputers.ts:5205`
+
+### `renderQueenMeetsQueen` (function) — 1 call site
+- `src/services/boardComputers.ts:5222`
+
+### `renderMutualTie` (function) — 1 call site
+- `src/services/boardComputers.ts:3631`
+
+### `renderPushStopped` (function) — 1 call site
+- `src/services/boardComputers.ts:5235`
+
+### `renderLinked` (function) — 2 call sites
+- `src/services/factLinks.ts:89`
+- `src/services/factLinks.ts:90`
+
+### `renderCompQueens` (function) — 2 call sites
+- `src/services/compensation.ts:139`
+- `src/services/compensation.ts:140`
+
+### `renderKingTakesBack` (function) — 1 call site
+- `src/services/boardComputers.ts:5262`
+
+### `renderEntryGuard` (function) — 1 call site
+- `src/services/boardComputers.ts:4180`
+
+### `renderLineBlocker` (function) — 2 call sites
+- `src/services/boardComputers.ts:4166`
+- `src/services/lineBlocker.test.ts:11`
+
+### `renderKingHeldOff` (function) — 2 call sites
+- `src/services/boardComputers.ts:4154`
+- `src/services/boardTeachConcepts.kingHeldOff.b15.test.ts:13`
+
+### `renderKeepQueens` (function) — 4 call sites
+- `src/services/boardComputers.ts:3612`
+- `src/services/keepQueens.wing.test.ts:13`
+- `src/services/keepQueens.wing.test.ts:17`
+- `src/services/keepQueens.wing.test.ts:24`
+
+### `renderKeepTheBishop` (function) — 1 call site
+- `src/services/boardComputers.ts:5248`
+
+### `renderKnightVsKnight` (function) — 1 call site
+- `src/services/boardComputers.ts:3622`
+
+### `renderXray` (function) — 4 call sites
+- `scripts/danya-gold/probe-b3-new.ts:24`
+- `scripts/danya-gold/probe-b3-r1.ts:33`
+- `src/services/boardComputers.ts:10678`
+- `src/services/lineTactics.motifs.test.ts:50`
+
+### `renderGuardedCapture` (function) — 3 call sites
+- `scripts/danya-gold/probe-b3-new.ts:25`
+- `src/services/boardComputers.ts:10687`
+- `src/services/lineTactics.motifs.test.ts:55`
+
+### `renderDropShift` (function) — 2 call sites
+- `src/services/boardComputers.ts:10714`
+- `src/services/lineTactics.motifs.test.ts:67`
+
+### `renderForkAnswered` (function) — 2 call sites
+- `src/services/boardComputers.ts:10706`
+- `src/services/lineTactics.motifs.test.ts:79`
+
+### `renderShotStopped` (function) — 2 call sites
+- `src/services/boardComputers.ts:10696`
+- `src/services/lineTactics.motifs.test.ts:118`
+
+### `renderInsideTry` (function) — 2 call sites
+- `scripts/danya-gold/probe-b3-inner.ts:40`
+- `src/services/boardComputers.ts:10644`
+
+### `renderBreakthrough` (function) — 3 call sites
+- `src/services/gameBreakthrough.test.ts:15`
+- `src/services/gameBreakthrough.test.ts:20`
+- `src/services/lookaheadPlan.ts:1827`
+
+### `renderPinStrain` (function) — 1 call site
+- `src/services/boardComputers.ts:9953`
+
+### `renderFrozenPin` (function) — 1 call site
+- `src/services/boardComputers.ts:9965`
+
+### `renderPinComing` (function) — 1 call site
+- `src/services/boardComputers.ts:10043`
+
+### `renderDeadWing` (function) — 1 call site
+- `src/services/boardComputers.ts:10077`
+
+### `renderQuietWing` (function) — 2 call sites
+- `src/services/boardComputers.ts:10068`
+- `src/services/wingWithoutPieces.quietWing.test.ts:14`
+
+### `renderOffMainRoad` (function) — 1 call site
+- `src/services/boardComputers.ts:10103`
+
+### `renderSituationLesson` (function) — 14 call sites
+- `scripts/danya-gold/_quickA.ts:8`
+- `scripts/danya-gold/lesson-ba7.ts:13`
+- `scripts/danya-gold/slh-b19.ts:10`
+- `src/services/boardComputers.ts:10000`
+- `src/services/bookStatisticsProducers.test.ts:62`
+- `src/services/doublePawnHitCount.test.ts:15`
+- `src/services/knightRoadWeakPawn.test.ts:8`
+- `src/services/mateChainThreat.test.ts:8`
+- `src/services/mirror6siBuild13.test.ts:9`
+- `src/services/pinKick.test.ts:9`
+- `src/services/situationLesson.exchangeNoFiles.test.ts:7`
+- `src/services/situationLesson.kingGuard.test.ts:13`
+- `src/services/situationLesson.kingGuard.test.ts:14`
+- `src/services/situationLesson.leadFrom.b23.test.ts:14`
+
+### `renderBoardIdeaLesson` (function) — 2 call sites
+- `src/services/boardIdeaLessons.guardFirst.v6b.test.ts:30`
+- `src/services/boardIdeaLessons.guardFirst.v6b.test.ts:34`
+
+### `renderLinePerpetual` (function) — 3 call sites
+- `src/services/boardComputers.ts:11378`
+- `src/services/perpetualEscapes.test.ts:18`
+- `src/services/perpetualEscapes.test.ts:23`
+
+### `renderStandingFork` (function) — 1 call site
+- `src/services/boardComputers.ts:3488`
+
+### `renderCrippledWing` (function) — 1 call site
+- `src/services/boardComputers.ts:9746`
+
+### `renderLoadedGuard` (function) — 1 call site
+- `src/services/boardComputers.ts:4140`
+
+### `rookJoinsWhy` (function) — 1 call site
+- `src/services/tradeQuality.ts:304`
+
+### `renderTradeAheadRookJoins` (function) — 1 call site
+- `src/services/tradeQuality.ts:382`
+
+### `renderPawnLeftHoles` (function) — 2 call sites
+- `src/services/boardComputers.ts:7225`
+- `src/services/pawnLeftHoles.b21.test.ts:11`
+
+### `renderPawnPassedHole` (function) — 1 call site
+- `src/services/boardComputers.ts:7235`
+
+### `renderLeverShut` (function) — 1 call site
+- `src/services/boardComputers.ts:9332`
+
+### `renderEngineJudgement` (function) — 7 call sites
+- `scripts/danya-gold/judge-b19.ts:14`
+- `src/services/boardComputers.ts:8406`
+- `src/services/boardComputers.ts:8431`
+- `src/services/engineJudgementPronoun.test.ts:11`
+- `src/services/engineJudgementPronoun.test.ts:14`
+- `src/services/engineJudgementPronoun.test.ts:18`
+- `src/services/engineJudgementPronoun.test.ts:25`
+
+### `renderPreparedOrder` (function) — 5 call sites
+- `src/services/boardComputers.ts:7754`
+- `src/services/boardComputers.ts:7761`
+- `src/services/boardComputers.ts:7766`
+- `src/services/boardComputers.ts:7771`
+- `src/services/preparedOrder.guardMade.test.ts:15`
+
+### `renderGuardThinned` (function) — 1 call site
+- `src/services/boardComputers.ts:7788`
+
+### `renderNextInEveryLine` (function) — 1 call site
+- `src/services/boardComputers.ts:7804`
+
+### `renderVerdictWord` (function) — 1 call site
+- `src/services/boardComputers.ts:8340`
+
+### `renderReplyTransposes` (function) — 1 call site
+- `src/services/boardComputers.ts:7944`
+
+### `renderSetupNamed` (function) — 1 call site
+- `src/services/boardComputers.ts:7952`
+
+### `renderRookBlocksPasser` (function) — 1 call site
+- `src/services/boardComputers.ts:7818`
+
+### `renderShieldAim` (function) — 1 call site
+- `src/services/boardComputers.ts:7832`
+
+### `renderBoxedPiece` (function) — 1 call site
+- `src/services/boardComputers.ts:7860`
+
+### `renderCheckFirst` (function) — 1 call site
+- `src/services/boardComputers.ts:7846`
+
+### `renderHarmlessAttack` (function) — 2 call sites
+- `src/services/boardComputers.ts:5291`
+- `src/services/harmlessCheck.trade.v6b.test.ts:12`
+
+### `renderSiegeBalance` (function) — 1 call site
+- `src/services/boardComputers.ts:5338`
+
+### `renderQueenCover` (function) — 1 call site
+- `src/services/queenNet.ts:181`
+
+### `renderCrowdHabit` (function) — 1 call site
+- `src/services/queenNet.ts:186`
+
+### `renderSiegeJoin` (function) — 1 call site
+- `src/services/boardComputers.ts:5359`
+
+### `renderForkDefused` (function) — 1 call site
+- `src/services/boardComputers.ts:5326`
+
+### `renderKickFork` (function) — 1 call site
+- `src/services/boardComputers.ts:5310`
+
+### `renderHabitCue` (function) — 2 call sites
+- `scripts/danya-gold/_hc.ts:7`
+- `src/services/boardComputers.ts:9906`
+
+### `renderQueenFirstStep` (function) — 2 call sites
+- `src/services/boardComputers.ts:8132`
+- `src/services/queenFirstStep.test.ts:12`
+
+### `renderAltMoveRoads` (function) — 4 call sites
+- `src/services/altMoveRoads.test.ts:17`
+- `src/services/boardComputers.ts:8106`
+- `src/services/bookStatisticsProducers.test.ts:53`
+- `src/services/bookStatisticsProducers.test.ts:54`
+
+### `renderAltMoveRoadLater` (function) — 2 call sites
+- `src/services/altMoveRoads.test.ts:22`
+- `src/services/boardComputers.ts:8111`
+
+### `renderRarePiece` (function) — 3 call sites
+- `src/services/boardComputers.ts:8063`
+- `src/services/structureStats.test.ts:15`
+- `src/services/structureStats.test.ts:17`
+
+### `renderStructureOrigin` (function) — 2 call sites
+- `src/services/boardComputers.ts:8070`
+- `src/services/structureStats.test.ts:20`
+
+### `renderD5Sacrifice` (function) — 2 call sites
+- `src/services/boardComputers.ts:8075`
+- `src/services/structureStats.test.ts:24`
+
+### `renderOpenSicilianTrade` (function) — 2 call sites
+- `src/services/boardComputers.ts:8084`
+- `src/services/structureStats.test.ts:28`
+
+### `renderLineTradeOff` (function) — 2 call sites
+- `src/services/boardComputers.ts:8035`
+- `src/services/lineTradeOff.test.ts:14`
+
+### `renderRareBalance` (function) — 2 call sites
+- `src/services/boardComputers.ts:8057`
+- `src/services/structureStats.test.ts:32`
+
 ## Tests
 
+- `src/services/altMoveRoads.test.ts`
 - `src/services/askedLineDeparture.test.ts`
+- `src/services/boardIdeaLessons.guardFirst.v6b.test.ts`
+- `src/services/boardJudgements.opensLag.b15.test.ts`
+- `src/services/boardJudgements.queenShut.test.ts`
+- `src/services/boardJudgements.v5b1.test.ts`
+- `src/services/boardTeachConcepts.kingHeldOff.b15.test.ts`
+- `src/services/bookStatisticsProducers.test.ts`
+- `src/services/breakReady.test.ts`
 - `src/services/butLineWhy.test.ts`
+- `src/services/choiceTurn.block.test.ts`
+- `src/services/choiceTurn.measure.test.ts`
+- `src/services/choiceTurn.test.ts`
+- `src/services/costReason.ladder.v4.test.ts`
+- `src/services/danyaBenchmarkDelta2.measure.test.ts`
+- `src/services/deflection.guardFrom.test.ts`
+- `src/services/doublePawnHitCount.test.ts`
+- `src/services/engineJudgementPronoun.test.ts`
+- `src/services/evalWords.centreGrab.test.ts`
+- `src/services/evalWords.gold.measure.test.ts`
+- `src/services/evalWords.test.ts`
+- `src/services/evalWords.turning.test.ts`
+- `src/services/gameBreakthrough.test.ts`
+- `src/services/guardLostKing.test.ts`
+- `src/services/habitMoments.attackerTraded.test.ts`
+- `src/services/habitMoments.cageAfterCheck.v4.test.ts`
+- `src/services/habitMoments.capturesBudget.test.ts`
+- `src/services/habitMoments.colourGone.test.ts`
+- `src/services/habitMoments.developmentDone.test.ts`
+- `src/services/habitMoments.grabLetsAttack.test.ts`
+- `src/services/habitMoments.hurryShield.test.ts`
+- `src/services/habitMoments.hypermodern.test.ts`
+- `src/services/habitMoments.initiative.test.ts`
+- `src/services/habitMoments.liquidation.test.ts`
+- `src/services/habitMoments.looksImpossible.test.ts`
+- `src/services/habitMoments.luft.b21.test.ts`
+- `src/services/habitMoments.metInPractice.b17.test.ts`
+- `src/services/habitMoments.missedLift.test.ts`
+- `src/services/habitMoments.need.test.ts`
+- `src/services/habitMoments.nextHit.test.ts`
+- `src/services/habitMoments.notOnlyBack.test.ts`
+- `src/services/habitMoments.notThreatGuard.b15.test.ts`
+- `src/services/habitMoments.openingRecap.test.ts`
+- `src/services/habitMoments.pawnRuns.test.ts`
+- `src/services/habitMoments.practicalStop.test.ts`
+- `src/services/habitMoments.prophylaxis.test.ts`
+- `src/services/habitMoments.punishMany.test.ts`
+- `src/services/habitMoments.pushFailsMate.test.ts`
+- `src/services/habitMoments.round3.test.ts`
+- `src/services/habitMoments.squareFirst.v4.test.ts`
+- `src/services/habitMoments.test.ts`
+- `src/services/habitMoments.thereAndBack.test.ts`
+- `src/services/habitMoments.think.b1.test.ts`
+- `src/services/habitMoments.threatCost.test.ts`
+- `src/services/habitMoments.uncover.test.ts`
+- `src/services/habitMoments.unseen.measure.test.ts`
+- `src/services/habitMoments.winMostQuiet.test.ts`
+- `src/services/habitMoments.wonMany.b1.test.ts`
+- `src/services/habitMoments.wonNotSimple.b1.test.ts`
+- `src/services/habitNeed.measure.test.ts`
+- `src/services/harmlessCheck.trade.v6b.test.ts`
+- `src/services/keepQueens.wing.test.ts`
+- `src/services/kingGuard.test.ts`
+- `src/services/knightRoadWeakPawn.test.ts`
+- `src/services/leadUpWords.test.ts`
+- `src/services/lineBlocker.test.ts`
 - `src/services/lineEnds.measure.test.ts`
 - `src/services/lineEnds.test.ts`
+- `src/services/lineTactics.decoy.v4.test.ts`
+- `src/services/lineTactics.discoveryBehindFork.v4.test.ts`
+- `src/services/lineTactics.dropCutOff.b15.test.ts`
+- `src/services/lineTactics.motifs.test.ts`
+- `src/services/lineTactics.test.ts`
+- `src/services/lineTradeOff.test.ts`
+- `src/services/lineVerdict.b1.test.ts`
+- `src/services/longBacker.v4.test.ts`
+- `src/services/mateChainThreat.test.ts`
+- `src/services/mirror6siBuild13.test.ts`
+- `src/services/mirror6siBuild19.test.ts`
+- `src/services/moveOrder.timing.test.ts`
+- `src/services/nextPlans.passerRoad.test.ts`
+- `src/services/openingTheory.bookDepth.test.ts`
+- `src/services/pawnLeftHoles.b21.test.ts`
+- `src/services/perpetualEscapes.test.ts`
+- `src/services/pictureLedger.kingShield.b15.test.ts`
+- `src/services/pinKick.test.ts`
+- `src/services/pinLine.b1.test.ts`
+- `src/services/pinnedCaptures.test.ts`
+- `src/services/planIdeas.backedPush.test.ts`
+- `src/services/planIdeas.central.test.ts`
+- `src/services/planIdeas.clearQueening.test.ts`
+- `src/services/planIdeas.deadLever.test.ts`
+- `src/services/planIdeas.developFirst.test.ts`
+- `src/services/planIdeas.developHome.test.ts`
+- `src/services/planIdeas.kicked.test.ts`
+- `src/services/planIdeas.lineRegain.v6b.test.ts`
+- `src/services/planIdeas.loosens.test.ts`
+- `src/services/planIdeas.moveOrder.test.ts`
+- `src/services/planIdeas.planHeld.test.ts`
+- `src/services/planIdeas.rookRoad.test.ts`
+- `src/services/planIdeas.sequence.test.ts`
+- `src/services/planIdeas.storm.test.ts`
+- `src/services/planIdeas.tension.test.ts`
+- `src/services/planIdeas.test.ts`
+- `src/services/planIdeas.whyFirst.b15.test.ts`
 - `src/services/planOfTheBoard.test.ts`
 - `src/services/positionReadComposer.staged.test.ts`
+- `src/services/practicalRead.scan.measure.test.ts`
+- `src/services/practicalRead.test.ts`
+- `src/services/preparedOrder.guardMade.test.ts`
+- `src/services/purposeIdeas.b2.test.ts`
+- `src/services/purposeIdeas.seventh.test.ts`
+- `src/services/purposeIdeas.stopsPassers.test.ts`
+- `src/services/purposeIdeas.test.ts`
+- `src/services/purposeIdeas.v4.test.ts`
+- `src/services/queenFirstStep.test.ts`
 - `src/services/readDecider.picture.test.ts`
 - `src/services/readDecider.speaks.test.ts`
 - `src/services/readDecider.test.ts`
+- `src/services/situationLesson.exchangeNoFiles.test.ts`
+- `src/services/situationLesson.kingGuard.test.ts`
+- `src/services/situationLesson.leadFrom.b23.test.ts`
+- `src/services/squareReads.boxedRook.test.ts`
+- `src/services/squareReads.outpostWatchers.test.ts`
+- `src/services/structureRules.test.ts`
+- `src/services/structureStats.test.ts`
 - `src/services/teachingSentence.test.ts`
 - `src/services/temptingHope.test.ts`
+- `src/services/timeTroubleDetector.clock.b1.test.ts`
+- `src/services/tradeCompare.test.ts`
+- `src/services/trappedPiece.captureEscape.v6b.test.ts`
+- `src/services/tryLines.b14.test.ts`
+- `src/services/tryLines.b18.test.ts`
+- `src/services/tryLines.b4gold.test.ts`
+- `src/services/tryLines.badVerdictStanding.test.ts`
+- `src/services/tryLines.badVerdictWhy.test.ts`
+- `src/services/tryLines.bestAlone.test.ts`
+- `src/services/tryLines.checkConnects.b15.test.ts`
+- `src/services/tryLines.checkFirst.test.ts`
+- `src/services/tryLines.checkOneWayOut.test.ts`
+- `src/services/tryLines.checkTempo.test.ts`
+- `src/services/tryLines.cutsGuard.v6b.test.ts`
+- `src/services/tryLines.developsVerdict.test.ts`
+- `src/services/tryLines.discoveryDodged.b15.test.ts`
+- `src/services/tryLines.drivenRoute.test.ts`
+- `src/services/tryLines.equalNoMargin.test.ts`
+- `src/services/tryLines.forkTrick.test.ts`
+- `src/services/tryLines.freesQueen.test.ts`
+- `src/services/tryLines.givesHole.v6b.test.ts`
+- `src/services/tryLines.gold.measure.test.ts`
+- `src/services/tryLines.guardGone.v4.test.ts`
+- `src/services/tryLines.hitEscapes.test.ts`
+- `src/services/tryLines.kingKeepsOut.test.ts`
+- `src/services/tryLines.knightJobs.b15.test.ts`
+- `src/services/tryLines.landsWorse.test.ts`
+- `src/services/tryLines.leavesEntry.v6b.test.ts`
+- `src/services/tryLines.leavesTaken.test.ts`
+- `src/services/tryLines.letsEscape.test.ts`
+- `src/services/tryLines.mateThreat.b21.test.ts`
+- `src/services/tryLines.mirrorBuild6.test.ts`
+- `src/services/tryLines.mirrorBuild8c.test.ts`
+- `src/services/tryLines.mirrorLines3.test.ts`
+- `src/services/tryLines.mirrorLines5.test.ts`
+- `src/services/tryLines.mirrorLines5b.test.ts`
+- `src/services/tryLines.noThreatGivesUp.v6b.test.ts`
+- `src/services/tryLines.opensOnto.v6b.test.ts`
+- `src/services/tryLines.otherCapture.test.ts`
+- `src/services/tryLines.outpostWatchOff.test.ts`
+- `src/services/tryLines.pawnAhead.test.ts`
+- `src/services/tryLines.pinnedPressure.test.ts`
+- `src/services/tryLines.pushFrees.test.ts`
+- `src/services/tryLines.queenOutOfPlay.test.ts`
+- `src/services/tryLines.recaptureFork.v6b.test.ts`
+- `src/services/tryLines.recaptureGuard.test.ts`
+- `src/services/tryLines.recaptureHits.test.ts`
+- `src/services/tryLines.recaptureLineToo.v6b.test.ts`
+- `src/services/tryLines.recaptureLoses.v6b.test.ts`
+- `src/services/tryLines.replyGrabHits.v6b.test.ts`
+- `src/services/tryLines.replyPinsBehind.test.ts`
+- `src/services/tryLines.replyRegains.test.ts`
+- `src/services/tryLines.replyTakesBackHits.v6b.test.ts`
+- `src/services/tryLines.retreatsInto.b23.test.ts`
+- `src/services/tryLines.rooksDouble.test.ts`
+- `src/services/tryLines.roomUnused.test.ts`
+- `src/services/tryLines.runsThrough.test.ts`
+- `src/services/tryLines.sacNotBack.test.ts`
+- `src/services/tryLines.safeGrabFollow.v6b.test.ts`
+- `src/services/tryLines.safeGrabPin.test.ts`
+- `src/services/tryLines.safeGrabSmall.test.ts`
+- `src/services/tryLines.settlesOpens.v4.test.ts`
+- `src/services/tryLines.stopsKick.v6b.test.ts`
+- `src/services/tryLines.test.ts`
+- `src/services/tryLines.trapShut.test.ts`
+- `src/services/tryLines.tryCost.test.ts`
+- `src/services/tryLines.twoMinors.test.ts`
+- `src/services/tryLines.twoMinorsEnding.test.ts`
+- `src/services/tryLines.winsBackFor.v6b.test.ts`
+- `src/services/tryLines.winsPaid.test.ts`
+- `src/services/tryLines.xrayFront.test.ts`
+- `src/services/tryPriceSecondRead.test.ts`
+- `src/services/vacatedRelieved.test.ts`
+- `src/services/whyNotMove.canWaitDirection.test.ts`
+- `src/services/whyNotMove.holeCover.test.ts`
+- `src/services/whyNotMove.pieceGuard.test.ts`
+- `src/services/whyNotMove.waitCentral.b1.test.ts`
+- `src/services/wingWithoutPieces.quietWing.test.ts`
 
 ## Audits that reach it
 

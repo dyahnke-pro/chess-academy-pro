@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**822 lines · 24 exports · 6 importers · 4 tests · 1 audits**
+**823 lines · 24 exports · 6 importers · 4 tests · 1 audits**
 
 ## Locked rules that govern this surface
 
-- **The standard post-deploy ritual** (CLAUDE.md:7059) — names `coachDrillService`
+- **The standard post-deploy ritual** (CLAUDE.md:7158) — names `coachDrillService`
 
 ## Who calls in
 
@@ -22,23 +22,23 @@
 ## Exports and every call site
 
 ### `recordDrillEvidence` (function) — 2 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3744`
-- `src/components/Coach/CoachTeachPage.tsx:3787`
+- `src/components/Coach/CoachTeachPage.tsx:3876`
+- `src/components/Coach/CoachTeachPage.tsx:3919`
 
 ### `CoachDrill` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `isDrillableAid` (function) — 5 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3840`
-- `src/components/Coach/CoachTeachPage.tsx:5483`
+- `src/components/Coach/CoachTeachPage.tsx:3972`
+- `src/components/Coach/CoachTeachPage.tsx:5615`
 - `src/services/coachDrillService.test.ts:72`
 - `src/services/coachDrillService.test.ts:75`
 - `src/services/coachDrillService.test.ts:109`
 
 ### `pickCoachDrill` (function) — 10 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3666`
-- `src/components/Coach/CoachTeachPage.tsx:3851`
-- `src/components/Coach/CoachTeachPage.tsx:5499`
+- `src/components/Coach/CoachTeachPage.tsx:3798`
+- `src/components/Coach/CoachTeachPage.tsx:3983`
+- `src/components/Coach/CoachTeachPage.tsx:5631`
 - `src/services/coachDrillService.test.ts:12`
 - `src/services/coachDrillService.test.ts:52`
 - `src/services/coachDrillService.test.ts:60`
@@ -48,7 +48,7 @@
 - `src/services/coachDrillService.test.ts:81`
 
 ### `pickMasterDrill` (function) — 3 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3445`
+- `src/components/Coach/CoachTeachPage.tsx:3577`
 - `src/services/coachDrillService.test.ts:114`
 - `src/services/coachDrillService.test.ts:125`
 
@@ -56,7 +56,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `drillKeyOf` (function) — 2 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3611`
+- `src/components/Coach/CoachTeachPage.tsx:3743`
 - `src/services/coachDrillService.mistakes.test.ts:74`
 
 ### `mistakePuzzleToDrill` (function) — 5 call sites
@@ -67,7 +67,7 @@
 - `src/services/coachDrillService.test.ts:40`
 
 ### `hasImportedGames` (function) — 4 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3498`
+- `src/components/Coach/CoachTeachPage.tsx:3630`
 - `src/services/coachDrillService.mistakes.test.ts:245`
 - `src/services/coachDrillService.mistakes.test.ts:253`
 - `src/services/coachDrillService.mistakes.test.ts:261`
@@ -96,8 +96,8 @@
 - `src/services/coachDrillService.mistakes.test.ts:231`
 
 ### `buildMistakeDrillQueue` (function) — 16 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3461`
-- `src/components/Coach/CoachTeachPage.tsx:3534`
+- `src/components/Coach/CoachTeachPage.tsx:3593`
+- `src/components/Coach/CoachTeachPage.tsx:3666`
 - `src/services/coachDrillService.mistakes.test.ts:58`
 - `src/services/coachDrillService.mistakes.test.ts:66`
 - `src/services/coachDrillService.mistakes.test.ts:72`
@@ -117,27 +117,27 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `advanceMistakeDrill` (function) — 5 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3636`
+- `src/components/Coach/CoachTeachPage.tsx:3768`
 - `src/services/coachDrillAdvance.test.ts:18`
 - `src/services/coachDrillAdvance.test.ts:28`
 - `src/services/coachDrillAdvance.test.ts:39`
 - `src/services/coachDrillAdvance.test.ts:50`
 
 ### `drillWrongTryReason` (function) — 5 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3777`
+- `src/components/Coach/CoachTeachPage.tsx:3909`
 - `src/services/drillWrongTry.test.ts:15`
 - `src/services/drillWrongTry.test.ts:24`
 - `src/services/drillWrongTry.test.ts:28`
 - `src/services/drillWrongTry.test.ts:31`
 
 ### `drillHintBeat` (function) — 1 call site
-- `src/components/Coach/CoachTeachPage.tsx:14521`
+- `src/components/Coach/CoachTeachPage.tsx:14765`
 
 ### `customLessonPartLines` (function) — 1 call site
-- `src/components/Coach/CoachTeachPage.tsx:3538`
+- `src/components/Coach/CoachTeachPage.tsx:3670`
 
 ### `goodButWeakerBeat` (re-export) — 7 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3775`
+- `src/components/Coach/CoachTeachPage.tsx:3907`
 - `src/services/drillReasons.test.ts:24`
 - `src/services/drillReasons.test.ts:30`
 - `src/services/drillReasons.test.ts:31`
@@ -146,7 +146,7 @@
 - `src/test/captureSaidOnce.gate.test.ts:230`
 
 ### `judgeDrillMove` (re-export) — 6 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3731`
+- `src/components/Coach/CoachTeachPage.tsx:3863`
 - `src/services/drillJudge.test.ts:21`
 - `src/services/drillJudge.test.ts:29`
 - `src/services/drillJudge.test.ts:35`
@@ -154,14 +154,14 @@
 - `src/services/drillJudge.ts:54`
 
 ### `lastMoveFromPgn` (re-export) — 4 call sites
-- `src/components/Coach/CoachTeachPage.tsx:14550`
+- `src/components/Coach/CoachTeachPage.tsx:14794`
 - `src/services/moveInsight.test.ts:129`
 - `src/services/moveInsight.ts:663`
 - `src/services/whyBestMove.ts:83`
 
 ### `moveMissed` (re-export) — 14 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3739`
-- `src/services/groundedAnswer.ts:7913`
+- `src/components/Coach/CoachTeachPage.tsx:3871`
+- `src/services/groundedAnswer.ts:7933`
 - `src/services/moveInsight.lineAudit.test.ts:45`
 - `src/services/moveInsight.replay.test.ts:66`
 - `src/services/moveInsight.test.ts:37`
@@ -176,13 +176,13 @@
 - `src/services/moveInsight.ts:406`
 
 ### `positionAsk` (re-export) — 26 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3740`
-- `src/components/Coach/CoachTeachPage.tsx:14524`
-- `src/components/Coach/CoachTeachPage.tsx:14555`
-- `src/components/Puzzles/MistakePuzzleBoard.tsx:987`
-- `src/components/Puzzles/PuzzleBoard.tsx:708`
-- `src/components/Tactics/TacticSetupBoard.tsx:252`
-- `src/components/Tactics/TacticSetupBoard.tsx:461`
+- `src/components/Coach/CoachTeachPage.tsx:3872`
+- `src/components/Coach/CoachTeachPage.tsx:14768`
+- `src/components/Coach/CoachTeachPage.tsx:14799`
+- `src/components/Puzzles/MistakePuzzleBoard.tsx:988`
+- `src/components/Puzzles/PuzzleBoard.tsx:709`
+- `src/components/Tactics/TacticSetupBoard.tsx:253`
+- `src/components/Tactics/TacticSetupBoard.tsx:462`
 - `src/services/moveInsight.replay.test.ts:52`
 - `src/services/moveInsight.test.ts:53`
 - `src/services/moveInsight.test.ts:58`

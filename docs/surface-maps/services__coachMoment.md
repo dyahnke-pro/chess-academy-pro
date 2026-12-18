@@ -31,10 +31,10 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ### `turnPartOf` (function) — 3 call sites
 - `src/services/coachMoment.measure.test.ts:45`
 - `src/services/ifTheyPlay.test.ts:202`
-- `src/services/learnTurnDoor.ts:1470`
+- `src/services/learnTurnDoor.ts:1626`
 
 ### `isMoment` (function) — 1 call site
-- `src/services/learnTurnDoor.ts:1471`
+- `src/services/learnTurnDoor.ts:1627`
 
 ### `MomentDial` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -46,7 +46,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `momentDial` (function) — 1 call site
-- `src/coach/focus/focusRunner.ts:405`
+- `src/coach/focus/focusRunner.ts:415`
 
 ## Tests
 

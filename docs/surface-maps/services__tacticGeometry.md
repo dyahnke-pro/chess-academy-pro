@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**776 lines · 20 exports · 6 importers · 1 tests · 0 audits**
+**809 lines · 20 exports · 6 importers · 1 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **The standard post-deploy ritual** (CLAUDE.md:7044) — names `tacticGeometry`
+- **The standard post-deploy ritual** (CLAUDE.md:7203) — names `tacticGeometry`
 
 ## Who calls in
 
@@ -30,24 +30,25 @@
 ### `GeometryContext` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `pvGain` (function) — 7 call sites
-- `src/coach/focus/focusChances.ts:509`
-- `src/coach/focus/focusChances.ts:618`
-- `src/coach/focus/focusChances.ts:634`
-- `src/coach/focus/focusPlant.ts:332`
+### `pvGain` (function) — 8 call sites
+- `src/coach/focus/focusChances.ts:514`
+- `src/coach/focus/focusChances.ts:635`
+- `src/coach/focus/focusChances.ts:676`
+- `src/coach/focus/focusChances.ts:692`
+- `src/coach/focus/focusPlant.ts:382`
 - `src/services/setUpChance.ts:141`
 - `src/services/setUpChance.ts:255`
-- `src/services/tacticGeometry.test.ts:212`
+- `src/services/tacticGeometry.test.ts:213`
 
 ### `pvGainDepth` (function) — 8 call sites
-- `src/coach/focus/focusChances.ts:627`
-- `src/coach/focus/focusChances.ts:632`
-- `src/coach/focus/focusChances.ts:858`
+- `src/coach/focus/focusChances.ts:685`
+- `src/coach/focus/focusChances.ts:690`
+- `src/coach/focus/focusChances.ts:919`
 - `src/services/setUpChance.ts:160`
 - `src/services/setUpChance.ts:191`
-- `src/services/tacticGeometry.test.ts:285`
 - `src/services/tacticGeometry.test.ts:286`
-- `src/services/tacticGeometry.test.ts:289`
+- `src/services/tacticGeometry.test.ts:287`
+- `src/services/tacticGeometry.test.ts:290`
 
 ### `pinnerIsPinned` (function) — 2 call sites
 - `src/services/tacticGeometry.test.ts:46`
@@ -85,33 +86,33 @@
 ### `kickFails` (function) — 3 call sites
 - `src/services/tacticGeometry.test.ts:146`
 - `src/services/tacticGeometry.test.ts:150`
-- `src/services/tacticGeometry.test.ts:155`
+- `src/services/tacticGeometry.test.ts:156`
 
 ### `counterfactualFork` (function) — 2 call sites
-- `src/services/tacticGeometry.test.ts:161`
-- `src/services/tacticGeometry.test.ts:165`
+- `src/services/tacticGeometry.test.ts:162`
+- `src/services/tacticGeometry.test.ts:166`
 
 ### `pawnBlockGone` (function) — 2 call sites
-- `src/services/tacticGeometry.test.ts:171`
-- `src/services/tacticGeometry.test.ts:175`
+- `src/services/tacticGeometry.test.ts:172`
+- `src/services/tacticGeometry.test.ts:176`
 
 ### `interposeFacing` (function) — 2 call sites
-- `src/services/tacticGeometry.test.ts:181`
-- `src/services/tacticGeometry.test.ts:186`
+- `src/services/tacticGeometry.test.ts:182`
+- `src/services/tacticGeometry.test.ts:187`
 
 ### `loadedLine` (function) — 3 call sites
-- `src/services/tacticGeometry.test.ts:192`
-- `src/services/tacticGeometry.test.ts:196`
-- `src/services/tacticGeometry.test.ts:200`
+- `src/services/tacticGeometry.test.ts:193`
+- `src/services/tacticGeometry.test.ts:197`
+- `src/services/tacticGeometry.test.ts:201`
 
 ### `geometryReads` (function) — 2 call sites
-- `src/services/boardComputers.ts:1043`
-- `src/services/tacticGeometry.test.ts:206`
+- `src/services/boardComputers.ts:4279`
+- `src/services/tacticGeometry.test.ts:207`
 
 ### `geometryMotif` (function) — 3 call sites
-- `src/services/missedTacticService.ts:602`
-- `src/services/missedTacticService.ts:672`
-- `src/services/tacticGeometry.test.ts:235`
+- `src/services/missedTacticService.ts:172`
+- `src/services/missedTacticService.ts:242`
+- `src/services/tacticGeometry.test.ts:236`
 
 ## Tests
 

@@ -4,12 +4,12 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1134 lines · 21 exports · 43 importers · 27 tests · 2 audits**
+**1135 lines · 21 exports · 43 importers · 27 tests · 2 audits**
 
 ## Locked rules that govern this surface
 
-- **🔗 CAPABILITY PARITY — IF ONE SIGNAL CARRIES IT, THEY ALL DO (David 2026-09-16: "if tactics and puzzles have something so should everything else. The goal is one coach with the same structure and capabilities everywhere, just used differently depending on the tab or functions it's performing").** (CLAUDE.md:723) — names `WeaknessProvenance`
-- **The standard post-deploy ritual** (CLAUDE.md:7098) — names `weaknessSpine`
+- **🔗 CAPABILITY PARITY — IF ONE SIGNAL CARRIES IT, THEY ALL DO (David 2026-09-16: "if tactics and puzzles have something so should everything else. The goal is one coach with the same structure and capabilities everywhere, just used differently depending on the tab or functions it's performing").** (CLAUDE.md:745) — names `WeaknessProvenance`
+- **The standard post-deploy ritual** (CLAUDE.md:7190) — names `weaknessSpine`
 
 ## Who calls in
 
@@ -66,7 +66,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `playedAtMs` (function) — 4 call sites
-- `src/services/mistakePuzzleService.ts:237`
+- `src/services/mistakePuzzleService.ts:239`
 - `src/services/weaknessProvenance.test.ts:108`
 - `src/services/weaknessProvenance.test.ts:109`
 - `src/services/weaknessProvenance.test.ts:110`
@@ -81,20 +81,20 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `bucketForMistake` (function) — 10 call sites
-- `src/services/coachDrillService.ts:385`
-- `src/services/coachDrillService.ts:569`
+- `src/services/coachDrillService.ts:388`
+- `src/services/coachDrillService.ts:572`
 - `src/services/conceptSchedule.ts:18`
 - `src/services/quietSetUpOwnGames.test.ts:48`
 - `src/services/tacticTypeBackfill.test.ts:94`
 - `src/services/tacticTypeBackfill.test.ts:123`
 - `src/services/weaknessLifecycle.ts:119`
-- `src/services/weaknessSpine.test.ts:353`
-- `src/services/weaknessSpine.test.ts:364`
-- `src/services/weaknessSpine.test.ts:369`
+- `src/services/weaknessSpine.test.ts:354`
+- `src/services/weaknessSpine.test.ts:365`
+- `src/services/weaknessSpine.test.ts:370`
 
 ### `themesForTactic` (function) — 4 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3623`
-- `src/services/coachDrillService.ts:660`
+- `src/components/Coach/CoachTeachPage.tsx:3795`
+- `src/services/coachDrillService.ts:663`
 - `src/services/drillVocabulary.test.ts:43`
 - `src/services/drillVocabulary.test.ts:53`
 
@@ -103,74 +103,74 @@
 - `src/services/quietSetUpOwnGames.test.ts:53`
 - `src/services/weaknessProvenance.test.ts:25`
 - `src/services/weaknessProvenance.test.ts:101`
-- `src/services/weaknessSpine.test.ts:151`
-- `src/services/weaknessSpine.test.ts:165`
-- `src/services/weaknessSpine.test.ts:178`
-- `src/services/weaknessSpine.test.ts:190`
+- `src/services/weaknessSpine.test.ts:152`
+- `src/services/weaknessSpine.test.ts:166`
+- `src/services/weaknessSpine.test.ts:179`
+- `src/services/weaknessSpine.test.ts:191`
 
 ### `FUNDAMENTAL_CLUSTER_PREFIX` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `fundamentalClusterId` (function) — 2 call sites
-- `src/services/weaknessSpine.fundamentals.test.ts:78`
-- `src/services/weaknessSpine.fundamentals.test.ts:91`
+- `src/services/weaknessSpine.fundamentals.test.ts:79`
+- `src/services/weaknessSpine.fundamentals.test.ts:92`
 
 ### `aggregateFundamentals` (function) — 1 call site
-- `src/services/weaknessSpine.fundamentals.test.ts:103`
+- `src/services/weaknessSpine.fundamentals.test.ts:104`
 
 ### `aggregateOpeningWeakSpots` (function) — 4 call sites
 - `src/services/weaknessProvenance.test.ts:83`
-- `src/services/weaknessSpine.test.ts:194`
-- `src/services/weaknessSpine.test.ts:196`
-- `src/services/weaknessSpine.test.ts:209`
+- `src/services/weaknessSpine.test.ts:195`
+- `src/services/weaknessSpine.test.ts:197`
+- `src/services/weaknessSpine.test.ts:210`
 
 ### `aggregateClassifiedTactics` (function) — 4 call sites
 - `src/services/countBoth.test.ts:146`
 - `src/services/weaknessProvenance.test.ts:41`
-- `src/services/weaknessSpine.test.ts:217`
-- `src/services/weaknessSpine.test.ts:219`
+- `src/services/weaknessSpine.test.ts:218`
+- `src/services/weaknessSpine.test.ts:220`
 
 ### `PUZZLE_MISS_OPEN_MS` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `aggregatePuzzleMisses` (function) — 2 call sites
-- `src/services/puzzleMissService.test.ts:42`
-- `src/services/puzzleMissService.test.ts:52`
+- `src/services/puzzleMissService.test.ts:43`
+- `src/services/puzzleMissService.test.ts:53`
 
 ### `aggregateConversionFailures` (function) — 9 call sites
 - `src/services/weaknessProvenance.test.ts:49`
 - `src/services/weaknessSpine.endingOnce.test.ts:18`
 - `src/services/weaknessSpine.endingOnce.test.ts:20`
 - `src/services/weaknessSpine.endingOnce.test.ts:23`
-- `src/services/weaknessSpine.test.ts:230`
-- `src/services/weaknessSpine.test.ts:232`
-- `src/services/weaknessSpine.test.ts:238`
-- `src/services/weaknessSpine.test.ts:378`
-- `src/services/weaknessSpine.test.ts:409`
+- `src/services/weaknessSpine.test.ts:231`
+- `src/services/weaknessSpine.test.ts:233`
+- `src/services/weaknessSpine.test.ts:239`
+- `src/services/weaknessSpine.test.ts:379`
+- `src/services/weaknessSpine.test.ts:410`
 
 ### `aggregateStrongerOpponentErrors` (function) — 4 call sites
-- `src/services/weaknessSpine.test.ts:110`
-- `src/services/weaknessSpine.test.ts:121`
-- `src/services/weaknessSpine.test.ts:129`
-- `src/services/weaknessSpine.test.ts:141`
+- `src/services/weaknessSpine.test.ts:111`
+- `src/services/weaknessSpine.test.ts:122`
+- `src/services/weaknessSpine.test.ts:130`
+- `src/services/weaknessSpine.test.ts:142`
 
 ### `aggregateTimeTrouble` (function) — 5 call sites
 - `src/services/weaknessProvenance.test.ts:58`
 - `src/services/weaknessProvenance.test.ts:89`
-- `src/services/weaknessSpine.test.ts:242`
-- `src/services/weaknessSpine.test.ts:247`
-- `src/services/weaknessSpine.test.ts:253`
+- `src/services/weaknessSpine.test.ts:243`
+- `src/services/weaknessSpine.test.ts:248`
+- `src/services/weaknessSpine.test.ts:254`
 
 ### `aggregateBoardVision` (function) — 3 call sites
-- `src/services/weaknessSpine.test.ts:257`
-- `src/services/weaknessSpine.test.ts:259`
-- `src/services/weaknessSpine.test.ts:272`
+- `src/services/weaknessSpine.test.ts:258`
+- `src/services/weaknessSpine.test.ts:260`
+- `src/services/weaknessSpine.test.ts:273`
 
 ### `getUnifiedWeaknessProfile` (function) — 54 call sites
-- `src/components/Coach/CoachTeachPage.tsx:3534`
-- `src/components/Coach/CoachTeachPage.tsx:13878`
+- `src/components/Coach/CoachTeachPage.tsx:3706`
+- `src/components/Coach/CoachTeachPage.tsx:14242`
 - `src/components/Coach/TrainingPlanRolodexPage.tsx:72`
-- `src/components/Insights/HeatMapPanel.tsx:114`
+- `src/components/Insights/HeatMapPanel.tsx:115`
 - `src/components/Tactics/TacticalProfilePage.tsx:62`
 - `src/services/bucketPipelineAudit.ts:157`
 - `src/services/coachApi.ts:2353`
@@ -179,27 +179,27 @@
 - `src/services/coachCurriculumService.ts:170`
 - `src/services/coachCurriculumService.ts:183`
 - `src/services/coachThread.ts:49`
-- `src/services/fixtureGames.test.tsx:117`
-- `src/services/fixtureGames.test.tsx:126`
-- `src/services/fundamentalReachesDecider.test.ts:73`
-- `src/services/fundamentalReachesDecider.test.ts:89`
-- `src/services/fundamentalReachesDecider.test.ts:115`
+- `src/services/fixtureGames.test.tsx:118`
+- `src/services/fixtureGames.test.tsx:127`
+- `src/services/fundamentalReachesDecider.test.ts:74`
+- `src/services/fundamentalReachesDecider.test.ts:90`
+- `src/services/fundamentalReachesDecider.test.ts:116`
 - `src/services/fundamentalsPipeline.realGame.test.ts:355`
 - `src/services/fundamentalsRecordLoop.integration.test.ts:92`
 - `src/services/gameScan.test.ts:59`
 - `src/services/homeOpeningPlan.ts:181`
 - `src/services/loopCloses.review.integration.test.ts:75`
-- `src/services/puzzleMissService.test.ts:63`
+- `src/services/puzzleMissService.test.ts:64`
 - `src/services/recordReprice.test.ts:130`
 - `src/services/recordReprice.test.ts:132`
-- `src/services/thinkingLessonStart.ts:112`
-- `src/services/upNextLoader.ts:147`
+- `src/services/thinkingLessonStart.ts:113`
+- `src/services/upNextLoader.ts:148`
 - `src/services/weaknessSignalLoader.ts:66`
-- `src/services/weaknessSpine.fundamentals.test.ts:48`
-- `src/services/weaknessSpine.fundamentals.test.ts:62`
-- `src/services/weaknessSpine.fundamentals.test.ts:77`
-- `src/services/weaknessSpine.fundamentals.test.ts:111`
-- `src/services/weaknessSpine.fundamentals.test.ts:116`
+- `src/services/weaknessSpine.fundamentals.test.ts:49`
+- `src/services/weaknessSpine.fundamentals.test.ts:63`
+- `src/services/weaknessSpine.fundamentals.test.ts:78`
+- `src/services/weaknessSpine.fundamentals.test.ts:112`
+- `src/services/weaknessSpine.fundamentals.test.ts:117`
 - `src/services/weaknessSpine.memo.test.ts:54`
 - `src/services/weaknessSpine.memo.test.ts:58`
 - `src/services/weaknessSpine.memo.test.ts:66`
@@ -210,15 +210,15 @@
 - `src/services/weaknessSpine.memo.test.ts:85`
 - `src/services/weaknessSpine.memo.test.ts:91`
 - `src/services/weaknessSpine.memo.test.ts:95`
-- `src/services/weaknessSpine.test.ts:281`
-- `src/services/weaknessSpine.test.ts:294`
-- `src/services/weaknessSpine.test.ts:298`
-- `src/services/weaknessSpine.test.ts:308`
-- `src/services/weaknessSpine.test.ts:314`
-- `src/services/weaknessSpine.test.ts:321`
-- `src/services/weaknessSpine.test.ts:332`
-- `src/services/weaknessSpine.test.ts:340`
-- `src/services/weaknessSpine.test.ts:394`
+- `src/services/weaknessSpine.test.ts:282`
+- `src/services/weaknessSpine.test.ts:295`
+- `src/services/weaknessSpine.test.ts:299`
+- `src/services/weaknessSpine.test.ts:309`
+- `src/services/weaknessSpine.test.ts:315`
+- `src/services/weaknessSpine.test.ts:322`
+- `src/services/weaknessSpine.test.ts:333`
+- `src/services/weaknessSpine.test.ts:341`
+- `src/services/weaknessSpine.test.ts:395`
 - `src/services/weaknessesMemory.measure.test.ts:60`
 - `src/services/weaknessesReadOnce.test.ts:58`
 

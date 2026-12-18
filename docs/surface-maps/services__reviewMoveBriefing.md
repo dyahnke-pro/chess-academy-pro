@@ -4,17 +4,19 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**759 lines · 17 exports · 36 importers · 25 tests · 0 audits**
+**793 lines · 18 exports · 47 importers · 34 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **⏰ Standing notes** (CLAUDE.md:3285) — names `buildReviewMoveBriefing`
-- **The standard post-deploy ritual** (CLAUDE.md:7035) — names `Aspect`
+- **⏰ Standing notes** (CLAUDE.md:3314) — names `buildReviewMoveBriefing`
+- **The standard post-deploy ritual** (CLAUDE.md:7146) — names `Aspect`
 
 ## Who calls in
 
+- `scripts/danya-gold/_quickA.ts`
 - `src/hooks/useTeachWalkthrough.ts`
 - `src/services/boardComputers.ts`
+- `src/services/boardJudgements.gold.measure.test.ts`
 - `src/services/boardReadFacts.ts`
 - `src/services/capSweep2.test.ts`
 - `src/services/captureLeadsTo.test.ts`
@@ -22,23 +24,31 @@
 - `src/services/coachFact.test.ts`
 - `src/services/coachFact.ts`
 - `src/services/coachFeatureService.ts`
+- `src/services/composerGold.measure.test.ts`
 - `src/services/countedWhenTradeEnds.test.ts`
 - `src/services/danyaBench.measure.test.ts`
+- `src/services/danyaBenchmark.measure.test.ts`
+- `src/services/danyaGoldFiresB5.test.ts`
+- `src/services/danyaPurpose.gold.measure.test.ts`
 - `src/services/decisionStakes.test.ts`
 - `src/services/evalReading.test.ts`
 - `src/services/exchangeNotFinished.test.ts`
 - `src/services/gamesCourse.ts`
 - `src/services/guardPressure.test.ts`
+- `src/services/habitMoments.gold.measure.test.ts`
 - `src/services/kingGroupReads.test.ts`
 - `src/services/lessonVoice.story.test.ts`
 - `src/services/materialSites.test.ts`
 - `src/services/midExchangeStructure.test.ts`
+- `src/services/moveOrder.bestValue.v6b.test.ts`
 - `src/services/moveThoughtFacts.test.ts`
 - `src/services/moveThoughtFacts.ts`
+- `src/services/openingBook.gold.measure.test.ts`
 - `src/services/openingGenerator.ts`
 - `src/services/pieceRoute.test.ts`
 - `src/services/reviewMoveBriefing.test.ts`
 - `src/services/reviewMoveThought.test.ts`
+- `src/services/squareReads.gold.measure.test.ts`
 - `src/services/standingEvidence.test.ts`
 - `src/services/thoughtReads.ts`
 - `src/services/threeFacts.briefing.test.ts`
@@ -47,6 +57,7 @@
 - `src/services/writtenVsComputed.measure.test.ts`
 - `src/test/captureSaidOnce.gate.test.ts`
 - `src/test/composerSaysOnce.test.ts`
+- `src/test/danyaFactsOn.ts`
 - `src/test/replayGame.ts`
 - `src/utils/hasRook.test.ts`
 
@@ -58,9 +69,10 @@
 ### `Aspect` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `signedBand` (const) — 3 call sites
-- `src/services/boardComputers.ts:3171`
-- `src/services/boardComputers.ts:6547`
+### `signedBand` (const) — 4 call sites
+- `src/services/boardComputers.ts:3957`
+- `src/services/boardComputers.ts:8256`
+- `src/services/boardComputers.ts:8323`
 - `src/services/boardReadFacts.ts:209`
 
 ### `evalReading` (function) — 5 call sites
@@ -71,14 +83,14 @@
 - `src/services/verdictWithReasons.test.ts:77`
 
 ### `evalReadingEvidence` (function) — 2 call sites
-- `src/services/boardComputers.ts:6545`
+- `src/services/boardComputers.ts:8254`
 - `src/services/standingEvidence.test.ts:70`
 
 ### `standingRead` (function) — 1 call site
 - `src/services/boardReadFacts.ts:208`
 
 ### `moveAspects` (function) — 13 call sites
-- `src/services/boardComputers.ts:6189`
+- `src/services/boardComputers.ts:7562`
 - `src/services/captureLeadsTo.test.ts:26`
 - `src/services/countedWhenTradeEnds.test.ts:38`
 - `src/services/countedWhenTradeEnds.test.ts:52`
@@ -88,7 +100,7 @@
 - `src/services/midExchangeStructure.test.ts:13`
 - `src/services/reviewMoveBriefing.test.ts:71`
 - `src/services/reviewMoveBriefing.test.ts:73`
-- `src/services/thoughtReads.ts:236`
+- `src/services/thoughtReads.ts:244`
 - `src/test/captureSaidOnce.gate.test.ts:191`
 - `src/utils/hasRook.test.ts:17`
 
@@ -96,7 +108,7 @@
 - `src/services/capSweep2.test.ts:50`
 - `src/services/captureRun.test.ts:46`
 - `src/services/captureRun.test.ts:58`
-- `src/services/coachFeatureService.ts:2226`
+- `src/services/coachFeatureService.ts:2381`
 - `src/services/guardPressure.test.ts:42`
 - `src/services/materialSites.test.ts:20`
 - `src/services/reviewMoveBriefing.test.ts:13`
@@ -122,7 +134,7 @@
 - `src/services/reviewMoveBriefing.test.ts:182`
 - `src/services/reviewMoveBriefing.test.ts:185`
 - `src/services/reviewMoveBriefing.test.ts:190`
-- `src/services/thoughtReads.ts:252`
+- `src/services/thoughtReads.ts:260`
 
 ### `SUBJECT_LED` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -131,15 +143,19 @@
 - `src/services/reviewMoveBriefing.test.ts:184`
 - `src/services/reviewMoveBriefing.test.ts:185`
 - `src/services/reviewMoveBriefing.test.ts:192`
-- `src/services/thoughtReads.ts:252`
+- `src/services/thoughtReads.ts:260`
 
 ### `LessonVoice` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `newLessonVoice` (function) — 49 call sites
+### `newLessonVoice` (function) — 54 call sites
 - `src/hooks/useTeachWalkthrough.ts:903`
 - `src/hooks/useTeachWalkthrough.ts:904`
-- `src/services/danyaBench.measure.test.ts:468`
+- `src/services/composerGold.measure.test.ts:130`
+- `src/services/danyaBench.measure.test.ts:689`
+- `src/services/danyaBenchmark.measure.test.ts:222`
+- `src/services/danyaGoldFiresB5.test.ts:67`
+- `src/services/danyaPurpose.gold.measure.test.ts:41`
 - `src/services/decisionStakes.test.ts:52`
 - `src/services/exchangeNotFinished.test.ts:281`
 - `src/services/gamesCourse.ts:368`
@@ -147,52 +163,56 @@
 - `src/services/kingGroupReads.test.ts:17`
 - `src/services/lessonVoice.story.test.ts:29`
 - `src/services/lessonVoice.story.test.ts:41`
-- `src/services/moveThoughtFacts.test.ts:22`
-- `src/services/moveThoughtFacts.test.ts:67`
-- `src/services/moveThoughtFacts.test.ts:81`
-- `src/services/moveThoughtFacts.test.ts:87`
-- `src/services/moveThoughtFacts.test.ts:92`
-- `src/services/moveThoughtFacts.test.ts:97`
-- `src/services/moveThoughtFacts.test.ts:110`
-- `src/services/moveThoughtFacts.test.ts:114`
-- `src/services/moveThoughtFacts.test.ts:127`
-- `src/services/moveThoughtFacts.test.ts:153`
-- `src/services/moveThoughtFacts.test.ts:184`
-- `src/services/moveThoughtFacts.test.ts:195`
-- `src/services/moveThoughtFacts.test.ts:211`
-- `src/services/moveThoughtFacts.test.ts:215`
-- `src/services/moveThoughtFacts.test.ts:233`
-- `src/services/moveThoughtFacts.test.ts:269`
-- `src/services/moveThoughtFacts.test.ts:272`
-- `src/services/moveThoughtFacts.test.ts:295`
-- `src/services/moveThoughtFacts.test.ts:302`
-- `src/services/moveThoughtFacts.test.ts:327`
-- `src/services/moveThoughtFacts.test.ts:371`
-- `src/services/moveThoughtFacts.test.ts:381`
-- `src/services/moveThoughtFacts.test.ts:401`
-- `src/services/moveThoughtFacts.test.ts:416`
-- `src/services/moveThoughtFacts.test.ts:431`
-- `src/services/moveThoughtFacts.test.ts:446`
-- `src/services/moveThoughtFacts.test.ts:461`
-- `src/services/moveThoughtFacts.test.ts:474`
-- `src/services/moveThoughtFacts.ts:1085`
-- `src/services/moveThoughtFacts.ts:1197`
-- `src/services/openingGenerator.ts:2059`
-- `src/services/openingGenerator.ts:2629`
+- `src/services/moveOrder.bestValue.v6b.test.ts:27`
+- `src/services/moveThoughtFacts.test.ts:23`
+- `src/services/moveThoughtFacts.test.ts:68`
+- `src/services/moveThoughtFacts.test.ts:82`
+- `src/services/moveThoughtFacts.test.ts:88`
+- `src/services/moveThoughtFacts.test.ts:93`
+- `src/services/moveThoughtFacts.test.ts:98`
+- `src/services/moveThoughtFacts.test.ts:115`
+- `src/services/moveThoughtFacts.test.ts:119`
+- `src/services/moveThoughtFacts.test.ts:132`
+- `src/services/moveThoughtFacts.test.ts:161`
+- `src/services/moveThoughtFacts.test.ts:192`
+- `src/services/moveThoughtFacts.test.ts:203`
+- `src/services/moveThoughtFacts.test.ts:225`
+- `src/services/moveThoughtFacts.test.ts:243`
+- `src/services/moveThoughtFacts.test.ts:279`
+- `src/services/moveThoughtFacts.test.ts:282`
+- `src/services/moveThoughtFacts.test.ts:305`
+- `src/services/moveThoughtFacts.test.ts:312`
+- `src/services/moveThoughtFacts.test.ts:338`
+- `src/services/moveThoughtFacts.test.ts:382`
+- `src/services/moveThoughtFacts.test.ts:392`
+- `src/services/moveThoughtFacts.test.ts:412`
+- `src/services/moveThoughtFacts.test.ts:427`
+- `src/services/moveThoughtFacts.test.ts:442`
+- `src/services/moveThoughtFacts.test.ts:457`
+- `src/services/moveThoughtFacts.test.ts:472`
+- `src/services/moveThoughtFacts.test.ts:485`
+- `src/services/moveThoughtFacts.ts:1724`
+- `src/services/moveThoughtFacts.ts:1858`
+- `src/services/openingGenerator.ts:2062`
+- `src/services/openingGenerator.ts:2632`
 - `src/services/pieceRoute.test.ts:52`
 - `src/services/reviewMoveBriefing.test.ts:148`
 - `src/services/reviewMoveThought.test.ts:30`
 - `src/services/walkthroughLlmNarrator.ts:97`
 - `src/services/writtenVsComputed.measure.test.ts:43`
 - `src/test/composerSaysOnce.test.ts:15`
+- `src/test/danyaFactsOn.ts:304`
 - `src/test/replayGame.ts:139`
 
 ### `forkLessonVoice` (function) — 2 call sites
 - `src/services/lessonVoice.story.test.ts:44`
-- `src/services/openingGenerator.ts:2141`
+- `src/services/openingGenerator.ts:2144`
 
 ### `BRIEFING_LINE_PLIES` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
+
+### `kingHolesOfPush` (function) — 1 call site
+- `scripts/danya-gold/_quickA.ts:14`
 
 ### `prevCaptureOf` (re-export) — 4 call sites
 - `src/services/lessonVoice.story.test.ts:19`
@@ -205,24 +225,33 @@
 
 ## Tests
 
+- `src/services/boardJudgements.gold.measure.test.ts`
 - `src/services/capSweep2.test.ts`
 - `src/services/captureLeadsTo.test.ts`
 - `src/services/captureRun.test.ts`
 - `src/services/coachFact.test.ts`
+- `src/services/composerGold.measure.test.ts`
 - `src/services/countedWhenTradeEnds.test.ts`
 - `src/services/danyaBench.measure.test.ts`
+- `src/services/danyaBenchmark.measure.test.ts`
+- `src/services/danyaGoldFiresB5.test.ts`
+- `src/services/danyaPurpose.gold.measure.test.ts`
 - `src/services/decisionStakes.test.ts`
 - `src/services/evalReading.test.ts`
 - `src/services/exchangeNotFinished.test.ts`
 - `src/services/guardPressure.test.ts`
+- `src/services/habitMoments.gold.measure.test.ts`
 - `src/services/kingGroupReads.test.ts`
 - `src/services/lessonVoice.story.test.ts`
 - `src/services/materialSites.test.ts`
 - `src/services/midExchangeStructure.test.ts`
+- `src/services/moveOrder.bestValue.v6b.test.ts`
 - `src/services/moveThoughtFacts.test.ts`
+- `src/services/openingBook.gold.measure.test.ts`
 - `src/services/pieceRoute.test.ts`
 - `src/services/reviewMoveBriefing.test.ts`
 - `src/services/reviewMoveThought.test.ts`
+- `src/services/squareReads.gold.measure.test.ts`
 - `src/services/standingEvidence.test.ts`
 - `src/services/threeFacts.briefing.test.ts`
 - `src/services/verdictWithReasons.test.ts`

@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1815 lines · 29 exports · 25 importers · 21 tests · 0 audits**
+**1831 lines · 29 exports · 26 importers · 22 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 CORPUS NOTES SPEAK ONLY WHERE THE STUDENT ASKED FOR A LESSON — "teach me X opening", chat, tactics drill, endgame lessons (David 2026-09-23: "I want corpus notes removed from all coach sections except for 'teach me x opening'" → "Just remove corpus notes for learn with coach (free play) and review with coach" → "Keep chat corpus notes. That's not narration.").** (CLAUDE.md:5041) — names `PositionRead`
+- **🔒🔒 CORPUS NOTES SPEAK ONLY WHERE THE STUDENT ASKED FOR A LESSON — "teach me X opening", chat, tactics drill, endgame lessons (David 2026-09-23: "I want corpus notes removed from all coach sections except for 'teach me x opening'" → "Just remove corpus notes for learn with coach (free play) and review with coach" → "Keep chat corpus notes. That's not narration.").** (CLAUDE.md:5094) — names `PositionRead`
 
 ## Who calls in
 
@@ -35,6 +35,7 @@
 - `src/services/seatedTacticLine.test.ts`
 - `src/services/tacticLineRotation.test.ts`
 - `src/services/walkOct1Learn.test.ts`
+- `src/test/danyaFactsOn.ts`
 - `src/test/factories.ts`
 - `src/test/thinkMarkClosed.gate.test.ts`
 
@@ -57,11 +58,11 @@
 - `src/services/replayFence.modern1690.test.ts:82`
 
 ### `tacticWord` (function) — 24 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9272`
-- `src/services/coachFeatureService.ts:4913`
+- `src/components/Coach/CoachTeachPage.tsx:9472`
+- `src/services/coachFeatureService.ts:5189`
 - `src/services/computedVoiceAudit.report.test.ts:247`
 - `src/services/dnaLineNarrator.ts:59`
-- `src/services/groundedAnswer.ts:6513`
+- `src/services/groundedAnswer.ts:6521`
 - `src/services/ifTheyPlay.ts:301`
 - `src/services/pvPlayback.test.ts:265`
 - `src/services/pvPlayback.test.ts:266`
@@ -74,16 +75,16 @@
 - `src/services/pvPlayback.ts:288`
 - `src/services/pvPlayback.ts:822`
 - `src/services/pvPlayback.ts:988`
-- `src/services/reviewMoveBriefing.ts:462`
+- `src/services/reviewMoveBriefing.ts:475`
 - `src/services/tacticVocabulary.ts:96`
 - `src/services/teachingSelector.ts:386`
-- `src/services/turningPoints.ts:176`
-- `src/services/turningPoints.ts:178`
-- `src/services/turningPoints.ts:181`
-- `src/services/turningPoints.ts:201`
+- `src/services/turningPoints.ts:195`
+- `src/services/turningPoints.ts:197`
+- `src/services/turningPoints.ts:200`
+- `src/services/turningPoints.ts:224`
 
 ### `seatedTacticLine` (function) — 7 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9283`
+- `src/components/Coach/CoachTeachPage.tsx:9483`
 - `src/services/seatedTacticLine.test.ts:10`
 - `src/services/seatedTacticLine.test.ts:15`
 - `src/services/seatedTacticLine.test.ts:21`
@@ -92,9 +93,9 @@
 - `src/services/seatedTacticLine.test.ts:40`
 
 ### `pinConsequence` (function) — 12 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9289`
-- `src/components/Coach/CoachTeachPage.tsx:9391`
-- `src/services/boardComputers.ts:2341`
+- `src/components/Coach/CoachTeachPage.tsx:9489`
+- `src/components/Coach/CoachTeachPage.tsx:9591`
+- `src/services/boardComputers.ts:2838`
 - `src/services/lookaheadPlan.test.ts:1060`
 - `src/services/lookaheadPlan.test.ts:1063`
 - `src/services/pinConsequence.test.ts:8`
@@ -203,31 +204,31 @@
 - `src/services/lookaheadPlan.test.ts:1003`
 
 ### `isCostClause` (function) — 9 call sites
-- `src/services/inaccuracyCall.ts:384`
-- `src/services/inaccuracyCall.ts:550`
-- `src/services/inaccuracyCall.ts:557`
-- `src/services/inaccuracyCall.ts:571`
-- `src/services/inaccuracyCall.ts:1972`
+- `src/services/inaccuracyCall.ts:390`
+- `src/services/inaccuracyCall.ts:556`
+- `src/services/inaccuracyCall.ts:563`
+- `src/services/inaccuracyCall.ts:577`
+- `src/services/inaccuracyCall.ts:2139`
 - `src/services/learnWalkBlumenfeld.test.ts:187`
 - `src/services/learnWalkBlumenfeld.test.ts:188`
 - `src/services/learnWalkBlumenfeld.test.ts:189`
 - `src/services/learnWalkBlumenfeld.test.ts:190`
 
 ### `stepBothArcs` (function) — 2 call sites
-- `src/components/Coach/CoachGamePage.tsx:3036`
-- `src/components/Coach/CoachTeachPage.tsx:11754`
+- `src/components/Coach/CoachGamePage.tsx:2987`
+- `src/components/Coach/CoachTeachPage.tsx:12020`
 
 ### `planFromUci` (function) — 40 call sites
-- `src/components/Coach/CoachGamePage.tsx:3031`
-- `src/components/Coach/CoachTeachPage.tsx:11737`
+- `src/components/Coach/CoachGamePage.tsx:2982`
+- `src/components/Coach/CoachTeachPage.tsx:12003`
 - `src/services/betterMoveSeveralPieces.test.ts:20`
 - `src/services/claimTruth.manual.test.ts:130`
 - `src/services/coachLaneWiring.test.ts:35`
 - `src/services/computedVoiceAudit.report.test.ts:209`
 - `src/services/inaccuracyCall.lazyBetter.test.ts:13`
-- `src/services/inaccuracyCall.ts:428`
-- `src/services/inaccuracyCall.ts:489`
-- `src/services/inaccuracyCall.ts:1970`
+- `src/services/inaccuracyCall.ts:434`
+- `src/services/inaccuracyCall.ts:495`
+- `src/services/inaccuracyCall.ts:2137`
 - `src/services/kingSwingCountsPieces.test.ts:14`
 - `src/services/lookaheadPlan.test.ts:235`
 - `src/services/lookaheadPlan.test.ts:240`
@@ -259,13 +260,15 @@
 - `src/services/walkOct1Learn.test.ts:69`
 - `src/test/thinkMarkClosed.gate.test.ts:75`
 
-### `gameArcs` (function) — 2 call sites
-- `src/services/learnBoardTeaching.ts:764`
+### `gameArcs` (function) — 4 call sites
+- `src/services/gameBreakthrough.test.ts:32`
+- `src/services/learnBoardTeaching.ts:970`
 - `src/services/walkOct1Learn.test.ts:115`
+- `src/test/danyaFactsOn.ts:213`
 
 ### `forkConsequence` (re-export) — 3 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9286`
-- `src/services/boardComputers.ts:2330`
+- `src/components/Coach/CoachTeachPage.tsx:9486`
+- `src/services/boardComputers.ts:2827`
 - `src/services/tacticVocabulary.ts:211`
 
 ### `aimsOf` (re-export) — 9 call sites
@@ -337,9 +340,9 @@
 - `src/test/thinkMarkClosed.gate.test.ts:76`
 
 ### `withAnnouncement` (re-export) — 5 call sites
-- `src/components/Coach/CoachTeachPage.tsx:11765`
-- `src/components/Coach/CoachTeachPage.tsx:11766`
-- `src/components/Coach/CoachTeachPage.tsx:12408`
+- `src/components/Coach/CoachTeachPage.tsx:12031`
+- `src/components/Coach/CoachTeachPage.tsx:12032`
+- `src/components/Coach/CoachTeachPage.tsx:12707`
 - `src/services/planArc.heldAnnouncement.test.ts:32`
 - `src/services/planArc.ts:163`
 
@@ -351,6 +354,7 @@
 - `src/services/betterMoveSeveralPieces.test.ts`
 - `src/services/claimTruth.manual.test.ts`
 - `src/services/computedVoiceAudit.report.test.ts`
+- `src/services/gameBreakthrough.test.ts`
 - `src/services/inaccuracyCall.lazyBetter.test.ts`
 - `src/services/kingSwingCountsPieces.test.ts`
 - `src/services/learnTurnDoor.test.ts`

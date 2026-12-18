@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**336 lines · 12 exports · 25 importers · 18 tests · 0 audits**
+**336 lines · 12 exports · 36 importers · 28 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -12,15 +12,22 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ## Who calls in
 
+- `scripts/danya-gold/probe-c6-pirc.ts`
 - `src/components/Coach/CoachGameReview.tsx`
+- `src/services/boardComputers.ts`
 - `src/services/boardReadData.ts`
+- `src/services/choiceTurn.measure.test.ts`
 - `src/services/coachFeatureService.openingStory.test.ts`
 - `src/services/coachFeatureService.reviewNoise.test.ts`
 - `src/services/coachFeatureService.studentJob.test.ts`
 - `src/services/coachFeatureService.ts`
+- `src/services/composerGold.measure.test.ts`
 - `src/services/danyaBench.measure.test.ts`
+- `src/services/danyaBenchmark.measure.test.ts`
+- `src/services/lastSaidOpening.test.ts`
 - `src/services/learnBoardTeaching.openingPlan.test.ts`
 - `src/services/learnBoardTeaching.ts`
+- `src/services/moveThoughtFacts.ts`
 - `src/services/openingAnnouncement.ts`
 - `src/services/openingDatabaseBrief.test.ts`
 - `src/services/openingDatabaseBrief.ts`
@@ -35,6 +42,10 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/reviewNarrationRev.gate.test.ts`
 - `src/services/reviewOpeningTheory.davidGames.measure.test.ts`
 - `src/services/reviewOpeningTheory.ts`
+- `src/services/reviewRepeats.measure.test.ts`
+- `src/services/reviewTeachesOpening.test.ts`
+- `src/services/roadNotTaken.ts`
+- `src/services/theorySheets.measure.test.ts`
 - `src/services/walkOct2a.test.ts`
 - `src/test/replayGame.ts`
 
@@ -46,18 +57,18 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ### `loadOpeningIdentity` (function) — 4 call sites
 - `src/services/coachApi.ts:5756`
 - `src/services/openingDatabaseBrief.ts:65`
-- `src/services/openingGenerator.ts:2058`
-- `src/services/openingGenerator.ts:2553`
+- `src/services/openingGenerator.ts:2061`
+- `src/services/openingGenerator.ts:2556`
 
 ### `warmOpeningIdentity` (function) — 3 call sites
-- `src/components/Coach/CoachGameReview.tsx:366`
-- `src/components/Coach/CoachTeachPage.tsx:1081`
-- `src/services/reviewOpeningTheory.ts:268`
+- `src/components/Coach/CoachGameReview.tsx:389`
+- `src/components/Coach/CoachTeachPage.tsx:1176`
+- `src/services/reviewOpeningTheory.ts:275`
 
 ### `openingIdentityLoaded` (function) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `setOpeningIdentity` (function) — 27 call sites
+### `setOpeningIdentity` (function) — 38 call sites
 - `src/services/coachFeatureService.ledgerAfterDoor.test.ts:38`
 - `src/services/coachFeatureService.ledgerAfterDoor.test.ts:61`
 - `src/services/coachFeatureService.ledgerAfterDoor.test.ts:107`
@@ -66,9 +77,11 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/coachFeatureService.reviewNoise.test.ts:171`
 - `src/services/coachFeatureService.studentJob.test.ts:15`
 - `src/services/coachFeatureService.studentJob.test.ts:23`
-- `src/services/danyaBench.measure.test.ts:907`
+- `src/services/composerGold.measure.test.ts:86`
+- `src/services/danyaBench.measure.test.ts:1144`
+- `src/services/danyaBenchmark.measure.test.ts:66`
 - `src/services/learnBoardTeaching.openingPlan.test.ts:13`
-- `src/services/moveThoughtFacts.test.ts:404`
+- `src/services/moveThoughtFacts.test.ts:422`
 - `src/services/openingDatabaseBrief.test.ts:12`
 - `src/services/openingGenerator.explorerBranches.test.ts:76`
 - `src/services/openingIdea.test.ts:9`
@@ -80,28 +93,40 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/openingStoryWholeBeat.test.ts:36`
 - `src/services/openingStoryWholeBeat.test.ts:47`
 - `src/services/openingStoryWholeBeat.test.ts:60`
+- `src/services/proofCensus.measure.test.ts:15`
 - `src/services/reviewNarrationRev.gate.test.ts:21`
 - `src/services/reviewNarrationRev.gate.test.ts:43`
 - `src/services/reviewOneClaimOnce.test.ts:107`
 - `src/services/reviewOpeningTheory.davidGames.measure.test.ts:24`
+- `src/services/reviewRepeats.measure.test.ts:20`
+- `src/services/reviewRepeats.measure.test.ts:49`
+- `src/services/reviewTeachesOpening.test.ts:43`
+- `src/services/reviewTeachesOpening.test.ts:48`
+- `src/services/reviewTeachesOpening.test.ts:50`
+- `src/services/theorySheets.measure.test.ts:58`
+- `src/test/realLearn.measure.test.ts:16`
+- `src/test/realReview.measure.test.ts:15`
 - `src/test/replayGame.ts:35`
 
-### `identityFor` (function) — 3 call sites
-- `src/services/coachFeatureService.ts:2569`
+### `identityFor` (function) — 6 call sites
+- `src/services/coachFeatureService.ts:2751`
 - `src/services/openingIdentity.test.ts:36`
-- `src/services/openingStory.ts:281`
+- `src/services/openingStory.ts:283`
+- `src/services/reviewTeachesOpening.test.ts:47`
+- `src/services/reviewTeachesOpening.test.ts:49`
+- `src/services/theorySheets.measure.test.ts:96`
 
 ### `planFor` (function) — 10 call sites
-- `src/services/coachFeatureService.ts:2569`
-- `src/services/learnBoardTeaching.ts:582`
-- `src/services/lookaheadPlan.ts:547`
-- `src/services/lookaheadPlan.ts:1247`
-- `src/services/lookaheadPlan.ts:1248`
-- `src/services/openingAnnouncement.ts:238`
+- `src/services/coachFeatureService.ts:2751`
+- `src/services/learnBoardTeaching.ts:788`
+- `src/services/lookaheadPlan.ts:550`
+- `src/services/lookaheadPlan.ts:1250`
+- `src/services/lookaheadPlan.ts:1251`
+- `src/services/openingAnnouncement.ts:317`
 - `src/services/openingDatabaseBrief.ts:66`
 - `src/services/openingIdentity.test.ts:82`
 - `src/services/openingIdentity.test.ts:87`
-- `src/services/openingStory.ts:293`
+- `src/services/openingStory.ts:295`
 
 ### `IDENTITY_CLAIM` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -109,19 +134,28 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ### `LiveIdentityBoard` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `isWaypointOpening` (function) — 7 call sites
-- `src/services/coachFeatureService.ts:2569`
-- `src/services/openingAnnouncement.ts:114`
-- `src/services/openingStory.ts:255`
-- `src/services/openingStory.ts:262`
-- `src/services/openingStory.ts:432`
-- `src/services/openingStory.ts:451`
-- `src/services/openingStory.ts:489`
+### `isWaypointOpening` (function) — 16 call sites
+- `scripts/danya-gold/probe-c6-pirc.ts:9`
+- `scripts/danya-gold/probe-c6-pirc.ts:11`
+- `src/services/boardComputers.ts:6060`
+- `src/services/choiceTurn.measure.test.ts:193`
+- `src/services/choiceTurn.measure.test.ts:194`
+- `src/services/coachFeatureService.ts:2751`
+- `src/services/lastSaidOpening.test.ts:21`
+- `src/services/moveThoughtFacts.ts:268`
+- `src/services/openingAnnouncement.ts:191`
+- `src/services/openingStory.ts:257`
+- `src/services/openingStory.ts:264`
+- `src/services/openingStory.ts:434`
+- `src/services/openingStory.ts:453`
+- `src/services/openingStory.ts:507`
+- `src/services/roadNotTaken.ts:52`
+- `src/services/roadNotTaken.ts:59`
 
 ### `openingIdentityLine` (function) — 23 call sites
 - `src/services/coachApi.ts:5758`
 - `src/services/openingDatabaseBrief.ts:68`
-- `src/services/openingGenerator.ts:2554`
+- `src/services/openingGenerator.ts:2557`
 - `src/services/openingIdentity.atOnce.test.ts:23`
 - `src/services/openingIdentity.atOnce.test.ts:27`
 - `src/services/openingIdentity.atOnce.test.ts:33`
@@ -139,8 +173,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/openingIdentity.test.ts:62`
 - `src/services/openingIdentity.test.ts:68`
 - `src/services/openingIdentity.test.ts:70`
-- `src/services/openingStory.ts:437`
-- `src/services/reviewOpeningTheory.ts:795`
+- `src/services/openingStory.ts:439`
+- `src/services/reviewOpeningTheory.ts:774`
 - `src/services/walkOct2a.test.ts:68`
 
 ### `definingMoveIdea` (function) — 4 call sites
@@ -151,11 +185,15 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ## Tests
 
+- `src/services/choiceTurn.measure.test.ts`
 - `src/services/coachFeatureService.ledgerAfterDoor.test.ts`
 - `src/services/coachFeatureService.openingStory.test.ts`
 - `src/services/coachFeatureService.reviewNoise.test.ts`
 - `src/services/coachFeatureService.studentJob.test.ts`
+- `src/services/composerGold.measure.test.ts`
 - `src/services/danyaBench.measure.test.ts`
+- `src/services/danyaBenchmark.measure.test.ts`
+- `src/services/lastSaidOpening.test.ts`
 - `src/services/learnBoardTeaching.openingPlan.test.ts`
 - `src/services/moveThoughtFacts.test.ts`
 - `src/services/openingDatabaseBrief.test.ts`
@@ -165,10 +203,16 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/openingIdentity.test.ts`
 - `src/services/openingStory.test.ts`
 - `src/services/openingStoryWholeBeat.test.ts`
+- `src/services/proofCensus.measure.test.ts`
 - `src/services/reviewNarrationRev.gate.test.ts`
 - `src/services/reviewOneClaimOnce.test.ts`
 - `src/services/reviewOpeningTheory.davidGames.measure.test.ts`
+- `src/services/reviewRepeats.measure.test.ts`
+- `src/services/reviewTeachesOpening.test.ts`
+- `src/services/theorySheets.measure.test.ts`
 - `src/services/walkOct2a.test.ts`
+- `src/test/realLearn.measure.test.ts`
+- `src/test/realReview.measure.test.ts`
 
 ## Audits that reach it
 

@@ -62,7 +62,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/exchangeIdeas.test.ts:74`
 
 ### `captureAbandonsDuty` (function) — 3 call sites
-- `src/services/capabilityEvidence.ts:503`
+- `src/services/capabilityEvidence.ts:513`
 - `src/services/exchangeIdeas.test.ts:253`
 - `src/services/exchangeIdeas.test.ts:254`
 
@@ -111,7 +111,10 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/exchangeIdeas.test.ts:279`
 - `src/services/exchangeIdeas.test.ts:280`
 
-### `knightSquares` (function) — 10 call sites
+### `knightSquares` (function) — 19 call sites
+- `src/services/bookMoveWhy.ts:799`
+- `src/services/bookMoveWhy.ts:804`
+- `src/services/bookMoveWhy.ts:1000`
 - `src/services/exchangeIdeas.test.ts:154`
 - `src/services/exchangeIdeas.test.ts:158`
 - `src/services/exchangeIdeas.test.ts:160`
@@ -122,9 +125,15 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/exchangeIdeas.test.ts:199`
 - `src/services/learnBoardTruth.realGame.test.ts:53`
 - `src/services/learnBoardTruth.realGame.test.ts:54`
+- `src/services/tryLines.ts:737`
+- `src/services/tryLines.ts:1405`
+- `src/services/tryLines.ts:1431`
+- `src/services/tryLines.ts:1654`
+- `src/services/tryLines.ts:1657`
+- `src/services/tryLines.ts:3436`
 
 ### `cPawnBlock` (function) — 5 call sites
-- `src/services/capabilityEvidence.ts:567`
+- `src/services/capabilityEvidence.ts:577`
 - `src/services/exchangeIdeas.test.ts:174`
 - `src/services/exchangeIdeas.test.ts:176`
 - `src/services/exchangeIdeas.test.ts:177`
@@ -134,7 +143,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `exchangeIdeas` (function) — 9 call sites
-- `src/services/boardComputers.ts:2122`
+- `src/services/boardComputers.ts:2603`
 - `src/services/exchangeIdeas.replied.test.ts:17`
 - `src/services/exchangeIdeas.replied.test.ts:21`
 - `src/services/exchangeIdeas.test.ts:169`

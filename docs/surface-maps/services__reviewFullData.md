@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1772 lines · 12 exports · 25 importers · 35 tests · 0 audits**
+**1807 lines · 12 exports · 26 importers · 36 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1470) — names `reviewFullData`
+- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1476) — names `reviewFullData`
 
 ## Who calls in
 
@@ -18,6 +18,7 @@
 - `src/services/danyaBench.measure.test.ts`
 - `src/services/hangingLine.test.ts`
 - `src/services/hangingVsUndefended.test.ts`
+- `src/services/mirror6siBuild13.test.ts`
 - `src/services/orderComputers.test.ts`
 - `src/services/prematureBreak.test.ts`
 - `src/services/reviewAllowedMate.test.ts`
@@ -41,7 +42,7 @@
 ## Exports and every call site
 
 ### `prematureBreakWhy` (function) — 7 call sites
-- `src/services/coachFeatureService.ts:1248`
+- `src/services/coachFeatureService.ts:1336`
 - `src/services/prematureBreak.test.ts:15`
 - `src/services/prematureBreak.test.ts:25`
 - `src/services/prematureBreak.test.ts:30`
@@ -55,16 +56,17 @@
 ### `NO_TEACHING_CONTEXT` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `computeMoveFacets` (function) — 62 call sites
+### `computeMoveFacets` (function) — 63 call sites
 - `src/services/batch2Wiring.test.ts:55`
 - `src/services/boardDelta.test.ts:15`
 - `src/services/boardDelta.test.ts:68`
-- `src/services/coachFeatureService.ts:2345`
-- `src/services/danyaBench.measure.test.ts:597`
+- `src/services/coachFeatureService.ts:2517`
+- `src/services/danyaBench.measure.test.ts:619`
 - `src/services/exchangeIdeas.test.ts:238`
 - `src/services/forkTrick.test.ts:62`
 - `src/services/hangingLine.test.ts:73`
 - `src/services/hangingVsUndefended.test.ts:13`
+- `src/services/mirror6siBuild13.test.ts:96`
 - `src/services/orderComputers.test.ts:326`
 - `src/services/pieceWish.test.ts:58`
 - `src/services/reviewAllowedMate.test.ts:17`
@@ -111,11 +113,11 @@
 - `src/services/reviewWalkCT.test.ts:74`
 - `src/services/reviewWalkCT.test.ts:91`
 - `src/services/sacNotHanging.test.ts:21`
-- `src/services/tacticGeometry.test.ts:272`
-- `src/services/tacticGeometry.test.ts:277`
+- `src/services/tacticGeometry.test.ts:273`
+- `src/services/tacticGeometry.test.ts:278`
 - `src/services/unifiedBetterMoveReason.test.ts:39`
-- `src/services/weighedMoves.test.ts:255`
-- `src/services/weighedMoves.test.ts:268`
+- `src/services/weighedMoves.test.ts:257`
+- `src/services/weighedMoves.test.ts:270`
 - `src/test/teach02Wired.test.ts:28`
 - `src/test/teach02Wired.test.ts:68`
 
@@ -131,12 +133,12 @@
 - `src/services/reviewVerdictSentence.test.ts:30`
 
 ### `positionalVerdictLine` (re-export) — 3 call sites
-- `src/services/boardComputers.ts:2133`
-- `src/services/coachFeatureService.ts:3085`
+- `src/services/boardComputers.ts:2563`
+- `src/services/coachFeatureService.ts:3287`
 - `src/services/reviewPositionalAssessment.ts:380`
 
 ### `correctionAgainstHeard` (re-export) — 6 call sites
-- `src/services/boardComputers.ts:2231`
+- `src/services/boardComputers.ts:2661`
 - `src/services/heardCorrection.ts:13`
 - `src/services/reviewHeardCorrection.test.ts:7`
 - `src/services/reviewHeardCorrection.test.ts:12`
@@ -144,13 +146,13 @@
 - `src/services/reviewHeardCorrection.test.ts:18`
 
 ### `seatMoveSubject` (re-export) — 4 call sites
-- `src/services/boardComputers.ts:2146`
+- `src/services/boardComputers.ts:2576`
 - `src/services/pvPlayback.ts:1038`
 - `src/services/reviewVerdictSentence.test.ts:15`
 - `src/test/captureSaidOnce.gate.test.ts:207`
 
 ### `describeMoveInfluence` (re-export) — 11 call sites
-- `src/services/boardComputers.ts:2215`
+- `src/services/boardComputers.ts:2645`
 - `src/services/moveInfluence.ts:23`
 - `src/services/reviewFullData.test.ts:679`
 - `src/services/reviewFullData.test.ts:684`
@@ -183,6 +185,7 @@
 - `src/services/gemCrushLines.computed.test.ts`
 - `src/services/hangingLine.test.ts`
 - `src/services/hangingVsUndefended.test.ts`
+- `src/services/mirror6siBuild13.test.ts`
 - `src/services/orderComputers.test.ts`
 - `src/services/pieceWish.test.ts`
 - `src/services/prematureBreak.test.ts`

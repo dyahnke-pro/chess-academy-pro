@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**323 lines · 7 exports · 7 importers · 5 tests · 0 audits**
+**326 lines · 7 exports · 7 importers · 5 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5500) — names `PlanSource`
+- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5539) — names `PlanSource`
 
 ## Who calls in
 
@@ -34,9 +34,11 @@
 ### `PlanOfOut` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `planOf` (function) — 13 call sites
-- `src/services/boardComputers.ts:3763`
+### `planOf` (function) — 15 call sites
+- `src/services/boardComputers.ts:4778`
 - `src/services/mistakeLesson.ts:1050`
+- `src/services/moveThoughtFacts.ts:1622`
+- `src/services/moveThoughtFacts.ts:1628`
 - `src/services/planOf.round3.test.ts:43`
 - `src/services/planOf.round3.test.ts:51`
 - `src/services/planOf.round3.test.ts:58`
@@ -53,7 +55,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `planKindAnswer` (function) — 4 call sites
-- `src/services/learnBoardTeaching.ts:593`
+- `src/services/learnBoardTeaching.ts:771`
 - `src/services/planAnswer.test.ts:31`
 - `src/services/planAnswer.test.ts:33`
 - `src/services/planAnswer.test.ts:35`

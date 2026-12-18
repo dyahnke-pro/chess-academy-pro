@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1112 lines · 6 exports · 29 importers · 20 tests · 0 audits**
+**1205 lines · 6 exports · 35 importers · 27 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **The standard post-deploy ritual** (CLAUDE.md:7054) — names `reviewMoveTeaching`
+- **The standard post-deploy ritual** (CLAUDE.md:7146) — names `reviewMoveTeaching`
 
 ## Who calls in
 
@@ -28,19 +28,25 @@
 - `src/services/projectedLineVoice.ts`
 - `src/services/reviewMoveBriefing.ts`
 - `src/services/reviewMoveTeaching.denied.test.ts`
+- `src/services/reviewMoveTeaching.kingChecks.test.ts`
+- `src/services/reviewMoveTeaching.lock.b1.test.ts`
 - `src/services/reviewMoveTeaching.oppositeWings.test.ts`
+- `src/services/reviewMoveTeaching.pawnFix.v4.test.ts`
 - `src/services/reviewMoveTeaching.pressureSeat.test.ts`
+- `src/services/reviewMoveTeaching.recaptureShift.v6b.test.ts`
 - `src/services/reviewMoveTeaching.test.ts`
 - `src/services/reviewMoveTeaching.unpin.test.ts`
 - `src/services/reviewNarrationDefects.test.ts`
 - `src/services/reviewOpeningTheory.ts`
 - `src/services/reviewWalkOct1.test.ts`
+- `src/services/squareRole.knightWants.v4.test.ts`
 - `src/services/squareRole.test.ts`
 - `src/services/tapeKc7Skewer.test.ts`
 - `src/services/teachMistakeWhy.test.ts`
 - `src/services/thoughtReads.ts`
 - `src/services/walkOct1Learn.test.ts`
 - `src/utils/hasRook.test.ts`
+- `src/utils/phraseMemory.test.ts`
 
 ## Exports and every call site
 
@@ -58,11 +64,11 @@
 - `src/services/teachMistakeWhy.test.ts:48`
 - `src/services/walkOct1Learn.test.ts:85`
 
-### `buildReviewMoveTeaching` (function) — 55 call sites
-- `src/services/coachFeatureService.ts:1330`
-- `src/services/coachFeatureService.ts:4416`
-- `src/services/danyaBench.measure.test.ts:501`
-- `src/services/discussionPractice.ts:183`
+### `buildReviewMoveTeaching` (function) — 62 call sites
+- `src/services/coachFeatureService.ts:1426`
+- `src/services/coachFeatureService.ts:4691`
+- `src/services/danyaBench.measure.test.ts:724`
+- `src/services/discussionPractice.ts:201`
 - `src/services/guardPressure.test.ts:20`
 - `src/services/guardPressure.test.ts:24`
 - `src/services/guardPressure.test.ts:28`
@@ -81,12 +87,16 @@
 - `src/services/lessonVoiceIdeas.test.ts:65`
 - `src/services/lessonVoiceIdeas.test.ts:72`
 - `src/services/projectedLineVoice.ts:144`
-- `src/services/reviewMoveBriefing.ts:592`
+- `src/services/reviewMoveBriefing.ts:611`
 - `src/services/reviewMoveTeaching.denied.test.ts:8`
 - `src/services/reviewMoveTeaching.denied.test.ts:14`
+- `src/services/reviewMoveTeaching.kingChecks.test.ts:7`
+- `src/services/reviewMoveTeaching.kingChecks.test.ts:12`
+- `src/services/reviewMoveTeaching.lock.b1.test.ts:8`
+- `src/services/reviewMoveTeaching.lock.b1.test.ts:11`
 - `src/services/reviewMoveTeaching.pressureSeat.test.ts:12`
 - `src/services/reviewMoveTeaching.pressureSeat.test.ts:19`
-- `src/services/reviewMoveTeaching.pressureSeat.test.ts:42`
+- `src/services/reviewMoveTeaching.pressureSeat.test.ts:43`
 - `src/services/reviewMoveTeaching.test.ts:12`
 - `src/services/reviewMoveTeaching.test.ts:14`
 - `src/services/reviewMoveTeaching.test.ts:26`
@@ -106,7 +116,7 @@
 - `src/services/reviewMoveTeaching.test.ts:280`
 - `src/services/reviewNarrationDefects.test.ts:16`
 - `src/services/reviewNarrationDefects.test.ts:20`
-- `src/services/reviewOpeningTheory.ts:660`
+- `src/services/reviewOpeningTheory.ts:667`
 - `src/services/reviewWalkOct1.test.ts:72`
 - `src/services/reviewWalkOct1.test.ts:79`
 - `src/services/reviewWalkOct1.test.ts:91`
@@ -114,9 +124,12 @@
 - `src/services/squareRole.test.ts:29`
 - `src/services/squareRole.test.ts:44`
 - `src/utils/hasRook.test.ts:22`
+- `src/utils/phraseMemory.test.ts:39`
+- `src/utils/phraseMemory.test.ts:43`
+- `src/utils/phraseMemory.test.ts:47`
 
-### `buildReviewMoveTeachingFact` (function) — 32 call sites
-- `src/services/boardComputers.ts:1752`
+### `buildReviewMoveTeachingFact` (function) — 42 call sites
+- `src/services/boardComputers.ts:2129`
 - `src/services/capSweep2.test.ts:20`
 - `src/services/countedWhenTradeEnds.test.ts:100`
 - `src/services/countedWhenTradeEnds.test.ts:115`
@@ -134,6 +147,12 @@
 - `src/services/reviewMoveTeaching.oppositeWings.test.ts:13`
 - `src/services/reviewMoveTeaching.oppositeWings.test.ts:18`
 - `src/services/reviewMoveTeaching.oppositeWings.test.ts:19`
+- `src/services/reviewMoveTeaching.pawnFix.v4.test.ts:10`
+- `src/services/reviewMoveTeaching.pawnFix.v4.test.ts:14`
+- `src/services/reviewMoveTeaching.recaptureShift.v6b.test.ts:7`
+- `src/services/reviewMoveTeaching.recaptureShift.v6b.test.ts:12`
+- `src/services/reviewMoveTeaching.recaptureShift.v6b.test.ts:19`
+- `src/services/reviewMoveTeaching.recaptureShift.v6b.test.ts:23`
 - `src/services/reviewMoveTeaching.test.ts:203`
 - `src/services/reviewMoveTeaching.test.ts:208`
 - `src/services/reviewMoveTeaching.test.ts:216`
@@ -146,11 +165,15 @@
 - `src/services/reviewMoveTeaching.test.ts:265`
 - `src/services/reviewMoveTeaching.test.ts:267`
 - `src/services/reviewMoveTeaching.test.ts:272`
+- `src/services/squareRole.knightWants.v4.test.ts:9`
+- `src/services/squareRole.knightWants.v4.test.ts:13`
 - `src/services/tapeKc7Skewer.test.ts:29`
-- `src/services/thoughtReads.ts:247`
+- `src/services/thoughtReads.ts:255`
+- `src/services/tryLines.b14.test.ts:179`
+- `src/services/tryLines.b14.test.ts:183`
 
 ### `nameEndgamePhase` (function) — 6 call sites
-- `src/services/boardComputers.ts:4756`
+- `src/services/boardComputers.ts:6163`
 - `src/services/reviewMoveTeaching.test.ts:140`
 - `src/services/reviewMoveTeaching.test.ts:142`
 - `src/services/reviewMoveTeaching.test.ts:147`
@@ -158,7 +181,7 @@
 - `src/services/reviewMoveTeaching.test.ts:156`
 
 ### `buildReviewConversionTeaching` (function) — 7 call sites
-- `src/services/coachFeatureService.ts:4318`
+- `src/services/coachFeatureService.ts:4593`
 - `src/services/reviewMoveTeaching.test.ts:121`
 - `src/services/reviewMoveTeaching.test.ts:124`
 - `src/services/reviewMoveTeaching.test.ts:130`
@@ -177,17 +200,24 @@
 - `src/services/lessonVoiceIdeas.test.ts`
 - `src/services/pinIsAPin.test.ts`
 - `src/services/reviewMoveTeaching.denied.test.ts`
+- `src/services/reviewMoveTeaching.kingChecks.test.ts`
+- `src/services/reviewMoveTeaching.lock.b1.test.ts`
 - `src/services/reviewMoveTeaching.oppositeWings.test.ts`
+- `src/services/reviewMoveTeaching.pawnFix.v4.test.ts`
 - `src/services/reviewMoveTeaching.pressureSeat.test.ts`
+- `src/services/reviewMoveTeaching.recaptureShift.v6b.test.ts`
 - `src/services/reviewMoveTeaching.test.ts`
 - `src/services/reviewMoveTeaching.unpin.test.ts`
 - `src/services/reviewNarrationDefects.test.ts`
 - `src/services/reviewWalkOct1.test.ts`
+- `src/services/squareRole.knightWants.v4.test.ts`
 - `src/services/squareRole.test.ts`
 - `src/services/tapeKc7Skewer.test.ts`
 - `src/services/teachMistakeWhy.test.ts`
+- `src/services/tryLines.b14.test.ts`
 - `src/services/walkOct1Learn.test.ts`
 - `src/utils/hasRook.test.ts`
+- `src/utils/phraseMemory.test.ts`
 
 ## Audits that reach it
 

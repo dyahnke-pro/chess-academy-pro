@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**264 lines · 5 exports · 6 importers · 1 tests · 0 audits**
+**266 lines · 5 exports · 6 importers · 1 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -28,7 +28,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/slipCause.ts:116`
 
 ### `boardReason` (function) — 10 call sites
-- `src/services/boardReadFacts.ts:429`
+- `src/services/boardReadFacts.ts:459`
 - `src/services/positionalReason.test.ts:15`
 - `src/services/positionalReason.test.ts:52`
 - `src/services/positionalReason.test.ts:56`
@@ -37,10 +37,10 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/positionalReason.test.ts:74`
 - `src/services/positionalReason.test.ts:75`
 - `src/services/slipCause.ts:144`
-- `src/services/weighedMoves.ts:770`
+- `src/services/weighedMoves.ts:816`
 
 ### `bestJobReason` (function) — 4 call sites
-- `src/services/mistakeLesson.ts:606`
+- `src/services/mistakeLesson.ts:766`
 - `src/services/positionalReason.test.ts:85`
 - `src/services/positionalReason.test.ts:87`
 - `src/services/slipCause.ts:144`
@@ -48,7 +48,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ### `positionalReason` (function) — 6 call sites
 - `src/services/inaccuracyCall.ts:1616`
 - `src/services/inaccuracyCall.ts:1632`
-- `src/services/mistakeLesson.ts:299`
+- `src/services/mistakeLesson.ts:302`
 - `src/services/positionalReason.test.ts:16`
 - `src/services/positionalReason.test.ts:20`
 - `src/services/positionalReason.test.ts:24`

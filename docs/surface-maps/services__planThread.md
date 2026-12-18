@@ -4,12 +4,12 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**417 lines · 14 exports · 9 importers · 7 tests · 1 audits**
+**422 lines · 14 exports · 9 importers · 7 tests · 1 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5995) — names `planThread`
-- **The standard post-deploy ritual** (CLAUDE.md:7087) — names `planThread`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6066) — names `planThread`
+- **The standard post-deploy ritual** (CLAUDE.md:7179) — names `planThread`
 
 ## Who calls in
 
@@ -26,11 +26,11 @@
 ## Exports and every call site
 
 ### `planChangeSentence` (function) — 2 call sites
-- `src/services/boardComputers.ts:3016`
-- `src/services/boardComputers.ts:3750`
+- `src/services/boardComputers.ts:3843`
+- `src/services/boardComputers.ts:4859`
 
 ### `structurePlanEvent` (function) — 7 call sites
-- `src/services/boardComputers.ts:3015`
+- `src/services/boardComputers.ts:3842`
 - `src/services/planThread.test.ts:190`
 - `src/services/planThread.test.ts:191`
 - `src/services/planThread.test.ts:192`
@@ -45,7 +45,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `adoptPlanTrial` (function) — 4 call sites
-- `src/components/Coach/CoachTeachPage.tsx:12396`
+- `src/components/Coach/CoachTeachPage.tsx:12695`
 - `src/services/gameStory.rewind.test.ts:27`
 - `src/services/planThread.test.ts:106`
 - `src/services/planThread.test.ts:113`
@@ -59,8 +59,8 @@
 ### `PLAN_THREAD_KINDS` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `planThreadTurn` (function) — 26 call sites
-- `src/services/boardComputers.ts:3278`
+### `planThreadTurn` (function) — 27 call sites
+- `src/services/boardComputers.ts:4264`
 - `src/services/gameStory.rewind.test.ts:25`
 - `src/services/planArcFade.test.ts:31`
 - `src/services/planChoice.test.ts:78`
@@ -86,6 +86,7 @@
 - `src/services/planThread.test.ts:177`
 - `src/services/planThread.test.ts:222`
 - `src/services/planThread.test.ts:225`
+- `src/services/planThread.test.ts:234`
 
 ### `ConclusionMemory` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -107,9 +108,9 @@
 - `src/services/pictureStory.test.ts:77`
 
 ### `tellPictureFacts` (function) — 12 call sites
-- `src/services/boardReadFacts.ts:359`
-- `src/services/coachFeatureService.ts:2803`
-- `src/services/learnSharedFacts.ts:113`
+- `src/services/boardReadFacts.ts:394`
+- `src/services/coachFeatureService.ts:2996`
+- `src/services/learnSharedFacts.ts:118`
 - `src/services/pictureStory.test.ts:22`
 - `src/services/pictureStory.test.ts:29`
 - `src/services/pictureStory.test.ts:35`

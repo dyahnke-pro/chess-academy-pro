@@ -4,20 +4,21 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**3256 lines · 18 exports · 114 importers · 114 tests · 30 audits**
+**3267 lines · 18 exports · 117 importers · 116 tests · 31 audits**
 
 ## Locked rules that govern this surface
 
-- **G1. 3-INSTRUMENT post-deploy audit after EVERY build — NON-NEGOTIABLE (David 2026-05-28, locked).** (CLAUDE.md:862) — names `CLOUD_VOICES`, `voiceService`
-- **G4. TTS = streaming canonical. Buffered MP3 is gone.** (CLAUDE.md:1327) — names `voiceService`
-- **G5. Verbosity setting is RESPECTED, not hinted at.** (CLAUDE.md:1724) — names `voiceService`
-- **G9.1 The PRO-REP DEEP BUILD DOCTRINE — locked (David 2026-05-28, emphatic).** (CLAUDE.md:2147) — names `sanitizeForTTS`
-- **Golden rules (the most important — read these every time)** (CLAUDE.md:2803) — names `voiceService`
-- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3931) — names `voiceService`
-- **🧒 Kids section — non-negotiables** (CLAUDE.md:4108) — names `voiceService`
-- **Strict Narration Timing (IMPORTANT)** (CLAUDE.md:4413) — names `voiceService`
-- **Shared types / services** (CLAUDE.md:6193) — names `voiceService`
-- **The standard post-deploy ritual** (CLAUDE.md:7074) — names `voiceService`
+- **🔒🔒 EVERY FACT KNOWS ITS BOARD, AND ONE RENDERER WRITES THE TEACHING SENTENCE (David 2026-11-20: "We give it a rule to speak teaching sentences" → "we also need to mark the current board somehow with an identifier" → "Or past?" → "Lock these last two in")** (CLAUDE.md:53) — names `voiceService`
+- **G1. 3-INSTRUMENT post-deploy audit after EVERY build — NON-NEGOTIABLE (David 2026-05-28, locked).** (CLAUDE.md:884) — names `CLOUD_VOICES`, `voiceService`
+- **G4. TTS = streaming canonical. Buffered MP3 is gone.** (CLAUDE.md:1349) — names `voiceService`
+- **G5. Verbosity setting is RESPECTED, not hinted at.** (CLAUDE.md:1755) — names `voiceService`
+- **G9.1 The PRO-REP DEEP BUILD DOCTRINE — locked (David 2026-05-28, emphatic).** (CLAUDE.md:2178) — names `sanitizeForTTS`
+- **Golden rules (the most important — read these every time)** (CLAUDE.md:2834) — names `voiceService`
+- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3962) — names `voiceService`
+- **🧒 Kids section — non-negotiables** (CLAUDE.md:4139) — names `voiceService`
+- **Strict Narration Timing (IMPORTANT)** (CLAUDE.md:4466) — names `voiceService`
+- **Shared types / services** (CLAUDE.md:6244) — names `voiceService`
+- **The standard post-deploy ritual** (CLAUDE.md:7166) — names `voiceService`
 
 ## Who calls in
 
@@ -55,6 +56,7 @@
 - `src/components/Kid/KidModePage.tsx`
 - `src/components/Kid/KidPiecePage.tsx`
 - `src/components/Kid/KidPiecePuzzlesPage.tsx`
+- `src/components/Kid/KidPuzzleBoard.tsx`
 - `src/components/Kid/KidPuzzlePage.tsx`
 - `src/components/Kid/KingEscapeGame.tsx`
 - `src/components/Kid/KingGamesPage.tsx`
@@ -120,12 +122,14 @@
 - `src/hooks/useStrictNarration.ts`
 - `src/hooks/useTeachWalkthrough.test.tsx`
 - `src/hooks/useTeachWalkthrough.ts`
+- `src/hooks/useTheoryView.ts`
 - `src/hooks/useWalkthroughRunner.test.tsx`
 - `src/hooks/useWalkthroughRunner.ts`
 - `src/services/coachAgentRunner.ts`
 - `src/services/sanitizeForTTS.test.ts`
 - `src/services/speakComputed.ts`
 - `src/services/streamingSpeaker.ts`
+- `src/services/theoryPlayback.ts`
 - `src/services/ttsProsody.test.ts`
 - `src/services/upNextHome.ts`
 - `src/services/voiceService.fallover.test.ts`
@@ -180,8 +184,8 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `getTtsUrl` (function) — 4 call sites
-- `src/components/Settings/VoiceSettingsPanel.tsx:120`
-- `src/components/Settings/VoiceSettingsPanel.tsx:303`
+- `src/components/Settings/VoiceSettingsPanel.tsx:121`
+- `src/components/Settings/VoiceSettingsPanel.tsx:304`
 - `src/services/ttsProsody.test.ts:53`
 - `src/services/ttsProsody.test.ts:54`
 
@@ -235,9 +239,9 @@
 - `src/utils/sanToSpeech.test.ts:22`
 
 ### `sanitizeForTTS` (function) — 68 call sites
-- `src/components/Openings/OpeningDetailPage.tsx:766`
-- `src/components/Settings/VoiceSettingsPanel.tsx:119`
-- `src/components/Settings/VoiceSettingsPanel.tsx:161`
+- `src/components/Openings/OpeningDetailPage.tsx:767`
+- `src/components/Settings/VoiceSettingsPanel.tsx:120`
+- `src/components/Settings/VoiceSettingsPanel.tsx:162`
 - `src/hooks/useProseReader.ts:66`
 - `src/services/sanitizeForTTS.test.ts:36`
 - `src/services/sanitizeForTTS.test.ts:44`
@@ -342,6 +346,7 @@
 - `src/components/Kid/KidLayout.test.tsx`
 - `src/components/Kid/KidModePage.test.tsx`
 - `src/components/Kid/KidPiecePage.test.tsx`
+- `src/components/Kid/KidPuzzleBoard.test.tsx`
 - `src/components/Kid/KidPuzzlePage.test.tsx`
 - `src/components/Kid/KingEscapeGame.test.tsx`
 - `src/components/Kid/KingMarchGame.test.tsx`
@@ -401,6 +406,7 @@
 - `src/hooks/useNarration.test.tsx`
 - `src/hooks/usePhaseNarration.door.test.ts`
 - `src/hooks/usePositionNarration.degrade.test.ts`
+- `src/hooks/usePositionNarration.staged.test.ts`
 - `src/hooks/usePositionNarration.test.ts`
 - `src/hooks/useReviewPlayback.test.ts`
 - `src/hooks/useStrictNarration.finished.test.ts`
@@ -460,6 +466,7 @@ appear here — check the post-deploy matrix in CLAUDE.md for those._
 - `scripts/audit-play-vienna-live.mjs`
 - `scripts/audit-pro-naroditsky-prod.mjs`
 - `scripts/audit-punish-gems-loop.mjs`
+- `scripts/audit-read-latency.mjs`
 - `scripts/audit-read-position-prod.mjs`
 - `scripts/audit-review-noise-walk.mjs`
 - `scripts/audit-review-overhaul-prod.mjs`

@@ -4,12 +4,12 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**905 lines · 12 exports · 26 importers · 10 tests · 13 audits**
+**914 lines · 12 exports · 27 importers · 11 tests · 13 audits**
 
 ## Locked rules that govern this surface
 
-- **The tools are COMPUTERS** (CLAUDE.md:402) — names `conceptEngine`
-- **The standard post-deploy ritual** (CLAUDE.md:7050) — names `conceptEngine`
+- **The tools are COMPUTERS** (CLAUDE.md:424) — names `conceptEngine`
+- **The standard post-deploy ritual** (CLAUDE.md:7142) — names `conceptEngine`
 
 ## Who calls in
 
@@ -28,6 +28,7 @@
 - `src/services/groundedAnswer.ts`
 - `src/services/groundedMoveWhy.ts`
 - `src/services/liveTacticsContext.ts`
+- `src/services/mateToGive.test.ts`
 - `src/services/missedTacticService.ts`
 - `src/services/mistakeNarration.ts`
 - `src/services/positionFacts.ts`
@@ -42,7 +43,7 @@
 
 ## Exports and every call site
 
-### `sideToMove` (function) — 62 call sites
+### `sideToMove` (function) — 86 call sites
 - `src/components/Coach/ExplainPositionSessionView.tsx:157`
 - `src/components/Coach/ExplainPositionSessionView.tsx:158`
 - `src/components/Coach/ExplainPositionSessionView.tsx:255`
@@ -51,56 +52,80 @@
 - `src/data/endgame-side-correctness.test.ts:51`
 - `src/data/grounding/groundingLib.ts:56`
 - `src/data/groundingMistakes.test.ts:38`
-- `src/services/boardComputers.ts:1587`
-- `src/services/boardComputers.ts:1873`
-- `src/services/boardComputers.ts:1888`
-- `src/services/boardComputers.ts:1903`
-- `src/services/boardComputers.ts:1917`
-- `src/services/boardComputers.ts:1931`
-- `src/services/boardComputers.ts:2093`
-- `src/services/boardComputers.ts:2150`
-- `src/services/boardComputers.ts:2296`
-- `src/services/boardComputers.ts:3219`
-- `src/services/boardComputers.ts:3742`
-- `src/services/boardComputers.ts:4097`
-- `src/services/boardComputers.ts:4125`
-- `src/services/boardComputers.ts:4806`
-- `src/services/boardComputers.ts:4826`
-- `src/services/boardComputers.ts:4955`
-- `src/services/boardComputers.ts:4981`
-- `src/services/boardComputers.ts:5006`
-- `src/services/boardComputers.ts:5058`
-- `src/services/boardComputers.ts:5075`
-- `src/services/boardComputers.ts:5443`
-- `src/services/boardComputers.ts:5559`
-- `src/services/boardComputers.ts:6175`
-- `src/services/boardComputers.ts:6200`
-- `src/services/boardComputers.ts:6229`
-- `src/services/boardComputers.ts:6251`
-- `src/services/boardComputers.ts:6339`
-- `src/services/boardComputers.ts:6369`
-- `src/services/boardComputers.ts:6407`
-- `src/services/boardComputers.ts:6510`
-- `src/services/boardComputers.ts:6960`
-- `src/services/boardComputers.ts:6978`
-- `src/services/boardComputers.ts:6994`
-- `src/services/boardComputers.ts:7012`
-- `src/services/boardComputers.ts:7289`
-- `src/services/boardComputers.ts:7311`
-- `src/services/boardComputers.ts:7335`
-- `src/services/boardComputers.ts:7355`
-- `src/services/boardComputers.ts:7859`
-- `src/services/boardComputers.ts:7878`
-- `src/services/boardComputers.ts:7899`
-- `src/services/boardComputers.ts:7923`
-- `src/services/boardComputers.ts:7947`
-- `src/services/boardComputers.ts:7970`
-- `src/services/boardComputers.ts:7992`
-- `src/services/boardComputers.ts:8021`
-- `src/services/boardComputers.ts:8046`
-- `src/services/boardComputers.ts:8087`
+- `src/services/boardComputers.ts:1964`
+- `src/services/boardComputers.ts:2360`
+- `src/services/boardComputers.ts:2375`
+- `src/services/boardComputers.ts:2390`
+- `src/services/boardComputers.ts:2404`
+- `src/services/boardComputers.ts:2418`
+- `src/services/boardComputers.ts:2469`
+- `src/services/boardComputers.ts:2590`
+- `src/services/boardComputers.ts:2647`
+- `src/services/boardComputers.ts:2793`
+- `src/services/boardComputers.ts:3299`
+- `src/services/boardComputers.ts:4205`
+- `src/services/boardComputers.ts:4851`
+- `src/services/boardComputers.ts:5466`
+- `src/services/boardComputers.ts:5494`
+- `src/services/boardComputers.ts:6097`
+- `src/services/boardComputers.ts:6208`
+- `src/services/boardComputers.ts:6228`
+- `src/services/boardComputers.ts:6293`
+- `src/services/boardComputers.ts:6358`
+- `src/services/boardComputers.ts:6384`
+- `src/services/boardComputers.ts:6404`
+- `src/services/boardComputers.ts:6411`
+- `src/services/boardComputers.ts:6463`
+- `src/services/boardComputers.ts:6480`
+- `src/services/boardComputers.ts:6848`
+- `src/services/boardComputers.ts:6964`
+- `src/services/boardComputers.ts:7600`
+- `src/services/boardComputers.ts:7625`
+- `src/services/boardComputers.ts:7654`
+- `src/services/boardComputers.ts:7687`
+- `src/services/boardComputers.ts:7938`
+- `src/services/boardComputers.ts:7951`
+- `src/services/boardComputers.ts:7981`
+- `src/services/boardComputers.ts:8054`
+- `src/services/boardComputers.ts:8083`
+- `src/services/boardComputers.ts:8101`
+- `src/services/boardComputers.ts:8158`
+- `src/services/boardComputers.ts:8275`
+- `src/services/boardComputers.ts:8293`
+- `src/services/boardComputers.ts:8425`
+- `src/services/boardComputers.ts:8449`
+- `src/services/boardComputers.ts:8617`
+- `src/services/boardComputers.ts:8654`
+- `src/services/boardComputers.ts:8690`
+- `src/services/boardComputers.ts:8721`
+- `src/services/boardComputers.ts:8738`
+- `src/services/boardComputers.ts:8756`
+- `src/services/boardComputers.ts:8807`
+- `src/services/boardComputers.ts:9475`
+- `src/services/boardComputers.ts:9493`
+- `src/services/boardComputers.ts:9509`
+- `src/services/boardComputers.ts:9527`
+- `src/services/boardComputers.ts:9840`
+- `src/services/boardComputers.ts:9862`
+- `src/services/boardComputers.ts:9886`
+- `src/services/boardComputers.ts:9931`
+- `src/services/boardComputers.ts:10146`
+- `src/services/boardComputers.ts:10393`
+- `src/services/boardComputers.ts:11003`
+- `src/services/boardComputers.ts:11063`
+- `src/services/boardComputers.ts:11082`
+- `src/services/boardComputers.ts:11103`
+- `src/services/boardComputers.ts:11127`
+- `src/services/boardComputers.ts:11151`
+- `src/services/boardComputers.ts:11174`
+- `src/services/boardComputers.ts:11196`
+- `src/services/boardComputers.ts:11225`
+- `src/services/boardComputers.ts:11250`
+- `src/services/boardComputers.ts:11291`
 - `src/services/conceptEngine.test.ts:19`
 - `src/services/conceptEngine.test.ts:20`
+- `src/services/evalWords.ts:898`
+- `src/services/evalWords.ts:905`
 - `src/services/groundedMoveWhy.ts:83`
 - `src/services/groundedMoveWhy.ts:109`
 - `src/services/material.ts:43`
@@ -112,13 +137,15 @@
 ### `ComputedConcept` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `renderTacticConcept` (function) — 6 call sites
+### `renderTacticConcept` (function) — 8 call sites
 - `src/services/conceptEngine.test.ts:40`
 - `src/services/conceptEngine.test.ts:52`
 - `src/services/conceptEngine.test.ts:71`
 - `src/services/conceptEngine.test.ts:73`
 - `src/services/conceptEngine.test.ts:82`
 - `src/services/learnWalkBlumenfeld.test.ts:141`
+- `src/services/mateToGive.test.ts:19`
+- `src/services/mateToGive.test.ts:29`
 
 ### `renderMatchupConcept` (function) — 5 call sites
 - `src/services/conceptEngine.test.ts:56`
@@ -148,7 +175,7 @@
 - `src/services/groundedAnswer.ts:7276`
 
 ### `conceptForBoard` (function) — 12 call sites
-- `src/services/boardComputers.ts:3183`
+- `src/services/boardComputers.ts:4094`
 - `src/services/claimKeyParity.test.ts:24`
 - `src/services/conceptEngine.test.ts:104`
 - `src/services/conceptEngine.test.ts:111`
@@ -186,16 +213,16 @@
 - `src/services/conceptVocabulary.test.ts:63`
 
 ### `definitionKey` (function) — 7 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8742`
-- `src/services/boardComputers.ts:2136`
+- `src/components/Coach/CoachTeachPage.tsx:8917`
+- `src/services/boardComputers.ts:2633`
 - `src/services/learnWalkBlumenfeld.test.ts:144`
-- `src/services/positionFacts.ts:1434`
-- `src/services/positionFacts.ts:1436`
-- `src/services/positionFacts.ts:1799`
-- `src/services/positionFacts.ts:1803`
+- `src/services/positionFacts.ts:1441`
+- `src/services/positionFacts.ts:1443`
+- `src/services/positionFacts.ts:1807`
+- `src/services/positionFacts.ts:1811`
 
 ### `tacticInvariant` (function) — 7 call sites
-- `src/services/boardComputers.ts:2134`
+- `src/services/boardComputers.ts:2631`
 - `src/services/dnaLineNarrator.ts:57`
 - `src/services/projectedLineVoice.ts:99`
 - `src/services/puzzleConceptExplanation.ts:132`
@@ -203,7 +230,7 @@
 - `src/services/tacticTypeUnification.test.ts:205`
 - `src/test/auditConceptGameplayCues.test.ts:24`
 
-### `materialBalance` (re-export) — 75 call sites
+### `materialBalance` (re-export) — 116 call sites
 - `scripts/pro-repertoire/mine-alapin-traps.mjs:41`
 - `scripts/pro-repertoire/mine-alapin-traps.mjs:90`
 - `scripts/pro-repertoire/mine-alapin-traps.mjs:94`
@@ -244,17 +271,41 @@
 - `scripts/pro-repertoire/mine-ruy-traps.mjs:90`
 - `scripts/pro-repertoire/mine-ruy-traps.mjs:94`
 - `scripts/pro-repertoire/mine-ruy-traps.mjs:103`
+- `src/services/attackReads.ts:168`
 - `src/services/captureRun.ts:85`
-- `src/services/compensation.ts:64`
+- `src/services/compensation.ts:86`
 - `src/services/conceptEngine.test.ts:24`
 - `src/services/conceptEngine.test.ts:26`
 - `src/services/conceptEngine.test.ts:28`
-- `src/services/deliberation.ts:987`
-- `src/services/deliberation.ts:993`
+- `src/services/deflection.ts:72`
+- `src/services/deflection.ts:102`
+- `src/services/deliberation.ts:1012`
+- `src/services/deliberation.ts:1018`
 - `src/services/endgameMoveReads.ts:94`
-- `src/services/exchangeLedger.ts:376`
+- `src/services/engineJudgements.ts:53`
+- `src/services/evalWords.test.ts:178`
+- `src/services/evalWords.test.ts:179`
+- `src/services/evalWords.ts:100`
+- `src/services/evalWords.ts:108`
+- `src/services/evalWords.ts:120`
+- `src/services/exchangeLedger.ts:426`
 - `src/services/gambitIdea.ts:94`
 - `src/services/gambitIdea.ts:120`
+- `src/services/gameBreakthrough.ts:44`
+- `src/services/gameBreakthrough.ts:48`
+- `src/services/habitMoments.ts:286`
+- `src/services/habitMoments.ts:412`
+- `src/services/habitMoments.ts:796`
+- `src/services/habitMoments.ts:811`
+- `src/services/habitMoments.ts:892`
+- `src/services/habitMoments.ts:982`
+- `src/services/habitMoments.ts:983`
+- `src/services/habitMoments.ts:1403`
+- `src/services/habitMoments.ts:1533`
+- `src/services/habitMoments.ts:1579`
+- `src/services/habitMoments.ts:2084`
+- `src/services/habitMoments.ts:2380`
+- `src/services/harmlessWeakPawns.ts:146`
 - `src/services/holdResource.ts:48`
 - `src/services/howItWins.ts:13`
 - `src/services/lineTrust.ts:78`
@@ -265,19 +316,36 @@
 - `src/services/materialClaimValidator.test.ts:25`
 - `src/services/materialClaimValidator.ts:36`
 - `src/services/materialClaimValidator.ts:74`
+- `src/services/mistakeLesson.ts:267`
+- `src/services/mistakeLesson.ts:342`
+- `src/services/mistakeLesson.ts:343`
+- `src/services/mistakeLesson.ts:697`
 - `src/services/narratedContinuation.test.ts:16`
 - `src/services/narratedContinuation.test.ts:18`
 - `src/services/narratedContinuation.test.ts:20`
-- `src/services/opponentMoveReads.ts:449`
+- `src/services/noSafeChecks.ts:91`
+- `src/services/opponentMoveReads.ts:456`
+- `src/services/opponentMoveReads.ts:459`
 - `src/services/pawnMajority.ts:131`
 - `src/services/pieceValues.ts:46`
-- `src/services/positionReadingService.ts:2167`
+- `src/services/planIdeas.ts:1439`
+- `src/services/planIdeas.ts:1459`
+- `src/services/planIdeas.ts:2162`
+- `src/services/positionReadingService.ts:2421`
 - `src/services/practicalChance.ts:102`
 - `src/services/practicalChance.ts:112`
 - `src/services/practicalChance.ts:200`
 - `src/services/practicalReads.ts:32`
 - `src/services/sideMaterial.test.ts:12`
+- `src/services/situationLesson.ts:358`
+- `src/services/situationLesson.ts:875`
+- `src/services/situationLesson.ts:1372`
+- `src/services/situationLesson.ts:2082`
+- `src/services/situationLesson.ts:2707`
+- `src/services/structuralCause.ts:113`
+- `src/services/structuralCause.ts:376`
 - `src/services/tradeWords.ts:36`
+- `src/services/whyNotMove.ts:1002`
 - `src/test/onePieceValueTable.test.ts:46`
 
 ## Tests
@@ -290,6 +358,7 @@
 - `src/services/endgameDrillService.test.ts`
 - `src/services/endgameTechnique.test.ts`
 - `src/services/learnWalkBlumenfeld.test.ts`
+- `src/services/mateToGive.test.ts`
 - `src/services/tacticTypeUnification.test.ts`
 - `src/test/auditConceptGameplayCues.test.ts`
 
