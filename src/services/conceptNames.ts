@@ -24,7 +24,8 @@ export type MaterialPiece = 'pawn' | 'knight' | 'bishop' | 'rook' | 'queen';
 export type MaterialConceptId = `hanging-${MaterialPiece}` | `free-${MaterialPiece}` | `winning-${MaterialPiece}`;
 /** The board ideas a line difference shows that no motif or fundamental names. */
 export type BoardConceptId = 'losing-exchange' | 'bishop-pair' | 'king-safety' | 'their-threat' | 'counting' | 'stalemate' | 'passed-pawn' | 'tempo'
-  | 'pawn-break' | 'piece-activity' | 'development' | 'king-shield' | 'king-in-centre' | 'open-file' | 'active-king' | 'space' | 'back-rank' | 'cut-off' | 'weak-pawn' | 'infiltration' | 'counter-threat' | 'colour-complex' | MaterialConceptId;
+  | 'pawn-break' | 'piece-activity' | 'development' | 'king-shield' | 'king-in-centre' | 'open-file' | 'active-king' | 'space' | 'back-rank' | 'cut-off' | 'weak-pawn' | 'infiltration' | 'counter-threat' | 'colour-complex'
+  | 'prophylaxis' | 'blockade' | 'key-defender' | 'outpost' | 'minor-matchup' | 'simplify' | 'piece-route' | 'loose-piece' | 'pawn-majority' | 'trapped-piece' | 'bad-bishop' | MaterialConceptId;
 
 export type ConceptId = `motif:${MotifId}` | `fundamental:${FundamentalId}` | `board:${BoardConceptId}`;
 
@@ -63,6 +64,17 @@ const BOARD_CONCEPT_NAME: Readonly<Record<BoardConceptId, string>> = {
   infiltration: 'getting into their camp',
   'counter-threat': 'the counter-threat',
   'colour-complex': 'the weak colour complex',
+  prophylaxis: 'prophylaxis',
+  blockade: 'the blockade',
+  'key-defender': 'trading off the key defender',
+  outpost: 'the outpost',
+  'minor-matchup': 'the minor-piece matchup',
+  simplify: 'trading down when ahead',
+  'piece-route': 'rerouting a piece',
+  'loose-piece': 'the loose piece',
+  'pawn-majority': 'the pawn majority',
+  'trapped-piece': 'the trapped piece',
+  'bad-bishop': 'the bad bishop',
 };
 
 /** THE ONE NAME OF A CONCEPT. Never rotated. */
