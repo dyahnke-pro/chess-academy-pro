@@ -289,7 +289,10 @@ function differences(fen: string, worse: readonly string[], better: readonly str
   // THE BOARD CAUSES (`whyCauses`): what the better move does on its own
   // board that the worse one does not — the positional computers, each read
   // contrastively. Proven by the better move itself.
-  for (const bc of boardCauses(fen, better, worse)) {
+  // Only where both lines were read to a settled board: a line that ends
+  // mid-exchange may hide the material that is the real reason (real games,
+  // step 1: "f4 left your king less sheltered" on a line that promotes).
+  if (settled) for (const bc of boardCauses(fen, better, worse)) {
     out.push({ cause: { kind: 'computed', direction: 'gain', piece: null, by: null, square: bc.square, stakesCp: bc.stakesCp, pair: null, capture: false, tradedOnBetter: false, words: null, board: { reader: bc.reader, job: bc.job, failsPast: bc.failsPast, failsWould: bc.failsWould, mechanism: bc.mechanism } }, line: better, lineFen: fen, ply: 0, concept: bc.concept });
   }
   return out.sort((x, y) => y.cause.stakesCp - x.cause.stakesCp);

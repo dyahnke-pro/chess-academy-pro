@@ -1,0 +1,77 @@
+// REAL-GAME WHY MOMENTS (step 1 of the why wiring): reads David's own games
+// (data/sources/knight_mare_01-chesscom, gitignored) with one small Stockfish
+// process, and writes the student's decision and correction moments with
+// their engine lines. Output: audit-reports/why-real.reads.json (gitignored).
+// usage: node scripts/why-real/real-reads.mjs <games-dir> <maxMoments> [depth]
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { Chess } from 'chess.js';
+
+const [dir, maxArg, depthArg] = process.argv.slice(2);
+const MAX = Number(maxArg ?? 160); const DEPTH = Number(depthArg ?? 12);
+const ME = 'knight_mare_01';
+const sf = spawn('/usr/games/stockfish');
+let buf = ''; let waiter = null;
+sf.stdout.on('data', (d) => { buf += d; if (waiter) waiter(); });
+const send = (s) => sf.stdin.write(s + '\n');
+async function until(re) { for (;;) { const m = buf.match(re); if (m) { const out = buf; buf = ''; return out; } await new Promise((r) => { waiter = r; }); waiter = null; } }
+send('uci'); await until(/uciok/); send('setoption name Threads value 1'); send('setoption name Hash value 32'); send('isready'); await until(/readyok/);
+
+function parse(out, mp) {
+  const lines = new Map();
+  for (const l of out.split('\n')) {
+    if (!l.startsWith('info') || !l.includes(' pv ')) continue;
+    const d = Number(l.match(/ depth (\d+)/)?.[1]); const k = Number(l.match(/ multipv (\d+)/)?.[1] ?? 1);
+    const cp = l.match(/score cp (-?\d+)/); const mt = l.match(/score mate (-?\d+)/);
+    const pv = l.split(' pv ')[1].trim().split(/\s+/);
+    lines.set(k, { d, cp: cp ? Number(cp[1]) : null, mate: mt ? Number(mt[1]) : null, pv });
+  }
+  return [...lines.entries()].sort((a, b) => a[0] - b[0]).slice(0, mp).map(([, v]) => v);
+}
+// Stockfish scores are side-to-move; turn into White's view.
+const white = (fen, l) => { const s = fen.split(' ')[1] === 'w' ? 1 : -1; return { evaluation: l.cp === null ? (Math.sign(l.mate) * 2000) * s : l.cp * s, mate: l.mate === null ? null : l.mate * s, moves: l.pv.slice(0, 10) }; };
+async function search(fen, mp, only) {
+  send(`setoption name MultiPV value ${mp}`); send(`position fen ${fen}`);
+  send(`go depth ${DEPTH}${only ? ` searchmoves ${only}` : ''}`);
+  const out = await until(/bestmove/); return parse(out, mp).map((l) => white(fen, l));
+}
+
+const moments = []; let games = 0;
+const files = readdirSync(dir).filter((f) => f.endsWith('.jsonl')).sort().reverse();
+outer: for (const f of files) {
+  for (const row of readFileSync(`${dir}/${f}`, 'utf8').split('\n').filter(Boolean)) {
+    const g = JSON.parse(row); if (!g.pgn || g.rules && g.rules !== 'chess') continue;
+    const c = new Chess(); try { c.loadPgn(g.pgn); } catch { continue; }
+    const hist = c.history({ verbose: true });
+    const seat = (g.pgn.match(/\[White "([^"]+)"/)?.[1] ?? '').toLowerCase() === ME ? 'w' : 'b';
+    const elo = Number(g.pgn.match(seat === 'w' ? /\[WhiteElo "(\d+)"/ : /\[BlackElo "(\d+)"/)?.[1] ?? 1200);
+    games += 1; let taken = 0;
+    for (let i = 0; i < hist.length; i += 1) {
+      const m = hist[i]; if (m.color !== seat || i < 6) continue;
+      const fen = m.before;
+      const top = await search(fen, 4);
+      if (top.length === 0) continue;
+      const sign = seat === 'w' ? 1 : -1;
+      const uci = m.from + m.to + (m.promotion ?? '');
+      const best = top[0]; const bestCp = best.evaluation * sign;
+      if (Math.abs(bestCp) > 600) continue; // decided: no lesson
+      let own = top.find((l) => l.moves[0] === uci);
+      if (!own) own = (await search(fen, 1, uci))[0];
+      if (!own) continue;
+      const cost = bestCp - own.evaluation * sign;
+      const gap = top[1] ? bestCp - top[1].evaluation * sign : 0;
+      let kind = null;
+      if (best.moves[0] === uci && gap >= 60) kind = 'decision';
+      else if (best.moves[0] !== uci && cost >= 50) kind = 'correction';
+      if (!kind) continue;
+      moments.push({ game: g.url, ply: i, seat, elo, fen, played: m.san, playedUci: uci, cost, gap, kind, lines: top, own });
+      taken += 1;
+      if (moments.length >= MAX) break outer;
+    }
+    process.stderr.write(`game ${games} moments ${moments.length}\n`);
+    writeFileSync('audit-reports/why-real.reads.json', JSON.stringify({ depth: DEPTH, games, moments }, null, 1));
+  }
+}
+writeFileSync('audit-reports/why-real.reads.json', JSON.stringify({ depth: DEPTH, games, moments }, null, 1));
+send('quit');
+console.log(`games ${games} moments ${moments.length} (${moments.filter((m) => m.kind === 'decision').length} decisions)`);

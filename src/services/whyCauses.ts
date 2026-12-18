@@ -187,6 +187,13 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     if (!s) return null;
     const after = tryMove(c.other.board.fen(), s.brk);
     if (!after || legalSeeGainFor(after.fen(), s.brk.to, c.mover) >= 1) return null;
+    // When the good move lands on the break's own square (…c5 against c4-c5),
+    // the break is named by its pawn, never by the square: Learn never says
+    // the better move's landing square (real games, step 1).
+    if (s.brk.to === c.good.move.to) {
+      const pawn = `${s.brk.from[0]}-pawn`;
+      return { square: null, job: `gets there before their ${pawn} can`, failsPast: `let their ${pawn} come forward`, failsWould: `let their ${pawn} come forward`, mechanism: true };
+    }
     const brk = dots(c, s.brk.san);
     const job = s.how === 'illegal' ? `blocks their ${brk} break` : `makes their ${brk} break lose the pawn`;
     return { square: s.brk.to, job, failsPast: `let them play ${brk}`, failsWould: `let them play ${brk}`, mechanism: true };
@@ -199,7 +206,10 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     const o = pressureOf(c.fen, c.other.san, c.otherLine.slice(1));
     if (o && o.target === p.target) return null;
     const why = p.why === 'isolated' ? 'isolated ' : p.why === 'backward' ? 'backward ' : '';
-    return { square: p.target, job: `brings your ${NAME[p.moved.piece]} onto the file of their ${why}pawn on ${p.target}`, failsPast: `left their ${why}pawn on ${p.target} alone`, failsWould: `leave their ${why}pawn on ${p.target} alone`, mechanism: true };
+    // "onto the file" only when the piece lands on the pawn's file; on a rank
+    // or a diagonal it is brought to bear (the real board, step 1).
+    const how = p.moved.to[0] === p.target[0] ? 'onto the file of' : 'to bear on';
+    return { square: p.target, job: `brings your ${NAME[p.moved.piece]} ${how} their ${why}pawn on ${p.target}`, failsPast: `left their ${why}pawn on ${p.target} alone`, failsWould: `leave their ${why}pawn on ${p.target} alone`, mechanism: true };
   },
   // YOUR PIECE'S ROOM (`positionalReason.biggestShift` + `activity`, the bars
   // the positional reader uses): one of your pieces has much less room after
@@ -216,13 +226,24 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     const theirs = biggestShift(c.fen, c.good.san, c.good.board, c.other.san, c.other.board, c.them);
     if (!theirs || theirs.gap < 3 || activity(c.other.board, c.them) - activity(c.good.board, c.them) < 4) return null;
     const pn = NAME[theirs.type] ?? 'piece';
-    return { square: theirs.at, job: `keeps their ${pn} on ${theirs.at} boxed in`, failsPast: `freed their ${pn} on ${theirs.at}`, failsWould: `free their ${pn} on ${theirs.at}`, mechanism: false };
+    // "Freed" only when their side got more room than on the board before;
+    // otherwise the good move is the one that boxes it (Ne6 against the
+    // bishop on d7), and the other move just left it as it was.
+    const freed = activity(c.other.board, c.them) > activity(new Chess(c.fen), c.them);
+    return freed
+      ? { square: theirs.at, job: `keeps their ${pn} on ${theirs.at} boxed in`, failsPast: `freed their ${pn} on ${theirs.at}`, failsWould: `free their ${pn} on ${theirs.at}`, mechanism: false }
+      : { square: theirs.at, job: `boxes in their ${pn} on ${theirs.at}`, failsPast: `left their ${pn} on ${theirs.at} free`, failsWould: `leave their ${pn} on ${theirs.at} free`, mechanism: false };
   },
   // SPACE (`computeTerritory`), past the positional reader's bar of two.
   space: (c) => {
     const sp = (b: Chess): number => { const t = computeTerritory(b.fen()); return c.mover === 'w' ? t.white - t.black : t.black - t.white; };
     if (sp(c.good.board) - sp(c.other.board) < 2) return null;
-    return { square: null, job: 'keeps your space in the centre', failsPast: 'gave up space in the centre', failsWould: 'give up space in the centre', mechanism: false };
+    // "Gave up" only when the other move lost space against the board before
+    // it; otherwise it simply took none (b6 where …c5 was there to play).
+    const lost = sp(c.other.board) < sp(new Chess(c.fen));
+    return lost
+      ? { square: null, job: 'keeps your space in the centre', failsPast: 'gave up space in the centre', failsWould: 'give up space in the centre', mechanism: false }
+      : { square: null, job: 'takes space in the centre', failsPast: 'took no space in the centre', failsWould: 'take no space in the centre', mechanism: false };
   },
   // THE COUNTER-THREAT (`counterThreat`): your attacked piece stays, and the
   // good move hits a bigger piece of theirs; the other move makes no such hit.
@@ -230,7 +251,7 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     const t = counterThreat(c.fen, c.good.san);
     if (!t) return null;
     if (counterThreat(c.fen, c.other.san)) return null;
-    return { square: t.hit.square, job: `hits their ${t.hit.piece} on ${t.hit.square} instead`, failsPast: 'answered their threat with no threat of your own', failsWould: 'answer their threat with no threat of your own', mechanism: true };
+    return { square: t.hit.square, job: `hits their ${NAME[t.hit.piece] ?? t.hit.piece} on ${t.hit.square} instead`, failsPast: 'answered their threat with no threat of your own', failsWould: 'answer their threat with no threat of your own', mechanism: true };
   },
   // THE BACK RANK (`backRankWeakness`): after the other move, a check on your
   // back rank is held by one overworked guard; after the good move it is not.
@@ -254,6 +275,48 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
   },
 };
 
+/** The readers whose fact is itself a threat: said beside a forcing move. */
+const THREAT_READERS: ReadonlySet<WhyCauseReader> = new Set(['counter-threat', 'back-rank', 'into-camp', 'pressure']);
+const VAL: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+/** IS THE GOOD MOVE FORCING? The student is in check; or it gives check; or
+ *  it takes a piece (not a pawn: a pawn trade is structure) the other move
+ *  does not take on the same square; or it newly hits a piece of theirs worth
+ *  more than the hitter, or a piece (not a pawn) nothing of theirs guards. */
+export function goodIsForcing(fen: string, good: Side, other: Side, mover: Color): boolean {
+  const before = new Chess(fen);
+  if (before.inCheck() || good.board.inCheck()) return true;
+  if (good.move.captured && good.move.captured !== 'p' && !(other.move.captured && other.move.to === good.move.to)) return true;
+  const them: Color = mover === 'w' ? 'b' : 'w';
+  const hitter = VAL[good.move.piece];
+  for (const row of good.board.board()) for (const p of row) {
+    if (!p || p.color !== them || p.type === 'k') continue;
+    if (!good.board.attackers(p.square, mover).includes(good.move.to as Square)) continue;
+    if (before.attackers(p.square, mover).length > 0 && VAL[p.type] <= hitter) continue;
+    if (VAL[p.type] > hitter || (p.type !== 'p' && good.board.attackers(p.square, them).length === 0)) return true;
+  }
+  return false;
+}
+
+/** The move at `ply` of a line, when it is forcing: a check, or a capture of
+ *  a piece (not a pawn) that is not a recapture on the square just moved to. */
+export function forcingContinuation(fen: string, line: readonly string[], ply: number): 'check' | 'capture' | null {
+  if (line.length <= ply) return null;
+  const c = new Chess(fen);
+  let prev: Move | null = null;
+  for (let k = 0; k <= ply; k += 1) {
+    let m: Move | null = null;
+    try { m = c.move({ from: line[k].slice(0, 2), to: line[k].slice(2, 4), promotion: line[k][4] }); } catch { return null; }
+    if (!m) return null;
+    if (k === ply) {
+      if (c.inCheck()) return 'check';
+      if (m.captured && m.captured !== 'p' && !(prev && prev.to === m.to)) return 'capture';
+      return null;
+    }
+    prev = m;
+  }
+  return null;
+}
+
 /** EVERY BOARD CAUSE between the good move's line and the other's, highest
  *  stakes first. Empty when the moves are the same or illegal. */
 export function boardCauses(fen: string, goodLine: readonly string[], otherLine: readonly string[]): BoardCause[] {
@@ -263,8 +326,22 @@ export function boardCauses(fen: string, goodLine: readonly string[], otherLine:
   const good = side(fen, goodLine[0]); const other = side(fen, otherLine[0]);
   if (!good || !other) return [];
   const c: Ctx = { fen, mover, them: mover === 'w' ? 'b' : 'w', phase: phaseOfFen(fen) ?? 'middlegame', good, other, goodLine, otherLine };
+  // A FORCING good move — or the student in check — has a forcing reason (the
+  // check, the capture, the piece it hits), and a board cause beside it is a
+  // side effect, never its why (real games, step 1: "Bxh7+ keeps the pawns in
+  // front of your king", "f4 keeps your space" when f4 hits the queen). Only
+  // the readers whose fact IS a threat stay.
+  const forcing = goodIsForcing(fen, good, other, mover);
+  // A FORCING CONTINUATION in either line — their reply to the other move
+  // checks or takes a piece, or the good move's follow-up does — is the
+  // tactical reason the engine shows; a board cause is then a side effect
+  // ("Bd3 left your queen shut in" where …Qg5+ is the point). A check against
+  // the king is still the king shelter's own story.
+  const tactic = forcingContinuation(fen, otherLine, 1) ?? forcingContinuation(fen, goodLine, 2);
   const out: BoardCause[] = [];
   for (const reader of Object.keys(READERS) as WhyCauseReader[]) {
+    if (forcing && !THREAT_READERS.has(reader)) continue;
+    if (tactic && !THREAT_READERS.has(reader) && !(tactic === 'check' && reader === 'king-shelter')) continue;
     let r: ReturnType<Reader> = null;
     try { r = READERS[reader](c); } catch { r = null; }
     if (r) out.push({ reader, stakesCp: READER_STAKES[reader], ...r, concept: r.concept ?? READER_CONCEPT[reader] });
@@ -276,7 +353,7 @@ export function boardCauses(fen: string, goodLine: readonly string[], otherLine:
  *  break"): Review and the decision's past forms say the same job. */
 const PAST: Readonly<Record<string, string>> = {
   develops: 'developed', covers: 'covered', gives: 'gave', cuts: 'cut', shoulders: 'shouldered', blocks: 'blocked', hits: 'hit', keeps: 'kept', gets: 'got', stops: 'stopped', puts: 'put', doubles: 'doubled',
-  brings: 'brought', makes: 'made', piles: 'piled', answers: 'answered',
+  brings: 'brought', makes: 'made', piles: 'piled', answers: 'answered', takes: 'took', boxes: 'boxed',
 };
 export function pastOf(job: string): string {
   return job.replace(/^(\w+)/, (w) => PAST[w] ?? w);
