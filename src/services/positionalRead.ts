@@ -636,10 +636,10 @@ function observationsFor(
   // of it, so no piece naturally covers those squares.
   for (const cc of findColorComplexWeakness(fen)) {
     if (cc.side !== color) continue;
-    // Every hole is lit; two are named, more are counted (G4.5: no cap on
-    // what the board shows; David 2026-11-05: no list of squares read out).
+    // Every hole is lit; two are named, more are 'several' — never a list
+    // read out (David 2026-11-05) and never a count (no counts are spoken).
     const many = cc.squares.length > 2;
-    const sqs = many ? `${countWord(cc.squares.length)} of them` : cc.squares.join(' and ');
+    const sqs = many ? 'several of them' : cc.squares.join(' and ');
     out.push({
       key: `${side}-complex-${cc.complex}`, side, kind: 'complex', rank: rank('complex'),
       // A minor on a hole of this side's camp is ONE idea with the plan's

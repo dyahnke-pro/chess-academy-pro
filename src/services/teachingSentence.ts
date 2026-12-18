@@ -6039,7 +6039,7 @@ export function renderUncontestedBishop(v: { mine: boolean; bishop: string; colo
   const other = v.mine ? 'they have' : 'you have';
   return rotateStem([
     `${own} bishop on ${v.bishop} is uncontested: ${other} no ${v.colour}-squared bishop to trade it off, and it sweeps long, open diagonals.`,
-    `${own} bishop on ${v.bishop} has no rival — ${other} no ${v.colour}-squared bishop — and from there it reaches ${countWord(v.reach)} squares.`,
+    `${own} bishop on ${v.bishop} has no rival — ${other} no ${v.colour}-squared bishop — and from there it sweeps long, open diagonals.`,
   ], stemKeyOf(`${v.bishop}|${v.reach}`));
 }
 

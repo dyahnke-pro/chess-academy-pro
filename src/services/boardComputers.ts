@@ -7204,7 +7204,7 @@ export const BOARD_COMPUTERS = {
       const out: CoachFact[] = [];
       const theirs = all.find((cc) => cc.side === enemy);
       if (theirs) {
-        const sqs = listAnd([...theirs.squares]);
+        const sqs = theirs.squares.length <= 2 ? listAnd([...theirs.squares]) : 'several squares';
         const text = `Their ${theirs.complex} squares are weak: ${sqs} ${theirs.squares.length === 1 ? 'is a hole' : 'are holes'} no bishop of theirs covers. ${theirs.by === 'knight' ? 'A knight belongs on one' : 'Your bishop can work on them'}.`;
         out.push(fact({ key: `complex:${enemy}:${theirs.complex}`, claims: [`complex:${enemy}:${theirs.complex}`], text, proof: squaresProof(text, theirs.squares) ?? NO_PROOF.description, squares: [...theirs.squares], stakes: null,
           seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
@@ -7212,8 +7212,8 @@ export const BOARD_COMPUTERS = {
       const mine = all.find((cc) => cc.side === student);
       if (mine) {
         const text = mine.squares.length <= 2
-          ? `Your ${mine.complex} squares are weak: with no bishop of that colour, no pawn or bishop of yours can cover ${listAnd([...mine.squares])}.`
-          : `Your ${mine.complex} squares are weak: with no bishop of that colour, ${countWord(mine.squares.length)} of them have no pawn or bishop of yours to cover them.`;
+          ? `Your ${mine.complex} squares are weak: with no bishop of that colour, several of them have no pawn or bishop of yours to cover them.`
+          : `Your ${mine.complex} squares are weak: with no bishop of that colour, several of them have no pawn or bishop of yours to cover them.`;
         out.push(fact({ key: `complex:${student}:${mine.complex}`, claims: [`complex:${student}:${mine.complex}`], text, proof: squaresProof(text, mine.squares) ?? NO_PROOF.description, squares: [...mine.squares], stakes: null,
           seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
