@@ -191,9 +191,9 @@
 - `src/services/attackReads.measure.test.ts:38`
 - `src/services/attackReads.ts:100`
 - `src/services/blockade.ts:69`
-- `src/services/boardIdeaLessons.ts:133`
-- `src/services/boardTeachConcepts.ts:57`
-- `src/services/boardTeachConcepts.ts:89`
+- `src/services/boardIdeaLessons.ts:135`
+- `src/services/boardTeachConcepts.ts:58`
+- `src/services/boardTeachConcepts.ts:90`
 - `src/services/boxedPiece.ts:18`
 - `src/services/breakReady.ts:29`
 - `src/services/breakTiming.ts:72`
@@ -227,13 +227,13 @@
 - `src/services/kingWalk.ts:229`
 - `src/services/mateThreatLever.ts:44`
 - `src/services/moveInsight.ts:848`
-- `src/services/moveOrder.ts:93`
-- `src/services/moveOrder.ts:127`
-- `src/services/moveOrder.ts:190`
-- `src/services/moveOrder.ts:271`
-- `src/services/moveOrder.ts:296`
-- `src/services/moveOrder.ts:393`
-- `src/services/moveOrder.ts:431`
+- `src/services/moveOrder.ts:86`
+- `src/services/moveOrder.ts:120`
+- `src/services/moveOrder.ts:183`
+- `src/services/moveOrder.ts:263`
+- `src/services/moveOrder.ts:288`
+- `src/services/moveOrder.ts:385`
+- `src/services/moveOrder.ts:423`
 - `src/services/moveStops.ts:46`
 - `src/services/moveStops.ts:221`
 - `src/services/moveStops.ts:275`
@@ -245,21 +245,21 @@
 - `src/services/moveStops.ts:373`
 - `src/services/moveStops.ts:394`
 - `src/services/moveStops.ts:395`
-- `src/services/moveStops.ts:481`
-- `src/services/moveStops.ts:520`
-- `src/services/moveStops.ts:558`
+- `src/services/moveStops.ts:480`
+- `src/services/moveStops.ts:519`
+- `src/services/moveStops.ts:557`
 - `src/services/openingGenerator.ts:3645`
 - `src/services/oppositionRead.ts:96`
 - `src/services/outOfReach.ts:54`
 - `src/services/ownThreat.ts:84`
 - `src/services/ownThreat.ts:93`
-- `src/services/pictureLedger.ts:303`
-- `src/services/pictureLedger.ts:806`
-- `src/services/pictureLedger.ts:841`
-- `src/services/pictureLedger.ts:1176`
-- `src/services/pictureLedger.ts:1215`
-- `src/services/pictureLedger.ts:1225`
-- `src/services/pictureLedger.ts:1231`
+- `src/services/pictureLedger.ts:304`
+- `src/services/pictureLedger.ts:807`
+- `src/services/pictureLedger.ts:842`
+- `src/services/pictureLedger.ts:1177`
+- `src/services/pictureLedger.ts:1216`
+- `src/services/pictureLedger.ts:1226`
+- `src/services/pictureLedger.ts:1232`
 - `src/services/playCommentary.ts:117`
 - `src/services/poisonedPiece.ts:90`
 - `src/services/positionCharacter.ts:230`
@@ -276,28 +276,28 @@
 - `src/services/replyJob.ts:148`
 - `src/services/replyJob.ts:216`
 - `src/services/seventhRankMate.ts:36`
-- `src/services/situationLesson.ts:407`
-- `src/services/situationLesson.ts:525`
-- `src/services/situationLesson.ts:557`
-- `src/services/situationLesson.ts:588`
-- `src/services/situationLesson.ts:631`
-- `src/services/situationLesson.ts:731`
-- `src/services/situationLesson.ts:734`
-- `src/services/situationLesson.ts:940`
-- `src/services/situationLesson.ts:951`
-- `src/services/situationLesson.ts:1140`
-- `src/services/situationLesson.ts:1177`
-- `src/services/situationLesson.ts:1208`
-- `src/services/situationLesson.ts:1307`
-- `src/services/situationLesson.ts:1405`
-- `src/services/situationLesson.ts:1522`
-- `src/services/situationLesson.ts:1599`
-- `src/services/situationLesson.ts:1948`
-- `src/services/situationLesson.ts:1984`
-- `src/services/situationLesson.ts:2013`
-- `src/services/situationLesson.ts:2160`
-- `src/services/situationLesson.ts:2389`
-- `src/services/situationLesson.ts:2582`
+- `src/services/situationLesson.ts:408`
+- `src/services/situationLesson.ts:526`
+- `src/services/situationLesson.ts:558`
+- `src/services/situationLesson.ts:589`
+- `src/services/situationLesson.ts:632`
+- `src/services/situationLesson.ts:732`
+- `src/services/situationLesson.ts:735`
+- `src/services/situationLesson.ts:941`
+- `src/services/situationLesson.ts:952`
+- `src/services/situationLesson.ts:1144`
+- `src/services/situationLesson.ts:1181`
+- `src/services/situationLesson.ts:1212`
+- `src/services/situationLesson.ts:1311`
+- `src/services/situationLesson.ts:1409`
+- `src/services/situationLesson.ts:1526`
+- `src/services/situationLesson.ts:1603`
+- `src/services/situationLesson.ts:1952`
+- `src/services/situationLesson.ts:1988`
+- `src/services/situationLesson.ts:2017`
+- `src/services/situationLesson.ts:2166`
+- `src/services/situationLesson.ts:2395`
+- `src/services/situationLesson.ts:2589`
 - `src/services/squareForPiece.ts:29`
 - `src/services/structureJudgementKit.ts:142`
 - `src/services/tacticsDetector.ts:219`
@@ -331,12 +331,12 @@
 - `src/services/moveStops.ts:200`
 - `src/services/positionFacts.ts:1980`
 - `src/services/queenlessMate.ts:41`
-- `src/services/situationLesson.ts:457`
-- `src/services/situationLesson.ts:2187`
-- `src/services/situationLesson.ts:2243`
-- `src/services/situationLesson.ts:2539`
+- `src/services/situationLesson.ts:458`
+- `src/services/situationLesson.ts:2193`
+- `src/services/situationLesson.ts:2249`
+- `src/services/situationLesson.ts:2546`
 - `src/services/threatProof.ts:36`
-- `src/services/tryLines.ts:2383`
+- `src/services/tryLines.ts:2385`
 
 ### `hasMateThreat` (function) — 12 call sites
 - `src/coach/focus/focusChances.ts:625`
@@ -346,31 +346,31 @@
 - `src/services/kingSiege.ts:262`
 - `src/services/kingSiege.ts:606`
 - `src/services/learnRecordTerms.ts:177`
-- `src/services/pictureLedger.ts:773`
+- `src/services/pictureLedger.ts:774`
 - `src/services/positionFacts.ts:1981`
 - `src/services/threatAnswerEvidence.ts:93`
 - `src/services/threatAnswerEvidence.ts:94`
 - `src/services/threatAnswerEvidence.ts:99`
 
 ### `checkThenMateAgainst` (function) — 5 call sites
-- `src/services/boardIdeaLessons.ts:567`
-- `src/services/situationLesson.ts:461`
+- `src/services/boardIdeaLessons.ts:570`
 - `src/services/situationLesson.ts:462`
-- `src/services/tryLines.ts:2385`
-- `src/services/tryLines.ts:2410`
+- `src/services/situationLesson.ts:463`
+- `src/services/tryLines.ts:2387`
+- `src/services/tryLines.ts:2412`
 
 ### `checkChainMateAgainst` (function) — 3 call sites
 - `src/services/mateChainThreat.test.ts:17`
 - `src/services/mateChainThreat.test.ts:23`
-- `src/services/situationLesson.ts:461`
+- `src/services/situationLesson.ts:462`
 
 ### `JustMoved` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `midTradeSquare` (function) — 3 call sites
-- `src/services/situationLesson.ts:348`
-- `src/services/situationLesson.ts:361`
-- `src/services/situationLesson.ts:536`
+- `src/services/situationLesson.ts:349`
+- `src/services/situationLesson.ts:362`
+- `src/services/situationLesson.ts:537`
 
 ### `computeMustDefend` (function) — 64 call sites
 - `src/coach/boardTurnAnswer.ts:210`
@@ -405,9 +405,9 @@
 - `src/services/noSafeChecks.ts:51`
 - `src/services/obligationLifted.ts:50`
 - `src/services/obligationLifted.ts:52`
+- `src/services/opponentMoveReads.ts:273`
 - `src/services/opponentMoveReads.ts:274`
 - `src/services/opponentMoveReads.ts:275`
-- `src/services/opponentMoveReads.ts:276`
 - `src/services/playedMoveGrade.ts:136`
 - `src/services/positionFacts.threatFirst.test.ts:11`
 - `src/services/positionFacts.threatFirst.test.ts:17`
@@ -447,10 +447,10 @@
 - `src/services/moveStops.ts:251`
 - `src/services/passThreat.ts:72`
 - `src/services/passThreat.ts:79`
-- `src/services/pictureLedger.ts:764`
-- `src/services/whyNotMove.ts:673`
-- `src/services/whyNotMove.ts:679`
-- `src/services/whyNotMove.ts:685`
+- `src/services/pictureLedger.ts:765`
+- `src/services/whyNotMove.ts:675`
+- `src/services/whyNotMove.ts:681`
+- `src/services/whyNotMove.ts:687`
 
 ### `newThreat` (function) — 14 call sites
 - `src/coach/focus/tempoRun.ts:100`
@@ -458,14 +458,14 @@
 - `src/services/causeReaders.ts:84`
 - `src/services/causeReaders.ts:86`
 - `src/services/habitMoments.ts:374`
-- `src/services/habitMoments.ts:819`
-- `src/services/habitMoments.ts:826`
-- `src/services/habitMoments.ts:1097`
-- `src/services/habitMoments.ts:1107`
-- `src/services/habitMoments.ts:1438`
-- `src/services/habitMoments.ts:1475`
-- `src/services/habitMoments.ts:1991`
-- `src/services/habitMoments.ts:2421`
+- `src/services/habitMoments.ts:820`
+- `src/services/habitMoments.ts:827`
+- `src/services/habitMoments.ts:1098`
+- `src/services/habitMoments.ts:1108`
+- `src/services/habitMoments.ts:1439`
+- `src/services/habitMoments.ts:1476`
+- `src/services/habitMoments.ts:1992`
+- `src/services/habitMoments.ts:2422`
 - `src/services/slipDepth.measure.test.ts:33`
 
 ## Tests

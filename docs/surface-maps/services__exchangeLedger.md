@@ -126,8 +126,8 @@
 - `src/services/famousTraps.ts:78`
 - `src/services/gambitIdea.ts:126`
 - `src/services/gemCrushLines.ts:172`
-- `src/services/habitMoments.ts:927`
-- `src/services/habitMoments.ts:1986`
+- `src/services/habitMoments.ts:928`
+- `src/services/habitMoments.ts:1987`
 - `src/services/knownSlips.ts:202`
 - `src/services/moveThreat.ts:115`
 - `src/services/patternFails.ts:129`
@@ -152,10 +152,10 @@
 
 ### `leadUpWords` (function) — 14 call sites
 - `src/services/evalWords.ts:126`
-- `src/services/habitMoments.ts:799`
-- `src/services/habitMoments.ts:805`
-- `src/services/habitMoments.ts:987`
-- `src/services/habitMoments.ts:1535`
+- `src/services/habitMoments.ts:800`
+- `src/services/habitMoments.ts:806`
+- `src/services/habitMoments.ts:988`
+- `src/services/habitMoments.ts:1536`
 - `src/services/leadUpWords.test.ts:11`
 - `src/services/leadUpWords.test.ts:14`
 - `src/services/leadUpWords.test.ts:17`
@@ -163,8 +163,8 @@
 - `src/services/leadUpWords.test.ts:23`
 - `src/services/leadUpWords.test.ts:26`
 - `src/services/simplifyAhead.ts:37`
-- `src/services/tryLines.ts:2754`
-- `src/services/tryLines.ts:2927`
+- `src/services/tryLines.ts:2755`
+- `src/services/tryLines.ts:2928`
 
 ### `gainWords` (function) — 7 call sites
 - `src/services/deepCombination.ts:222`
@@ -177,8 +177,8 @@
 
 ### `materialGainWords` (function) — 6 call sites
 - `src/services/gambitIdea.ts:127`
-- `src/services/habitMoments.ts:928`
-- `src/services/habitMoments.ts:1989`
+- `src/services/habitMoments.ts:929`
+- `src/services/habitMoments.ts:1990`
 - `src/services/moveThreat.ts:116`
 - `src/services/weighedMoves.ts:1015`
 - `src/services/weighedMoves.ts:1090`
@@ -212,8 +212,8 @@
 - `src/services/deepCombination.ts:193`
 - `src/services/exchangeSacrifice.ts:202`
 - `src/services/gambitIdea.ts:122`
-- `src/services/habitMoments.ts:926`
-- `src/services/habitMoments.ts:1985`
+- `src/services/habitMoments.ts:927`
+- `src/services/habitMoments.ts:1986`
 - `src/services/moveComparison.ts:183`
 - `src/services/moveComparison.ts:184`
 - `src/services/moveInsight.lineAudit.test.ts:49`
@@ -255,7 +255,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `proofCut` (function) — 48 call sites
-- `src/services/choiceTurn.measure.test.ts:16`
+- `src/services/choiceTurn.measure.test.ts:15`
 - `src/services/choiceTurn.ts:29`
 - `src/services/coachFeatureService.ts:5157`
 - `src/services/coachFeatureService.ts:5160`
@@ -282,8 +282,8 @@
 - `src/services/liveTacticsContext.ts:457`
 - `src/services/lookaheadPlan.ts:679`
 - `src/services/lookaheadPlan.ts:761`
-- `src/services/moveOrder.ts:292`
-- `src/services/moveOrder.ts:338`
+- `src/services/moveOrder.ts:284`
+- `src/services/moveOrder.ts:330`
 - `src/services/openingGenerator.ts:3624`
 - `src/services/pieceOptions.ts:124`
 - `src/services/playedMoveGrade.ts:117`
@@ -340,7 +340,7 @@
 - `src/services/exchangeLedger.continuation.test.ts:29`
 - `src/services/exchangeLedger.continuation.test.ts:36`
 - `src/services/factStakes.ts:257`
-- `src/services/habitMoments.ts:1983`
+- `src/services/habitMoments.ts:1984`
 - `src/services/lineCalc.ts:69`
 
 ### `refutationProof` (function) — 8 call sites

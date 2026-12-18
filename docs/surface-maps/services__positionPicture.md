@@ -69,7 +69,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/pictureLedger.test.ts:290`
 - `src/services/pictureLedger.test.ts:295`
 - `src/services/pictureLedger.test.ts:303`
-- `src/services/pictureLedger.ts:997`
+- `src/services/pictureLedger.ts:998`
 - `src/services/positionPicture.test.ts:22`
 - `src/services/positionPicture.test.ts:31`
 - `src/services/positionPicture.test.ts:39`

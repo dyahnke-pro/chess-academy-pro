@@ -125,12 +125,12 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/exchangeIdeas.test.ts:199`
 - `src/services/learnBoardTruth.realGame.test.ts:53`
 - `src/services/learnBoardTruth.realGame.test.ts:54`
-- `src/services/tryLines.ts:737`
-- `src/services/tryLines.ts:1405`
-- `src/services/tryLines.ts:1431`
-- `src/services/tryLines.ts:1654`
-- `src/services/tryLines.ts:1657`
-- `src/services/tryLines.ts:3436`
+- `src/services/tryLines.ts:738`
+- `src/services/tryLines.ts:1407`
+- `src/services/tryLines.ts:1433`
+- `src/services/tryLines.ts:1656`
+- `src/services/tryLines.ts:1659`
+- `src/services/tryLines.ts:3444`
 
 ### `cPawnBlock` (function) — 5 call sites
 - `src/services/capabilityEvidence.ts:577`

@@ -146,7 +146,7 @@
 - `src/components/Coach/CoachTeachPage.tsx:9818`
 - `src/services/boardComputers.ts:7933`
 - `src/services/boardComputers.ts:7942`
-- `src/services/choiceTurn.measure.test.ts:190`
+- `src/services/choiceTurn.measure.test.ts:178`
 - `src/services/coachFeatureService.ts:2747`
 - `src/services/lastSaidOpening.test.ts:13`
 - `src/services/lastSaidOpening.test.ts:20`

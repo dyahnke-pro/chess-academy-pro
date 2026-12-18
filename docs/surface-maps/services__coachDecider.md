@@ -521,8 +521,8 @@
 - `src/services/moveThoughtFacts.ts:1725`
 - `src/services/moveThoughtFacts.ts:1862`
 - `src/services/threatProof.ts:141`
-- `src/test/danyaFactsOn.ts:305`
-- `src/test/danyaFactsOn.ts:392`
+- `src/test/danyaFactsOn.ts:309`
+- `src/test/danyaFactsOn.ts:396`
 - `src/utils/plyOfFen.ts:3`
 
 ### `learnErrorBarCp` (re-export) — 7 call sites

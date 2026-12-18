@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**8183 lines · 324 exports · 267 importers · 206 tests · 431 audits**
+**8188 lines · 324 exports · 266 importers · 205 tests · 431 audits**
 
 ## Locked rules that govern this surface
 
@@ -160,7 +160,6 @@
 - `src/services/pinLine.b1.test.ts`
 - `src/services/pinnedCaptures.test.ts`
 - `src/services/planIdeas.backedPush.test.ts`
-- `src/services/planIdeas.central.test.ts`
 - `src/services/planIdeas.clearQueening.test.ts`
 - `src/services/planIdeas.deadLever.test.ts`
 - `src/services/planIdeas.developFirst.test.ts`
@@ -844,12 +843,12 @@
 - `src/services/boardComputers.ts:11082`
 - `src/services/boardReadFacts.ts:144`
 - `src/services/habitMoments.ts:519`
-- `src/services/habitMoments.ts:1108`
-- `src/services/habitMoments.ts:1142`
-- `src/services/habitMoments.ts:1146`
-- `src/services/habitMoments.ts:1163`
-- `src/services/habitMoments.ts:1450`
-- `src/services/habitMoments.ts:1472`
+- `src/services/habitMoments.ts:1109`
+- `src/services/habitMoments.ts:1143`
+- `src/services/habitMoments.ts:1147`
+- `src/services/habitMoments.ts:1164`
+- `src/services/habitMoments.ts:1451`
+- `src/services/habitMoments.ts:1473`
 - `src/services/movePurposeEngine.tempting.test.ts:22`
 - `src/services/openingRoads.ts:39`
 - `src/services/openingRoads.ts:75`
@@ -875,57 +874,57 @@
 - `src/services/teachingSourceSelection.test.ts:71`
 - `src/services/teachingSourceSelection.test.ts:90`
 - `src/services/teachingSourceSelection.test.ts:153`
-- `src/services/whyNotMove.ts:260`
-- `src/services/whyNotMove.ts:291`
+- `src/services/whyNotMove.ts:261`
 - `src/services/whyNotMove.ts:292`
-- `src/services/whyNotMove.ts:297`
-- `src/services/whyNotMove.ts:327`
-- `src/services/whyNotMove.ts:341`
-- `src/services/whyNotMove.ts:430`
+- `src/services/whyNotMove.ts:293`
+- `src/services/whyNotMove.ts:298`
+- `src/services/whyNotMove.ts:328`
+- `src/services/whyNotMove.ts:342`
 - `src/services/whyNotMove.ts:431`
 - `src/services/whyNotMove.ts:432`
-- `src/services/whyNotMove.ts:522`
-- `src/services/whyNotMove.ts:565`
-- `src/services/whyNotMove.ts:566`
-- `src/services/whyNotMove.ts:586`
-- `src/services/whyNotMove.ts:587`
-- `src/services/whyNotMove.ts:611`
-- `src/services/whyNotMove.ts:612`
-- `src/services/whyNotMove.ts:628`
-- `src/services/whyNotMove.ts:634`
-- `src/services/whyNotMove.ts:678`
-- `src/services/whyNotMove.ts:684`
-- `src/services/whyNotMove.ts:729`
-- `src/services/whyNotMove.ts:730`
-- `src/services/whyNotMove.ts:749`
-- `src/services/whyNotMove.ts:764`
-- `src/services/whyNotMove.ts:801`
-- `src/services/whyNotMove.ts:823`
-- `src/services/whyNotMove.ts:824`
-- `src/services/whyNotMove.ts:876`
-- `src/services/whyNotMove.ts:877`
-- `src/services/whyNotMove.ts:890`
-- `src/services/whyNotMove.ts:902`
-- `src/services/whyNotMove.ts:916`
-- `src/services/whyNotMove.ts:929`
-- `src/services/whyNotMove.ts:932`
-- `src/services/whyNotMove.ts:949`
-- `src/services/whyNotMove.ts:952`
-- `src/services/whyNotMove.ts:962`
-- `src/services/whyNotMove.ts:969`
-- `src/services/whyNotMove.ts:974`
-- `src/services/whyNotMove.ts:984`
-- `src/services/whyNotMove.ts:993`
-- `src/services/whyNotMove.ts:1001`
-- `src/services/whyNotMove.ts:1026`
-- `src/services/whyNotMove.ts:1027`
-- `src/services/whyNotMove.ts:1056`
-- `src/services/whyNotMove.ts:1057`
-- `src/services/whyNotMove.ts:1074`
-- `src/services/whyNotMove.ts:1075`
+- `src/services/whyNotMove.ts:433`
+- `src/services/whyNotMove.ts:524`
+- `src/services/whyNotMove.ts:567`
+- `src/services/whyNotMove.ts:568`
+- `src/services/whyNotMove.ts:588`
+- `src/services/whyNotMove.ts:589`
+- `src/services/whyNotMove.ts:613`
+- `src/services/whyNotMove.ts:614`
+- `src/services/whyNotMove.ts:630`
+- `src/services/whyNotMove.ts:636`
+- `src/services/whyNotMove.ts:680`
+- `src/services/whyNotMove.ts:686`
+- `src/services/whyNotMove.ts:731`
+- `src/services/whyNotMove.ts:732`
+- `src/services/whyNotMove.ts:751`
+- `src/services/whyNotMove.ts:766`
+- `src/services/whyNotMove.ts:803`
+- `src/services/whyNotMove.ts:825`
+- `src/services/whyNotMove.ts:826`
+- `src/services/whyNotMove.ts:878`
+- `src/services/whyNotMove.ts:879`
+- `src/services/whyNotMove.ts:892`
+- `src/services/whyNotMove.ts:904`
+- `src/services/whyNotMove.ts:918`
+- `src/services/whyNotMove.ts:931`
+- `src/services/whyNotMove.ts:934`
+- `src/services/whyNotMove.ts:951`
+- `src/services/whyNotMove.ts:954`
+- `src/services/whyNotMove.ts:964`
+- `src/services/whyNotMove.ts:971`
+- `src/services/whyNotMove.ts:976`
+- `src/services/whyNotMove.ts:986`
+- `src/services/whyNotMove.ts:995`
+- `src/services/whyNotMove.ts:1003`
+- `src/services/whyNotMove.ts:1028`
+- `src/services/whyNotMove.ts:1029`
+- `src/services/whyNotMove.ts:1058`
+- `src/services/whyNotMove.ts:1059`
 - `src/services/whyNotMove.ts:1076`
-- `src/services/whyNotMove.ts:1094`
-- `src/services/whyNotMove.ts:1399`
+- `src/services/whyNotMove.ts:1077`
+- `src/services/whyNotMove.ts:1078`
+- `src/services/whyNotMove.ts:1096`
+- `src/services/whyNotMove.ts:1400`
 
 ### `sanWords` (function) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -1126,17 +1125,17 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderLedger` (function) — 1 call site
-- `src/services/pictureLedger.ts:1048`
+- `src/services/pictureLedger.ts:1049`
 
 ### `renderTarget` (function) — 2 call sites
 - `src/services/pictureLedger.kingShield.b15.test.ts:13`
-- `src/services/pictureLedger.ts:1109`
+- `src/services/pictureLedger.ts:1110`
 
 ### `renderPlanTarget` (function) — 1 call site
-- `src/services/pictureLedger.ts:1149`
+- `src/services/pictureLedger.ts:1150`
 
 ### `renderCounterplay` (function) — 3 call sites
-- `src/services/pictureLedger.ts:1191`
+- `src/services/pictureLedger.ts:1192`
 - `src/services/teachingSentence.test.ts:53`
 - `src/services/teachingSentence.test.ts:56`
 
@@ -1281,7 +1280,7 @@
 
 ### `materialWords` (function) — 5 call sites
 - `src/services/habitMoments.ts:407`
-- `src/services/habitMoments.ts:894`
+- `src/services/habitMoments.ts:895`
 - `src/services/lineCalc.ts:116`
 - `src/services/lineCalc.ts:230`
 - `src/services/mistakeLesson.ts:296`
@@ -1296,8 +1295,8 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `tradeWords` (function) — 3 call sites
-- `src/services/choiceTurn.measure.test.ts:392`
-- `src/services/choiceTurn.measure.test.ts:396`
+- `src/services/choiceTurn.measure.test.ts:378`
+- `src/services/choiceTurn.measure.test.ts:382`
 - `src/services/mistakeLesson.ts:269`
 
 ### `MISSED_MOTIF` (const) — 0 call sites
@@ -1441,7 +1440,7 @@
 - `src/services/openCentre.ts:89`
 
 ### `renderKeepClosed` (function) — 1 call site
-- `src/services/openCentre.ts:132`
+- `src/services/openCentre.ts:133`
 
 ### `renderClosedCentreKick` (function) — 1 call site
 - `src/services/closedCentreKick.ts:58`
@@ -1596,7 +1595,7 @@
 
 ### `renderKingGuard` (function) — 2 call sites
 - `src/services/boardComputers.ts:8479`
-- `src/services/kingGuard.test.ts:10`
+- `src/services/kingGuard.test.ts:9`
 
 ### `renderPawnClamp` (function) — 2 call sites
 - `src/services/boardComputers.ts:8500`
@@ -2377,7 +2376,6 @@
 - `src/services/pinLine.b1.test.ts`
 - `src/services/pinnedCaptures.test.ts`
 - `src/services/planIdeas.backedPush.test.ts`
-- `src/services/planIdeas.central.test.ts`
 - `src/services/planIdeas.clearQueening.test.ts`
 - `src/services/planIdeas.deadLever.test.ts`
 - `src/services/planIdeas.developFirst.test.ts`

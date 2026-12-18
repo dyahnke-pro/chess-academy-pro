@@ -264,7 +264,7 @@
 - `src/services/gameBreakthrough.test.ts:32`
 - `src/services/learnBoardTeaching.ts:970`
 - `src/services/walkOct1Learn.test.ts:115`
-- `src/test/danyaFactsOn.ts:213`
+- `src/test/danyaFactsOn.ts:216`
 
 ### `forkConsequence` (re-export) — 3 call sites
 - `src/components/Coach/CoachTeachPage.tsx:9486`

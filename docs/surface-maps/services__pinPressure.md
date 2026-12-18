@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**476 lines · 16 exports · 10 importers · 5 tests · 3 audits**
+**477 lines · 16 exports · 10 importers · 5 tests · 3 audits**
 
 ## Locked rules that govern this surface
 
@@ -35,7 +35,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `findPinPressure` (function) — 15 call sites
-- `src/services/boardTeachConcepts.ts:32`
+- `src/services/boardTeachConcepts.ts:33`
 - `src/services/moveFundamentals.ts:491`
 - `src/services/pinBreak.test.ts:46`
 - `src/services/pinPressure.test.ts:18`
@@ -59,11 +59,11 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `scripts/pro-repertoire/build-all-naroditsky-plans.mjs:284`
 - `scripts/pro-repertoire/build-all-naroditsky-plans.mjs:292`
 - `scripts/pro-repertoire/build-all-naroditsky-plans.mjs:294`
-- `src/services/boardTeachConcepts.ts:33`
-- `src/services/boardTeachConcepts.ts:40`
-- `src/services/boardTeachConcepts.ts:76`
+- `src/services/boardTeachConcepts.ts:34`
+- `src/services/boardTeachConcepts.ts:41`
 - `src/services/boardTeachConcepts.ts:77`
-- `src/services/boardTeachConcepts.ts:110`
+- `src/services/boardTeachConcepts.ts:78`
+- `src/services/boardTeachConcepts.ts:111`
 - `src/services/tacticClassifier.ts:36`
 - `src/services/tacticClassifier.ts:166`
 - `src/services/tacticClassifier.ts:168`
