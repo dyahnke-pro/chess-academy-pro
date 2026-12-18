@@ -3174,7 +3174,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     return true;
   };
   const push = (m: Move, claim: TryClaim, w: LineWalk | null, at: number, read: WeighRead): void => {
-    if (!priceHolds(m, claim, read)) { if (process.env.TRY_PRICE_DEBUG) console.log("DROP", m.san, JSON.stringify(claim).slice(0, 160)); return; }
+    if (!priceHolds(m, claim, read)) return;
     const isBest = read === best;
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     const path = w ? sansTo(w, at) : [dotted(m.san, m.color)];
