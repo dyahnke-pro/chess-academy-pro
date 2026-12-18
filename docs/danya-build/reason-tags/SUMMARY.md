@@ -1,5 +1,7 @@
 # Reason tags — Danya's 18,219 ideas and our 7,583 voiced lesson notes (2026-12-17)
 
+> 🔴 **A checklist, not a benchmark (David 2026-12-18: "Danya is no longer our bench mark").** The counts below say how often reasons appear in his teaching; they do not order the build or grade the coach. The persona (COACH-PERSONA.md) and each cause's stakes decide.
+
 Tagged by Claude Opus 5.5 on David's API credits (~$46 for the ideas, ~$19 for the notes). Tags only — no idea text is committed (reference-only rule). A 200-idea sample was read by hand against the ideas before the full run; primary reasons matched.
 
 ## What Danya gives as the reason (primary / any mention)

@@ -114,7 +114,7 @@ The danya-build README is stale (branch name, state as of 12-07) — rewritten w
   structure, king safety, development, space, the minor pieces, files, weak squares) from the existing reads and says
   which side each favours and what the position is about — the plan slot and the quiet turn speak from it.
 - **K. A per-turn measure of the why** (missing item 9). Every correction and decision turn records: cause present,
-  contrast present, proof present, words, concept named, his idea, anything false. Gate + audit contract on the row.
+  contrast present, proof present, words, concept named, anything false (no "his idea" field — Danya is not the benchmark, David 2026-12-18). Gate + audit contract on the row.
 
 ## The missing items, and where each is fixed
 1. The why unit itself → C (built in the door, A).
