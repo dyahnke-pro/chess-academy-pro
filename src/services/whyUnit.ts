@@ -113,7 +113,7 @@ function quietAt(c: Chess, line: readonly string[], n: number, last: ReturnType<
     const ep = c.get(next.slice(0, 2) as Square)?.type === 'p' && next[0] !== next[2];
     return !piece && !ep;
   }
-  if (last?.captured) return c.attackers(last.to as Square, c.turn()).length === 0;
+  if (last?.captured) return c.attackers(last.to, c.turn()).length === 0;
   return true;
 }
 
@@ -444,7 +444,7 @@ export function contrastMechanism(fen: string, playedUci: string, bestUci: strin
   //    in the line), said once: the square is not named again.
   if (cause.direction === 'loss' && cause.square && pm.to === cause.square && cause.piece === pm.piece && cause.by) {
     const them: Color = student === 'w' ? 'b' : 'w';
-    const hitBy = played.attackers(pm.to as Square, them).some((s) => played.get(s)?.type === cause.by);
+    const hitBy = played.attackers(pm.to, them).some((s) => played.get(s)?.type === cause.by);
     if (hitBy) return { text: `You put your ${NAME[pm.piece]} on a square their ${NAME[cause.by]} hits.`, betterJob: false, kind: 'into-attack', piece: pm.piece };
   }
   return null;
@@ -486,9 +486,9 @@ function lineCapturer(fen: string, worse: readonly string[], cause: WhyCause, st
     const o = origin.get(m.from) ?? m.from;
     if (m.captured && m.to === cause.square && m.color !== student && m.captured === cause.piece) return { from: m.from, origin: o, piece: m.piece };
     origin.delete(m.from); origin.set(m.to, o);
-    if (m.flags.includes('k') || m.flags.includes('q')) {
+    if (m.isKingsideCastle() || m.isQueensideCastle()) {
       const r = m.color === 'w' ? '1' : '8';
-      const [rf, rt] = m.flags.includes('k') ? [`h${r}`, `f${r}`] : [`a${r}`, `d${r}`];
+      const [rf, rt] = m.isKingsideCastle() ? [`h${r}`, `f${r}`] : [`a${r}`, `d${r}`];
       origin.set(rt, origin.get(rf) ?? rf); origin.delete(rf);
     }
   }
