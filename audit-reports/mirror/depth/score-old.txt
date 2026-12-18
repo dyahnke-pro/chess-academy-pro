@@ -1,0 +1,15 @@
+== FRuDd_oXz4
+plies 85; said 168; his 139; extra 0; game-board keyed ideas in range 35, said 34; missing ['12']
+FRuDd_oXz4 play   counted 119  computed 117 (98%)  Review says  60 (50%)  Learn says  59 (50%)
+FRuDd_oXz4 review counted 164  computed 162 (99%)  Review says  46 (28%)  Learn says  42 (26%)
+FRuDd_oXz4 extras (sentences said that are no keyed idea): Review 12 of 361, Learn 7 of 394
+== 6si_sctYAS0
+plies 39; said 115; his 93; extra 0; game-board keyed ideas in range 95, said 87; missing ['2', '10', '11', '12', '48', '59', '61', '74']
+6si_sctYAS0 play   counted  82  computed  78 (95%)  Review says  59 (72%)  Learn says  56 (68%)
+6si_sctYAS0 review counted  72  computed  65 (90%)  Review says  21 (29%)  Learn says  19 (26%)
+6si_sctYAS0 extras (sentences said that are no keyed idea): Review 6 of 278, Learn 3 of 256
+== 1671V8LrEwk
+plies 56; said 88; his 68; extra 2; game-board keyed ideas in range 72, said 52; missing ['5', '9', '10', '11', '12', '13', '14', '19', '21', '31', '33', '34', '42', '44', '51', '54', '57', '59', '60', '74']
+1671V8LrEwk play   counted  78  computed  74 (95%)  Review says  46 (59%)  Learn says  50 (64%)
+1671V8LrEwk review counted   6  computed   6 (100%)  Review says   3 (50%)  Learn says   3 (50%)
+1671V8LrEwk extras (sentences said that are no keyed idea): Review 9 of 177, Learn 6 of 192
