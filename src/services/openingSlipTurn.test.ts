@@ -1,7 +1,13 @@
-// THE CORRECTION CARRIES THE BOOK (David 2026-11-18: "I like the first idea" —
-// a book departure that costs is said inside the correction: why it was
-// inaccurate, and what theory plays instead). No separate "you left the book".
+// A COSTLY BOOK DEPARTURE IS A CORRECTION, AND THE LADDER SAYS IT (the coach
+// persona, COACH-PERSONA §3, fix C step 1). Was (2026-11-18): the door spoke
+// the verdict and "theory plays c3 here" together. The persona changed both on
+// purpose: on a correction the verdict, what the move allowed and the habit are
+// the mistake ladder's one producer (`ladder-owns`), and the book move names
+// the student's better move unasked, which Learn never does — it waits for
+// Show me, and the theory is Review's / the Theory button's (turnSlots
+// LEARN_LANE_RULE.bookMove). No separate "you left the book" either way.
 import { describe, it, expect } from 'vitest';
+import { onLearnTurn, type LearnTurnRow } from './coachDecisionEvents';
 import { NO_PROOF } from './proof';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
 import { decideTurn, type LaneFixture } from '../test/learnDoorFixtures';
@@ -12,10 +18,15 @@ const book: LaneFixture = { lane: 'bookMove', text: 'That left the book: theory 
 const turn = { kind: 'late' as const, ply: 6, slipCp: 65, priceSettled: true, price: null, midExchange: null, decision: null };
 
 describe('a costly book departure', () => {
-  it('speaks the why and the book move together', () => {
-    const d = decideTurn([verdict, book], '', undefined, null, null, false, turn);
-    expect(d.spoke).toContain('mistake');
-    expect(d.spoke).toContain('bookMove');
+  it('the ladder owns the why; the book move waits for the tap', () => {
+    const rows: LearnTurnRow[] = [];
+    const off = onLearnTurn((r) => rows.push(r));
+    let spoke: string[] = [];
+    try { spoke = decideTurn([verdict, book], '', undefined, null, null, false, turn).spoke; } finally { off(); }
+    expect(spoke).not.toContain('mistake');
+    expect(spoke).not.toContain('bookMove');
+    expect(rows.at(-1)?.heldWhy?.mistake).toBe('ladder-owns');
+    expect(rows.at(-1)?.heldWhy?.bookMove).toBeDefined();
   });
   it('a departure that costs nothing says no book line', () => {
     const d = decideTurn([book], '', undefined, null, null, false, { ...turn, slipCp: null });
