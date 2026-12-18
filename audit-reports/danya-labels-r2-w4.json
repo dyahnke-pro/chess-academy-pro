@@ -1,0 +1,387 @@
+[
+ {
+  "id": "8O4UG9NtUoM#6",
+  "label": "remark",
+  "why": "taste about the French as a teaching opening"
+ },
+ {
+  "id": "8O4UG9NtUoM#21",
+  "label": "remark",
+  "why": "about how he will draw arrows"
+ },
+ {
+  "id": "8O4UG9NtUoM#37",
+  "label": "remark",
+  "why": "how rookies would view the move"
+ },
+ {
+  "id": "8O4UG9NtUoM#112",
+  "label": "structureRules",
+  "why": "keep pieces on, every trade weakens: caution about simplifying"
+ },
+ {
+  "id": "8O4UG9NtUoM#114",
+  "label": "none",
+  "why": "no lesson about unfamiliar openings and pressure points"
+ },
+ {
+  "id": "8O4UG9NtUoM#115",
+  "label": "none",
+  "why": "no blunder-check-first lesson on this board"
+ },
+ {
+  "id": "8O4UG9NtUoM#117",
+  "label": "none",
+  "why": "no trading-reduces-tension lesson"
+ },
+ {
+  "id": "8O4UG9NtUoM#121",
+  "label": "none",
+  "why": "initiative not named"
+ },
+ {
+  "id": "8O4UG9NtUoM#123",
+  "label": "none",
+  "why": "nothing about a bad bishop becoming strong via battery"
+ },
+ {
+  "id": "8O4UG9NtUoM#125",
+  "label": "remark",
+  "why": "general energy metaphor"
+ },
+ {
+  "id": "8O4UG9NtUoM#128",
+  "label": "none",
+  "why": "battery as kinetic energy not said"
+ },
+ {
+  "id": "8O4UG9NtUoM#141",
+  "label": "none",
+  "why": "no check-if-threat-real lesson on this board"
+ },
+ {
+  "id": "8O4UG9NtUoM#144",
+  "label": "none",
+  "why": "mate-threat lesson not on the Qe2 board"
+ },
+ {
+  "id": "91lZ8sfu-XU#1",
+  "label": "remark",
+  "why": "about his rating"
+ },
+ {
+  "id": "91lZ8sfu-XU#8",
+  "label": "none",
+  "why": "opening subtlety lesson not stated"
+ },
+ {
+  "id": "91lZ8sfu-XU#13",
+  "label": "none",
+  "why": "keeping the light bishop not said"
+ },
+ {
+  "id": "91lZ8sfu-XU#18",
+  "label": "remark",
+  "why": "about viewers intuition"
+ },
+ {
+  "id": "91lZ8sfu-XU#29",
+  "label": "none",
+  "why": "no caution lesson"
+ },
+ {
+  "id": "91lZ8sfu-XU#37",
+  "label": "remark",
+  "why": "about good players"
+ },
+ {
+  "id": "91lZ8sfu-XU#38",
+  "label": "remark",
+  "why": "about 1400-1500 players"
+ },
+ {
+  "id": "91lZ8sfu-XU#68",
+  "label": "none",
+  "why": "No sentence about combining positional play with attack."
+ },
+ {
+  "id": "91lZ8sfu-XU#93",
+  "label": "remark",
+  "why": "An open question, not a board fact."
+ },
+ {
+  "id": "91lZ8sfu-XU#100",
+  "label": "situationLesson",
+  "why": "Says knight on g4 joins queen on h3; bring other attackers, queen alone rarely mates."
+ },
+ {
+  "id": "91lZ8sfu-XU#107",
+  "label": "none",
+  "why": "Nothing about staying flexible."
+ },
+ {
+  "id": "91lZ8sfu-XU#137",
+  "label": "none",
+  "why": "Nothing about doubled pawns being good."
+ },
+ {
+  "id": "91lZ8sfu-XU#142",
+  "label": "remark",
+  "why": "A remark about what players at a level tend to play."
+ },
+ {
+  "id": "91lZ8sfu-XU#154",
+  "label": "remark",
+  "why": "Practical advice tied to a rating range."
+ },
+ {
+  "id": "91lZ8sfu-XU#155",
+  "label": "remark",
+  "why": "Remark about how players at a rating recapture."
+ },
+ {
+  "id": "91lZ8sfu-XU#161",
+  "label": "none",
+  "why": "No lesson about giving pawns to end an attack."
+ },
+ {
+  "id": "91lZ8sfu-XU#166",
+  "label": "remark",
+  "why": "Stream talk about the player's rating."
+ },
+ {
+  "id": "D7sbbap9lIc#3",
+  "label": "remark",
+  "why": "Opinion on which opening suits beginners."
+ },
+ {
+  "id": "D7sbbap9lIc#4",
+  "label": "remark",
+  "why": "Opinion on which opening suits intermediates."
+ },
+ {
+  "id": "D7sbbap9lIc#5",
+  "label": "none",
+  "why": "Nothing about the opening developing every piece."
+ },
+ {
+  "id": "D7sbbap9lIc#7",
+  "label": "none",
+  "why": "No lesson about opening the centre and developing fast."
+ },
+ {
+  "id": "D7sbbap9lIc#30",
+  "label": "remark",
+  "why": "Advice about using the position to practise castling choice."
+ },
+ {
+  "id": "D7sbbap9lIc#61",
+  "label": "none",
+  "why": "Nothing about least valuable defender versus the queen."
+ },
+ {
+  "id": "D7sbbap9lIc#94",
+  "label": "remark",
+  "why": "Opinion on the opening's training value."
+ },
+ {
+  "id": "D7sbbap9lIc#98",
+  "label": "remark",
+  "why": "Comment on how findable a move is."
+ },
+ {
+  "id": "D7sbbap9lIc#144",
+  "label": "remark",
+  "why": "Remark on club-player tendencies."
+ },
+ {
+  "id": "D7sbbap9lIc#152",
+  "label": "none",
+  "why": "No sentence gives that habit."
+ },
+ {
+  "id": "D7sbbap9lIc#159",
+  "label": "detectBluff",
+  "why": "detectBluff: Ng4 looks aggressive, no need to react."
+ },
+ {
+  "id": "D7sbbap9lIc#162",
+  "label": "none",
+  "why": "Nothing on not reflexively preventing a jump."
+ },
+ {
+  "id": "D7sbbap9lIc#166",
+  "label": "remark",
+  "why": "Remark on how players misjudge lines."
+ },
+ {
+  "id": "D7sbbap9lIc#170",
+  "label": "evalWords",
+  "why": "evalWords: several moves are all sound here."
+ },
+ {
+  "id": "D7sbbap9lIc#175",
+  "label": "none",
+  "why": "Imbalance lesson not said."
+ },
+ {
+  "id": "D7sbbap9lIc#177",
+  "label": "none",
+  "why": "Minor pieces vs rook not said."
+ },
+ {
+  "id": "D7sbbap9lIc#185",
+  "label": "none",
+  "why": "Bishop g5 theme not said."
+ },
+ {
+  "id": "D7sbbap9lIc#188",
+  "label": "none",
+  "why": "Sideways bishop habit not said."
+ },
+ {
+  "id": "D7sbbap9lIc#189",
+  "label": "none",
+  "why": "Queen trap habit not said."
+ },
+ {
+  "id": "D7sbbap9lIc#194",
+  "label": "none",
+  "why": "Queen trap habit not said."
+ },
+ {
+  "id": "DqBi8Zt412s#0",
+  "label": "remark",
+  "why": "Stream talk about opponent rating."
+ },
+ {
+  "id": "DqBi8Zt412s#6",
+  "label": "none",
+  "why": "Closing the centre not discussed."
+ },
+ {
+  "id": "DqBi8Zt412s#7",
+  "label": "remark",
+  "why": "Personal taste."
+ },
+ {
+  "id": "DqBi8Zt412s#77",
+  "label": "none",
+  "why": "Hanging-pawn habit not said."
+ },
+ {
+  "id": "DqBi8Zt412s#79",
+  "label": "none",
+  "why": "Not said."
+ },
+ {
+  "id": "DqBi8Zt412s#84",
+  "label": "none",
+  "why": "Not said."
+ },
+ {
+  "id": "DqBi8Zt412s#85",
+  "label": "remark",
+  "why": "Psychology remark."
+ },
+ {
+  "id": "DqBi8Zt412s#104",
+  "label": "remark",
+  "why": "Remark on opponent strength."
+ },
+ {
+  "id": "DqBi8Zt412s#126",
+  "label": "none",
+  "why": "No sentence links undeveloped pawns to a pawn storm."
+ },
+ {
+  "id": "DqBi8Zt412s#148",
+  "label": "none",
+  "why": "No sentence about spotting the defender's saving resource."
+ },
+ {
+  "id": "DqBi8Zt412s#155",
+  "label": "none",
+  "why": "Nothing on not overcomplicating complicated positions."
+ },
+ {
+  "id": "DqBi8Zt412s#156",
+  "label": "remark",
+  "why": "Psychology of players at this level."
+ },
+ {
+  "id": "DqBi8Zt412s#157",
+  "label": "none",
+  "why": "Not on the Qxg7 board (the Kd1 board's situationLesson does say it)."
+ },
+ {
+  "id": "DqBi8Zt412s#191",
+  "label": "situationLesson",
+  "why": "situationLesson: a pawn up, finish development first, nothing fancy."
+ },
+ {
+  "id": "DqBi8Zt412s#194",
+  "label": "remark",
+  "why": "Practical advice about grabbing material when the king is exposed."
+ },
+ {
+  "id": "DqBi8Zt412s#211",
+  "label": "none",
+  "why": "e-file mentioned only for bishops; not e-file pressure."
+ },
+ {
+  "id": "Mre1JH64oWs#42",
+  "label": "none",
+  "why": "No x-ray plus knight-landing lesson."
+ },
+ {
+  "id": "Mre1JH64oWs#48",
+  "label": "none",
+  "why": "No lesson that a knight on f4 brings tactics."
+ },
+ {
+  "id": "Mre1JH64oWs#61",
+  "label": "remark",
+  "why": "A taste remark about his setup choice."
+ },
+ {
+  "id": "Mre1JH64oWs#64",
+  "label": "remark",
+  "why": "Consistency with his usual setup is taste."
+ },
+ {
+  "id": "Mre1JH64oWs#80",
+  "label": "none",
+  "why": "No lesson on setting up an attack with coordination."
+ },
+ {
+  "id": "Mre1JH64oWs#81",
+  "label": "remark",
+  "why": "Practical advice about calling bluffs at a rating level."
+ },
+ {
+  "id": "Mre1JH64oWs#89",
+  "label": "none",
+  "why": "Not on this board (moveIntent says it on the Re8 board)."
+ },
+ {
+  "id": "Mre1JH64oWs#106",
+  "label": "none",
+  "why": "No lesson on a queen not making an attack work alone."
+ },
+ {
+  "id": "Mre1JH64oWs#111",
+  "label": "none",
+  "why": "Two passed pawns as payoff not said."
+ },
+ {
+  "id": "Mre1JH64oWs#120",
+  "label": "none",
+  "why": "No lesson on actionable pins."
+ },
+ {
+  "id": "Mre1JH64oWs#122",
+  "label": "none",
+  "why": "Nothing on luring the queen to a forkable square."
+ }
+]

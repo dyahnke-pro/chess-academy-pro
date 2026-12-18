@@ -1,0 +1,867 @@
+[
+ {
+  "id": "-FRuDd_oXz4#0",
+  "label": "remark",
+  "why": "Game time control talk; no board fact."
+ },
+ {
+  "id": "-FRuDd_oXz4#5",
+  "label": "remark",
+  "why": "Curiosity about stronger players; stream talk."
+ },
+ {
+  "id": "-FRuDd_oXz4#38",
+  "label": "remark",
+  "why": "Promise to analyse later; stream talk."
+ },
+ {
+  "id": "-FRuDd_oXz4#44",
+  "label": "none",
+  "why": "g3 called a waiting move giving air, not a standard defence with Kh2."
+ },
+ {
+  "id": "-FRuDd_oXz4#71",
+  "label": "readTheirMove",
+  "why": "Says their Nd7 changed things so Qh5 now works."
+ },
+ {
+  "id": "-FRuDd_oXz4#96",
+  "label": "none",
+  "why": "Nothing on the bxc5 board about calculating move by move."
+ },
+ {
+  "id": "-FRuDd_oXz4#99",
+  "label": "remark",
+  "why": "A joke, not a lesson."
+ },
+ {
+  "id": "-FRuDd_oXz4#103",
+  "label": "remark",
+  "why": "Stream talk about the run."
+ },
+ {
+  "id": "-FRuDd_oXz4#137",
+  "label": "none",
+  "why": "Notes their pawn pushes, not the call for accuracy."
+ },
+ {
+  "id": "-FRuDd_oXz4#139",
+  "label": "remark",
+  "why": "A general call for accuracy with no board fact."
+ },
+ {
+  "id": "-FRuDd_oXz4#149",
+  "label": "situationLesson",
+  "why": "Says many move orders work here."
+ },
+ {
+  "id": "-FRuDd_oXz4#159",
+  "label": "remark",
+  "why": "General call for accuracy."
+ },
+ {
+  "id": "-FRuDd_oXz4#166",
+  "label": "remark",
+  "why": "Mood remark."
+ },
+ {
+  "id": "-FRuDd_oXz4#191",
+  "label": "habitMoments",
+  "why": "Says Bd2 does three jobs at once."
+ },
+ {
+  "id": "-FRuDd_oXz4#205",
+  "label": "planIdeas",
+  "why": "Says b6 takes c5 away."
+ },
+ {
+  "id": "-FRuDd_oXz4#210",
+  "label": "squareReads",
+  "why": "Says e6 is an outpost one jump from g5, backed by d5."
+ },
+ {
+  "id": "-FRuDd_oXz4#211",
+  "label": "none",
+  "why": "Nothing about h6 covering g5 or keeping the bishop."
+ },
+ {
+  "id": "-FRuDd_oXz4#219",
+  "label": "none",
+  "why": "No exchange-sacrifice lesson is said."
+ },
+ {
+  "id": "-FRuDd_oXz4#228",
+  "label": "none",
+  "why": "Nothing about weighing a tempting capture."
+ },
+ {
+  "id": "-FRuDd_oXz4#229",
+  "label": "none",
+  "why": "The tempo warning is not the keep-calculating lesson."
+ },
+ {
+  "id": "-FRuDd_oXz4#241",
+  "label": "remark",
+  "why": "His own first impression, not a lesson."
+ },
+ {
+  "id": "-FRuDd_oXz4#277",
+  "label": "none",
+  "why": "No sentence says the position must be calculated."
+ },
+ {
+  "id": "-FRuDd_oXz4#280",
+  "label": "none",
+  "why": "No lesson on keeping the attacking bishop."
+ },
+ {
+  "id": "-FRuDd_oXz4#282",
+  "label": "remark",
+  "why": "Invitation to viewers."
+ },
+ {
+  "id": "-FRuDd_oXz4#289",
+  "label": "habitMoments",
+  "why": "habitMoments: only Qh2 keeps it, practically far from simple."
+ },
+ {
+  "id": "-FRuDd_oXz4#298",
+  "label": "remark",
+  "why": "Puzzle for viewers."
+ },
+ {
+  "id": "-FRuDd_oXz4#313",
+  "label": "moveOrder",
+  "why": "moveOrder: Rfb1 first makes Kf1 possible."
+ },
+ {
+  "id": "-FRuDd_oXz4#314",
+  "label": "remark",
+  "why": "General remark about tactics."
+ },
+ {
+  "id": "-FRuDd_oXz4#315",
+  "label": "remark",
+  "why": "General remark about deep calculation."
+ },
+ {
+  "id": "-FRuDd_oXz4#317",
+  "label": "remark",
+  "why": "Anecdote about his coach."
+ },
+ {
+  "id": "-FRuDd_oXz4#319",
+  "label": "remark",
+  "why": "Remark about thinking time."
+ },
+ {
+  "id": "-FRuDd_oXz4#320",
+  "label": "remark",
+  "why": "Advice about enjoying engine lines."
+ },
+ {
+  "id": "-FRuDd_oXz4#331",
+  "label": "none",
+  "why": "No indirect-defence lesson said."
+ },
+ {
+  "id": "-FRuDd_oXz4#332",
+  "label": "none",
+  "why": "No indirect-defence habit said."
+ },
+ {
+  "id": "-FRuDd_oXz4#355",
+  "label": "none",
+  "why": "No lesson on blocking a discovered check with the attacked piece."
+ },
+ {
+  "id": "-FRuDd_oXz4#356",
+  "label": "none",
+  "why": "No lesson on leaving a square open."
+ },
+ {
+  "id": "-FRuDd_oXz4#366",
+  "label": "remark",
+  "why": "General remark on switching plans."
+ },
+ {
+  "id": "-FRuDd_oXz4#369",
+  "label": "remark",
+  "why": "General remark on calculation."
+ },
+ {
+  "id": "-FRuDd_oXz4#370",
+  "label": "remark",
+  "why": "General remark on positional knowledge."
+ },
+ {
+  "id": "-FRuDd_oXz4#371",
+  "label": "remark",
+  "why": "General remark on tactical finesse."
+ },
+ {
+  "id": "-FRuDd_oXz4#372",
+  "label": "remark",
+  "why": "Study advice."
+ },
+ {
+  "id": "-Y5bZoD6TM0#0",
+  "label": "remark",
+  "why": "Stream talk about rating."
+ },
+ {
+  "id": "-Y5bZoD6TM0#5",
+  "label": "remark",
+  "why": "Personal remark about his repertoire."
+ },
+ {
+  "id": "-Y5bZoD6TM0#8",
+  "label": "remark",
+  "why": "Promise of a recommendation."
+ },
+ {
+  "id": "-Y5bZoD6TM0#12",
+  "label": "remark",
+  "why": "Defers explanation."
+ },
+ {
+  "id": "-Y5bZoD6TM0#14",
+  "label": "none",
+  "why": "No lesson against reacting to the reply."
+ },
+ {
+  "id": "-Y5bZoD6TM0#27",
+  "label": "remark",
+  "why": "Personal taste."
+ },
+ {
+  "id": "-Y5bZoD6TM0#31",
+  "label": "none",
+  "why": "No sentence on the fianchetto being fine."
+ },
+ {
+  "id": "-Y5bZoD6TM0#35",
+  "label": "none",
+  "why": "No lesson on c5 giving central control."
+ },
+ {
+  "id": "-Y5bZoD6TM0#48",
+  "label": "remark",
+  "why": "Remark about what he will show."
+ },
+ {
+  "id": "-Y5bZoD6TM0#50",
+  "label": "remark",
+  "why": "General advice on calm positions."
+ },
+ {
+  "id": "-Y5bZoD6TM0#70",
+  "label": "remark",
+  "why": "General remark."
+ },
+ {
+  "id": "-Y5bZoD6TM0#74",
+  "label": "none",
+  "why": "No lesson about looking to the other wing."
+ },
+ {
+  "id": "-Y5bZoD6TM0#83",
+  "label": "none",
+  "why": "No sentence names c4 as the winning idea."
+ },
+ {
+  "id": "-Y5bZoD6TM0#88",
+  "label": "habitMoments",
+  "why": "habitMoments: only Kd2 keeps the score, deserves your time."
+ },
+ {
+  "id": "-Y5bZoD6TM0#95",
+  "label": "remark",
+  "why": "Stream talk about the resignation."
+ },
+ {
+  "id": "-Y5bZoD6TM0#97",
+  "label": "remark",
+  "why": "Advice on repertoire."
+ },
+ {
+  "id": "-Y5bZoD6TM0#101",
+  "label": "none",
+  "why": "No lesson on Nd7 avoiding the bishop trade."
+ },
+ {
+  "id": "-Y5bZoD6TM0#110",
+  "label": "remark",
+  "why": "Stream remark on scope."
+ },
+ {
+  "id": "-Y5bZoD6TM0#139",
+  "label": "remark",
+  "why": "Invitation to viewers."
+ },
+ {
+  "id": "-Y5bZoD6TM0#157",
+  "label": "none",
+  "why": "No lesson on pawn structure priority."
+ },
+ {
+  "id": "-Y5bZoD6TM0#168",
+  "label": "none",
+  "why": "Nothing about keeping the knight to fight for d5."
+ },
+ {
+  "id": "-Y5bZoD6TM0#182",
+  "label": "none",
+  "why": "No sentence about Rc8 or knowing the idea behind useful moves."
+ },
+ {
+  "id": "-Y5bZoD6TM0#189",
+  "label": "remark",
+  "why": "Advice that this move must be known, not worked out."
+ },
+ {
+  "id": "-Y5bZoD6TM0#202",
+  "label": "none",
+  "why": "Bishop pair mentioned in eval only, not the centre lesson."
+ },
+ {
+  "id": "-Y5bZoD6TM0#230",
+  "label": "none",
+  "why": "The hard-to-find practical point is not said."
+ },
+ {
+  "id": "-Y5bZoD6TM0#242",
+  "label": "remark",
+  "why": "Stream question to viewers."
+ },
+ {
+  "id": "-Y5bZoD6TM0#248",
+  "label": "none",
+  "why": "No distraction-on-the-other-wing lesson."
+ },
+ {
+  "id": "-Y5bZoD6TM0#249",
+  "label": "none",
+  "why": "No lesson on creating preconditions for a tactic."
+ },
+ {
+  "id": "-Y5bZoD6TM0#253",
+  "label": "remark",
+  "why": "Prompt to pause and think, stream-style."
+ },
+ {
+  "id": "-Y5bZoD6TM0#256",
+  "label": "none",
+  "why": "No lesson about the idle wing's pieces."
+ },
+ {
+  "id": "-Y5bZoD6TM0#264",
+  "label": "none",
+  "why": "No whole-board lesson said."
+ },
+ {
+  "id": "-Y5bZoD6TM0#265",
+  "label": "none",
+  "why": "No whole-board awareness lesson."
+ },
+ {
+  "id": "-Y5bZoD6TM0#269",
+  "label": "none",
+  "why": "No counting-attackers lesson on this board."
+ },
+ {
+  "id": "-Y5bZoD6TM0#285",
+  "label": "none",
+  "why": "No move-order lesson about starting with check."
+ },
+ {
+  "id": "-Y5bZoD6TM0#288",
+  "label": "none",
+  "why": "No linked-wings lesson said."
+ },
+ {
+  "id": "-Y5bZoD6TM0#346",
+  "label": "moveStops",
+  "why": "moveStops warns of a ...Be3+ check on that diagonal."
+ },
+ {
+  "id": "-Y5bZoD6TM0#350",
+  "label": "remark",
+  "why": "Hope about resignation, not a lesson."
+ },
+ {
+  "id": "-Y5bZoD6TM0#358",
+  "label": "none",
+  "why": "Mates are listed but the fastest-mate lesson is not said."
+ },
+ {
+  "id": "-Y5bZoD6TM0#365",
+  "label": "none",
+  "why": "No lesson on passive setups."
+ },
+ {
+  "id": "0ipLPOAN_m8#5",
+  "label": "remark",
+  "why": "Remark about lower-rated opponents' play."
+ },
+ {
+  "id": "0ipLPOAN_m8#6",
+  "label": "habitMoments",
+  "why": "habitMoments says the main road is the line to learn first."
+ },
+ {
+  "id": "0ipLPOAN_m8#16",
+  "label": "remark",
+  "why": "Personal career remark."
+ },
+ {
+  "id": "0ipLPOAN_m8#20",
+  "label": "remark",
+  "why": "Taste remark about the system being easy."
+ },
+ {
+  "id": "0ipLPOAN_m8#21",
+  "label": "remark",
+  "why": "Personal repertoire remark."
+ },
+ {
+  "id": "0ipLPOAN_m8#43",
+  "label": "none",
+  "why": "No lesson about central control not being an inherent edge."
+ },
+ {
+  "id": "0ipLPOAN_m8#64",
+  "label": "none",
+  "why": "No kept sentence on this board says a pawn push clears a square."
+ },
+ {
+  "id": "0ipLPOAN_m8#100",
+  "label": "remark",
+  "why": "Expecting a resignation is a remark no board fact carries."
+ },
+ {
+  "id": "0ipLPOAN_m8#106",
+  "label": "remark",
+  "why": "Book recommendation for studying; not a board fact."
+ },
+ {
+  "id": "0ipLPOAN_m8#109",
+  "label": "remark",
+  "why": "Personal opening preference."
+ },
+ {
+  "id": "0ipLPOAN_m8#134",
+  "label": "none",
+  "why": "Opening practical claim read only on the final mate board; nothing carries it."
+ },
+ {
+  "id": "0ipLPOAN_m8#152",
+  "label": "remark",
+  "why": "Vague taste remark about an unpleasant White idea."
+ },
+ {
+  "id": "0ipLPOAN_m8#176",
+  "label": "none",
+  "why": "No kept sentence on this board about the weaponized queen trade."
+ },
+ {
+  "id": "0ipLPOAN_m8#196",
+  "label": "none",
+  "why": "King on b1 appears, but no word on Kb1 as standard after long castling."
+ },
+ {
+  "id": "0ipLPOAN_m8#205",
+  "label": "none",
+  "why": "No sentence on attackers knowing the standard approach."
+ },
+ {
+  "id": "0ipLPOAN_m8#226",
+  "label": "none",
+  "why": "No sentence on taking on g7 only with Qh6 ready."
+ },
+ {
+  "id": "0ipLPOAN_m8#249",
+  "label": "remark",
+  "why": "General remark that the ideas are old; no board."
+ },
+ {
+  "id": "0ipLPOAN_m8#250",
+  "label": "remark",
+  "why": "Remark on pattern recognition; no board fact."
+ },
+ {
+  "id": "0ipLPOAN_m8#259",
+  "label": "none",
+  "why": "No board read; a chess pattern claim, not a remark."
+ },
+ {
+  "id": "0ipLPOAN_m8#261",
+  "label": "none",
+  "why": "No board read; nothing carries the set-up-a-follow-up habit."
+ },
+ {
+  "id": "0ipLPOAN_m8#265",
+  "label": "remark",
+  "why": "Study advice about seeing many games."
+ },
+ {
+  "id": "0ipLPOAN_m8#269",
+  "label": "remark",
+  "why": "Encouragement, no board fact."
+ },
+ {
+  "id": "0ipLPOAN_m8#271",
+  "label": "habitMoments",
+  "why": "habitMoments says Qb6 is played rarely though acceptable, the practical surprise."
+ },
+ {
+  "id": "0ipLPOAN_m8#292",
+  "label": "none",
+  "why": "No board read; a chess principle, not a remark."
+ },
+ {
+  "id": "0ipLPOAN_m8#299",
+  "label": "none",
+  "why": "No board read; a chess habit no sentence carries."
+ },
+ {
+  "id": "0ipLPOAN_m8#300",
+  "label": "none",
+  "why": "No board read; sacrifice principle not carried."
+ },
+ {
+  "id": "0ipLPOAN_m8#305",
+  "label": "none",
+  "why": "No board read; development principle not carried."
+ },
+ {
+  "id": "0ipLPOAN_m8#314",
+  "label": "none",
+  "why": "Nothing says the King's Indian works against any setup."
+ },
+ {
+  "id": "0ipLPOAN_m8#318",
+  "label": "none",
+  "why": "d6 prepares e5 is said, but not that the setup is no dogma."
+ },
+ {
+  "id": "0ipLPOAN_m8#325",
+  "label": "none",
+  "why": "No sentence on Black playing a White structure."
+ },
+ {
+  "id": "0ipLPOAN_m8#326",
+  "label": "remark",
+  "why": "Repertoire advice about move orders."
+ },
+ {
+  "id": "0ipLPOAN_m8#355",
+  "label": "none",
+  "why": "No sentence on calmly allowing the idea."
+ },
+ {
+  "id": "0ipLPOAN_m8#356",
+  "label": "none",
+  "why": "No sentence about not preventing every idea."
+ },
+ {
+  "id": "0ipLPOAN_m8#357",
+  "label": "none",
+  "why": "No 'is it really dangerous' check on this board."
+ },
+ {
+  "id": "0ipLPOAN_m8#358",
+  "label": "none",
+  "why": "Nothing on overusing prophylaxis."
+ },
+ {
+  "id": "0ipLPOAN_m8#363",
+  "label": "habitMoments",
+  "why": "habitMoments: before reacting, ask whether it is really a threat."
+ },
+ {
+  "id": "0ipLPOAN_m8#425",
+  "label": "remark",
+  "why": "General experience remark about a rook technique."
+ },
+ {
+  "id": "0ipLPOAN_m8#426",
+  "label": "remark",
+  "why": "Vague reference to an unnamed concept; nothing board-specific."
+ },
+ {
+  "id": "0ipLPOAN_m8#433",
+  "label": "remark",
+  "why": "Remark about a structure recurring with colours swapped."
+ },
+ {
+  "id": "0ipLPOAN_m8#435",
+  "label": "remark",
+  "why": "Memory of theory with reversed colours; no board fact."
+ },
+ {
+  "id": "0ipLPOAN_m8#436",
+  "label": "remark",
+  "why": "Remark about remembering reversed-colour positions."
+ },
+ {
+  "id": "0ipLPOAN_m8#447",
+  "label": "none",
+  "why": "situationLesson says no need for fancy play, but letting their ideas happen is missing."
+ },
+ {
+  "id": "0ipLPOAN_m8#450",
+  "label": "none",
+  "why": "Nothing about tying down defenders."
+ },
+ {
+  "id": "0ipLPOAN_m8#454",
+  "label": "remark",
+  "why": "Advice about self-directed improvement."
+ },
+ {
+  "id": "1AMYr01rkHE#2",
+  "label": "remark",
+  "why": "Advice is cut off; no content to carry."
+ },
+ {
+  "id": "1AMYr01rkHE#14",
+  "label": "breakNotReady",
+  "why": "breakNotReady counts the attackers on d4."
+ },
+ {
+  "id": "1AMYr01rkHE#26",
+  "label": "remark",
+  "why": "Remark about opponent rating and his speed."
+ },
+ {
+  "id": "1AMYr01rkHE#35",
+  "label": "none",
+  "why": "No slow-down habit sentence on this board."
+ },
+ {
+  "id": "1AMYr01rkHE#36",
+  "label": "none",
+  "why": "Critical-moment sentence is about the opponent, not the student."
+ },
+ {
+  "id": "1AMYr01rkHE#52",
+  "label": "remark",
+  "why": "Remark about the limits of his explanation."
+ },
+ {
+  "id": "1AMYr01rkHE#65",
+  "label": "remark",
+  "why": "Remark about the opponent's rating."
+ },
+ {
+  "id": "1AMYr01rkHE#78",
+  "label": "none",
+  "why": "moveJob says the bishop steps out of reach; 'no problem' not stated."
+ },
+ {
+  "id": "1AMYr01rkHE#82",
+  "label": "remark",
+  "why": "Stream remark asking viewers' patience."
+ },
+ {
+  "id": "1AMYr01rkHE#83",
+  "label": "remark",
+  "why": "Remark that the position is instructive."
+ },
+ {
+  "id": "1AMYr01rkHE#87",
+  "label": "remark",
+  "why": "Remark about the opponent's strength."
+ },
+ {
+  "id": "1AMYr01rkHE#93",
+  "label": "remark",
+  "why": "He says he is nervous; stream talk."
+ },
+ {
+  "id": "1AMYr01rkHE#96",
+  "label": "remark",
+  "why": "Remark about players' strength."
+ },
+ {
+  "id": "1AMYr01rkHE#101",
+  "label": "remark",
+  "why": "Guess about what the opponent knows."
+ },
+ {
+  "id": "1AMYr01rkHE#102",
+  "label": "remark",
+  "why": "Remark about the opponent's effort."
+ },
+ {
+  "id": "1AMYr01rkHE#108",
+  "label": "remark",
+  "why": "Remark that the opponent may be winning."
+ },
+ {
+  "id": "1AMYr01rkHE#109",
+  "label": "remark",
+  "why": "Remark about game length."
+ },
+ {
+  "id": "1AMYr01rkHE#113",
+  "label": "remark",
+  "why": "Remark about opponent strength."
+ },
+ {
+  "id": "1AMYr01rkHE#114",
+  "label": "remark",
+  "why": "Stream remark about rating and explanation."
+ },
+ {
+  "id": "1AMYr01rkHE#115",
+  "label": "remark",
+  "why": "Remark praising the opponent."
+ },
+ {
+  "id": "1AMYr01rkHE#117",
+  "label": "remark",
+  "why": "Remark about accuracy under time pressure."
+ },
+ {
+  "id": "1AMYr01rkHE#118",
+  "label": "remark",
+  "why": "Accuracy figures, not a board lesson."
+ },
+ {
+  "id": "1AMYr01rkHE#127",
+  "label": "none",
+  "why": "No sentence about accepting a cost to reach a goal."
+ },
+ {
+  "id": "1AMYr01rkHE#128",
+  "label": "none",
+  "why": "lineCut notes the bishop cut off, but the lesson is not said."
+ },
+ {
+  "id": "1AMYr01rkHE#131",
+  "label": "none",
+  "why": "No sentence treats bishop and pawn as one unit."
+ },
+ {
+  "id": "1AMYr01rkHE#132",
+  "label": "none",
+  "why": "No passive-but-useful piece lesson on this board."
+ },
+ {
+  "id": "1AMYr01rkHE#138",
+  "label": "none",
+  "why": "No lesson on attacking vs removing a weakness."
+ },
+ {
+  "id": "1AMYr01rkHE#139",
+  "label": "none",
+  "why": "No warning about pawn attacks helping remove a weakness."
+ },
+ {
+  "id": "1AMYr01rkHE#156",
+  "label": "none",
+  "why": "Closed-position reason for the d-file pressure not said."
+ },
+ {
+  "id": "1AMYr01rkHE#158",
+  "label": "remark",
+  "why": "Method remark about the broad picture first."
+ },
+ {
+  "id": "1AMYr01rkHE#159",
+  "label": "none",
+  "why": "Control of d4 as the theme not said."
+ },
+ {
+  "id": "1AMYr01rkHE#163",
+  "label": "none",
+  "why": "No attackers/defenders-per-square lesson here."
+ },
+ {
+  "id": "1AMYr01rkHE#164",
+  "label": "remark",
+  "why": "Time-per-move advice."
+ },
+ {
+  "id": "1AMYr01rkHE#178",
+  "label": "none",
+  "why": "Shift into a manoeuvring phase not said."
+ },
+ {
+  "id": "1AMYr01rkHE#179",
+  "label": "situationLesson",
+  "why": "Bring idle pieces into the game in a quiet stretch."
+ },
+ {
+  "id": "1AMYr01rkHE#194",
+  "label": "none",
+  "why": "Ask what the opponent wants is not said on this board."
+ },
+ {
+  "id": "1AMYr01rkHE#201",
+  "label": "habitMoments",
+  "why": "Answer the attack by attacking rather than run."
+ },
+ {
+  "id": "1AMYr01rkHE#243",
+  "label": "remark",
+  "why": "Remark about stronger opponents."
+ },
+ {
+  "id": "1AMYr01rkHE#246",
+  "label": "remark",
+  "why": "Stream talk about viewers and himself."
+ },
+ {
+  "id": "1rcEbI44WqE#7",
+  "label": "none",
+  "why": "Four Pawns ambition not said."
+ },
+ {
+  "id": "1rcEbI44WqE#8",
+  "label": "none",
+  "why": "Danger of not knowing the line not said."
+ },
+ {
+  "id": "1rcEbI44WqE#25",
+  "label": "none",
+  "why": "App calls Bg4 a mistake; pawn sac for development not said."
+ },
+ {
+  "id": "1rcEbI44WqE#31",
+  "label": "none",
+  "why": "Keeping d4 to hold the centre not said."
+ },
+ {
+  "id": "1rcEbI44WqE#52",
+  "label": "none",
+  "why": "Wait-and-see method not said."
+ },
+ {
+  "id": "1rcEbI44WqE#75",
+  "label": "remark",
+  "why": "Remark about chaos at this level."
+ },
+ {
+  "id": "1rcEbI44WqE#112",
+  "label": "remark",
+  "why": "Taste for patient play."
+ },
+ {
+  "id": "1rcEbI44WqE#122",
+  "label": "none",
+  "why": "Steady pressure producing blunders not said here."
+ },
+ {
+  "id": "1rcEbI44WqE#124",
+  "label": "none",
+  "why": "Blunder psychology not said."
+ },
+ {
+  "id": "1rcEbI44WqE#142",
+  "label": "situationLesson",
+  "why": "King to the centre away from mating nets."
+ }
+]
