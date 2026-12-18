@@ -5924,7 +5924,7 @@ export function renderMoveTradesLeave(v: { sans: readonly string[]; first: LineS
   return rotateStem([
     `After ${line}, ${material}, but ${gifts}.`,
     `${openSentence(line)}: ${material}, and the trades leave more than the count shows: ${gifts}.`,
-  ], stemKeyOf(`${v.fenStart}|${v.sans.join(' ')}|gifts`));
+  ], stemKeyOf(`${v.fenStart}|${v.sans.join(',')}|gifts`));
 }
 
 /** TWO PIECES ON ONE LINE (`pinPressure.findPinLines`). `mine`: the pieces
@@ -6396,7 +6396,7 @@ export function renderShotStopped(x: ShotStopped, student: 'w' | 'b'): string {
 export function renderInsideTry(pathSans: readonly string[], text: string): string {
   // Lower-case a leading word ("If", "Two"), never a move ("Nxe5 and Ng5 …").
   const lead = continueSentence(text);
-  return `After ${pathSans.join(' ')}, ${lead}`;
+  return `After ${andList(pathSans)}, ${lead}`;
 }
 
 /** THE MOVE THE GAME TURNED ON (`gameBreakthrough`), said in review from the

@@ -113,7 +113,7 @@ export async function refuteWrongTry(args: {
     // (the solver's view): the cause is priced as Review prices it.
     const bestCpWhite = best && 'moves' in best ? best.cpWhite : null;
     const costCp = bestCpWhite !== null && cpWhite !== null ? Math.max(0, (solver === 'w' ? 1 : -1) * (bestCpWhite - cpWhite)) : null;
-    const computedCause = bestSan ? correctionCauseFromBoard({ secondReads: { reply: [earlier], best: [] }, fenBefore: args.fenBefore, playedSan: args.wrongSan, moverColor: solver === 'w' ? 'white' : 'black', bestSan, bestLineUci: bestMoves, replyLineUci: line, costCp, quality: 'mistake', surface: 'puzzle' }) : null;
+    const computedCause = bestSan ? correctionCauseFromBoard({ priorMove: null, secondReads: { reply: [earlier], best: [] }, fenBefore: args.fenBefore, playedSan: args.wrongSan, moverColor: solver === 'w' ? 'white' : 'black', bestSan, bestLineUci: bestMoves, replyLineUci: line, costCp, quality: 'mistake', surface: 'puzzle' }) : null;
     const w = bestSan ? correctionWhy({ fenBefore: args.fenBefore, playedSan: args.wrongSan, bestSan, replyLineUci: line, bestLineUci: bestMoves, namedSquares: [], computedCause }) : null;
     if (w?.unit) {
       const played = w.unit.proof.uci[0];

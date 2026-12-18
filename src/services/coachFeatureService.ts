@@ -85,7 +85,7 @@ import { voiceFacts } from './coachApi';
 // `voiceFacts` — no coachService.ask / free-LLM prose, no per-move segment
 // LLM call (those are deterministic via `buildReviewSegments`).
 import { logAppAudit } from './appAuditor';
-import { errorWhy, errorWhyFor, recordSecondReads } from './inaccuracyCall';
+import { errorWhyFor, recordSecondReads } from './inaccuracyCall';
 import { attachCalcLines } from './mistakePuzzleService';
 import { betterMoveReason, priorMoveLeadingTo } from './inaccuracyCall';
 import { toOtherSeat } from '../utils/seatPronouns';
@@ -96,8 +96,7 @@ import { renderPvEvidence, renderFundamentalsRecap, isMethodSentence } from './p
 import { fundamentalReply, sameReplyAsGrade } from './mistakeTurnLine';
 import { resolveCoachNarration } from '../utils/coachNarration';
 import { theoryBookAt } from './openingSlip';
-import { KIND_HABIT, MISTAKE_KIND_LINE, correctionComputedCause, mistakeKind } from './mistakeLadder';
-import { NEW_GAME_MEMORY, composeMistakeLesson } from './mistakeLesson';
+import { KIND_HABIT, MISTAKE_KIND_LINE, correctionCauseFromBoard, mistakeKind } from './mistakeLadder';
 import { processPraise } from './processPraise';
 import type { PriorMove } from './inaccuracyCall';
 import { bookDepartureWhy, correctionWhy, decisionWhy, reviewCorrectionText, reviewDecisionText, whyUnitClaims } from './whyUnit';
@@ -1693,7 +1692,7 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
   // An inaccuracy off the book is playable, never a mistake: the correction
   // floor for a departure is a real cost (mistake and worse).
   if (c !== 'book') {
-    const bw = bookDepartureWhy({ fenBefore, playedSan: m.san, book: theoryBookAt(history), worse: c === 'mistake' || c === 'blunder' || c === 'miss', replyLineUci: m.pv?.afterPlayed ?? [], bookLineUci: m.bestMove ? [m.bestMove, ...(m.pv?.afterBest ?? [])] : [], namesMoves: true, lesson });
+    const bw = bookDepartureWhy({ fenBefore, playedSan: m.san, book: theoryBookAt(history), worse: c === 'mistake' || c === 'blunder' || c === 'miss', replyLineUci: m.pv?.afterPlayed ?? [], bookLineUci: m.bestMove ? [m.bestMove, ...(m.pv?.afterBest ?? [])] : [], namesMoves: REVIEW_WRITER.namesStudentMoves, lesson });
     if (bw) return { text: bw.text, claims: [`better-move:${bw.bookSan}`, ...(bw.unit ? whyUnitClaims(bw.unit, fenBefore) : [])], state: 'built', book: true };
   }
   if (fault) {
@@ -1705,11 +1704,8 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
     // positional reader's cause in Learn.
     let moverColor: 'white' | 'black' = 'white';
     try { moverColor = new Chess(fenBefore).turn() === 'w' ? 'white' : 'black'; } catch { /* white */ }
-    const ew = errorWhy({ secondReads: recordSecondReads(m.pv), costCp: m.costCp ?? null, fenBefore, playedSan: m.san, moverColor, bestSan, bestLineUci, replyLineUci: m.pv?.afterPlayed ?? [], missedMate: null, allowedMate: null, bestMate: null, quality: c === 'miss' ? 'mistake' : c, priorMove: prior, namesBetterMove: false });
-    // …and the lesson's recipe where the error computer has no words (the
-    // positional reader's cause, e.g. a colour conceded), as Learn reads it.
-    const lesson = composeMistakeLesson({ ew, fenBefore, playedSan: m.san, replyLineUci: m.pv?.afterPlayed ?? [], bestSan, bestLineUci, seat: 'you', costCp: m.costCp ?? null, surface: 'review', holdOf: () => undefined, log: false, ply: rot, memory: NEW_GAME_MEMORY });
-    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci, namedSquares: [], computedCause: correctionComputedCause(ew, { fenBefore, bestLineUci, costCp: m.costCp ?? null }, lesson.slots.lesson ?? null) });
+    const computedCause = correctionCauseFromBoard({ secondReads: recordSecondReads(m.pv), costCp: m.costCp ?? null, fenBefore, playedSan: m.san, moverColor, bestSan, bestLineUci, replyLineUci: m.pv?.afterPlayed ?? [], quality: c === 'miss' ? 'mistake' : c, priorMove: prior, surface: 'review', ply: rot });
+    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci, namedSquares: [], computedCause });
     if (!r.unit) return { text: null, claims: [], state: r.missing };
     // THE MISTAKE KIND, with its fix (COACH-PERSONA §4): one fixed line after
     // the why; its habit closes the move (said last, `habitTail`).

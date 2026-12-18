@@ -372,10 +372,15 @@ export function correctionCauseFromBoard(a: {
   quality: 'inaccuracy' | 'mistake' | 'blunder';
   /** The surface the lesson is read for (its log row). */
   surface: string;
+  /** The move before this one (the error computer reads what it changed);
+   *  null where the surface holds no game (a chat slip, a puzzle's try). */
+  priorMove: Parameters<typeof errorWhy>[0]['priorMove'];
+  /** Rotation key of the lesson's words (the ply); omitted where there is none. */
+  ply?: number;
 }): Parameters<typeof correctionWhy>[0]['computedCause'] {
   try {
-    const ew = errorWhy({ secondReads: a.secondReads, costCp: a.costCp, fenBefore: a.fenBefore, playedSan: a.playedSan, moverColor: a.moverColor, bestSan: a.bestSan, bestLineUci: [...a.bestLineUci], replyLineUci: [...a.replyLineUci], missedMate: null, allowedMate: null, bestMate: null, quality: a.quality, priorMove: null, namesBetterMove: false });
-    const lesson = composeMistakeLesson({ ew, fenBefore: a.fenBefore, playedSan: a.playedSan, replyLineUci: a.replyLineUci, bestSan: a.bestSan, bestLineUci: a.bestLineUci, seat: 'you', costCp: a.costCp, surface: a.surface, holdOf: () => undefined, log: false, memory: NEW_GAME_MEMORY });
+    const ew = errorWhy({ secondReads: a.secondReads, costCp: a.costCp, fenBefore: a.fenBefore, playedSan: a.playedSan, moverColor: a.moverColor, bestSan: a.bestSan, bestLineUci: [...a.bestLineUci], replyLineUci: [...a.replyLineUci], missedMate: null, allowedMate: null, bestMate: null, quality: a.quality, priorMove: a.priorMove, namesBetterMove: false });
+    const lesson = composeMistakeLesson({ ew, fenBefore: a.fenBefore, playedSan: a.playedSan, replyLineUci: a.replyLineUci, bestSan: a.bestSan, bestLineUci: a.bestLineUci, seat: 'you', costCp: a.costCp, surface: a.surface, holdOf: () => undefined, log: false, ...(a.ply !== undefined ? { ply: a.ply } : {}), memory: NEW_GAME_MEMORY });
     return correctionComputedCause(ew, { fenBefore: a.fenBefore, bestLineUci: [...a.bestLineUci], costCp: a.costCp }, lesson.slots.lesson ?? null);
   } catch { return null; }
 }
