@@ -521,6 +521,27 @@ export interface TryLine {
   candidateWhy: CandidateWhy;
 }
 
+/** THE TRY'S PRICE: the claims that settle what the try comes to — material
+ *  won or lost, the engine's word on it, a mate, the level or winning ending it
+ *  reaches. Every other claim read past the try's own move describes a board
+ *  ALONG its line ("after Nxc5 …Nd4, the knight is on d4, where it hits …"). */
+const TRY_PRICE_KINDS: ReadonlySet<TryClaim['kind']> = new Set<TryClaim['kind']>([
+  'wins', 'verdict', 'best-alone', 'recapture-loses', 'compare', 'other-capture-worse', 'threatens-mate', 'shield-mate',
+  'settles-ahead', 'keeps-lead', 'trades-level', 'ending-level', 'level-ending', 'takes-all-lose', 'forced-give',
+  'also-hangs', 'drops-hit', 'leaves-taken', 'lets-escape', 'gambit',
+]);
+
+/** WHAT A TRY'S FACT IS TO THE TRY: its PRICE (what it comes to), an EFFECT
+ *  of the try itself (what it hits, threatens, unpins), or a description of a
+ *  board ALONG its line — read past the try's own move and not a price
+ *  ("after Nxc5 …Nd4, the knight is on d4, where it hits …"). A description
+ *  is support for the try's price and why, never their lead (the composer). */
+export type TryRole = 'price' | 'effect' | 'line';
+export function tryLineRole(t: Pick<TryLine, 'path' | 'claim'>): TryRole {
+  if (TRY_PRICE_KINDS.has(t.claim.kind)) return 'price';
+  return t.path.length > 1 ? 'line' : 'effect';
+}
+
 /** How far into a try's line its boards are read (his tries run 2–5 moves; the material count needs the line to settle). */
 export const TRY_PLIES = 12;
 /** Costs (cp, mover's seat) for the engine's word on a try. */

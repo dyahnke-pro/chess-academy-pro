@@ -205,7 +205,7 @@ export interface ComposedThought {
   /** The facts that spoke, in spoken order. */
   kept: ThoughtFact[];
   /** Facts that did not speak, and why — so a quiet move is diagnosable. */
-  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' | 'not-his-idea' | 'one-reason' | 'try-cap' | 'idea-owned-by-line' }>;
+  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' | 'not-his-idea' | 'one-reason' | 'try-cap' | 'idea-owned-by-line' | 'support' }>;
 }
 
 /** THE STEPS ANOTHER LINE ON THIS MOVE ALREADY LEADS (Review's rule or point
@@ -694,8 +694,51 @@ function touchesMove(f: ThoughtFact, moveSquares: ReadonlySet<string> | null): n
   return n;
 }
 
+/** THE TRY A FACT IS ABOUT (UCI), for the facts that weigh a move not played:
+ *  a try's own read (`try:<uci>:…`, `tempting:<uci>`, `no-threat:<uci>:…`) or
+ *  the alternative the move beats (its squares are the move's from and to).
+ *  Null: not a try's fact. */
+export function tryKeyOf(f: ThoughtFact): string | null {
+  if (!TRY_SOURCES.has(f.source)) return null;
+  for (const c of f.claims) { const m = /^[a-z-]+:([a-h][1-8][a-h][1-8][qrbn]?)(?::|$)/.exec(c); if (m) return m[1]; }
+  if ((f.source === 'alternatives' || f.source === 'refuted') && f.squares.length >= 2) return `${f.squares[0]}${f.squares[1]}`;
+  return null;
+}
+
+/** A TRY SAYS ITS PRICE, THEN ITS WHY, THEN WHAT IT DOES, THEN ITS LINE'S
+ *  BOARDS: the alternative the move beats and what it costs ("Anything else,
+ *  like Ng5, gives up about half a point", "Nh5 is about as good"), the
+ *  board's reason it falls short (`whyNotMove`, "Ng5 leaves your knight
+ *  loose"), an effect of the try itself, and last a description of a board
+ *  along its line — support, never the lead. */
+function tryRoleRank(f: ThoughtFact): number {
+  if (f.source === 'alternatives' || f.source === 'refuted' || f.tryRole === 'price') return 0;
+  if (f.computer === 'whyNotMove') return 1;
+  return f.tryRole === 'line' ? 3 : 2;
+}
+
+/** Each try speaks where its strongest fact ranks, led by its price and why:
+ *  the try's facts keep their places in the order, refilled in role order. */
+function tryLeadsWithItsPrice(sorted: ThoughtFact[]): ThoughtFact[] {
+  const byTry = new Map<string, number[]>();
+  sorted.forEach((f, i) => { const k = tryKeyOf(f); if (k) byTry.set(k, [...(byTry.get(k) ?? []), i]); });
+  const out = [...sorted];
+  for (const slots of byTry.values()) {
+    if (slots.length < 2) continue;
+    const facts = slots.map((i) => sorted[i]).sort((a, b) => tryRoleRank(a) - tryRoleRank(b));
+    slots.forEach((i, j) => { out[i] = facts[j]; });
+  }
+  return out;
+}
+
 function orderWith(record: ThoughtRecord | null, moveSquares: ReadonlySet<string> | null): (a: ThoughtFact, b: ThoughtFact, ia: number, ib: number) => number {
   return (a, b, ia, ib) => (PINNED[a.step] - PINNED[b.step])
+    // A DESCRIPTION OF A BOARD ALONG A TRY'S LINE IS SUPPORT, never a lead
+    // ("After Nxc5 …Nd4, the knight is on d4" carries the try's whole stake
+    // and led the choices, holding the try's own why — "Ng5 leaves your
+    // knight loose" — and the gap reason behind it as the same idea). The
+    // try's price and its why say the choice; its line's boards follow them.
+    || (Number(a.tryRole === 'line') - Number(b.tryRole === 'line'))
     || (touchesMove(b, moveSquares) - touchesMove(a, moveSquares))
     // THE STAKES LEAD (David's ruling): the biggest thing on the board is the
     // first thing said, whichever step it belongs to. An unstaked fact ranks
@@ -805,7 +848,7 @@ export function composeThought(
   for (const f of facts) if (f.text.trim() && saidWithMore(f)) held.push({ fact: f, why: 'same-idea' });
   const indexed = facts.map((f, i) => ({ f, i })).filter(({ f }) => f.text.trim().length > 0 && !saidWithMore(f));
   const order = orderWith(record, moveSquares);
-  const sorted = indexed.sort((x, y) => order(x.f, y.f, x.i, y.i)).map(({ f }) => f);
+  const sorted = tryLeadsWithItsPrice(indexed.sort((x, y) => order(x.f, y.f, x.i, y.i)).map(({ f }) => f));
 
   // ONLY THE IDEAS HE WOULD SAY (see the bar above, David 2026-12-04). A fact
   // is held when it is below the bar, the same claim as one already picked,
@@ -853,7 +896,23 @@ export function composeThought(
     // CLAIMS MATCH (David 2026-12-09: computed and not said is open; Review is
     // the deep dive): two tries share squares and still say different things.
     // Learn keeps its one reason a move.
-    if (picked.some((p) => p.step === f.step && sameIdea(p, f) && (surface !== 'review' || (claimsMatchWithin(p, f) && !addsSquare(p, f))))) { held.push({ fact: f, why: 'same-idea' }); continue; }
+    // ONE TRY, ONE IDEA; TWO TRIES, TWO (the reversed matrix, 2026-12-17): the
+    // weighed moves are told apart by the move, never by a square they share —
+    // Nd6 and Ng5 both start on e4 and are two choices, and "Anything else,
+    // like Ng5, gives up about half a point" was held behind Nd6's line. Off
+    // Review (the deep dive, every finding), a try says one fact: its lead.
+    const fTry = tryKeyOf(f);
+    const oneIdea = (p: ThoughtFact): boolean => {
+      const pTry = tryKeyOf(p);
+      if (fTry && pTry) return fTry === pTry && (surface !== 'review' || (claimsMatchWithin(p, f) && !addsSquare(p, f)));
+      return sameIdea(p, f) && (surface !== 'review' || (claimsMatchWithin(p, f) && !addsSquare(p, f)));
+    };
+    if (picked.some((p) => p.step === f.step && oneIdea(p))) { held.push({ fact: f, why: 'same-idea' }); continue; }
+    // A BOARD ALONG A TRY'S LINE IS SUPPORT, NEVER AN ANSWER: an asked
+    // question says the choice — the try's price and why — and not a board
+    // down its line on its own (the chat answer to "why is Qxc5 best?" opened
+    // "After Nxc5 …Nd4, the knight is on d4" and ran to fifteen facts).
+    if (surface === 'chat' && f.tryRole === 'line') { held.push({ fact: f, why: 'support' }); continue; }
     // THE RECORD PROVES IT: a skill the student holds (green) is not taught
     // again — unless it is a danger now, or a consequence the board hides
     // (one rule with Learn's threat voice: green and hidden still speaks).
