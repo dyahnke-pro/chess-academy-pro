@@ -17,6 +17,7 @@
 // drift this file exists to end.
 //
 // A LEAF: types and tables — no chess.
+import type { TryRole } from './tryLines';
 import type { FactKind } from './reviewFacetRank';
 import type { ThoughtStep } from './thoughtComposer';
 import type { AspectKind } from './reviewMoveBriefing';
@@ -728,6 +729,10 @@ export interface CoachFact {
   fen: string;
   /** A try's fact: why the try is a real candidate. Absent: not a try. */
   candidateWhy?: CandidateWhy;
+  /** A try's fact from `tryLines`: the try's price, an effect of the try
+   *  itself, or a description of a board along its line (`tryLineRole`) —
+   *  the composer says a try's price and why ahead of its line's boards. */
+  tryRole?: TryRole;
   /** A second board it may describe (the one before the move). */
   altFen?: string;
   /** The lines it says, played on the board. */

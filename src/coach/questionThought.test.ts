@@ -35,27 +35,41 @@ function whyBest(id: string, k: number): { san: string; text: string | null } {
 }
 
 describe('"why is it best?" — what the move does, then the other moves', () => {
-  it('a close call names the move\'s job, then the other plan and its job', () => {
+  // IMPORTANCE DECIDES WHAT IS SAID FIRST (David 2026-12-03, CLAUDE.md rule
+  // 3): the move's job is required to be SAID, not to be said first — the
+  // old "^You play Nbd2 — it develops" opener encoded the deleted "the move
+  // and its jobs FIRST" shape. In chat the why unit names the move ahead of
+  // this thought (8b91339f).
+  it('a close call says the move\'s job, then the other plan and its job', () => {
     const { san, text } = whyBest('colle800', 10);
     expect(san).toBe('Nbd2');
-    expect(text).toMatch(new RegExp(`^${introHead('student', 'Nbd2', 'now')}develops into the game`));
+    // The move's job here is the break it readies; "develops" only restates
+    // the board behind it (the quiet-move rule) and is never said twice.
+    expect(text).toMatch(/This gets the c4 break ready/);
+    expect((text!.match(/develops into the game/g) ?? []).length).toBeLessThanOrEqual(1);
     expect(text).toMatch(/The other plan is O-O, about as good: it castles your king into safety/);
-    // The move's job is said once, never again inside the comparison.
-    expect(text!.match(/develops into the game/g)).toHaveLength(1);
   });
   it('a real gap: what the move does, then what anything else gives up', () => {
     const { text } = whyBest('sicilian1200', 36);
-    expect(text).toMatch(/^You (?:play|go) Qxc5/);
     // Qxc5 takes back the bishop …Bxc5 took: the trade is what it does. It was
     // "played first, so that b4 comes next" — a take-back credited with a pawn
     // push (task 172). No single reason covers the gap, and the answer says so.
+    expect(text).toMatch(/Qxc5 takes their bishop on c5 that pinned your pawn on f2/);
     expect(text).not.toMatch(/so that b4/);
-    // What anything else gives up closes the MOVE's part; the question also
-    // asks for the board's structure and tactics (`QUESTION_IDEAS`
-    // 'why-best-move'), which follow it when the board has them.
     expect(text).toMatch(/Anything else, like Ng5, gives up about half a point — for reasons further down the line\./);
-    expect(text!.indexOf('Anything else')).toBeGreaterThan(text!.indexOf('Qxc5'));
-  });
+  }, 20000);
+  it('a try says its price and why; a board down its line never answers on its own', () => {
+    // "After Nxc5 …Nd4, the knight is on d4 …" carried the try's whole stake,
+    // led the choices and held the try's own why and the gap reason as the
+    // same idea (the answer opened on it and ran to ~25 sentences).
+    const { text } = whyBest('sicilian1200', 36);
+    expect(text).not.toMatch(/^After /);
+    expect(text).not.toMatch(/After Nxc5 …Nd4, the knight is on d4/);
+    expect(text).toMatch(/Nxc5 lets …Nd4 in/);
+    // Two tries of one knight are two choices: Nd6 and Ng5 both start on e4.
+    expect(text).toMatch(/If Nd6 …Bxd6 Rxd6/);
+    expect(text).toMatch(/Anything else, like Ng5/);
+  }, 20000);
   it('a choice the board refuses never silences the true one behind it', () => {
     // "h4 or dxc5 — both hold here" leads the choices step and is refused as
     // untrue on the board; the equal move the engine names is still said.

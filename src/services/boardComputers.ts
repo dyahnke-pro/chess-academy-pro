@@ -82,7 +82,7 @@ import { temptingRefuted, temptingOnBoard, standingRefutations, alsoGood, square
 import { pictureVerdictOf, type PictureConclusions, type PictureLedgerIn } from './pictureVerdict';
 import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
-import { tryLines } from './tryLines';
+import { tryLines, tryLineRole } from './tryLines';
 import { dotted } from '../utils/sanMark';
 import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard, renderCastleByHandStanding, renderPawnLeftHoles, renderLeverShut, renderPawnPassedHole } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
@@ -4629,7 +4629,7 @@ export const BOARD_COMPUTERS = {
         const made = fact({ key: t.key, claims: t.claims, text, proof: mateLine ?? squaresProof(text, t.squares) ?? NO_PROOF.description, squares: t.squares,
           stakes: costStakes(t.costCp), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && t.uci !== played, thread: LOCAL_THREAD, fen });
         // A try carries why it is weighed (the decider caps tries by it).
-        return { ...made, candidateWhy: t.candidateWhy };
+        return { ...made, candidateWhy: t.candidateWhy, tryRole: tryLineRole(t) };
       }).filter((f) => f.text.length > 0);
     }),
     computer: 'tryLines',
