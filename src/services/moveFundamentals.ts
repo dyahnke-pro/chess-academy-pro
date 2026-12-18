@@ -229,8 +229,8 @@ export interface MoveFundamental {
  * A `Record` over the union, so a NEW positive fundamental fails to compile
  * until someone decides where it files. `null` is an HONEST answer and not a
  * placeholder: not every strength has a matching hole in the tag set, and
- * inventing one would be fabricated data (G3). Two are null today and that is
- * the correct count, not a backlog.
+ * inventing one would be fabricated data (G3). Three are null today (center,
+ * luft, promotion) and that is the correct count, not a backlog.
  */
 export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId | null> = {
   development: 'neglected-development',
@@ -246,18 +246,25 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'king-activity': 'passive-king-endgame',
   'open-file': 'passive-rook',
   prophylaxis: 'missed-opponents-threat',
-  'square-race': null,
-  'guards-two': null,
-  'guard-handover': null,
-  'right-rook': null,
-  'guarded-landing': null,
-  'recapture-pinned': null,
-  'x-ray': null,
-  'mate-if-moves': null,
-  'cuts-guard': null,
-  'readies-development': null,
-  'covers-fork': null,
-  'recapture-structure': null,
+  // Developing a minor before their move takes its square — the development
+  // habit, from the other side.
+  'square-race': 'neglected-development',
+  // Guarding two units they were winning — material left hanging, from the
+  // other side.
+  'guards-two': 'hung-material',
+  'guard-handover': 'abandoned-defence',
+  'right-rook': 'passive-rook',
+  'guarded-landing': 'hung-material',
+  // Not taking back with the pinned piece — reading their pin.
+  'recapture-pinned': 'missed-their-pin',
+  'x-ray': 'missed-your-x-ray',
+  // One piece of theirs tied to holding the mate — an overloaded defender.
+  'mate-if-moves': 'missed-your-overload',
+  'cuts-guard': 'missed-your-interference',
+  'readies-development': 'neglected-development',
+  'covers-fork': 'missed-their-fork',
+  // Taking back with the piece so the pawns stay whole.
+  'recapture-structure': 'created-pawn-weakness',
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -279,7 +286,8 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   // Taking or chasing a lone guard is the move whose absence files
   // `missed-guard-removal` under your guard removal.
   'remove-guard': 'missed-your-guard-removal',
-  'pawn-job': null,
+  // Taking back toward the centre — the very habit `capture-toward-centre` files.
+  'pawn-job': 'capture-toward-centre',
   'rook-behind-pawn': 'passive-rook',
   // Opening the file with the queens facing hands them the trade — the break
   // came too early.

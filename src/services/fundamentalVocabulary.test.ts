@@ -76,8 +76,18 @@ describe('the fundamentals vocabularies reconcile', () => {
     // of a piece). It files under `missed-your-guard-removal` (was
     // `missed-tactic` until WO-MOTIFS-01), the tag its negative twin
     // `missed-guard-removal` files under.
+    //
+    // 21 → 34 on 2026-12-18 (the Danya build, his named ideas): square-race
+    // and readies-development → `neglected-development`; guards-two and
+    // guarded-landing → `hung-material`; guard-handover → `abandoned-defence`;
+    // right-rook → `passive-rook`; recapture-pinned → `missed-their-pin`;
+    // x-ray → `missed-your-x-ray`; mate-if-moves → `missed-your-overload`;
+    // cuts-guard → `missed-your-interference`; covers-fork →
+    // `missed-their-fork`; recapture-structure → `created-pawn-weakness`; pawn-job →
+    // `capture-toward-centre` —
+    // each the same habit from the other side.
     const mapped = Object.keys(MOVE_FUNDAMENTAL_TAG).length;
-    expect(mapped).toBe(21);
+    expect(mapped).toBe(34);
   });
 
   it('THE STRUCTURE CROSSES THE BOUNDARY — ids reach a caller, not just prose', () => {
