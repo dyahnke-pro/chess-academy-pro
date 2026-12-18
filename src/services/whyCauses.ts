@@ -290,7 +290,7 @@ export function goodIsForcing(fen: string, good: Side, other: Side, mover: Color
   const hitter = VAL[good.move.piece];
   for (const row of good.board.board()) for (const p of row) {
     if (!p || p.color !== them || p.type === 'k') continue;
-    if (!good.board.attackers(p.square, mover).includes(good.move.to as Square)) continue;
+    if (!good.board.attackers(p.square, mover).includes(good.move.to)) continue;
     if (before.attackers(p.square, mover).length > 0 && VAL[p.type] <= hitter) continue;
     if (VAL[p.type] > hitter || (p.type !== 'p' && good.board.attackers(p.square, them).length === 0)) return true;
   }
