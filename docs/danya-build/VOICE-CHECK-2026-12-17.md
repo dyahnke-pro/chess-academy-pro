@@ -532,3 +532,14 @@ Code at 0d768ecf (danya-finish after the comb + hand-walk fixes). 526 spoken tur
 | review | The f-file is already half-open toward your king on g8, with their rook on f1: no pawn storm is needed to get at it. Bg5 runs into …h6, which hits their bishop on g5, so you gain a tempo. The engine prefers Qe1. Bg5 clears the line, so their queen on d1 now guards their rook on a1. You castle as wel | multi-idea | Keep castling short and why. Do not call h6 a weak hole and then recommend …h6. Trim the long Bg5–Ne3 line, the repeated f-file sentence, and the pile of rules at the end. |
 | review | Qe1 was the better move and kept their dark-squared bishop's choice open. That move settles it before they know where it belongs. Their bishop on g5 does you a favour: the pawn to h6 now comes with gain of time, hitting the bishop they just moved. Your plan in the best line: …h6 hits their bishop, a | repeats-itself | Say once that Bg5 let …h6 come with tempo and that Qe1 was better because of e3. Cut the double inaccuracy verdicts with pawn values and the confusing 'Qe1 ignores it' line. |
 | review | …Ngxe5 works by the count: your knight took on e5 with two more behind it, your bishop on g7 and your knight on c6, against one guard, their knight on f3. The capture on e5 isn't going anywhere. Leave it hanging over them and make the useful move first: the threat is the stronger weapon. With a pawn | contradicts-itself | Do not advise leaving the capture hanging and then praise grabbing it. Pick the line taken and explain it in players' words without 'seven pawns against six'. |
+
+## Second pass, after the fixes (2026-12-18 ~00:30 CT, 453 of 513 turns judged)
+| measure | before | after |
+|---|---|---|
+| master-game shares in Review + lesson turns | 114 | 0 |
+| square counts as a reason ("nine of them", "sweeps nine squares") | 13 | 3 → 0 after 6ac79ee5 |
+| turns flagged orphan-it | 190 | 151 |
+| turns flagged contradicts-itself | 258 | 220 |
+Note: Review and lesson "turns" are whole walks of many sentences, so multi-idea / repeats
+flags on them measure the walk, not one line; the Learn baseline lane is what the door is
+HANDED (computePositionFacts), not what it says — the door's one-reason rule is not measured here.
