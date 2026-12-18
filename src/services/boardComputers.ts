@@ -423,6 +423,11 @@ function stockStem(led: string): string {
  *  surface keeps them behind its Theory button). */
 const BOOK_STATISTIC_KINDS: ReadonlySet<string> = new Set(['book-standing', 'book-reply', 'book-score']);
 const BOOK_HABITS: ReadonlySet<string> = new Set(['book-standing', 'book-compare', 'club-practice']);
+/** The habit moments whose whole sentence is a statistic — a master-game or
+ *  club share, a score, the reply model's odds (voice check 2026-12-17:
+ *  "Nf6 is the main road: 73% of master games here go this way"). Held where
+ *  the surface keeps the book's statistics behind its Theory button. */
+const STATISTIC_HABITS: ReadonlySet<string> = new Set(['book-standing', 'book-compare', 'club-practice', 'sideline-answer', 'sideline-met', 'reply-findable']);
 import { renderHabitMoment } from './teachingSentence';
 import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderKingGuard, renderQuietWing, renderOpeningRoads, renderFileTarget, renderStandingColour } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
@@ -1391,9 +1396,11 @@ export interface BoardContexts {
   /** THE QUEEN'S FIRST STEP (`queenFirstStep`). */
   queenFirstStep: { words: MoveWords };
   /** THE ROADS ANOTHER MOVE ORDER OPENS (`altMoveRoads`): the game's moves to the board. */
-  altMoveRoads: { words: MoveWords; history: readonly string[] };
+  altMoveRoads: { words: MoveWords; history: readonly string[];
+    /** REQUIRED — may the masters' shares be said (`bookStatistics`)? */
+    statistics: boolean };
   /** THE STRUCTURE IN THE MASTERS' GAMES (`structureStats`). */
-  structureStats: { words: MoveWords; student: Color; /** the engine's lines on the board before the move: its best line and the weighed tries */ lines: ReadonlyArray<{ moves: readonly string[] }> };
+  structureStats: { words: MoveWords; student: Color; /** REQUIRED — may the book's game counts be said (`bookStatistics`)? */ statistics: boolean; /** the engine's lines on the board before the move: its best line and the weighed tries */ lines: ReadonlyArray<{ moves: readonly string[] }> };
   /** THE ATTACKER TRADED OFF AS IT ARRIVES (`lineTradeOff`): `before`, the engine's lines on the board before the move. */
   lineTradeOff: { words: MoveWords; student: Color; before: readonly AnalysisLine[] };
   moveCut: { words: MoveWords };
@@ -1445,7 +1452,10 @@ export interface BoardContexts {
    *  the centre opened, the king walking out, the assets to convert, the won
    *  ending's order, the move that wins most. `history`: the moves before it
    *  from the start (empty when unknown); `before`/`after`: the engine reads. */
-  habitMoments: { words: MoveWords; student: Color; history: readonly string[]; before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; every?: ReadonlyArray<{ uci: string; cp: number }> | null; clock?: GameClock | null };
+  habitMoments: { words: MoveWords; student: Color; history: readonly string[];
+    /** REQUIRED — may the moments that ARE the book's statistics (shares,
+     *  scores, the reply model's odds: `STATISTIC_HABITS`) be said? */
+    statistics: boolean; before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; every?: ReadonlyArray<{ uci: string; cp: number }> | null; clock?: GameClock | null };
   /** WHAT THE MOVE IS FOR (`purposeIdeas`): the room it clears for the next
    *  move in a line, where the piece heads, the x-ray it lines up, the pin it
    *  steps out of, the queen brought out, the pressure it adds, two threats at
@@ -1641,7 +1651,10 @@ export interface BoardContexts {
   /** The dead wing after `san`, and where the play is. */
   deadWing: { fenBefore: string; san: string; student: Color };
   /** The sideline's practical frame (`history`: the game to the board). */
-  offMainRoad: { history: readonly string[]; student: Color };
+  offMainRoad: { history: readonly string[]; student: Color;
+    /** REQUIRED — the frame IS a statistic (a share, a game count): said only
+     *  where the surface says the book's statistics (`bookStatistics`). */
+    statistics: boolean };
   /** THE DANYA HAVE-CHECK COMPUTERS, BATCH 2 (2026-11-19). `lines`: the
    *  engine's top lines on `fen` (White's view, UCI), best first or not. The
    *  strike that has to come now, before their reply closes it. */
@@ -8030,7 +8043,7 @@ export const BOARD_COMPUTERS = {
   structureStats: {
     // THE STRUCTURE IN THE MASTERS' GAMES (mirror PmStO-m1Eu4 #33 #30 #59
     // #229 #2): counts from the master-game sample, said with the count.
-    read: ({ words: w, student, lines }, fact) => safe(() => {
+    read: ({ words: w, student, lines, statistics }, fact) => safe(() => {
       let fenAfter: string;
       try { const c = new Chess(w.fenBefore); c.move(w.san); fenAfter = c.fen(); } catch { return null; }
       const out: Array<ReturnType<typeof moveIdeaFact>> = [];
@@ -8062,7 +8075,8 @@ export const BOARD_COMPUTERS = {
         if (d) out.push(moveIdeaFact(fact, w, { kind: 'structure-plan', idea: 'structure', weight: 40, text: renderD5Sacrifice({ mine: student === 'w', ...d }), squares: ['d5', 'e6', d.cpawn], extraClaims: [`structure-d5-sac:${d.cpawn}`] }));
       }
       // a Sicilian sideline and the open trade it still reaches
-      const book = mastersMovesSync(w.fenBefore);
+      // the open trade's master-game counts are the book's statistics
+      const book = statistics ? mastersMovesSync(w.fenBefore) : null;
       if (book && book.length > 0) {
         const t = openSicilianTrade(w.fenBefore, w.san, book[0].san);
         if (t) {
@@ -8082,19 +8096,19 @@ export const BOARD_COMPUTERS = {
     // THE ROADS ANOTHER MOVE ORDER OPENS (mirror PmStO-m1Eu4 #3, #0): the
     // student's other main move in master games, and the openings the masters'
     // answers lead into, named by the opening table.
-    read: ({ words: w, history }, fact) => safe(() => {
+    read: ({ words: w, history, statistics }, fact) => safe(() => {
       if (w.moverIsStudent !== true) return null;
       const me = sideToMove(w.fenBefore);
       const them: Color = me === 'w' ? 'b' : 'w';
       const out: Array<ReturnType<typeof moveIdeaFact>> = [];
       for (const a of altMoveRoads(w.fenBefore, w.san, history)) {
         const altSaid = dotted(a.alt, me);
-        const text = renderAltMoveRoads({ altSaid, altName: a.name, roads: a.roads.map((r) => ({ reply: dotted(r.reply, them), share: r.share, name: r.name })) });
+        const text = renderAltMoveRoads({ altSaid, altName: a.name, roads: a.roads.map((r) => ({ reply: dotted(r.reply, them), share: r.share, name: r.name })), shares: statistics });
         out.push(moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 36, text, squares: [], extraClaims: [`opening-roads:${a.alt}`] }));
         for (const r of a.roads) {
           if (!r.later) continue;
           const run = r.later.run.map((s, k) => dotted(s, k % 2 === 0 ? me : them));
-          const t2 = renderAltMoveRoadLater({ altSaid, reply: dotted(r.reply, them), run, choices: r.later.choices.map((c) => ({ saidSan: dotted(c.san, me), share: c.share, name: c.name })) });
+          const t2 = renderAltMoveRoadLater({ altSaid, reply: dotted(r.reply, them), run, choices: r.later.choices.map((c) => ({ saidSan: dotted(c.san, me), share: c.share, name: c.name })) , shares: statistics });
           out.push(moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 34, text: t2, squares: [], extraClaims: [`opening-road-later:${a.alt}:${r.reply}`] }));
         }
       }
@@ -8753,12 +8767,13 @@ export const BOARD_COMPUTERS = {
   habitMoments: {
     // HIS RULES OF THUMB, TRIGGERED (Danya gold 2026-12-06): computed by
     // `habitMoments` off the board, the game so far and the engine's reads.
-    read: ({ words: w, student, history, before, after, every, clock }, fact) => safe(() => {
+    read: ({ words: w, student, history, before, after, every, clock, statistics }, fact) => safe(() => {
       const out: CoachFact[] = [];
       const fenAfter = boardAfter(w.fenBefore, w.san);
       if (!fenAfter) return out;
       const key = `${w.fenBefore}|${w.san}`;
       for (const m0 of habitMoments({ fenBefore: w.fenBefore, san: w.san, history, student, before, after, every: every ?? null, clock: clock ?? null })) {
+        if (!statistics && STATISTIC_HABITS.has(m0.kind)) continue;
         // The opening recap hands on the pawn guard the plan needs (planIdeas' pawn-guard read).
         const m = m0.kind === 'opening-recap' ? { ...m0, guard: pawnGuardPlan(fenAfter, student, []) } : m0;
         const text = renderHabitMoment(m, w.san.replace(/[!?]+$/, ''), key);
@@ -10078,7 +10093,8 @@ export const BOARD_COMPUTERS = {
   // Builder 5 (Danya gold 475QvJRimkI#83): the sideline's practical frame,
   // once a game, where the book thins with the side that chose it to move.
   offMainRoad: {
-    read: ({ history, student }, fact) => safe(() => {
+    read: ({ history, student, statistics }, fact) => safe(() => {
+      if (!statistics) return null;
       const r = offMainRoad(history);
       if (!r) return null;
       const spokenOn = new Chess();

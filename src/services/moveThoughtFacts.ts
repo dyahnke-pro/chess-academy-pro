@@ -439,7 +439,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // Its fact is not a move-idea fact (no move words), so it carries its idea
   // here: the book's frame is theory (an idea-less fact threw at the composer
   // and silenced every Review move of the game, 475QvJRimkI).
-  for (const f of readBoardAll('offMainRoad', { history: [...i.history, i.san], student: mine ? sideOf(i.fenBefore) : (sideOf(i.fenBefore) === 'w' ? 'b' : 'w') })) {
+  for (const f of readBoardAll('offMainRoad', { history: [...i.history, i.san], student: mine ? sideOf(i.fenBefore) : (sideOf(i.fenBefore) === 'w' ? 'b' : 'w'), statistics: i.bookStatistics })) {
     facts.push({ ...f, source: 'openingTheory', idea: 'theory', weight: 38, restates: false });
   }
 
@@ -610,9 +610,9 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // creates it, from the student's seat.
   push(readBoardAll('structureFormed', { words }), 'structureLines');
   // THE STRUCTURE IN THE MASTERS' GAMES (mirror PmStO-m1Eu4 #33 #30 #59 #229 #2): counts, said with the count.
-  push(readBoardAll('structureStats', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', lines: [...(i.reads?.before ?? []), ...(i.reads?.weigh ?? [])] }), 'structureLines');
+  push(readBoardAll('structureStats', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', statistics: i.bookStatistics, lines: [...(i.reads?.before ?? []), ...(i.reads?.weigh ?? [])] }), 'structureLines');
   // THE ROADS ANOTHER MOVE ORDER OPENS (mirror PmStO-m1Eu4 #3, #0).
-  push(readBoardAll('altMoveRoads', { words, history: i.history }), 'openingTheory');
+  push(readBoardAll('altMoveRoads', { words, history: i.history, statistics: i.bookStatistics }), 'openingTheory');
   // THE ATTACKER TRADED OFF AS IT ARRIVES (mirror PmStO-m1Eu4 #73).
   if (i.reads) push(readBoardAll('lineTradeOff', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', before: i.reads.before }), 'studentMove');
   // THE QUEEN'S FIRST STEP (mirror PmStO-m1Eu4 #44).
@@ -1512,7 +1512,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // HIS RULES OF THUMB, TRIGGERED (`habitMoments`, Danya gold): material
       // just won, the grab, a threat over-valued, the centre locked or opened,
       // a piece moved twice, the assets and the won ending's order.
-      push(readBoardAll('habitMoments', { words, student, history: i.history, before: i.reads.before, after: i.reads.after, every: i.reads.everyAfter?.replies ?? null, clock: i.clock ?? null }), 'teachingMove');
+      push(readBoardAll('habitMoments', { words, student, history: i.history, statistics: i.bookStatistics, before: i.reads.before, after: i.reads.after, every: i.reads.everyAfter?.replies ?? null, clock: i.clock ?? null }), 'teachingMove');
     }
   }
   // PIECE SQUARES, PAWN WEAKNESSES AND THE KING (`squareReads`, Danya gold):

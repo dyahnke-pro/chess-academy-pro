@@ -7269,7 +7269,9 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       return `${Poss(l.owner)} ${unit} on ${l.capturer.square} now hits ${named(foe, l.hits)}, so ${Subj(foe).toLowerCase()} are forced to take back: ${orList(l.ways.map(dot))}.`;
     }
     case 'bishop-one-square': return `With the pawn on ${l.pawn}, ${poss(l.owner)} bishop on ${l.bishop} can only come out to ${l.to}: a serviceable square, but the only one it has.`;
-    case 'bishop-reach': return `${Poss(l.owner)} bishop on ${l.piece.square} controls a lot of squares: ${countWord(l.count)} of them from there.`;
+    // No count as the reason (voice check 2026-12-17: "nine of them"): the
+    // long diagonals are the point, not the number of squares on them.
+    case 'bishop-reach': return `${Poss(l.owner)} bishop on ${l.piece.square} stands on long, open diagonals from there.`;
     case 'check-gone': {
       const foe = l.owner === 'w' ? 'b' : 'w';
       return `${foe === 'b' ? '…' : ''}${l.check} is no longer check: ${poss(l.owner)} ${l.by.piece === 'p' ? 'pawn' : PIECE_WORD[l.by.piece]} on ${l.block} now stands in the way.`;
@@ -8104,16 +8106,19 @@ const pctSaid = (x: number): string => `${Math.round(x * 100)}%`;
 
 /** THE ROADS ANOTHER MOVE ORDER OPENS (`altMoveRoads`): what the other main
  *  move would have had to meet, by the masters' answers. */
-export function renderAltMoveRoads(v: { altSaid: string; altName: string | null; roads: ReadonlyArray<{ reply: string; share: number; name: string }> }): string {
+export function renderAltMoveRoads(v: { altSaid: string; altName: string | null; roads: ReadonlyArray<{ reply: string; share: number; name: string }>;
+  /** REQUIRED — may the masters' shares be said? Only where the surface says
+   *  the book's statistics (`bookStatistics`); the roads themselves are theory. */
+  shares: boolean }): string {
   const named = v.altName ? `, ${openingNameSaid(v.altName)},` : '';
-  const roads = v.roads.map((r) => `${r.reply}, ${openingNameSaid(r.name)} (${pctSaid(r.share)} of master games)`);
+  const roads = v.roads.map((r) => `${r.reply}, ${openingNameSaid(r.name)}${v.shares ? ` (${pctSaid(r.share)} of master games)` : ''}`);
   return `With ${v.altSaid} instead${named} you would have to be ready for ${roads.length === 1 ? roads[0] : `${roads.slice(0, -1).join(', ')} or ${roads[roads.length - 1]}`}: the move order decides which openings you meet.`;
 }
 
 /** …and inside one road, the student's own later choice that names the system. */
-export function renderAltMoveRoadLater(v: { altSaid: string; reply: string; run: readonly string[]; choices: ReadonlyArray<{ saidSan: string; share: number; name: string }> }): string {
+export function renderAltMoveRoadLater(v: { altSaid: string; reply: string; run: readonly string[]; choices: ReadonlyArray<{ saidSan: string; share: number; name: string }>; shares: boolean }): string {
   const after = [v.reply, ...v.run].join(' ');
-  const cs = v.choices.map((c) => `${c.saidSan} makes it ${openingNameSaid(c.name)} (${pctSaid(c.share)} of master games there)`);
+  const cs = v.choices.map((c) => `${c.saidSan} makes it ${openingNameSaid(c.name)}${v.shares ? ` (${pctSaid(c.share)} of master games there)` : ''}`);
   return `${v.altSaid} alone does not decide the system: after ${after}, ${cs.length === 1 ? cs[0] : `${cs.slice(0, -1).join(', ')} and ${cs[cs.length - 1]}`}.`;
 }
 

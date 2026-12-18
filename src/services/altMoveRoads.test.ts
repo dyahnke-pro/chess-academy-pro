@@ -14,12 +14,12 @@ describe('altMoveRoads', () => {
     const nc6 = r.find((x) => x.alt === 'Nc6')!;
     expect(nc6.name).toBe('Sicilian Defense: Old Sicilian');
     expect(nc6.roads.map((x) => [x.reply, x.name])).toEqual([['d4', 'Sicilian Defense: Open'], ['Bb5', 'Sicilian Defense: Nyezhmetdinov-Rossolimo Attack']]);
-    const text = renderAltMoveRoads({ altSaid: '…Nc6', altName: nc6.name, roads: nc6.roads.map((x) => ({ reply: x.reply, share: x.share, name: x.name })) });
+    const text = renderAltMoveRoads({ altSaid: '…Nc6', altName: nc6.name, roads: nc6.roads.map((x) => ({ reply: x.reply, share: x.share, name: x.name })), shares: true });
     expect(text).toBe('With …Nc6 instead, the Old Sicilian, you would have to be ready for d4, the Open Sicilian (58% of master games) or Bb5, the Nyezhmetdinov-Rossolimo Attack (29% of master games): the move order decides which openings you meet.');
     const later = nc6.roads[0].later!;
     expect(later.run).toEqual(['cxd4', 'Nxd4']);
     expect(later.choices.map((c) => c.name)).toContain('Sicilian Defense: Accelerated Dragon');
-    const t2 = renderAltMoveRoadLater({ altSaid: '…Nc6', reply: 'd4', run: ['…cxd4', 'Nxd4'], choices: later.choices.filter((c) => c.san === 'g6').map((c) => ({ saidSan: '…g6', share: c.share, name: c.name })) });
+    const t2 = renderAltMoveRoadLater({ altSaid: '…Nc6', reply: 'd4', run: ['…cxd4', 'Nxd4'], choices: later.choices.filter((c) => c.san === 'g6').map((c) => ({ saidSan: '…g6', share: c.share, name: c.name })), shares: true });
     expect(t2).toBe('…Nc6 alone does not decide the system: after d4 …cxd4 Nxd4, …g6 makes it the Accelerated Dragon (15% of master games there).');
   });
   it('is silent past the book and when no other move is a main road', () => {

@@ -1396,10 +1396,12 @@ export function moveDifference(
       const aim = hi.piece === 'b' ? longDiagonalAim(hi === a ? afterA : afterB, hi.to as Square, side) : null;
       const aimBit = aim && !onLongDiagonal(lo.to) ? `, and from ${hi.to} it stands on the long diagonal, aimed at ${own === 'your' ? 'their' : 'your'} ${NAME[aim.piece]} on ${aim.square}` : '';
       return { kind: 'activity', favours: hi.san, other: lo.san, squares: aimBit && aim ? [hi.to, lo.to, aim.square] : [hi.to, lo.to],
-        text: `${own} ${NAME[hi.piece]} does more on ${hi.to}, with ${rh} squares from there against ${rl} on ${lo.to}${aimBit}`,
+        // No square counts as the reason (voice check 2026-12-17): the
+        // comparison is said in words, the counts stay the computer's.
+        text: `${own} ${NAME[hi.piece]} does more on ${hi.to}: it reaches far more squares from there than from ${lo.to}${aimBit}`,
         // The played square is on the board; the other move's is never said.
-        held: `${own} ${NAME[hi.piece]} reaches ${rh} squares from ${hi.to}, against ${rl} from the other square it had`,
-        heldOther: `${own} ${NAME[lo.piece]} reaches only ${rl} squares from ${lo.to}, against ${rh} from the other square it had` };
+        held: `${own} ${NAME[hi.piece]} reaches far more squares from ${hi.to} than from the other square it had`,
+        heldOther: `${own} ${NAME[lo.piece]} reaches far fewer squares from ${lo.to} than from the other square it had` };
     }
   }
   return null;

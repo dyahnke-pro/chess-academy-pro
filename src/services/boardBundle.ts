@@ -272,6 +272,10 @@ function theirMove(b: BoardBundle): { fenBefore: string; san: string; mover: Col
 }
 
 /** Every computer, by id: how to build its context from the bundle, or what it needs. */
+/** A bundle is a board read for its facts (futures compares a try's board
+ *  with the best line's): the book's statistics are never one of them. */
+const BUNDLE_STATISTICS = false;
+
 export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   pinBreakOwn: (b) => ({ fen: b.fen, student: b.student }),
   pinBreakTheirs: { needs: ["pinned: the pinned piece the caller's own pin read found"] },
@@ -508,9 +512,9 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   mastersBreak: (b) => { const words = wordsOf(b); const before = sansBefore(b); return words && before ? { words, history: before } : null; },
   structureFormed: (b) => { const words = wordsOf(b); return words ? { words } : null; },
   queenFirstStep: (b) => { const words = wordsOf(b); return words ? { words } : null; },
-  altMoveRoads: (b) => { const words = wordsOf(b); const before = sansBefore(b); return words && before ? { words, history: before } : null; },
+  altMoveRoads: (b) => { const words = wordsOf(b); const before = sansBefore(b); return words && before ? { words, history: before, statistics: BUNDLE_STATISTICS } : null; },
   lineTradeOff: (b) => { const words = wordsOf(b); return words ? { words, student: b.student, before: priorAnalysis(b) ?? [] } : null; },
-  structureStats: (b) => { const words = wordsOf(b); return words ? { words, student: b.student, lines: priorAnalysis(b) ?? [] } : null; },
+  structureStats: (b) => { const words = wordsOf(b); return words ? { words, student: b.student, statistics: BUNDLE_STATISTICS, lines: priorAnalysis(b) ?? [] } : null; },
   moveCut: (b) => { const words = wordsOf(b); return words ? { words } : null; },
   moveCage: (b) => { const words = wordsOf(b); return words ? { words } : null; },
   moveStopsBreak: (b) => { const words = wordsOf(b); const before = sansBefore(b); return words && before ? { words, history: before } : null; },
@@ -529,7 +533,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   forkDetour: { needs: ['reads: one engine read per candidate move (the weighing fan) — made by the record and the lesson generator'] },
   kickWaits: { needs: ["followFirst: an engine read of the board with the mover's follow-up played first — made where an engine is at hand, `engineComputers.readEngineComputers`"] },
   cPawnShut: (b) => { const words = wordsOf(b); return words ? { words } : null; },
-  habitMoments: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, history: [], before: pre, after: analysisOf(b) } : null; },
+  habitMoments: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, history: [], statistics: BUNDLE_STATISTICS, before: pre, after: analysisOf(b) } : null; },
   engineJudgements: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, before: pre, after: analysisOf(b) } : null; },
   choiceWeights: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, before: pre, after: analysisOf(b) } : null; },
   standingColour: (b) => { const words = wordsOf(b); return words ? { words, student: b.student, after: analysisOf(b) } : null; },
@@ -582,7 +586,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   situationLesson: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student, lines: analysisOf(b).length ? analysisOf(b).map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })) : null } : null; },
   pinComing: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student, namesMoves: true } : null; },
   deadWing: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student } : null; },
-  offMainRoad: (b) => (gameOf(b) ? { history: b.history, student: b.student } : null),
+  offMainRoad: (b) => (gameOf(b) ? { history: b.history, student: b.student, statistics: BUNDLE_STATISTICS } : null),
   urgentStrike: (b) => ({ fen: b.fen, lines: b.lines, student: b.student }),
   discoveredAttack: (b) => ({ fen: b.fen, student: b.student, namesMoves: true }),
   answeringMove: (b) => ({ fen: b.fen, student: b.student, namesMoves: true }),
