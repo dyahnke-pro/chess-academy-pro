@@ -191,3 +191,5 @@ lead, false), and print the turns.
 ## Open question for David
 Review is the deep dive (bar 0, every job). Keep every fact spoken in Review, or speak the why unit first and put
 the rest behind a "more" tap?
+
+## DECIDED 2026-12-17 22:55 CT (David): after the Review "find it" card is answered, the walk MOVES ON TO THE NEXT MOVE of the game. The found move is not left on the board or narrated as if it were the game. (Hand-walk flag R6; not built yet.)
