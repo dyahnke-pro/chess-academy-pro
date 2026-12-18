@@ -38,6 +38,8 @@ const KID_BANS: readonly Ban[] = [
   { name: 'weaknessSpine', re: /\bweaknessSpine\b/, why: 'the adult student model — kid #10' },
   { name: 'coachCurriculumService', re: /\bcoachCurriculumService\b/, why: 'the adult curriculum — kid #10' },
   { name: 'dispatchCoachTurn', re: /\bdispatchCoachTurn\b/, why: 'the adult question door — kid questions go through the kid seam' },
+  { name: 'MAIN_PROFILE_ID', re: /\bMAIN_PROFILE_ID\b/, why: 'kid #10: kid mode writes the record for its OWN profile only (PLAN-KIDS-PERSONA)' },
+  { name: 'profileId other than the kid', re: /\bprofileId:\s*(?!\s|KID_PROFILE_ID\b)/, why: 'kid #10: every record row a kid file writes is the child\'s (KID_PROFILE_ID)' },
 ];
 
 /** Strip block and line comments, keeping strings (a module path is a string). */
@@ -129,6 +131,8 @@ describe('kid isolation — no adult phrasing, no coach state', () => {
       "import { getProfile } from '../../services/weaknessSpine';",
       "const m = await import('../services/coachCurriculumService');",
       "void dispatchCoachTurn(turn);",
+      "const whose = MAIN_PROFILE_ID;",
+      "void recordLaneEvidence({ profileId: activeRecordProfile(), tag });",
     ];
     for (const line of planted) expect(kidViolations(line), line).toHaveLength(1);
   });

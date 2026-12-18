@@ -6,6 +6,7 @@ import { usePieceSound } from '../../hooks/usePieceSound';
 import type { MoveResult } from '../../hooks/useChessGame';
 import type { PuzzleRecord } from '../../types';
 import { kidHint, kidPraise, kidShowMe, type KidHabit, type KidStep } from '../../services/kidLadder';
+import { recordKidPuzzle } from '../../services/kidRecord';
 
 // KidPuzzleBoard — the kid-safe puzzle board for /kid/* puzzle surfaces.
 //
@@ -122,6 +123,7 @@ export function KidPuzzleBoard({
     if (!resolved || solved) return;
     setStep(kidShowMe(resolved.startFen, resolved.solve));
     setSolved(true);
+    void recordKidPuzzle({ fen: resolved.startFen, solve: resolved.solve, solved: false, misses: wrongAttemptsRef.current, showedMe: true });
     onComplete({ correct: false });
   }, [resolved, solved, onComplete]);
 
@@ -140,6 +142,8 @@ export function KidPuzzleBoard({
         if (praise) praisedRef.current.add(praise.habit);
         setStep(praise ? { text: praise.text, light: [] } : null);
         setSolved(true);
+        // On the child's own record: unaided = held, after the hint = prompted.
+        void recordKidPuzzle({ fen: resolved.startFen, solve, solved: true, misses: wrongAttemptsRef.current, showedMe: false });
         playSuccessChime();
         onComplete({ correct: true });
         return;
@@ -155,6 +159,7 @@ export function KidPuzzleBoard({
       setBoardKey((k) => k + 1);
       if (wrongAttemptsRef.current >= maxWrongAttempts) {
         setSolved(true);
+        void recordKidPuzzle({ fen: resolved.startFen, solve, solved: false, misses: wrongAttemptsRef.current, showedMe: false });
         onComplete({ correct: false });
       }
     },

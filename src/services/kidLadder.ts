@@ -77,3 +77,22 @@ export function kidPraise(fen: string, solve: { from: string; to: string; promot
   if (!habit || praised.has(habit)) return null;
   return { habit, text: KID_PRAISE_LINE[habit] };
 }
+
+/** THE KID LADDER ON THE RECORD (PLAN-KIDS-PERSONA, David 2026-12-17: "kid
+ *  keeps same record as main, it will show their progression"). Each habit
+ *  is the main coach's own skill, so the child's hold rate carries into the
+ *  main coach when they move up. One table: a new habit fails to compile
+ *  until it names its skill. */
+export const KID_HABIT_TAG: Record<KidHabit, 'hung-material' | 'missed-your-free-piece' | 'missed-your-mate'> = {
+  safe: 'hung-material',
+  free: 'missed-your-free-piece',
+  king: 'missed-your-mate',
+};
+
+/** How a kid puzzle ends on the record, by the main coach's own rule
+ *  (`mistakeLadder.ladderOutcome`): found unaided = held; found after the hint
+ *  = prompted (counts neither way); Show me, or out of tries = a miss. */
+export function kidLadderOutcome(end: { solved: boolean; misses: number; showedMe: boolean }): { outcome: 'held' | 'broken'; prompted: boolean } {
+  if (end.solved && !end.showedMe) return end.misses === 0 ? { outcome: 'held', prompted: false } : { outcome: 'held', prompted: true };
+  return { outcome: 'broken', prompted: false };
+}

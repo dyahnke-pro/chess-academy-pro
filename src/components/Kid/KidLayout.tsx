@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { applyTheme, getThemeById } from '../../services/themeService';
 import { voiceService } from '../../services/voiceService';
+import { KID_PROFILE_ID, activeRecordProfile, setActiveRecordProfile } from '../../services/recordProfile';
 
 export function KidLayout(): JSX.Element {
   const navigate = useNavigate();
@@ -22,10 +23,15 @@ export function KidLayout(): JSX.Element {
     // regardless of the profile's coach personality. Lock here so no
     // kid call site can leak an adult personality voice.
     voiceService.lockKidVoice();
+    // Kids non-negotiable 10: on the kid screens the record read is the
+    // child's own (PLAN-KIDS-PERSONA). Handed back on the way out.
+    const previousProfile = activeRecordProfile();
+    setActiveRecordProfile(KID_PROFILE_ID);
 
     return () => {
       voiceService.stop();
       voiceService.unlockKidVoice();
+      setActiveRecordProfile(previousProfile);
       const prevTheme = getThemeById(savedThemeId);
       applyTheme(prevTheme);
       setActiveTheme(prevTheme);
