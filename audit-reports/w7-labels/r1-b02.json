@@ -1,0 +1,646 @@
+[
+ {
+  "id": "6si_sctYAS0#52",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:moveOrder",
+  "why": "Says exf6 first because Nbd2 runs into ...c3, but other lines still favour Nbd2; flexibility point not stated."
+ },
+ {
+  "id": "6si_sctYAS0#53",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "exf6 opens the centre with their king on e8 and you have more pieces out."
+ },
+ {
+  "id": "6si_sctYAS0#54",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Says exf6 is not the first choice but simplest and keeps the game won."
+ },
+ {
+  "id": "6si_sctYAS0#55",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Rook on e-file and Rxe6 appear in lines; e6 called a weakness nowhere."
+ },
+ {
+  "id": "6si_sctYAS0#56",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Qe2 hitting e6 and c4 is said, but no sentence calls them two weaknesses."
+ },
+ {
+  "id": "6si_sctYAS0#57",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Qe2 hits their units on e6 and c4 at once."
+ },
+ {
+  "id": "6si_sctYAS0#58",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Re1 on the half-open e-file is a fair plan, engine prefers Qe2 slightly."
+ },
+ {
+  "id": "6si_sctYAS0#59",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:boardJudgements",
+  "why": "Winning e6 is said to leave you four pawns up, not a coming mate."
+ },
+ {
+  "id": "6si_sctYAS0#60",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Only a line where ...Nxd4 regains d4; complications after Qe2 not stated."
+ },
+ {
+  "id": "6si_sctYAS0#61",
+  "round": "r1",
+  "file": "board",
+  "label": "purposeIdeas",
+  "why": "Re1 keeps the queen on d1 guarding d4."
+ },
+ {
+  "id": "6si_sctYAS0#62",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "e6 named isolated and under attack, but not hard to defend."
+ },
+ {
+  "id": "6si_sctYAS0#63",
+  "round": "r1",
+  "file": "board",
+  "label": "boardJudgements",
+  "why": "Their slow development is costing them."
+ },
+ {
+  "id": "6si_sctYAS0#65",
+  "round": "r1",
+  "file": "board",
+  "label": "boardJudgements",
+  "why": "With you four pawns up they have no time to finish developing."
+ },
+ {
+  "id": "6si_sctYAS0#66",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:moveJob",
+  "why": "Kf7 adds a guard to e6 and is called a mistake; king as poor defender not said."
+ },
+ {
+  "id": "6si_sctYAS0#67",
+  "round": "r1",
+  "file": "board",
+  "label": "moveJob",
+  "why": "Ng5+ gives check and joins the rook against e6; line shows the pawn won."
+ },
+ {
+  "id": "6si_sctYAS0#68",
+  "round": "r1",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Queenside pieces still on starting squares; bring them into the game."
+ },
+ {
+  "id": "6si_sctYAS0#70",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Ke7 called three pawns worse than Kg8; the pin it walks into is not named."
+ },
+ {
+  "id": "6si_sctYAS0#71",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Nxe6 lines show ...Kf7; the king escaping as the reason is not stated."
+ },
+ {
+  "id": "6si_sctYAS0#72",
+  "round": "r1",
+  "file": "board",
+  "label": "pinStrain",
+  "why": "Rook on e6 pins the c6 knight to the queen on b6."
+ },
+ {
+  "id": "6si_sctYAS0#73",
+  "round": "r1",
+  "file": "board",
+  "label": "lineTactics",
+  "why": "d5 hits the c6 knight, pinned to the queen, which cannot move without losing it."
+ },
+ {
+  "id": "6si_sctYAS0#74",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Line shows d5 winning the knight; decisiveness without queenside pieces not stated."
+ },
+ {
+  "id": "6si_sctYAS0#75",
+  "round": "r1",
+  "file": "board",
+  "label": "moveJob",
+  "why": "Rc8 adds a guard to the c6 knight, which the rook pins."
+ },
+ {
+  "id": "6si_sctYAS0#76",
+  "round": "r1",
+  "file": "board",
+  "label": "lineTactics",
+  "why": "Mate in three after ...Rc8 is spelled out."
+ },
+ {
+  "id": "6si_sctYAS0#77",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Qd7 failing to the f6 knight covering d7 is not said."
+ },
+ {
+  "id": "6si_sctYAS0#78",
+  "round": "r1",
+  "file": "board",
+  "label": "lineTactics",
+  "why": "dxc6+ mates in 3 and ...Bd6 only blocks for one move."
+ },
+ {
+  "id": "6si_sctYAS0#80",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Bf4+ named as development after dxc6+; decisive point only in the mate line."
+ },
+ {
+  "id": "6si_sctYAS0#81",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Bf4+ forced mate said; the rating-level practical claim is not."
+ },
+ {
+  "id": "6si_sctYAS0#82",
+  "round": "r1",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Nf3 is rare here, 3% vs c3's 95% of master games."
+ },
+ {
+  "id": "6si_sctYAS0#83",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Nimzowitsch naming concerns 4.Nf3 after ...c5; pair boards are move 3."
+ },
+ {
+  "id": "6si_sctYAS0#84",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Nxd4 defeating the line's purpose is not said."
+ },
+ {
+  "id": "6si_sctYAS0#85",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "After Nxc6 the trades leave a dry level position."
+ },
+ {
+  "id": "6si_sctYAS0#86",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing says a recapture on d4 required c3."
+ },
+ {
+  "id": "6si_sctYAS0#87",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Development plans listed, but not as the replacement for recapturing."
+ },
+ {
+  "id": "6si_sctYAS0#88",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Qxd4 vs Nc6 belongs to the board before Bd3, with White to move."
+ },
+ {
+  "id": "6si_sctYAS0#89",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Bd3 as the reply to cxd4 needs the board before Bd3 was played."
+ },
+ {
+  "id": "6si_sctYAS0#90",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Locked centre said; the clamp splitting Black's wings is not."
+ },
+ {
+  "id": "6si_sctYAS0#91",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "e5 taking f6 and d6 from Black's pieces is not said here."
+ },
+ {
+  "id": "6si_sctYAS0#92",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Castling and development appear only in lines and plans."
+ },
+ {
+  "id": "6si_sctYAS0#93",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence says Black struggles to develop after castling."
+ },
+ {
+  "id": "6si_sctYAS0#95",
+  "round": "r1",
+  "file": "board",
+  "label": "pieceTempo",
+  "why": "Knight on d2 goes to b3 with tempo, hitting c5."
+ },
+ {
+  "id": "6si_sctYAS0#96",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Nb3 hitting d4 appears in lines; staying off the bishops' diagonals not said."
+ },
+ {
+  "id": "6si_sctYAS0#99",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "A knight on g6 stopping Bxh7 is not said."
+ },
+ {
+  "id": "6si_sctYAS0#102",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Bad d7 bishop and recapture on d4 appear only inside lines; c3 support not stated."
+ },
+ {
+  "id": "6si_sctYAS0#103",
+  "round": "r1",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Gambit lesson: develop fast and use the lead before they catch up."
+ },
+ {
+  "id": "6si_sctYAS0#104",
+  "round": "r1",
+  "file": "board",
+  "label": "moveIntent",
+  "why": "Bb5 stops their pawn taking on e5."
+ },
+ {
+  "id": "6si_sctYAS0#105",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "...fxe5 appears only inside lines; not called Black's main weapon."
+ },
+ {
+  "id": "6si_sctYAS0#106",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "If ...f6, you have time for Bb5, winning d4 back."
+ },
+ {
+  "id": "6si_sctYAS0#107",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Why Bb5 is good belongs to the board before Bb5; pair is ...a6."
+ },
+ {
+  "id": "6si_sctYAS0#108",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Qh5+ and Nxc6 appear only inside lines after Nxe5."
+ },
+ {
+  "id": "6si_sctYAS0#110",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "...f6 about as good as ...Bc5; situationLesson adds its risks."
+ },
+ {
+  "id": "6si_sctYAS0#111",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence gives White a sizable advantage after ...c4 Be2."
+ },
+ {
+  "id": "6si_sctYAS0#112",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Says ...b5 is no mistake, the opposite of his verdict."
+ },
+ {
+  "id": "6si_sctYAS0#113",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "Qb6 called a mild inaccuracy, not the main mistake."
+ },
+ {
+  "id": "6si_sctYAS0#114",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:boardJudgements",
+  "why": "Queenside under fire is said; nearly lost is not."
+ },
+ {
+  "id": "6si_sctYAS0#115",
+  "round": "r1",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Their plan Bd7, Nge7, then ...a6 backs b5."
+ },
+ {
+  "id": "6si_sctYAS0#117",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "h5 taking g6 from the knight is in a line; not as an alternative to a4."
+ },
+ {
+  "id": "6si_sctYAS0#119",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:kingSiege",
+  "why": "...b4 holding the a-pawn is said; ...b3 burying the queenside is not."
+ },
+ {
+  "id": "6si_sctYAS0#120",
+  "round": "r1",
+  "file": "board",
+  "label": "moveOrder",
+  "why": "b3 before a4 because a4 at once meets ...b4."
+ },
+ {
+  "id": "6si_sctYAS0#121",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:boardJudgements",
+  "why": "c-file opening noted; c4 weakness and Rb1 not stated."
+ },
+ {
+  "id": "6si_sctYAS0#122",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "c4 as a target to win after c3 and Nbd2 appears in After-lines."
+ },
+ {
+  "id": "6si_sctYAS0#123",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "After ...Nd5 Ne4 the knight eyes d6; Ne4 holds c3."
+ },
+ {
+  "id": "6si_sctYAS0#124",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Qe2 hitting e6 appears in lines; switching target from c4 not said."
+ },
+ {
+  "id": "6si_sctYAS0#125",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "exf6 not the engine's first choice but the simplest."
+ },
+ {
+  "id": "6si_sctYAS0#126",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Ke7 vs Kg8 comparison is about the move-16 board after Ng5+."
+ },
+ {
+  "id": "6si_sctYAS0#127",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "c4 as a target appears in lines; Qe2 winning it not said."
+ },
+ {
+  "id": "6si_sctYAS0#129",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Re1 on the pinned Be7 appears only in a line; Qc6+ not discussed."
+ },
+ {
+  "id": "6si_sctYAS0#131",
+  "round": "r1",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "b3/a4 against the chain needs the later board with ...c4 and ...b5."
+ },
+ {
+  "id": "6si_sctYAS0#132",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Defence of a chain versus its space is not said."
+ },
+ {
+  "id": "6si_sctYAS0#133",
+  "round": "r1",
+  "file": "board",
+  "label": "lineTactics",
+  "why": "...b5 leaves a8 unguarded so a4 wins it even after ...a6."
+ },
+ {
+  "id": "6si_sctYAS0#134",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "The ...Ne7-f5 manoeuvre is not said on this board."
+ },
+ {
+  "id": "6si_sctYAS0#135",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:boardJudgements",
+  "why": "Kf8 gives up castling; the queen's diagonal preventing it not stated."
+ },
+ {
+  "id": "6si_sctYAS0#137",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Bc5 balanced and respected; several equalizing ways and real content not said."
+ },
+ {
+  "id": "6si_sctYAS0#140",
+  "round": "r1",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Game lost by move 17 from the opening; thinking must start early."
+ },
+ {
+  "id": "6si_sctYAS0#141",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "No habit of visualising mating lines is said."
+ },
+ {
+  "id": "6si_sctYAS0#144",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Greek gift's practical success is not said here."
+ },
+ {
+  "id": "6si_sctYAS0#145",
+  "round": "r1",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Locked centre: each move counts for less, small nuances decide."
+ },
+ {
+  "id": "6si_sctYAS0#146",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "g4 kicking a knight from f5 is not said."
+ },
+ {
+  "id": "6si_sctYAS0#148",
+  "round": "r1",
+  "file": "lesson",
+  "label": "moveOrder",
+  "why": "Re1 before Qc6+, else ...Kf7: bring the rook before the queen check."
+ },
+ {
+  "id": "6si_sctYAS0#149",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Switching plans when the structure changes is not said."
+ },
+ {
+  "id": "6si_sctYAS0#150",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:threatPurpose",
+  "why": "Qa4+ aims at a winning ending; extra pawn, structure and +3 not stated."
+ },
+ {
+  "id": "6si_sctYAS0#151",
+  "round": "r1",
+  "file": "lesson",
+  "label": "tryLines",
+  "why": "Take their pawn chain apart with your own pawns."
+ },
+ {
+  "id": "6si_sctYAS0#152",
+  "round": "r1",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "With an exposed king every move needs calculating, no time to play fast."
+ },
+ {
+  "id": "6si_sctYAS0#153",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Frequency of ...c4 at lower levels is not said."
+ },
+ {
+  "id": "6si_sctYAS0#155",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "Qb6 a mild inaccuracy; a8 left loose not said."
+ },
+ {
+  "id": "6si_sctYAS0#158",
+  "round": "r1",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Study advice by rating level."
+ },
+ {
+  "id": "6si_sctYAS0#159",
+  "round": "r1",
+  "file": "board",
+  "label": "tryLines",
+  "why": "After ...Kg8 or ...Nb4 you stay winning."
+ },
+ {
+  "id": "6si_sctYAS0#160",
+  "round": "r1",
+  "file": "lesson",
+  "label": "none",
+  "why": "Timeliness of pawn play against a chain is not stated."
+ },
+ {
+  "id": "6si_sctYAS0#161",
+  "round": "r1",
+  "file": "lesson",
+  "label": "detectCentralKingDanger",
+  "why": "Castle first: a king in the middle faces checks."
+ },
+ {
+  "id": "6si_sctYAS0#162",
+  "round": "r1",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Even the best try, ...Kg8, leaves them lost; emptyCheckAt names Kg8 as the reply."
+ },
+ {
+  "id": "6si_sctYAS0#163",
+  "round": "r1",
+  "file": "board",
+  "label": "partial:openingTheoryFacts",
+  "why": "a4 leaves the masters' moves, Bd3 main; no alternative plan stated."
+ },
+ {
+  "id": "6si_sctYAS0#164",
+  "round": "r1",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing calls this a real theoretical position."
+ },
+ {
+  "id": "6si_sctYAS0#165",
+  "round": "r1",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Without the check Bb5 loses its effectiveness with the knight on c6."
+ }
+]

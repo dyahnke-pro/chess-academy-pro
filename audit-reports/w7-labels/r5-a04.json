@@ -1,0 +1,842 @@
+[
+ {
+  "id": "JzGMXud3GWE#107",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Board says the game is about level, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#109",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Rb5 called the engine's choice with you staying winning; clock point is not chess."
+ },
+ {
+  "id": "JzGMXud3GWE#111",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Flagging the opponent is clock talk."
+ },
+ {
+  "id": "JzGMXud3GWE#113",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "About the opponent's record, not the board."
+ },
+ {
+  "id": "JzGMXud3GWE#115",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opinion of the opponent's style."
+ },
+ {
+  "id": "JzGMXud3GWE#117",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No line tells the student to calculate concretely here."
+ },
+ {
+  "id": "JzGMXud3GWE#119",
+  "round": "r5",
+  "file": "board",
+  "label": "standingColour",
+  "why": "Says you are totally crushing, matching his winning verdict."
+ },
+ {
+  "id": "JzGMXud3GWE#120",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Mostly about finding a move then playing on time."
+ },
+ {
+  "id": "JzGMXud3GWE#121",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Refers to an unnamed hypothetical, not this level board."
+ },
+ {
+  "id": "JzGMXud3GWE#122",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Stream talk about past games."
+ },
+ {
+  "id": "JzGMXud3GWE#123",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About an earlier move; a6 itself is called no mistake."
+ },
+ {
+  "id": "JzGMXud3GWE#124",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Game stays about level matches his unclear verdict."
+ },
+ {
+  "id": "JzGMXud3GWE#125",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Comment on opponent's play quality."
+ },
+ {
+  "id": "JzGMXud3GWE#126",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Winning a piece belongs to a later position; this board is level."
+ },
+ {
+  "id": "JzGMXud3GWE#130",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "About his own rushing on the clock."
+ },
+ {
+  "id": "JzGMXud3GWE#131",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Kept lines say Bb3 fails to Qxb3+, the opposite."
+ },
+ {
+  "id": "JzGMXud3GWE#133",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Practical decision to play sharp."
+ },
+ {
+  "id": "JzGMXud3GWE#135",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Tournament standings talk."
+ },
+ {
+  "id": "JzGMXud3GWE#136",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opinion of the opponent."
+ },
+ {
+  "id": "JzGMXud3GWE#137",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General intent to play aggressively."
+ },
+ {
+  "id": "JzGMXud3GWE#139",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No Anastasia's mate or win is mentioned."
+ },
+ {
+  "id": "JzGMXud3GWE#140",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "About playing fast."
+ },
+ {
+  "id": "JzGMXud3GWE#141",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opinion about opponents' strength."
+ },
+ {
+  "id": "JzGMXud3GWE#143",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "White's better ending appears only inside a played-out line."
+ },
+ {
+  "id": "JzGMXud3GWE#144",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "About resigning etiquette."
+ },
+ {
+  "id": "JzGMXud3GWE#145",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "No mate in one on this level board; a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#146",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Board read as level, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#147",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Bd7 called natural and level, not game-ending."
+ },
+ {
+  "id": "JzGMXud3GWE#149",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Admits not knowing the line."
+ },
+ {
+  "id": "JzGMXud3GWE#151",
+  "round": "r5",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Premoving is a clock technique, not a board claim."
+ },
+ {
+  "id": "JzGMXud3GWE#152",
+  "round": "r5",
+  "file": "lesson",
+  "label": "readCriticalMoment",
+  "why": "Says only one move keeps the win, slow down."
+ },
+ {
+  "id": "JzGMXud3GWE#154",
+  "round": "r5",
+  "file": "board",
+  "label": "pictureVerdict",
+  "why": "Says you're winning, consistent with totally fine."
+ },
+ {
+  "id": "JzGMXud3GWE#156",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General remark about bullet games."
+ },
+ {
+  "id": "JzGMXud3GWE#158",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "A capture on c4 happens later, not on this board."
+ },
+ {
+  "id": "JzGMXud3GWE#160",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Psychology remark."
+ },
+ {
+  "id": "JzGMXud3GWE#161",
+  "round": "r5",
+  "file": "board",
+  "label": "standingColour",
+  "why": "Says the attack is crushing and they are winning."
+ },
+ {
+  "id": "JzGMXud3GWE#162",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing about seeking complications."
+ },
+ {
+  "id": "JzGMXud3GWE#164",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Nh5 hitting the g7 bishop named; his doubt about it not said."
+ },
+ {
+  "id": "JzGMXud3GWE#166",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "A knight fork appears only inside a played-out line."
+ },
+ {
+  "id": "JzGMXud3GWE#167",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Time pressure psychology."
+ },
+ {
+  "id": "JzGMXud3GWE#168",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Practical swindle intent."
+ },
+ {
+  "id": "JzGMXud3GWE#169",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "About opponent's lag and premoves."
+ },
+ {
+  "id": "JzGMXud3GWE#170",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About the game's result, not this opening board."
+ },
+ {
+  "id": "JzGMXud3GWE#171",
+  "round": "r5",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Fairness of the result is not a chess claim."
+ },
+ {
+  "id": "JzGMXud3GWE#172",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opinion of the opponent."
+ },
+ {
+  "id": "JzGMXud3GWE#173",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Activity plan is said only for the other side."
+ },
+ {
+  "id": "JzGMXud3GWE#176",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence about the check he avoids or sacrifices."
+ },
+ {
+  "id": "JzGMXud3GWE#177",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No undefendable target piece named."
+ },
+ {
+  "id": "JzGMXud3GWE#180",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No resource or losing verdict said; board is about level."
+ },
+ {
+  "id": "JzGMXud3GWE#182",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Qe7 called no mistake, but his dislike of it is not said."
+ },
+ {
+  "id": "JzGMXud3GWE#183",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing about new chances; only a little better for White."
+ },
+ {
+  "id": "JzGMXud3GWE#184",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About the game result."
+ },
+ {
+  "id": "JzGMXud3GWE#185",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Win-streak talk."
+ },
+ {
+  "id": "JzGMXud3GWE#186",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Refers to an earlier opening system move."
+ },
+ {
+  "id": "JzGMXud3GWE#188",
+  "round": "r5",
+  "file": "board",
+  "label": "pictureVerdict",
+  "why": "Says White is winning, so his side is bad; opening cause not said."
+ },
+ {
+  "id": "JzGMXud3GWE#189",
+  "round": "r5",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Keep checking each move before playing it, no time to relax."
+ },
+ {
+  "id": "JzGMXud3GWE#191",
+  "round": "r5",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Simple h3 enough, the Rxg7 sacrifice worse when winning."
+ },
+ {
+  "id": "JzGMXud3GWE#192",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Knight trapped and hxg4 to take it, but not the now-or-never point."
+ },
+ {
+  "id": "JzGMXud3GWE#194",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Board is level at move two, not losing."
+ },
+ {
+  "id": "JzGMXud3GWE#196",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Tournament standings talk."
+ },
+ {
+  "id": "JzGMXud3GWE#197",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No material is offered here and no take-it lesson said."
+ },
+ {
+  "id": "JzGMXud3GWE#198",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opinion about opponent ratings."
+ },
+ {
+  "id": "JzGMXud3GWE#199",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About the final position."
+ },
+ {
+  "id": "JzGMXud3GWE#200",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Board is about level, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#201",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opinion and standings talk."
+ },
+ {
+  "id": "JzGMXud3GWE#205",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "About the opponent's intent."
+ },
+ {
+  "id": "JzGMXud3GWE#207",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opinion of the opponent."
+ },
+ {
+  "id": "JzGMXud3GWE#208",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "A black a5-a4 push is not on these pair boards."
+ },
+ {
+  "id": "JzGMXud3GWE#209",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About an earlier bishop capture."
+ },
+ {
+  "id": "JzGMXud3GWE#211",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Self-assessment of opening play."
+ },
+ {
+  "id": "JzGMXud3GWE#214",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No counterplay plan for his side stated."
+ },
+ {
+  "id": "JzGMXud3GWE#216",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Self-assessment."
+ },
+ {
+  "id": "JzGMXud3GWE#218",
+  "round": "r5",
+  "file": "lesson",
+  "label": "standingColour",
+  "why": "Says the game is as good as over."
+ },
+ {
+  "id": "JzGMXud3GWE#219",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says they stay winning, matching enough to win."
+ },
+ {
+  "id": "JzGMXud3GWE#220",
+  "round": "r5",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Qc6 called where the game turned, Qxd4 kept it."
+ },
+ {
+  "id": "JzGMXud3GWE#224",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Match strategy against a tactical player."
+ },
+ {
+  "id": "JzGMXud3GWE#225",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No restricting move for him named."
+ },
+ {
+  "id": "JzGMXud3GWE#226",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says you stay winning."
+ },
+ {
+  "id": "JzGMXud3GWE#227",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says you stay winning; the earlier loss is not mentioned."
+ },
+ {
+  "id": "JzGMXud3GWE#230",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Rook against rook ending is a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#231",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Keeping tension is not said."
+ },
+ {
+  "id": "JzGMXud3GWE#232",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence says the ending is not better or lacks a plan."
+ },
+ {
+  "id": "JzGMXud3GWE#234",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About the final position."
+ },
+ {
+  "id": "JzGMXud3GWE#235",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Only clearly better is said, not completely winning."
+ },
+ {
+  "id": "JzGMXud3GWE#236",
+  "round": "r5",
+  "file": "lesson",
+  "label": "depthClauses",
+  "why": "Says nothing of yours can be taken after Nd4."
+ },
+ {
+  "id": "JzGMXud3GWE#237",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Tournament talk."
+ },
+ {
+  "id": "JzGMXud3GWE#239",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General remark about his games."
+ },
+ {
+  "id": "JzGMXud3GWE#240",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About an earlier move that gave up the bishop."
+ },
+ {
+  "id": "JzGMXud3GWE#243",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "The one-small-move-throws-the-win lesson is not said."
+ },
+ {
+  "id": "JzGMXud3GWE#246",
+  "round": "r5",
+  "file": "board",
+  "label": "standingColour",
+  "why": "Says you have a very pleasant position."
+ },
+ {
+  "id": "JzGMXud3GWE#247",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About an earlier move."
+ },
+ {
+  "id": "JzGMXud3GWE#248",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No queen trap is mentioned."
+ },
+ {
+  "id": "JzGMXud3GWE#249",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Focus and mood."
+ },
+ {
+  "id": "JzGMXud3GWE#251",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Rd3 called the engine's choice, not a blunder."
+ },
+ {
+  "id": "JzGMXud3GWE#253",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Promotion belongs to a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#254",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "No queens on this board; a different position."
+ },
+ {
+  "id": "JzGMXud3GWE#255",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Focus and mood."
+ },
+ {
+  "id": "JzGMXud3GWE#256",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "About the whole game, not move one."
+ },
+ {
+  "id": "JzGMXud3GWE#257",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Material claim belongs to a later board."
+ },
+ {
+  "id": "JzGMXud3GWE#258",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Refers to a later opponent move."
+ },
+ {
+  "id": "JzGMXud3GWE#259",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "g4 belongs to a later position."
+ },
+ {
+  "id": "JzGMXud3GWE#260",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Material claim belongs to a later board; this one is level."
+ },
+ {
+  "id": "JzGMXud3GWE#262",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Only a little better is said, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#265",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "The keep-pressing lesson is not said here."
+ },
+ {
+  "id": "JzGMXud3GWE#266",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Mental reflection on another game."
+ },
+ {
+  "id": "JzGMXud3GWE#267",
+  "round": "r5",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Match strategy, not a board claim."
+ },
+ {
+  "id": "JzGMXud3GWE#268",
+  "round": "r5",
+  "file": "board",
+  "label": "compensation",
+  "why": "Says you're winning despite the material."
+ },
+ {
+  "id": "JzGMXud3GWE#269",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Kept lines point to a mating attack, the opposite."
+ },
+ {
+  "id": "JzGMXud3GWE#270",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Board read as level or White a little better, not bad for him."
+ },
+ {
+  "id": "JzGMXud3GWE#271",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Calm defence advice not given for his side."
+ },
+ {
+  "id": "JzGMXud3GWE#272",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opponent nerves."
+ },
+ {
+  "id": "JzGMXud3GWE#273",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence about the turn from losing."
+ },
+ {
+  "id": "JzGMXud3GWE#274",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Self-criticism not reflected."
+ },
+ {
+  "id": "JzGMXud3GWE#275",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Opinion of the opponent."
+ },
+ {
+  "id": "JzGMXud3GWE#276",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Board says Black is winning, against his claim."
+ },
+ {
+  "id": "JzGMXud3GWE#277",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Board says Black stays winning, not merely equal."
+ },
+ {
+  "id": "JzGMXud3GWE#278",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Board is about level, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#280",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Only clearly better is said, not winning."
+ },
+ {
+  "id": "JzGMXud3GWE#281",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Exchange-up material is never stated."
+ },
+ {
+  "id": "JzGMXud3GWE#282",
+  "round": "r5",
+  "file": "board",
+  "label": "not-chess",
+  "why": "Tournament goal, not a board claim."
+ }
+]

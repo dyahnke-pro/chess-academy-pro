@@ -1,0 +1,807 @@
+[
+ {
+  "id": "3XUh57mV8a8#119",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Promotion of the d-pawn only appears inside played-out plan lines."
+ },
+ {
+  "id": "3XUh57mV8a8#123",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentence says not to give up a single pawn in this ending."
+ },
+ {
+  "id": "3XUh57mV8a8#129",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing contrasts a laborious and an easier way to win."
+ },
+ {
+  "id": "3XUh57mV8a8#130",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Queen-for-pawn then promote appears only as a line sequence, never stated as the plan."
+ },
+ {
+  "id": "3XUh57mV8a8#133",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:lineTactics",
+  "why": "Queen checks winning f7 shown as a tactic line; shepherding the king off the pawn not said."
+ },
+ {
+  "id": "3XUh57mV8a8#134",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Comment about his results at 1800; no board fact carries it."
+ },
+ {
+  "id": "3XUh57mV8a8#140",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Advice that viewers can research the line themselves."
+ },
+ {
+  "id": "3XUh57mV8a8#149",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Popularity of the plan after Bc5 is not stated."
+ },
+ {
+  "id": "3XUh57mV8a8#154",
+  "round": "r4",
+  "file": "board",
+  "label": "pictureLedger",
+  "why": "Ledger names e4 as their worst weakness, already hit."
+ },
+ {
+  "id": "3XUh57mV8a8#155",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:moveOrder",
+  "why": "Bd3 named as enabling castling, not as supporting the e4 pawn."
+ },
+ {
+  "id": "3XUh57mV8a8#158",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentence calls Black's moves the typical ones; one calls d6 autopilot."
+ },
+ {
+  "id": "3XUh57mV8a8#160",
+  "round": "r4",
+  "file": "board",
+  "label": "evalWords",
+  "why": "g4 called clearly the best move, matching his soundness verdict."
+ },
+ {
+  "id": "3XUh57mV8a8#162",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:depthClauses",
+  "why": "Says they are tied up, but the verdict given is about level, not hard to hold."
+ },
+ {
+  "id": "3XUh57mV8a8#166",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:depthClauses",
+  "why": "Tied-up idea present; no verdict that it is nasty for the defender."
+ },
+ {
+  "id": "3XUh57mV8a8#172",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "About how he coaches students in lessons."
+ },
+ {
+  "id": "3XUh57mV8a8#175",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Bishop on h4 unguarded and attacked: loose pieces drop off."
+ },
+ {
+  "id": "3XUh57mV8a8#176",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Bishop is already on d3 here; the mistake was an earlier bishop move."
+ },
+ {
+  "id": "3XUh57mV8a8#178",
+  "round": "r4",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says Bxg4 is fine and the position is balanced, i.e. fine for Black."
+ },
+ {
+  "id": "3XUh57mV8a8#182",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Pawn structure versus more important factors is not weighed."
+ },
+ {
+  "id": "3XUh57mV8a8#184",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No doubling rooks on the e-file or king walk is said."
+ },
+ {
+  "id": "3XUh57mV8a8#185",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Retreat to b6 named; the bishop being trapped between b6 and c5 is not."
+ },
+ {
+  "id": "3XUh57mV8a8#190",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:pictureLedger",
+  "why": "Isolated f4 pawn named as weak; verdict is clearly better, not winning."
+ },
+ {
+  "id": "3XUh57mV8a8#193",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No later passed pawn for Black; queenside said unable to make one."
+ },
+ {
+  "id": "3XUh57mV8a8#194",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App says clearly better and they sit tight; no win/cannot-draw verdict."
+ },
+ {
+  "id": "3XUh57mV8a8#195",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "A kept line says they hold with Kf3 and a3, the opposite verdict."
+ },
+ {
+  "id": "3XUh57mV8a8#197",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Keeping the king central to stop a passer is not taught."
+ },
+ {
+  "id": "3XUh57mV8a8#199",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Weak g3 pawn tying the king belongs to the later pawn ending."
+ },
+ {
+  "id": "3XUh57mV8a8#200",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Pawn-ending weaknesses lesson not said on this middlegame board."
+ },
+ {
+  "id": "3XUh57mV8a8#203",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Pawn ending verdict refers to a later board; queens still on here."
+ },
+ {
+  "id": "3XUh57mV8a8#205",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Zugzwang is never defined or mentioned."
+ },
+ {
+  "id": "3XUh57mV8a8#206",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Pawn endgame verdict paired to a move-13 middlegame board."
+ },
+ {
+  "id": "3XUh57mV8a8#212",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "fxg3 recapture choice is from a later board, not this g5 move."
+ },
+ {
+  "id": "3XUh57mV8a8#213",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Minus-one evaluation of the ending belongs to a later board."
+ },
+ {
+  "id": "3XUh57mV8a8#218",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "King inroads in the pawn ending are a later board."
+ },
+ {
+  "id": "3XUh57mV8a8#220",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Destroying the g3 pawn is a later endgame plan."
+ },
+ {
+  "id": "3nyxVHwDCTY#2",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Pair move is e5 (King's Pawn); his Sicilian comment needs the c5 board."
+ },
+ {
+  "id": "3nyxVHwDCTY#9",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Choice of open Sicilian system driving the second move not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#11",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Sveshnikov and Accelerated Dragon never named."
+ },
+ {
+  "id": "3nyxVHwDCTY#14",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Comment on the Bb5 check needs the board after the check, not move two."
+ },
+ {
+  "id": "3nyxVHwDCTY#18",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Control of d4 by only the queen is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#21",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General advice not to seek adventures in the line."
+ },
+ {
+  "id": "3nyxVHwDCTY#29",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No fianchetto option for Black is mentioned."
+ },
+ {
+  "id": "3nyxVHwDCTY#31",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No transposition or Moscow name is given."
+ },
+ {
+  "id": "3nyxVHwDCTY#33",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "White's recent moves are not called non-threatening."
+ },
+ {
+  "id": "3nyxVHwDCTY#35",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Stopping White's queenside expansion is not mentioned."
+ },
+ {
+  "id": "3nyxVHwDCTY#37",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Prophylaxis is never named or defined."
+ },
+ {
+  "id": "3nyxVHwDCTY#38",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Moves stopped are named but type-one prophylaxis is not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#39",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Letting a move happen and preparing a reply is not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#40",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "White's b4 weakening c3 is from a later board."
+ },
+ {
+  "id": "3nyxVHwDCTY#48",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "His prediction of the opponent's move."
+ },
+ {
+  "id": "3nyxVHwDCTY#49",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Refers to an earlier-described plan with no content to match."
+ },
+ {
+  "id": "3nyxVHwDCTY#50",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No verdict on White's passivity or Black's queenside gains."
+ },
+ {
+  "id": "3nyxVHwDCTY#54",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Removing harmless options as a habit is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#55",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "App says pick a side quickly, opposite of no rush."
+ },
+ {
+  "id": "3nyxVHwDCTY#57",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Bishop already stands on b7; idea is from an earlier board."
+ },
+ {
+  "id": "3nyxVHwDCTY#62",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "White's passivity is not judged."
+ },
+ {
+  "id": "3nyxVHwDCTY#63",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Bunched White pieces on the back ranks not described."
+ },
+ {
+  "id": "3nyxVHwDCTY#65",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "King called a weak spot in the centre, not quite safe."
+ },
+ {
+  "id": "3nyxVHwDCTY#66",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Opening the centre to exploit better pieces is not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#67",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Closed centre meaning no piece contact is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#68",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Word-association aside about the word ambitious."
+ },
+ {
+  "id": "3nyxVHwDCTY#69",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Sharpness after the centre opens is not stated."
+ },
+ {
+  "id": "3nyxVHwDCTY#75",
+  "round": "r4",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Calls Bd6 the autopilot move and says this board deserves time."
+ },
+ {
+  "id": "3nyxVHwDCTY#79",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "The check-their-reply-before-taking habit is not stated."
+ },
+ {
+  "id": "3nyxVHwDCTY#91",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Counterfactual about an earlier capture on c4."
+ },
+ {
+  "id": "3nyxVHwDCTY#92",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Curiosity about viewers blundering."
+ },
+ {
+  "id": "3nyxVHwDCTY#93",
+  "round": "r4",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Many moves keep the win; pick the simplest; trading when ahead."
+ },
+ {
+  "id": "3nyxVHwDCTY#97",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Says you stay winning; the queen's lack of squares is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#100",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Qxe2 named as a plan step without the castling-prevention point."
+ },
+ {
+  "id": "3nyxVHwDCTY#102",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "His planned prevention move against the pin is not named."
+ },
+ {
+  "id": "3nyxVHwDCTY#103",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Type-two prophylaxis not mentioned."
+ },
+ {
+  "id": "3nyxVHwDCTY#108",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Calculation slip about imagined king captures, a psychology note."
+ },
+ {
+  "id": "3nyxVHwDCTY#109",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Bxe1 and Qxe1+ options appear only in lines, not as his choice."
+ },
+ {
+  "id": "3nyxVHwDCTY#110",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App finds Qxg2# mate, so the choice does matter."
+ },
+ {
+  "id": "3nyxVHwDCTY#111",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Activate the extra pieces is said; queens already off here."
+ },
+ {
+  "id": "3nyxVHwDCTY#113",
+  "round": "r4",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "So far ahead there is no need to hold every pawn."
+ },
+ {
+  "id": "3nyxVHwDCTY#114",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:pictureLedger",
+  "why": "Rooks on free files listed, not called newly active."
+ },
+ {
+  "id": "3nyxVHwDCTY#115",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Eliminating the last minor piece for easy play is not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#116",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:kingSiege",
+  "why": "Re1+ and back to e2 mentioned for time, not as his two options."
+ },
+ {
+  "id": "3nyxVHwDCTY#117",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says a5 leaves a forced mate, a fast win."
+ },
+ {
+  "id": "3nyxVHwDCTY#119",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Forced mate stated; rook slide and ladder method not described."
+ },
+ {
+  "id": "3nyxVHwDCTY#123",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentences; the centre-opening principle is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#125",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentences; the centre-opening principle is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#129",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Constipated position does not fit this mating ending; another board."
+ },
+ {
+  "id": "3nyxVHwDCTY#130",
+  "round": "r4",
+  "file": "board",
+  "label": "openingTheoryFacts",
+  "why": "Says this is the main line and gives master replies."
+ },
+ {
+  "id": "3nyxVHwDCTY#138",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Bishop-first move-order mashup is not discussed."
+ },
+ {
+  "id": "3nyxVHwDCTY#141",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Engine choice and the game stays about level, not dangerous for Black."
+ },
+ {
+  "id": "3nyxVHwDCTY#144",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Asks viewers what they would play."
+ },
+ {
+  "id": "3nyxVHwDCTY#145",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Popularity of g6 fianchetto here is not stated."
+ },
+ {
+  "id": "3nyxVHwDCTY#147",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Black holds with g6, Bg7, O-O; trickiness not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#150",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "O-O-O called natural; main-line sequence not named."
+ },
+ {
+  "id": "3nyxVHwDCTY#159",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App says about level, not Black better."
+ },
+ {
+  "id": "3nyxVHwDCTY#161",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Asks viewers to check their course."
+ },
+ {
+  "id": "3nyxVHwDCTY#162",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Grand Prix Attack never named."
+ },
+ {
+  "id": "3nyxVHwDCTY#163",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Grand Prix Attack never named."
+ },
+ {
+  "id": "3nyxVHwDCTY#165",
+  "round": "r4",
+  "file": "board",
+  "label": "computeMoveFundamentals",
+  "why": "g6 prepares the fianchetto; Closed Sicilian also named in a line."
+ },
+ {
+  "id": "3nyxVHwDCTY#168",
+  "round": "r4",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Nd7 named as blocking the check and developing."
+ },
+ {
+  "id": "3nyxVHwDCTY#174",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Bxd7+ trade belongs to a later board than move three."
+ },
+ {
+  "id": "3nyxVHwDCTY#180",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Willingness to give up the bishop is not discussed."
+ },
+ {
+  "id": "3nyxVHwDCTY#184",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Bf4 mistake was an earlier move; bishop already on g3."
+ },
+ {
+  "id": "3nyxVHwDCTY#185",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Quiz to viewers about the majority pick."
+ },
+ {
+  "id": "3nyxVHwDCTY#196",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:temptingRefuted",
+  "why": "Hidden tactics shown, but no statement that complications are real."
+ },
+ {
+  "id": "3nyxVHwDCTY#197",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Bxc4 and long-term c4 defence are not discussed."
+ },
+ {
+  "id": "3nyxVHwDCTY#198",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Overvaluing ruined structure is not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#203",
+  "round": "r4",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Names the Alapin Variation of the Sicilian."
+ },
+ {
+  "id": "3nyxVHwDCTY#210",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "e6 plus g6 dark-square risk not taught."
+ },
+ {
+  "id": "3nyxVHwDCTY#212",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Patience against a premature attack not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#216",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Keeping the d5 capture option alive not stated as a goal."
+ },
+ {
+  "id": "3nyxVHwDCTY#220",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "d3 as a harmonious bishop square not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#221",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "London System not mentioned."
+ },
+ {
+  "id": "3nyxVHwDCTY#222",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "White castling as the next step is not said."
+ },
+ {
+  "id": "3nyxVHwDCTY#223",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "App calls Bb7 natural and best, opposite to awkward."
+ },
+ {
+  "id": "3nyxVHwDCTY#224",
+  "round": "r4",
+  "file": "board",
+  "label": "boardJudgements",
+  "why": "e5 threatens exf6, winning big: the moment to cash in."
+ },
+ {
+  "id": "3nyxVHwDCTY#226",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Castling prevention versus the centre is not weighed."
+ },
+ {
+  "id": "3nyxVHwDCTY#229",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Castling prevention versus the centre is not weighed."
+ }
+]

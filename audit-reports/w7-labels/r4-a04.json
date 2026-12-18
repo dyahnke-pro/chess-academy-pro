@@ -1,0 +1,737 @@
+[
+ {
+  "id": "AtNlFBWBWPw#21",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Says c6 keeps White a little better and shows Qa5 in a line, not that the queen sortie is harmless."
+ },
+ {
+  "id": "AtNlFBWBWPw#23",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing about White stopping Black's queenside space grab."
+ },
+ {
+  "id": "AtNlFBWBWPw#25",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence on how White prevents the queenside expansion."
+ },
+ {
+  "id": "AtNlFBWBWPw#29",
+  "round": "r4",
+  "file": "lesson",
+  "label": "tryLines",
+  "why": "Plan line says White castles long and attacks the fianchettoed king."
+ },
+ {
+  "id": "AtNlFBWBWPw#30",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Lists the attack elements after castling: Qd2, castle long, Bh6, h-pawn push."
+ },
+ {
+  "id": "AtNlFBWBWPw#41",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Bh6 named only as a bishop trade; winning the exchange on a retreat is never said."
+ },
+ {
+  "id": "AtNlFBWBWPw#43",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Hope about the opponent's reply, not a board fact."
+ },
+ {
+  "id": "AtNlFBWBWPw#44",
+  "round": "r4",
+  "file": "lesson",
+  "label": "openCentre",
+  "why": "Explains the central e5 strike opening the centre against White's uncastled king."
+ },
+ {
+  "id": "AtNlFBWBWPw#51",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "App calls Nge2 blocking the bishop a fault, the opposite of his priority point."
+ },
+ {
+  "id": "AtNlFBWBWPw#52",
+  "round": "r4",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Plan sentence says the plan is a direct attack on the king."
+ },
+ {
+  "id": "AtNlFBWBWPw#54",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Attack plan said, but not that it outranks normal development."
+ },
+ {
+  "id": "AtNlFBWBWPw#56",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No verdict that Black's opening moves are sensible."
+ },
+ {
+  "id": "AtNlFBWBWPw#59",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence that opening the centre exposes White's own king after f3."
+ },
+ {
+  "id": "AtNlFBWBWPw#60",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "e5 closing the tension appears only inside a line, not as keeping the centre closed."
+ },
+ {
+  "id": "AtNlFBWBWPw#61",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No praise of Black's opening play."
+ },
+ {
+  "id": "AtNlFBWBWPw#62",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Psychological advice about staying disciplined."
+ },
+ {
+  "id": "AtNlFBWBWPw#73",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No verdict that Black is better but the position is hard to play."
+ },
+ {
+  "id": "AtNlFBWBWPw#74",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General remark about experience and pitfalls."
+ },
+ {
+  "id": "AtNlFBWBWPw#75",
+  "round": "r4",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Says opposite-wing kings make the game fill with tactics."
+ },
+ {
+  "id": "AtNlFBWBWPw#82",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says e6 is hit and guarded too little, so fxe6 wins it."
+ },
+ {
+  "id": "AtNlFBWBWPw#84",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:moveJob",
+  "why": "Rxf7 named as winning the pawn back, not as keeping the knight central."
+ },
+ {
+  "id": "AtNlFBWBWPw#87",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Warns the king on e1 with the e-file open must expect tactics."
+ },
+ {
+  "id": "AtNlFBWBWPw#90",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Castling called a mild inaccuracy; accepting awkwardness for safety not said."
+ },
+ {
+  "id": "AtNlFBWBWPw#94",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No lesson on knee-jerk assumptions like ruling out castling."
+ },
+ {
+  "id": "AtNlFBWBWPw#95",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Study advice about experience."
+ },
+ {
+  "id": "AtNlFBWBWPw#96",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General remark on forming your own vision."
+ },
+ {
+  "id": "AtNlFBWBWPw#97",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General remark about experience and principles."
+ },
+ {
+  "id": "AtNlFBWBWPw#99",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "The announced plan idea is not named and not said."
+ },
+ {
+  "id": "AtNlFBWBWPw#100",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence weighing the idea against the f-pawn being on the board."
+ },
+ {
+  "id": "AtNlFBWBWPw#102",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Says Nb3 safely meets c5, but not that c5 no longer wins a piece."
+ },
+ {
+  "id": "AtNlFBWBWPw#106",
+  "round": "r4",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Asks whether the apparent threat is real before reacting."
+ },
+ {
+  "id": "AtNlFBWBWPw#118",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentence that the right knight move must meet two needs."
+ },
+ {
+  "id": "AtNlFBWBWPw#120",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Nd4 called a pawn worse than Nc5, but the lost pressure on d5 is not given."
+ },
+ {
+  "id": "AtNlFBWBWPw#127",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Undeveloped queenside named, tied to holding the e-file, not to d5."
+ },
+ {
+  "id": "AtNlFBWBWPw#131",
+  "round": "r4",
+  "file": "board",
+  "label": "buildDeliberation",
+  "why": "Says after Nc5 the d5 pawn falls a few moves later."
+ },
+ {
+  "id": "AtNlFBWBWPw#133",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Opening files as the way to start an attack is not stated."
+ },
+ {
+  "id": "AtNlFBWBWPw#134",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No lesson about attacking without open files."
+ },
+ {
+  "id": "AtNlFBWBWPw#143",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No mention of mates such as on h8 that Be6 stopped."
+ },
+ {
+  "id": "AtNlFBWBWPw#150",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General remark about planning in chess."
+ },
+ {
+  "id": "AtNlFBWBWPw#151",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "General thought about future continuations; no sentence carries it."
+ },
+ {
+  "id": "AtNlFBWBWPw#154",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "c4 named as a target, but the knight being its only guard is not said."
+ },
+ {
+  "id": "AtNlFBWBWPw#156",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:pictureVerdict",
+  "why": "Says White is clearly better, not that Black is about to collapse."
+ },
+ {
+  "id": "AtNlFBWBWPw#161",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says the knight on e6 hits the queen so they must take back."
+ },
+ {
+  "id": "AtNlFBWBWPw#162",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Rxe6 called the engine's choice; losing the knight in the trade is not said."
+ },
+ {
+  "id": "AtNlFBWBWPw#166",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No remark that this queenless position counts as an endgame."
+ },
+ {
+  "id": "AtNlFBWBWPw#168",
+  "round": "r4",
+  "file": "board",
+  "label": "threatPurpose",
+  "why": "Says Qxd5's real point is trading queens into a won ending."
+ },
+ {
+  "id": "AtNlFBWBWPw#169",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Personal preference about keeping queens."
+ },
+ {
+  "id": "AtNlFBWBWPw#171",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Remark about what is instructive for viewers."
+ },
+ {
+  "id": "AtNlFBWBWPw#173",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "The interception tactic is not named."
+ },
+ {
+  "id": "AtNlFBWBWPw#180",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Queen takes back on d3, keeping the structure."
+ },
+ {
+  "id": "AtNlFBWBWPw#183",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Giving up the light bishop and its c4 plans is not said."
+ },
+ {
+  "id": "AtNlFBWBWPw#184",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General attitude advice."
+ },
+ {
+  "id": "AtNlFBWBWPw#185",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says White is two pawns up; centre control not mentioned."
+ },
+ {
+  "id": "AtNlFBWBWPw#186",
+  "round": "r4",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Points to the queen x-ray on d8 striking when the knight steps off."
+ },
+ {
+  "id": "AtNlFBWBWPw#187",
+  "round": "r4",
+  "file": "lesson",
+  "label": "lineTactics",
+  "why": "Says when the knight moves the queen hits their queen, a discovered attack."
+ },
+ {
+  "id": "AtNlFBWBWPw#188",
+  "round": "r4",
+  "file": "board",
+  "label": "lineTactics",
+  "why": "Knight on d5 shown as masking a discovered hit on the queen."
+ },
+ {
+  "id": "AtNlFBWBWPw#191",
+  "round": "r4",
+  "file": "board",
+  "label": "whyNotMove",
+  "why": "Says Nf6+ drops the knight to Qxf6."
+ },
+ {
+  "id": "AtNlFBWBWPw#192",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:lineTactics",
+  "why": "Discovery on the queen said, but not the check that wins it."
+ },
+ {
+  "id": "AtNlFBWBWPw#193",
+  "round": "r4",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Warns to spot the x-ray discovery behind the knight on d5."
+ },
+ {
+  "id": "AtNlFBWBWPw#194",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says White is two pawns up."
+ },
+ {
+  "id": "AtNlFBWBWPw#199",
+  "round": "r4",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says without the g7 bishop the dark squares round the king are weak."
+ },
+ {
+  "id": "AtNlFBWBWPw#203",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Bxd4 Qxd4 trades off the bishops."
+ },
+ {
+  "id": "AtNlFBWBWPw#204",
+  "round": "r4",
+  "file": "lesson",
+  "label": "practicalChance",
+  "why": "Says the winning line is long and needs calculating."
+ },
+ {
+  "id": "AtNlFBWBWPw#206",
+  "round": "r4",
+  "file": "board",
+  "label": "pictureVerdict",
+  "why": "Says White is winning."
+ },
+ {
+  "id": "AtNlFBWBWPw#207",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Practical advice about the opponent prolonging the game."
+ },
+ {
+  "id": "AtNlFBWBWPw#209",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Rook trade offered only inside a line, not as removing the rook."
+ },
+ {
+  "id": "AtNlFBWBWPw#210",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "Unclear which check is meant; no habit line about watching such checks."
+ },
+ {
+  "id": "AtNlFBWBWPw#214",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "Kept sentences say Rxd2 is simply recaptured, not that Black ends a rook up."
+ },
+ {
+  "id": "AtNlFBWBWPw#217",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No lesson that in-between moves can backfire."
+ },
+ {
+  "id": "AtNlFBWBWPw#218",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Says no need for anything fancy when ahead, not that calculation stops after a big win."
+ },
+ {
+  "id": "AtNlFBWBWPw#219",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:pictureLedger",
+  "why": "Lists their weak spots, but not that Black's position is wide open."
+ },
+ {
+  "id": "AtNlFBWBWPw#223",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Rxd2 Qxd2 recapture shown, but the fork staying is not said."
+ },
+ {
+  "id": "AtNlFBWBWPw#224",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No rook coming back to hit the queen while the knight hits the rook."
+ },
+ {
+  "id": "AtNlFBWBWPw#226",
+  "round": "r4",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says a central queen is easier to trap than it looks."
+ },
+ {
+  "id": "AtNlFBWBWPw#227",
+  "round": "r4",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says Nc6 ignores the threat and makes one of its own."
+ },
+ {
+  "id": "AtNlFBWBWPw#229",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Line shows Nxd4 Nxd4 wins their knight."
+ },
+ {
+  "id": "AtNlFBWBWPw#230",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says White is a queen and two pawns ahead."
+ },
+ {
+  "id": "AtNlFBWBWPw#232",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Personal admission about missing endgame wins."
+ },
+ {
+  "id": "AtNlFBWBWPw#235",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Gives the two ways to convert, trading being the easier."
+ },
+ {
+  "id": "AtNlFBWBWPw#236",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No definition of a passed pawn."
+ },
+ {
+  "id": "AtNlFBWBWPw#237",
+  "round": "r4",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says the passed pawn will come from the queenside majority."
+ },
+ {
+  "id": "AtNlFBWBWPw#238",
+  "round": "r4",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says the extra knight and pawns do the work; passer push implied."
+ },
+ {
+  "id": "AtNlFBWBWPw#240",
+  "round": "r4",
+  "file": "board",
+  "label": "engineJudgements",
+  "why": "Says the position is winning and Black has nothing left."
+ },
+ {
+  "id": "AtNlFBWBWPw#241",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:openingAnnouncementForGame",
+  "why": "Names the Modern Defense but not its idea of undermining White's centre."
+ },
+ {
+  "id": "AtNlFBWBWPw#243",
+  "round": "r4",
+  "file": "board",
+  "label": "openingTheoryFacts",
+  "why": "Says their bishop attacks d4, with c5 and Nc6 striking it too."
+ },
+ {
+  "id": "AtNlFBWBWPw#244",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No assessment of the Modern as risky but unbalancing."
+ },
+ {
+  "id": "AtNlFBWBWPw#248",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No odd rook move to avoid the bishop trade."
+ },
+ {
+  "id": "AtNlFBWBWPw#251",
+  "round": "r4",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Needs a later board where f8 is empty; here the rook stands on f8."
+ },
+ {
+  "id": "AtNlFBWBWPw#253",
+  "round": "r4",
+  "file": "board",
+  "label": "tryLines",
+  "why": "After d4 Nxc5 says the d4 pawn has no pawn guard and is a target."
+ },
+ {
+  "id": "AtNlFBWBWPw#254",
+  "round": "r4",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says the queen on d8 is undefended and that is where tactics come from."
+ },
+ {
+  "id": "AtNlFBWBWPw#258",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No skewer winning the second rook."
+ },
+ {
+  "id": "AtNlFBWBWPw#260",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No habit line about looking for tactics when they are collapsing."
+ },
+ {
+  "id": "AtNlFBWBWPw#264",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Says Rxe2 is possible after Qa2, not that it frees an escape square."
+ },
+ {
+  "id": "AtNlFBWBWPw#266",
+  "round": "r4",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says the passed pawn will come from the queenside majority."
+ },
+ {
+  "id": "AtNlFBWBWPw#268",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says White is a piece and two pawns up."
+ },
+ {
+  "id": "AtNlFBWBWPw#269",
+  "round": "r4",
+  "file": "lesson",
+  "label": "depthClauses",
+  "why": "Says overprotect the knight on d4."
+ },
+ {
+  "id": "AtNlFBWBWPw#270",
+  "round": "r4",
+  "file": "lesson",
+  "label": "planIdeas",
+  "why": "Says the rook goes behind the a-pawn to back its push."
+ },
+ {
+  "id": "AtNlFBWBWPw#271",
+  "round": "r4",
+  "file": "board",
+  "label": "none",
+  "why": "No second passed pawn on the other wing."
+ },
+ {
+  "id": "AtNlFBWBWPw#272",
+  "round": "r4",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says every trade of their rook brings the win closer."
+ },
+ {
+  "id": "AtNlFBWBWPw#273",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No verdict that the Modern is legitimate."
+ },
+ {
+  "id": "AtNlFBWBWPw#274",
+  "round": "r4",
+  "file": "lesson",
+  "label": "none",
+  "why": "No advice to learn occupying the centre first."
+ },
+ {
+  "id": "AtNlFBWBWPw#276",
+  "round": "r4",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Nc3 named as development, not knights toward the centre."
+ },
+ {
+  "id": "AtNlFBWBWPw#277",
+  "round": "r4",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Says this board deserves your time, only Nb3 holds."
+ },
+ {
+  "id": "AtNlFBWBWPw#278",
+  "round": "r4",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Asks whether an apparent threat is real before reacting."
+ },
+ {
+  "id": "AtNlFBWBWPw#280",
+  "round": "r4",
+  "file": "lesson",
+  "label": "remark",
+  "why": "General self-improvement remark."
+ }
+]

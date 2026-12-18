@@ -1,0 +1,849 @@
+[
+ {
+  "id": "INCkZzSMk98#44",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:buildReviewMoveTeachingFact",
+  "why": "Qd7 note says the recapture opens the g-file toward White's king; no verdict that the structure favours Black, evalWords says the opposite."
+ },
+ {
+  "id": "INCkZzSMk98#49",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:computeMoveFundamentals",
+  "why": "Only the rook's open-file post is praised; no overall verdict that Black's pieces stand well."
+ },
+ {
+  "id": "INCkZzSMk98#50",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Improvement plans appear only as best-line plan sequences; no plain 'keep improving' point."
+ },
+ {
+  "id": "INCkZzSMk98#53",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence raises a doubtful White tactic to calculate here."
+ },
+ {
+  "id": "INCkZzSMk98#56",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No winning idea for White is offered; lines only keep White clearly better."
+ },
+ {
+  "id": "INCkZzSMk98#57",
+  "round": "r5",
+  "file": "lesson",
+  "label": "detectLatentDanger",
+  "why": "Warns that the facing bishop line bites when the f3 knight moves."
+ },
+ {
+  "id": "INCkZzSMk98#58",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Comment on how familiar the idea is, no board fact."
+ },
+ {
+  "id": "INCkZzSMk98#59",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "App calls ...Rxf6 clearly the best move, the opposite of his verdict."
+ },
+ {
+  "id": "INCkZzSMk98#61",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Pawn-up status said; kingside danger only hinted via their plan lines, no verdict."
+ },
+ {
+  "id": "INCkZzSMk98#65",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "The blunder allowing ...xg4 was an earlier White move, not Bg2."
+ },
+ {
+  "id": "INCkZzSMk98#66",
+  "round": "r5",
+  "file": "board",
+  "label": "choiceWeight",
+  "why": "Says Rg6 wins clearly for them; practicalChance also tells White it is worse."
+ },
+ {
+  "id": "INCkZzSMk98#67",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Tilt after a mistake is psychology, not a board fact."
+ },
+ {
+  "id": "INCkZzSMk98#68",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Queen already on g4; the missed ...Qg4 check belongs to an earlier board."
+ },
+ {
+  "id": "INCkZzSMk98#69",
+  "round": "r5",
+  "file": "board",
+  "label": "practicalChance",
+  "why": "Tells White it is worse and must set problems to get back in."
+ },
+ {
+  "id": "INCkZzSMk98#70",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence passes his scornful verdict; app only explains ...Rg6 as the strong mating idea."
+ },
+ {
+  "id": "INCkZzSMk98#72",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:readCriticalMoment",
+  "why": "Says only Qf3 holds and it is dangerous, but never calls White lost."
+ },
+ {
+  "id": "INCkZzSMk98#73",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing says White was winning before a bad move."
+ },
+ {
+  "id": "INCkZzSMk98#74",
+  "round": "r5",
+  "file": "board",
+  "label": "habitsOf",
+  "why": "Habit line condemns pushing the pawns in front of his own king, leaving holes."
+ },
+ {
+  "id": "INCkZzSMk98#75",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Missing ...Rg6 belongs to the board before ...Rg6 was played, not Qf3."
+ },
+ {
+  "id": "INCkZzSMk98#76",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:readCriticalMoment",
+  "why": "Danger and only-move said for White; no 'lost but the win is hard' verdict."
+ },
+ {
+  "id": "INCkZzSMk98#77",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Praise of the opponent's play, no board fact."
+ },
+ {
+  "id": "INCkZzSMk98#78",
+  "round": "r5",
+  "file": "board",
+  "label": "readCriticalMoment",
+  "why": "Says only Qe2 holds on this board."
+ },
+ {
+  "id": "INCkZzSMk98#79",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Full dump has 'They are a pawn up, six pawns against five' on this board."
+ },
+ {
+  "id": "INCkZzSMk98#80",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:readCriticalMoment",
+  "why": "King danger and only-move said; no 'nothing forced' verdict."
+ },
+ {
+  "id": "INCkZzSMk98#81",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "White knight reaching f3 to defend appears only inside played-out lines."
+ },
+ {
+  "id": "INCkZzSMk98#83",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence about a Black mate or its absence."
+ },
+ {
+  "id": "INCkZzSMk98#84",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence says only queen and king moves are safe."
+ },
+ {
+  "id": "INCkZzSMk98#89",
+  "round": "r5",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says ...Ne7 heading to f5 is as good as the engine's ...Rg6."
+ },
+ {
+  "id": "INCkZzSMk98#91",
+  "round": "r5",
+  "file": "board",
+  "label": "depthClauses",
+  "why": "Nxd6 praised as the move to play past the scary ...Rxg2+ reply; evalWords calls it clearly best."
+ },
+ {
+  "id": "INCkZzSMk98#92",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Black's ...Rxg2+ is named as a sound reply, but never as a great move."
+ },
+ {
+  "id": "INCkZzSMk98#93",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "States ...Rxg2+ Kxg2 recapture leaves White still a piece up."
+ },
+ {
+  "id": "INCkZzSMk98#96",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Remark on the opponent's persistence, no board fact."
+ },
+ {
+  "id": "INCkZzSMk98#99",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "X-ray on the loose d5 knight when the e4 knight steps off is named; no Black move or check said."
+ },
+ {
+  "id": "INCkZzSMk98#100",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "Calls Black's position dire and clearly worse, short of saying the game is over."
+ },
+ {
+  "id": "INCkZzSMk98#103",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says offering the queens on g3 is a weapon since the lead counts more without queens."
+ },
+ {
+  "id": "INCkZzSMk98#105",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says the material lead counts for more once the queens are gone."
+ },
+ {
+  "id": "INCkZzSMk98#106",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Piece-up status said; no 'no compensation' or narrow escape point."
+ },
+ {
+  "id": "INCkZzSMk98#107",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Says White is better/winning, but not that Black's attack has fizzled."
+ },
+ {
+  "id": "INCkZzSMk98#108",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "No sentence names a tactic that was planned and then avoided."
+ },
+ {
+  "id": "INCkZzSMk98#110",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Mentions the extra piece can join the attack, but no go-for-the-kill plan."
+ },
+ {
+  "id": "INCkZzSMk98#111",
+  "round": "r5",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Says trading is not the only way to convert; the extra piece can join the attack."
+ },
+ {
+  "id": "INCkZzSMk98#114",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says the g-file pin by the g6 rook costs only a tempo, a piece can block on g3."
+ },
+ {
+  "id": "INCkZzSMk98#116",
+  "round": "r5",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Up a piece, convert by trades rather than new risks; material back is their goal, not yours."
+ },
+ {
+  "id": "INCkZzSMk98#117",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "His own admission of a miss, not a board fact."
+ },
+ {
+  "id": "INCkZzSMk98#120",
+  "round": "r5",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Says ...Qd2 hits f2 and Qg3 holds it."
+ },
+ {
+  "id": "INCkZzSMk98#123",
+  "round": "r5",
+  "file": "board",
+  "label": "choiceWeight",
+  "why": "Says several moves (a4, Rae1, Rab1, Qg3) all keep White clearly better."
+ },
+ {
+  "id": "INCkZzSMk98#132",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Weak king: look for tactics first, starting with the captures."
+ },
+ {
+  "id": "INCkZzSMk98#136",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing on these boards says White's previous move should have been different."
+ },
+ {
+  "id": "INCkZzSMk98#137",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentence tells him to ask what Black's idea is before moving."
+ },
+ {
+  "id": "INCkZzSMk98#139",
+  "round": "r5",
+  "file": "board",
+  "label": "pictureCounterplay",
+  "why": "Says their ...Qe4 mating idea exists and Rg3 stops it, a prophylactic point."
+ },
+ {
+  "id": "INCkZzSMk98#144",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:defenderTradeMade",
+  "why": "Says the trade lets the passed d-pawn run; the c-pawn conversion plan is not said."
+ },
+ {
+  "id": "INCkZzSMk98#149",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Breaking the blockade concerns the board after ...Qc7, not the c6 board."
+ },
+ {
+  "id": "INCkZzSMk98#150",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "Moving the queen off the c-file concerns the board after ...Qc7, not the c6 board."
+ },
+ {
+  "id": "INCkZzSMk98#151",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "One method (x-ray on the c7 queen once the pawn moves) is named; two methods not laid out."
+ },
+ {
+  "id": "INCkZzSMk98#156",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Queen offer on g3 is a weapon because the passer is far harder to stop without queens."
+ },
+ {
+  "id": "INCkZzSMk98#157",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Bishop on light squares (Bb7/Bh3) appears only inside played-out lines."
+ },
+ {
+  "id": "INCkZzSMk98#158",
+  "round": "r5",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Lists Bh3 among the moves that keep the win."
+ },
+ {
+  "id": "INCkZzSMk98#159",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Bh3 hitting the c8 rook appears only inside a best-line sequence."
+ },
+ {
+  "id": "INCkZzSMk98#164",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentence checks whether the rook is hanging before moving."
+ },
+ {
+  "id": "INCkZzSMk98#165",
+  "round": "r5",
+  "file": "board",
+  "label": "standingColour",
+  "why": "Says White is totally crushing here."
+ },
+ {
+  "id": "INCkZzSMk98#166",
+  "round": "r5",
+  "file": "board",
+  "label": "tryLines",
+  "why": "Says ...f5 is their best and White stays winning."
+ },
+ {
+  "id": "INCkZzSMk98#170",
+  "round": "r5",
+  "file": "lesson",
+  "label": "habitMoments",
+  "why": "Well ahead: pick the safest, simplest move rather than the sharpest."
+ },
+ {
+  "id": "INCkZzSMk98#171",
+  "round": "r5",
+  "file": "board",
+  "label": "evalWords",
+  "why": "Says their position is dire and clearly lost."
+ },
+ {
+  "id": "INCkZzSMk98#172",
+  "round": "r5",
+  "file": "board",
+  "label": "pinPressureConcept",
+  "why": "Names the key idea: rook and king on one diagonal, look for the pin."
+ },
+ {
+  "id": "INCkZzSMk98#173",
+  "round": "r5",
+  "file": "board",
+  "label": "pinPressureConcept",
+  "why": "Says the f5 rook and h7 king stand on one diagonal, a pin waiting."
+ },
+ {
+  "id": "INCkZzSMk98#174",
+  "round": "r5",
+  "file": "board",
+  "label": "habitMoments",
+  "why": "Names Qd3 hitting the undefended f5 rook."
+ },
+ {
+  "id": "INCkZzSMk98#177",
+  "round": "r5",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Says Rf8 is as good as the engine's Rc6+, two winning ways."
+ },
+ {
+  "id": "INCkZzSMk98#179",
+  "round": "r5",
+  "file": "board",
+  "label": "standingColour",
+  "why": "Says the attack is crushing and the game as good as over."
+ },
+ {
+  "id": "INCkZzSMk98#182",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Reflection on his own sloppy play, not a board fact."
+ },
+ {
+  "id": "INCkZzSMk98#183",
+  "round": "r5",
+  "file": "board",
+  "label": "openingAnnouncementForGame",
+  "why": "Names the Modern Variation of the Scandinavian Defense."
+ },
+ {
+  "id": "INCkZzSMk98#185",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "App calls the position about level; no several-ways-to-an-edge point."
+ },
+ {
+  "id": "INCkZzSMk98#188",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Gambit and development-lag notes hint at it; no verdict that White's position is poor."
+ },
+ {
+  "id": "INCkZzSMk98#189",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says d4 is attacked twice, guarded once, a clear target."
+ },
+ {
+  "id": "INCkZzSMk98#200",
+  "round": "r5",
+  "file": "board",
+  "label": "squareReads",
+  "why": "Says the d7 bishop takes d7 from the b8 knight, leaving it only a6 and c6."
+ },
+ {
+  "id": "INCkZzSMk98#205",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Says White stays a little better; central control not given as the reason."
+ },
+ {
+  "id": "INCkZzSMk98#210",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing about clearing d2 for the knight."
+ },
+ {
+  "id": "INCkZzSMk98#216",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Says the gambit's compensation fades and White is a pawn up, but not that it is insufficient now."
+ },
+ {
+  "id": "INCkZzSMk98#224",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:planIdeas",
+  "why": "Says White is better; nothing calls the line unnecessary."
+ },
+ {
+  "id": "INCkZzSMk98#226",
+  "round": "r5",
+  "file": "board",
+  "label": "moveOrder",
+  "why": "Says c3 first because Bg5 at once runs into ...h6 with tempo."
+ },
+ {
+  "id": "INCkZzSMk98#238",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "The knight's f5 purpose appears in a line, but the reverse-thinking habit is not said."
+ },
+ {
+  "id": "INCkZzSMk98#239",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "f5 pawn named as attacked twice by Nh4 and Qf3; the knight-on-f5 plan only in lines."
+ },
+ {
+  "id": "INCkZzSMk98#244",
+  "round": "r5",
+  "file": "lesson",
+  "label": "moveOrder",
+  "why": "Says a knight move first would let ...Bxe2 drop the e2 bishop."
+ },
+ {
+  "id": "INCkZzSMk98#250",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "Nothing about Bd3 followed by a Qh5 threat."
+ },
+ {
+  "id": "INCkZzSMk98#252",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "App calls the position about level, not terrible for Black."
+ },
+ {
+  "id": "INCkZzSMk98#254",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "f5 named only as one square for the c8 bishop, not as the key square."
+ },
+ {
+  "id": "INCkZzSMk98#266",
+  "round": "r5",
+  "file": "board",
+  "label": "answeringMove",
+  "why": "Says only Re2 saves the d2 knight; every other answer loses it."
+ },
+ {
+  "id": "INCkZzSMk98#270",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "App calls the game about level; material on this board is in fact equal."
+ },
+ {
+  "id": "INCkZzSMk98#272",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Frustration is psychology; the app itself calls h3 a good move."
+ },
+ {
+  "id": "INCkZzSMk98#276",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:choiceWeight",
+  "why": "Only ...Rg6 wins clearly, hinting difficulty; the later blunder is another board."
+ },
+ {
+  "id": "INCkZzSMk98#279",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentence says Black neglected the e-file."
+ },
+ {
+  "id": "INCkZzSMk98#280",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Names ...Rxg2+ as two pawns stronger, but no verdict on a forced win."
+ },
+ {
+  "id": "INCkZzSMk98#281",
+  "round": "r5",
+  "file": "board",
+  "label": "none",
+  "why": "App stresses danger and an only move, not that White is better off."
+ },
+ {
+  "id": "INCkZzSMk98#286",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:habitMoments",
+  "why": "Says the plain Re5 is enough when winning; the trade itself appears only in a line."
+ },
+ {
+  "id": "INCkZzSMk98#291",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:engineJudgements",
+  "why": "Says the engine finds no mate for them; the specific checks and king escape are not shown."
+ },
+ {
+  "id": "INCkZzSMk98#292",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:pictureLedger",
+  "why": "Winning verdict and d4 passer named; no warning about their pawn and king proximity."
+ },
+ {
+  "id": "INCkZzSMk98#293",
+  "round": "r5",
+  "file": "board",
+  "label": "situationLesson",
+  "why": "Says a piece interposing on g3 breaks the g-file pin."
+ },
+ {
+  "id": "INCkZzSMk98#295",
+  "round": "r5",
+  "file": "board",
+  "label": "whyNotMove",
+  "why": "Says Qg3 fails to ...Rxg3 fxg3, losing the queen for a rook."
+ },
+ {
+  "id": "INCkZzSMk98#297",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Says White stays clearly better after ...Qxc4; no point about the remaining passer."
+ },
+ {
+  "id": "INCkZzSMk98#299",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "The blockade-and-queen-trade principle is not said on this board."
+ },
+ {
+  "id": "INCkZzSMk98#300",
+  "round": "r5",
+  "file": "board",
+  "label": "threatPurpose",
+  "why": "Says Qc3's real point is trading queens into a won ending."
+ },
+ {
+  "id": "INCkZzSMk98#303",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Pushing c6-c7 and covering c8 appears only inside best-line sequences."
+ },
+ {
+  "id": "INCkZzSMk98#308",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Pawn-up and pleasant-position verdicts said; central control not given."
+ },
+ {
+  "id": "INCkZzSMk98#310",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentence on the nature of central control."
+ },
+ {
+  "id": "INCkZzSMk98#311",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "No sentence about building a pawn chain to restrict them."
+ },
+ {
+  "id": "J4WzTSR3hmo#0",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Speedrun plan announcement, no board fact."
+ },
+ {
+  "id": "J4WzTSR3hmo#1",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Study-habit remark about analysing theory later."
+ },
+ {
+  "id": "J4WzTSR3hmo#2",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:tryLines",
+  "why": "Development moves appear only in best-line plans, not as the stated accent."
+ },
+ {
+  "id": "J4WzTSR3hmo#3",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:openingEquivalence",
+  "why": "Franco-Nimzowitsch name appears only on the next board (after ...d6), not here."
+ },
+ {
+  "id": "J4WzTSR3hmo#5",
+  "round": "r5",
+  "file": "lesson",
+  "label": "remark",
+  "why": "Practical advice about beginners' moves; no board fact."
+ },
+ {
+  "id": "J4WzTSR3hmo#6",
+  "round": "r5",
+  "file": "lesson",
+  "label": "planIdeas",
+  "why": "Answers ...Nc6 with a plain development plan, Nf3 and Bd3."
+ },
+ {
+  "id": "J4WzTSR3hmo#11",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:situationLesson",
+  "why": "Says develop calmly with no hurry, close to but not 'as simply as possible'."
+ },
+ {
+  "id": "J4WzTSR3hmo#18",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Nothing about a square keeping value after its pawn moves."
+ },
+ {
+  "id": "J4WzTSR3hmo#19",
+  "round": "r5",
+  "file": "lesson",
+  "label": "situationLesson",
+  "why": "Says no hurry, develop calmly, the bishop still needs a square."
+ },
+ {
+  "id": "J4WzTSR3hmo#20",
+  "round": "r5",
+  "file": "board",
+  "label": "board-doubt",
+  "why": "White has already castled on this board; castling belonged to the earlier move."
+ },
+ {
+  "id": "J4WzTSR3hmo#21",
+  "round": "r5",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Their c8 and f8 bishops are home: strike before they finish developing."
+ },
+ {
+  "id": "J4WzTSR3hmo#22",
+  "round": "r5",
+  "file": "lesson",
+  "label": "planIdeas",
+  "why": "Says strike while ahead in development, with Qe2 facing the king when the file opens."
+ },
+ {
+  "id": "J4WzTSR3hmo#27",
+  "round": "r5",
+  "file": "lesson",
+  "label": "none",
+  "why": "Pawn breaks are named, but no point about forcing a trade to open a file."
+ },
+ {
+  "id": "J4WzTSR3hmo#28",
+  "round": "r5",
+  "file": "board",
+  "label": "planIdeas",
+  "why": "Plan puts Qe2 facing their king down the e-file for when it opens."
+ },
+ {
+  "id": "J4WzTSR3hmo#32",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:evalWords",
+  "why": "Calls exd5 clearly best; no 'big step toward winning' verdict."
+ },
+ {
+  "id": "J4WzTSR3hmo#33",
+  "round": "r5",
+  "file": "board",
+  "label": "partial:enemyKingStuckInCenter",
+  "why": "Says their king is stuck in the centre on an open file, not the plan to keep it there."
+ },
+ {
+  "id": "J4WzTSR3hmo#37",
+  "round": "r5",
+  "file": "lesson",
+  "label": "tryLines",
+  "why": "Plan lines have Qe2 piling on the pinned e7 bishop."
+ }
+]
