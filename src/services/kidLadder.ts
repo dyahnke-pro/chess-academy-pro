@@ -31,26 +31,51 @@ const PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 
 
 export interface KidStep { text: string; light: string[] }
 
-/** The habit a puzzle's answer exercises: a mate is the king's way out
- *  (last, as the Steps method orders it); a capture is a free capture; any
- *  other move saves a piece. Null when the move does not play on the board. */
+/** The habit a move exercises, read off the board: a mate is the king's way
+ *  out (last, as the Steps method orders it); a capture is a free capture; a
+ *  move that takes an ATTACKED piece to a square where it is not attacked is
+ *  "is my piece safe?". Any other move poses no habit (null): a quiet
+ *  developing move is not a piece being saved, and the hint never asks a
+ *  question the board did not pose. Null too when the move does not play. */
 export function kidHabitFor(fen: string, solve: { from: string; to: string; promotion?: string }): KidHabit | null {
   try {
     const c = new Chess(fen);
+    const me = c.turn();
+    const them = me === 'w' ? 'b' : 'w';
+    const wasAttacked = c.isAttacked(solve.from as Square, them);
     const m = c.move({ from: solve.from as Square, to: solve.to as Square, promotion: solve.promotion });
     if (!m) return null;
     if (c.isCheckmate()) return 'king';
     if (m.captured) return 'free';
-    return 'safe';
+    if (wasAttacked && !c.isAttacked(m.to, them)) return 'safe';
+    return null;
   } catch { return null; }
 }
 
-/** The hint after the FIRST miss: the piece that wins lights up, and the
- *  habit is asked in its fixed words. Names no square and no move. */
+/** The hint when the move poses no habit: the piece is lit, and the line says
+ *  only that (true by construction). */
+export const KID_LOOK_LINE = 'Look at this piece.';
+
+/** The hint after the FIRST miss: the piece that wins lights up, and its
+ *  habit is asked in fixed words (or, with no habit posed, the piece is only
+ *  pointed at). Names no square and no move. Null when the move does not play. */
 export function kidHint(fen: string, solve: { from: string; to: string; promotion?: string }): KidStep | null {
+  if (!kidSolveIsLegal(fen, solve)) return null;
   const habit = kidHabitFor(fen, solve);
-  if (!habit) return null;
-  return { text: KID_HABIT_LINE[habit], light: [solve.from] };
+  return { text: habit ? KID_HABIT_LINE[habit] : KID_LOOK_LINE, light: [solve.from] };
+}
+
+function kidSolveIsLegal(fen: string, solve: { from: string; to: string; promotion?: string }): boolean {
+  try { return !!new Chess(fen).move({ from: solve.from as Square, to: solve.to as Square, promotion: solve.promotion }); } catch { return false; }
+}
+
+/** A scripted move (SAN) as the ladder's from/to, read by chess.js on the
+ *  board it is played from. Null when it does not play there. */
+export function kidSolveOf(fen: string, san: string): { from: string; to: string; promotion?: string } | null {
+  try {
+    const m = new Chess(fen).move(san);
+    return { from: m.from, to: m.to, ...(m.promotion ? { promotion: m.promotion } : {}) };
+  } catch { return null; }
 }
 
 /** Show me, after the SECOND miss and only on the child's tap: the move is

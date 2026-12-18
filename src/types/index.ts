@@ -2483,8 +2483,6 @@ export interface GuidedMove {
   teachingConcept?: string;
   /** If true, awards a milestone star */
   isMilestone?: boolean;
-  /** Feedback text when the kid plays the wrong move */
-  wrongMoveResponse?: string;
 }
 
 export type GuidedGameDifficulty = 1 | 2 | 3;

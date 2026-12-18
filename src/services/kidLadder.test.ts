@@ -2,7 +2,7 @@
 // true on the board, the three habits in fixed words, process praise only.
 import { describe, it, expect } from 'vitest';
 import { Chess } from 'chess.js';
-import { KID_HABIT_LINE, KID_PRAISE_LINE, KID_WORD_LIMIT, kidHabitFor, kidHint, kidPraise, kidShowMe } from './kidLadder';
+import { KID_HABIT_LINE, KID_LOOK_LINE, KID_PRAISE_LINE, KID_WORD_LIMIT, kidHabitFor, kidHint, kidPraise, kidShowMe, kidSolveOf } from './kidLadder';
 
 const fenOf = (sans: string[]): string => { const c = new Chess(); for (const s of sans) c.move(s); return c.fen(); };
 // Scholar's mate set up: White to play Qxf7#.
@@ -14,20 +14,34 @@ const TAKE_MOVE = { from: 'e4', to: 'd5' };
 // A quiet move: 1.e4, the knight comes out.
 const QUIET = fenOf(['e4', 'e5']);
 const QUIET_MOVE = { from: 'g1', to: 'f3' };
-const CASES = [[MATE, MATE_MOVE], [TAKE, TAKE_MOVE], [QUIET, QUIET_MOVE]] as const;
+// An attacked piece saved: the bishop on b5 is hit by …a6 and goes back.
+const SAVE = fenOf(['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'a6']);
+const SAVE_MOVE = { from: 'b5', to: 'a4' };
+const CASES = [[MATE, MATE_MOVE], [TAKE, TAKE_MOVE], [SAVE, SAVE_MOVE], [QUIET, QUIET_MOVE]] as const;
 
 const NOTATION = /\b[a-h][1-8]\b|\b[KQRBN]x?[a-h][1-8]|O-O|\d+\.|[+#]/;
 const words = (t: string): number => t.split(/\s+/).filter(Boolean).length;
 
 describe('the kid ladder', () => {
-  it('each habit is read off the board: mate → king, capture → free, else → safe', () => {
+  it('each habit is read off the board: mate → king, capture → free, an attacked piece saved → safe', () => {
     expect(kidHabitFor(MATE, MATE_MOVE)).toBe('king');
     expect(kidHabitFor(TAKE, TAKE_MOVE)).toBe('free');
-    expect(kidHabitFor(QUIET, QUIET_MOVE)).toBe('safe');
+    expect(kidHabitFor(SAVE, SAVE_MOVE)).toBe('safe');
     expect(kidHabitFor(QUIET, { from: 'a1', to: 'a5' })).toBeNull();
   });
+  it('a quiet developing move poses no habit: the hint only points at the piece', () => {
+    // The knight on g1 is not attacked: "Is my piece safe?" would be a
+    // question the board never posed (the guided games are full of these).
+    expect(kidHabitFor(QUIET, QUIET_MOVE)).toBeNull();
+    expect(kidHint(QUIET, QUIET_MOVE)).toEqual({ text: KID_LOOK_LINE, light: ['g1'] });
+    expect(kidPraise(QUIET, QUIET_MOVE, true, new Set())).toBeNull();
+  });
+  it('a scripted move reads as the ladder\'s from/to on its own board', () => {
+    expect(kidSolveOf(QUIET, 'Nf3')).toEqual({ from: 'g1', to: 'f3' });
+    expect(kidSolveOf(QUIET, 'Nf6')).toBeNull();
+  });
   it('no line carries notation, and every line is 8 words or fewer', () => {
-    const lines = [...Object.values(KID_HABIT_LINE), ...Object.values(KID_PRAISE_LINE)];
+    const lines = [...Object.values(KID_HABIT_LINE), ...Object.values(KID_PRAISE_LINE), KID_LOOK_LINE];
     for (const [fen, mv] of CASES) {
       lines.push(kidHint(fen, mv)!.text, kidShowMe(fen, mv)!.text);
     }

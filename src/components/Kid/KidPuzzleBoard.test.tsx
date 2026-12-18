@@ -1,0 +1,44 @@
+// The kid puzzle board's ladder is SAID, in Ruth (kids non-negotiable 4), and
+// lands on the child's own record (PLAN-KIDS-PERSONA). Before this build the
+// ladder line was only printed, and the kid puzzles recorded nothing.
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, waitFor, act } from '../../test/utils';
+import { KidPuzzleBoard } from './KidPuzzleBoard';
+import { db } from '../../db/schema';
+import { buildMoveResult, buildPuzzleRecord } from '../../test/factories';
+import type { MoveResult } from '../../hooks/useChessGame';
+import { KID_PROFILE_ID } from '../../services/recordProfile';
+
+let onMove: ((m: MoveResult) => void) | undefined;
+vi.mock('../Chessboard/KidChessboard', () => ({
+  KidChessboard: ({ onMove: cb }: { onMove?: (m: MoveResult) => void }) => { onMove = cb; return <div data-testid="kid-board" />; },
+}));
+const { speakKid } = vi.hoisted(() => ({ speakKid: vi.fn().mockResolvedValue(undefined) }));
+vi.mock('../../services/voiceService', () => ({ voiceService: { speakKid, speak: vi.fn(), stop: vi.fn() } }));
+vi.mock('../../hooks/usePieceSound', () => ({ usePieceSound: () => ({ playMoveSound: vi.fn(), playErrorPing: vi.fn(), playSuccessChime: vi.fn() }) }));
+
+// 1.e4 d5 — White to take the free pawn.
+const FEN = 'rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2';
+
+describe('KidPuzzleBoard — the ladder said and recorded', () => {
+  beforeEach(async () => {
+    await db.delete();
+    await db.open();
+    speakKid.mockClear();
+  });
+
+  it('a miss speaks the hint in Ruth; Show me speaks the move and files a miss on the child\'s profile', async () => {
+    const puzzle = buildPuzzleRecord({ id: 'kp1', fen: FEN, moves: 'e4d5' });
+    render(<KidPuzzleBoard puzzle={puzzle} onComplete={vi.fn()} />);
+    await act(async () => { onMove?.(buildMoveResult({ san: 'a3', from: 'a2', to: 'a3' })); });
+    await waitFor(() => expect(speakKid).toHaveBeenCalledWith('Can I take something for free?', { personality: 'default' }));
+    await act(async () => { onMove?.(buildMoveResult({ san: 'a3', from: 'a2', to: 'a3' })); });
+    fireEvent.click(await screen.findByTestId('kid-show-me'));
+    await waitFor(() => expect(speakKid).toHaveBeenLastCalledWith('Your pawn takes the pawn.', { personality: 'default' }));
+    await waitFor(async () => {
+      const rows = await db.capabilityEvidence.toArray();
+      expect(rows).toHaveLength(1);
+      expect(rows[0]).toMatchObject({ profileId: KID_PROFILE_ID, outcome: 'broken', prompted: false, tag: 'missed-your-free-piece' });
+    });
+  });
+});

@@ -1212,6 +1212,16 @@ class VoiceService {
     this.kidVoiceLock = false;
   }
 
+  /** A KID line (kids non-negotiable 4): Ruth, the DEFAULT personality, named
+   *  at every call — never the profile's coach personality or its voice
+   *  overrides, even off the kid layout's lock. The kid ladder's habit words
+   *  repeat on purpose (repetition builds the habit), so say-once never holds
+   *  one back. */
+  async speakKid(text: string, opts: { personality: 'default' }): Promise<void> {
+    this.logSpeakInvoked('speak', text);
+    return this.speakInternal(sanitizeForTTS(text), false, { personality: opts.personality, repeatOnPurpose: true });
+  }
+
   /** `sentenceFirst`: a long line COMPUTED on the spot (no one has heard it,
    *  so nothing has it cached) speaks its first sentence while the rest load.
    *  Opt-in: authored lines repeat across students and come back cached whole
@@ -1475,7 +1485,7 @@ class VoiceService {
   private async speakInternal(
     rawText: string,
     force: boolean,
-    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean },
+    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean; personality?: 'default' },
   ): Promise<void> {
     this.utterancesInFlight += 1;
     try {
@@ -1488,7 +1498,7 @@ class VoiceService {
   private async speakInternalTracked(
     rawText: string,
     force: boolean,
-    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean },
+    opts?: { useSecondary?: boolean; noFallback?: boolean; bypassBriefCap?: boolean; bypassVerbosity?: boolean; prosodySpike?: boolean; prosodyCritical?: boolean; sentenceFirst?: boolean; verbatim?: boolean; repeatOnPurpose?: boolean; personality?: 'default' },
   ): Promise<void> {
     // A real stop() while this line waits (below) cancels it — see cancelEpoch.
     const epochAtEntry = this.cancelEpoch;
@@ -1960,7 +1970,7 @@ class VoiceService {
       // Kid voice lock (non-negotiable #4): kid surfaces ALWAYS speak in
       // Ruth, ignoring the profile's coachPersonality / override maps /
       // legacy pollyVoice so an adult personality voice can't leak in.
-      const voiceForSpeak = this.kidVoiceLock
+      const voiceForSpeak = this.kidVoiceLock || opts?.personality === 'default'
         ? PERSONALITY_VOICE_DEFAULTS.default
         : opts?.useSecondary
           ? resolvePollySecondaryVoice(

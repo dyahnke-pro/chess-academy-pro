@@ -33,9 +33,11 @@ vi.mock('../Board/ChessBoard', () => ({
   },
 }));
 
+const { speakKid } = vi.hoisted(() => ({ speakKid: vi.fn().mockResolvedValue(undefined) }));
 vi.mock('../../services/voiceService', () => ({
   voiceService: {
     speak: vi.fn().mockResolvedValue(undefined),
+    speakKid,
     stop: vi.fn(),
   },
 }));
@@ -180,5 +182,27 @@ describe('GuidedGamePage', () => {
       expect(starDisplay.getAttribute('data-earned')).toBe('0');
       expect(starDisplay.getAttribute('data-total')).toBe('3');
     });
+  });
+
+  it('a wrong move gets the kid ladder in Ruth: the piece lit, no square named, Show me after the second miss', async () => {
+    // Before: the authored nudge "Try moving the pawn from e2 to e4 — grab the
+    // center!" — the answer, in notation, on the first miss.
+    render(<GuidedGamePage />);
+    fireEvent.click(screen.getByTestId('guided-game-start'));
+    await waitFor(() => { expect(capturedOnMove).toBeDefined(); });
+    speakKid.mockClear();
+
+    if (capturedOnMove) capturedOnMove(makeMoveResult('d4'));
+    await waitFor(() => { expect(screen.getByTestId('guided-game-wrong')).toBeInTheDocument(); });
+    const wrong = screen.getByTestId('guided-game-wrong').textContent ?? '';
+    expect(wrong).toBe('Look at this piece.');
+    expect(wrong).not.toMatch(/\b[a-h][1-8]\b/);
+    expect(speakKid).toHaveBeenCalledWith('Look at this piece.', { personality: 'default' });
+    expect(screen.queryByTestId('kid-show-me')).toBeNull();
+
+    if (capturedOnMove) capturedOnMove(makeMoveResult('d4'));
+    await waitFor(() => { expect(screen.getByTestId('kid-show-me')).toBeInTheDocument(); });
+    fireEvent.click(screen.getByTestId('kid-show-me'));
+    expect(speakKid).toHaveBeenLastCalledWith('Your pawn moves here.', { personality: 'default' });
   });
 });

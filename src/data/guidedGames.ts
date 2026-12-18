@@ -30,7 +30,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         narration: 'Start by pushing your king\'s pawn two squares to control the center!',
         highlightSquares: ['e2', 'e4'],
         teachingConcept: 'center control',
-        wrongMoveResponse: 'Try moving the pawn from e2 to e4 — grab the center!',
       },
       {
         moveNumber: 1, san: 'e5', color: 'b', autoPlay: true,
@@ -44,7 +43,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         highlightSquares: ['f1', 'c4', 'f7'],
         teachingConcept: 'development',
         isMilestone: true,
-        wrongMoveResponse: 'Move the bishop from f1 to c4 — point it at f7!',
       },
       {
         moveNumber: 2, san: 'Nc6', color: 'b', autoPlay: true,
@@ -58,7 +56,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         highlightSquares: ['d1', 'f3', 'f7'],
         teachingConcept: 'attacking a weakness',
         isMilestone: true,
-        wrongMoveResponse: 'Move the queen from d1 to f3 — join the attack on f7!',
       },
       {
         moveNumber: 3, san: 'Bc5', color: 'b', autoPlay: true,
@@ -72,7 +69,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         highlightSquares: ['f7', 'c4'],
         teachingConcept: 'checkmate',
         isMilestone: true,
-        wrongMoveResponse: 'Capture the pawn on f7 with your queen — it\'s checkmate!',
       },
     ],
   },
@@ -108,7 +104,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         narration: 'Push your pawn to e5! This opens the diagonal for your queen.',
         highlightSquares: ['e7', 'e5'],
         isMilestone: true,
-        wrongMoveResponse: 'Move the pawn from e7 to e5 — open the queen\'s path!',
       },
       {
         moveNumber: 2, san: 'g4', color: 'w', autoPlay: true,
@@ -124,7 +119,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         highlightSquares: ['h4', 'e1'],
         teachingConcept: 'checkmate',
         isMilestone: true,
-        wrongMoveResponse: 'Move your queen to h4 — it\'s checkmate!',
       },
     ],
   },
@@ -153,7 +147,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         fen: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
         narration: 'Start with e4 — control the center!',
         highlightSquares: ['e2', 'e4'],
-        wrongMoveResponse: 'Push the e-pawn to e4!',
       },
       {
         moveNumber: 1, san: 'e5', color: 'b', autoPlay: true,
@@ -166,7 +159,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         narration: 'Bring out the knight to f3! It attacks Black\'s e5 pawn.',
         highlightSquares: ['g1', 'f3'],
         teachingConcept: 'development',
-        wrongMoveResponse: 'Develop the knight from g1 to f3!',
       },
       {
         moveNumber: 2, san: 'Nc6', color: 'b', autoPlay: true,
@@ -179,7 +171,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         narration: 'Bishop to c4 — the Italian Game! Aiming at f7 again.',
         highlightSquares: ['f1', 'c4'],
         isMilestone: true,
-        wrongMoveResponse: 'Slide the bishop to c4!',
       },
       {
         moveNumber: 3, san: 'd6', color: 'b', autoPlay: true,
@@ -192,7 +183,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         narration: 'Develop the other knight to c3! Build your army.',
         highlightSquares: ['b1', 'c3'],
         teachingConcept: 'development',
-        wrongMoveResponse: 'Bring the knight from b1 to c3!',
       },
       {
         moveNumber: 4, san: 'Bg4', color: 'b', autoPlay: true,
@@ -208,7 +198,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         highlightSquares: ['f3', 'e5'],
         teachingConcept: 'sacrifice',
         isMilestone: true,
-        wrongMoveResponse: 'Capture on e5 with the knight — spring the trap!',
       },
       {
         moveNumber: 5, san: 'Bxd1', color: 'b', autoPlay: true,
@@ -222,7 +211,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         narration: 'Bishop captures on f7 with CHECK! The king must move!',
         highlightSquares: ['c4', 'f7'],
         teachingConcept: 'discovered attack',
-        wrongMoveResponse: 'Capture on f7 with the bishop — check!',
       },
       {
         moveNumber: 6, san: 'Ke7', color: 'b', autoPlay: true,
@@ -237,7 +225,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         highlightSquares: ['c3', 'd5'],
         teachingConcept: 'checkmate',
         isMilestone: true,
-        wrongMoveResponse: 'Jump the knight to d5 — it\'s checkmate!',
       },
     ],
   },
@@ -265,7 +252,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         fen: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
         narration: 'Start with e4 to control the center!',
         highlightSquares: ['e2', 'e4'],
-        wrongMoveResponse: 'Push the e-pawn to e4!',
       },
       {
         moveNumber: 1, san: 'e5', color: 'b', autoPlay: true,
@@ -278,7 +264,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         narration: 'Develop the knight and attack e5!',
         highlightSquares: ['g1', 'f3'],
         isMilestone: true,
-        wrongMoveResponse: 'Bring the knight to f3!',
       },
       {
         moveNumber: 2, san: 'f6', color: 'b', autoPlay: true,
@@ -293,7 +278,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         narration: 'Take the pawn! Black\'s f6 doesn\'t protect e5 properly.',
         highlightSquares: ['f3', 'e5'],
         teachingConcept: 'capturing',
-        wrongMoveResponse: 'Capture the e5 pawn with your knight!',
       },
       {
         moveNumber: 3, san: 'fxe5', color: 'b', autoPlay: true,
@@ -308,7 +292,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         highlightSquares: ['d1', 'h5'],
         teachingConcept: 'check',
         isMilestone: true,
-        wrongMoveResponse: 'Bring the queen to h5 with check!',
       },
       {
         moveNumber: 4, san: 'g6', color: 'b', autoPlay: true,
@@ -320,7 +303,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         fen: 'rnbqkbnr/pppp3p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KB1R b KQkq - 0 5',
         narration: 'Capture e5 with check! The queen keeps attacking!',
         highlightSquares: ['h5', 'e5'],
-        wrongMoveResponse: 'Take the e5 pawn with your queen — it\'s check!',
       },
       {
         moveNumber: 5, san: 'Qe7', color: 'b', autoPlay: true,
@@ -334,7 +316,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         highlightSquares: ['e5', 'h8'],
         teachingConcept: 'winning material',
         isMilestone: true,
-        wrongMoveResponse: 'Capture the rook on h8!',
       },
     ],
   },
@@ -369,7 +350,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         fen: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',
         narration: 'Match with e5 — fight for the center!',
         highlightSquares: ['e7', 'e5'],
-        wrongMoveResponse: 'Play e5 to fight for the center!',
       },
       {
         moveNumber: 2, san: 'Nf3', color: 'w', autoPlay: true,
@@ -382,7 +362,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         narration: 'Defend e5 with the knight! Normal development.',
         highlightSquares: ['b8', 'c6'],
         isMilestone: true,
-        wrongMoveResponse: 'Bring the knight to c6 to defend e5!',
       },
       {
         moveNumber: 3, san: 'Bc4', color: 'w', autoPlay: true,
@@ -395,7 +374,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         narration: 'Jump the knight to d4! It threatens the knight on f3 and sets the trap.',
         highlightSquares: ['c6', 'd4'],
         teachingConcept: 'tactical trap',
-        wrongMoveResponse: 'Jump the knight to d4 — set the trap!',
       },
       {
         moveNumber: 4, san: 'Nxe5', color: 'w', autoPlay: true,
@@ -410,7 +388,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         highlightSquares: ['d8', 'g5', 'e5', 'g2'],
         teachingConcept: 'double threat',
         isMilestone: true,
-        wrongMoveResponse: 'Move the queen to g5 — attack the knight and threaten g2!',
       },
       {
         moveNumber: 5, san: 'Nxf7', color: 'w', autoPlay: true,
@@ -422,7 +399,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         fen: 'r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQK2R w KQkq - 0 6',
         narration: 'Capture g2 with the queen! Now you are threatening the rook on h1.',
         highlightSquares: ['g5', 'g2', 'h1'],
-        wrongMoveResponse: 'Take the g2 pawn with your queen!',
       },
       {
         moveNumber: 6, san: 'Rf1', color: 'w', autoPlay: true,
@@ -436,7 +412,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         highlightSquares: ['g2', 'e4'],
         teachingConcept: 'check',
         isMilestone: true,
-        wrongMoveResponse: 'Capture e4 with your queen — it gives check!',
       },
       {
         moveNumber: 7, san: 'Be2', color: 'w', autoPlay: true,
@@ -450,7 +425,6 @@ export const GUIDED_GAMES: GuidedGame[] = [
         highlightSquares: ['d4', 'f3', 'e1'],
         teachingConcept: 'smothered mate',
         isMilestone: true,
-        wrongMoveResponse: 'Jump the knight to f3 — it\'s checkmate!',
       },
     ],
   },

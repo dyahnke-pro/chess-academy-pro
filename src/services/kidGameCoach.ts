@@ -38,6 +38,7 @@ import {
 } from './kidBoardAnswers';
 import type { KidAnswerKind } from './kidBoardAnswers';
 import { withArticle } from '../utils/andList';
+import { kidHint, kidShowMe, kidSolveOf, type KidStep } from './kidLadder';
 
 /** Single-letter piece type → kid word. */
 function pieceWord(piece: string): string {
@@ -190,23 +191,25 @@ export function kidMoveInstruction(input: KidInstructionInput): string {
   return `Now ${instruction}.${concept}`;
 }
 
-interface KidWrongMoveInput {
-  /** FEN BEFORE the kid's wrong attempt (the position they should move in). */
-  fenBefore: string;
-  /** The scripted SAN the kid SHOULD play next (source of truth). */
-  expectedSan: string;
-  /** Hand-authored wrong-move response — the fallback. */
-  authoredResponse?: string;
+/**
+ * THE KID LADDER IN A GUIDED GAME (PLAN-KIDS-PERSONA, build item 2): a wrong
+ * move gets the same ladder as the kid puzzles — after the FIRST miss the
+ * piece to move lights up and its habit is asked in fixed words (or, when the
+ * move poses none, the piece is only pointed at); Show me is offered after the
+ * second, on the child's tap. No square, no move named, ≤ 8 words. This
+ * REPLACES the authored wrong-move lines ("Try moving the pawn from e2 to
+ * e4"), which handed the answer over on the first miss, in notation.
+ */
+export function kidWrongMoveStep(input: { fenBefore: string; expectedSan: string }): KidStep | null {
+  const solve = kidSolveOf(input.fenBefore, input.expectedSan);
+  return solve ? kidHint(input.fenBefore, solve) : null;
 }
 
-/**
- * The nudge after a wrong move: the authored response, else a kind computed
- * pointer at the scripted move. No model call (kid P0, G0).
- */
-export function kidWrongMoveHint(input: KidWrongMoveInput): string {
-  if (input.authoredResponse) return input.authoredResponse;
-  const instruction = instructionFor(input.fenBefore, input.expectedSan);
-  return instruction ? `Not quite. Try to ${instruction}.` : 'Not quite. Try again.';
+/** Show me in a guided game: the scripted move's two squares lit and said in
+ *  piece words; the child then plays it. */
+export function kidGuidedShowMe(input: { fenBefore: string; expectedSan: string }): KidStep | null {
+  const solve = kidSolveOf(input.fenBefore, input.expectedSan);
+  return solve ? kidShowMe(input.fenBefore, solve) : null;
 }
 
 /**

@@ -4137,7 +4137,9 @@ durable contract list any session touching kid surfaces must hold.
    prepends a kid-safety system prompt. **Importing
    `getCoachChatResponse` directly from a `Kid/` file is banned.**
 4. **Voice is Ruth, default tone, no exceptions.** `voiceService`
-   calls from kid surfaces pass `personality: 'default'` explicitly.
+   calls from kid surfaces pass `personality: 'default'` explicitly —
+   `voiceService.speakKid(text, { personality: 'default' })`, used by the
+   kid puzzle board's ladder and every guided-game line.
 5. **Praise — milestones, plus PROCESS praise (David 2026-12-17: "praise is
    good"; PLAN-KIDS-PERSONA.md).** Milestone praise stays (chapter
    complete, level cleared, all-stars run, puzzle session summary). In
@@ -4164,9 +4166,17 @@ durable contract list any session touching kid surfaces must hold.
     are deleted with the profile (COPPA; a legal check before a kids
     release). `useBoardContext` stays out of `KidPiecePage` and
     `GameChapterPage`; the only Zustand keys kid mode reads are
-    `activeProfile`, `activeTheme`, `setActiveTheme`. OWED (2026-12-17):
-    the record rows carry no profile key today (device-wide), and no kid
-    surface writes them yet — the profile key comes first.
+    `activeProfile`, `activeTheme`, `setActiveTheme`. BUILT 2026-12-17:
+    every record row carries a REQUIRED `profileId` (Dexie v49,
+    `recordProfile.ts`; game-keyed rows are the main profile's, the kid
+    section stores no games); every reader keeps the active profile's rows
+    (gate `recordProfileReaders.gate.test.ts`); `KidLayout` reads the
+    child's record while mounted; the kid puzzles write through ONE writer,
+    `kidRecord.recordKidPuzzle` (unaided = held, after the hint = prompted,
+    Show me = a miss), and no kid file may write any profile but the
+    child's (`kidIsolation.gate`). The data rules live in
+    `recordProfileData.ts` (Settings → `KidDataPanel`). OWED: one kid
+    profile per device (`KID_PROFILE_ID`) — a second child needs a picker.
 11. **Bottom-nav phantom padding removed.** `pb-[calc(6.5rem+...)]`
     → `pb-6` everywhere under `/kid` since no bottom nav renders
     there (KidLayout is a sibling of AppLayout).

@@ -7,6 +7,7 @@ import type { MoveResult } from '../../hooks/useChessGame';
 import type { PuzzleRecord } from '../../types';
 import { kidHint, kidPraise, kidShowMe, type KidHabit, type KidStep } from '../../services/kidLadder';
 import { recordKidPuzzle } from '../../services/kidRecord';
+import { voiceService } from '../../services/voiceService';
 
 // KidPuzzleBoard — the kid-safe puzzle board for /kid/* puzzle surfaces.
 //
@@ -107,6 +108,12 @@ export function KidPuzzleBoard({
     setSolved(false);
     setBoardKey((k) => k + 1);
   }, [puzzle.id]);
+
+  // Show, then say: the ladder line is spoken when it lands on the board, in
+  // Ruth, the default personality (kids non-negotiable 4). The words do not change.
+  useEffect(() => {
+    if (step?.text) void voiceService.speakKid(step.text, { personality: 'default' });
+  }, [step]);
 
   const highlights = useMemo(() => {
     // Show first: what the line names is lit while it is shown.

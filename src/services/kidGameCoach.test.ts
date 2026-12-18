@@ -4,7 +4,8 @@ import {
   sanitizeKidCoachText,
   kidMoveNarration,
   kidMoveInstruction,
-  kidWrongMoveHint,
+  kidWrongMoveStep,
+  kidGuidedShowMe,
   answerKidGameQuestion,
   answerKidGameQuestionWithKind,
 } from './kidGameCoach';
@@ -97,9 +98,15 @@ describe('the guided-game coach lines are COMPUTED — no model writes them (kid
     expect(kidMoveInstruction({ fenBefore: START, expectedSan: 'Qf3' })).toBe('');
   });
 
-  it('wrong-move nudge: authored, else a kind pointer at the scripted move', () => {
-    expect(kidWrongMoveHint({ fenBefore: SCHOLAR, expectedSan: 'Qf3', authoredResponse: 'Move the queen to f3!' })).toBe('Move the queen to f3!');
-    expect(kidWrongMoveHint({ fenBefore: SCHOLAR, expectedSan: 'Qf3' })).toBe('Not quite. Try to move your queen to f3.');
+  it('a wrong move gets the kid ladder: the piece lit, no square or move named, Show me on a tap', () => {
+    // The old nudge said "Not quite. Try to move your queen to f3." — the
+    // answer, in notation, on the first miss.
+    const hint = kidWrongMoveStep({ fenBefore: SCHOLAR, expectedSan: 'Qf3' });
+    expect(hint).toEqual({ text: 'Look at this piece.', light: ['d1'] });
+    const mate = kidWrongMoveStep({ fenBefore: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', expectedSan: 'Qxf7#' });
+    expect(mate?.text).toBe('Does the king have a way out?');
+    expect(kidGuidedShowMe({ fenBefore: SCHOLAR, expectedSan: 'Qf3' })).toEqual({ text: 'Your queen moves here.', light: ['d1', 'f3'] });
+    expect(kidWrongMoveStep({ fenBefore: SCHOLAR, expectedSan: 'Nf6' })).toBeNull();
   });
 });
 

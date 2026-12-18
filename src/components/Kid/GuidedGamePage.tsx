@@ -11,9 +11,11 @@ import { kidMoveEffect } from '../../services/kidBoardAnswers';
 import {
   kidMoveNarration,
   kidMoveInstruction,
-  kidWrongMoveHint,
+  kidWrongMoveStep,
+  kidGuidedShowMe,
   answerKidGameQuestion,
 } from '../../services/kidGameCoach';
+import type { KidStep } from '../../services/kidLadder';
 import type { GuidedMove } from '../../types';
 import type { MoveResult } from '../../hooks/useChessGame';
 
@@ -58,6 +60,9 @@ export function GuidedGamePage(): JSX.Element {
   const [narrationText, setNarrationText] = useState('');
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [wrongAttempts, setWrongAttempts] = useState(0);
+  // The kid ladder's step on screen: its words and the squares it lights
+  // (show, then say — the line names only what is lit).
+  const [ladderStep, setLadderStep] = useState<KidStep | null>(null);
   const [chatMessages, setChatMessages] = useState<CoachChatMsg[]>([]);
   const [chatInput, setChatInput] = useState('');
   const [chatBusy, setChatBusy] = useState(false);
@@ -78,8 +83,9 @@ export function GuidedGamePage(): JSX.Element {
   const totalMilestones = game?.moves.filter((m) => m.isMilestone).length ?? 0;
 
   const kidSpeak = useCallback((text: string): void => {
+    // Kids non-negotiable 4: Ruth, the default personality, named at the call.
     if (voiceOn) {
-      void voiceService.speak(text);
+      void voiceService.speakKid(text, { personality: 'default' });
     }
   }, [voiceOn]);
 
@@ -164,19 +170,15 @@ export function GuidedGamePage(): JSX.Element {
   const currentMove: GuidedMove | undefined = game?.moves[currentMoveIdx];
   const isPlayerTurn = currentMove ? !currentMove.autoPlay : false;
 
-  // Get highlight arrows for hint display
-  const getHintArrows = useCallback((): Array<{ startSquare: string; endSquare: string; color: string }> => {
-    if (!currentMove || !isPlayerTurn || wrongAttempts < 1) return [];
-    // After 1 wrong attempt, show a green arrow hint
-    try {
-      const chess = new Chess(boardFen);
-      const result = chess.move(currentMove.san);
-      return [{ startSquare: result.from, endSquare: result.to, color: 'rgba(34, 197, 94, 0.7)' }];
-    } catch {
-      // Position may not accept the move — no hint arrow
-    }
-    return [];
-  }, [currentMove, isPlayerTurn, wrongAttempts, boardFen]);
+  // Show me — the child's tap after the second miss: the scripted move's two
+  // squares lit and said in piece words; the child then plays it.
+  const handleShowMe = useCallback((): void => {
+    if (!currentMove || !isPlayerTurn) return;
+    const step = kidGuidedShowMe({ fenBefore: boardFen, expectedSan: currentMove.san });
+    if (!step) return;
+    setLadderStep(step);
+    kidSpeak(step.text);
+  }, [currentMove, isPlayerTurn, boardFen, kidSpeak]);
 
   // Auto-play opponent moves
   const playAutoMove = useCallback((idx: number): void => {
@@ -202,6 +204,7 @@ export function GuidedGamePage(): JSX.Element {
       setBoardKey((k) => k + 1);
       setMoveIndex(idx);
       setWrongAttempts(0);
+      setLadderStep(null);
 
       // The coach line on the opponent's move (authored, else computed).
       // The opponent move IS narration-worthy.
@@ -242,6 +245,7 @@ export function GuidedGamePage(): JSX.Element {
     setMoveIndex(-1);
     setStarsEarned(0);
     setWrongAttempts(0);
+    setLadderStep(null);
     setChatMessages([]);
 
     // First move: opponent → its line + auto-play; kid → the "what to play"
@@ -272,6 +276,7 @@ export function GuidedGamePage(): JSX.Element {
       // Kid rule 5: no per-move praise — show what the move DID.
       setCelebrationText(kidMoveEffect(fenBefore, playerSan) ?? '');
       setWrongAttempts(0);
+      setLadderStep(null);
 
       // Update board state
       try {
@@ -321,13 +326,20 @@ export function GuidedGamePage(): JSX.Element {
         }
       }, 1000);
     } else {
-      // Wrong move — a kind nudge toward the scripted move (authored, else
-      // computed).
+      // Wrong move — the kid ladder: after the first miss the piece lights
+      // up and its habit is asked (no square, no move named); Show me is
+      // offered after the second, on the child's tap.
       setFeedback('wrong');
-      setWrongAttempts((w) => w + 1);
-      const hint = kidWrongMoveHint({ fenBefore, expectedSan, authoredResponse: currentMove.wrongMoveResponse });
-      setWrongText(hint);
-      kidSpeak(hint);
+      const misses = wrongAttempts + 1;
+      setWrongAttempts(misses);
+      if (misses === 1) {
+        const step = kidWrongMoveStep({ fenBefore, expectedSan });
+        setLadderStep(step);
+        setWrongText(step?.text ?? '');
+        if (step) kidSpeak(step.text);
+      } else {
+        setWrongText(ladderStep?.text ?? '');
+      }
 
       // Reset the board to before this move
       setBoardKey((k) => k + 1);
@@ -338,7 +350,7 @@ export function GuidedGamePage(): JSX.Element {
       }, WRONG_MOVE_DISPLAY_MS);
     }
   }, [
-    game, currentMove, currentMoveIdx, isAutoPlaying, boardFen,
+    game, currentMove, currentMoveIdx, isAutoPlaying, boardFen, wrongAttempts, ladderStep,
     kidSpeak, playAutoMove, narratePlayedMove, narrateInstruction,
   ]);
 
@@ -353,6 +365,7 @@ export function GuidedGamePage(): JSX.Element {
     setFeedback(null);
     setNarrationText('');
     setWrongAttempts(0);
+    setLadderStep(null);
     setChatMessages([]);
   }, [game]);
 
@@ -531,15 +544,24 @@ export function GuidedGamePage(): JSX.Element {
               orientation={boardOrientation}
               interactive={isPlayerTurn && !isAutoPlaying && feedback !== 'correct'}
               onMove={handlePlayerMove}
-              arrows={getHintArrows()}
               annotationHighlights={
-                currentMove?.highlightSquares?.map((sq) => ({
-                  square: sq,
-                  color: 'rgba(245, 158, 11, 0.4)',
-                })) ?? []
+                ladderStep
+                  ? ladderStep.light.map((sq) => ({ square: sq, color: 'rgba(52, 211, 153, 0.55)' }))
+                  : currentMove?.highlightSquares?.map((sq) => ({
+                    square: sq,
+                    color: 'rgba(245, 158, 11, 0.4)',
+                  })) ?? []
               }
             />
           </div>
+
+          {/* Show me — offered after the second miss, only on the child's tap. */}
+          {isPlayerTurn && !isAutoPlaying && wrongAttempts >= 2 && (
+            <button type="button" onClick={handleShowMe} data-testid="kid-show-me"
+              className="mx-auto block px-5 py-2 rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/10 font-bold">
+              Show me
+            </button>
+          )}
 
           {/* Turn indicator */}
           <div className="text-center text-sm font-medium" style={{ color: 'var(--color-text-muted)' }}>
