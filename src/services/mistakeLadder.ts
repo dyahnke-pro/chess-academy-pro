@@ -35,27 +35,12 @@ import { bareDestination, emptySlot, filled, spokenText, type CorrectionSlots, t
 import { MATERIAL_VALUE } from './pieceValues';
 import { openSentence } from '../utils/openSentence';
 import { withArticle } from '../utils/andList';
+import { CUE_WORDS, KIND_HABIT, MISTAKE_KIND_LINE, ladderBetterFallback, ladderBoardJob, ladderChanceSlipped, ladderNewThreat, ladderTraceCue, ladderWasTheMove } from './teachingSentence';
 
 /** The four kinds of mistake (COACH-PERSONA §4), each fixed differently. */
 export type MistakeKind = 'didnt-check' | 'didnt-know' | 'miscalculated' | 'wrong-order';
 
-/** One short fixed line per kind (never rotated: the same kind is named the
- *  same way every time, so the student learns to tell them apart). About the
- *  move and the process, never the person. */
-export const MISTAKE_KIND_LINE: Readonly<Record<MistakeKind, string>> = {
-  'didnt-check': 'That was hope chess: the move went in without checking their reply.',
-  'didnt-know': 'This one is a pattern to know, not a slip of attention.',
-  miscalculated: 'The idea was there; the line breaks further down.',
-  'wrong-order': 'Right idea, wrong order or wrong square.',
-};
-
-/** The habit per kind, where the kind's own fix is not one `correctionHabit`
- *  already words (didn't check → the blunder check / their threat first;
- *  didn't know → the forcing scan or the candidates). Fixed words. */
-export const KIND_HABIT: Readonly<Partial<Record<MistakeKind, string>>> = {
-  miscalculated: 'The habit that catches this: play the line out to its quiet end, against their best reply, not their natural one, before you commit.',
-  'wrong-order': 'The habit that catches this: once you have the idea, ask which move has to come first and which square does the job best.',
-};
+export { MISTAKE_KIND_LINE, KIND_HABIT, CUE_WORDS };
 
 export type LadderRungId = 0 | 1 | 2 | 3 | 5 | 6;
 export interface LadderRung {
@@ -218,15 +203,15 @@ export function chanceSlipped(fenBefore: string, bestLineUci: readonly string[])
     for (const u of bestLineUci) {
       const m = playUci(c, u);
       if (!m) return null;
-      if (m.color === me && c.isCheckmate()) return 'Your move let a chance slip: there was a mate on the board.';
+      if (m.color === me && c.isCheckmate()) return ladderChanceSlipped(null);
     }
     const o = lineOutcome(fenBefore, bestLineUci, me);
     if (!o.legal || !o.settled || o.net < 1) return null;
     const won = o.events
       .filter((e) => e.kind === 'material' && e.color === me && e.piece !== null && VALUE[e.piece] >= 3 && VALUE[e.piece] <= o.net)
       .sort((a, b) => VALUE[b.piece as PieceSymbol] - VALUE[a.piece as PieceSymbol])[0];
-    if (won?.piece) return `Your move let a chance slip: there was ${won.piece === 'q' ? 'their queen' : withArticle(NAME[won.piece])} to win.`;
-    return `Your move let a chance slip: there was ${o.net === 1 ? 'a pawn' : 'material'} to win.`;
+    if (won?.piece) return ladderChanceSlipped(won.piece === 'q' ? 'their queen' : withArticle(NAME[won.piece]));
+    return ladderChanceSlipped(o.net === 1 ? 'a pawn' : 'material');
   } catch { /* unreadable */ }
   return null;
 }
@@ -244,10 +229,7 @@ export function newThreatWords(prior: { fenBefore: string; san: string }, fenBef
     const p = c.get(t.from as Square); const v = c.get(t.to as Square);
     if (!p) return null;
     const m = new Chess(prior.fenBefore).move(prior.san);
-    const opener = m && m.to === t.from ? `Their ${NAME[p.type]} move` : `Their last move`;
-    const text = t.mate
-      ? `${opener} set up a mate: their ${NAME[p.type]} on ${t.from} can mate on ${t.to}.`
-      : `${opener} made a threat: their ${NAME[p.type]} on ${t.from} now hits your ${v ? NAME[v.type] : 'piece'} on ${t.to}.`;
+    const text = ladderNewThreat({ moved: !!m && m.to === t.from, piece: NAME[p.type], from: t.from, to: t.to, mate: !!t.mate, victim: v ? NAME[v.type] : 'piece' });
     return { text, squares: [t.from, t.to] };
   } catch { return null; }
 }
@@ -272,12 +254,6 @@ export function namesAnswer(text: string, bestSan: string | null, fenBefore: str
  *  about the board BEFORE the student's move (the live board may have moved
  *  on). Two or three wordings each, rotated by the board. `notAbout`: piece
  *  names the better-move rung already said — the cue adds, never repeats. */
-export const CUE_WORDS = {
-  capture: ['Look for a capture.', 'Is there a capture that wins something?', 'Which of their pieces is loose?'],
-  check: ['What about a check?', 'Start with the checks.', 'Is there a check?'],
-  mate: ['Their king is short of squares. What about a check?', 'Count their king\'s squares, then look at the checks.'],
-  attacked: ['Look back at the board before your move: which of your pieces was under attack?', 'Before your move, which of your pieces needed a safe square?'],
-} as const;
 export function whereToLook(fenBefore: string, bestSan: string | null, bestLineUci: readonly string[], notAbout: readonly string[] = []): { text: string; squares: string[] } | null {
   if (!bestSan) return null;
   let start: Chess; let bm: ReturnType<Chess['move']>; let me: Color; let them: Color;
@@ -316,7 +292,7 @@ export function whereToLook(fenBefore: string, bestSan: string | null, bestLineU
       if (q) { if (q.color === me) target = sq; break; }
     }
     if (clear && passed && target && bm.piece !== 'k' && !bm.captured) {
-      cands.push({ text: `Look back at the board before your move: trace the line from their ${NAME[p.type]} on ${p.square} to ${target}. One of your ${NAME[bm.piece]}s could step onto it.`, squares: [p.square, target], piece: NAME[bm.piece] });
+      cands.push({ text: ladderTraceCue(NAME[p.type], p.square, target, NAME[bm.piece]), squares: [p.square, target], piece: NAME[bm.piece] });
     }
   }
   // (e) YOUR PIECE UNDER FIRE: the answer moves a piece of yours that was attacked.
@@ -330,7 +306,7 @@ export function whereToLook(fenBefore: string, bestSan: string | null, bestLineU
  *  was, never its name. "Calm" only for a quiet move — a capture or a check
  *  is not calm (comb 14). */
 export function betterMoveFallback(direction: MistakeLadder['direction'], fenBefore: string, bestSan: string): string {
-  if (direction === 'own-chance') return 'There was a move that cashed in on what they left.';
+  if (direction === 'own-chance') return ladderBetterFallback(true, false, '');
   let forcing = false;
   try { const m = new Chess(fenBefore).move(bestSan); forcing = !!m && (!!m.captured || /[+#]/.test(m.san)); } catch { /* quiet by default */ }
   // "Met" only when there was a threat to meet (the board's own threat against
@@ -338,7 +314,7 @@ export function betterMoveFallback(direction: MistakeLadder['direction'], fenBef
   // rung 3's cue may be about a piece of that name (it adds, never repeats).
   const t = threatsOn(fenBefore)[0];
   const met = t ? (t.mate ? ' that met their mate threat' : ' that met their threat') : '';
-  return `There was ${forcing ? 'a ' : 'a calm '}move${met} and kept everything you had.`;
+  return ladderBetterFallback(false, forcing, met);
 }
 
 /** A JOB THE BOARD DOES NOT SHOW is not said: a flight square ("luft") is the
@@ -453,7 +429,7 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
     const named = errorWhy({ ...a, namesBetterMove: true });
     const reason = named.reason ? `There was a better move here: ${named.reason.replace(/^it\b/, 'it').replace(/\.?$/, '.')}` : null;
     // A JOB WITH ITS WHY ("it would head on to b2" is a destination, not a why).
-    const pick = [job, reason, i.ew.positional, boardJob ? `There was a better move here: it would ${boardJob}.` : null].find((x): x is string => !!x && jobOk(x));
+    const pick = [job, reason, i.ew.positional, boardJob ? ladderBoardJob(boardJob) : null].find((x): x is string => !!x && jobOk(x));
     // Never a number as the reason (COACH-VOICE.md, the why).
     // Rung 1's contrast says what the better move does only where the board
     // shows a mechanism (`whyUnit.contrastMechanism`); rung 2 is its job from
@@ -476,7 +452,7 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
     const [head, ...tail] = (named.better ?? '').split(' — ');
     const why = tail.join(' — ').replace(/\.$/, '');
     const said = why && jobOk(why) ? why : boardJob ? `it would ${boardJob}` : null;
-    const text = named.better ? (said ? `${head.replace(/\.$/, '')} — ${said}.` : `${head.replace(/\.$/, '')}.`) : `${a.bestSan} was the move${said ? ` — ${said}` : ''}.`;
+    const text = named.better ? (said ? `${head.replace(/\.$/, '')} — ${said}.` : `${head.replace(/\.$/, '')}.`) : ladderWasTheMove(a.bestSan, said);
     const line = a.bestLineUci && a.bestLineUci.length > 0 ? { fen: a.fenBefore, uci: [...a.bestLineUci] } : undefined;
     rungs.push({ rung: 5, text: cap(text), board: { fen: a.fenBefore, relation: 'line' }, squares: [], ...(line ? { line } : {}) });
   }

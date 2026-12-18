@@ -39,6 +39,7 @@ import type { ClockRead } from './timeTroubleDetector';
 import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
+import type { MistakeKind } from './mistakeLadder';
 import type { PlanIdea, StepDoes } from './planIdeas';
 import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead, DropShift, ForkAnswered, ShotStopped } from './lineTactics';
 import type { PurposeIdea } from './purposeIdeas';
@@ -8184,4 +8185,57 @@ export function renderRareBalance(v: { lineSaid: string; own: { q: number; r: nu
   const mine = list(v.own); const theirs = list(v.their);
   const words = (s: string, who: string): string => (s.startsWith('a ') ? `${who} ${s.slice(2)}` : `${who} ${s}`);
   return `After ${v.lineSaid}, ${words(mine, 'your')} stand against ${words(theirs, 'their')}: a rare balance, held for two moves in only ${countSaid(v.games)} of ${countSaid(v.sample)} master games.`;
+}
+
+// ── THE MISTAKE LADDER'S WORDS (mistakeLadder.ts computes which rung and its
+// data; these are the sentences). ──
+/** One short fixed line per kind (never rotated: the same kind is named the
+ *  same way every time, so the student learns to tell them apart). About the
+ *  move and the process, never the person. */
+export const MISTAKE_KIND_LINE: Readonly<Record<MistakeKind, string>> = {
+  'didnt-check': 'That was hope chess: the move went in without checking their reply.',
+  'didnt-know': 'This one is a pattern to know, not a slip of attention.',
+  miscalculated: 'The idea was there; the line breaks further down.',
+  'wrong-order': 'Right idea, wrong order or wrong square.',
+};
+/** The habit per kind, where the kind's own fix is not one `correctionHabit`
+ *  already words. Fixed words. */
+export const KIND_HABIT: Readonly<Partial<Record<MistakeKind, string>>> = {
+  miscalculated: 'The habit that catches this: play the line out to its quiet end, against their best reply, not their natural one, before you commit.',
+  'wrong-order': 'The habit that catches this: once you have the idea, ask which move has to come first and which square does the job best.',
+};
+/** Rung 3's cues, two or three wordings each, rotated by the board. */
+export const CUE_WORDS = {
+  capture: ['Look for a capture.', 'Is there a capture that wins something?', 'Which of their pieces is loose?'],
+  check: ['What about a check?', 'Start with the checks.', 'Is there a check?'],
+  mate: ['Their king is short of squares. What about a check?', 'Count their king\'s squares, then look at the checks.'],
+  attacked: ['Look back at the board before your move: which of your pieces was under attack?', 'Before your move, which of your pieces needed a safe square?'],
+} as const;
+/** Rung 1 for a chance walked past: `won` null = a mate, else what it won. */
+export function ladderChanceSlipped(won: string | null): string {
+  return won === null ? 'Your move let a chance slip: there was a mate on the board.' : `Your move let a chance slip: there was ${won} to win.`;
+}
+/** Rung 0's threat, said from the piece that makes it. */
+export function ladderNewThreat(t: { moved: boolean; piece: string; from: string; to: string; mate: boolean; victim: string }): string {
+  const opener = t.moved ? `Their ${t.piece} move` : `Their last move`;
+  return t.mate
+    ? `${opener} set up a mate: their ${t.piece} on ${t.from} can mate on ${t.to}.`
+    : `${opener} made a threat: their ${t.piece} on ${t.from} now hits your ${t.victim} on ${t.to}.`;
+}
+/** Rung 3: the line to block. */
+export function ladderTraceCue(piece: string, from: string, target: string, own: string): string {
+  return `Look back at the board before your move: trace the line from their ${piece} on ${from} to ${target}. One of your ${own}s could step onto it.`;
+}
+/** Rung 2 when nothing names the better move's job. */
+export function ladderBetterFallback(ownChance: boolean, forcing: boolean, met: string): string {
+  if (ownChance) return 'There was a move that cashed in on what they left.';
+  return `There was ${forcing ? 'a ' : 'a calm '}move${met} and kept everything you had.`;
+}
+/** Rung 2: the board's own job for the better move. */
+export function ladderBoardJob(boardJob: string): string {
+  return `There was a better move here: it would ${boardJob}.`;
+}
+/** Rung 5 with no named answer: the move and its job. */
+export function ladderWasTheMove(san: string, said: string | null): string {
+  return `${san} was the move${said ? ` — ${said}` : ''}.`;
 }
