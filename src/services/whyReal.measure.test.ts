@@ -29,7 +29,7 @@ it.runIf(process.env.WHY_REAL && existsSync(READS))('the why on real moments', (
     const key = r.unit ? (r.unit.cause.board ? `board:${r.unit.cause.board.reader}` : r.unit.cause.kind) : `missing:${r.missing}`;
     fires[key] = (fires[key] ?? 0) + 1;
     // Every reader that fires on the correction's pair (good = best, other = played), chosen or not.
-    const all = m.kind === 'correction' ? boardCauses(m.fen, best.moves, [m.playedUci, ...m.own.moves.slice(1)]) : [];
+    const all = m.kind === 'correction' ? boardCauses(m.fen, best.moves, [m.playedUci, ...m.own.moves.slice(1)], m.cost) : [];
     for (const b of all) anyFires[b.reader] = (anyFires[b.reader] ?? 0) + 1;
     const leak = m.kind === 'correction' && r.unit ? namesAnswer(r.text, san(m.fen, best.moves[0]), m.fen) : false;
     if (leak) fires['leak'] = (fires['leak'] ?? 0) + 1;

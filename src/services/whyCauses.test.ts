@@ -19,7 +19,7 @@ describe('every reader, on its own board, as a decision', () => {
     it(`${b.name}: ${b.reader}`, () => {
       expect(legal(b.fen, b.good)).toBe(true);
       expect(legal(b.fen, b.other)).toBe(true);
-      expect(boardCauses(b.fen, b.good, b.other)[0]?.reader).toBe(b.reader);
+      expect(boardCauses(b.fen, b.good, b.other, null)[0]?.reader).toBe(b.reader);
       const r = decisionWhy({ fenBefore: b.fen, playedSan: san(b.fen, b.good[0]), rating: 1200, lines: [{ evaluation: 0, moves: b.good }, { evaluation: 0, moves: b.other }] });
       const u = r.unit!;
       expect(u.cause.board?.reader).toBe(b.reader);

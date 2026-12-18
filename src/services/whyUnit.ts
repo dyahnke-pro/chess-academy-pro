@@ -25,7 +25,7 @@ import { humanMoveProbabilities } from './humanMove';
 import { conceptAddsName, conceptPhrase, isMaterialMark, type ConceptId, type MaterialMark, type MaterialPiece } from './conceptNames';
 import type { WhyMissingReason, WhyUnitState } from './coachDecisionEvents';
 import { bookMoveWhy } from './bookMoveWhy';
-import { boardCauses, pastOf, BOARD_CAUSE_COST_CAP, COST_EXEMPT_READERS, type WhyCauseReader } from './whyCauses';
+import { boardCauses, pastOf, BOARD_CAUSE_COST_CAP, COST_EXEMPT_READERS, MATERIAL_STORY_READERS, type WhyCauseReader } from './whyCauses';
 import type { OpeningBook } from './openingSlip';
 
 /** `computed`: a cause another computer proved on the board (the positional
@@ -321,7 +321,8 @@ function differences(fen: string, worse: readonly string[], better: readonly str
   const lineExplains = out.some((x) => x.cause.kind === 'material' || x.cause.kind === 'mate');
   const materialUnexplained = !lineExplains && (diff >= 1 || fullNet(fen, better, student) - fullNet(fen, worse, student) >= 2);
   const costly = !lineExplains && costCp !== null && costCp >= BOARD_CAUSE_COST_CAP;
-  if (settled && !materialUnexplained) for (const bc of boardCauses(fen, better, worse)) {
+  if (settled) for (const bc of boardCauses(fen, better, worse, costCp)) {
+    if (materialUnexplained && !MATERIAL_STORY_READERS.has(bc.reader)) continue;
     if (costly && !COST_EXEMPT_READERS.has(bc.reader)) continue;
     out.push({ cause: { kind: 'computed', direction: 'gain', piece: null, by: null, square: bc.square, stakesCp: bc.stakesCp, pair: null, capture: false, tradedOnBetter: false, words: null, board: { reader: bc.reader, job: bc.job, failsPast: bc.failsPast, failsWould: bc.failsWould, mechanism: bc.mechanism } }, line: better, lineFen: fen, ply: 0, concept: bc.concept });
   }
@@ -370,7 +371,7 @@ function causeWords(c: WhyCause, voice: 'past' | 'would', named: readonly string
   const on = c.square && !named.includes(c.square) ? ` on ${c.square}` : '';
   if (c.kind === 'mate') return c.direction === 'loss' ? (did ? 'let them mate' : 'lets them mate') : (did ? 'let a mate slip' : 'lets a mate slip');
   if (c.kind === 'king') return `${did ? 'let' : 'lets'} their ${NAME[c.by ?? 'p']} ${c.capture ? 'take on' : 'come to'} ${c.square} with check, and your king loses castling`;
-  if (c.kind === 'computed') return c.board ? (did ? c.board.failsPast : `${c.board.failsWould.replace(/^(\w+)/, (w) => THIRD[w] ?? `${w}s`)}`) : (did ? 'cost something' : 'costs something');
+  if (c.kind === 'computed') return c.board ? (did ? c.board.failsPast : c.board.failsWould.replace(/^(\w+)/, (w) => THIRD[w] ?? `${w}s`)) : (did ? 'cost something' : 'costs something');
   if (c.kind === 'bishop-pair') return c.pair === 'yours' ? `${did ? 'gave' : 'gives'} up your bishop pair` : `${did ? 'handed' : 'hands'} them the bishop pair`;
   if (c.direction === 'loss') return `${did ? 'let' : 'lets'} their ${NAME[c.by ?? 'p']} take your ${NAME[c.piece ?? 'p']}${on}`;
   return `${did ? 'let' : 'lets'} their ${NAME[c.piece ?? 'p']} get away`;

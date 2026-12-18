@@ -49,6 +49,18 @@ import { fileTradeAt } from './fileTrade';
 import { minorMatchupOn } from './minorMatchup';
 import { defenderTradeBy } from './keyDefender';
 import { isOutpost } from './outpost';
+import { queenNet } from './queenNet';
+import { boxedPiece } from './boxedPiece';
+import { newTiedDefender } from './tiedDefender';
+import { findPinBreaks } from './pinBreak';
+import { opensCheck } from './opensCheck';
+import { detectLatentDanger } from './latentDanger';
+import { kickAfterRecapture } from './kickMap';
+import { captureChoice } from './captureChoice';
+import { cPawnShut } from './cPawnShut';
+import { rookOnSeventh } from './reviewTeachingPoints';
+import { oppositionTaken } from './oppositionRead';
+import { kingCourse, outsidePasserDecoy, findBreakthrough, spareTempoWasted } from './endgamePawnReads';
 
 /** The readers, one row each: a new reader fails to compile until it has its
  *  concept and its stakes. */
@@ -59,7 +71,11 @@ export type WhyCauseReader =
   // Round 2 (the census, highest teaching value first).
   | 'prophylaxis' | 'blockade' | 'key-defender' | 'outpost' | 'minor-matchup' | 'simplify' | 'file-trade'
   | 'route-pile-on' | 'guard-thinned' | 'rook-behind-passer' | 'pawn-majority' | 'piece-cage'
-  | 'piece-out-first' | 'line-cut' | 'knight-square';
+  | 'piece-out-first' | 'line-cut' | 'knight-square'
+  // Round 3 (the census, patterns by name first: tactics, structure, endgame technique).
+  | 'queen-net' | 'boxed-piece' | 'tied-defender' | 'pin-break' | 'opens-check' | 'latent-pin' | 'kick'
+  | 'capture-choice' | 'c-pawn-shut' | 'rook-seventh' | 'opposition' | 'king-course' | 'outside-decoy'
+  | 'breakthrough' | 'spare-tempo';
 
 export const READER_CONCEPT: Readonly<Record<WhyCauseReader, ConceptId>> = {
   development: 'board:development',
@@ -92,6 +108,21 @@ export const READER_CONCEPT: Readonly<Record<WhyCauseReader, ConceptId>> = {
   'piece-out-first': 'board:bad-bishop',
   'line-cut': 'board:piece-activity',
   'knight-square': 'board:development',
+  'queen-net': 'board:trapped-piece',
+  'boxed-piece': 'board:trapped-piece',
+  'tied-defender': 'motif:overload',
+  'pin-break': 'motif:pin',
+  'opens-check': 'motif:discovered-check',
+  'latent-pin': 'motif:pin',
+  kick: 'board:tempo',
+  'capture-choice': 'board:outpost',
+  'c-pawn-shut': 'board:pawn-centre',
+  'rook-seventh': 'board:seventh-rank',
+  opposition: 'board:opposition',
+  'king-course': 'board:active-king',
+  'outside-decoy': 'board:outside-passer',
+  breakthrough: 'board:breakthrough',
+  'spare-tempo': 'board:tempo',
 };
 /** Below a pawn (100): never above what the line's material proves. */
 export const READER_STAKES: Readonly<Record<WhyCauseReader, number>> = {
@@ -101,6 +132,9 @@ export const READER_STAKES: Readonly<Record<WhyCauseReader, number>> = {
   prophylaxis: 85, 'guard-thinned': 80, blockade: 75, 'key-defender': 75, 'rook-behind-passer': 70, simplify: 70,
   'minor-matchup': 65, outpost: 65, 'piece-cage': 65, 'pawn-majority': 60, 'route-pile-on': 60, 'file-trade': 55,
   'piece-out-first': 55, 'knight-square': 50, 'line-cut': 45,
+  'queen-net': 95, breakthrough: 95, 'boxed-piece': 85, opposition: 85, 'tied-defender': 80, 'pin-break': 80, 'opens-check': 80,
+  'outside-decoy': 80, 'latent-pin': 75, 'spare-tempo': 75, 'king-course': 70, 'capture-choice': 65, 'rook-seventh': 65, kick: 60,
+  'c-pawn-shut': 55,
 };
 
 export interface BoardCause {
@@ -120,7 +154,9 @@ export interface BoardCause {
 const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 
 interface Side { san: string; uci: string; move: Move; board: Chess }
-interface Ctx { fen: string; mover: Color; them: Color; phase: Phase; good: Side; other: Side; goodLine: readonly string[]; otherLine: readonly string[] }
+interface Ctx { fen: string; mover: Color; them: Color; phase: Phase; good: Side; other: Side; goodLine: readonly string[]; otherLine: readonly string[];
+  /** What the other move costs against the good one (null: unknown). */
+  costCp: number | null }
 
 function side(fen: string, uci: string): Side | null {
   try {
@@ -333,14 +369,14 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     // "Shut in" only when the piece truly has almost no moves; a queen with
     // room to spare is never the reason (real games: "your queen on e7 shut
     // in" with nine squares).
-    const shut = movesOf(c.other.board, mine.at as Square) <= 3;
+    const shut = movesOf(c.other.board, mine.at) <= 3;
     if (mine.type === 'q' && !shut) return null;
     const how = shut ? 'shut in' : 'with less room';
     const pn = NAME[mine.type] ?? 'piece';
     // HOW the good move frees it, when the board shows it: another unit steps
     // off the piece's line (…e5 for the bishop on c8) — said as the contrast.
-    const opens = c.good.move.from !== mine.at && c.good.board.get(mine.at as Square)?.type === mine.type
-      && reaches(c.good.board, mine.at as Square, c.good.move.from as Square);
+    const opens = c.good.move.from !== mine.at && c.good.board.get(mine.at)?.type === mine.type
+      && reaches(c.good.board, mine.at, c.good.move.from);
     if (opens) return { square: mine.at, job: `opens the line for your ${pn}`, failsPast: `left your ${pn} on ${mine.at} ${how}`, failsWould: `leave your ${pn} on ${mine.at} ${how}`, mechanism: true };
     return { square: mine.at, job: `keeps your ${pn} free`, failsPast: `left your ${pn} on ${mine.at} ${how}`, failsWould: `leave your ${pn} on ${mine.at} ${how}`, mechanism: false };
   },
@@ -569,7 +605,151 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     if (!o || knightSquareTaken(c.fen, c.good.san, true, 50)) return null;
     return { square: o.pawnSquare, job: 'keeps your knight\'s natural square free', failsPast: `took the square your knight on ${o.knight} wants`, failsWould: `take the square your knight on ${o.knight} wants`, mechanism: false };
   },
+  // ── ROUND 3 ──
+  // THEIR QUEEN NETTED (`queenNet`): the good move leaves their queen one
+  // safe square or none; the other move does not net it.
+  'queen-net': (c) => {
+    const g = queenNet(c.fen, c.good.san);
+    // A queen hitting their queen offers a trade, it nets nothing (the stored
+    // reads: …Qa8 against Qf3, "one safe square", Qxa8 the answer).
+    if (!g || g.queenColor !== c.them || c.good.move.piece === 'q') return null;
+    if (queenNet(c.fen, c.other.san)?.queen === g.queen) return null;
+    const job = g.left.length === 0 ? `takes the last safe squares from their queen on ${g.queen}` : `leaves their queen on ${g.queen} one safe square`;
+    return { square: g.queen, job, failsPast: `left their queen on ${g.queen} room to run`, failsWould: `leave their queen on ${g.queen} room to run`, mechanism: true };
+  },
+  // THEIR PIECE BOXED (`boxedPiece`): a pawn of yours hits their knight or
+  // bishop and every square it can go to is covered.
+  'boxed-piece': (c) => {
+    const g = boxedPiece(c.fen, c.good.san);
+    if (!g || g.mover !== c.mover) return null;
+    if (boxedPiece(c.fen, c.other.san)?.square === g.square) return null;
+    const pn = NAME[g.piece] ?? 'piece';
+    return { square: g.square, job: `hits their ${pn} on ${g.square} with a pawn where it has no safe square`, failsPast: `left their ${pn} on ${g.square} free to move`, failsWould: `leave their ${pn} on ${g.square} free to move`, mechanism: true };
+  },
+  // THEIR DEFENDER TIED (`newTiedDefender`): after the good move one of
+  // their pieces is the only thing holding another; the other move ties none.
+  'tied-defender': (c) => {
+    const g = newTiedDefender(c.fen, c.good.board.fen(), c.mover);
+    // A piece tied to a piece, by the piece the good move brought: a pawn
+    // guarding a pawn is the structure, not a tie (the stored reads: "ties
+    // their pawn on a2 to guarding their pawn on b3").
+    if (!g || g.defender.piece === 'p' || g.target.piece === 'p') return null;
+    // A capture's reason is what it takes (the stored reads: …Rxh4, the
+    // exchange given for the h-file, "ties their rook on d1").
+    if (c.good.move.captured) return null;
+    if (!c.good.board.attackers(g.target.square, c.mover).includes(c.good.move.to)) return null;
+    const o = newTiedDefender(c.fen, c.other.board.fen(), c.mover);
+    if (o && o.defender.square === g.defender.square) return null;
+    const d = NAME[g.defender.piece]; const t = NAME[g.target.piece];
+    return { square: g.defender.square, job: `ties their ${d} on ${g.defender.square} to guarding their ${t} on ${g.target.square}`, failsPast: `left their ${d} on ${g.defender.square} free`, failsWould: `leave their ${d} on ${g.defender.square} free`, mechanism: true };
+  },
+  // OUT OF THE PIN WITH TEMPO (`findPinBreaks`): the good move walks your
+  // pinned piece out with a check or a threat; after the other it is still
+  // pinned, the pinner and the piece behind where they were.
+  'pin-break': (c) => {
+    const g = findPinBreaks(c.fen, c.mover).find((b) => b.from === c.good.move.from && b.to === c.good.move.to);
+    if (!g) return null;
+    const b = c.other.board;
+    if (b.get(g.pinned)?.color !== c.mover || b.get(g.pinner)?.color !== c.them || b.get(g.behind)?.color !== c.mover) return null;
+    const pn = NAME[g.pinnedPiece];
+    return { square: g.pinned, job: `walks your ${pn} out of the pin ${g.how === 'check' ? 'with check' : 'with a threat'}`, failsPast: `left your ${pn} on ${g.pinned} pinned`, failsWould: `leave your ${pn} on ${g.pinned} pinned`, mechanism: true };
+  },
+  // A CHECK OPENED (`opensCheck`): the good move steps off a line and opens a
+  // check its line then gives; the other opens none.
+  'opens-check': (c) => {
+    const g = opensCheck(c.fen, c.good.san, c.goodLine.slice(1), true, 'now');
+    if (!g || opensCheck(c.fen, c.other.san, c.otherLine.slice(1), true, 'now')) return null;
+    return { square: g.to, job: `opens the line for your ${g.piece} to check from ${g.from}`, failsPast: `kept your ${g.piece}'s line closed`, failsWould: `keep your ${g.piece}'s line closed`, mechanism: true };
+  },
+  // A PIN IN WAITING (`detectLatentDanger`): the other move lines your piece
+  // up in front of your king or queen on a line their piece holds.
+  'latent-pin': (c) => {
+    const o = detectLatentDanger(c.other.board.fen(), c.mover);
+    // A pawn in front is no pin worth the name (the stored reads: "your pawn
+    // on g6 in front of your king").
+    if (!o || o.latent || o.frontPiece === 'p') return null;
+    const g = detectLatentDanger(c.good.board.fen(), c.mover);
+    if (g && !g.latent && g.frontSquare === o.frontSquare && g.backSquare === o.backSquare) return null;
+    // Only a line the other move made (it moved the front or back piece onto it).
+    if (c.other.move.to !== o.frontSquare && c.other.move.to !== o.backSquare) return null;
+    const f = NAME[o.frontPiece]; const bk = NAME[o.backPiece]; const e = NAME[o.enemyPiece];
+    return { square: o.frontSquare, job: `keeps your ${f} and ${bk} off one ${o.line}`, failsPast: `lined your ${f} on ${o.frontSquare} up in front of your ${bk} on their ${e}'s ${o.line}`, failsWould: `line your ${f} up in front of your ${bk} on their ${e}'s ${o.line}`, mechanism: false };
+  },
+  // THE KICK AFTER THE TRADE (`kickAfterRecapture`): the good move takes so
+  // their piece takes back on a square your pawn then hits.
+  kick: (c) => {
+    const reply = c.goodLine[1] ? sanOf(c.good.board.fen(), c.goodLine[1]) : null;
+    const g = kickAfterRecapture(c.fen, c.good.san, reply, c.goodLine);
+    if (!g) return null;
+    const pn = NAME[g.kick.piece] ?? 'piece';
+    return { square: g.kick.square, job: `makes their ${pn} take back on ${g.kick.square}, where your pawn kicks it`, failsPast: 'gained no time on their pieces', failsWould: 'gain no time on their pieces', mechanism: true };
+  },
+  // WHICH PAWN TAKES (`captureChoice`): the other pawn capture hands their
+  // knight a square no pawn of yours can ever cover.
+  'capture-choice': (c) => {
+    const g = captureChoice(c.fen, c.other.san, c.good.san, c.costCp ?? 0);
+    if (!g || !g.playedBad) return null;
+    return { square: g.square, job: `takes with the pawn that keeps ${g.square} covered`, failsPast: `handed their knight ${g.square} for good`, failsWould: `hand their knight ${g.square} for good`, mechanism: true };
+  },
+  // THE C-PAWN SHUT IN (`cPawnShut`): the other move puts the knight in front
+  // of its own c-pawn while the d-pawn push needs it.
+  'c-pawn-shut': (c) => {
+    const o = cPawnShut(c.fen, c.other.san);
+    if (!o || cPawnShut(c.fen, c.good.san)) return null;
+    return { square: o.pawn, job: 'keeps your c-pawn free to back your centre', failsPast: `put your knight in front of your c-pawn on ${o.pawn}, so ${o.push} has no pawn behind it`, failsWould: `put your knight in front of your c-pawn on ${o.pawn}`, mechanism: false };
+  },
+  // A ROOK ON THE SEVENTH (`rookOnSeventh`): the good move puts a rook on
+  // their second rank; after the other no rook of yours stands there.
+  'rook-seventh': (c) => {
+    if (c.good.move.piece !== 'r' || c.good.move.to[1] !== (c.mover === 'w' ? '7' : '2')) return null;
+    if (!rookOnSeventh(c.good.board.fen(), c.mover) || rookOnSeventh(c.other.board.fen(), c.mover)) return null;
+    if (legalSeeGainFor(c.good.board.fen(), c.good.move.to, c.them) > 0) return null;
+    return { square: null, job: 'puts your rook on the seventh rank', failsPast: 'kept your rook off the seventh rank', failsWould: 'keep your rook off the seventh rank', mechanism: true };
+  },
+  // THE OPPOSITION (`oppositionTaken`): after the good move your king holds
+  // it; after the other they hold it.
+  opposition: (c) => {
+    const g = oppositionTaken(c.fen, c.good.san);
+    if (!g || g.read.holder !== c.mover) return null;
+    const o = oppositionTaken(c.fen, c.other.san);
+    if (o && o.read.holder === c.mover) return null;
+    return { square: null, job: 'takes the opposition', failsPast: 'gave them the opposition', failsWould: 'give them the opposition', mechanism: false };
+  },
+  // THE KING'S COURSE (`kingCourse`, kings and pawns only): the good move
+  // steps your king toward their weak pawn; the other leaves it no nearer.
+  'king-course': (c) => {
+    if (c.good.move.piece !== 'k') return null;
+    const t = kingCourse(c.fen, c.mover);
+    if (!t) return null;
+    const d = (b: Chess): number => { const k = kingOf(b, c.mover); return k ? Math.max(Math.abs(k.charCodeAt(0) - t.target.charCodeAt(0)), Math.abs(Number(k[1]) - Number(t.target[1]))) : 99; };
+    if (d(c.other.board) - d(c.good.board) < 1) return null;
+    return { square: t.target, job: `heads your king for their weak pawn on ${t.target}`, failsPast: `kept your king no nearer their weak pawn on ${t.target}`, failsWould: `keep your king no nearer their weak pawn on ${t.target}`, mechanism: true };
+  },
+  // THE OUTSIDE PASSER AS A DECOY (`outsidePasserDecoy`): kept back, it drags
+  // their king further; the other move pushes it.
+  'outside-decoy': (c) => {
+    const d = outsidePasserDecoy(c.fen, c.mover);
+    if (!d || c.other.move.from !== d.passer || c.good.move.from === d.passer) return null;
+    return { square: d.passer, job: `keeps your outside passed pawn on ${d.passer} back, so their king has further to go`, failsPast: `pushed your outside passed pawn, so their king has less far to go`, failsWould: 'push your outside passed pawn and shorten their king\'s walk', mechanism: true };
+  },
+  // THE BREAKTHROUGH (`findBreakthrough`): the good line gives a pawn so
+  // another pawn queens; the other line does not.
+  breakthrough: (c) => {
+    const g = findBreakthrough(c.fen, c.goodLine);
+    if (!g || findBreakthrough(c.fen, c.otherLine)) return null;
+    return { square: g.queens, job: `gives a pawn to break through, so another one queens on ${g.queens}`, failsPast: 'missed the breakthrough', failsWould: 'miss the breakthrough', mechanism: true };
+  },
+  // A SPARE PAWN MOVE WASTED (`spareTempoWasted`, kings and pawns only): the
+  // other move pushes two squares where one keeps a waiting move.
+  'spare-tempo': (c) => {
+    if (!spareTempoWasted(c.fen, c.other.san, c.good.san, c.costCp ?? 0)) return null;
+    return { square: null, job: 'pushes the pawn one square and keeps a spare move', failsPast: 'threw away a spare pawn move with the two-square push', failsWould: 'throw away a spare pawn move with the two-square push', mechanism: true };
+  },
 };
+/** A UCI move as SAN on `fen`. */
+function sanOf(fen: string, u: string): string | null {
+  try { return new Chess(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })?.san ?? null; } catch { return null; }
+}
 /** The from/to squares of a SAN on a board (for re-playing it elsewhere). */
 function sanSquares(fen: string, san: string): { from: string; to: string } {
   try { const m = new Chess(fen).move(san); return { from: m.from, to: m.to }; } catch { return { from: 'a1', to: 'a1' }; }
@@ -579,11 +759,15 @@ function sanSquares(fen: string, san: string): { from: string; to: string } {
  *  the tactic itself (a piece hit, a move of theirs taken away). Every other
  *  board cause under a cost of two pawns or more is a side effect of what the
  *  engine sees past the line (real games: f4 against Nf4, four pawns). */
-export const COST_EXEMPT_READERS: ReadonlySet<WhyCauseReader> = new Set(['counter-threat', 'prophylaxis']);
+export const COST_EXEMPT_READERS: ReadonlySet<WhyCauseReader> = new Set(['counter-threat', 'prophylaxis', 'queen-net', 'boxed-piece', 'tied-defender', 'pin-break', 'opens-check', 'breakthrough', 'opposition']);
+/** The readers whose fact IS the material the line shows (a pawn queens
+ *  through the breakthrough): never a side effect of it. */
+export const MATERIAL_STORY_READERS: ReadonlySet<WhyCauseReader> = new Set(['breakthrough']);
 /** The cost from which a board cause must be one of `COST_EXEMPT_READERS`. */
 export const BOARD_CAUSE_COST_CAP = 200;
 /** The readers whose fact is itself a threat: said beside a forcing move. */
-const THREAT_READERS: ReadonlySet<WhyCauseReader> = new Set(['counter-threat', 'back-rank', 'into-camp', 'pressure', 'piece-cage', 'file-trade', 'simplify', 'key-defender']);
+const THREAT_READERS: ReadonlySet<WhyCauseReader> = new Set(['counter-threat', 'back-rank', 'into-camp', 'pressure', 'piece-cage', 'file-trade', 'simplify', 'key-defender',
+  'queen-net', 'boxed-piece', 'tied-defender', 'pin-break', 'opens-check', 'kick', 'breakthrough']);
 const VAL: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 /** IS THE GOOD MOVE FORCING? The student is in check; or it gives check; or
  *  it takes a piece (not a pawn: a pawn trade is structure) the other move
@@ -629,13 +813,13 @@ export function forcingContinuation(fen: string, line: readonly string[], ply: n
 
 /** EVERY BOARD CAUSE between the good move's line and the other's, highest
  *  stakes first. Empty when the moves are the same or illegal. */
-export function boardCauses(fen: string, goodLine: readonly string[], otherLine: readonly string[]): BoardCause[] {
+export function boardCauses(fen: string, goodLine: readonly string[], otherLine: readonly string[], costCp: number | null): BoardCause[] {
   if (!goodLine[0] || !otherLine[0] || goodLine[0] === otherLine[0]) return [];
   let mover: Color;
   try { mover = new Chess(fen).turn(); } catch { return []; }
   const good = side(fen, goodLine[0]); const other = side(fen, otherLine[0]);
   if (!good || !other) return [];
-  const c: Ctx = { fen, mover, them: mover === 'w' ? 'b' : 'w', phase: phaseOfFen(fen) ?? 'middlegame', good, other, goodLine, otherLine };
+  const c: Ctx = { fen, mover, them: mover === 'w' ? 'b' : 'w', phase: phaseOfFen(fen) ?? 'middlegame', good, other, goodLine, otherLine, costCp };
   // A FORCING good move — or the student in check — has a forcing reason (the
   // check, the capture, the piece it hits), and a board cause beside it is a
   // side effect, never its why (real games, step 1: "Bxh7+ keeps the pawns in

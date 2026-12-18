@@ -10,7 +10,7 @@ const to = (fen: string, san: string): string => new Chess(fen).move(san).to;
 // Real: …Rxe2+ against …Rbe7 is NOT 'left them the e-file' (…Re8 still holds it).
 it('a rook trade is not handing them the file', () => {
   const fen = '4r3/1r3kpp/5p2/p4P2/3B2P1/1PP5/P3RK1P/8 b - - 0 30';
-  expect(boardCauses(fen, [u(fen, 'Rbe7')], [u(fen, 'Rxe2+')]).some((b) => b.reader === 'file-trade')).toBe(false);
+  expect(boardCauses(fen, [u(fen, 'Rbe7')], [u(fen, 'Rxe2+')], null).some((b) => b.reader === 'file-trade')).toBe(false);
 });
 const CASES: Array<{ name: string; fen: string; good: string; rest?: string[]; other: string; reader: string; job: RegExp; fails: RegExp }> = [
   { name: '…Re7 challenges for the e-file', fen: '5k2/1r3ppp/8/8/8/8/4RPPP/5K2 b - - 0 1', good: 'Re7', other: 'h6', reader: 'file-trade', job: /challenges their rook for the open e-file/, fails: /left them the open e-file/ },
@@ -29,7 +29,7 @@ const CASES: Array<{ name: string; fen: string; good: string; rest?: string[]; o
 describe('round-2 board causes', () => {
   for (const c of CASES) {
     it(c.name, () => {
-      const got = boardCauses(c.fen, [u(c.fen, c.good), ...(c.rest ?? [])], [u(c.fen, c.other)]).find((b) => b.reader === c.reader);
+      const got = boardCauses(c.fen, [u(c.fen, c.good), ...(c.rest ?? [])], [u(c.fen, c.other)], null).find((b) => b.reader === c.reader);
       expect(got?.job).toMatch(c.job);
       expect(got?.failsPast).toMatch(c.fails);
       const land = to(c.fen, c.good);
