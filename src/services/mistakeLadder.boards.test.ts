@@ -83,7 +83,10 @@ const HAND_WHY: Record<string, { kind: string; direction: string; piece: string 
   '…Qg5': { kind: 'material', direction: 'gain', piece: 'q', square: 'g5', concept: 'board:free-queen' },       // the queen was there to take
   // The approved reference: the last dark-squared bishop held d4 (the positional
   // reader's proven cause outranks the line's softer bishop-pair difference).
-  '9.Bxf6': { kind: 'computed', direction: 'loss', piece: null, square: null, concept: 'board:bishop-pair' },
+  // The cause is the dark squares round d4 the bishop held: the colour complex
+  // (the wiring sweep named `colour-conceded`, 2026-12-18; it fell back on the
+  // line's bishop-pair difference before).
+  '9.Bxf6': { kind: 'computed', direction: 'loss', piece: null, square: null, concept: 'board:colour-complex' },
 };
 // THE CONTRAST ADDS NEW INFORMATION (COACH-VOICE §9): the better move's own
 // mechanism, or what the played move did wrong — never the cause turned round

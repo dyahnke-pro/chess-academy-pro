@@ -134,11 +134,12 @@ describe('buildSlipReveal — the one error computer and the one habit (David 20
       bestSan: 'Nf3',
     });
     expect(reveal).toMatch(/mistake/i);
-    expect(reveal).toMatch(/Nf3 was the move/);
-    // The mechanism clause — no longer a bare one-liner.
-    expect(reveal).toMatch(/center|e5|bears down/i);
+    expect(reveal).toMatch(/Nf3 was the (better )?move/);
+    // The mechanism clause — no longer a bare one-liner. Since the wiring sweep
+    // (2026-12-18) the why unit carries it: the development reader's job.
+    expect(reveal).toMatch(/center|e5|bears down|develops your knight/i);
     // Every correction closes on the one habit.
-    expect(reveal).toMatch(/habit that catches this/);
+    expect(reveal).toMatch(/habit that catches this|Blunder check before/);
   });
 });
 

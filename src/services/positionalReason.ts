@@ -65,7 +65,7 @@ function kingOf(c: Chess, color: Color): Square | null {
 }
 
 /** How many squares the side's pieces (not pawns, not the king) reach. */
-function activity(c: Chess, side: Color): number {
+export function activity(c: Chess, side: Color): number {
   const turned = withMover(c.fen(), side);
   if (!turned) return 0;
   try {
@@ -111,7 +111,7 @@ function pieceReach(fen: string, san: string, board: Chess, side: Color): Map<st
 
 /** The piece whose reach changes most between two boards: `sign` +1 for the
  *  piece that reaches fewer squares on `worse` than on `better`. */
-function biggestShift(fen: string, worseSan: string, worse: Chess, betterSan: string, better: Chess, side: Color): { at: Square; type: string; gap: number } | null {
+export function biggestShift(fen: string, worseSan: string, worse: Chess, betterSan: string, better: Chess, side: Color): { at: Square; type: string; gap: number } | null {
   const a = pieceReach(fen, worseSan, worse, side);
   const b = pieceReach(fen, betterSan, better, side);
   let best: { at: Square; type: string; gap: number } | null = null;

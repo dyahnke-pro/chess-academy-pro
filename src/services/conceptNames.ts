@@ -13,6 +13,7 @@ import { FUNDAMENTAL_LABEL } from './fundamentalsCatalog';
 import type { FundamentalId } from './principleAttribution';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { TacticType } from '../types';
+import type { MisconceptionTagId } from '../data/misconceptionTags';
 
 /** The pieces a material concept can name (never the king). */
 export type MaterialPiece = 'pawn' | 'knight' | 'bishop' | 'rook' | 'queen';
@@ -22,7 +23,8 @@ export type MaterialPiece = 'pawn' | 'knight' | 'bishop' | 'rook' | 'queen';
  *  to take; `winning-*`: theirs, guarded, won all the same. */
 export type MaterialConceptId = `hanging-${MaterialPiece}` | `free-${MaterialPiece}` | `winning-${MaterialPiece}`;
 /** The board ideas a line difference shows that no motif or fundamental names. */
-export type BoardConceptId = 'losing-exchange' | 'bishop-pair' | 'king-safety' | 'their-threat' | 'counting' | 'stalemate' | 'passed-pawn' | 'tempo' | MaterialConceptId;
+export type BoardConceptId = 'losing-exchange' | 'bishop-pair' | 'king-safety' | 'their-threat' | 'counting' | 'stalemate' | 'passed-pawn' | 'tempo'
+  | 'pawn-break' | 'piece-activity' | 'development' | 'king-shield' | 'king-in-centre' | 'open-file' | 'active-king' | 'space' | 'back-rank' | 'cut-off' | 'weak-pawn' | 'infiltration' | 'counter-threat' | 'colour-complex' | MaterialConceptId;
 
 export type ConceptId = `motif:${MotifId}` | `fundamental:${FundamentalId}` | `board:${BoardConceptId}`;
 
@@ -47,6 +49,20 @@ const BOARD_CONCEPT_NAME: Readonly<Record<BoardConceptId, string>> = {
   stalemate: 'stalemate',
   'passed-pawn': 'the passed pawn',
   tempo: 'tempo',
+  'pawn-break': 'the pawn break',
+  development: 'development',
+  'king-shield': "the king's pawn shield",
+  'king-in-centre': 'the king in the centre',
+  'open-file': 'the open file',
+  'active-king': 'the active king',
+  space: 'space',
+  'back-rank': 'the back rank',
+  'cut-off': 'cutting the king off',
+  'piece-activity': 'piece activity',
+  'weak-pawn': 'the weak pawn',
+  infiltration: 'getting into their camp',
+  'counter-threat': 'the counter-threat',
+  'colour-complex': 'the weak colour complex',
 };
 
 /** THE ONE NAME OF A CONCEPT. Never rotated. */
@@ -94,7 +110,7 @@ export const CAUSE_CONCEPT: Readonly<Record<MistakeCauseKind, ConceptId | Materi
   'passer-handed': 'board:passed-pawn',
   'compensation-lost': null,
   'traded-into-target': null,
-  'colour-conceded': null,
+  'colour-conceded': 'board:colour-complex',
   'tempo-wasted': 'board:tempo',
   positional: null,
   unexplained: null,
@@ -126,4 +142,21 @@ export function conceptAddsName(id: ConceptId, cause: string): boolean {
  *  castling" IS king safety — ": king safety" after it adds no name. */
 const SAID_AS: Partial<Record<ConceptId, RegExp>> = {
   'board:king-safety': /\b(king|castl\w*)\b/i,
+};
+
+/** THE CONCEPT OF A POSITIONAL CAUSE, by the tag the positional reader filed
+ *  (`positionalReason`): the `positional` kind names no one idea, its tag does.
+ *  Partial on purpose: a tag that is not a positional idea has no row. */
+export const POSITIONAL_TAG_CONCEPT: Readonly<Partial<Record<MisconceptionTagId, ConceptId>>> = {
+  'neglected-development': 'board:development',
+  'king-stuck-center': 'board:king-in-centre',
+  'weakened-king-safety': 'board:king-shield',
+  'passive-king-endgame': 'board:active-king',
+  'passed-pawn-neglected': 'board:passed-pawn',
+  'passive-rook': 'board:open-file',
+  'space-conceded': 'board:space',
+  'misplaced-piece': 'board:piece-activity',
+  'tempo-handed': 'board:piece-activity',
+  'created-pawn-weakness': 'fundamental:created-pawn-weakness',
+  'mistimed-pawn-break': 'board:pawn-break',
 };

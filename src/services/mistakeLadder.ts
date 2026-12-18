@@ -27,7 +27,7 @@ import { threatsFor, threatsOn, } from './processPraise';
 import { legalSeeGain } from './positionReadingService';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { betterJobOfCause, correctionWhy, kingCauseOf, lineOutcome, type WhyResult } from './whyUnit';
-import { CAUSE_CONCEPT, conceptOfTactic } from './conceptNames';
+import { CAUSE_CONCEPT, POSITIONAL_TAG_CONCEPT, conceptOfTactic } from './conceptNames';
 import type { HeatState } from './holdRate';
 import { classifyMisconceptionNow } from './misconceptionClassifier';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
@@ -354,7 +354,7 @@ export function correctionComputedCause(ew: ErrorWhy, a: Pick<ErrorArgs, 'fenBef
   const fallback1 = errorWhySentence(ew, 'past') ?? chanceSlipped(a.fenBefore, a.bestLineUci ?? []);
   const text = fallback1 ? yourMove(fallback1) : lessonText;
   if (!text) return null;
-  return { text, stakesCp: a.costCp ?? 0, concept: CAUSE_CONCEPT[ew.cause.kind] ?? conceptOfTactic(ew.cause.motif), line: ew.allowedReasonLine ?? ew.missedReasonLine ?? ew.line ?? null };
+  return { text, stakesCp: a.costCp ?? 0, concept: CAUSE_CONCEPT[ew.cause.kind] ?? conceptOfTactic(ew.cause.motif) ?? (ew.cause.kind === 'positional' && ew.cause.tag ? POSITIONAL_TAG_CONCEPT[ew.cause.tag] ?? null : null), line: ew.allowedReasonLine ?? ew.missedReasonLine ?? ew.line ?? null };
 }
 
 /** THE ONE CAUSE, READ OFF THE BOARD, for a surface that holds no error read
