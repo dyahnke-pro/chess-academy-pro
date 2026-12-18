@@ -10,6 +10,7 @@ import { stemKeyOf, rotateStem } from '../utils/rotateStem';
 import { openSentence } from '../utils/openSentence';
 import { sideToMoveAs } from './threatOut';
 import { pieceRef } from './pieceRef';
+import { occupant } from '../utils/occupant';
 
 /** A computed concept the live read teaches: its id and source, its words
  *  (`full`, a `short` once its definition was taught, the bare `instance`),
@@ -106,7 +107,7 @@ export function kingHeldOff(fen: string, holder: 'w' | 'b'): { unit: { square: s
     if (by.length !== 1 || b.get(by[0])?.type !== 'k') continue;
     const guards = b.attackers(p.square, holder).filter((g) => b.get(g)?.type !== 'k');
     if (guards.length !== 1) continue;
-    const g = b.get(guards[0])!;
+    const g = occupant(b, guards[0]);
     return { unit: { square: p.square, piece: pieceName(p.type) }, guard: { square: guards[0], piece: pieceName(g.type) }, king: by[0] };
   }
   return null;

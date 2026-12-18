@@ -3,7 +3,6 @@
 import { describe, it, expect } from 'vitest';
 import { kingGuard } from './squareReads';
 import { renderKingGuard } from './teachingSentence';
-import { readBoardAll } from './boardComputers';
 
 const say = (fen: string, san: string): string | null => {
   const k = kingGuard(fen, san);

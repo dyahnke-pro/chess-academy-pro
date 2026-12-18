@@ -27,13 +27,6 @@ import { sideToMoveAs } from './threatOut';
 import { legalSeeGainFor } from './positionReadingService';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 
-/** Y-first must cost at least this much, in centipawns, against X. */
-const ORDER_COST_CP = 100;
-/** THE TEMPO ORDER (QVw8 #143, gaps-r7: "…Nc6 earlier runs into d5 with tempo"):
- *  Y-first loses no material but their answer hits Y's piece and the engine's
- *  line sends it back — a smaller cost, still the order's whole point. */
-const TEMPO_COST_CP = 40;
-
 const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
 const MATE = 100_000;
 
@@ -239,9 +232,8 @@ export function moveOrder(
   const vY = valueFor(yFirst, mover);
   // Any worse eval is a difference (work-b29, the coordinator: "the other
   // order must cost a pawn" is a WHEN decision, left to FIRING and the fit;
-  // the cost rides as the fact's stakes). ORDER_COST_CP stays the old bar.
+  // the cost rides as the fact's stakes).
   if (vX === null || vY === null || vX - vY <= 0) return null;
-  void ORDER_COST_CP;
 
   const rUci = yFirst.moves?.[0];
   if (!rUci) return null;

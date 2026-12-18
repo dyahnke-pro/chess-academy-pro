@@ -11,6 +11,7 @@
 import type { Chess, Color, Square } from 'chess.js';
 import { noPawnCanChallenge } from './outpost';
 import { CAPTURE_VALUE } from './pieceValues';
+import { occupant } from '../utils/occupant';
 
 const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const NONE: ReadonlySet<string> = new Set<string>();
@@ -145,7 +146,7 @@ function squareRoleWords(
   const WANT_ORDER: Record<string, number> = { n: 0, b: 1, r: 2, q: 3 };
   const wantsAt = chess.attackers(sq, them)
     .filter((s) => { const p = chess.get(s); return !!p && p.type !== 'p' && p.type !== 'k' && !named.has(s); })
-    .sort((a, b) => WANT_ORDER[chess.get(a)!.type] - WANT_ORDER[chess.get(b)!.type])[0];
+    .sort((a, b) => WANT_ORDER[occupant(chess, a).type] - WANT_ORDER[occupant(chess, b).type])[0];
   const wants = wantsAt ? chess.get(wantsAt) : null;
   if (wants && wantsAt) {
     // SAID WITH ITS SQUARE (prod Learn audit 2026-11-11: "keeping their rook

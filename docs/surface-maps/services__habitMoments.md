@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**2649 lines · 14 exports · 44 importers · 41 tests · 1 audits**
+**2650 lines · 14 exports · 44 importers · 41 tests · 1 audits**
 
 ## Locked rules that govern this surface
 

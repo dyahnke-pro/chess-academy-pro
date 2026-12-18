@@ -266,7 +266,7 @@ export function goneBishopAt(fenBefore: string, history: readonly string[], san:
   const board = replay.board();
   const at = (f: number, r: number) => board[8 - r][f];
   const files = 'abcdefgh';
-  const theirBishops = board.flat().filter((x) => x && x.color === them && x.type === 'b').map((x) => isLight(x!.square));
+  const theirBishops = board.flat().filter((x): x is NonNullable<typeof x> => !!x && x.color === them && x.type === 'b').map((x) => isLight(x.square));
   // Squares a bishop of theirs would stand on, hitting the landed piece and one more of the mover's.
   const lf = files.indexOf(m.to[0]); const lr = Number(m.to[1]);
   for (const [df, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {

@@ -166,7 +166,7 @@ export function developmentLag(fenBefore: string, san: string, after: AnalysisLi
     }
   }
   // The lagging side's own king walk that gives up castling.
-  if (p.m.piece === 'k' && !p.m.flags.includes('k') && !p.m.flags.includes('q') && canCastle(p.before, mover) && !canCastle(p.after, mover)) {
+  if (p.m.piece === 'k' && !p.m.isKingsideCastle() && !p.m.isQueensideCastle() && canCastle(p.before, mover) && !canCastle(p.after, mover)) {
     return make(mover, 'no-time', null);
   }
   // THE CENTRE OPENED BY THE SIDE BEHIND (6si_sctYAS0 #51/#53, his "…f6
@@ -467,7 +467,7 @@ export interface KingLeftCentreRead { side: Color; king: Square; ahead: boolean 
 
 export function kingLeftCentre(fenBefore: string, san: string, after: AnalysisLine | undefined): KingLeftCentreRead | null {
   const p = played(fenBefore, san);
-  if (!p || p.m.piece !== 'k' || p.m.flags.includes('k') || p.m.flags.includes('q')) return null;
+  if (!p || p.m.piece !== 'k' || p.m.isKingsideCastle() || p.m.isQueensideCastle()) return null;
   const mover = p.m.color;
   if (!canCastle(p.before, mover) || canCastle(p.after, mover)) return null;
   if (!inMiddle(p.m.to, mover)) return null;
@@ -544,9 +544,9 @@ export interface CastlesTooRead { side: Color; wing: 'kingside' | 'queenside'; k
 
 export function castlesToo(fenBefore: string, san: string): CastlesTooRead | null {
   const p = played(fenBefore, san);
-  if (!p || (!p.m.flags.includes('k') && !p.m.flags.includes('q'))) return null;
+  if (!p || (!p.m.isKingsideCastle() && !p.m.isQueensideCastle())) return null;
   const mover = p.m.color;
-  const short = p.m.flags.includes('k');
+  const short = p.m.isKingsideCastle();
   const theirs = kingOf(p.after, other(mover));
   if (!theirs || relRank(theirs, other(mover)) !== 1 || canCastle(p.after, other(mover))) return null;
   if (short ? fileOf(theirs) < 6 : fileOf(theirs) > 2) return null;
@@ -570,7 +570,7 @@ export function tensionOpensFile(fenBefore: string, san: string): TensionOpensFi
   if (!p || p.after.isGameOver()) return null;
   const side = p.after.turn();
   for (const m of p.after.moves({ verbose: true })) {
-    if (m.piece !== 'p' || m.captured !== 'p' || m.flags.includes('e')) continue;
+    if (m.piece !== 'p' || m.captured !== 'p' || m.isEnPassant()) continue;
     const t = new Chess(p.after.fen());
     t.move(m.san);
     const back = t.moves({ verbose: true }).find((r) => r.piece === 'p' && r.to === m.to && fileOf(r.from) === fileOf(m.from));
@@ -760,7 +760,7 @@ export interface GuardPulledRead {
 
 export function guardPulled(fenBefore: string, san: string): GuardPulledRead | null {
   const p = played(fenBefore, san);
-  if (!p || p.m.piece === 'k' || p.m.piece === 'p' || p.m.captured || p.m.flags.includes('k') || p.m.flags.includes('q')) return null;
+  if (!p || p.m.piece === 'k' || p.m.piece === 'p' || p.m.captured || p.m.isKingsideCastle() || p.m.isQueensideCastle()) return null;
   const side = p.m.color; const them = other(side);
   const king = kingOf(p.after, side);
   if (!king) return null;

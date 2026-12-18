@@ -48,13 +48,13 @@
 
 ### `countSaid` (function) — 8 call sites
 - `src/services/boardComputers.ts:5851`
-- `src/services/teachingSentence.ts:8134`
-- `src/services/teachingSentence.ts:8136`
-- `src/services/teachingSentence.ts:8143`
-- `src/services/teachingSentence.ts:8153`
-- `src/services/teachingSentence.ts:8154`
-- `src/services/teachingSentence.ts:8161`
-- `src/services/teachingSentence.ts:8181`
+- `src/services/teachingSentence.ts:8139`
+- `src/services/teachingSentence.ts:8141`
+- `src/services/teachingSentence.ts:8148`
+- `src/services/teachingSentence.ts:8158`
+- `src/services/teachingSentence.ts:8159`
+- `src/services/teachingSentence.ts:8166`
+- `src/services/teachingSentence.ts:8186`
 
 ### `pieceHasSafeEscape` (function) — 3 call sites
 - `src/services/reviewTeachingPoints.test.ts:442`

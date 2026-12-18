@@ -45,8 +45,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/theoryReads.test.ts:15`
 - `src/services/theoryReads.test.ts:17`
 - `src/services/theorySheets.measure.test.ts:80`
-- `src/services/tryLines.ts:2310`
-- `src/services/tryLines.ts:3253`
+- `src/services/tryLines.ts:2312`
+- `src/services/tryLines.ts:3261`
 
 ### `endgameRead` (function) — 9 call sites
 - `src/services/theoryReads.roads.test.ts:89`
@@ -60,8 +60,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/theorySheets.measure.test.ts:81`
 
 ### `moveOrderRead` (function) — 3 call sites
-- `src/services/planIdeas.ts:1343`
-- `src/services/planIdeas.ts:1347`
+- `src/services/planIdeas.ts:1345`
+- `src/services/planIdeas.ts:1349`
 - `src/services/theorySheets.measure.test.ts:82`
 
 ### `transpositionRead` (function) — 3 call sites
@@ -109,8 +109,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ### `centreRead` (function) — 3 call sites
 - `src/services/theorySheets.measure.test.ts:79`
-- `src/services/tryLines.ts:886`
-- `src/services/tryLines.ts:3204`
+- `src/services/tryLines.ts:887`
+- `src/services/tryLines.ts:3212`
 
 ### `planAheadRead` (function) — 2 call sites
 - `src/services/theoryReads.roads.test.ts:208`

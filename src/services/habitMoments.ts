@@ -778,9 +778,10 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   if (!before) return out;
   const mover = before.turn();
   const mine = mover === i.student;
-  const c = boardOf(i.fenBefore);
-  let mv; try { mv = c!.move(i.san); } catch { return out; }
-  const after = c!;
+  // `before` proved the board reads; a second copy takes the move.
+  const c = new Chess(i.fenBefore);
+  let mv; try { mv = c.move(i.san); } catch { return out; }
+  const after = c;
   const fenAfter = after.fen();
   const moverBefore = cpFor(i.before[0], mover);
   const playedUci = `${mv.from}${mv.to}${mv.promotion ?? ''}`;
@@ -950,13 +951,13 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // was the last one between the mover's king and a rook it may still castle
   // with, and castling to that side is now legal for them: a choice of wing
   // the other side has to see coming.
-  if (fullmoveAt(i.fenBefore) >= 8 && mv.piece !== 'k' && !mv.flags.includes('k') && !mv.flags.includes('q')) {
+  if (fullmoveAt(i.fenBefore) >= 8 && mv.piece !== 'k' && !mv.isKingsideCastle() && !mv.isQueensideCastle()) {
     const back = mover === 'w' ? '1' : '8';
     for (const [wing, files, flag] of [['kingside', ['f', 'g'], 'k'], ['queenside', ['b', 'c', 'd'], 'q']] as const) {
       if (!files.includes(mv.from[0] as never) || mv.from[1] !== back) continue;
       const probe = boardOf(asIfToMove(fenAfter, mover));
-      const kms = probe?.moves({ verbose: true }).filter((m) => m.piece === 'k' && (m.flags.includes('k') || m.flags.includes('q'))) ?? [];
-      const cm = kms.find((m) => m.flags.includes(flag));
+      const kms = probe?.moves({ verbose: true }).filter((m) => m.piece === 'k' && (m.isKingsideCastle() || m.isQueensideCastle())) ?? [];
+      const cm = kms.find((m) => flag === 'k' ? m.isKingsideCastle() : m.isQueensideCastle());
       if (cm) out.push({ kind: 'castling-opens', mine, wing, castle: cm.san, both: kms.length > 1 });
     }
   }
@@ -978,7 +979,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   if (mine && mv.captured && mv.captured !== 'p' && MATERIAL_VALUE[mv.captured] === MATERIAL_VALUE[mv.piece] && cost != null && cost <= 50) {
     // The lead counts what the engine's line wins by force (a piece hanging
     // to the next move is already the student's).
-    const pvEndFen = playedLine ? (() => { const c2 = boardOf(i.fenBefore); for (const u of playedLine.moves.slice(0, 4)) { try { c2!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { break; } } return c2 ? c2.fen() : null; })() : null;
+    const pvEndFen = playedLine ? (() => { const c2 = new Chess(i.fenBefore); for (const u of playedLine.moves.slice(0, 4)) { try { c2.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { break; } } return c2.fen(); })() : null;
     const pvEnd = pvEndFen ? sign(i.student) * materialBalance(pvEndFen) : -99;
     const now = sign(i.student) * materialBalance(i.fenBefore);
     const lead = Math.max(now, pvEnd);
@@ -1060,8 +1061,8 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       if (!u || u === playedUci) continue;
       const lc = cpFor(l, mover);
       if (lc == null || playedCp - lc > 60) continue;
-      const probe = boardOf(i.fenBefore);
-      let am; try { am = probe!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
+      const probe = new Chess(i.fenBefore);
+      let am; try { am = probe.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
       if (am.captured === 'p') continue;
       out.push({ kind: 'grab-or-simple', seat: 'student', piece: mv.piece, square: mv.to, rim: mv.to[0] === 'a' || mv.to[0] === 'h', alt: am.san, gapCp: Math.max(0, playedCp - lc), best: playedLine === i.before[0] });
       break;
@@ -1076,10 +1077,10 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       if (!u || u === playedUci) continue;
       const lc = cpFor(l, mover);
       if (lc == null || playedCp - lc < 75) continue;
-      const probe = boardOf(i.fenBefore);
-      let fm; try { fm = probe!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
-      const sac = fm.piece !== 'p' && fm.piece !== 'k' && legalSeeGainFor(probe!.fen(), fm.to, other(mover)) >= MATERIAL_VALUE[fm.piece] - (fm.captured ? MATERIAL_VALUE[fm.captured] : 0) && MATERIAL_VALUE[fm.piece] > (fm.captured ? MATERIAL_VALUE[fm.captured] : 0);
-      const how = probe!.inCheck() ? 'check' : sac ? 'sacrifice' : null;
+      const probe = new Chess(i.fenBefore);
+      let fm; try { fm = probe.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
+      const sac = fm.piece !== 'p' && fm.piece !== 'k' && legalSeeGainFor(probe.fen(), fm.to, other(mover)) >= MATERIAL_VALUE[fm.piece] - (fm.captured ? MATERIAL_VALUE[fm.captured] : 0) && MATERIAL_VALUE[fm.piece] > (fm.captured ? MATERIAL_VALUE[fm.captured] : 0);
+      const how = probe.inCheck() ? 'check' : sac ? 'sacrifice' : null;
       if (how) { out.push({ kind: 'plain-move', seat: 'student', flashy: fm.san, how, gapCp: playedCp - lc }); break; }
     }
   }
@@ -1527,10 +1528,10 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // CASH IN WHEN IT PAYS. The student's forcing line nets two pawns or more,
   // starting from a level count a few moves ago.
   if (mine && playedLine === i.before[0] && bals && bals.length >= 4 && (mv.captured || after.inCheck())) {
-    const c = boardOf(i.fenBefore);
+    const c = new Chess(i.fenBefore);
     let plies = 0;
-    for (const u of i.before[0].moves.slice(0, 8)) { try { c!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); plies++; } catch { break; } }
-    const end = c ? sign(i.student) * materialBalance(c.fen()) : 0;
+    for (const u of i.before[0].moves.slice(0, 8)) { try { c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); plies++; } catch { break; } }
+    const end = sign(i.student) * materialBalance(c.fen());
     const start = Math.min(...bals.slice(-6));
     if (plies >= 4 && end >= 2 && end <= 4 && start <= 0 && c) out.push({ kind: 'cash-in', seat: 'student', lead: end, leadWords: leadUpWords(c.fen(), i.student) ?? pawnsWords(end), plies });
   }
@@ -1569,9 +1570,9 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // against none of yours with the material level or better, a rook ending, a
   // pawn ending.
   if (mine && fullmoveNo >= 12) {
-    const pawnsOf = (s: Color): string[] => after.board().flat().filter((p) => p && p.type === 'p' && p.color === s).map((p) => p!.square);
+    const pawnsOf = (s: Color): string[] => after.board().flat().filter((p): p is NonNullable<typeof p> => !!p && p.type === 'p' && p.color === s).map((p) => p.square);
     const isolated = (s: Color): string[] => { const ps = pawnsOf(s); return ps.filter((sq) => !ps.some((o) => Math.abs(o.charCodeAt(0) - sq.charCodeAt(0)) === 1)); };
-    const pieces = (s: Color): PieceSymbol[] => after.board().flat().filter((p) => p && p.color === s && p.type !== 'p' && p.type !== 'k').map((p) => p!.type);
+    const pieces = (s: Color): PieceSymbol[] => after.board().flat().filter((p): p is NonNullable<typeof p> => !!p && p.color === s && p.type !== 'p' && p.type !== 'k').map((p) => p.type);
     const mineP = pieces(mover); const theirP = pieces(other(mover));
     const theirIso = isolated(other(mover));
     if (mineP.length === 0 && theirP.length === 0 && pawnsOf('w').length + pawnsOf('b').length > 0) out.push({ kind: 'study-pointer', theme: 'pawn-ending', squares: [] });
@@ -2232,7 +2233,7 @@ function roundFour(x: R4): HabitMoment[] {
   if (mine && mv.piece === 'p' && !mv.captured && (playedCost == null || playedCost <= 50) && Number(i.fenBefore.split(' ')[5] ?? 0) >= 12) {
     const them = mover === 'w' ? 'b' : 'w';
     const probe = boardOf(asIfToMove(i.fenBefore, them));
-    const b0 = boardOf(i.fenBefore)!;
+    const b0 = new Chess(i.fenBefore);
     const dir = mover === 'w' ? 1 : -1;
     const f = mv.to.charCodeAt(0); const r = Number(mv.to[1]) + dir;
     for (const df of [-1, 1]) {
@@ -2271,7 +2272,7 @@ function roundFour(x: R4): HabitMoment[] {
     const road: Array<{ sq: string; p: ReturnType<typeof after.get> }> = [];
     for (let r = Number(mv.to[1]) + dir; r >= 1 && r <= 8; r += dir) road.push({ sq: `${file}${r}`, p: after.get(`${file}${r}` as Square) });
     const blocked = road.some((x) => x.p && (x.p.color === them || x.p.type === 'p'));
-    const clear: Unit[] = road.filter((x) => x.p && x.p.color === mover).map((x) => ({ square: x.sq, piece: x.p!.type }));
+    const clear: Unit[] = road.flatMap((x) => (x.p && x.p.color === mover ? [{ square: x.sq, piece: x.p.type }] : []));
     const kSq = after.board().flat().find((u) => u && u.type === 'k' && u.color === them)?.square;
     // An ending, and no piece of theirs bears on the road now: the race is the
     // king's (queens on the board, or a piece already on the road, and it is not).
@@ -2293,7 +2294,7 @@ function roundFour(x: R4): HabitMoment[] {
     const r3 = mover === 'w' ? '3' : '6';
     const usual = `${mv.from[0] === 'b' ? 'c' : 'f'}${r3}`;
     const rim = `${mv.from[0] === 'b' ? 'a' : 'h'}${r3}`;
-    const b0 = boardOf(i.fenBefore)!;
+    const b0 = new Chess(i.fenBefore);
     const u = b0.get(usual as Square);
     const rimOpen = b0.moves({ verbose: true }).some((m) => m.from === mv.from && m.to === rim && !m.captured);
     if (u && u.color === mover && rimOpen && mv.to !== usual) out.push({ kind: 'knight-not-rim', mine, from: mv.from, to: mv.to, rim, usual });
@@ -2357,7 +2358,7 @@ function roundFour(x: R4): HabitMoment[] {
     // the retreat played: the piece was hit by a pawn and a trade was there
     if ((mv.piece === 'n' || mv.piece === 'b') && !mv.captured && !before.inCheck() && backward(mover, mv.from, mv.to)
       && attackersOf(before, mv.from, them).some((a) => a.piece === 'p') && (playedCost == null || playedCost <= 30)) {
-      const trade = minorTrade(boardOf(i.fenBefore)!, mv.from);
+      const trade = minorTrade(new Chess(i.fenBefore), mv.from);
       const pawn = attackersOf(before, mv.from, them).find((a) => a.piece === 'p');
       if (trade && pawn) out.push({ kind: 'retreat-or-trade', mine, stage: 'retreat', piece: mv.piece, from: mv.from, retreat: mv.san, trade, pawn: pawn.square });
     }
@@ -2541,7 +2542,7 @@ function roundFour(x: R4): HabitMoment[] {
         if (bad && hold.length >= 1 && target.piece !== 'p' && bestUci.slice(0, 2) !== target.square) {
           const bp = boardOf(fenAfter);
           const bm = bp ? (() => { try { return bp.move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }); } catch { return null; } })() : null;
-          const hitsBack = !!bm && (!!bm.captured || hitBy(bp!.fen(), bm.to, mover).some((u) => u.piece !== 'p'));
+          const hitsBack = !!bp && !!bm && (!!bm.captured || hitBy(bp.fen(), bm.to, mover).some((u) => u.piece !== 'p'));
           const runs = i.after.filter((l) => l.moves[0]?.slice(0, 2) === target.square).map((l) => cpFor(l, them)).filter((c): c is number => c != null);
           const last = cpFor(i.after[i.after.length - 1], them);
           const runCp = runs.length ? Math.max(...runs) : last;

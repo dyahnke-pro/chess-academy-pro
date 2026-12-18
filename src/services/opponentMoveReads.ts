@@ -73,7 +73,6 @@ export interface EngineLine { moves: readonly string[]; evaluation: number; mate
 const PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 
 function other(c: 'w' | 'b'): 'w' | 'b' { return c === 'w' ? 'b' : 'w'; }
-function theirSan(m: Move): string { return m.color === 'b' ? `…${m.san}` : m.san; }
 
 /** The first move of an engine line as SAN on `fen`, or null. */
 export function uciToSan(fen: string, uci: string | undefined): string | null {
@@ -503,7 +502,6 @@ export function helpedYou(fenBefore: string, san: string, student: 'w' | 'b', to
   if (!bestSan) return null;
   const best = new Chess(after.fen()).move(bestSan);
   if (best.captured && best.to === mv.to) return null; // the take-back
-  const theirs = theirSan(mv);
   let reason: string | null = null;
   // (b) it hits the piece they just moved, which cannot stay.
   if (mv.piece !== 'p' && mv.piece !== 'k') {

@@ -28,6 +28,7 @@ import { findPinBreaks } from './pinBreak';
 import { pinBites } from './pinGeometry';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { withMover } from '../utils/sideToMove';
+import { occupant } from '../utils/occupant';
 
 export interface PinPressureMove {
   san: string;
@@ -198,21 +199,21 @@ export function findPinLines(fen: string): PinLine[] {
     const f0 = x.square.charCodeAt(0) - 97; const r0 = Number(x.square[1]) - 1;
     const enemy: Color = x.color === 'w' ? 'b' : 'w';
     for (const [shape, dirs] of [['diagonal', DIAG], ['straight', STRAIGHT]] as const) {
-      const sliders = c.board().flat().filter((p) => p && p.color === enemy && (p.type === 'q' || (shape === 'diagonal' ? p.type === 'b' && ((p.square.charCodeAt(0) + Number(p.square[1])) % 2) === ((x.square.charCodeAt(0) + Number(x.square[1])) % 2) : p.type === 'r')));
+      const sliders = c.board().flat().filter((p): p is NonNullable<typeof p> => !!p && p.color === enemy && (p.type === 'q' || (shape === 'diagonal' ? p.type === 'b' && ((p.square.charCodeAt(0) + Number(p.square[1])) % 2) === ((x.square.charCodeAt(0) + Number(x.square[1])) % 2) : p.type === 'r')));
       if (sliders.length === 0) continue;
       for (const [df, dr] of dirs) {
         // the back piece: the first piece behind, one of ours
         let f = f0 + df; let r = r0 + dr; let back: Square | null = null;
-        for (; sqOf(f, r); f += df, r += dr) { const s = sqOf(f, r)!; if (at(s)) { back = s; break; } }
+        for (let s = sqOf(f, r); s; f += df, r += dr, s = sqOf(f, r)) { if (at(s)) { back = s; break; } }
         const bp = back ? at(back) : undefined;
         if (!back || !bp || bp.color !== x.color || bp.type === 'p') continue;
         if (bp.type !== 'k' && LINE_VALUE[bp.type] < LINE_VALUE[x.type]) continue;
         // beyond the front piece: the empty squares, and no slider of theirs already there
         const pin: Square[] = [];
         let blockedBySlider = false;
-        for (let g = f0 - df, q = r0 - dr; sqOf(g, q); g -= df, q -= dr) {
-          const s = sqOf(g, q)!; const p = at(s);
-          if (p) { if (p.color === enemy && sliders.some((y) => y!.square === s)) blockedBySlider = true; break; }
+        for (let g = f0 - df, q = r0 - dr, s = sqOf(g, q); s; g -= df, q -= dr, s = sqOf(g, q)) {
+          const p = at(s);
+          if (p) { if (p.color === enemy && sliders.some((y) => y.square === s)) blockedBySlider = true; break; }
           pin.push(s);
         }
         if (blockedBySlider || pin.length === 0) continue;
@@ -229,7 +230,7 @@ export function findPinLines(fen: string): PinLine[] {
           if (!asEnemy) throw new Error('no board');
           const e = new Chess(asEnemy);
           for (const m of e.moves({ verbose: true })) {
-            if (!pin.includes(m.to) || !sliders.some((y) => y!.square === m.from)) continue;
+            if (!pin.includes(m.to) || !sliders.some((y) => y.square === m.from)) continue;
             const h = new Chess(asEnemy);
             h.move(m.san);
             if (frontRuns && (LINE_VALUE[m.piece] >= LINE_VALUE[x.type] || h.attackers(m.to, enemy).length === 0)) continue;
@@ -462,7 +463,7 @@ export function frozenPins(fen: string): FrozenPin[] {
         }
         const slides = x.type === 'q' || (shape === 'diagonal' ? x.type === 'b' : x.type === 'r');
         if (x.color !== side && slides) {
-          const piece = c.get(pinned)!;
+          const piece = occupant(c, pinned);
           if (piece.type !== 'p' && c.moves({ square: pinned, verbose: true }).length === 0) {
             out.push({ holder: side === 'w' ? 'b' : 'w', pinner: s, pinnerPiece: x.type, pinned, pinnedPiece: piece.type, king });
           }

@@ -609,7 +609,7 @@ export function capTries(facts: readonly ThoughtFact[], moveSquares: ReadonlySet
   // does not pick lines by closeness in eval (scripts/danya-fit/TRIES-FINDINGS.md).
   if (rawFiring()) return { facts: [...facts], held: [] };
   if (groups.size <= 1) return { facts: [...facts], held: [] };
-  const rankOf = (g: ThoughtFact[]): number => Math.min(...g.map((f) => WHY_RANK[f.candidateWhy!]));
+  const rankOf = (g: ThoughtFact[]): number => Math.min(...g.map((f) => (f.candidateWhy ? WHY_RANK[f.candidateWhy] : Number.POSITIVE_INFINITY)));
   const valOf = (g: ThoughtFact[]): number | null => { const v = g.map((f) => stakeValue(f.stakes)).filter((x): x is number => x != null); return v.length ? Math.max(...v) : null; };
   const order = [...groups.entries()].sort((a, b) => rankOf(a[1]) - rankOf(b[1]) || (valOf(b[1]) ?? -Infinity) - (valOf(a[1]) ?? -Infinity));
   const [top, second] = order;

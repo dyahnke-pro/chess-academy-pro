@@ -66,7 +66,7 @@ export function factView(f: ThoughtFact): FactView {
   return {
     source: f.source, computer: f.computer, idea: f.idea, step: f.step, claims: f.claims, weight: f.weight,
     sv: stakeValue(f.stakes) ?? 0,
-    proof: isProof(f.proof) ? (f.proof.exact ? 'exact' : 'engine') : String(f.proof.none),
+    proof: isProof(f.proof) ? (f.proof.exact ? 'exact' : 'engine') : f.proof.none,
     restates: f.restates === true,
   };
 }

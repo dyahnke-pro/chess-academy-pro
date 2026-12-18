@@ -395,14 +395,13 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
   const themBefore = sideToMoveAs(fenBefore, them);
   if (themFen && themBefore) {
     const guardsOf = (b: Chess, sq: string): number => b.attackers(sq as Square, me).length;
-    let handed: Chess | null;
-    try { handed = new Chess(themFen); } catch { handed = null; }
-    for (const t of handed ? handed.moves({ verbose: true }) : []) {
+    const handed = ((): Chess | null => { try { return new Chess(themFen); } catch { return null; } })();
+    if (handed) for (const t of handed.moves({ verbose: true })) {
       if (t.captured || t.promotion || t.san.includes('+') || t.san.includes('#')) continue;
       const afterT = new Chess(themFen);
       afterT.move(t.san);
       const hitNow = (sq: Square): boolean => afterT.attackers(sq, them).includes(t.to);
-      const hitBefore = (sq: Square): boolean => handed!.attackers(sq, them).includes(t.from);
+      const hitBefore = (sq: Square): boolean => handed.attackers(sq, them).includes(t.from);
       const victims: Array<{ square: Square; piece: string }> = [];
       for (const row of afterT.board()) for (const cell of row) {
         if (!cell || cell.color !== me || cell.type === 'p' || cell.type === 'k') continue;

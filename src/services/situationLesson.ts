@@ -40,6 +40,7 @@ import { unpin } from './purposeIdeas';
 import { isPassedPawnAt, pawnsOf } from './boardStructure';
 import { findWeakPawns, legalSeeGainFor, rookStandsBehindPasser, pressureCount, findXrays } from './positionReadingService';
 import { boardIdeaLessons, boardIdeaSquares, type BoardIdeaLesson } from './boardIdeaLessons';
+import { occupant } from '../utils/occupant';
 
 export interface PieceAt { square: Square; piece: PieceSymbol }
 
@@ -1123,23 +1124,26 @@ function kingCentreOpenFileLessons(c: Chess): SituationLesson[] {
 
 function oppositeCastlingLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
   const kingOf = (col: Color): Square | null => pieces(c, col).find((p) => p.piece === 'k')?.square ?? null;
-  const shortCastled = (col: Color): boolean => { const k = kingOf(col); return !!k && rankOf(k) === backRank(col) && fileOf(k) >= 6; };
+  /** The king castled short, where it stands; null when it is not. */
+  const shortKing = (col: Color): Square | null => { const k = kingOf(col); return k && rankOf(k) === backRank(col) && fileOf(k) >= 6 ? k : null; };
   // the move castles long against a king castled short
   if (san.startsWith('O-O-O')) {
     const mover = other(c.turn());
-    if (shortCastled(other(mover))) return { id: 'opposite-castling', short: other(mover), king: kingOf(other(mover))!, long: kingOf(mover)!, done: true };
+    const shortK = shortKing(other(mover)); const longK = kingOf(mover);
+    if (shortK && longK) return { id: 'opposite-castling', short: other(mover), king: shortK, long: longK, done: true };
     return null;
   }
   void fenBefore;
   for (const s of ['w', 'b'] as const) {
-    if (!shortCastled(s)) continue;
+    const shortK = shortKing(s);
+    if (!shortK) continue;
     const o = other(s);
     const home = (o === 'w' ? 'e1' : 'e8') as Square;
     const k = c.get(home);
     if (!k || k.type !== 'k' || k.color !== o) continue;
     const asO = sideToMoveAs(c.fen(), o);
     if (!asO || !new Chess(asO).moves().includes('O-O-O')) continue;
-    return { id: 'opposite-castling', short: s, king: kingOf(s)!, long: home, done: false };
+    return { id: 'opposite-castling', short: s, king: shortK, long: home, done: false };
   }
   return null;
 }
@@ -1467,7 +1471,7 @@ function standoffLesson(c: Chess): SituationLesson | null {
       if (x.targetPiece !== 'q' || (x.between ?? []).length !== 2) continue;
       const kind = lineKind(x.slider, x.target);
       if (!kind) continue;
-      const units = (x.between ?? []).map((sq) => { const p = c.get(sq)!; return { square: sq, piece: p.type, color: p.color }; });
+      const units = (x.between ?? []).map((sq) => { const p = occupant(c, sq); return { square: sq, piece: p.type, color: p.color }; });
       if (units.every((p) => p.piece === 'p')) continue;
       const sl = { square: x.slider, piece: x.sliderPiece, color: col };
       const tg = { square: x.target, piece: x.targetPiece, color: (col === 'w' ? 'b' : 'w') as Color };
@@ -1785,7 +1789,7 @@ function openFileAtKingLesson(c: Chess): SituationLesson | null {
     const b = boardFor(c.fen(), owner);
     if (!b) continue;
     for (const x of b.moves({ verbose: true })) {
-      if (x.piece !== 'p' || !x.captured || !'de'.includes(x.from[0]) || x.flags.includes('e')) continue;
+      if (x.piece !== 'p' || !x.captured || !'de'.includes(x.from[0]) || x.isEnPassant()) continue;
       const f = x.from[0];
       const left = [...pieces(c, 'w'), ...pieces(c, 'b')].filter((p) => p.piece === 'p' && p.square[0] === f && p.square !== x.from);
       if (left.length) continue;
@@ -2089,7 +2093,9 @@ function mirrorOpeningLesson(fenBefore: string, san: string, c: Chess): Situatio
   const pre = new Chess(fenBefore); const m = pre.move(san);
   if (!m || m.color !== 'b' || fullMove(c) > 4) return null;
   for (let f = 0; f < 8; f += 1) for (let r = 0; r < 8; r += 1) {
-    const a = c.get(squareOf(f, r)!); const b = c.get(squareOf(f, 7 - r)!);
+    const sa = squareOf(f, r); const sb = squareOf(f, 7 - r);
+    if (!sa || !sb) continue;
+    const a = c.get(sa); const b = c.get(sb);
     if (!a && !b) continue;
     if (!a || !b || a.type !== b.type || a.color === b.color) return null;
   }
@@ -2168,7 +2174,7 @@ function mateSquareLesson(c: Chess): SituationLesson | null {
       if (legalSeeGainFor(d.fen(), m.to, foe) <= 0) safe.push(m.to);
     }
     if (!squares.length) continue;
-    return { id: 'mate-square', event: 'target', owner, target: sq as Square, king: king.square, line: { square: lineSq, piece: c.get(lineSq)!.type }, squares, safe };
+    return { id: 'mate-square', event: 'target', owner, target: sq as Square, king: king.square, line: { square: lineSq, piece: occupant(c, lineSq).type }, squares, safe };
   }
   return null;
 }
@@ -2219,7 +2225,7 @@ function mateDefenceRead(fen: string, depth = 1, inCheckToo = false): { mate: st
   }
   // in check with no mate after any answer: the check's own toll (only the
   // queen meets it) is the read, with no mate named
-  const mate = t.moves[0] ?? (c.inCheck() ? { san: '', to: c.board().flat().find((u) => u?.type === 'k' && u.color === defender)!.square } : null);
+  const mate = t.moves[0] ?? (c.inCheck() ? { san: '', to: c.findPiece({ type: 'k', color: defender })[0] } : null);
   if (!mate || (!t.moves.length && stops.length === 0)) return null;
   if (stops.length === 0) return { mate: mate.san, mateOn: mate.to as Square, stops, delays, kind: 'unstoppable' };
   if (queenless && stops.length <= 3 && pieces(c, defender).some((p) => p.piece === 'q')) return { mate: mate.san, mateOn: mate.to as Square, stops, delays, kind: 'only-queen' };
@@ -2464,7 +2470,8 @@ function checkGoneLesson(fenBefore: string, san: string, c: Chess): SituationLes
     const now = c.moves({ verbose: true }).find((x) => x.from === w.from && x.to === w.to);
     if (!now || now.san.endsWith('+')) continue;
     // the moved unit stands on the line between the checking square and the king
-    const king = pieces(c, owner).find((p) => p.piece === 'k')!.square;
+    const king = pieces(c, owner).find((p) => p.piece === 'k')?.square;
+    if (!king) continue;
     const line = lineKind(w.to, king); if (!line) continue;
     const df = Math.sign(fileOf(king) - fileOf(w.to)); const dr = Math.sign(rankOf(king) - rankOf(w.to));
     let onLine = false;

@@ -33,8 +33,8 @@ export function longBackers(sans: readonly string[]): LongBacker[] {
     try { m = b.move(sans[i]); } catch { break; }
     arrived.delete(m.from);
     arrived.set(m.to, { at: i, san: m.san });
-    if (m.flags.includes('k')) { arrived.set(m.color === 'w' ? 'f1' : 'f8', { at: i, san: m.san }); arrived.delete(m.color === 'w' ? 'h1' : 'h8'); }
-    if (m.flags.includes('q')) { arrived.set(m.color === 'w' ? 'd1' : 'd8', { at: i, san: m.san }); arrived.delete(m.color === 'w' ? 'a1' : 'a8'); }
+    if (m.isKingsideCastle()) { arrived.set(m.color === 'w' ? 'f1' : 'f8', { at: i, san: m.san }); arrived.delete(m.color === 'w' ? 'h1' : 'h8'); }
+    if (m.isQueensideCastle()) { arrived.set(m.color === 'w' ? 'd1' : 'd8', { at: i, san: m.san }); arrived.delete(m.color === 'w' ? 'a1' : 'a8'); }
     if (!m.captured) continue;
     const them: Color = m.color === 'w' ? 'b' : 'w';
     const guarded = b.attackers(m.to, them).length > 0;

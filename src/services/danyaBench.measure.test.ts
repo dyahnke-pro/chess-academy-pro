@@ -1367,7 +1367,7 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
       for (const f of facts) {
         const sq = new Set<string>(f.squares.length ? f.squares : [p.to]);
         // An idea the table lacks is named once, never a crash a whole run loses.
-        if (!IDEA_AS_KINDS[f.idea]) { console.error(`IDEA_AS_KINDS lacks ${String(f.idea)} (${f.source})`); continue; }
+        if (!IDEA_AS_KINDS[f.idea]) { console.error(`IDEA_AS_KINDS lacks ${f.idea} (${f.source})`); continue; }
         const ideas = IDEA_AS_KINDS[f.idea].map((k) => ({ kind: k, squares: sq }));
         const hit = d.some((di) => covers(ideas, di));
         const key = `${f.source}|${f.idea}`;

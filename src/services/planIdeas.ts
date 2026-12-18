@@ -44,6 +44,7 @@ import type { IdeaKind } from './ideaKind';
 import { materialBalance } from './pieceValues';
 import { findPins } from './pinGeometry';
 import { findXrays, legalSeeGainFor, pressureCount } from './positionReadingService';
+import { occupant } from '../utils/occupant';
 
 const FILES = 'abcdefgh';
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
@@ -351,7 +352,7 @@ function hittersOf(fen: string, side: Color, target: string): Array<{ move: stri
   const them = other(side);
   const out: Array<{ move: string; piece: string }> = [];
   for (const m of movesOf(fen, side)) {
-    if (m.captured || m.piece === 'p' || m.piece === 'k' || m.flags.includes('k') || m.flags.includes('q')) continue;
+    if (m.captured || m.piece === 'p' || m.piece === 'k' || m.isKingsideCastle() || m.isQueensideCastle()) continue;
     const before = new Chess(withMover(fen, side) as string);
     if (before.attackers(target as Square, side).includes(m.from)) continue;
     const after = new Chess(withMover(fen, side) as string);
@@ -499,7 +500,7 @@ function fianchettoTrade(fen: string, side: Color, lines: readonly EngineLine[])
   for (const l of ls) {
     if (top - lineScore(l, side) > GOOD_CP) continue;
     const { moves } = playLine(fen, l.moves, 8);
-    const b = load(fen)!;
+    const b = new Chess(fen);
     let bishopAt = theirs[0];
     for (const m of moves) {
       try { b.move(m.san); } catch { break; }
@@ -890,7 +891,7 @@ function developNext(fen: string, side: Color, lines: readonly EngineLine[]): Pl
       const b = load(boards[i]);
       if (!b) break;
       // Castling is development too: the king to safety and a rook to the centre.
-      const castles = m.flags.includes('k') || m.flags.includes('q');
+      const castles = m.isKingsideCastle() || m.isQueensideCastle();
       const home = castles || ((m.piece === 'n' || m.piece === 'b') && m.from[1] === backRank && !m.captured && minorsHome(b, side));
       if (i === start && !home) break;
       // "X first, then Y" must be a plan the side can play on its own: Y
@@ -1293,7 +1294,8 @@ function tensionGone(prior: { fenBefore: string; san: string }, fen: string): Pl
     if (!p || p.type !== 'p' || p.color !== side) continue;
     const now = hitNow ? c.get(hitNow) : null;
     if (now && now.type === 'p' && now.color === side) continue;
-    return { kind: 'tension-gone', side, pawn: kicker, kicked: m.from, piece: m.piece, released: hitBack! };
+    if (!hitBack) continue;
+    return { kind: 'tension-gone', side, pawn: kicker, kicked: m.from, piece: m.piece, released: hitBack };
   }
   return null;
 }
@@ -1626,13 +1628,15 @@ function grabOrDevelop(prior: { fenBefore: string; san: string }, priorLines: re
     }
     return null;
   })();
-  const develops = best.flags.includes('k') || best.flags.includes('q') || ((best.piece === 'n' || best.piece === 'b') && best.from[1] === back) || !!frees;
+  const develops = best.isKingsideCastle() || best.isQueensideCastle() || ((best.piece === 'n' || best.piece === 'b') && best.from[1] === back) || !!frees;
   if (!develops || best.captured) return null;
   const grabLine = ls.find((l) => { const m = firstOf(l); return !!m && m.captured === 'p' && m.piece !== 'p'; });
   if (!grabLine) return null;
   const cost = lineScore(ls[0], mover) - lineScore(grabLine, mover);
   if (cost < 20) return null;
-  return { kind: 'grab-or-develop', side: mover, grab: firstOf(grabLine)!.san, develop: best.san, frees, costCp: cost, played: prior.san };
+  const grab = firstOf(grabLine);
+  if (!grab) return null;
+  return { kind: 'grab-or-develop', side: mover, grab: grab.san, develop: best.san, frees, costCp: cost, played: prior.san };
 }
 
 // ── pawn-offer ─────────────────────────────────────────────────────────────
@@ -1657,8 +1661,10 @@ function pawnOffer(fen: string, lines: readonly EngineLine[]): PlanIdea | null {
     const best = ls[0];
     if (take === best) continue;
     const top = lineScore(best, side);
-    return { kind: 'pawn-offer', side, offer: hitter, take: firstOf(take)!.san, takeCost: top - lineScore(take, side),
-      push: push ? firstOf(push)!.san : null, pushCost: push ? top - lineScore(push, side) : null, best: firstOf(best)!.san };
+    const takeMove = firstOf(take); const bestMove = firstOf(best);
+    if (!takeMove || !bestMove) continue;
+    return { kind: 'pawn-offer', side, offer: hitter, take: takeMove.san, takeCost: top - lineScore(take, side),
+      push: push ? firstOf(push)?.san ?? null : null, pushCost: push ? top - lineScore(push, side) : null, best: bestMove.san };
   }
   return null;
 }
@@ -1687,7 +1693,7 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
   const them = other(side);
   const out: StepDoes[] = [];
   if (m.promotion) out.push({ k: 'queens' });
-  if (m.flags.includes('k') || m.flags.includes('q')) return [{ k: 'castles' }];
+  if (m.isKingsideCastle() || m.isQueensideCastle()) return [{ k: 'castles' }];
   if (m.captured) out.push({ k: 'takes', piece: m.captured, square: m.to });
   const back = side === 'w' ? '1' : '8';
   if ((m.piece === 'n' || m.piece === 'b') && HOME[side].some(([h, t]) => h === m.from && t === m.piece) && !m.captured) out.push({ k: 'develops' });
@@ -1797,7 +1803,8 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
         break;
       }
       if (!target) continue;
-      const u = a.get(target as Square)!;
+      const u = a.get(target as Square);
+      if (!u) continue;
       // Another attacker already on it: the one count (`pressureCount`).
       const others = (pressureCount(a.fen(), target as Square)?.attackerSquares ?? []).filter((x) => x !== m.to).length;
       const pinned = findPins(a).some((pn) => pn.beneficiary === side && pn.involvedSquares[1] === target);
@@ -1825,8 +1832,8 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
     const guards = a.attackers(m.to, side);
     const pawnGuards = guards.filter((g) => a.get(g)?.type === 'p');
     if (att.length > 0 && att.every((x) => a.get(x)?.type !== 'p' && a.get(x)?.type !== 'k') && pawnGuards.length > 0 && guards.length - pawnGuards.length < att.length) {
-      const top = [...att].sort((x, y) => VALUE[a.get(y)!.type] - VALUE[a.get(x)!.type])[0];
-      out.push({ k: 'backed', pawn: pawnGuards[0], against: { piece: a.get(top)!.type, square: top } });
+      const top = [...att].sort((x, y) => VALUE[occupant(a, y).type] - VALUE[occupant(a, x).type])[0];
+      out.push({ k: 'backed', pawn: pawnGuards[0], against: { piece: occupant(a, top).type, square: top } });
     }
   }
   // A piece that drops back out of their half into its own.
@@ -1994,7 +2001,7 @@ function developLag(c: Chess, fen: string, lines: readonly EngineLine[]): PlanId
       const at = c.turn() === side ? 0 : 1;
       const develops = ls.filter((l) => top - lineScore(l, c.turn()) <= GOOD_CP).some((l) => {
         const m = playLine(fen, l.moves, at + 1).moves[at];
-        return !!m && !m.captured && (m.flags.includes('k') || m.flags.includes('q') || ((m.piece === 'n' || m.piece === 'b') && m.from[1] === back) || (m.piece === 'r' && m.from[1] === back));
+        return !!m && !m.captured && (m.isKingsideCastle() || m.isQueensideCastle() || ((m.piece === 'n' || m.piece === 'b') && m.from[1] === back) || (m.piece === 'r' && m.from[1] === back));
       });
       if (!develops) continue;
     }
@@ -2319,7 +2326,9 @@ function recaptureChoice(fen: string, lines: readonly EngineLine[]): PlanIdea | 
   if (!after) return null;
   const users = movesOf(after.fen(), side).filter((m) => m.to === pm.from && m.piece !== 'p' && m.piece !== 'k').map((m) => m.piece);
   if (users.length === 0) return null;
-  return { kind: 'recapture-choice', side, pawn: pm.san, piece: first(other2)!.san, square: pm.to, clears: pm.from, users: [...new Set(users)], costCp: lineScore(ls[0], side) - lineScore(other2, side) };
+  const otherMove = first(other2);
+  if (!otherMove) return null;
+  return { kind: 'recapture-choice', side, pawn: pm.san, piece: otherMove.san, square: pm.to, clears: pm.from, users: [...new Set(users)], costCp: lineScore(ls[0], side) - lineScore(other2, side) };
 }
 
 // ── keep-pressure ──────────────────────────────────────────────────────────
@@ -2405,8 +2414,8 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   if (input.lines.length) {
     for (const p of [ifKicked(input.fen, input.lines), baseChoice(c, input.fen, input.lines, input.prior), lineRegain(input.fen, input.lines), pawnOffer(input.fen, input.lines), guard(() => cannotStop(input.fen, input.lines), null), guard(() => regainLater(c, input.fen, input.lines), null), guard(() => bestRetreat(input.fen, input.lines), null), guard(() => recaptureChoice(input.fen, input.lines), null), guard(() => keepPressure(input.fen, input.lines), null), guard(() => developRace(c, input.fen, input.lines), null)]) if (p) out.push(p);
   }
-  if (input.prior) { const k = guard(() => kickedJustNow(input.prior!, input.fen), null); if (k) out.push(k); }
-  if (input.prior) { const t = guard(() => tensionGone(input.prior!, input.fen), null); if (t) out.push(t); }
+  { const prior = input.prior; if (prior) { const k = guard(() => kickedJustNow(prior, input.fen), null); if (k) out.push(k); } }
+  { const prior = input.prior; if (prior) { const t = guard(() => tensionGone(prior, input.fen), null); if (t) out.push(t); } }
   { const mo = guard(() => moveOrder(c, input.fen, input.lines, input.prior), null); if (mo) out.push(mo); }
   if (input.lines.length && !out.some((p) => p.kind === 'if-kicked')) { const k = guard(() => kickTry(c, input.fen), null); if (k) out.push(k); }
   if (input.prior) { const mo = materialOpen(input.fen, input.lines, input.prior); if (mo) out.push(mo); }
@@ -2439,9 +2448,11 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     }
   }
   if (input.prior) {
-    for (const p of [guard(() => targetGone(input.prior!, input.fen), null), castleSignal(input.prior, input.fen), pawnFreed(input.prior, input.fen), targetShift(input.prior, input.fen), input.ownBefore ? guard(() => planHeld(input.ownBefore!, input.prior!), null) : null]) if (p) out.push(p);
+    const prior = input.prior; const ownBefore = input.ownBefore;
+    for (const p of [guard(() => targetGone(prior, input.fen), null), castleSignal(prior, input.fen), pawnFreed(prior, input.fen), targetShift(prior, input.fen), ownBefore ? guard(() => planHeld(ownBefore, prior), null) : null]) if (p) out.push(p);
   }
   if (!input.prior || rawFiring()) return out;
+  const prior = input.prior;
   // What stood before the move: the plans on the board before it, read off its
   // own engine lines (the surface's priorLines). A standing plan that was
   // already there is not new, whichever squares it touches.
@@ -2450,7 +2461,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     : [];
   // The held chain is new exactly when the development beside it is: it is
   // the reason for that plan, never a standing plan of its own.
-  const kept = out.filter((p) => p.kind === 'chain-held' || EVENT_KINDS.has(p.kind) || (planIsNew(p, input.prior!, input.fen) && !was.some((w) => samePlan(w, p))));
+  const kept = out.filter((p) => p.kind === 'chain-held' || EVENT_KINDS.has(p.kind) || (planIsNew(p, prior, input.fen) && !was.some((w) => samePlan(w, p))));
   return kept.filter((p) => p.kind !== 'chain-held' || kept.some((q) => q.kind === 'develop-next' && q.side === p.side));
 }
 

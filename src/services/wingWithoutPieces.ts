@@ -128,7 +128,7 @@ export function deadWing(fen: string): DeadWing | null {
     const on = units.filter((u) => files.includes(u.square[0]));
     const kings = on.filter((u) => u.type === 'k').map((u) => u.square);
     if (kings.length === 0) continue;
-    const closed = [...files].every((f) => (['w', 'b'] as const).every((col) => on.some((u) => u.type === 'p' && u.color === col && u.square[0] === f)));
+    const closed = files.split('').every((f) => (['w', 'b'] as const).every((col) => on.some((u) => u.type === 'p' && u.color === col && u.square[0] === f)));
     if (!closed) continue;
     const contact = on.some((u) => u.type === 'p' && c.attackers(u.square, u.color === 'w' ? 'b' : 'w').some((a) => c.get(a)?.type === 'p'));
     if (contact) continue;

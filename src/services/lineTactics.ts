@@ -1019,10 +1019,10 @@ function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
   const said = new Set<string>();
   for (const r of tryReads) {
     const k = shotKey(r);
-    const g = k ? groups.get(k)! : [r];
-    if (new Set(g.map((x) => x.tryFirst)).size < 2) { out.push(r); continue; }
-    if (said.has(k!)) continue;
-    said.add(k!);
+    const g = k ? groups.get(k) ?? [r] : [r];
+    if (!k || new Set(g.map((x) => x.tryFirst)).size < 2) { out.push(r); continue; }
+    if (said.has(k)) continue;
+    said.add(k);
     // The reading most of the tries share (motif and targets), the first of it.
     const sig = (x: LineTactic): string => `${x.strike.motif}:${x.strike.targets.map((u) => u.square).join('-')}`;
     const tally = new Map<string, number>();
@@ -1030,8 +1030,9 @@ function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
     const [top, n] = [...tally.entries()].sort((a, b) => b[1] - a[1])[0];
     // No reading shared by two tries: each stays its own "if".
     if (n < 2) { out.push(...g); continue; }
-    const lead = g.find((x) => sig(x) === top)!;
-    const firsts = [...new Set(g.filter((x) => sig(x) === top).map((x) => x.tryFirst).filter((x): x is string => x !== null))];
+    const leads = g.filter((x) => sig(x) === top);
+    const lead = leads[0];
+    const firsts = [...new Set(leads.map((x) => x.tryFirst).filter((x): x is string => x !== null))];
     out.push({ role: 'standing', strike: lead.strike, fen: i.fen, tryFirst: null, played: null, count: firsts.length, tries: firsts, candidateWhy: null });
     // A try the same move punishes differently (it forks the queen there) keeps its own "if".
     out.push(...g.filter((x) => sig(x) !== top));

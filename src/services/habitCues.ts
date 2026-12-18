@@ -52,7 +52,7 @@ export function habitCues(i: HabitCueInput): HabitCue[] {
   const out: HabitCue[] = [];
   const before = board(i.fenBefore);
   if (!before) return out;
-  const c = board(i.fenBefore)!;
+  const c = new Chess(i.fenBefore);
   let mv; try { mv = c.move(i.san); } catch { return out; }
   const after = c;
   const fenAfter = after.fen();
@@ -94,7 +94,7 @@ export function habitCues(i: HabitCueInput): HabitCue[] {
   if (after.turn() === s && i.afterBest && i.afterBest.mate === null && !after.inCheck()) {
     for (const m of after.moves({ verbose: true })) {
       if (m.captured || m.san.includes('+')) continue;
-      const b2 = board(fenAfter)!; b2.move(m.san);
+      const b2 = new Chess(fenAfter); b2.move(m.san);
       if (b2.isGameOver()) continue;
       // the threat stands only if they cannot simply take the piece that made it
       if (b2.attackers(m.to, them).length > b2.attackers(m.to, s).length) continue;
@@ -102,7 +102,7 @@ export function habitCues(i: HabitCueInput): HabitCue[] {
       const t = mateThreatsAgainst(parts.join(' '), them);
       if (t.moves.length === 0) continue;
       const bestUci = i.afterBest.moves[0];
-      let best = ''; try { const bb = board(fenAfter)!.move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }); best = bb.san; } catch { continue; }
+      let best = ''; try { const bb = new Chess(fenAfter).move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }); best = bb.san; } catch { continue; }
       if (best === m.san) break;
       out.push({ kind: 'flexible-mate', threat: `${s === 'b' ? '…' : ''}${m.san}`, best: `${s === 'b' ? '…' : ''}${best}` });
       break;

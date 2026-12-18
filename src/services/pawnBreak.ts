@@ -31,6 +31,7 @@ import { isChainBase } from './chainBase';
 import { andList, orList } from '../utils/andList';
 import { openSentence } from '../utils/openSentence';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import { occupant } from '../utils/occupant';
 
 /** A pawn move that STARTS a fight with an enemy pawn: it takes one that has
  *  stood its ground, attacks one, or lands where one attacks it. Taking what
@@ -252,7 +253,7 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
     const rooksNow = rooksOf(first, me);
     for (const b of backs) {
       const nb = new Chess(first.fen()); nb.move(b.san);
-      const fs = [...'abcdefgh'].filter((f) => pawnsOnFile(standing, f, me) > 0 && pawnsOnFile(nb, f, me) === 0);
+      const fs = 'abcdefgh'.split('').filter((f) => pawnsOnFile(standing, f, me) > 0 && pawnsOnFile(nb, f, me) === 0);
       if (!fs.length || !rooksNow.length) { eachWay.length = 0; break; }
       eachWay.push(`the ${fs[0]}-file after ${me === 'b' ? '…' : ''}${b.san}`);
     }
@@ -338,14 +339,14 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
     // and the lever on the head is still there after they take back (his
     // "pieces are poor at keeping a pawn chain together").
     if (mv.captured === 'p' && mv.to === struck) {
-      const guards = before.attackers(struck, them).map((g) => ({ g, p: before.get(g) }));
-      if (guards.length === 0 || guards.some((x) => x.p?.type === 'p' || x.p?.type === 'k')) return '';
+      const guards = before.attackers(struck, them).map((g) => ({ g, p: occupant(before, g) }));
+      if (guards.length === 0 || guards.some((x) => x.p.type === 'p' || x.p.type === 'k')) return '';
       for (const held of pawnHits(struck, them)) {
         const h = before.get(held);
         if (!h || h.type !== 'p' || h.color !== them) continue;
         const lever = before.attackers(held, me).find((a) => a !== mv.from && before.get(a)?.type === 'p');
         if (!lever) continue;
-        return ` ${openSentence(theirs)} pawn on ${struck} had only pieces to guard it, ${andList(guards.map((x) => `the ${NAME[x.p!.type]} on ${x.g}`))}, and pieces hold a pawn chain badly: whichever takes back, ${whose} pawn on ${lever} still takes ${theirs} pawn on ${held}, the head of the chain.`;
+        return ` ${openSentence(theirs)} pawn on ${struck} had only pieces to guard it, ${andList(guards.map((x) => `the ${NAME[x.p.type]} on ${x.g}`))}, and pieces hold a pawn chain badly: whichever takes back, ${whose} pawn on ${lever} still takes ${theirs} pawn on ${held}, the head of the chain.`;
       }
       return '';
     }
