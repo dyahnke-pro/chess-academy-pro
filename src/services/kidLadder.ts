@@ -12,6 +12,7 @@
 //   - Praise is about what the child DID (a process), never about the child,
 //     never overblown; at most once per habit in a sitting.
 import { Chess, type Square } from 'chess.js';
+import { legalSeeGain } from './positionReadingService';
 
 export type KidHabit = 'safe' | 'free' | 'king';
 /** The fixed habit words — repetition builds the habit; never rotated. */
@@ -32,7 +33,8 @@ const PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 
 export interface KidStep { text: string; light: string[] }
 
 /** The habit a move exercises, read off the board: a mate is the king's way
- *  out (last, as the Steps method orders it); a capture is a free capture; a
+ *  out (last, as the Steps method orders it); a capture that wins material
+ *  is a free capture (a trade is not); a
  *  move that takes an ATTACKED piece to a square where it is not attacked is
  *  "is my piece safe?". Any other move poses no habit (null): a quiet
  *  developing move is not a piece being saved, and the hint never asks a
@@ -43,10 +45,16 @@ export function kidHabitFor(fen: string, solve: { from: string; to: string; prom
     const me = c.turn();
     const them = me === 'w' ? 'b' : 'w';
     const wasAttacked = c.isAttacked(solve.from as Square, them);
-    const m = c.move({ from: solve.from as Square, to: solve.to as Square, promotion: solve.promotion });
+    // FREE only when the capture wins material: the exchange on the square
+    // comes out ahead, or nothing of theirs guarded the piece (comb 15) — a
+    // trade is not "something for free".
+    const target = solve.to as Square;
+    const guarded = !!c.get(target) && c.isAttacked(target, them);
+    const seeGain = legalSeeGain(fen, target);
+    const m = c.move({ from: solve.from as Square, to: target, promotion: solve.promotion });
     if (!m) return null;
     if (c.isCheckmate()) return 'king';
-    if (m.captured) return 'free';
+    if (m.captured && (seeGain > 0 || !guarded)) return 'free';
     if (wasAttacked && !c.isAttacked(m.to, them)) return 'safe';
     return null;
   } catch { return null; }
