@@ -11,6 +11,7 @@ import { db } from '../db/schema';
 import { getDeviceId } from './deviceIdentity';
 import { withWebOrigin } from '../utils/webOrigin';
 import { getBuildId } from './appAuditor';
+import { childDataConsented, leavingDevice } from './recordProfileData';
 
 /** The stores that ARE the student's record. The narration and opening caches
  *  are left out: they are rebuilt from the app's own data, and they are large. */
@@ -37,8 +38,10 @@ export function redactSecrets(value: unknown): unknown {
 
 export async function buildDropPayload(): Promise<Record<string, unknown>> {
   const stores: Record<string, unknown[]> = {};
+  // A CHILD's record rows go only with a parent's consent (PLAN-KIDS-PERSONA §D1).
+  const consent = await childDataConsented();
   for (const name of DROP_STORES) {
-    try { stores[name] = (await db.table(name).toArray()).map(redactSecrets); } catch { stores[name] = []; }
+    try { stores[name] = leavingDevice(await db.table(name).toArray(), consent).map(redactSecrets); } catch { stores[name] = []; }
   }
   return { exportedAt: new Date().toISOString(), build: getBuildId(), stores };
 }

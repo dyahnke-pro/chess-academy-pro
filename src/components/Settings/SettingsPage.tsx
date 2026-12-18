@@ -26,6 +26,7 @@ import { Link } from 'react-router-dom';
 import { BoardGlowButton, BoardGlowSettings } from './BoardGlowSettings';
 import { NarrationAuditPanel } from './NarrationAuditPanel';
 import { DataDropPanel } from './DataDropPanel';
+import { KidDataPanel } from './KidDataPanel';
 import { AnalyticsAuditPanel } from './AnalyticsAuditPanel';
 import { BugReportPanel } from './BugReportPanel';
 import { AiConsentSetting } from './AiConsentSetting';
@@ -1468,6 +1469,9 @@ function AboutTab(): JSX.Element {
       {/* Send the owner's own record to Claude (David 2026-10-18) — renders
           only on his devices; the server decides. */}
       <DataDropPanel />
+
+      {/* The child's record: on the device, a parent's consent, delete (PLAN-KIDS-PERSONA §D1). */}
+      <KidDataPanel />
 
       <div className="pt-4 border-t space-y-2" style={{ borderColor: 'var(--color-border)' }}>
         <div className="text-sm font-medium">Diagnostics &amp; audit log</div>

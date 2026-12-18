@@ -8,6 +8,8 @@ import { DEFAULT_PROFILE_NAME } from './playerIdentity';
 import { DEFAULT_PUZZLE_RATING } from './studentPuzzleRating';
 import type { UserProfile, PuzzleRecord, OpeningRecord, SessionRecord, FlashcardRecord } from '../types';
 import type { UpdateSpec } from 'dexie';
+import { leavingDevice } from './recordProfileData';
+import { MAIN_PROFILE_ID } from './recordProfile';
 
 // ─── Profile ──────────────────────────────────────────────────────────────────
 
@@ -350,11 +352,18 @@ export async function exportUserData(): Promise<string> {
         // (WO-LEARN-FOCUS-01).
         db.learnFocusResults.toArray(),
       ]);
+      // A CHILD's record rows leave the device only with a parent's consent
+      // (PLAN-KIDS-PERSONA §D1): the backup and the cloud sync both come from here.
+      const consent = profiles.find((p) => p.id === MAIN_PROFILE_ID)?.kidDataConsent === true;
       return {
         profiles, sessions, openings, flashcards, games,
         mistakePuzzles, classifiedTactics, setupPuzzles, openingWeakSpots, meta,
-        capabilityEvidence, misconceptionTags, demotedRows, missionResults,
-        dialState, bossAttempts, patternStats, learnFocusResults,
+        capabilityEvidence: leavingDevice(capabilityEvidence, consent),
+        misconceptionTags: leavingDevice(misconceptionTags, consent),
+        demotedRows: leavingDevice(demotedRows, consent),
+        missionResults: leavingDevice(missionResults, consent),
+        dialState, bossAttempts, patternStats,
+        learnFocusResults: leavingDevice(learnFocusResults, consent),
       };
     },
   );

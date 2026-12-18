@@ -27,6 +27,7 @@
  */
 import { Capacitor } from '@capacitor/core';
 import type { AuditEntry, AuditKind } from './appAuditor';
+import { isChildProfile } from './recordProfile';
 
 // `posthog-js` keeps its anonymous distinct-id in a first-party cookie /
 // localStorage. That's the library's own identity store, not app state,
@@ -819,6 +820,12 @@ function setAnalyticsOptOut(next: boolean): void {
  * Cheap and total — never throws, returns immediately for unmapped
  * kinds and when analytics is disabled.
  */
+/** A CHILD's record row never leaves the device through analytics
+ *  (PLAN-KIDS-PERSONA §D1, COPPA): no parent consent reaches PostHog. */
+export function auditEntryMayMirror(entry: Pick<AuditEntry, 'recordProfile'>): boolean {
+  return entry.recordProfile === undefined || !isChildProfile(entry.recordProfile);
+}
+
 export function mirrorAuditEvent(entry: AuditEntry): void {
   try {
     // NB: gate on opt-out ONLY, not on `enabled`. Early-boot events (app-boot
@@ -827,6 +834,7 @@ export function mirrorAuditEvent(entry: AuditEntry): void {
     // window and flush on load. Returning on `!enabled` here dropped the
     // app_opened event entirely (the "someone opened the app" signal).
     if (optedOut) return;
+    if (!auditEntryMayMirror(entry)) return;
     // Crash + defect detection: forward error-class and defect-class kinds to
     // PostHog Error Tracking as exceptions (not product events) so they group
     // into alertable issues. `severity` distinguishes a JS crash from a

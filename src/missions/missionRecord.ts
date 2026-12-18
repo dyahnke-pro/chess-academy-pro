@@ -33,6 +33,7 @@ export function writeMissionResult(row: Omit<MissionResultRecord, 'id' | 'harder
         kind: 'mission-result',
         category: 'subsystem',
         source: 'missionRecord.writeMissionResult',
+        recordProfile: full.profileId,
         summary: `${full.missionId} ${full.outcome} (${full.color})${full.reason ? ` ${full.reason} at ply ${full.missPly}` : ''}`,
         details: JSON.stringify(full),
       });

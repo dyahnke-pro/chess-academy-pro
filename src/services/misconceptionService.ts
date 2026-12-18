@@ -175,6 +175,7 @@ export async function logMisconception(
     kind: 'misconception-captured',
     category: 'subsystem',
     source: `misconceptionService.logMisconception:${input.source}`,
+    recordProfile: record.profileId,
     summary: `tag=${record.tag} bucket=${getMisconceptionTag(record.tag)?.bucket ?? 'uncategorized'} cpLoss=${record.cpLoss ?? 'n/a'} phase=${record.gamePhase ?? 'n/a'}`,
     fen: record.fen,
     details: JSON.stringify({

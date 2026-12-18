@@ -21,6 +21,7 @@ const EXEMPT: Record<string, string> = {
   'src/services/bucketPipelineAudit.ts': 'a developer audit of the whole pipeline',
   'src/services/recordMirror.ts': 'the mirror reads the whole table once and scopes it per profile in `profileScoped`',
   'src/services/dataDrop.ts': 'the owner data drop, filtered by the child-consent rule there',
+  'src/services/recordProfileData.ts': 'the children\'s data rules: reads every profile to filter and delete',
 };
 
 function files(dir: string): string[] {

@@ -827,6 +827,7 @@ export async function recordCapabilityEvidence(args: CapabilityMoveArgs & {
       kind: 'coach-surface-migrated',
       category: 'subsystem',
       source: 'capabilityEvidence.recordCapabilitiesShown',
+      recordProfile: args.profileId,
       summary: `${rows[0].outcome} x${rows.length} [${rows.map((r) => r.tag).join(', ')}] from ${args.origin}`,
       details: JSON.stringify({ origin: args.origin, outcome: rows[0].outcome, tags: rows.map((r) => r.tag) }),
       fen: args.fenBefore,
@@ -920,6 +921,7 @@ async function writeLaneEvidence(raw: LaneEvidenceArgs): Promise<boolean> {
       kind: 'lane-evidence',
       category: 'subsystem',
       source: 'capabilityEvidence.recordLaneEvidence',
+      recordProfile: args.profileId,
       summary: `${args.outcome} [${args.tag}] from ${args.origin}${args.prompted ? ' (prompted)' : ''}`,
       details: JSON.stringify({ lane: args.lane, origin: args.origin, outcome: args.outcome, tags: [args.tag], prompted: args.prompted, ...(args.mistakeKind ? { mistakeKind: args.mistakeKind } : {}) }),
       fen: args.fen,
@@ -1027,6 +1029,7 @@ export async function recordAnswerEvidence(args: {
       kind: 'answer-evidence',
       category: 'subsystem',
       source: 'capabilityEvidence.recordAnswerEvidence',
+      recordProfile: args.profileId,
       summary: `${args.outcome} [${args.tag}] from ${args.origin}${args.answer.surface ? `/${args.answer.surface}` : ''}${args.prompted ? ' (prompted)' : ''} — ${args.answer.taps.length} tap(s), ${args.answer.extras.length} extra, help ${args.answer.help}`,
       details: JSON.stringify({
         origin: args.origin, outcome: args.outcome, tag: args.tag, prompted: args.prompted,

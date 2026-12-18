@@ -1115,6 +1115,10 @@ export interface AuditEntry {
   context?: string;
   /** Route at capture time, for repro. */
   route?: string;
+  /** The profile of the record row this entry reports, when it reports one
+   *  (`recordProfile`). A CHILD's row is never forwarded to analytics
+   *  (PLAN-KIDS-PERSONA §D1, `mirrorAuditEvent`). */
+  recordProfile?: string;
   /** WO-DEEP-DIAGNOSTICS — auto-stamped by logAppAudit. The build
    *  this entry was generated under (`<git-sha>+<unix-ms>`).
    *  Production reports answer "which build was the user on?" by

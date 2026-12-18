@@ -1408,6 +1408,11 @@ export interface UserProfile {
    *  coach features are enabled; 'denied' ⇒ every coach call is blocked and
    *  re-prompts. Revocable in Settings. */
   aiDataConsent?: 'granted' | 'denied';
+  /** A PARENT'S consent for the child's record rows to leave the device in
+   *  the backup, cloud sync and the data drop (PLAN-KIDS-PERSONA §D1, COPPA).
+   *  Absent = off: a child's rows stay on the device. Never read for
+   *  analytics, which a child's row never reaches. */
+  kidDataConsent?: boolean;
   preferences: UserPreferences;
 }
 
