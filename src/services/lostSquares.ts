@@ -32,7 +32,7 @@ export function lostSquares(fenBefore: string, san: string, student: Color): Los
   const out: LostSquare[] = [];
   for (const sq of SQUARES) {
     if (sq === mv.from || sq === mv.to) continue;
-    if (!before.attackers(sq, them).includes(mv.from as Square)) continue;
+    if (!before.attackers(sq, them).includes(mv.from)) continue;
     if (after.attackers(sq, them).length > 0) continue;
     const occ = after.get(sq);
     if (occ && occ.color === student) continue;

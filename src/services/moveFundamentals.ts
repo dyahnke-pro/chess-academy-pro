@@ -1077,7 +1077,7 @@ export function computeMoveFundamentals(
     const ahead = `${mv.to[0]}${Number(mv.to[1]) + dir}` as Square;
     const theirPawn = after.get(ahead);
     // …and no pawn of theirs can take the blocker away.
-    const blockerHit = after.attackers(mv.to as Square, enemy).some((sq) => after.get(sq)?.type === 'p');
+    const blockerHit = after.attackers(mv.to, enemy).some((sq) => after.get(sq)?.type === 'p');
     if (theirPawn && theirPawn.type === 'p' && theirPawn.color === enemy && !blockerHit) {
       try {
         const pre = new Chess(fenBefore);
@@ -1120,7 +1120,7 @@ export function computeMoveFundamentals(
         const bB = new Chess(asThemBefore);
         const bA = new Chess(asThemAfter);
         const pre = new Chess(fenBefore);
-        const hit = (to: string): boolean => after.attackers(to as Square, mover).includes(mv.to as Square) && !pre.attackers(to as Square, mover).includes(mv.from as Square);
+        const hit = (to: string): boolean => after.attackers(to as Square, mover).includes(mv.to) && !pre.attackers(to as Square, mover).includes(mv.from);
         const landLoses = (b: Chess, m: { from: string; to: string }): boolean | null => {
           const c = new Chess(b.fen());
           try { c.move({ from: m.from, to: m.to }); } catch { return null; }
@@ -1191,8 +1191,8 @@ export function computeMoveFundamentals(
         for (const f of 'abcdefgh') for (const r of ownRanks) {
           const sq = `${f}${r}` as Square;
           if (after.get(sq) || pawnOnFile(f)) continue;
-          if (!after.attackers(sq, mover).includes(mv.to as Square)) continue;
-          if (sq === mv.from || pre.attackers(sq, mover).includes(mv.from as Square)) continue;
+          if (!after.attackers(sq, mover).includes(mv.to)) continue;
+          if (sq === mv.from || pre.attackers(sq, mover).includes(mv.from)) continue;
           byFile.set(f, [...(byFile.get(f) ?? []), sq]);
         }
         for (const [f, sqs] of byFile) {
@@ -1229,8 +1229,8 @@ export function computeMoveFundamentals(
         const saved: Array<{ sq: string; type: string }> = [];
         for (const row of after.board()) for (const c of row) {
           if (!c || c.color !== mover || c.type === 'k' || c.square === mv.to) continue;
-          if (!after.attackers(c.square, mover).includes(mv.to as Square)) continue;
-          if (pre.attackers(c.square, mover).includes(mv.from as Square)) continue;
+          if (!after.attackers(c.square, mover).includes(mv.to)) continue;
+          if (pre.attackers(c.square, mover).includes(mv.from)) continue;
           if (legalSeeGainFor(fb, c.square, enemy) <= 0) continue;
           if (legalSeeGainFor(fa, c.square, enemy) > 0) continue;
           saved.push({ sq: c.square, type: c.type });
@@ -1265,7 +1265,7 @@ export function computeMoveFundamentals(
       const without = (b: Chess, sq: string): string | null => { const c2 = new Chess(b.fen()); c2.remove(sq as Square); return flip(c2.fen()); };
       for (const row of after.board()) for (const c of row) {
         if (!c || c.color !== mover || c.type === 'k' || c.square === mv.to) continue;
-        if (!after.attackers(c.square, mover).includes(mv.to as Square)) continue;
+        if (!after.attackers(c.square, mover).includes(mv.to)) continue;
         if (after.attackers(c.square, enemy).length === 0) continue;
         const was = pre.attackers(c.square, mover);
         if (was.length !== 1) continue;
@@ -1298,13 +1298,13 @@ export function computeMoveFundamentals(
   if ((mv.piece === 'n' || mv.piece === 'b' || mv.piece === 'r') && !mv.captured && !after.inCheck()) {
     try {
       const V: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
-      const guard = after.attackers(mv.to as Square, mover).find((sq) => after.get(sq)?.type === 'p');
+      const guard = after.attackers(mv.to, mover).find((sq) => after.get(sq)?.type === 'p');
       const asMover = (() => { const p2 = after.fen().split(' '); p2[1] = mover; p2[3] = '-'; try { return new Chess(p2.join(' ')); } catch { return null; } })();
       const hit = guard && asMover ? asMover.moves({ verbose: true }).find((x) => x.from === mv.to && x.captured && x.captured !== 'k' && (V[x.captured] ?? 0) > (V[mv.piece] ?? 0)) : undefined;
       if (guard && hit) {
         const back = after.moves({ verbose: true }).filter((x) => x.from === hit.to && x.to !== mv.to).filter((x) => {
           const c2 = new Chess(after.fen()); c2.move({ from: x.from, to: x.to, promotion: x.promotion });
-          return c2.attackers(mv.to as Square, enemy).includes(x.to as Square) && landingIsSafe(c2.fen(), x.to as Square);
+          return c2.attackers(mv.to, enemy).includes(x.to) && landingIsSafe(c2.fen(), x.to);
         }).map((x) => x.to).sort();
         if (back.length >= 2 && back.length <= 4) {
           const nm = (t: string): string => PIECE_NAME[t] ?? 'piece';
@@ -1362,7 +1362,7 @@ export function computeMoveFundamentals(
       const pre = new Chess(fenBefore);
       if (pre.inCheck()) throw new Error('check');
       const legalFrom = new Set(pre.moves({ verbose: true }).filter((x) => x.to === mv.to && x.captured).map((x) => x.from));
-      const stuck = pre.attackers(mv.to as Square, mover).find((f) => f !== mv.from && !legalFrom.has(f) && pre.get(f)?.type !== 'k');
+      const stuck = pre.attackers(mv.to, mover).find((f) => f !== mv.from && !legalFrom.has(f) && pre.get(f)?.type !== 'k');
       if (stuck) {
         const t = pre.get(stuck)!.type;
         const nm = PIECE_NAME[t] ?? 'piece';
@@ -1389,7 +1389,7 @@ export function computeMoveFundamentals(
     // read by the board's own x-ray finder (positionReadingService.findXrays, latent:
     // the line through one or two pieces of either colour), never a private ray walk
     const lines: Array<{ between: string[]; sq: string; type: string }> = [];
-    for (const x of findXrays(after.fen(), mover as 'w' | 'b', { latent: true })) {
+    for (const x of findXrays(after.fen(), mover, { latent: true })) {
       if (x.slider === mv.to) lines.push({ between: x.between ?? [x.blocker], sq: x.target, type: x.targetPiece });
     }
     const hit = lines[0];
@@ -1506,9 +1506,9 @@ export function computeMoveFundamentals(
         const pre = new Chess(fenBefore);
         let pm;
         try { pm = pre.move({ from: x.from, to: x.to }); } catch { continue; }
-        if (!pm || legalSeeGainFor(pre.fen(), x.to as Square, enemy) <= 0) continue;
+        if (!pm || legalSeeGainFor(pre.fen(), x.to, enemy) <= 0) continue;
         const post = new Chess(bA.fen()); post.move({ from: x.from, to: x.to });
-        if (legalSeeGainFor(post.fen(), x.to as Square, enemy) > 0) continue;
+        if (legalSeeGainFor(post.fen(), x.to, enemy) > 0) continue;
         const pn = x.piece === 'n' ? 'knight' : 'bishop';
         out.push({
           id: 'readies-development',
@@ -1546,7 +1546,7 @@ export function computeMoveFundamentals(
           if (q && q.color === mover && ['k', 'q', 'r'].includes(q.type)) hits.push(`${String.fromCharCode(f)}${r}`);
         }
         if (hits.length < 2) continue;
-        if (legalSeeGainFor(c.fen(), x.to as Square, mover) > 0) continue;
+        if (legalSeeGainFor(c.fen(), x.to, mover) > 0) continue;
         res.push({ from: x.from, to: x.to, hits });
       }
       return res;
@@ -1554,10 +1554,10 @@ export function computeMoveFundamentals(
     const was = forks(fenBefore);
     if (was.length > 0) {
       const now = forks(after.fen());
-      const gone = was.find((w) => !now.some((n) => n.to === w.to) && after.attackers(w.to as Square, mover).includes(mv.to as Square));
+      const gone = was.find((w) => !now.some((n) => n.to === w.to) && after.attackers(w.to as Square, mover).includes(mv.to));
       if (gone) {
         const nm = (sq: string): string => { const q = after.get(sq as Square) ?? new Chess(fenBefore).get(sq as Square); return q ? (PIECE_NAME[q.type] ?? 'piece') : 'piece'; };
-        const what = gone.hits.slice(0, 2).map((h) => `${nm(h)}`).join(' and ');
+        const what = gone.hits.slice(0, 2).map((h) => nm(h)).join(' and ');
         out.push({
           id: 'covers-fork',
           weight: 55,
@@ -1628,16 +1628,16 @@ export function computeMoveFundamentals(
       const flipB = ((): string | null => { const p2 = fenBefore.split(' '); p2[1] = enemy; p2[3] = '-'; return p2.join(' '); })();
       const bThem = flipB ? new Chess(flipB) : null;
       const homeRank = enemy === 'w' ? '1' : '8';
-      if (bThem && legalSeeGainFor(after.fen(), mv.to as Square, enemy) <= 0) {
+      if (bThem && legalSeeGainFor(after.fen(), mv.to, enemy) <= 0) {
         for (const x of bThem.moves({ verbose: true })) {
           if ((x.piece !== 'n' && x.piece !== 'b') || x.captured || x.from[1] !== homeRank || x.to === mv.to) continue;
           const c = new Chess(bThem.fen());
           c.move({ from: x.from, to: x.to });
-          if (!c.attackers(mv.to as Square, enemy).includes(x.to as Square)) continue;
+          if (!c.attackers(mv.to, enemy).includes(x.to)) continue;
           const p2 = c.fen().split(' '); p2[1] = mover; p2[3] = '-';
           const d = new Chess(p2.join(' '));
           try { d.move({ from: mv.from, to: mv.to }); } catch { continue; }
-          if (legalSeeGainFor(d.fen(), mv.to as Square, enemy) <= 0) continue;
+          if (legalSeeGainFor(d.fen(), mv.to, enemy) <= 0) continue;
           const pn = mv.piece === 'n' ? 'knight' : 'bishop';
           const xs = `${enemy === 'b' ? '…' : ''}${x.san}`;
           out.push({
@@ -2750,7 +2750,7 @@ function blockedRetreatWords(board: Chess, sq: string, mover: 'w' | 'b'): string
     const q = board.get(at as Square);
     if (q && q.color === p.color) { own.push({ at, type: q.type }); continue; }
     // Open, or holding a piece of the mover to take: is a pawn of the mover on it?
-    const pawnGuard = board.attackers(at as Square, mover).some((a) => board.get(a as Square)?.type === 'p');
+    const pawnGuard = board.attackers(at as Square, mover).some((a) => board.get(a)?.type === 'p');
     if (!pawnGuard) return '';
   }
   if (own.length !== 1) return '';

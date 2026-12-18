@@ -277,7 +277,7 @@ function route(m: Move, after: Chess, line: readonly string[]): PurposeIdea | nu
     const them = other(m.color);
     const hitNow = (b: Chess, from: Square): Square[] => {
       const probe = asMover(b.fen(), m.color);
-      return probe ? probe.moves({ square: from, verbose: true }).filter((x) => x.captured).map((x) => x.to as Square) : [];
+      return probe ? probe.moves({ square: from, verbose: true }).filter((x) => x.captured).map((x) => x.to) : [];
     };
     const before = new Set(hitNow(r.board, m.to));
     let target: { square: Square; piece: PieceSymbol } | null = null;
@@ -894,7 +894,7 @@ function keepsGuard(fenBefore: string, after: Chess, m: Move, reads: { before: r
     if (g === m.from || alt.move.captured) continue;
     for (const row of after.board()) for (const c of row) {
       if (!c || c.color !== m.color || c.type === 'k') continue;
-      if (!after.attackers(c.square, m.color).includes(g as Square)) continue;
+      if (!after.attackers(c.square, m.color).includes(g)) continue;
       const atk = after.attackers(c.square, them);
       if (atk.length === 0 || atk.length > after.attackers(c.square, m.color).length) continue;
       if (alt.board.attackers(c.square, them).length <= alt.board.attackers(c.square, m.color).length) continue;
@@ -903,9 +903,9 @@ function keepsGuard(fenBefore: string, after: Chess, m: Move, reads: { before: r
       // over (the handover), it did not keep it home (1671V8LrEwk ply 36: …c6
       // guards d5, so the bishop on e6 is freed, not kept).
       if (after.attackers(c.square, m.color).length - 1 >= atk.length) continue;
-      const guard = after.get(g as Square);
+      const guard = after.get(g);
       if (!guard) continue;
-      return { kind: 'keepsGuard', guard: { square: g as Square, piece: guard.type }, target: { square: c.square, piece: c.type }, attackers: atk.map((a) => ({ square: a, piece: after.get(a)!.type })) };
+      return { kind: 'keepsGuard', guard: { square: g, piece: guard.type }, target: { square: c.square, piece: c.type }, attackers: atk.map((a) => ({ square: a, piece: after.get(a)!.type })) };
     }
   }
   return null;

@@ -54,7 +54,7 @@ export function engineJudgements(fenBefore: string, san: string, after: LineScor
   const wCp = seatCp(after, 'w');
   const mate = after.mate != null;
   // A capture about to be taken back is no material deficit yet.
-  const transient = !!m.captured && legalSeeGainFor(fen, m.to as Square, c.turn()) > 0;
+  const transient = !!m.captured && legalSeeGainFor(fen, m.to, c.turn()) > 0;
 
   // sacrifice
   if (!transient && Math.abs(bal) >= 2 && !mate) {

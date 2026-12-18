@@ -90,7 +90,7 @@ export function kingTakesBack(fenAfter: string, moves: readonly string[]): KingT
     sans.push(r.san);
     if (!castled(r.color)) return null; // a king that could not castle lost nothing
     if (c.findPiece({ type: 'q', color: 'w' }).length + c.findPiece({ type: 'q', color: 'b' }).length > 0) return null;
-    return { king: r.color, square: r.to as Square, line: sans };
+    return { king: r.color, square: r.to, line: sans };
   }
   return null;
 }

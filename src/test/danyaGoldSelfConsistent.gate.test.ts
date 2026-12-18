@@ -30,7 +30,7 @@ describe('danya gold: every record agrees with itself', () => {
         }
         const c = new Chess(start);
         try { for (const s of path) c.move(s); } catch { bad.push(`${v}#${n} path does not replay`); return; }
-        if (key(c.fen()) !== key(i.fen as string)) bad.push(`${v}#${n} fen differs from its own path: ${String(i.idea).slice(0, 50)}`);
+        if (key(c.fen()) !== key(i.fen)) bad.push(`${v}#${n} fen differs from its own path: ${String(i.idea).slice(0, 50)}`);
       });
       expect(bad).toEqual([]);
     });

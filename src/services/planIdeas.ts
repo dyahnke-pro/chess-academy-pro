@@ -237,7 +237,7 @@ function chainLever(c: Chess, fen: string, side: Color): PlanIdea | null {
     // A link one of your pawns already hits is tension, not a plan.
     if (pawnAttackers(c, link, side) > 0) continue;
     for (const m of moves) {
-      if (!pawnHits(m.to, side).includes(link as Square)) continue;
+      if (!pawnHits(m.to, side).includes(link)) continue;
       const after = new Chess(c.fen().split(' ')[1] === side ? c.fen() : (withMover(fen, side) as string));
       after.move(m.san);
       // The lever is an offer to trade on its square: the link takes it, so
@@ -254,7 +254,7 @@ function chainLever(c: Chess, fen: string, side: Color): PlanIdea | null {
           if (mine === 0) {
             try {
               const cap = after.move({ from: link, to: m.to });
-              if (cap && after.attackers(m.to as Square, side).length === 0) dead.push({ move: m.san, hits: link, taken: cap.san });
+              if (cap && after.attackers(m.to, side).length === 0) dead.push({ move: m.san, hits: link, taken: cap.san });
             } catch { /* the link cannot take: not this case */ }
           }
           continue;
@@ -627,8 +627,8 @@ function centralCandidates(c: Chess, fen: string, side: Color, kicked: ReadonlyS
     if (m.piece !== 'n' || m.captured || (ring.has(m.from) && !kicked.has(m.from)) || !ring.has(m.to)) continue;
     const t = load(b.fen()); if (!t) continue;
     t.move({ from: m.from, to: m.to });
-    if (t.attackers(m.to as Square, them).some((s) => t.get(s)?.type === 'p')) continue;
-    if (t.attackers(m.to as Square, them).length > 0 && t.attackers(m.to as Square, side).length === 0) continue;
+    if (t.attackers(m.to, them).some((s) => t.get(s)?.type === 'p')) continue;
+    if (t.attackers(m.to, them).length > 0 && t.attackers(m.to, side).length === 0) continue;
     cand.push(m);
   }
   return cand;
@@ -956,8 +956,8 @@ function developHome(fen: string, side: Color, lines: readonly EngineLine[]): Pl
     const t = load(withMover(fen, side) ?? '');
     if (!t) continue;
     try { t.move({ from: m.from, to: m.to }); } catch { continue; }
-    if (t.attackers(m.to as Square, them).some((x) => t.get(x)?.type === 'p')) continue;
-    if (legalSeeGainFor(t.fen(), m.to as Square, them) > 0) continue;
+    if (t.attackers(m.to, them).some((x) => t.get(x)?.type === 'p')) continue;
+    if (legalSeeGainFor(t.fen(), m.to, them) > 0) continue;
     groups.set(m.from, [...(groups.get(m.from) ?? []), m.san]);
   }
   const gs = [...groups.values()];
@@ -1072,11 +1072,11 @@ export function planHeld(ownBefore: { fenBefore: string; san: string }, prior: {
   // The break is still on: the freed pawn stands where it stood, and a push of it still hits their pawn.
   const mover = m.color;
   const still = movesOf(prior.fenBefore, mover).filter((x) => x.from === freed.pawn && !x.captured)
-    .filter((x) => pawnHits(x.to, mover).some((h) => { const q = before.get(h as Square); return !!q && q.type === 'p' && q.color !== mover; }));
+    .filter((x) => pawnHits(x.to, mover).some((h) => { const q = before.get(h); return !!q && q.type === 'p' && q.color !== mover; }));
   if (still.length === 0) return null;
   // Same wing only: a pawn move on the other side of the board is not a change of this plan.
   if ((fileOf(m.from) <= 3) !== (fileOf(freed.pawn) <= 3)) return null;
-  const hit = pawnHits(still[0].to, mover).find((h) => { const q = before.get(h as Square); return !!q && q.type === 'p' && q.color !== mover; });
+  const hit = pawnHits(still[0].to, mover).find((h) => { const q = before.get(h); return !!q && q.type === 'p' && q.color !== mover; });
   return hit ? { kind: 'plan-held', side: mover, move: m.san, held: still[0].san, by: own.san, pawn: freed.pawn, hits: hit } : null;
 }
 
@@ -1135,7 +1135,7 @@ function greekGiftSetup(c: Chess, side: Color): PlanIdea | null {
   // The bishop has to STAND there: one they take for free on their move (the
   // line just took a piece with it, …Ng6 Bxg6, and …hxg6 is next) aims at
   // nothing (6si #99). With the side to move, a hit bishop still has its turn.
-  if (c.turn() === them && legalSeeGainFor(c.fen(), bishop as Square, them) > 0) return null;
+  if (c.turn() === them && legalSeeGainFor(c.fen(), bishop, them) > 0) return null;
   const jumps = (x: string): string[] => [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].map(([a, b]) => sq(fileOf(x) + a, rankOf(x) + b)).filter((y): y is Square => !!y);
   const knight = c.findPiece({ type: 'n', color: side }).find((n) => jumps(n).includes(g5 as Square) && !c.get(g5 as Square));
   if (!knight) return null;
@@ -1281,7 +1281,7 @@ function tensionGone(prior: { fenBefore: string; san: string }, fen: string): Pl
   try { m = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
   if (m.piece === 'p' || m.piece === 'k' || m.captured) return null;
   const side = m.color; const them = other(side);
-  const kicker = pb.attackers(m.from as Square, them).find((s2) => pb.get(s2)?.type === 'p');
+  const kicker = pb.attackers(m.from, them).find((s2) => pb.get(s2)?.type === 'p');
   if (!kicker) return null;
   const dBack = them === 'w' ? -1 : 1;
   const back = sq(fileOf(kicker), rankOf(kicker) + dBack);
@@ -1694,7 +1694,7 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
   // A piece of theirs newly hit by the moved unit: by a pawn any piece, by a
   // piece one worth more or with no guard.
   const hit = a.board().flat().filter((u): u is NonNullable<typeof u> => !!u && u.color === them && u.type !== 'p' && u.type !== 'k')
-    .filter((u) => a.attackers(u.square, side).includes(m.to as Square) && !b.attackers(u.square, side).includes(m.from as Square))
+    .filter((u) => a.attackers(u.square, side).includes(m.to) && !b.attackers(u.square, side).includes(m.from))
     .filter((u) => m.piece === 'p' || VALUE[u.type] > VALUE[m.piece] || a.attackers(u.square, them).length === 0)
     .sort((x, y) => VALUE[y.type] - VALUE[x.type])[0];
   if (hit) out.push({ k: 'hits', piece: hit.type, square: hit.square });
@@ -1712,7 +1712,7 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
   if ((m.piece === 'q' || m.piece === 'r') && !m.captured) {
     const king = kingOf(a, them);
     if (king && 'fgh'.includes(king[0])) {
-      const shield = pawns(a, them).find((p) => Math.abs(fileOf(p) - fileOf(king)) <= 1 && Math.abs(rankOf(p) - rankOf(king)) === 1 && a.attackers(p, side).includes(m.to as Square) && !b.attackers(p, side).includes(m.from as Square));
+      const shield = pawns(a, them).find((p) => Math.abs(fileOf(p) - fileOf(king)) <= 1 && Math.abs(rankOf(p) - rankOf(king)) === 1 && a.attackers(p, side).includes(m.to) && !b.attackers(p, side).includes(m.from));
       if (shield) out.push({ k: 'shield', square: shield });
     }
   }
@@ -1725,7 +1725,7 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
     const own = pawns(a, side).some((p) => p[0] === m.to[0]);
     const was = pawns(b, side).some((p) => p[0] === m.from[0]);
     if (!own && (m.to[0] !== m.from[0] || was)) {
-      const target = pawns(a, them).find((p) => p[0] === m.to[0] && a.attackers(p as Square, side).includes(m.to as Square) && !b.attackers(p as Square, side).includes(m.from as Square)) ?? null;
+      const target = pawns(a, them).find((p) => p[0] === m.to[0] && a.attackers(p, side).includes(m.to) && !b.attackers(p, side).includes(m.from)) ?? null;
       out.push({ k: 'file', file: m.to[0], open: !pawns(a, them).some((p) => p[0] === m.to[0]), target });
     }
     const rel = (x: string): number => (side === 'w' ? rankOf(x) : 9 - rankOf(x));
@@ -1754,12 +1754,12 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
     // pawn of ours — the lever. It outranks a minor piece that could also use
     // the square ("takes c5 from your bishop" named the wrong unit).
     const leverOf = (x: Move): string | undefined => pawnHits(x.to, them2).find((h) => { const u = a.get(h); return !!u && u.color === side && u.type === 'p' && h !== m.to; });
-    const brk = before2.find((x) => x.piece === 'p' && !x.captured && newHit.includes(x.to as Square) && !!leverOf(x));
+    const brk = before2.find((x) => x.piece === 'p' && !x.captured && newHit.includes(x.to) && !!leverOf(x));
     if (brk) out.push({ k: 'denies', square: brk.to, piece: 'p', lever: leverOf(brk) });
-    const lost = brk ? undefined : before2.find((x) => (x.piece === 'n' || x.piece === 'b') && !x.captured && newHit.includes(x.to as Square))
+    const lost = brk ? undefined : before2.find((x) => (x.piece === 'n' || x.piece === 'b') && !x.captured && newHit.includes(x.to))
       // …or a push of their pawn on to a square the pawn now hits (a4 stops …b5).
       // (only a push that would kick a piece of ours: the point of stopping it).
-      ?? before2.find((x) => x.piece === 'p' && !x.captured && newHit.includes(x.to as Square)
+      ?? before2.find((x) => x.piece === 'p' && !x.captured && newHit.includes(x.to)
         && pawnHits(x.to, them2).some((h) => { const u = a.get(h); return !!u && u.color === side && u.type !== 'p' && u.type !== 'k'; }));
     if (lost) out.push({ k: 'denies', square: lost.to, piece: lost.piece });
   }
@@ -1809,8 +1809,8 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
   // A piece that hits their piece of the same kind while guarded itself:
   // it offers the trade (or chases it off).
   if ('nbrq'.includes(m.piece) && !m.captured) {
-    const same = a.board().flat().find((u) => !!u && u.color === them && u.type === m.piece && a.attackers(u.square, side).includes(m.to as Square) && !b.attackers(u.square, side).includes(m.from as Square));
-    if (same && a.attackers(m.to as Square, side).length > 0) {
+    const same = a.board().flat().find((u) => !!u && u.color === them && u.type === m.piece && a.attackers(u.square, side).includes(m.to) && !b.attackers(u.square, side).includes(m.from));
+    if (same && a.attackers(m.to, side).length > 0) {
       const k = out.findIndex((d) => d.k === 'hits' && d.square === same.square);
       if (k >= 0) out.splice(k, 1);
       out.push({ k: 'offers-trade', piece: same.type, square: same.square });
@@ -1821,8 +1821,8 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
   // pawn) attacks, a pawn of its own guards it, and its other guards alone
   // are fewer than the attackers — the backing pawn is what lets it go there.
   if (m.piece === 'p' && !m.captured && !m.promotion) {
-    const att = a.attackers(m.to as Square, them);
-    const guards = a.attackers(m.to as Square, side);
+    const att = a.attackers(m.to, them);
+    const guards = a.attackers(m.to, side);
     const pawnGuards = guards.filter((g) => a.get(g)?.type === 'p');
     if (att.length > 0 && att.every((x) => a.get(x)?.type !== 'p' && a.get(x)?.type !== 'k') && pawnGuards.length > 0 && guards.length - pawnGuards.length < att.length) {
       const top = [...att].sort((x, y) => VALUE[a.get(y)!.type] - VALUE[a.get(x)!.type])[0];
@@ -1956,7 +1956,7 @@ function targetGone(prior: { fenBefore: string; san: string }, fen: string): Pla
   if (!pc || pc.type !== 'p' || pc.color !== them) return null;
   let m: Move;
   try { m = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
-  if (!b.attackers(pawn as Square, side).includes(m.from as Square) || a.attackers(pawn as Square, side).includes(m.to as Square)) return null;
+  if (!b.attackers(pawn as Square, side).includes(m.from) || a.attackers(pawn as Square, side).includes(m.to)) return null;
   return { kind: 'target-gone', side, move: prior.san, pawn, king };
 }
 
@@ -2017,13 +2017,13 @@ function endingPlan(fen: string, side: Color, lines: readonly EngineLine[]): Pla
   const inLines = new Set<string>();
   const start = c.turn() === side ? 0 : 1;
   for (const l of sortedLines(lines, c.turn()).slice(0, 5)) playLine(fen, l.moves, 6).moves.forEach((m, i) => { if (i % 2 === start) inLines.add(m.san); });
-  const kings = legal.filter((m) => m.piece === 'k' && !m.captured && dist(m.to) < dist(m.from) && c.attackers(m.to as Square, them).length === 0);
+  const kings = legal.filter((m) => m.piece === 'k' && !m.captured && dist(m.to) < dist(m.from) && c.attackers(m.to, them).length === 0);
   const king = (kings.find((m) => inLines.has(m.san)) ?? kings.sort((x, y) => dist(x.to) - dist(y.to))[0])?.san ?? null;
   const rooks: Array<{ move: string; file: string; open: boolean }> = [];
   const used = new Set<string>();
   for (const r of c.findPiece({ type: 'r', color: side }).sort()) {
     if (!pawns(c, side).some((p) => p[0] === r[0])) continue; // already on a file with no pawn of its own
-    const cands = legal.filter((m) => m.from === r && !m.captured && m.to[0] !== r[0] && !used.has(m.to[0]) && !pawns(c, side).some((p) => p[0] === m.to[0]) && c.attackers(m.to as Square, them).length === 0)
+    const cands = legal.filter((m) => m.from === r && !m.captured && m.to[0] !== r[0] && !used.has(m.to[0]) && !pawns(c, side).some((p) => p[0] === m.to[0]) && c.attackers(m.to, them).length === 0)
       .map((m) => ({ m, open: !pawns(c, them).some((p) => p[0] === m.to[0]) }))
       .sort((x, y) => Number(y.open) - Number(x.open) || Number(inLines.has(y.m.san)) - Number(inLines.has(x.m.san)) || Math.abs(fileOf(x.m.to) - 3.5) - Math.abs(fileOf(y.m.to) - 3.5));
     const pick = cands[0];
@@ -2074,7 +2074,7 @@ function rookRoad(c: Chess, side: Color): PlanIdea | null {
     // The push is safe: no pawn of theirs takes it, and they win nothing there.
     if (pawnAttackers(b, ahead, them) > 0 || legalSeeGainFor(b.fen(), ahead, them) > 0) continue;
     const b2 = new Chess(withMover(b.fen(), side) ?? b.fen());
-    try { b2.move({ from: r as Square, to: pawn as Square }); } catch { continue; }
+    try { b2.move({ from: r, to: pawn as Square }); } catch { continue; }
     const rank = rankOf(pawn);
     // Safe for the rook: nothing of theirs hits the square, but a piece the
     // push itself hits (it has to move first).
@@ -2096,7 +2096,7 @@ function rookRoad(c: Chess, side: Color): PlanIdea | null {
           break;
         }
         if (!target) continue;
-        return { kind: 'rook-road', side, rook: r, push: `${ahead}`, via: pawn, to, target };
+        return { kind: 'rook-road', side, rook: r, push: ahead, via: pawn, to, target };
       }
     }
   }
@@ -2177,7 +2177,7 @@ function regainLater(c: Chess, fen: string, lines: readonly EngineLine[]): PlanI
       const b = load(boards[i]); const a = load(boards[i + 1]);
       if (!b || !a || a.get(p)?.type !== 'p') break;
       prep.push(m.san);
-      if (a.attackers(p, side).includes(m.to as Square) && !b.attackers(p, side).includes(m.from as Square)) return { kind: 'regain-later', side, pawn: p, capture: cap.san, hit, guarded, prep };
+      if (a.attackers(p, side).includes(m.to) && !b.attackers(p, side).includes(m.from)) return { kind: 'regain-later', side, pawn: p, capture: cap.san, hit, guarded, prep };
     }
   }
   return null;
@@ -2480,8 +2480,8 @@ function planIsNew(p: PlanIdea, prior: { fenBefore: string; san: string }, fen: 
   try { m = new Chess(prior.fenBefore).move(prior.san); } catch { return true; }
   const touched = new Set<string>([m.from, m.to]);
   for (const s of SQUARES) {
-    if (a.attackers(s, m.color).includes(m.to as Square)) touched.add(s);
-    if (b.attackers(s, m.color).includes(m.from as Square)) touched.add(s);
+    if (a.attackers(s, m.color).includes(m.to)) touched.add(s);
+    if (b.attackers(s, m.color).includes(m.from)) touched.add(s);
   }
   if (m.isKingsideCastle() || m.isQueensideCastle()) return true;
   // A line plan is new when its FIRST step answers the move: it moves the

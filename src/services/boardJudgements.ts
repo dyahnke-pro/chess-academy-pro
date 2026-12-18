@@ -162,7 +162,7 @@ export function developmentLag(fenBefore: string, san: string, after: AnalysisLi
     const king = kingOf(p.after, other(mover));
     if (king && fileOf(p.m.to) === fileOf(king) && fileOf(p.m.from) !== fileOf(king)) {
       const open = fileState(p.after, fileOf(king), mover);
-      if (open) return make(other(mover), 'costing', { square: p.m.to as Square, piece: p.m.piece, file: p.m.to[0], open });
+      if (open) return make(other(mover), 'costing', { square: p.m.to, piece: p.m.piece, file: p.m.to[0], open });
     }
   }
   // The lagging side's own king walk that gives up castling.
@@ -177,7 +177,7 @@ export function developmentLag(fenBefore: string, san: string, after: AnalysisLi
   if (p.m.piece === 'p') {
     const CENTRE = ['d4', 'd5', 'e4', 'e5'];
     const hitsCentre = (p.m.captured && CENTRE.includes(p.m.to))
-      || CENTRE.some((c) => { const x = p.after.get(c as Square); return !!x && x.type === 'p' && x.color !== mover && p.after.attackers(c as Square, mover).includes(p.m.to as Square); });
+      || CENTRE.some((c) => { const x = p.after.get(c as Square); return !!x && x.type === 'p' && x.color !== mover && p.after.attackers(c as Square, mover).includes(p.m.to); });
     const theirKing = kingOf(p.after, other(mover));
     const castled = !!theirKing && relRank(theirKing, other(mover)) === 1 && 'abcgh'.includes(theirKing[0]);
     if (hitsCentre && castled) {
@@ -265,7 +265,7 @@ export function passiveTurn(history: readonly string[], fenBefore: string, san: 
   // Every one of the last three moves stays at home: nothing went forward.
   if (moves.some((m) => m.piece !== 'p' && relRank(m.to, mover) > relRank(m.from, mover))) return null;
   const back = cells(p.after).filter((c) => c.color === mover && (c.type === 'n' || c.type === 'b') && relRank(c.square, mover) <= 2).map((c) => c.square);
-  if (back.length < 2 || !retreats.every((m) => back.includes(m.to as Square))) return null;
+  if (back.length < 2 || !retreats.every((m) => back.includes(m.to))) return null;
   return { side: mover, retreats: retreats.map((m) => m.san), back: back.sort() };
 }
 
@@ -279,13 +279,13 @@ export function soundStructure(fenBefore: string, san: string): SoundStructureRe
   if (!p || p.m.captured !== 'p') return null;
   const mover = p.m.color;
   // The pawn taken was hitting one of the capturer's pawns.
-  const hit = cells(p.before).filter((c) => c.color === mover && c.type === 'p' && p.before.attackers(c.square, other(mover)).includes(p.m.to as Square));
+  const hit = cells(p.before).filter((c) => c.color === mover && c.type === 'p' && p.before.attackers(c.square, other(mover)).includes(p.m.to));
   if (hit.length === 0) return null;
   const pawns = cells(p.after).filter((c) => c.color === mover && c.type === 'p');
   if (pawns.length < 5) return null;
   const weak = findWeakPawns(p.after.fen(), mover);
   if (weak.isolated.length + weak.doubled.length + weak.backward.length + weak.leftBehind.length > 0) return null;
-  return { side: mover, pawn: hit[0].square, captured: p.m.to as Square };
+  return { side: mover, pawn: hit[0].square, captured: p.m.to };
 }
 
 // ──────────────────────────────── ruinedStructure ─────────────────────────────
@@ -303,7 +303,7 @@ export function ruinedStructure(fenBefore: string, san: string): RuinedStructure
   const weakOf = (side: Color): { doubled: string[]; isolated: Square[]; n: number } => {
     const w = findWeakPawns(p.after.fen(), side);
     const doubled = [...new Set(w.doubled.map((s) => s[0]))].sort();
-    const isolated = [...new Set(w.isolated)].filter((s) => !doubled.includes(s[0])).sort() as Square[];
+    const isolated = [...new Set(w.isolated)].filter((s) => !doubled.includes(s[0])).sort();
     return { doubled, isolated, n: doubled.length + isolated.length };
   };
   for (const side of ['w', 'b'] as const) {
@@ -356,7 +356,7 @@ export function kingSafe(fenBefore: string, san: string, after: readonly Analysi
   // The move answers an enemy minor piece at the king's door: it attacks it.
   const door = zoneAttackers(p.before, king, other(mover));
   if (door.length !== 1 || !['n', 'b'].includes(p.before.get(door[0])?.type ?? '') || p.m.captured) return null;
-  if (!p.after.attackers(door[0], mover).includes(p.m.to as Square)) return null;
+  if (!p.after.attackers(door[0], mover).includes(p.m.to)) return null;
   // A middlegame king: their queen is still on the board.
   if (!cells(p.after).some((c) => c.color !== mover && c.type === 'q')) return null;
   const near = zoneAttackers(p.after, king, other(mover));
@@ -404,7 +404,7 @@ export function decisiveThreat(fenBefore: string, san: string, after: AnalysisLi
   // threat comes from another piece (a discovery), and if they take the
   // capturer back the threat still takes.
   const desperado = ((): DecisiveThreatRead['desperado'] => {
-    if (!p.m.captured || threat.from === p.m.to || p.before.attackers(p.m.from as Square, other(mover)).length === 0) return undefined;
+    if (!p.m.captured || threat.from === p.m.to || p.before.attackers(p.m.from, other(mover)).length === 0) return undefined;
     for (const r of p.after.moves({ verbose: true })) {
       if (r.to !== p.m.to) continue;
       const b = new Chess(p.after.fen()); b.move(r.san);
@@ -412,7 +412,7 @@ export function decisiveThreat(fenBefore: string, san: string, after: AnalysisLi
     }
     return undefined;
   })();
-  return { side: mover, san: threat.san, target: threat.to as Square, captured: threat.captured, mateIn, edgePawns: Math.floor(Math.min(passCp, 9900) / 100), ...(desperado ? { desperado } : {}) };
+  return { side: mover, san: threat.san, target: threat.to, captured: threat.captured, mateIn, edgePawns: Math.floor(Math.min(passCp, 9900) / 100), ...(desperado ? { desperado } : {}) };
 }
 
 // ──────────────────────────────── wingPressure ───────────────────────────────
@@ -435,7 +435,7 @@ export function wingPressure(fenBefore: string, san: string): WingPressureRead |
       return { attackers, targets: targets.sort() };
     };
     const now = read(p.after);
-    if (now.attackers.size < 3 || now.targets.length < 2 || !now.attackers.has(p.m.to as Square)) continue;
+    if (now.attackers.size < 3 || now.targets.length < 2 || !now.attackers.has(p.m.to)) continue;
     const was = read(p.before);
     if (was.attackers.size >= now.attackers.size) continue;
     return { side: mover, wing, attackers: [...now.attackers].sort(), targets: now.targets };
@@ -470,10 +470,10 @@ export function kingLeftCentre(fenBefore: string, san: string, after: AnalysisLi
   if (!p || p.m.piece !== 'k' || p.m.flags.includes('k') || p.m.flags.includes('q')) return null;
   const mover = p.m.color;
   if (!canCastle(p.before, mover) || canCastle(p.after, mover)) return null;
-  if (!inMiddle(p.m.to as Square, mover)) return null;
+  if (!inMiddle(p.m.to, mover)) return null;
   if (!(['w', 'b'] as const).every((side) => cells(p.after).some((c) => c.type === 'q' && c.color === side))) return null;
   const edge = scoreFor(after, mover);
-  return { side: mover, king: p.m.to as Square, ahead: edge !== null && edge >= 0 };
+  return { side: mover, king: p.m.to, ahead: edge !== null && edge >= 0 };
 }
 
 // ─────────────────────────────── kingUnderFire ───────────────────────────────
@@ -550,7 +550,7 @@ export function castlesToo(fenBefore: string, san: string): CastlesTooRead | nul
   const theirs = kingOf(p.after, other(mover));
   if (!theirs || relRank(theirs, other(mover)) !== 1 || canCastle(p.after, other(mover))) return null;
   if (short ? fileOf(theirs) < 6 : fileOf(theirs) > 2) return null;
-  return { side: mover, wing: short ? 'kingside' : 'queenside', king: p.m.to as Square, theirKing: theirs };
+  return { side: mover, wing: short ? 'kingside' : 'queenside', king: p.m.to, theirKing: theirs };
 }
 
 // ───────────────────────────── tensionOpensFile ──────────────────────────────
@@ -578,7 +578,7 @@ export function tensionOpensFile(fenBefore: string, san: string): TensionOpensFi
     t.move(back.san);
     const f = fileOf(m.from);
     if (pawnsOnFile(p.after, f) < 2 || pawnsOnFile(t, f) > 0) continue;
-    return { side, capture: m.san, recapture: back.san, square: m.to as Square, file: m.from[0] };
+    return { side, capture: m.san, recapture: back.san, square: m.to, file: m.from[0] };
   }
   return null;
 }
@@ -596,7 +596,7 @@ export function fianchettoBlunted(fenBefore: string, san: string): FianchettoBlu
   const mover = p.m.color;
   const home = mover === 'w' ? 2 : 7;
   if (rankOf(p.m.from) !== home || (p.m.from[0] !== 'b' && p.m.from[0] !== 'g')) return null;
-  const square = p.m.from as Square;
+  const square = p.m.from;
   const bishop = sq(p.m.from[0] === 'b' ? 2 : 5, mover === 'w' ? 1 : 8) as Square;
   const b = p.after.get(bishop);
   if (!b || b.type !== 'b' || b.color !== mover || p.after.get(square)) return null;
@@ -631,7 +631,7 @@ export function fianchettoNoVeto(fenBefore: string, san: string, line: AnalysisL
   if (!p || p.m.piece !== 'p' || p.m.captured || !'de'.includes(p.m.to[0])) return null;
   const mover = p.m.color;
   const them = other(mover);
-  const to = p.m.to as Square;
+  const to = p.m.to;
   const cp = scoreFor(line, mover);
   if (cp === null || cp < -50 || cp >= 5000) return null;
   if (legalSeeGainFor(p.after.fen(), to, them) > 0) return null;
@@ -737,7 +737,7 @@ export function queenLineShut(fenBefore: string, san: string): QueenLineShutRead
       if (p.m.captured && p.m.to === target.square) continue;
       // Loose: nothing of its own side guards it, so the queen's reach matters.
       if (p.after.attackers(target.square, target.color).length > 0) continue;
-      out.push({ side, queen: q.square, blocker: blocker.square, blockerPiece: blocker.type as 'n' | 'b', target: target.square, targetPiece: target.type,
+      out.push({ side, queen: q.square, blocker: blocker.square, blockerPiece: blocker.type, target: target.square, targetPiece: target.type,
         ownTarget: target.color === side, line: df === 0 ? 'file' : dr === 0 ? 'rank' : 'diagonal' });
     }
   }
@@ -767,7 +767,7 @@ export function guardPulled(fenBefore: string, san: string): GuardPulledRead | n
   for (const c of cells(p.before)) {
     if (c.color !== side || c.type !== 'p') continue;
     if (Math.max(Math.abs(fileOf(c.square) - fileOf(king)), Math.abs(rankOf(c.square) - rankOf(king))) !== 1) continue;
-    if (!p.before.attackers(c.square, side).includes(p.m.from as Square)) continue;
+    if (!p.before.attackers(c.square, side).includes(p.m.from)) continue;
     const guards = p.after.attackers(c.square, side);
     if (guards.length !== 1 || guards[0] !== king) continue;
     // An enemy rook, bishop or queen lined up on it through exactly one piece.
@@ -784,7 +784,7 @@ export function guardPulled(fenBefore: string, san: string): GuardPulledRead | n
       if (far.color !== them || !(far.type === 'q' || (diag ? far.type === 'b' : far.type === 'r'))) continue;
       // Through one of the mover's own pieces, which may yet step aside.
       if (mid.type === 'k' || mid.type === 'p' || mid.color !== side) continue;
-      return { side, piece: p.m.piece, from: p.m.from as Square, unit: c.square, unitPiece: c.type, king,
+      return { side, piece: p.m.piece, from: p.m.from, unit: c.square, unitPiece: c.type, king,
         aim: { square: far.square, piece: far.type, through: mid.square, throughPiece: mid.type, throughOwn: mid.color === side } };
     }
   }
@@ -826,10 +826,10 @@ export function checkTrip(history: readonly string[], fenBefore: string, san: st
     const c = moves.slice(k + 2).find((m) => m.color === a.color);
     if (!c || c.from !== a.to || c.captured || relRank(c.to, a.color) >= relRank(a.to, a.color)) continue;
     // Both still stand where the trip left them.
-    const blockNow = p.after.get(b.to as Square); const backNow = p.after.get(c.to as Square);
+    const blockNow = p.after.get(b.to); const backNow = p.after.get(c.to);
     if (!blockNow || blockNow.color !== b.color || blockNow.type !== b.piece) continue;
     if (!backNow || backNow.color !== a.color || backNow.type !== a.piece) continue;
-    return { side: a.color, piece: a.piece, from: a.from as Square, check: a.to as Square, back: c.to as Square, blocker: b.to as Square, blockerPiece: b.piece };
+    return { side: a.color, piece: a.piece, from: a.from, check: a.to, back: c.to, blocker: b.to, blockerPiece: b.piece };
   }
   return null;
 }
@@ -852,7 +852,7 @@ export function centreGivenUp(fenBefore: string, san: string, best: AnalysisLine
   const side = p.m.color;
   const centre = (c: Color): Square[] => cells(after).filter((x) => x.color === c && x.type === 'p' && 'de'.includes(x.square[0])).map((x) => x.square).sort();
   if (centre(side).length > 0) return null;
-  return { side, capture: p.m.san, recapture: r.san, pawn: p.m.from as Square, theyKeep: centre(other(side)) };
+  return { side, capture: p.m.san, recapture: r.san, pawn: p.m.from, theyKeep: centre(other(side)) };
 }
 
 /** A named gambit of the other side that the move steps around (358seoKegqA

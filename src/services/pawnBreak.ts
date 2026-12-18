@@ -338,7 +338,7 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
     // and the lever on the head is still there after they take back (his
     // "pieces are poor at keeping a pawn chain together").
     if (mv.captured === 'p' && mv.to === struck) {
-      const guards = before.attackers(struck as Square, them).map((g) => ({ g, p: before.get(g) }));
+      const guards = before.attackers(struck, them).map((g) => ({ g, p: before.get(g) }));
       if (guards.length === 0 || guards.some((x) => x.p?.type === 'p' || x.p?.type === 'k')) return '';
       for (const held of pawnHits(struck, them)) {
         const h = before.get(held);

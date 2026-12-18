@@ -129,7 +129,7 @@ const clause = (f: ThoughtFact): string => {
   let ownCalm = 0;
   let lastPlanQ = -99;
   const saidOnce = new Set<string>();
-  let named = false;
+  const named = false;
   /** Every computer's facts on the move played, with both reads — the tries,
    *  the verdict, the plan, the name — as the app's own walk reads them. */
   const fullFacts = (p: ReturnType<typeof replayPlies>[number]): ThoughtFact[] => moveThoughtFacts({
@@ -426,7 +426,7 @@ const clause = (f: ThoughtFact): string => {
     if (moveOrder) {
       const bf = oneEach(short(diff.a))[0];
       const bc = bf ? (bf.alsoText ?? bf.text).trim().replace(MOVE_LED, '').replace(/\.$/, '') : '';
-      say = `${p.ply}. ${p.san}? Right idea, wrong order. First ${best.san}${bc && MOVE_LED.test((bf!.alsoText ?? bf!.text).trim()) ? ` — it ${bc} — and` : ', and'} ${p.san} comes next.`
+      say = `${p.ply}. ${p.san}? Right idea, wrong order. First ${best.san}${bc && MOVE_LED.test((bf.alsoText ?? bf.text).trim()) ? ` — it ${bc} — and` : ', and'} ${p.san} comes next.`
         + (bestWins ? ` ${bestWins}` : '') + (lineWhy ? ` ${/x/.test(p.san) ? 'Taking' : 'Playing it'} at once: ${lineWhy}` : '');
     } else if (missed) {
       say = `${p.ply}. ${p.san}? ${best.san} was the move. ${otherSays}`

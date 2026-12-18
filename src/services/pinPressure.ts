@@ -229,11 +229,11 @@ export function findPinLines(fen: string): PinLine[] {
           if (!asEnemy) throw new Error('no board');
           const e = new Chess(asEnemy);
           for (const m of e.moves({ verbose: true })) {
-            if (!pin.includes(m.to as Square) || !sliders.some((y) => y!.square === m.from)) continue;
+            if (!pin.includes(m.to) || !sliders.some((y) => y!.square === m.from)) continue;
             const h = new Chess(asEnemy);
             h.move(m.san);
-            if (frontRuns && (LINE_VALUE[m.piece] >= LINE_VALUE[x.type] || h.attackers(m.to as Square, enemy).length === 0)) continue;
-            if (pinBites(h, m.to as Square, x.square, back)) { bites = true; break; }
+            if (frontRuns && (LINE_VALUE[m.piece] >= LINE_VALUE[x.type] || h.attackers(m.to, enemy).length === 0)) continue;
+            if (pinBites(h, m.to, x.square, back)) { bites = true; break; }
           }
         } catch { bites = false; }
         if (!bites) continue;

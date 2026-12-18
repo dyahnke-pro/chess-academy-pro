@@ -29,7 +29,7 @@ export function queenFirstStep(fenBefore: string, san: string): QueenFirstStep |
   if (m.from !== home || m.to[1] === back) return null;
   const them: Color = m.color === 'w' ? 'b' : 'w';
   // a safe square: no enemy unit hits it after the move
-  if (c.isAttacked(m.to as Square, them)) return null;
+  if (c.isAttacked(m.to, them)) return null;
   // the rook that can now reach the home square along the back rank
   let rook: string | null = null;
   for (const dir of [-1, 1]) {

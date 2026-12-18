@@ -3311,7 +3311,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
         const lead = i === 0 ? '' : i === p.steps.length - 1 ? 'then ' : '';
         return `${lead}${st.after ? `after ${st.after}, ` : ''}${st.move}${what.length ? ` ${andList(what)}` : ''}`;
       });
-      const head = p.improve ? `${mine ? 'Improve your pieces' : 'They improve their pieces'}, one by one` : `${openSentence(mine ? (p.best ? 'your plan in the best line' : 'a good plan for you') : (p.best ? 'their plan in the best line' : 'a good plan for them'))}`;
+      const head = p.improve ? `${mine ? 'Improve your pieces' : 'They improve their pieces'}, one by one` : openSentence(mine ? (p.best ? 'your plan in the best line' : 'a good plan for you') : (p.best ? 'their plan in the best line' : 'a good plan for them'));
       return `${head}: ${parts.join(', ')}.`;
     }
     case 'cannot-stop':
@@ -3961,7 +3961,7 @@ export function renderPawnClamp(d: { mine: boolean; pawn: string; taken: Array<{
 export function renderOutpostWatch(d: { mine: boolean; knight: string; square: string; pawn: string; watcher: { square: string; piece: string } | null; alsoWatch: Array<{ square: string; piece: string }> }, key: string): string {
   const own = d.mine ? 'your' : 'their';
   const foe = d.mine ? 'their' : 'your';
-  const pn = (x: { square: string; piece: string }): string => `${PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${x.square}`;
+  const pn = (x: { square: string; piece: string }): string => `${PIECE_NAMES[x.piece] ?? 'piece'} on ${x.square}`;
   const watchers = d.watcher ? [d.watcher, ...d.alsoWatch] : [];
   const tail = d.watcher
     ? ` ${foe === 'your' ? 'Your' : 'Their'} ${andList(watchers.map(pn))} ${watchers.length === 1 ? 'keeps' : 'keep'} watch on ${d.square}, but a trade there brings ${own} pawn from ${d.pawn} to ${d.square} instead.`
@@ -4033,7 +4033,7 @@ export function renderFileTarget(d: { mine: boolean; pawn: string; heavy: string
 export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean, key: string): string {
   const own = mine ? 'your' : 'their';
   const other = mine ? 'their' : 'your';
-  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const P = (t: string): string => PIECE_NAMES[t] ?? 'piece';
   const Sub = openSentence(subject);
   switch (x.kind) {
     case 'room': {
@@ -4301,7 +4301,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     case 'stuck': return `${lead}, ${tryUnit(c.unit, student)} is stuck there: it has ${c.safe === 0 ? 'no safe square' : 'only one safe square'} to go to.`;
     case 'best-alone': return `Nothing else comes close to ${t.name}: ${c.next}, the next best, is ${habitCpWords(c.gapCp)} worse for ${t.mover === student ? 'you' : 'them'}.`;
     case 'double-hit': {
-      const targets = c.targets.map((u) => `${u.square}`).join(' and ');
+      const targets = c.targets.map((u) => u.square).join(' and ');
       const owner = c.targets[0].color === student ? 'your' : 'their';
       const first = t.path.length > 1 ? `If ${t.path.slice(0, -1).join(' ')}, ${c.by} hits ${owner} units on ${targets} at once` : `${c.by} would hit ${owner} units on ${targets} at once`;
       // THE FORK TRICK, named as the pattern to look for next time.
@@ -4419,7 +4419,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     }
     case 'reply-pins': return `If ${t.name}, ${c.reply} pins ${tryUnit(c.pinned, student)} to ${tryUnit(c.behind, student).replace(/ on [a-h][1-8]$/, '')}.`;
     case 'reply-regains': {
-      const what = `${TRY_PIECE[c.taken.piece] === 'pawn' ? 'a pawn' : `the ${TRY_PIECE[c.taken.piece]} on ${c.taken.square}`}`;
+      const what = TRY_PIECE[c.taken.piece] === 'pawn' ? 'a pawn' : `the ${TRY_PIECE[c.taken.piece]} on ${c.taken.square}`;
       const why = c.pinned ? `: ${tryUnit(c.pinned, student)}, the guard of ${c.taken.square}, is pinned to ${c.pinned.color === student ? 'your' : 'their'} king and cannot take back` : `, and nothing can punish it on ${c.taken.square}`;
       return `If ${t.name}, ${c.reply} takes ${what} straight back${why}. So ${t.name} wins nothing.`;
     }
@@ -4710,7 +4710,7 @@ export function renderCPawnShut(x: import('./cPawnShut').CPawnShut, mine: boolea
  *  for Black ("…Qc7", "…a6"); `moveSubject` how the move opens the sentence
  *  ("…Qc7", "Your move", "Their Nc3"). `mine`: the mover is the student. */
 export function renderKickWaits(x: import('./kickWaits').KickWaits, moveSubject: string, kickName: string, mine: boolean): string {
-  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const P = (t: string): string => PIECE_NAMES[t] ?? 'piece';
   const other = mine ? 'their' : 'your';
   return `${openSentence(moveSubject)} comes first and ${kickName} can wait: ${other} ${P(x.target.piece)} on ${x.target.square} is still there to hit after the reply, and the engine rates both orders about the same.`;
 }
@@ -4718,7 +4718,7 @@ export function renderKickWaits(x: import('./kickWaits').KickWaits, moveSubject:
 /** THE WAY ROUND A FORK (`forkDetour`): `name` / `directName` / `pushName`
  *  are the moves as said (dotted for Black). `mine`: the mover is the student. */
 export function renderForkDetour(x: import('./forkDetour').ForkDetour, name: string, directName: string, pushName: string, mine: boolean): string {
-  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const P = (t: string): string => PIECE_NAMES[t] ?? 'piece';
   const own = mine ? 'your' : 'their';
   const end = x.route[x.route.length - 1];
   const via = x.route.slice(1, -1);
@@ -4729,7 +4729,7 @@ export function renderForkDetour(x: import('./forkDetour').ForkDetour, name: str
 /** ACT AT ONCE (`actNow`): the one active move. `name` the move as said
  *  (dotted for Black); `mine`: the side to move is the student. */
 export function renderOnlyActive(x: import('./actNow').ActiveTry, name: string, mine: boolean): string {
-  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const P = (t: string): string => PIECE_NAMES[t] ?? 'piece';
   const other = mine ? 'their' : 'your';
   const gap = x.gapCp >= 200 ? 'two pawns' : x.gapCp >= 100 ? 'a pawn' : 'half a pawn';
   const hits = andList(x.hits.map((h) => `${other} ${P(h.piece)} on ${h.square}`));
@@ -4739,7 +4739,7 @@ export function renderOnlyActive(x: import('./actNow').ActiveTry, name: string, 
 /** ACT AT ONCE (`actNow`): the move that took the active try's backing away.
  *  `name` / `tryName` / `captureName` as said; `mine`: the mover is the student. */
 export function renderBackingGone(x: import('./actNow').BackingGone, name: string, tryName: string, captureName: string, mine: boolean): string {
-  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const P = (t: string): string => PIECE_NAMES[t] ?? 'piece';
   const own = mine ? 'your' : 'their';
   return `${openSentence(name)} takes ${own} ${P(x.unit.piece)} off ${x.unit.from}, and ${tryName} needed it there to take back after ${captureName}, so now ${tryName} would just drop the ${P(x.active.piece)}.`;
 }
@@ -4753,7 +4753,7 @@ export function renderFileKeptOpen(x: import('./fileKeptOpen').FileKeptOpen, nam
 
 /** THE ROUTE TO PILE ON (`routePileOn`): `name` as said; `mine`: the mover is the student. */
 export function renderRoutePileOn(x: import('./routePileOn').RoutePileOn, name: string, mine: boolean): string {
-  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const P = (t: string): string => PIECE_NAMES[t] ?? 'piece';
   const own = mine ? 'your' : 'their';
   const other = mine ? 'their' : 'your';
   const partner = x.partner.sameNow ? `${own} ${P(x.partner.piece)} on ${x.partner.square}` : `${own} ${P(x.partner.piece)}`;
@@ -5130,7 +5130,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const past = m.stops.filter((x) => !x.now).map((x) => `${x.san} took ${x.stops} away`);
       const now = m.stops.find((x) => x.now);
       const next = m.guard
-        ? ` Next, your pawn on ${m.guard.pawn} wants a pawn guard: ${m.guard.blocker ? `once your ${PIECE_NAMES[m.guard.blocker.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${m.guard.blocker.square} moves, ` : ''}${m.guard.move} secures it.`
+        ? ` Next, your pawn on ${m.guard.pawn} wants a pawn guard: ${m.guard.blocker ? `once your ${PIECE_NAMES[m.guard.blocker.piece] ?? 'piece'} on ${m.guard.blocker.square} moves, ` : ''}${m.guard.move} secures it.`
         : '';
       return `With development done, look back at the opening: ${andList(past)}${now ? `, and ${san} takes ${now.stops} away now` : ''}. Quiet moves that take their ideas away are a plan too.${next}`;
     }
@@ -5281,7 +5281,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'king-xray-flight': {
       const whose = m.mine ? 'your' : 'their';
       const theirs = m.mine ? 'their' : 'your';
-      const pc = (u: { piece: string }): string => PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES];
+      const pc = (u: { piece: string }): string => PIECE_NAMES[u.piece];
       return rotateStem([
         `${whose.charAt(0).toUpperCase() + whose.slice(1)} king on ${m.king} already stands on a line with ${theirs} ${pc(m.again!)} on ${m.again!.square}, and ${m.flight} is no way out of it: there it would sit on the line of ${theirs} ${pc(m.slider)} on ${m.slider.square}, with pieces in between that can step aside.`,
         `If ${whose} king steps from ${m.king} to ${m.flight}, it is x-rayed again — this time by ${theirs} ${pc(m.slider)} on ${m.slider.square}. A king on a line with a queen, rook or bishop is one moved piece away from a discovered check.`,
@@ -5502,7 +5502,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       ], stemKeyOf(key));
     }
     case 'there-and-back': {
-      const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+      const piece = PIECE_NAMES[m.piece] ?? 'piece';
       const mover = m.moverMine ? 'Your' : 'Their';
       const free = `${m.moverMine ? 'they' : 'you'} got ${m.free}`;
       return rotateStem([
@@ -6835,7 +6835,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
     }
     case 'recapture-structure': {
       const dmg = l.damage === 'doubled' ? 'doubled pawns' : 'isolated pawns';
-      const pc = `${PIECE_WORD[l.piece.piece]}`;
+      const pc = PIECE_WORD[l.piece.piece];
       if (l.done) return rotateStem([
         `Taking back on ${l.square} with the ${pc} keeps the pawn structure intact: the pawn from ${l.pawn} would have left ${poss(l.owner)} ${dmg}.`,
         `The ${pc} takes back on ${l.square} and keeps the pawn structure intact, where the pawn from ${l.pawn} would have left ${dmg}.`,
@@ -7865,15 +7865,15 @@ export function renderPreparedOrder(x: import('./preparedOrder').PreparedOrder, 
   if (x.kind === 'guard-made') {
     const other = own === 'your' ? 'their' : 'your';
     const odot = (san: string): string => (x.mover === 'b' ? san : `…${san}`);
-    const them = PIECE_NAMES[x.theirPiece as keyof typeof PIECE_NAMES] ?? 'piece';
-    const guard = x.prevPiece === 'k' ? 'king' : PIECE_NAMES[x.prevPiece as keyof typeof PIECE_NAMES] ?? 'piece';
-    const unit = PIECE_NAMES[x.guardedPiece as keyof typeof PIECE_NAMES] ?? 'piece';
+    const them = PIECE_NAMES[x.theirPiece] ?? 'piece';
+    const guard = x.prevPiece === 'k' ? 'king' : PIECE_NAMES[x.prevPiece] ?? 'piece';
+    const unit = PIECE_NAMES[x.guardedPiece] ?? 'piece';
     if (x.ahead) {
       return `${dot(x.prevSan)} gets ${dot(x.pawn)} ready to meet ${odot(x.theirSan)}: ${dot(x.pawn)} would keep ${other} ${them} out of ${x.keptOut}, because from ${x.prevTo} ${own} ${guard} now guards ${own} ${unit} on ${x.guarded}. With the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would win that ${unit}.`;
     }
     return `${own === 'your' ? 'Your' : 'Their'} pawn on ${x.pawn} answers ${odot(x.theirSan)}: it keeps ${other} ${them} out of ${x.keptOut}. ${dot(x.prevSan)} readied it: from ${x.prevTo} ${own} ${guard} guards ${own} ${unit} on ${x.guarded}, and with the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would have won it.`;
   }
-  const pc = PIECE_NAMES[x.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+  const pc = PIECE_NAMES[x.piece] ?? 'piece';
   return `${dot(x.pawnSan)} earlier made room for this: ${own} ${pc} drops back to ${x.to}, the square the pawn left.`;
 }
 
@@ -7947,7 +7947,7 @@ export function renderRookBlocksPasser(x: import('./rookBlocksPasser').RookBlock
 export function renderShieldAim(x: import('./shieldAim').ShieldAim, student: 'w' | 'b'): string {
   const own = x.attacker === student ? 'your' : 'their';
   const other = x.attacker === student ? 'their' : 'your';
-  const n = (p: string): string => PIECE_NAMES[p as keyof typeof PIECE_NAMES] ?? 'piece';
+  const n = (p: string): string => PIECE_NAMES[p] ?? 'piece';
   return `${own === 'your' ? 'Your' : 'Their'} ${n(x.direct.piece)} on ${x.direct.square} and ${n(x.behind.piece)} on ${x.behind.square} are both aimed at the pawn on ${x.pawn} in front of ${other} king: the ${n(x.behind.piece)} through ${own} piece on ${x.behind.through}, so once that piece moves the pawn is hit twice.`;
 }
 
@@ -8055,7 +8055,7 @@ export function renderKickFork(v: { mine: boolean; moveSan: string; target: stri
 
 /** A HABIT CUE (`habitCues`): the habit in fixed words, with the board check that makes it true here. */
 export function renderHabitCue(c: import('./habitCues').HabitCue): string {
-  const P = (p: string): string => PIECE_NAMES[p as keyof typeof PIECE_NAMES] ?? 'piece';
+  const P = (p: string): string => PIECE_NAMES[p] ?? 'piece';
   const cpW = (cp: number): string => (cp < 150 ? 'about a pawn' : cp < 250 ? 'about two pawns' : 'far more');
   switch (c.kind) {
     case 'leaves-open': {
@@ -8128,7 +8128,7 @@ const countSaid = (n: number): string => n.toLocaleString('en-US');
 export function renderRarePiece(v: { mine: boolean; piece: string; square: string; title: string; games: number; count: number; usual: { piece: string; count: number } | null; cover: { square: string; count: number } | null }): string {
   const own = v.mine ? 'your' : 'their';
   const other = v.mine ? 'their' : 'your';
-  const P = (p: string): string => PIECE_NAMES[p as keyof typeof PIECE_NAMES] ?? 'piece';
+  const P = (p: string): string => PIECE_NAMES[p] ?? 'piece';
   const ownCap = own[0].toUpperCase() + own.slice(1);
   if (v.usual) {
     return `${ownCap} ${P(v.piece)} on ${v.square} stands where a ${P(v.usual.piece)} usually stands in ${v.title}: a ${P(v.usual.piece)} is on ${v.square} in ${countSaid(v.usual.count)} of ${countSaid(v.games)} master games with it, a ${P(v.piece)} in only ${countSaid(v.count)}.`;
@@ -8165,7 +8165,7 @@ export function renderOpenSicilianTrade(v: { moveSaid: string; mainSaid: string;
  *  line's first move as said ("The engine's …Ne5", or the move played). */
 export function renderLineTradeOff(v: { mine: boolean; subject: string; arrivesSaid: string; piece: string; square: string; pawns: readonly string[]; attackers: number }): string {
   const own = v.mine ? 'your' : 'their';
-  const P = PIECE_NAMES[v.piece as keyof typeof PIECE_NAMES] ?? 'piece';
+  const P = PIECE_NAMES[v.piece] ?? 'piece';
   const n = v.attackers === 2 ? 'two' : v.attackers === 3 ? 'three' : String(v.attackers);
   const each = v.pawns.length > 1 ? `each of ${own} pawns on ${andList([...v.pawns])}` : `${own} pawn on ${v.pawns[0]}`;
   return `${v.subject} answers ${v.arrivesSaid} by trading the ${P} off at once: on ${v.square} it is one of ${n} pieces hitting ${each}.`;

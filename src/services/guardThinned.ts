@@ -46,7 +46,7 @@ export function guardThinned(fenBefore: string, san: string): GuardThinned | nul
   for (const row of after.board()) for (const p of row) {
     if (!p || p.color !== m.color || p.type === 'k' || p.square === m.to) continue;
     const was = before.attackers(p.square, m.color);
-    if (!was.includes(m.from as Square) || was.length < 2) continue;
+    if (!was.includes(m.from) || was.length < 2) continue;
     const now = after.attackers(p.square, m.color);
     if (now.length > 1) continue;
     const atk = after.attackers(p.square, them);

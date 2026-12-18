@@ -443,8 +443,8 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
         const nx = w.moves[i + 1];
         const nb = w.boards[i + 2];
         const pile = nx && nb && nx.color === other(seat) && !nx.captured && nx.to !== pin.pinned.square
-          && nb.attackers(pin.pinned.square, other(seat)).includes(nx.to as Square)
-          && !after.attackers(pin.pinned.square, other(seat)).includes(nx.from as Square);
+          && nb.attackers(pin.pinned.square, other(seat)).includes(nx.to)
+          && !after.attackers(pin.pinned.square, other(seat)).includes(nx.from);
         out.push({ seat: other(seat), at: i, check: false, mateIn: null, blocks: [], motif: 'self-pin', sans: sansOf(w, pile ? i + 1 : i), path: pathOf(w, pile ? i + 1 : i),
           striker: pin.pinner, targets: [pin.pinned], behind: pin.behind, uncovered: null, wins: null, ...(pile ? { pileOn: nx.san } : {}) });
       }
@@ -463,7 +463,7 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
         if (chk && chk.color === seat && /\+/.test(chk.san) && pro) {
           const upto = w.moves.indexOf(pro);
           out.push({ ...base, motif: 'decoy', sans: sansOf(w, upto), path: pathOf(w, upto), striker: { piece: m.piece, square: m.to, color: seat },
-            targets: [{ piece: 'k', square: k.to as Square, color: other(seat) }], behind: null, uncovered: null, wins: null,
+            targets: [{ piece: 'k', square: k.to, color: other(seat) }], behind: null, uncovered: null, wins: null,
             decoy: { take: said(k), check: said(chk), promotes: said(pro) } });
         }
         break;
@@ -525,7 +525,7 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
         }
       }
       if (trapped) {
-        const caught = w.moves.slice(i + 1, i + 1 + GAIN_WINDOW).find((x) => x.color === seat && x.captured === trapped!.piece);
+        const caught = w.moves.slice(i + 1, i + 1 + GAIN_WINDOW).find((x) => x.color === seat && x.captured === trapped.piece);
         out.push({ ...base, motif: 'trapped', sans: sansOf(w, Math.min(w.moves.length - 1, i + 2)), path: pathOf(w, Math.min(w.moves.length - 1, i + 2)), striker: { piece: m.piece, square: m.to, color: seat },
           targets: [trapped], behind: null, uncovered: null, wins: caught ? { piece: trapped.piece, square: caught.to, color: trapped.color } : null, safe: [] });
         continue;
@@ -762,7 +762,7 @@ export function guardsInTime(fenBefore: string, san: string, d: DropRead): strin
     if ((g.piece !== 'b' && g.piece !== 'n') || g.captured || g.from === d.lost.square) continue;
     const a = new Chess(t.fen());
     a.move(g);
-    if (!a.attackers(d.lost.square as Square, them).length) continue;
+    if (!a.attackers(d.lost.square, them).length) continue;
     const back = withTurn(a, d.mover);
     if (!back) continue;
     let lever: Move;
@@ -1118,7 +1118,7 @@ export function dropsShifted(fenBefore: string, san: string): DropShift | null {
   const was = new Set(before.map(sig));
   const now = new Set(after.map(sig));
   const made = after.filter((d) => !was.has(sig(d)) && d.lost.square !== m.to)
-    .map((d) => ({ ...d, wasLoose: !guarded(new Chess(fenBefore), d.lost.square as Square, them), escapes: targetPushesAway(b.fen(), d) }));
+    .map((d) => ({ ...d, wasLoose: !guarded(new Chess(fenBefore), d.lost.square, them), escapes: targetPushesAway(b.fen(), d) }));
   const closed = before.filter((d) => !now.has(sig(d)) && b.get(d.lost.square)?.type === d.lost.piece && b.get(d.lost.square)?.color === m.color)
     .map((d) => {
       const g = b.attackers(d.lost.square, m.color).find((sq) => !new Chess(fenBefore).attackers(d.lost.square, m.color).includes(sq));
@@ -1176,15 +1176,15 @@ function shotOf(b: Chess, y: Move): { kind: ShotKind; targets: StrikeUnit[]; beh
   after.move(y);
   const me = y.color;
   if ('brq'.includes(y.piece)) {
-    const pin = pinsBy(after, y.to as Square)[0];
-    if (pin && !lostWhereItStands(after, y.to as Square)) return { kind: 'pin', targets: [pin.pinned], behind: pin.behind };
+    const pin = pinsBy(after, y.to)[0];
+    if (pin && !lostWhereItStands(after, y.to)) return { kind: 'pin', targets: [pin.pinned], behind: pin.behind };
   }
   if (y.captured && y.captured !== 'k') {
-    const u: StrikeUnit = { piece: y.captured, square: y.to as Square, color: other(me) };
-    if (!guarded(after, y.to as Square, other(me)) || STRIKE_VALUE[y.captured] > STRIKE_VALUE[y.piece]) return { kind: 'takes', targets: [u], behind: null };
+    const u: StrikeUnit = { piece: y.captured, square: y.to, color: other(me) };
+    if (!guarded(after, y.to, other(me)) || STRIKE_VALUE[y.captured] > STRIKE_VALUE[y.piece]) return { kind: 'takes', targets: [u], behind: null };
   }
-  if (!lostWhereItStands(after, y.to as Square)) {
-    const hit = attackedBy(after, y.to as Square).map((sq) => unitAt(after, sq) as StrikeUnit)
+  if (!lostWhereItStands(after, y.to)) {
+    const hit = attackedBy(after, y.to).map((sq) => unitAt(after, sq) as StrikeUnit)
       .filter((u) => u.color !== me && (u.piece === 'k' || STRIKE_VALUE[u.piece] > STRIKE_VALUE[y.piece] || (u.piece !== 'p' && !guarded(after, u.square, u.color))));
     if (hit.length >= 2 && hit.some((u) => u.piece !== 'k')) return { kind: 'fork', targets: hit, behind: null };
   }
@@ -1238,9 +1238,9 @@ export function shotsStopped(fenBefore: string, san: string, passLines: readonly
       const again = shotOf(b, y2);
       if (again && again.kind === shot.kind) continue;
       const a = new Chess(b.fen()); a.move(y2);
-      if (lostWhereItStands(a, y2.to as Square)) {
+      if (lostWhereItStands(a, y2.to)) {
         how = 'covered';
-        const hitters = a.attackers(y2.to as Square, m.color).map((sq) => unitAt(a, sq) as StrikeUnit);
+        const hitters = a.attackers(y2.to, m.color).map((sq) => unitAt(a, sq) as StrikeUnit);
         by = hitters.find((h) => h.square === m.to) ?? hitters.sort((p, q) => STRIKE_VALUE[p.piece] - STRIKE_VALUE[q.piece])[0] ?? null;
       } else continue;
     }

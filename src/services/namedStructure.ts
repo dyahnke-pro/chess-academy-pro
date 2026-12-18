@@ -260,7 +260,7 @@ export function namedStructureLine(s: NamedStructure, student: Color, standing =
     return `${mine ? 'Your plan would be' : 'Theirs would be'} to ${s.plan[side]}, but ${dot}${h.square} is held for now: ${guards} and no pawn of ${mine ? 'yours' : 'theirs'} can back the push${o ? `. So ${mine ? 'your' : 'their'} break is on the other wing: ${dot}${o.square}, against ${mine ? 'their' : 'your'} pawn on ${o.hits}` : ''}`;
   };
   const heldSide: Color | null = s.freer ? (s.freer === 'w' ? 'b' : 'w') : null;
-  const heldName = heldSide && s.held?.[heldSide] ? `${heldSide === 'b' ? '…' : ''}${s.held[heldSide]!.square}` : '';
+  const heldName = heldSide && s.held?.[heldSide] ? `${heldSide === 'b' ? '…' : ''}${s.held[heldSide].square}` : '';
   const easier = s.freer ? `. ${s.freer === student ? `Your break can still be played and their ${heldName} cannot, so yours` : `Their break can still be played and your ${heldName} cannot, so theirs`} is the easier plan for now: what counts is whose plan can be carried out, not who has more space` : '';
   return `${standing ? 'This is' : 'That makes it'} ${s.title}. ${part(student)}. ${part(them)}${easier}`;
 }

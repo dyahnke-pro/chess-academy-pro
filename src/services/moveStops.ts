@@ -130,7 +130,7 @@ function checkThenTakes(fen: string, from: string, to: string, me: Color): { the
       const x = d.moves({ verbose: true }).find((y) => y.to === to && !!y.captured && (() => {
         const e = new Chess(d.fen());
         e.move(y.san);
-        return legalSeeGainFor(e.fen(), to as Square, them) <= 0;
+        return legalSeeGainFor(e.fen(), to, them) <= 0;
       })());
       if (!x) { every = false; break; }
       if (take === null) take = x.san.replace(/[+#]/g, '');
@@ -231,15 +231,15 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
         if (!['n', 'b', 'q'].includes(x.piece) || x.captured || x.san.includes('+')) continue;
         if (out.some((o) => o.san === dot(x.san))) continue;
         const land = new Chess(fb); land.move({ from: x.from, to: x.to });
-        if (legalSeeGainFor(land.fen(), x.to as Square, me) > 0) continue;
-        const hit = mustDefendPieces(land.fen(), me).find((h) => !hangBefore.has(h.square) && land.attackers(h.square as Square, me === 'w' ? 'b' : 'w').includes(x.to as Square)
+        if (legalSeeGainFor(land.fen(), x.to, me) > 0) continue;
+        const hit = mustDefendPieces(land.fen(), me).find((h) => !hangBefore.has(h.square) && land.attackers(h.square, me === 'w' ? 'b' : 'w').includes(x.to)
           && (h.piece !== 'p' || nearKing(h.square)));
         if (!hit) continue;
         // after the move: illegal, or it now loses material where it lands
         let stopped = false;
         try {
           const nb = new Chess(fa); nb.move({ from: x.from, to: x.to });
-          stopped = legalSeeGainFor(nb.fen(), x.to as Square, me) > 0;
+          stopped = legalSeeGainFor(nb.fen(), x.to, me) > 0;
         } catch { stopped = true; }
         // …or it still lands, but the unit is no longer to be won there,
         // because the piece that moved now guards it (his "if the knight goes
@@ -249,8 +249,8 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
           try {
             const nb = new Chess(fa); nb.move({ from: x.from, to: x.to });
             const still = mustDefendPieces(nb.fen(), me).some((h2) => h2.square === hit.square);
-            const guards = nb.attackers(hit.square as Square, me).includes(moved.to as Square);
-            const did = new Chess(fb).attackers(hit.square as Square, me).includes(moved.from as Square);
+            const guards = nb.attackers(hit.square, me).includes(moved.to as Square);
+            const did = new Chess(fb).attackers(hit.square, me).includes(moved.from as Square);
             if (!still && guards && !did) guardedBy = NAME[nb.get(moved.to as Square)?.type ?? ''] ?? null;
           } catch { guardedBy = null; }
         }
@@ -286,7 +286,7 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
         let denied = false;
         try {
           const nb = new Chess(fa); nb.move({ from: x.from, to: x.to });
-          denied = legalSeeGainFor(nb.fen(), x.to as Square, me) > 0 && nb.attackers(x.to as Square, me).includes(moved.to as Square);
+          denied = legalSeeGainFor(nb.fen(), x.to, me) > 0 && nb.attackers(x.to, me).includes(moved.to as Square);
         } catch { denied = false; }
         if (!denied) continue;
         seen.add(x.to + x.from);
@@ -312,17 +312,17 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
       for (const x of caps) {
         if (x.to === moved.from || x.to === moved.to || seenSq.has(x.to)) continue;
         if (out.some((o) => o.san === dot(x.san))) continue;
-        if (legalSeeGainFor(fenBefore, x.to as Square, them0(me)) < 1) continue;
+        if (legalSeeGainFor(fenBefore, x.to, them0(me)) < 1) continue;
         const nb = new Chess(fa);
-        if (nb.attackers(x.to as Square, me).includes(moved.to as Square)) continue;
-        if (legalSeeGainFor(fenAfter, x.to as Square, them0(me)) >= 1) continue;
+        if (nb.attackers(x.to, me).includes(moved.to as Square)) continue;
+        if (legalSeeGainFor(fenAfter, x.to, them0(me)) >= 1) continue;
         // The move did it: it now hits one of their pieces that took part in
         // the exchange on that square (the pin of a recapturer, Bb5 on c6) —
         // never a stop that happened by accident elsewhere on the board.
         const pb = new Chess(fb);
-        if (!pb.attackers(x.to as Square, them0(me)).some((s2) => nb.attackers(s2, me).includes(moved.to as Square))) continue;
+        if (!pb.attackers(x.to, them0(me)).some((s2) => nb.attackers(s2, me).includes(moved.to as Square))) continue;
         seenSq.add(x.to);
-        const victim = new Chess(fenBefore).get(x.to as Square);
+        const victim = new Chess(fenBefore).get(x.to);
         const would = `would win ${own} ${NAME[victim?.type ?? ''] ?? 'piece'} on ${x.to}`;
         out.push({ kind: 'capture', san: dot(x.san), would, clause: `stops ${dot(x.san)}, which ${would}`, squares: [x.to, x.from] });
       }
@@ -368,12 +368,12 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
         let safeBefore = false; let lost = false; let hitters: Square[] = [];
         try {
           const nb = new Chess(fb); nb.move({ from: x.from, to: x.to });
-          safeBefore = legalSeeGainFor(nb.fen(), x.to as Square, me) <= 0;
+          safeBefore = legalSeeGainFor(nb.fen(), x.to, me) <= 0;
           const na = new Chess(fa); na.move({ from: x.from, to: x.to });
           const asMe = sideToMoveAs(na.fen(), me);
           if (asMe) {
-            hitters = new Chess(asMe).attackers(x.to as Square, me);
-            lost = legalSeeGainFor(na.fen(), x.to as Square, me) > 0 && hitters.includes(moved.to as Square);
+            hitters = new Chess(asMe).attackers(x.to, me);
+            lost = legalSeeGainFor(na.fen(), x.to, me) > 0 && hitters.includes(moved.to as Square);
           }
         } catch { lost = false; }
         if (!safeBefore || !lost) continue;

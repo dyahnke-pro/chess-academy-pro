@@ -296,7 +296,7 @@ export function moveOrder(
           const pass = sideToMoveAs(p0.fen(), mover);
           const p1 = pass ? new Chess(pass) : null;
           const yy = p1 ? p1.move(moveOf(followUpUci)) : null;
-          if (p1 && yy && p1.attackers(yy.to as Square, mover).includes(x.to as Square) && legalSeeGainFor(p1.fen(), yy.to, opp) <= 0) laterLoss = won;
+          if (p1 && yy && p1.attackers(yy.to, mover).includes(x.to) && legalSeeGainFor(p1.fen(), yy.to, opp) <= 0) laterLoss = won;
         }
       } catch { laterLoss = null; }
     }
@@ -365,8 +365,8 @@ export function moveOrder(
     try {
       const c = new Chess(yFen); c.move(moveOf(rUci));
       const hit = c.board().flat().filter((u): u is NonNullable<typeof u> => !!u && u.color === mover && u.type !== 'p' && u.type !== 'k')
-        .filter((u) => c.attackers(u.square, opp).includes(r!.to))
-        .filter((u) => (MATERIAL_VALUE[u.type] ?? 0) > (MATERIAL_VALUE[r!.piece] ?? 0) || c.attackers(u.square, mover).length === 0);
+        .filter((u) => c.attackers(u.square, opp).includes(r.to))
+        .filter((u) => (MATERIAL_VALUE[u.type] ?? 0) > (MATERIAL_VALUE[r.piece] ?? 0) || c.attackers(u.square, mover).length === 0);
       const own = seat === 'student' ? 'your' : 'their';
       const names = hit.map((u) => `${own} ${NAME[u.type]} on ${u.square}`);
       if (c.inCheck() && names.length) cost = `which checks and hits ${names.join(' and ')}`;
@@ -397,7 +397,7 @@ export function moveOrder(
         let stops = false; try { stops = !new Chess(p1.fen()).move(moveOf(rUci)); } catch { stops = true; }
         const king = p1.board().flat().find((u) => !!u && u.type === 'k' && u.color === opp)?.square;
         if (stops && king && x.piece !== 'k') {
-          const q = new Chess(p1.fen()); q.remove(x.to as Square);
+          const q = new Chess(p1.fen()); q.remove(x.to);
           let free = false; try { free = !!q.move(moveOf(rUci)); } catch { free = false; }
           const f = (sq: string): number => sq.charCodeAt(0) - 97; const rk = (sq: string): number => Number(sq[1]) - 1;
           const dx1 = f(r.from) - f(x.to); const dy1 = rk(r.from) - rk(x.to); const dx2 = f(king) - f(r.from); const dy2 = rk(king) - rk(r.from);
@@ -421,7 +421,7 @@ export function moveOrder(
         const c = new Chess(fenBefore); c.move(playedSan);
         const r1 = c.move(moveOf(pv[0]));
         const yy = r1 && !r1.captured && !c.inCheck() ? c.move(moveOf(pv[1])) : null;
-        const unit = yy ? c.get(r.to as Square) : null;
+        const unit = yy ? c.get(r.to) : null;
         // Y ANSWERS R1: Y is a quiet pawn push that takes away a square R1's
         // piece could go to next (the pawn now hits it, no pawn of the
         // mover's did before) — "g3 keeps the knight out of f4".
@@ -429,13 +429,13 @@ export function moveOrder(
         if (r1 && yy && yy.piece === 'p' && !yy.captured && r1.piece !== 'p' && r1.piece !== 'k') {
           const before = new Chess(fenBefore); before.move(playedSan); before.move(moveOf(pv[0]));
           const theirTurn = sideToMoveAs(before.fen(), opp);
-          const reach = theirTurn ? new Chess(theirTurn).moves({ square: r1.to as Square, verbose: true }).map((m) => m.to) : [];
+          const reach = theirTurn ? new Chess(theirTurn).moves({ square: r1.to, verbose: true }).map((m) => m.to) : [];
           const dir = mover === 'w' ? 1 : -1;
           const hits = [-1, 1].map((df) => `${String.fromCharCode(yy.to.charCodeAt(0) + df)}${Number(yy.to[1]) + dir}`)
             .filter((sq) => /^[a-h][1-8]$/.test(sq));
           keepsOut = hits.find((sq) => reach.includes(sq as Square) && !before.attackers(sq as Square, mover).some((a) => before.get(a)?.type === 'p')) ?? null;
         }
-        if (r1 && yy && unit && keepsOut && unit.color === mover && c.attackers(r.to as Square, mover).includes(x.to as Square)
+        if (r1 && yy && unit && keepsOut && unit.color === mover && c.attackers(r.to, mover).includes(x.to)
           && legalSeeGainFor(c.fen(), r.to, opp) <= 0) readies = `${r1.san}|${keepsOut}|${NAME[r1.piece] ?? 'piece'}`;
       }
     } catch { readies = null; }
@@ -486,7 +486,7 @@ export function moveOrder(
     ? (seat === 'student'
       ? `${X} first: it pins their ${NAME[r.piece] ?? 'piece'} on ${r.from} to their king, so after it ${Y} can no longer be met by ${R}. ${Y} straight away would have run into ${R}, ${cost}.`
       : `Their ${X} comes first: it pins your ${NAME[r.piece] ?? 'piece'} on ${r.from} to your king, so after it ${Y} can no longer be met by your ${R}. ${Y} straight away would have run into your ${R}, ${cost}.`)
-    : `${text}`;
+    : text;
   const tensed = ahead
     ? said.replace(/would have been/g, 'would be').replace(/would simply have dropped/g, 'would simply drop').replace(/would have met/g, 'would meet').replace(/would have walked into/g, 'would walk into').replace(/would have /g, 'would ').replace(/^Their (\S+) comes first for a reason/, 'For them, $1 comes first')
       // the order is ahead of them, not one they played: not "they get it right"

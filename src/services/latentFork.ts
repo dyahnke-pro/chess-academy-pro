@@ -329,6 +329,6 @@ export function forkDefused(fenBefore: string, san: string): ForkDefused | null 
   if (!before) return null;
   const after = detectLatentFork(c.fen(), foe);
   if (after && after.square === before.square) return null;
-  if (!c.attackers(before.square as Square, m.color).includes(m.to as Square)) return null;
+  if (!c.attackers(before.square as Square, m.color).includes(m.to)) return null;
   return { mover: m.color, square: before.square, knight: before.from, targets: before.targets, by: m.to };
 }

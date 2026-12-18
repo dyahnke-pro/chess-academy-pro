@@ -212,8 +212,8 @@ export function safeSquaresOf(fen: string, sq: string, opts: { quiet?: boolean; 
     // A capture is a way out when what it takes pays for what the exchange
     // count then loses there (v6b F0: Bxd7+ trades the trapped bishop for a
     // knight — the bishop is not lost). Same rule as `strandedAt`.
-    const lost = legalSeeGainFor(c.fen(), m.to as Square, enemy) - (m.captured ? VAL[m.captured] ?? 0 : 0);
-    if (opts.unattacked ? !c.isAttacked(m.to as Square, enemy) : lost <= 0) out.push(m.to as Square);
+    const lost = legalSeeGainFor(c.fen(), m.to, enemy) - (m.captured ? VAL[m.captured] ?? 0 : 0);
+    if (opts.unattacked ? !c.isAttacked(m.to, enemy) : lost <= 0) out.push(m.to);
   }
   return [...new Set(out)];
 }

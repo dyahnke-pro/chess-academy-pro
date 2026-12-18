@@ -451,8 +451,8 @@ function frozenUnderPawn(fenAfter: string, sq: Square, mover: Side): boolean {
     if (m.piece !== 'p' || m.captured) continue;
     const b = new Chess(theirs.fen());
     b.move(m);
-    if (!b.attackers(sq, b.turn() === 'w' ? 'b' : 'w').includes(m.to as Square)) continue;
-    if (b.attackers(m.to as Square, mover).length === 0 || b.attackers(m.to as Square, m.color).length > 0) return true;
+    if (!b.attackers(sq, b.turn() === 'w' ? 'b' : 'w').includes(m.to)) continue;
+    if (b.attackers(m.to, mover).length === 0 || b.attackers(m.to, m.color).length > 0) return true;
   }
   return false;
 }
@@ -524,7 +524,7 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
     if (unresolvedBest) return null;
     // The read's price is the shallow one, so no grade is said: the tactic
     // computers say the piece is lost.
-    return frozenUnderPawn(fenAfter, move.to as Square, mover) ? null : { ...base, grade: 'practical', nature: null };
+    return frozenUnderPawn(fenAfter, move.to, mover) ? null : { ...base, grade: 'practical', nature: null };
   }
 
   // A capture that holds, beside the other capture on the same square that
@@ -931,9 +931,9 @@ export function verdictWords(fenBefore: string, san: string, before: readonly Ev
     const probe = new Chess([fenAfter.split(' ')[0], mover, fenAfter.split(' ')[2], '-', '0', '1'].join(' '));
     // A piece hit (not a pawn), by a mover's piece that is not itself en prise
     // to it — an offered trade is no threat.
-    const offered = c.attackers(m.to as Square, mover === 'w' ? 'b' : 'w').length > 0;
+    const offered = c.attackers(m.to, mover === 'w' ? 'b' : 'w').length > 0;
     const hit = offered ? undefined : probe.moves({ verbose: true }).find((x) => x.from === m.to && x.captured && x.captured !== 'k' && x.captured !== 'p'
-      && (probe.attackers(x.to as Square, x.color === 'w' ? 'b' : 'w').length === 0 || (UNIT_VALUE[x.captured] ?? 0) > (UNIT_VALUE[x.piece] ?? 0)));
+      && (probe.attackers(x.to, x.color === 'w' ? 'b' : 'w').length === 0 || (UNIT_VALUE[x.captured] ?? 0) > (UNIT_VALUE[x.piece] ?? 0)));
     const best = before[0]; const ans = after[0];
     if (hit && best && ans && !c.inCheck()) {
       const kept = seatCp(ans, mover);

@@ -75,7 +75,7 @@ export function forkDetours(fen: string, reads: readonly WeighRead[] | null): Fo
     if (route.length < 2) continue;
     // A square it could reach at once, on the line of where it ends up, whose read loses to a forking push.
     const start = new Chess(fen);
-    for (const d of start.moves({ square: m.from as Square, verbose: true })) {
+    for (const d of start.moves({ square: m.from, verbose: true })) {
       if (d.to === m.to || d.captured) continue;
       const end = route[route.length - 1];
       if (!(d.to === end || (route.length >= 2 && sameLine(m.piece, d.to, end)))) continue;

@@ -87,7 +87,7 @@ export function habitCues(i: HabitCueInput): HabitCue[] {
   // app's own ending (situationLesson: queens off): the plan of the fight before no longer applies.
   {
     let n = 0; for (const row of after.board()) for (const p of row) if (p && p.type !== 'p' && p.type !== 'k') n += 1;
-    const quiet = !after.moves({ verbose: true }).some((x) => x.captured && legalSeeGainFor(fenAfter, x.to as Square, after.turn()) > 0);
+    const quiet = !after.moves({ verbose: true }).some((x) => x.captured && legalSeeGainFor(fenAfter, x.to, after.turn()) > 0);
     if (queensOff && n <= 8 && mv.captured && quiet && phaseOfFen(fenAfter) !== 'opening') out.push({ kind: 'phase-reset', pieces: n });
   }
   // flexible-mate: the student to move after the move, a move of theirs sets up a mate threat, the best line no forced mate.
@@ -97,7 +97,7 @@ export function habitCues(i: HabitCueInput): HabitCue[] {
       const b2 = board(fenAfter)!; b2.move(m.san);
       if (b2.isGameOver()) continue;
       // the threat stands only if they cannot simply take the piece that made it
-      if (b2.attackers(m.to as Square, them).length > b2.attackers(m.to as Square, s).length) continue;
+      if (b2.attackers(m.to, them).length > b2.attackers(m.to, s).length) continue;
       const parts = b2.fen().split(' '); parts[1] = s; parts[3] = '-';
       const t = mateThreatsAgainst(parts.join(' '), them);
       if (t.moves.length === 0) continue;
@@ -117,7 +117,7 @@ export function habitCues(i: HabitCueInput): HabitCue[] {
     void hit;
     if (caps.length) {
       const t = caps[0];
-      out.push({ kind: 'no-fixation', push: `${s === 'b' ? '…' : ''}${mv.san}`, hits: { piece: t.captured as PieceSymbol, square: t.to as Square }, best: `${s === 'b' ? '…' : ''}${i.bestSan}`, costCp: i.costCp });
+      out.push({ kind: 'no-fixation', push: `${s === 'b' ? '…' : ''}${mv.san}`, hits: { piece: t.captured as PieceSymbol, square: t.to }, best: `${s === 'b' ? '…' : ''}${i.bestSan}`, costCp: i.costCp });
     }
   }
   return out;

@@ -38,9 +38,9 @@ export function kingDefender(fenBefore: string, fen: string, student: Color, eng
   // What the king guards now, that the student attacks, and it did not guard before.
   for (const row of now.board()) for (const cell of row) {
     if (!cell || cell.color !== them || cell.type === 'k') continue;
-    const sq = cell.square as Square;
-    if (!now.attackers(sq, them).includes(king.square as Square)) continue;
-    if (before.attackers(sq, them).includes(kingWas.square as Square)) continue;
+    const sq = cell.square;
+    if (!now.attackers(sq, them).includes(king.square)) continue;
+    if (before.attackers(sq, them).includes(kingWas.square)) continue;
     if (now.attackers(sq, student).length === 0) continue;
     const text = renderKingDefender({ kingSq: king.square, guarded: sq, piece: PIECE_NAMES[cell.type] });
     const squares = [king.square, sq];

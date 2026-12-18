@@ -372,7 +372,7 @@ function plyInput(ply: number, fen: string, san: string, first: boolean, video: 
     // follow-up played first on this board, its read the bench's read of that board.
     ...((): { orderReads?: ReviewMoveInput['orderReads'] } => {
       const lineAfter = (after[0]?.pv ?? []).length ? (() => { const cc = new Chess(fenAfter); const o: string[] = []; for (const u of after[0].pv) { try { o.push(cc.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })() : null;
-      const bestLine = (top?.pv ?? []).length ? (() => { const cc = new Chess(fen); const o: string[] = []; for (const u of top!.pv) { try { o.push(cc.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })() : null;
+      const bestLine = (top?.pv ?? []).length ? (() => { const cc = new Chess(fen); const o: string[] = []; for (const u of top.pv) { try { o.push(cc.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return o; })() : null;
       const follows = orderFollowUps(fen, san, lineAfter, gameNextOwn, bestLine, new Set((weigh ?? []).map((r) => r.moves[0]).filter((u): u is string => !!u)));
       const reads = follows.filter((f) => f.read).flatMap((f) => {
         const b = followFirstBoard(fen, f.uci);

@@ -296,9 +296,9 @@ export function perpetualEscapes(fen: string, p: Perpetual): CheckEscape[] {
           const mate = n.moves({ verbose: true }).find((m) => m.san.endsWith('#'));
           if (mate && !out.some((o) => o.san === alt.san)) out.push({ san: alt.san, black: alt.color === 'b', why: 'mate', mate: mate.san });
         } else if (!alt.captured) {
-          const hits = n.attackers(alt.to as Square, p.side).length;
-          const guards = n.attackers(alt.to as Square, alt.color).filter((g) => n.get(g)?.type !== 'k').length;
-          if (hits >= 2 && hits > guards && !out.some((o) => o.san === alt.san)) out.push({ san: alt.san, black: alt.color === 'b', why: 'block-hit', square: alt.to as Square, hits });
+          const hits = n.attackers(alt.to, p.side).length;
+          const guards = n.attackers(alt.to, alt.color).filter((g) => n.get(g)?.type !== 'k').length;
+          if (hits >= 2 && hits > guards && !out.some((o) => o.san === alt.san)) out.push({ san: alt.san, black: alt.color === 'b', why: 'block-hit', square: alt.to, hits });
         }
       }
     }

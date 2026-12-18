@@ -734,7 +734,7 @@ export function deriveNextPlanFacts(
             for (const qm of q0.moves({ verbose: true })) {
               if (qm.piece !== 'q' || qm.captured) continue;
               const q1 = new Chess(base); q1.move({ from: qm.from, to: qm.to });
-              if (legalSeeGainFor(q1.fen(), qm.to as Square, enemy) > 0) continue;
+              if (legalSeeGainFor(q1.fen(), qm.to, enemy) > 0) continue;
               const p3 = q1.fen().split(' '); p3[1] = studentColorWB; p3[3] = '-';
               try { const q2 = new Chess(p3.join(' ')); q2.move({ from: step.from, to: step.to }); if (legalSeeGainFor(q2.fen(), target, enemy) <= 0) { queenTo = qm.to; break; } } catch { /* illegal */ }
             }

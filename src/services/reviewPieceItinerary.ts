@@ -181,9 +181,9 @@ export function vacatedTargetAt(fenBefore: string, history: readonly string[], s
     if (h.piece === 'p' || h.piece === 'k' || !h.captured || !hit.includes(h.from)) continue;
     // This pawn already stood where it captures from, and its capture square is not the one the piece went to.
     const then = new Chess(boards[i]);
-    const pawn = then.get(m.from as Parameters<Chess['get']>[0]);
+    const pawn = then.get(m.from);
     if (!pawn || pawn.type !== 'p' || pawn.color !== mover) continue;
-    return { mover, piece: h.piece as VacatedTarget['piece'], square: h.from, left: h.san.replace(/[+#]/g, ''), movesAgo: ago };
+    return { mover, piece: h.piece, square: h.from, left: h.san.replace(/[+#]/g, ''), movesAgo: ago };
   }
   return null;
 }
@@ -222,7 +222,7 @@ export function tempoSpentAt(fenBefore: string, history: readonly string[], san:
   let m: ReturnType<Chess['move']>;
   try { m = replay.move(san); } catch { return null; }
   if (m.captured || m.piece === 'p' || m.piece === 'k') return null;
-  const piece = m.piece as TempoSpent['piece'];
+  const piece = m.piece;
   if (!HOME[mover][piece].includes(m.from)) return null;
   // First time off that square: no earlier move of the mover's left it or landed on it.
   if (played.some((p) => p.color === mover && (p.from === m.from || p.to === m.from))) return null;
@@ -301,7 +301,7 @@ export function goneBishopAt(fenBefore: string, history: readonly string[], san:
             // A bishop there would stand: the other side covers the square at least as often as the mover does.
             const cover = (c: 'w' | 'b'): number => replay.attackers(sq as Parameters<Chess['get']>[0], c).length;
             if (cover(mover) > 0 && cover(them) < cover(mover)) break;
-            return { mover, square: sq, landed: m.to, landedPiece: m.piece as GoneBishop['landedPiece'], other: x.square, otherPiece: x.type as GoneBishop['otherPiece'], light, takenBy: takenBy.replace(/[+#!?]/g, '') };
+            return { mover, square: sq, landed: m.to, landedPiece: m.piece, other: x.square, otherPiece: x.type, light, takenBy: takenBy.replace(/[+#!?]/g, '') };
           }
           break;
         }

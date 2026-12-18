@@ -54,7 +54,7 @@ export function closedCentreKick(fen: string, student: Color, theirMove: { from:
   if (hits.length !== 1) return null;
   const hit = hits[0];
   if (!engineFirstMoves.some((u) => u.slice(0, 2) === hit.sq)) return null;
-  const piece = PIECE_NAMES[hit.type as keyof typeof PIECE_NAMES] ?? 'piece';
+  const piece = PIECE_NAMES[hit.type] ?? 'piece';
   const text = renderClosedCentreKick({ pawn: to, piece, square: hit.sq });
   const squares = [to, hit.sq, locked[0].white, locked[0].black];
   return { key: `closed-centre-kick:${to}`, text, squares, proof: squaresProof(text, squares) };

@@ -123,7 +123,7 @@ export function pinnedCaptures(fen: string, arrived: string | null = null): Pinn
     c.move(m.san);
     const after = c.fen();
     // What the capture's own square costs back.
-    const back = legalSeeGainFor(after, m.to as Square, them);
+    const back = legalSeeGainFor(after, m.to, them);
     let found: PinnedCaptureFact | null = null;
     for (const row of c.board()) for (const q of row) {
       if (found || !q || q.color !== side || q.type === 'k' || q.square === m.to) continue;
@@ -157,7 +157,7 @@ export function pinnedCaptures(fen: string, arrived: string | null = null): Pinn
         const pin = pinOf(c, q.square, side);
         const pinnedToKing = pin && pin.pinner.sq === h && pin.behind.type === 'k';
         found = pinnedToKing
-          ? { data: { kind: 'self-pin', side, capture: m.san, pinned: { piece: NAME[q.type], square: q.square }, behind: { piece: 'king', square: pin!.behind.sq }, pinner: { piece: NAME[hp.type], square: h }, wins: reply.san },
+          ? { data: { kind: 'self-pin', side, capture: m.san, pinned: { piece: NAME[q.type], square: q.square }, behind: { piece: 'king', square: pin.behind.sq }, pinner: { piece: NAME[hp.type], square: h }, wins: reply.san },
               key: `pinned-capture:${m.from}${m.to}`, squares: [m.from, m.to, q.square, h] }
           : { data: { kind: 'uncovers', side, capture: m.san, line: lineName(h, q.square), lost: { piece: NAME[q.type], square: q.square }, slider: { piece: NAME[hp.type], square: h }, wins: reply.san },
               key: `pinned-capture:${m.from}${m.to}`, squares: [m.from, m.to, q.square, h] };
@@ -185,8 +185,8 @@ export function guardOnPaper(fenBefore: string, san: string): PaperGuard | null 
   const before = new Chess(fenBefore);
   const caps = c.moves({ verbose: true }).filter((x) => x.captured).sort((a, b) => VALUE[a.piece] - VALUE[b.piece]);
   for (const cap of caps) {
-    const u = cap.to as Square;
-    if (!c.attackers(u, me).includes(m.to as Square) || before.attackers(u, me).includes(m.from as Square)) continue;
+    const u = cap.to;
+    if (!c.attackers(u, me).includes(m.to) || before.attackers(u, me).includes(m.from)) continue;
     const t = new Chess(c.fen());
     t.move(cap.san);
     for (const f of pinnedCaptures(t.fen())) {

@@ -1393,7 +1393,7 @@ export function moveDifference(
       // THE LONG DIAGONAL (mirror 26ZXZEiudhA #127): a bishop that keeps a
       // long diagonal on the better square, aimed at a unit of theirs down it,
       // says what the extra squares are for.
-      const aim = hi.piece === 'b' ? longDiagonalAim(hi === a ? afterA : afterB, hi.to as Square, side) : null;
+      const aim = hi.piece === 'b' ? longDiagonalAim(hi === a ? afterA : afterB, hi.to, side) : null;
       const aimBit = aim && !onLongDiagonal(lo.to) ? `, and from ${hi.to} it stands on the long diagonal, aimed at ${own === 'your' ? 'their' : 'your'} ${NAME[aim.piece]} on ${aim.square}` : '';
       return { kind: 'activity', favours: hi.san, other: lo.san, squares: aimBit && aim ? [hi.to, lo.to, aim.square] : [hi.to, lo.to],
         // No square counts as the reason (voice check 2026-12-17): the

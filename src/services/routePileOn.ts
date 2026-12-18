@@ -38,14 +38,14 @@ export function routePileOn(fenBefore: string, san: string, line: readonly strin
     if (n.from !== m.to) continue;
     if (n.captured || c.inCheck()) return null;
     // A safe landing: no pawn of theirs hits it, and it is guarded at least as often as hit.
-    const att = c.attackers(n.to as Square, them);
+    const att = c.attackers(n.to, them);
     if (att.some((s) => c.get(s)?.type === 'p')) return null;
-    if (att.length > c.attackers(n.to as Square, m.color).length) return null;
+    if (att.length > c.attackers(n.to, m.color).length) return null;
     for (const x of c.board().flat()) {
       if (!x || x.color !== them || x.type === 'k' || was.has(x.square)) continue;
       const by = c.attackers(x.square, m.color);
-      if (!by.includes(n.to as Square)) continue;
-      const others = by.filter((s) => s !== (n.to as Square));
+      if (!by.includes(n.to)) continue;
+      const others = by.filter((s) => s !== (n.to));
       if (others.length === 0) continue;
       const pt = others.map((s) => ({ s, p: c.get(s)! })).sort((a, b) => VALUE[a.p.type] - VALUE[b.p.type])[0];
       const nowAt = before.get(pt.s);

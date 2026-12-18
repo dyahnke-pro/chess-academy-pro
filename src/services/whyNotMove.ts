@@ -368,7 +368,7 @@ function shutsInReason(fen: string, m: Move): WhyNotReason | null {
   for (const row of before.board()) for (const p of row) {
     if (!p || p.color !== m.color || p.type !== 'b' || p.square[1] !== home || p.square === m.from) continue;
     const had = before.moves({ square: p.square, verbose: true }).length;
-    const has = again.moves({ square: p.square as Square, verbose: true }).length;
+    const has = again.moves({ square: p.square, verbose: true }).length;
     if (had > 0 && has === 0 && before.attackers(m.to, m.color).includes(p.square)) return { kind: 'shuts-in', piece: name(p.type), square: p.square };
   }
   return null;
@@ -473,7 +473,7 @@ function guardedReason(fen: string, m: Move): WhyNotReason | null {
     if (!g) continue;
     const gp = again.get(g);
     if (!gp || gp.type === 'k') continue;
-    return { kind: 'guarded', target: name(again.get(t)!.type), targetSq: t, guard: name(gp.type), guardSq: g, pinBlock: pinBlockOf(after, m, t as Square, kingAt as Square | null), forward: forwardSafe(after.fen(), t as Square) };
+    return { kind: 'guarded', target: name(again.get(t)!.type), targetSq: t, guard: name(gp.type), guardSq: g, pinBlock: pinBlockOf(after, m, t, kingAt), forward: forwardSafe(after.fen(), t) };
   }
   return null;
 }
@@ -486,7 +486,7 @@ function forwardSafe(fen: string, t: Square): string[] {
   if (!p || (p.type !== 'r' && p.type !== 'q')) return [];
   const up = (sq: string): number => (p.color === 'w' ? Number(sq[1]) : 9 - Number(sq[1]));
   if (up(t) < 5) return [];
-  return (pieceSafeSquares(fen, t) ?? []).filter((sq) => up(sq) >= up(t) && !b!.get(sq as Square)).sort();
+  return (pieceSafeSquares(fen, t) ?? []).filter((sq) => up(sq) >= up(t) && !b!.get(sq)).sort();
 }
 
 /** The try's piece on `m.to` pins the unit on `t` to their king on `king`
@@ -574,7 +574,7 @@ function canWaitReason(fen: string, m: Move, line: readonly string[], costCp: nu
   // The retreat hits nothing of the try's side worth a minor.
   if (attacks(post, to).some((t) => { const p = post.get(t); return !!p && p.color === m.color && p.type !== 'k' && value(p.type) >= 3; })) return null;
   // What else it hits: a piece, or a unit nothing guards.
-  const also = attacks(tryBoard, m.to).filter((t) => { const p = tryBoard.get(t); return t !== from && !!p && p.color === piece.color && p.type !== 'k' && (value(p.type) >= 3 || tryBoard.attackers(t as Square, piece.color).length === 0); }).map((t) => ({ piece: name(tryBoard.get(t)!.type), square: t }));
+  const also = attacks(tryBoard, m.to).filter((t) => { const p = tryBoard.get(t); return t !== from && !!p && p.color === piece.color && p.type !== 'k' && (value(p.type) >= 3 || tryBoard.attackers(t, piece.color).length === 0); }).map((t) => ({ piece: name(tryBoard.get(t)!.type), square: t }));
   const homeward = (sq: Square): number => (piece.color === 'w' ? Number(sq[1]) : 9 - Number(sq[1]));
   const back = homeward(to) < homeward(from);
   return { kind: 'can-wait', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(piece.type), from, to, also, back };
@@ -709,7 +709,7 @@ function retreatTempoReason(fen: string, m: Move): WhyNotReason | null {
   const back = m.color === 'w' ? Number(m.to[1]) < Number(m.from[1]) : Number(m.to[1]) > Number(m.from[1]);
   if (!back) return null;
   const b = boardOf(fen);
-  if (!b || b.inCheck() || b.attackers(m.from as Square, other(m.color)).length > 0) return null;
+  if (!b || b.inCheck() || b.attackers(m.from, other(m.color)).length > 0) return null;
   const homeRank = m.color === 'w' ? '1' : '8';
   const homes: Record<string, string[]> = { n: ['b', 'g'], b: ['c', 'f'] };
   for (const t of ['n', 'b']) for (const f of homes[t]) {
@@ -967,12 +967,12 @@ function grabTrappedReason(fen: string, m: Move, line: readonly string[]): WhyNo
   if ((m.piece === 'n' || m.piece === 'b') && strandedAt(tryBoard.fen(), m.to) && lineTakesPiece(fen, m.from, line)) return { kind: 'grab-trapped', reply: '', piece: name(m.piece), square: m.to, took, stranded: true };
   if (!line[1] || line[1].slice(2, 4) === m.to) return null;
   const post = boardAfter(fen, line.slice(0, 2));
-  if (!post || post.get(m.to as Square)?.type !== m.piece) return null;
+  if (!post || post.get(m.to)?.type !== m.piece) return null;
   if (!lineTakesPiece(fen, m.from, line)) return null;
   // trapped at once after the reply, or one move later (…Bxh2 g3 then Kg2:
   // the reply shut the door, the king comes to take it)
   const later = line[3] && line[2]?.slice(0, 2) !== m.to ? boardAfter(fen, line.slice(0, 4)) : null;
-  const trapped = !!trappedAt(post.fen(), m.to) || (!!later && later.get(m.to as Square)?.type === m.piece && !!trappedAt(later.fen(), m.to));
+  const trapped = !!trappedAt(post.fen(), m.to) || (!!later && later.get(m.to)?.type === m.piece && !!trappedAt(later.fen(), m.to));
   if (!trapped) return null;
   return { kind: 'grab-trapped', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(m.piece), square: m.to, took };
 }
@@ -993,7 +993,7 @@ function kingRunsReason(fen: string, m: Move, line: readonly string[]): WhyNotRe
   const after = boardAfter(fen, line.slice(0, 2));
   if (after) {
     const c = new Chess(after.fen());
-    const wins = c.moves({ square: m.to, verbose: true }).some((x) => !!x.captured && legalSeeGainFor(after.fen(), x.to as Square, m.color) > 0);
+    const wins = c.moves({ square: m.to, verbose: true }).some((x) => !!x.captured && legalSeeGainFor(after.fen(), x.to, m.color) > 0);
     if (wins) return null;
     // NOR WHEN THE CHECK OPENS AN ATTACK THAT WINS (mirror 6si v2 #4: Ba3+
     // …Kd8 Ne6+ and Nxf8): over the mover's next two moves of the line, once
@@ -1012,7 +1012,7 @@ function kingRunsReason(fen: string, m: Move, line: readonly string[]): WhyNotRe
         const hitsPiece = nb.board().flat().some((x) => !!x && x.color === them && x.type !== 'k' && x.type !== 'p'
           && nb.attackers(x.square, m.color).includes(nm.to)
           && (nb.attackers(x.square, them).length === 0 || (MATERIAL_VALUE[x.type] ?? 0) > (MATERIAL_VALUE[nm.piece] ?? 0)));
-        if (nm.san.includes('+') || (!!nm.captured && legalSeeGainFor(after.fen(), nm.to as Square, m.color) > 0) || hitsPiece) return null;
+        if (nm.san.includes('+') || (!!nm.captured && legalSeeGainFor(after.fen(), nm.to, m.color) > 0) || hitsPiece) return null;
       }
     }
   }
@@ -1168,9 +1168,9 @@ function homeSquares(fen: string): Array<{ m: Move; reason: WhyNotReason }> {
     for (const m of devs) {
       const after = boardOf(fen);
       if (!after || !play(after, uciOf(m))) { allFail = false; break; }
-      const hitters = after.attackers(m.to as Square, them);
+      const hitters = after.attackers(m.to, them);
       if (hitters.some((h) => after.get(h)?.type === 'p')) continue; // a pawn takes it: no one weighs it
-      if (legalSeeGainFor(after.fen(), m.to as Square, them) >= 2) {
+      if (legalSeeGainFor(after.fen(), m.to, them) >= 2) {
         const by = hitters.map((h) => ({ sq: h, t: after.get(h)!.type })).sort((x, y) => value(x.t) - value(y.t))[0];
         named.push({ to: m.to, why: 'covered', by: by ? { piece: name(by.t), square: by.sq } : null, move: null });
         first ??= m; continue;
@@ -1188,7 +1188,7 @@ function homeSquares(fen: string): Array<{ m: Move; reason: WhyNotReason }> {
       const mine = (sq: string): boolean => (me === 'w' ? Number(sq[1]) <= 4 : Number(sq[1]) >= 5);
       const hit = (theirs?.moves({ verbose: true }) ?? []).filter((x) => (x.piece === 'n' || x.piece === 'b') && !x.captured && ((): boolean => {
         const c = new Chess(theirs!.fen()); c.move(x.san);
-        if (!c.attackers(m.to as Square, them).includes(x.to) || legalSeeGainFor(c.fen(), x.to, me) > 0) return false;
+        if (!c.attackers(m.to, them).includes(x.to) || legalSeeGainFor(c.fen(), x.to, me) > 0) return false;
         // …and taking on the square leaves only a pawn to take back (the
         // trade that damages the pawns: …Ng4xe3, fxe3).
         const t = new Chess(c.fen()); const tf = t.fen().split(' '); tf[1] = them; tf[3] = '-';
@@ -1379,7 +1379,7 @@ export function pawnLooseReason(fen: string, m: Move, line: readonly string[] = 
   {
     const gl = guardLost(fen, m.san);
     if (gl && gl.piece !== 'p' && gl.xray) {
-      const opens = gl.xray.loose ? lineOpens(after.fen(), gl.left as Square, gl.xray.from as Square, gl.xray.through) : null;
+      const opens = gl.xray.loose ? lineOpens(after.fen(), gl.left, gl.xray.from, gl.xray.through) : null;
       return { kind: 'pawn-loose', square: gl.left, open: false, piece: { piece: name(gl.piece), by: { piece: name(gl.xray.piece), square: gl.xray.from }, through: [...gl.xray.through], loose: gl.xray.loose, ...(opens ? { opens } : {}) } };
     }
   }
@@ -1506,7 +1506,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
   const best = ranked[0];
   const second = ranked[1] ?? null;
   const bestSan = legal.get(best.moves[0])?.san ?? null;
-  const playedMove = args.played ? ((): Move | null => { try { return new Chess(args.fen).move(args.played as string); } catch { return null; } })() : null;
+  const playedMove = args.played ? ((): Move | null => { try { return new Chess(args.fen).move(args.played); } catch { return null; } })() : null;
   const playedUci = playedMove ? uciOf(playedMove) : null;
   const sources = weighedPickSources(args.fen, args.rating, args.played, ranked, playedUci);
   const picks = new Set(sources.keys());
@@ -1521,8 +1521,8 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
   // not said again here; a board reason of its own still is.
   const owned = ((): string | null => {
     try {
-      if (playedMove) return temptingRefuted({ fenBefore: args.fen, san: playedMove.san, student: args.student, rating: args.rating, reads: args.reads!, priorMove: args.priorMove })?.key ?? null;
-      return temptingOnBoard({ fen: args.fen, student: args.student, rating: args.rating, reads: args.reads!, priorMove: args.priorMove })[0]?.key ?? null;
+      if (playedMove) return temptingRefuted({ fenBefore: args.fen, san: playedMove.san, student: args.student, rating: args.rating, reads: args.reads, priorMove: args.priorMove })?.key ?? null;
+      return temptingOnBoard({ fen: args.fen, student: args.student, rating: args.rating, reads: args.reads, priorMove: args.priorMove })[0]?.key ?? null;
     } catch { return null; }
   })();
   const out: WhyNot[] = [];

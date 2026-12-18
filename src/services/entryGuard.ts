@@ -27,31 +27,31 @@ export function entryGuard(fen: string, side: Color): EntryGuard | null {
   if (mv.inCheck()) return null;
   for (const m of mv.moves({ verbose: true })) {
     if ((m.piece !== 'r' && m.piece !== 'q') || m.captured) continue;
-    const att = mv.attackers(m.to as Square, them);
+    const att = mv.attackers(m.to, them);
     if (att.length !== 1) continue;
-    const g = mv.get(att[0] as Square);
+    const g = mv.get(att[0]);
     if (!g || (g.type !== 'n' && g.type !== 'b')) continue;
     // With the guard in place the square costs material.
     const now = new Chess(parts.join(' ')); now.move(m.san);
-    if (legalSeeGainFor(now.fen(), m.to as Square, them) <= 0) continue;
+    if (legalSeeGainFor(now.fen(), m.to, them) <= 0) continue;
     // Without it, the square is safe and hits something.
     const without = new Chess(parts.join(' '));
-    without.remove(att[0] as Square);
+    without.remove(att[0]);
     let w: Chess;
     try { w = new Chess(without.fen()); w.move({ from: m.from, to: m.to }); } catch { continue; }
-    if (legalSeeGainFor(w.fen(), m.to as Square, them) > 0) continue;
+    if (legalSeeGainFor(w.fen(), m.to, them) > 0) continue;
     const flip = w.fen().split(' '); flip[1] = side; flip[3] = '-';
     let a: Chess;
     try { a = new Chess(flip.join(' ')); } catch { continue; }
-    const target = a.moves({ verbose: true, square: m.to as Square }).find((x) => {
+    const target = a.moves({ verbose: true, square: m.to }).find((x) => {
       if (!x.captured || x.captured === 'k') return false;
-      const sq = x.to as Square;
+      const sq = x.to;
       const loose = a.attackers(sq, them).length === 0;
       return loose || VALUE[x.captured] > VALUE[m.piece];
     });
     if (!target) continue;
-    return { side, piece: m.piece, from: m.from as Square, to: m.to as Square, san: m.san,
-      guard: { piece: g.type, square: att[0] as Square }, target: { piece: target.captured as PieceSymbol, square: target.to as Square } };
+    return { side, piece: m.piece, from: m.from, to: m.to, san: m.san,
+      guard: { piece: g.type, square: att[0] }, target: { piece: target.captured as PieceSymbol, square: target.to } };
   }
   return null;
 }

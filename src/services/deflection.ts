@@ -128,17 +128,17 @@ export function decoyToKingZone(fenBefore: string, san: string): KingZoneDecoy |
   const zone = kingRing(king);
   for (const x of c.moves({ verbose: true })) {
     if (x.to !== m.to || x.piece === 'k' || x.piece === 'p') continue;
-    const guarded = zone.filter((z) => c.attackers(z, foe).includes(x.from as Square));
+    const guarded = zone.filter((z) => c.attackers(z, foe).includes(x.from));
     if (!guarded.length) continue;
     const d = new Chess(c.fen()); d.move(x.san);
     for (const z of guarded) {
-      if (d.attackers(z, foe).includes(x.to as Square)) continue;
+      if (d.attackers(z, foe).includes(x.to)) continue;
       const atk = d.attackers(z, owner).filter((q) => d.get(q)?.type !== 'k');
       const def = d.attackers(z, foe);
       const occ = d.get(z);
       if (occ && occ.color === owner) continue;
       if (atk.length < 2 || atk.length <= def.length) continue;
-      return { owner, unit: { square: m.to as Square, piece: m.piece }, guard: { square: x.from as Square, piece: x.piece }, take: x.san, square: z, attackers: atk.map((q) => ({ square: q, piece: d.get(q)!.type })), king };
+      return { owner, unit: { square: m.to, piece: m.piece }, guard: { square: x.from, piece: x.piece }, take: x.san, square: z, attackers: atk.map((q) => ({ square: q, piece: d.get(q)!.type })), king };
     }
   }
   return null;

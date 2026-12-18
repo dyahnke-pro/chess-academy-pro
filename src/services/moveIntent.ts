@@ -833,9 +833,9 @@ function refutedCapture(fenAfter: string, after: Chess, mover: 'w' | 'b'): strin
   let best: { san: string; to: string; piece: string; gain: number } | null = null;
   for (const x of after.moves({ verbose: true })) {
     if (!x.captured || x.captured === 'p' || x.captured === 'k') continue;
-    const gain = legalSeeGainFor(after.fen(), x.to as Square, mover);
+    const gain = legalSeeGainFor(after.fen(), x.to, mover);
     if (gain < 2) continue;
-    if (pass && legalSeeGainFor(pass, x.to as Square, mover) > 0) continue;
+    if (pass && legalSeeGainFor(pass, x.to, mover) > 0) continue;
     const score = gain + (/[+#]/.test(x.san) ? 0.5 : 0) - (MATERIAL_VALUE[x.piece] ?? 0) / 100;
     if (!best || score > best.gain) best = { san: x.san, to: x.to, piece: PIECE_NAME[x.captured], gain: score };
   }

@@ -37,8 +37,8 @@ function breakAfter(fenBefore: string, san: string): BreakCount[] {
     if (mover === 'w' ? rank < 4 || rank > 5 : rank > 5 || rank < 4) continue;
     // Only a push this move newly supports: the moved piece must guard the
     // square now (the "prepares" of "c6 prepares d5").
-    if (!c.attackers(m.to as Square, mover).includes(mv.to as Square)) continue;
-    out.push({ square: m.to, push: m.san, support: c.attackers(m.to as Square, mover).length, against: c.attackers(m.to as Square, other).length });
+    if (!c.attackers(m.to, mover).includes(mv.to)) continue;
+    out.push({ square: m.to, push: m.san, support: c.attackers(m.to, mover).length, against: c.attackers(m.to, other).length });
   }
   return out;
 }

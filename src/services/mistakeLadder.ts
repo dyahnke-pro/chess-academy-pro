@@ -185,7 +185,7 @@ export function mistakeKind(i: {
   }
   // A FREE PIECE WALKED PAST is a skipped scan (their move left it loose — the
   // forcing scan finds it), not a pattern not known.
-  if (best && best.captured && legalSeeGain(i.fenBefore, best.to as Square) > 0) return 'didnt-check';
+  if (best && best.captured && legalSeeGain(i.fenBefore, best.to) > 0) return 'didnt-check';
   return 'didnt-know';
 }
 
@@ -233,7 +233,7 @@ export function chanceSlipped(fenBefore: string, bestLineUci: readonly string[])
  *  from the piece that makes it. */
 export function newThreatWords(prior: { fenBefore: string; san: string }, fenBefore: string): { text: string; squares: string[] } | null {
   try {
-    const had = new Set(threatsFor(prior.fenBefore).map((t) => `${t.to}`));
+    const had = new Set(threatsFor(prior.fenBefore).map((t) => t.to));
     const fresh = threatsOn(fenBefore).filter((t) => !had.has(t.to));
     if (fresh.length === 0) return null;
     const t = fresh.find((x) => x.mate) ?? fresh[0];
@@ -295,7 +295,7 @@ export function whereToLook(fenBefore: string, bestSan: string | null, bestLineU
   // (b) A CHECK that is the answer.
   if (/[+#]/.test(bm.san)) cands.push({ text: rotateStem(CUE_WORDS.check, key), squares: [], piece: null });
   // (c) A CAPTURE that wins material at once.
-  if (bm.captured && legalSeeGain(fenBefore, bm.to as Square) > 0) cands.push({ text: rotateStem(CUE_WORDS.capture, key), squares: [], piece: null });
+  if (bm.captured && legalSeeGain(fenBefore, bm.to) > 0) cands.push({ text: rotateStem(CUE_WORDS.capture, key), squares: [], piece: null });
   // (d) THE LINE TO BLOCK: the answer lands between one of their sliders and a
   // piece of yours it bears on (the worked example: their queen b1 → h7, …g6).
   for (const row of start.board()) for (const p of row) {

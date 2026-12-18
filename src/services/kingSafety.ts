@@ -94,8 +94,8 @@ export function kingCover(position: string | Chess, color: 'w' | 'b'): { kingSqu
     if (nf < 0 || nf > 7) continue;
     of += 1;
     const at = [kr, kr + step, kr + 2 * step].find((r) => own(nf, r));
-    if (at !== undefined) { present += 1; pawns.push(`${FILES[nf]}${at}` as Sq); }
-    if (own(nf, kr + step)) front.push(`${FILES[nf]}${kr + step}` as Sq);
+    if (at !== undefined) { present += 1; pawns.push(`${FILES[nf]}${at}`); }
+    if (own(nf, kr + step)) front.push(`${FILES[nf]}${kr + step}`);
   }
   return { kingSquare: kingSq, present, of, castled: shelterSquares(kingSq, color) !== null, pawns, front };
 }

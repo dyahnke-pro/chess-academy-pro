@@ -1205,7 +1205,7 @@ export function counterplayText(c: Counterplay, student: Color, fen: string, lin
  *  attacker is all that keeps it there. */
 export function mutualTie(c: Counterplay, fen: string, pv: readonly string[]): { guard: { square: Square; piece: PieceSymbol } } | null {
   if (c.kind !== 'piece' || c.state !== 'dead' || c.ply === null || !c.stoppedBy || c.hits.length !== 1 || c.hitPieces[0] === 'k') return null;
-  const hit = c.hits[0] as Square;
+  const hit = c.hits[0];
   try {
     const line = new Chess(fen);
     for (let i = 0; i <= c.ply; i++) line.move({ from: pv[i].slice(0, 2), to: pv[i].slice(2, 4), promotion: pv[i][4] });
@@ -1215,7 +1215,7 @@ export function mutualTie(c: Counterplay, fen: string, pv: readonly string[]): {
     const asSide = sideToMoveAs(line.fen(), c.side);
     if (!asSide) return null;
     const there = new Chess(asSide);
-    const mover = there.get(c.from as Square);
+    const mover = there.get(c.from);
     if (!mover || mover.color !== c.side || mover.type !== c.piece) return null;
     there.move({ from: c.from, to: c.to });
     if (there.inCheck() || !there.attackers(hit, guard.color).includes(at)) return null;

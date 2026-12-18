@@ -136,7 +136,7 @@ describe('habitMoments round 3 — every claim true on its own board (every fixt
             }
             break;
           case 'same-target': case 'their-next': break;
-          case 'quiet': for (const side of ['w', 'b'] as const) { const p = fenAfter.split(' '); p[1] = side; p[3] = '-'; for (const x of new Chess(p.join(' ')).moves({ verbose: true })) if (x.captured) expect(legalSeeGainFor(fenAfter, x.to as Square, side), `${key} quiet ${x.san}`).toBeLessThanOrEqual(0); } break;
+          case 'quiet': for (const side of ['w', 'b'] as const) { const p = fenAfter.split(' '); p[1] = side; p[3] = '-'; for (const x of new Chess(p.join(' ')).moves({ verbose: true })) if (x.captured) expect(legalSeeGainFor(fenAfter, x.to, side), `${key} quiet ${x.san}`).toBeLessThanOrEqual(0); } break;
           case 'castle-side': expect(c.get(m.gap as Square)?.type === 'p').toBe(false); break;
           case 'out-of-book': { const game = mastersMovesSync(f.fenBefore)?.find((x) => x.san === f.san)?.games ?? 0; const next = mastersMovesSync(fenAfter); expect(game === 0 || !next || next.length === 0).toBe(true); break; }
           case 'opening-character': expect((CHARACTER as Record<string, unknown>)[fenAfter.split(' ').slice(0, 4).join(' ')]).toBeTruthy(); break;

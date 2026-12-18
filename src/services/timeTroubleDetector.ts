@@ -212,7 +212,7 @@ export function clockReads(g: GameClock, student: 'w' | 'b'): ClockRead[] {
   // 300s game he says it at 121s, his last five moves no slower than theirs)
   const gameFast = yourLeft < tc.base * 0.5 && tg != null && yg != null && yg > 0 && tg <= yg * FAST_RATIO;
   if (behind && (recentFast || gameFast)) {
-    const [t, y] = recentFast ? [ta!, ya!] : [tg!, yg!];
+    const [t, y] = recentFast ? [ta, ya] : [tg!, yg!];
     out.push({ kind: 'clock-they-fast', theirAvgSec: Math.round(t), yourAvgSec: Math.round(y), yourLeftSec: Math.round(yourLeft), theirLeftSec: Math.round(theirLeft) });
   }
   // short of time and moving fast: their last two moves quick, under a third of the base left

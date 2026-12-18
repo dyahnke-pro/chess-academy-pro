@@ -9947,7 +9947,7 @@ export const BOARD_COMPUTERS = {
       const out: CoachFact[] = [];
       for (const p of pinStrain(fenBefore, san)) {
         const after = boardAfter(fenBefore, san) ?? fenBefore;
-        const pinnerPiece = new Chess(after).get(p.pinner as Square)?.type ?? 'q';
+        const pinnerPiece = new Chess(after).get(p.pinner)?.type ?? 'q';
         const mine = p.holder === student;
         const strained = p.strained.map((x) => x.square);
         const text = renderPinStrain({ mine, pinner: p.pinner, pinnerPiece, pinned: p.pinned, pinnedPiece: p.pinnedPiece, behind: p.behind, behindPiece: p.behindPiece, strained });
@@ -10038,7 +10038,7 @@ export const BOARD_COMPUTERS = {
       const after = boardAfter(fenBefore, san) ?? fenBefore;
       const mine = r.holder === student;
       const names = !mine || namesMoves;
-      const movingPiece = new Chess(after).get(r.from as Square)?.type ?? 'b';
+      const movingPiece = new Chess(after).get(r.from)?.type ?? 'b';
       const d = r.duties;
       const text = renderPinComing({ mine, names, kicked: r.kicked, kickedPiece: r.kickedPiece, san: r.san, movingPiece, to: r.to, pinned: d.pinned, pinnedPiece: d.pinnedPiece, behind: d.behind, behindPiece: d.behindPiece, strained: d.strained });
       const squares = [r.kicked, r.to, d.pinned, d.behind, ...d.strained.map((x) => x.square)];
@@ -10664,7 +10664,7 @@ export const BOARD_COMPUTERS = {
       // The capture a line forbids (`pinnedCaptures`): the pinned piece that
       // cannot take, the capture that pins its own piece, the capture that
       // opens a line onto the unit behind it — the side to move's.
-      const arrived = ctx.prior ? ((): string | null => { try { return new Chess(ctx.prior!.fenBefore).move(ctx.prior!.san).to; } catch { return null; } })() : null;
+      const arrived = ctx.prior ? ((): string | null => { try { return new Chess(ctx.prior.fenBefore).move(ctx.prior.san).to; } catch { return null; } })() : null;
       for (const c of pinnedCaptures(ctx.fen, arrived)) {
         const text = renderPinnedCapture(c.data, ctx.student);
         out.push(fact({ key: c.key, claims: [c.key], text, proof: squaresProof(text, c.squares) ?? NO_PROOF.description, squares: c.squares, stakes: null,

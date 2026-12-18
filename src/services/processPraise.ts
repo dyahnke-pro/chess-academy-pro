@@ -35,7 +35,7 @@ export function threatsFor(f: string): Array<{ from: string; to: string; mate: b
   for (const m of c.moves({ verbose: true })) {
     const sim = new Chess(f); sim.move(m.san);
     if (sim.isCheckmate()) { out.push({ from: m.from, to: m.to, mate: true }); continue; }
-    if (m.captured && legalSeeGain(f, m.to as Square) > 0) out.push({ from: m.from, to: m.to, mate: false });
+    if (m.captured && legalSeeGain(f, m.to) > 0) out.push({ from: m.from, to: m.to, mate: false });
   }
   return out;
 }
@@ -65,7 +65,7 @@ export function punishedTheirMove(prior: PriorMove, fenBefore: string, san: stri
   try {
     const m = new Chess(fenBefore).move(san);
     if (!m?.captured) return false;
-    return legalSeeGain(fenBefore, m.to as Square) > 0;
+    return legalSeeGain(fenBefore, m.to) > 0;
   } catch { return false; }
 }
 

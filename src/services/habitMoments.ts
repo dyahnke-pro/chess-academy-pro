@@ -364,7 +364,7 @@ function knightForks(fen: string, side: Color): Array<{ knight: string; square: 
     // A landing the other side simply takes for free is not a fork.
     const after = boardOf(fen); if (!after) continue;
     after.move(m.san);
-    if (legalSeeGainFor(after.fen(), m.to as Square, other(side)) >= 3) continue;
+    if (legalSeeGainFor(after.fen(), m.to, other(side)) >= 3) continue;
     out.push({ knight: m.from, square: m.to, targets });
   }
   return out;
@@ -385,7 +385,7 @@ function newThreat(fenBefore: string, san: string): Unit | null {
     if (m.from !== mv.to || !m.captured || m.captured === 'p' || m.captured === 'k') continue;
     // Newly hit: the piece on `from` before the move did not hit it.
     const v = MATERIAL_VALUE[m.captured] ?? 0;
-    if (v > (MATERIAL_VALUE[mv.piece] ?? 0) || legalSeeGainFor(fenAfter, m.to as Square, mover) > 0) return { square: m.to, piece: m.captured };
+    if (v > (MATERIAL_VALUE[mv.piece] ?? 0) || legalSeeGainFor(fenAfter, m.to, mover) > 0) return { square: m.to, piece: m.captured };
   }
   return null;
 }
@@ -558,7 +558,7 @@ function safeSquares(fen: string, sq: string): string[] {
     if (m.from !== sq) continue;
     const a = boardOf(probe.fen()); if (!a) continue;
     a.move(m.san);
-    if (legalSeeGainFor(a.fen(), m.to as Square, other(p.color)) <= 0) out.push(m.to);
+    if (legalSeeGainFor(a.fen(), m.to, other(p.color)) <= 0) out.push(m.to);
   }
   return [...new Set(out)];
 }
@@ -649,7 +649,7 @@ export function rookLift(fen: string, uci: string): { from: string; via: string;
   if (!one) return null;
   const king = kingSquare(one, them);
   if (!king) return null;
-  for (const up of one.moves({ square: m.to as Square, verbose: true })) {
+  for (const up of one.moves({ square: m.to, verbose: true })) {
     if (up.captured || up.to[0] !== m.to[0]) continue;
     // A lift goes forward, into the middle of the board.
     const rank = Number(up.to[1]);
@@ -657,14 +657,14 @@ export function rookLift(fen: string, uci: string): { from: string; via: string;
     if (fwd < 2 || rank < 3 || rank > 6) continue;
     const x = new Chess(one.fen());
     x.move(up);
-    if (x.inCheck() || legalSeeGainFor(x.fen(), up.to as Square, them) > 0) continue;
+    if (x.inCheck() || legalSeeGainFor(x.fen(), up.to, them) > 0) continue;
     const two = boardOf(asIfToMove(x.fen(), side));
     if (!two) continue;
-    for (const across of two.moves({ square: up.to as Square, verbose: true })) {
+    for (const across of two.moves({ square: up.to, verbose: true })) {
       if (across.captured || across.to[1] !== up.to[1] || !across.san.includes('+') || Math.abs(across.to.charCodeAt(0) - king.charCodeAt(0)) > 1) continue;
       const y = new Chess(two.fen());
       y.move(across);
-      if (legalSeeGainFor(y.fen(), across.to as Square, them) > 0) continue;
+      if (legalSeeGainFor(y.fen(), across.to, them) > 0) continue;
       return { from: m.to, via: up.to, to: across.to, king };
     }
   }
@@ -809,7 +809,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // THE GRAB — SCAN FOR FORKS. A sound capture that wins material for the student.
   if (mine && mv.captured && cost != null && cost <= 50) {
     const gain = sign(i.student) * (materialBalance(fenAfter) - materialBalance(i.fenBefore));
-    if (gain > 0 && legalSeeGainFor(fenAfter, mv.to as Square, other(i.student)) <= 0) {
+    if (gain > 0 && legalSeeGainFor(fenAfter, mv.to, other(i.student)) <= 0) {
       out.push({ kind: 'fork-scan', seat: 'student', grab: mv.san, forks: knightForks(fenAfter, other(i.student)) });
     }
   }
@@ -841,7 +841,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // home; the centre locked; the engine rates it within a third of a pawn.
   const fullmove = Number(i.fenBefore.split(' ')[5] ?? 99);
   if (fullmove <= 12 && (mv.piece === 'n' || mv.piece === 'b') && !mv.captured && !HOME[`${mover}${mv.piece}`].includes(mv.from)
-    && legalSeeGainFor(i.fenBefore, mv.from as Square, other(mover)) <= 0 && lockedBefore.length > 0 && cost != null && cost <= SOUND_CP) {
+    && legalSeeGainFor(i.fenBefore, mv.from, other(mover)) <= 0 && lockedBefore.length > 0 && cost != null && cost <= SOUND_CP) {
     const home = minorsHome(after, mover);
     if (home > 0) out.push({ kind: 'second-move', mine, piece: mv.piece, to: mv.to, home, closed: closedCentre(before, lockedBefore.length) });
   }
@@ -992,7 +992,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   if ((mv.piece === 'n' || mv.piece === 'b') && !mv.captured && mv.to[1] === (mover === 'w' ? '1' : '8') && mv.from[1] !== mv.to[1] && cost != null && cost <= 20) {
     const probe = boardOf(fenAfter.replace(/ [wb] /, ` ${mover} `).replace(/ [a-h][36] /, ' - '));
     const covers = probe ? [...new Set(probe.moves({ verbose: true }).filter((m) => m.from === mv.to).map((m) => m.to))] : [];
-    const front = covers.filter((sq) => { const p = after.get(sq as Square); return !p || p.color === mover; });
+    const front = covers.filter((sq) => { const p = after.get(sq); return !p || p.color === mover; });
     if (front.length >= 2) out.push({ kind: 'defender-back', mine, piece: mv.piece, to: mv.to, covers: front });
   }
 
@@ -1054,7 +1054,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // simpler move (no pawn grab) keeps nearly the same score: the practical
   // choice in a fast game.
   if (mine && mv.captured === 'p' && mv.piece !== 'p' && mv.piece !== 'k' && playedCost != null && playedCost <= 30 && playedCp != null && Math.abs(playedCp) < 300
-    && after.attackers(mv.to as Square, other(mover)).length > 0 && legalSeeGainFor(fenAfter, mv.to as Square, other(mover)) <= 0) {
+    && after.attackers(mv.to, other(mover)).length > 0 && legalSeeGainFor(fenAfter, mv.to, other(mover)) <= 0) {
     for (const l of i.before) {
       const u = l.moves[0];
       if (!u || u === playedUci) continue;
@@ -1078,7 +1078,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       if (lc == null || playedCp - lc < 75) continue;
       const probe = boardOf(i.fenBefore);
       let fm; try { fm = probe!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
-      const sac = fm.piece !== 'p' && fm.piece !== 'k' && legalSeeGainFor(probe!.fen(), fm.to as Square, other(mover)) >= MATERIAL_VALUE[fm.piece] - (fm.captured ? MATERIAL_VALUE[fm.captured] : 0) && MATERIAL_VALUE[fm.piece] > (fm.captured ? MATERIAL_VALUE[fm.captured] : 0);
+      const sac = fm.piece !== 'p' && fm.piece !== 'k' && legalSeeGainFor(probe!.fen(), fm.to, other(mover)) >= MATERIAL_VALUE[fm.piece] - (fm.captured ? MATERIAL_VALUE[fm.captured] : 0) && MATERIAL_VALUE[fm.piece] > (fm.captured ? MATERIAL_VALUE[fm.captured] : 0);
       const how = probe!.inCheck() ? 'check' : sac ? 'sacrifice' : null;
       if (how) { out.push({ kind: 'plain-move', seat: 'student', flashy: fm.san, how, gapCp: playedCp - lc }); break; }
     }
@@ -1096,7 +1096,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     if ((mv.piece === 'n' || mv.piece === 'b') && HOME[`${mover}${mv.piece}`].includes(mv.from) && fullmoveNo <= 15) jobs.push({ job: 'develops', piece: mv.piece });
     const threat = newThreat(i.fenBefore, i.san);
     if (threat) jobs.push({ job: 'threatens', unit: threat });
-    if (mv.captured && mv.captured !== 'p' && legalSeeGainFor(fenAfter, mv.to as Square, other(mover)) <= 0) jobs.push({ job: 'wins', unit: { square: mv.to, piece: mv.captured } });
+    if (mv.captured && mv.captured !== 'p' && legalSeeGainFor(fenAfter, mv.to, other(mover)) <= 0) jobs.push({ job: 'wins', unit: { square: mv.to, piece: mv.captured } });
     const answers = jobs.some((j) => j.job === 'blocks-check' || j.job === 'defends');
     if (jobs.length >= 2 && answers && (playedCost == null || playedCost <= 50)) out.push({ kind: 'two-jobs', mine, jobs });
   }
@@ -1232,7 +1232,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       const cp = cpFor(l, them);
       if (!take || !take.m.captured || take.m.captured === 'p' || cp == null || theirBest == null) continue;
       if (theirBest - cp < IMPOSSIBLE_GAP_CP) continue;
-      if (legalSeeGainFor(fenAfter, take.m.to as Square, them) < 3) continue;
+      if (legalSeeGainFor(fenAfter, take.m.to, them) < 3) continue;
       const answer = playUci(take.c.fen(), l.moves[1]);
       // A plain take-back on the same square is a trade, not the hidden idea.
       if (!answer || answer.m.to === take.m.to) continue;
@@ -1273,7 +1273,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       if (!reply || reply.m.captured || reply.m.piece === 'p' || reply.m.piece === 'k' || !covers.includes(reply.m.to)) continue;
       // An ANSWER: from that square their piece hits a piece of the student's
       // (a minor or more) — the counterplay the pawn move takes away.
-      const hitsPiece = reply.c.board().flat().some((u) => !!u && u.color === mover && u.type !== 'p' && u.type !== 'k' && reply.c.attackers(u.square, them).includes(reply.m.to as Square));
+      const hitsPiece = reply.c.board().flat().some((u) => !!u && u.color === mover && u.type !== 'p' && u.type !== 'k' && reply.c.attackers(u.square, them).includes(reply.m.to));
       if (!hitsPiece) continue;
       // The square was free for it before: no pawn of the student's covered it.
       if (attackersOf(before, reply.m.to, mover).some((u) => u.piece === 'p')) continue;
@@ -1329,7 +1329,9 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     } catch { first = false; }
     const st = namedStructureStanding(i.fenBefore, i.san);
     const o = st?.instead?.[i.student] ?? null;
-    const brk = o ? { square: o.square, hits: o.hits, held: st?.held?.[i.student]?.square ?? null, wing: (o.square[0] >= 'f' ? 'kingside' : o.square[0] <= 'c' ? 'queenside' : 'centre') as 'kingside' | 'queenside' | 'centre', dot: (i.student === 'b' ? '…' : '') as '…' | '' } : null;
+    const wing: 'kingside' | 'queenside' | 'centre' = o ? (o.square[0] >= 'f' ? 'kingside' : o.square[0] <= 'c' ? 'queenside' : 'centre') : 'centre';
+    const dot: '…' | '' = i.student === 'b' ? '…' : '';
+    const brk = o ? { square: o.square, hits: o.hits, held: st?.held?.[i.student]?.square ?? null, wing, dot } : null;
     const stops: Array<{ san: string; stops: string; now: boolean }> = [];
     const PROPHYLAXIS = new Set(['pin', 'kick', 'fork']);
     const stopOf = (fen: string, san: string): string | null => moveStops(fen, san, true).find((x) => PROPHYLAXIS.has(x.kind) && !/answers/.test(x.would))?.san ?? null;
@@ -1364,7 +1366,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // pawns or more, no mate), and only one move keeps it there — the next best
   // gives a pawn or more back and drops under the winning bar. Either seat.
   if (fullmoveNo >= 10 && moverLines.length >= 2 && moverLines[0].cp != null && moverLines[1].cp != null && moverLines[0].san && moverLines[1].san) {
-    const b0 = moverLines[0].cp as number; const b1 = moverLines[1].cp as number;
+    const b0 = moverLines[0].cp; const b1 = moverLines[1].cp;
     // A quiet only-move is the hard one to find; a capture or check is the move anyone looks at first.
     const quietOnly = !/[x+#]/.test(moverLines[0].san);
     if (quietOnly && b0 >= WON_CP && b0 < 5000 && b1 < WON_CP && b0 - b1 >= 100) out.push({ kind: 'won-not-simple', mine, only: moverLines[0].san, next: moverLines[1].san, bestCp: b0, nextCp: b1 });
@@ -1379,7 +1381,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     }
     const theirs = contacts.filter((x) => after.get(x.from as Square)?.color !== mover).length;
     const yours = contacts.length - theirs;
-    const spread = moverLines.length >= 5 && moverLines[0].cp != null && moverLines[4].cp != null ? (moverLines[0].cp as number) - (moverLines[4].cp as number) : 0;
+    const spread = moverLines.length >= 5 && moverLines[0].cp != null && moverLines[4].cp != null ? (moverLines[0].cp) - (moverLines[4].cp) : 0;
     if (mine && contacts.length >= 8 && theirs >= 2 && yours >= 2 && spread >= 30 && fullmoveNo >= 10) out.push({ kind: 'dynamic', mine, contacts });
   }
 
@@ -1388,9 +1390,9 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
 
   // THE PUNISHMENT HAS AN ORDER. Winning, one move clearly cleanest, a line to it.
   if (mine && playedLine === i.before[0] && moverLines.length >= 2 && moverLines[0].cp != null && moverLines[1].cp != null && moverLines[1].san) {
-    const gap = (moverLines[0].cp as number) - (moverLines[1].cp as number);
+    const gap = (moverLines[0].cp) - (moverLines[1].cp);
     const order = lineSans(i.fenBefore, i.before[0].moves, 5);
-    if ((moverLines[0].cp as number) >= 300 && gap >= 100 && order.length >= 5 && (moverLines[0].cp as number) < 10000) {
+    if ((moverLines[0].cp) >= 300 && gap >= 100 && order.length >= 5 && (moverLines[0].cp) < 10000) {
       out.push({ kind: 'punish-order', seat: 'student', order, next: moverLines[1].san, gapCp: gap });
     }
   }
@@ -1405,7 +1407,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       const probe = boardOf(fenAfter);
       for (const m of probe?.moves({ verbose: true }) ?? []) {
         if (!m.captured || m.captured === 'k') continue;
-        if (legalSeeGainFor(fenAfter, m.to as Square, other(mover)) <= 0) continue;
+        if (legalSeeGainFor(fenAfter, m.to, other(mover)) <= 0) continue;
         if (!threat || MATERIAL_VALUE[m.captured] > MATERIAL_VALUE[threat.target.piece]) threat = { by: { square: m.from, piece: m.piece }, target: { square: m.to, piece: m.captured } };
       }
       const watch = threat ? null : lineSans(fenAfter, i.after[0]?.moves ?? [], 1)[0] ?? null;
@@ -1458,10 +1460,10 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   {
     const winsSomething = (side: Color): boolean => {
       const probe = boardOf(asIfToMove(fenAfter, side));
-      return (probe?.moves({ verbose: true }) ?? []).some((m) => !!m.captured && legalSeeGainFor(fenAfter, m.to as Square, side) > 0);
+      return (probe?.moves({ verbose: true }) ?? []).some((m) => !!m.captured && legalSeeGainFor(fenAfter, m.to, side) > 0);
     };
     const al = i.after.map((l) => cpFor(l, other(mover)));
-    const calm = al.length >= 3 && al.every((x) => x != null) && (al[0] as number) - (al[2] as number) <= 25 && Math.abs(al[0] as number) < 80;
+    const calm = al.length >= 3 && al.every((x) => x != null) && (al[0]) - (al[2]) <= 25 && Math.abs(al[0]) < 80;
     if (fullmoveNo >= 6 && fullmoveNo <= 25 && !after.inCheck() && !mv.captured && calm && !winsSomething('w') && !winsSomething('b')) out.push({ kind: 'quiet', mine });
   }
 
@@ -1517,7 +1519,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   if (mine && mv.piece === 'p' && !mv.captured && playedLine !== i.before[0] && playedCost != null && playedCost <= 40 && moverLines[0].san) {
     const bestUci = i.before[0].moves[0];
     const b = boardOf(i.fenBefore); let bm; try { bm = b?.move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }); } catch { bm = null; }
-    if (b && bm && bm.from !== mv.from && legalSeeGainFor(b.fen(), mv.from as Square, other(mover)) > 0 && legalSeeGainFor(i.fenBefore, mv.from as Square, other(mover)) <= 0) {
+    if (b && bm && bm.from !== mv.from && legalSeeGainFor(b.fen(), mv.from, other(mover)) > 0 && legalSeeGainFor(i.fenBefore, mv.from, other(mover)) <= 0) {
       out.push({ kind: 'save-or-play', seat: 'student', pawn: mv.from, best: moverLines[0].san, gapCp: playedCost });
     }
   }
@@ -1659,7 +1661,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       const aim = kingRing(king).find((z) => {
         const occ = after.get(z as Square);
         if (occ && occ.color === mover) return false;
-        return after.attackers(z as Square, mover).includes(mv.to as Square) && !before.attackers(z as Square, mover).includes(mv.from as Square);
+        return after.attackers(z as Square, mover).includes(mv.to) && !before.attackers(z as Square, mover).includes(mv.from);
       });
       if (aim) out.push({ kind: 'calm-threat', mine, piece: mv.piece, to: mv.to, aim, king, gainCp: moverAfter - moverBefore });
     }
@@ -1782,12 +1784,12 @@ function roundFour(x: R4): HabitMoment[] {
           if (m2.captured || m2.piece === 'k') continue;
           const c2 = boardOf(fenAfter); if (!c2) continue;
           try { c2.move(m2.san); } catch { continue; }
-          if (!c2.attackers(p.square, them).includes(m2.to as Square)) continue;
+          if (!c2.attackers(p.square, them).includes(m2.to)) continue;
           moves.push(m2.san);
           const c3 = boardOf(c2.fen());
           let took = false;
           try { took = !!c3 && !!c3.move({ from: p.square, to: m2.to }); } catch { took = false; }
-          if (!took || !c3 || c3.attackers(m2.to as Square, them).length > 0) { answered = false; break; }
+          if (!took || !c3 || c3.attackers(m2.to, them).length > 0) { answered = false; break; }
         }
         if (answered && moves.length > 0) next.push({ unit: { square: p.square, piece: p.type }, moves });
       }
@@ -1922,7 +1924,7 @@ function roundFour(x: R4): HabitMoment[] {
           const c2 = boardOf(fen); if (!c2) return null;
           try { c2.move(m.san); } catch { return null; }
           const engineBest = `${m.from}${m.to}${m.promotion ?? ''}` === bestUci;
-          if (!engineBest && legalSeeGainFor(c2.fen(), m.to as Square, other(studentSide)) > 0) return null;
+          if (!engineBest && legalSeeGainFor(c2.fen(), m.to, other(studentSide)) > 0) return null;
           const hit = hitBy(c2.fen(), m.to, other(studentSide));
           return targets.find((t) => hit.some((h) => h.square === t.square)) ?? null;
         };
@@ -2104,7 +2106,7 @@ function roundFour(x: R4): HabitMoment[] {
     const u = i.after[0].moves[0];
     const pawn = after.get(u.slice(0, 2) as Square);
     const one = Math.abs(Number(u[3]) - Number(u[1])) === 1 && u[0] === u[2];
-    if (pawn?.type === 'p' && pawn.color === them && one && after.attackers(u.slice(0, 2) as Square, mover).includes(mv.to as Square) && !before.attackers(u.slice(0, 2) as Square, mover).length) {
+    if (pawn?.type === 'p' && pawn.color === them && one && after.attackers(u.slice(0, 2) as Square, mover).includes(mv.to) && !before.attackers(u.slice(0, 2) as Square, mover).length) {
       const dark = (sq: string): boolean => (sq.charCodeAt(0) - 96 + Number(sq[1])) % 2 === 0;
       const colour = dark(u.slice(0, 2)) ? 'dark' : 'light';
       const bishops = (side: Color): number => after.board().flat().filter((p) => p && p.type === 'b' && p.color === side && dark(p.square) === (colour === 'dark')).length;
@@ -2139,7 +2141,7 @@ function roundFour(x: R4): HabitMoment[] {
       if (bestCp == null || cp == null || bestCp - cp < 100 || l.mate != null) continue;
       const push = playUci(fenAfter, l.moves[0]);
       if (!push || push.m.piece !== 'p' || push.m.captured) continue;
-      const hit = push.c.board().flat().find((p) => p && p.color === mover && p.type !== 'p' && p.type !== 'k' && push.c.attackers(p.square, them).includes(push.m.to as Square));
+      const hit = push.c.board().flat().find((p) => p && p.color === mover && p.type !== 'p' && p.type !== 'k' && push.c.attackers(p.square, them).includes(push.m.to));
       if (!hit) continue;
       const take = playUci(push.c.fen(), l.moves[1]);
       // The mate threat is the point only when the capture takes no more than
@@ -2198,7 +2200,7 @@ function roundFour(x: R4): HabitMoment[] {
     let best: { unit: Unit; by: Unit } | null = null;
     for (const row of after.board()) for (const p of row) {
       if (!p || p.color !== mover || p.type === 'k' || p.square === mv.to) continue;
-      if (!before.attackers(p.square, mover).includes(mv.from as Square)) continue;
+      if (!before.attackers(p.square, mover).includes(mv.from)) continue;
       if (legalSeeGainFor(i.fenBefore, p.square, them) > 0 || legalSeeGainFor(fenAfter, p.square, them) <= 0) continue;
       const by = attackersOf(after, p.square, them)[0];
       if (by && (!best || MATERIAL_VALUE[p.type] > MATERIAL_VALUE[best.unit.piece])) best = { unit: { square: p.square, piece: p.type }, by };
@@ -2209,13 +2211,13 @@ function roundFour(x: R4): HabitMoment[] {
   // ASK WHAT HAPPENS ON EACH SQUARE (his "ask what happens if you play the
   // move"): the student's attacked piece steps away, and some of its squares
   // would lose it.
-  if (mine && !mv.captured && mv.piece !== 'p' && mv.piece !== 'k' && !before.inCheck() && legalSeeGainFor(i.fenBefore, mv.from as Square, them) > 0) {
+  if (mine && !mv.captured && mv.piece !== 'p' && mv.piece !== 'k' && !before.inCheck() && legalSeeGainFor(i.fenBefore, mv.from, them) > 0) {
     const bad: string[] = []; let safe = 0;
     for (const m of before.moves({ verbose: true })) {
       if (m.from !== mv.from || m.captured) continue;
       const c2 = boardOf(i.fenBefore); if (!c2) continue;
       try { c2.move(m.san); } catch { continue; }
-      if (legalSeeGainFor(c2.fen(), m.to as Square, them) > 0) bad.push(m.to); else safe += 1;
+      if (legalSeeGainFor(c2.fen(), m.to, them) > 0) bad.push(m.to); else safe += 1;
     }
     const uniqBad = [...new Set(bad)];
     if (uniqBad.length > 0 && !uniqBad.includes(mv.to)) out.push({ kind: 'escape-squares', seat: 'student', piece: mv.piece, from: mv.from, to: mv.to, bad: uniqBad, safe });
@@ -2309,10 +2311,10 @@ function roundFour(x: R4): HabitMoment[] {
       for (const row of after.board()) for (const p of row) {
         if (found || !p || p.color !== i.student || p.type === 'p' || p.type === 'k') continue;
         if (legalSeeGainFor(fenAfter, p.square, mover) <= 0) continue;
-        const was = before.get(p.square as Square);
+        const was = before.get(p.square);
         if (!was || was.color !== i.student || was.type !== p.type) continue;
         const by = attackersOf(after, p.square, mover)[0];
-        if (!by || !before.attackers(p.square as Square, mover).includes(by.square as Square)) continue;
+        if (!by || !before.attackers(p.square, mover).includes(by.square as Square)) continue;
         if (best.slice(0, 2) !== p.square && best.slice(2, 4) !== by.square) continue;
         found = { unit: { square: p.square, piece: p.type }, by };
       }
@@ -2354,9 +2356,9 @@ function roundFour(x: R4): HabitMoment[] {
     }
     // the retreat played: the piece was hit by a pawn and a trade was there
     if ((mv.piece === 'n' || mv.piece === 'b') && !mv.captured && !before.inCheck() && backward(mover, mv.from, mv.to)
-      && attackersOf(before, mv.from as Square, them).some((a) => a.piece === 'p') && (playedCost == null || playedCost <= 30)) {
+      && attackersOf(before, mv.from, them).some((a) => a.piece === 'p') && (playedCost == null || playedCost <= 30)) {
       const trade = minorTrade(boardOf(i.fenBefore)!, mv.from);
-      const pawn = attackersOf(before, mv.from as Square, them).find((a) => a.piece === 'p');
+      const pawn = attackersOf(before, mv.from, them).find((a) => a.piece === 'p');
       if (trade && pawn) out.push({ kind: 'retreat-or-trade', mine, stage: 'retreat', piece: mv.piece, from: mv.from, retreat: mv.san, trade, pawn: pawn.square });
     }
   }
@@ -2464,8 +2466,8 @@ function roundFour(x: R4): HabitMoment[] {
         for (const m of after.moves({ verbose: true })) {
           if (m.piece === 'k' || m.captured || !between(mv.to, king).includes(m.to)) continue;
           const b2 = new Chess(after.fen()); b2.move(m.san);
-          if (b2.attackers(m.to as Square, mover).length === 0) continue;
-          const g = b2.attackers(m.to as Square, them)[0];
+          if (b2.attackers(m.to, mover).length === 0) continue;
+          const g = b2.attackers(m.to, them)[0];
           const gp = g ? b2.get(g) : null;
           if (gp) return { san: m.san, square: m.to, guard: gp.type, guardOn: g };
         }

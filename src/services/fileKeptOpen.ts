@@ -35,7 +35,7 @@ export function fileKeptOpen(fen: string, san: string, reads: readonly WeighRead
   const p = read(`${played.from}${played.to}`);
   if (!p || p.mate != null) return null;
   const best = Math.max(...reads.map((r) => score(r, sgn)));
-  for (const alt of c.moves({ square: played.from as Square, verbose: true })) {
+  for (const alt of c.moves({ square: played.from, verbose: true })) {
     if (alt.to === played.to || alt.captured || alt.to[0] === played.to[0]) continue;
     const ar = read(`${alt.from}${alt.to}`);
     if (!ar || ar.mate != null || Math.abs(score(ar, sgn) - score(p, sgn)) > SAME_CP) continue;

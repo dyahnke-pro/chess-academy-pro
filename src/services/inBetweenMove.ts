@@ -177,7 +177,7 @@ export function takesFirst(fenBefore: string, san: string, bestUci: string | nul
         const hits: string[] = [];
         for (const sq of d.board().flat()) {
           if (!sq || sq.color !== them || !['k', 'q', 'r'].includes(sq.type)) continue;
-          if (d.attackers(sq.square as Square, me).includes(m.to as Square)) hits.push(FIRST_NAME[sq.type]);
+          if (d.attackers(sq.square, me).includes(m.to)) hits.push(FIRST_NAME[sq.type]);
         }
         hits.sort((a, b) => ['king', 'queen', 'rook'].indexOf(a) - ['king', 'queen', 'rook'].indexOf(b));
         then = { san: m.san, hits };
@@ -186,7 +186,7 @@ export function takesFirst(fenBefore: string, san: string, bestUci: string | nul
   } catch { then = null; }
   let played;
   try { played = new Chess(fenBefore).move(san); } catch { return null; }
-  return { san: best.san, from: best.from, to: best.to, piece: best.piece, captured: (best.captured ?? 'p') as PieceSymbol,
+  return { san: best.san, from: best.from, to: best.to, piece: best.piece, captured: (best.captured ?? 'p'),
     found: played.from === best.from && played.to === best.to, gapCp, check, doubled, then };
 }
 

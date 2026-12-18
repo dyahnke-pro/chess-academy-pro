@@ -207,7 +207,7 @@ export function guardTakenBy(fenBefore: string, san: string): { owner: Color; gu
   const b0 = new Chess(fenBefore);
   for (const y of unitsOf(b0, foe)) {
     if (y.piece === 'k' || y.square === m.to) continue;
-    if (!b0.attackers(y.square, foe).includes(m.to as Square)) continue;
+    if (!b0.attackers(y.square, foe).includes(m.to)) continue;
     if (!b0.attackers(y.square, owner).length) continue;
     if (legalSeeGainFor(fenBefore, y.square, owner) > 0) continue;
     const after = new Chess(before.fen());
@@ -216,10 +216,10 @@ export function guardTakenBy(fenBefore: string, san: string): { owner: Color; gu
     if (recs.length) {
       const r = recs.sort((x, z) => UNIT_VAL[x.piece] - UNIT_VAL[z.piece])[0];
       const d = new Chess(after.fen()); d.move(r.san); rec = r.san; board = d;
-      if (board.attackers(y.square, foe).includes(r.to as Square)) continue;
+      if (board.attackers(y.square, foe).includes(r.to)) continue;
     }
     if (legalSeeGainFor(board.fen(), y.square, owner) <= 0) continue;
-    return { owner, guard: { square: m.to as Square, piece: m.captured }, target: { square: y.square, piece: y.piece }, recapture: rec };
+    return { owner, guard: { square: m.to, piece: m.captured }, target: { square: y.square, piece: y.piece }, recapture: rec };
   }
   return null;
 }
@@ -240,7 +240,7 @@ export function guardChasedBy(fenBefore: string, san: string): { owner: Color; g
     if (guards.length !== 1 || !b0.attackers(y.square, owner).length) continue;
     if (legalSeeGainFor(fenBefore, y.square, owner) > 0) continue;
     const g = guards[0];
-    if (!c.attackers(g, owner).includes(m.to as Square)) continue;
+    if (!c.attackers(g, owner).includes(m.to)) continue;
     const replies = c.moves({ verbose: true });
     if (!replies.length) continue;
     let all = true; let take = '';
@@ -267,10 +267,10 @@ export function guardCaptureOn(fen: string, played: { from: string; to: string }
   for (const x of pre.moves({ verbose: true })) {
     if (!x.captured || x.captured === 'p' || x.piece === 'k') continue;
     if (played && x.from === played.from && x.to === played.to) continue;
-    const guard = { square: x.to as Square, piece: x.captured };
+    const guard = { square: x.to, piece: x.captured };
     for (const t of unitsOf(pre, foe)) {
       if (t.piece === 'k' || t.square === x.to) continue;
-      if (!pre.attackers(t.square, foe).includes(x.to as Square)) continue;
+      if (!pre.attackers(t.square, foe).includes(x.to)) continue;
       const a0 = bearers(pre, t.square, mover).filter((u) => u.piece !== 'k').length;
       const d0 = bearers(pre, t.square, foe).length;
       if (a0 === 0) continue;
@@ -285,7 +285,7 @@ export function guardCaptureOn(fen: string, played: { from: string; to: string }
       if (legalSeeGainFor(b.fen(), t.square, mover) <= 0) continue;
       const nx = b.moves({ verbose: true }).filter((r) => r.to === t.square && r.captured).sort((p, q) => UNIT_VAL[p.piece] - UNIT_VAL[q.piece])[0];
       if (!nx) continue;
-      return { owner: mover, take: x.san, from: x.from as Square, guard, target: t, retake: re ? re.san : null, next: nx.san, nextFrom: nx.from as Square, attackers: a1.length, defenders: d1.length, gainPawns: (re ? 0 : UNIT_VAL[x.captured]) + legalSeeGainFor(b.fen(), t.square, mover) };
+      return { owner: mover, take: x.san, from: x.from, guard, target: t, retake: re ? re.san : null, next: nx.san, nextFrom: nx.from, attackers: a1.length, defenders: d1.length, gainPawns: (re ? 0 : UNIT_VAL[x.captured]) + legalSeeGainFor(b.fen(), t.square, mover) };
     }
   }
   return null;

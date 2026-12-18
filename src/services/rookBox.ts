@@ -37,7 +37,7 @@ function boxFor(c: Chess, owner: Color, student: Color): RookBox | null {
     if (!shut || !cutters.length) continue;
     // two different pieces when both sides are cut by pieces
     if (cutters.length === 2 && cutters[0].square === cutters[1].square) continue;
-    const on = line === 'file' ? `${king.square[0]}-file` : `${kr === 1 ? 'first' : kr === 8 ? 'eighth' : `${['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][kr]}`} rank`;
+    const on = line === 'file' ? `${king.square[0]}-file` : `${kr === 1 ? 'first' : kr === 8 ? 'eighth' : ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][kr]} rank`;
     const mine = attacker === student;
     const held = cutters.map((x) => `${mine ? 'your' : 'their'} ${x.piece} on ${x.square} holds the ${x.holds}`).join(' and ');
     const edge = cutters.length === 1 ? ' and the edge of the board is on the other side' : '';

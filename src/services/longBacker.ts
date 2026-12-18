@@ -37,14 +37,14 @@ export function longBackers(sans: readonly string[]): LongBacker[] {
     if (m.flags.includes('q')) { arrived.set(m.color === 'w' ? 'd1' : 'd8', { at: i, san: m.san }); arrived.delete(m.color === 'w' ? 'a1' : 'a8'); }
     if (!m.captured) continue;
     const them: Color = m.color === 'w' ? 'b' : 'w';
-    const guarded = b.attackers(m.to as Square, them).length > 0;
+    const guarded = b.attackers(m.to, them).length > 0;
     if (!guarded || !(VALUE[m.piece] > VALUE[m.captured] || b.inCheck())) continue;
-    for (const sq of b.attackers(m.to as Square, m.color)) {
+    for (const sq of b.attackers(m.to, m.color)) {
       const p = b.get(sq);
       if (!p || p.type !== 'b') continue;
       const a = arrived.get(sq);
       if (!a || i - a.at < MIN_WAIT_PLIES) continue;
-      out.push({ at: i, side: m.color, capture: m.san, square: m.to as Square, bishop: sq, placed: a.san, placedAt: a.at });
+      out.push({ at: i, side: m.color, capture: m.san, square: m.to, bishop: sq, placed: a.san, placedAt: a.at });
       break;
     }
   }

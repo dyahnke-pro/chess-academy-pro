@@ -87,7 +87,7 @@ function movesFrom(board: Chess, s: Square): Array<{ to: Square; captured?: Piec
   if (!p) return [];
   const b = asSide(board, p.color);
   if (!b) return [];
-  try { return b.moves({ square: s, verbose: true }).map((m) => ({ to: m.to as Square, captured: m.captured as PieceSymbol | undefined })); } catch { return []; }
+  try { return b.moves({ square: s, verbose: true }).map((m) => ({ to: m.to, captured: m.captured })); } catch { return []; }
 }
 
 // ───────────── squareGuards ─────────────
@@ -112,31 +112,31 @@ export function squareGuards(fenBefore: string, san: string): SquareGuardsRead |
   const hitBy: Partial<Record<Square, Square>> = {};
   for (const c of cells(after)) {
     if (c.color !== me || c.type === 'k' || c.square === m.to) continue;
-    if (!after.attackers(c.square, me).includes(m.to as Square)) continue;
-    if (before.attackers(c.square, me).includes(m.from as Square)) continue;
+    if (!after.attackers(c.square, me).includes(m.to)) continue;
+    if (before.attackers(c.square, me).includes(m.from)) continue;
     const hit = after.attackers(c.square, them);
     if (hit.length > 0) { guards.push(c.square); hitBy[c.square] = hit[0]; continue; }
     if (pawnGuards(after, c.square, me).length === 0) guards.push(c.square);
   }
   const anyHit = Object.keys(hitBy).length > 0;
   // A piece running from an attack is not stepping back to defend.
-  if (before.attackers(m.from as Square, them).length > 0) return null;
+  if (before.attackers(m.from, them).length > 0) return null;
   if (guards.length < 2 && !anyHit) return null;
   const retreat = relRank(m.to, me) < relRank(m.from, me);
-  const room = movesFrom(after, m.to as Square).length;
+  const room = movesFrom(after, m.to).length;
   let quieter: SquareGuardsRead['quieter'] = null;
-  for (const alt of before.moves({ square: m.from as Square, verbose: true })) {
+  for (const alt of before.moves({ square: m.from, verbose: true })) {
     if (alt.to === m.to || alt.captured) continue;
     const c = new Chess(fenBefore);
     try { c.move({ from: alt.from, to: alt.to }); } catch { continue; }
-    if (c.attackers(alt.to as Square, them).length > 0) continue;
-    const altRoom = movesFrom(c, alt.to as Square).length;
-    if (altRoom >= 2 * room && altRoom >= room + 3 && (!quieter || altRoom > quieter.altRoom)) quieter = { square: alt.to as Square, room, altRoom };
+    if (c.attackers(alt.to, them).length > 0) continue;
+    const altRoom = movesFrom(c, alt.to).length;
+    if (altRoom >= 2 * room && altRoom >= room + 3 && (!quieter || altRoom > quieter.altRoom)) quieter = { square: alt.to, room, altRoom };
   }
   // Said for a modest square or a step back to defend; a forward move that
   // happens to guard something says its own job first.
   if (!quieter && !(retreat && guards.length > 0)) return null;
-  return { piece: m.piece, from: m.from as Square, to: m.to as Square, mover: me, guards: guards.sort(), hitBy, quieter, retreat };
+  return { piece: m.piece, from: m.from, to: m.to, mover: me, guards: guards.sort(), hitBy, quieter, retreat };
 }
 
 // ───────────── ownSquareTaken ─────────────
@@ -163,10 +163,10 @@ export function ownSquareTaken(fenBefore: string, san: string): OwnSquareTakenRe
     if (!n || n.type !== 'n' || n.color !== me) continue;
     const was = knightRoom(before, home, me);
     const now = knightRoom(after, home, me);
-    if (!was.includes(m.to as Square) || now.includes(m.to as Square) || now.length > 2) continue;
+    if (!was.includes(m.to) || now.includes(m.to) || now.length > 2) continue;
     // The square taken was its best: nearer the centre than every one left.
     if (!now.every((s) => offCentre(s) > offCentre(m.to))) continue;
-    return { mover: me, to: m.to as Square, moved: m.piece, knight: home, left: now.sort() };
+    return { mover: me, to: m.to, moved: m.piece, knight: home, left: now.sort() };
   }
   return null;
 }
@@ -227,7 +227,7 @@ export function vacatedFor(fenBefore: string, san: string, line: readonly string
   if (!p) return null;
   const { before, after, m } = p;
   if (m.captured || m.flags.includes('k') || m.flags.includes('q')) return null;
-  const left = m.from as Square;
+  const left = m.from;
   // The engine half: the first of the mover's next moves that lands a piece
   // (not a pawn, not the king) on the square, by a piece that has not moved since.
   let arrival: { piece: PieceSymbol; from: Square; san: string; when: 'next' | 'later' } | null = null;
@@ -238,9 +238,9 @@ export function vacatedFor(fenBefore: string, san: string, line: readonly string
         const mv = c.move(line[i]);
         if (!mv) break;
         if (i % 2 === 0 || mv.to !== left) continue;
-        const stood = after.get(mv.from as Square);
+        const stood = after.get(mv.from);
         if (mv.from !== m.to && mv.piece !== 'p' && mv.piece !== 'k' && stood && stood.type === mv.piece && stood.color === m.color) {
-          arrival = { piece: mv.piece, from: mv.from as Square, san: mv.san, when: i === 1 ? 'next' : 'later' };
+          arrival = { piece: mv.piece, from: mv.from, san: mv.san, when: i === 1 ? 'next' : 'later' };
         }
         break;
       }
@@ -251,9 +251,9 @@ export function vacatedFor(fenBefore: string, san: string, line: readonly string
   let relieved: VacatedRead['relieved'];
   let watcher: { piece: PieceSymbol; from: Square } | null = null;
   if (m.piece === 'p' && pawnGuards(before, left, m.color).length === 0) {
-    const guard = pawnGuards(after, m.to as Square, m.color)[0];
+    const guard = pawnGuards(after, m.to, m.color)[0];
     const watchers = before.attackers(left, m.color).filter((s) => { const t = before.get(s)?.type; return t !== 'p' && t !== 'k'; });
-    if (guard && arrival && watchers.includes(arrival.from)) relieved = { to: m.to as Square, guard };
+    if (guard && arrival && watchers.includes(arrival.from)) relieved = { to: m.to, guard };
     else if (guard && !arrival && watchers.length === 1 && pawnGuards(after, left, other(m.color)).length === 0) {
       // No line to lean on: the read stands only when the pawn had ONE piece
       // watching it, that piece can legally step onto the square, and no pawn
@@ -261,7 +261,7 @@ export function vacatedFor(fenBefore: string, san: string, line: readonly string
       const w = watchers[0];
       const own = asSide(after, m.color);
       if (own && own.moves({ square: w, verbose: true }).some((x) => x.to === left)) {
-        relieved = { to: m.to as Square, guard };
+        relieved = { to: m.to, guard };
         watcher = { piece: (before.get(w)?.type ?? 'n'), from: w };
       }
     }
@@ -291,7 +291,7 @@ export function rimSquare(fenBefore: string, san: string): RimSquareRead | null 
       if (!n || n.type !== 'n' || n.color !== me) continue;
       const eyes = knightHops(s).filter((t) => relRank(t, me) >= 5 && after.get(t)?.color !== me && noPawnCanChallenge(after, t, me));
       if (eyes.length === 0) continue;
-      return { mover: me, pawn: m.to as Square, knight: k, square: s, eyes: eyes.sort() };
+      return { mover: me, pawn: m.to, knight: k, square: s, eyes: eyes.sort() };
     }
   }
   return null;
@@ -318,7 +318,7 @@ export function knightReroute(fenBefore: string, san: string): RerouteRead | nul
     if (hit.length > 0 && (pawnGuards(after, t, me).length === 0 || hit.some((a) => VALUE[after.get(a)?.type ?? 'p'] <= VALUE.n))) continue;
     const eyes = ahead(t, me).filter((x) => after.get(x)?.color !== me);
     if (eyes.length < 2) continue;
-    if (!best || eyes.length > best.eyes.length || (eyes.length === best.eyes.length && offCentre(t) < offCentre(best.next))) best = { mover: me, at: m.to as Square, next: t, eyes: eyes.sort() };
+    if (!best || eyes.length > best.eyes.length || (eyes.length === best.eyes.length && offCentre(t) < offCentre(best.next))) best = { mover: me, at: m.to, next: t, eyes: eyes.sort() };
   }
   return best;
 }
@@ -426,19 +426,19 @@ export function guardLost(fenBefore: string, san: string): GuardLostRead | null 
   const me = m.color; const them = other(me);
   for (const c of cells(after)) {
     if (c.color !== me || c.type !== 'p' || c.square === m.to) continue;
-    if (!pawnGuards(before, c.square, me).includes(m.from as Square) || pawnGuards(after, c.square, me).length > 0) continue;
+    if (!pawnGuards(before, c.square, me).includes(m.from) || pawnGuards(after, c.square, me).length > 0) continue;
     const openFile = !cells(after).some((x) => x.color === them && x.type === 'p' && x.square[0] === c.square[0]);
     if (!openFile && after.attackers(c.square, them).length === 0) continue;
     // THE KING DOES THE PAWN'S JOB (mirror -FRuDd_oXz4 #44): the mover's own
     // king guards the pawn left behind.
     const king = after.attackers(c.square, me).find((g) => after.get(g)?.type === 'k');
-    return { mover: me, pawn: m.to as Square, left: c.square, piece: 'p', ...(king ? { king } : {}) };
+    return { mover: me, pawn: m.to, left: c.square, piece: 'p', ...(king ? { king } : {}) };
   }
   // …or a knight or bishop that leaned on it (his "drawback of b6: the c6
   // knight loses its pawn guard"), one their pieces already hit.
   for (const c of cells(after)) {
     if (c.color !== me || (c.type !== 'n' && c.type !== 'b')) continue;
-    if (!pawnGuards(before, c.square, me).includes(m.from as Square) || pawnGuards(after, c.square, me).length > 0) continue;
+    if (!pawnGuards(before, c.square, me).includes(m.from) || pawnGuards(after, c.square, me).length > 0) continue;
     let queenTo: Square | null = null;
     if (after.attackers(c.square, them).length === 0) {
       // or their queen can hit it next move from a square it is safe on
@@ -458,10 +458,10 @@ export function guardLost(fenBefore: string, san: string): GuardLostRead | null 
         // bishop on e3 their queen looks at down the e-file).
         const xray = linedUpOn(after, c.square, them);
         if (!xray) continue;
-        return { mover: me, pawn: m.to as Square, left: c.square, piece: c.type, queenTo: null, xray: { ...xray, loose: after.attackers(c.square, me).length === 0 } };
+        return { mover: me, pawn: m.to, left: c.square, piece: c.type, queenTo: null, xray: { ...xray, loose: after.attackers(c.square, me).length === 0 } };
       }
     }
-    return { mover: me, pawn: m.to as Square, left: c.square, piece: c.type, queenTo };
+    return { mover: me, pawn: m.to, left: c.square, piece: c.type, queenTo };
   }
   return null;
 }
@@ -529,7 +529,7 @@ export function kingGuard(fenBefore: string, san: string): KingGuardRead | null 
     if (c.color !== me || c.type === 'p' || c.type === 'k') continue;
     const was = before.attackers(c.square, me); const now = after.attackers(c.square, me);
     if (was.length === 0 && now.length === 1 && now[0] === m.to) gains.push({ square: c.square, piece: c.type });
-    if (was.includes(m.from as Square) && now.length === 0) {
+    if (was.includes(m.from) && now.length === 0) {
       const blocked = was.find((g) => g !== m.from);
       const bp = blocked ? after.get(blocked) : null;
       loses.push({ square: c.square, piece: c.type, ...(blocked && bp ? { cut: { square: blocked, piece: bp.type } } : {}) });
@@ -539,14 +539,14 @@ export function kingGuard(fenBefore: string, san: string): KingGuardRead | null 
   for (const c of cells(after)) {
     if (c.color !== me || c.type === 'p' || c.type === 'k') continue;
     const was = before.attackers(c.square, me); const now = after.attackers(c.square, me);
-    if (!was.includes(m.from as Square) || was.length < 2 || now.length !== 1) continue;
+    if (!was.includes(m.from) || was.length < 2 || now.length !== 1) continue;
     const g = after.get(now[0]); const e = eyedThrough(after, c.square, other(me));
     // The unit in between must be a piece: a pawn on the line is a wall, not a screen that steps aside or is taken
     // (read in the firing sample: "looks at it through the pawn on d6" was true and said nothing).
     if (!g || !e || e.through.piece === 'p') continue;
     thins.push({ square: c.square, piece: c.type, guard: { square: now[0], piece: g.type }, eyed: e.eyed, through: { square: e.through.square, piece: e.through.piece, mine: e.through.color === me } });
   }
-  return gains.length || loses.length || thins.length ? { mover: me, from: m.from as Square, to: m.to as Square, gains, loses, thins } : null;
+  return gains.length || loses.length || thins.length ? { mover: me, from: m.from, to: m.to, gains, loses, thins } : null;
 }
 
 export interface OverextendedRead { mover: Color; pawn: Square; hitFrom: string }
@@ -557,7 +557,7 @@ export function overextended(fenBefore: string, san: string): OverextendedRead |
   const { after, m } = p;
   if (m.piece !== 'p' || m.captured || relRank(m.to, m.color) < 4) return null;
   const me = m.color; const them = other(me);
-  if (after.attackers(m.to as Square, me).length > 0) return null;
+  if (after.attackers(m.to, me).length > 0) return null;
   // Overextended, not just forward: past the middle, or holding up a pawn of its own further on.
   const fwd = me === 'w' ? 1 : -1;
   const holds = [-1, 1].some((df) => { const t = sq(fileOf(m.to) + df, rankOf(m.to) + fwd); const x = t ? after.get(t) : null; return !!x && x.type === 'p' && x.color === me; });
@@ -569,7 +569,7 @@ export function overextended(fenBefore: string, san: string): OverextendedRead |
     if (mv.piece !== 'p' || mv.captured) continue;
     const c = new Chess(b.fen());
     try { c.move({ from: mv.from, to: mv.to }); } catch { continue; }
-    if (c.attackers(m.to as Square, them).includes(mv.to as Square)) return { mover: me, pawn: m.to as Square, hitFrom: mv.san };
+    if (c.attackers(m.to, them).includes(mv.to)) return { mover: me, pawn: m.to, hitFrom: mv.san };
   }
   return null;
 }
@@ -584,12 +584,12 @@ export function chainRelief(fenBefore: string, san: string): ChainReliefRead | n
   const me = m.color; const them = other(me);
   for (const c of cells(before)) {
     if (c.color !== them || c.type !== 'p') continue;
-    if (!pawnGuards(before, c.square, me).includes(m.from as Square) || pawnGuards(after, c.square, me).length > 0) continue;
+    if (!pawnGuards(before, c.square, me).includes(m.from) || pawnGuards(after, c.square, me).length > 0) continue;
     // The base of a chain: its own pawn stands diagonally ahead of it.
     const fwd = them === 'w' ? 1 : -1;
     const head = [-1, 1].map((df) => sq(fileOf(c.square) + df, rankOf(c.square) + fwd)).find((t) => t && after.get(t)?.type === 'p' && after.get(t)?.color === them);
     if (!head) continue;
-    return { mover: me, pawn: m.to as Square, base: c.square, head };
+    return { mover: me, pawn: m.to, base: c.square, head };
   }
   return null;
 }
@@ -694,8 +694,8 @@ export function fileTarget(fenBefore: string, san: string): FileTargetRead | nul
   const guardable = all.some((c) => c.color === me && c.type === 'p' && Math.abs(fileOf(c.square) - fileOf(m.to)) === 1 && relRank(c.square, me) < relRank(m.to, me));
   if (guardable) return null;
   if (all.some((c) => c.color === them && c.type === 'p' && c.square[0] === m.to[0])) return null;
-  const heavy = after.attackers(m.to as Square, them).find((a) => { const t = after.get(a)?.type; return (t === 'r' || t === 'q') && a[0] === m.to[0]; });
-  return heavy ? { mover: me, pawn: m.to as Square, heavy } : null;
+  const heavy = after.attackers(m.to, them).find((a) => { const t = after.get(a)?.type; return (t === 'r' || t === 'q') && a[0] === m.to[0]; });
+  return heavy ? { mover: me, pawn: m.to, heavy } : null;
 }
 
 // ───────────── the board: an outpost a knight can jump to ─────────────
@@ -798,13 +798,13 @@ export function squareReads(fenBefore: string, san: string, line: readonly strin
     guardLost: guardLost(fenBefore, san), overextended: overextended(fenBefore, san), fileTarget: fileTarget(fenBefore, san),
     relief: chainRelief(fenBefore, san), kingGuard: kingGuard(fenBefore, san),
     board: fenAfter ? {
-      adrift: sides.map((s) => queenAdrift(fenAfter as string, s)).filter((x): x is QueenAdriftRead => !!x),
-      stuck: sides.map((s) => kingStuck(fenAfter as string, s)).filter((x): x is KingStuckRead => !!x),
+      adrift: sides.map((s) => queenAdrift(fenAfter, s)).filter((x): x is QueenAdriftRead => !!x),
+      stuck: sides.map((s) => kingStuck(fenAfter, s)).filter((x): x is KingStuckRead => !!x),
       luft: luftChoice(fenAfter, new Chess(fenAfter).turn()),
-      clamp: sides.map((s) => pawnClamp(fenAfter as string, s)).filter((x): x is PawnClampRead => !!x),
-      outpost: sides.map((s) => outpostWatch(fenAfter as string, s)).filter((x): x is OutpostWatchRead => !!x),
-      shorn: sides.map((s) => castleShorn(fenAfter as string, s)).filter((x): x is CastleShornRead => !!x),
-      satOn: sides.map((s) => squareSatOn(fenAfter as string, s)).filter((x): x is SquareSatOnRead => !!x),
+      clamp: sides.map((s) => pawnClamp(fenAfter, s)).filter((x): x is PawnClampRead => !!x),
+      outpost: sides.map((s) => outpostWatch(fenAfter, s)).filter((x): x is OutpostWatchRead => !!x),
+      shorn: sides.map((s) => castleShorn(fenAfter, s)).filter((x): x is CastleShornRead => !!x),
+      satOn: sides.map((s) => squareSatOn(fenAfter, s)).filter((x): x is SquareSatOnRead => !!x),
     } : null,
   };
 }

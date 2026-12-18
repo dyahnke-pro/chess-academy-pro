@@ -94,7 +94,7 @@ export function backingGone(fenBefore: string, san: string, before: readonly Ana
   // After the move: their unit still hits the square, and nothing of the mover's but the try's own piece could take back there.
   const a = new Chess(fenBefore);
   a.move(san);
-  const sq = active.to as Square;
+  const sq = active.to;
   const them = mover === 'w' ? 'b' : 'w';
   if (a.attackers(sq, them).length === 0) return null;
   const guards = a.attackers(sq, mover).filter((s) => s !== (active.from as Square));

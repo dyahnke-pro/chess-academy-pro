@@ -335,7 +335,7 @@ function pawnFixPoint(fenBefore: string, chessAfter: Chess, mv: Move, moverIsStu
     // isolated: no pawn of theirs on a neighbouring file
     const neighbour = chessAfter.board().flat().some((q) => q && q.type === 'p' && q.color === enemy && Math.abs(q.square.charCodeAt(0) - 97 - f) === 1);
     if (neighbour) continue;
-    const was = before.get(p.square as Sq);
+    const was = before.get(p.square);
     if (!was || was.type !== 'p' || was.color !== enemy) continue;
     if (!mobile(before, p.square) || mobile(chessAfter, p.square)) continue;
     const whose = moverIsStudent ? 'their' : 'your';

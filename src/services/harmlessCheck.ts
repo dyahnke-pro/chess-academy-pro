@@ -60,7 +60,7 @@ export function harmlessCheck(fen: string, fenBefore?: string | null): HarmlessC
     if (loose) continue;
     blocks.push(m.san);
     if (HOME[defender].has(m.from)) developing.push(m.san);
-    if (fenBefore && legalSeeGainFor(fenBefore, m.from as Square, checker) > 0) rescues.push({ san: m.san, from: m.from });
+    if (fenBefore && legalSeeGainFor(fenBefore, m.from, checker) > 0) rescues.push({ san: m.san, from: m.from });
   }
   if (blocks.length === 0) return null;
   return { defender, checker: checkers[0], blocks, developing, rescues };
@@ -100,11 +100,11 @@ function forkNext(b: Chess, defender: Color, mover: Color): { san: string; hits:
     const fen = nb.fen();
     // A forker the defender wins on its square is no fork: taking it answers
     // both hits (…Nc2 into Qxc2, e7 into …Qxe7).
-    if (legalSeeGainFor(fen, q.to as Square, defender) > 0) continue;
+    if (legalSeeGainFor(fen, q.to, defender) > 0) continue;
     const hits: Array<{ square: string; piece: string }> = [];
     for (const x of nb.board().flat()) {
       if (!x || x.color !== defender || x.type === 'k' || x.type === 'p') continue;
-      if (!nb.attackers(x.square, mover).includes(q.to as Square)) continue;
+      if (!nb.attackers(x.square, mover).includes(q.to)) continue;
       if (legalSeeGainFor(fen, x.square, mover) > 0) hits.push({ square: x.square, piece: x.type });
     }
     if (hits.length >= 2) return { san: q.san, hits };
@@ -135,11 +135,11 @@ function kickReads(fenBefore: string, san: string): KickRead[] {
   // The squares the moved piece hit before: only its new targets count.
   const before = new Chess(fenBefore);
   const hitBefore = new Set(before.board().flat().filter((x) => x && x.color === defender && x.type !== 'k')
-    .filter((x) => before.attackers(x!.square, mover).includes(m.from as Square)).map((x) => x!.square));
+    .filter((x) => before.attackers(x!.square, mover).includes(m.from)).map((x) => x!.square));
   const out: KickRead[] = [];
   for (const x of c.board().flat()) {
     if (!x || x.color !== defender || x.type === 'k' || x.type === 'p') continue;
-    if (!c.attackers(x.square, mover).includes(m.to as Square)) continue;
+    if (!c.attackers(x.square, mover).includes(m.to)) continue;
     if (hitBefore.has(x.square)) continue;
     // A real threat: left where it is, the attacker wins it.
     if (legalSeeGainFor(fen, x.square, mover) <= 0) continue;
@@ -152,13 +152,13 @@ function kickReads(fenBefore: string, san: string): KickRead[] {
         // the other way out (his "give up the bishop pair, or move it").
         const tb = new Chess(fen);
         try { tb.move(r.san); } catch { continue; }
-        if (!tb.inCheck() && legalSeeGainFor(tb.fen(), r.to as Square, mover) - (VAL[r.captured] ?? 0) <= 0 && legalSeeGainFor(tb.fen(), r.to as Square, mover) > 0) trades.push(r.san);
+        if (!tb.inCheck() && legalSeeGainFor(tb.fen(), r.to, mover) - (VAL[r.captured] ?? 0) <= 0 && legalSeeGainFor(tb.fen(), r.to, mover) > 0) trades.push(r.san);
         continue;
       }
       const after = new Chess(fen);
       try { after.move(r.san); } catch { continue; }
-      if (legalSeeGainFor(after.fen(), r.to as Square, mover) > 0) continue;
-      const loose = after.moves({ verbose: true }).some((q) => !!q.captured && legalSeeGainFor(after.fen(), q.to as Square, mover) > 0);
+      if (legalSeeGainFor(after.fen(), r.to, mover) > 0) continue;
+      const loose = after.moves({ verbose: true }).some((q) => !!q.captured && legalSeeGainFor(after.fen(), q.to, mover) > 0);
       if (loose) continue;
       // The attacker to move after the step: a mate in one means the move
       // threatened more than the piece (25w #157, Rg7 with Qh7# behind it).
