@@ -7274,7 +7274,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const foe = l.owner === 'w' ? 'b' : 'w';
       return `${foe === 'b' ? '…' : ''}${l.check} is no longer check: ${poss(l.owner)} ${l.by.piece === 'p' ? 'pawn' : PIECE_WORD[l.by.piece]} on ${l.block} now stands in the way.`;
     }
-    case 'double-pawn-hit': return `${Poss(l.owner)} ${PIECE_WORD[l.piece.piece]} on ${l.piece.square} forks two pawns at once: ${andList(l.pawns)}.`;
+    case 'double-pawn-hit': return `${Poss(l.owner)} ${PIECE_WORD[l.piece.piece]} on ${l.piece.square} forks ${countWord(l.pawns.length)} pawns at once: ${andList(l.pawns)}.`;
     case 'threat-check-answer': {
       // work-b29 (OMpu #33/#34): their threat is no threat — a check picks the unit up.
       const foe = l.owner === 'w' ? 'b' : 'w';
