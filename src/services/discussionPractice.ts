@@ -17,7 +17,7 @@ import { detectTactics } from './tacticsDetector';
 import { buildReviewMoveTeaching } from './reviewMoveTeaching';
 import { errorCallFor, NO_SECOND_READ } from './inaccuracyCall';
 import { correctionWhy, reviewCorrectionText } from './whyUnit';
-import { MISTAKE_KIND_LINE, mistakeKind } from './mistakeLadder';
+import { MISTAKE_KIND_LINE, correctionCauseFromBoard, mistakeKind } from './mistakeLadder';
 import { correctionHabit } from './methodBeat';
 import {
   classifyMisconception,
@@ -165,7 +165,9 @@ export function buildSlipReveal(args: {
   // (the move is past), proved on the line — then the mistake kind and its
   // habit. The error computer below speaks when the board proves no unit.
   if (quality && args.bestSan) {
-    const w = correctionWhy({ fenBefore: args.fenBefore, playedSan: args.playedSan, bestSan: args.bestSan, replyLineUci: args.replyPvUci ?? [], bestLineUci, namedSquares: [], computedCause: null });
+    // THE ONE CAUSE Learn and Review give this move (`correctionCauseFromBoard`).
+    const computedCause = correctionCauseFromBoard({ secondReads: NO_SECOND_READ, fenBefore: args.fenBefore, playedSan: args.playedSan, moverColor: moverFull, bestSan: args.bestSan, bestLineUci, replyLineUci: args.replyPvUci ?? [], costCp: args.cpLoss, quality, surface: 'chat' });
+    const w = correctionWhy({ fenBefore: args.fenBefore, playedSan: args.playedSan, bestSan: args.bestSan, replyLineUci: args.replyPvUci ?? [], bestLineUci, namedSquares: [], computedCause });
     if (w.unit) {
       const kind = mistakeKind({ fenBefore: args.fenBefore, playedSan: args.playedSan, bestSan: args.bestSan, bestLineUci, replyLineUci: args.replyPvUci ?? [], candidateUci: [], costCp: args.cpLoss ?? null, causeKind: w.unit.cause.direction === 'loss' ? (w.unit.cause.kind === 'mate' ? 'allowed-mate' : 'allowed-capture') : 'missed-win' });
       const habit = correctionHabit({ bestSan: args.bestSan, cpLossCp: args.cpLoss, ignoredThreat: false, slip: null, allowed: w.unit.cause.direction === 'loss', habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []) });

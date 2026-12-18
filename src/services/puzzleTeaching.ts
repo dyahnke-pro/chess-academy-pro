@@ -23,6 +23,7 @@ import { Chess } from 'chess.js';
 import { lineWins, mateLine, lineArrows } from './lineCalc';
 import { boardAnswerUci, errorWhyFor } from './inaccuracyCall';
 import { correctionWhy } from './whyUnit';
+import { correctionCauseFromBoard } from './mistakeLadder';
 import { admitArrows, type ArrowClaim } from './arrowDoor';
 import { explainDrillConcept, type PuzzleConceptExplanation } from './puzzleConceptExplanation';
 import type { BoardArrow } from '../types';
@@ -107,7 +108,13 @@ export async function refuteWrongTry(args: {
     try { best = await args.analyse(args.fenBefore); } catch { best = null; }
     const bestMoves = best ? ('moves' in best ? best.moves : best) : [];
     const bestSan = ((): string | null => { const u = bestMoves[0]; if (!u) return null; try { return new Chess(args.fenBefore).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san; } catch { return null; } })();
-    const w = bestSan ? correctionWhy({ fenBefore: args.fenBefore, playedSan: args.wrongSan, bestSan, replyLineUci: line, bestLineUci: bestMoves, namedSquares: [], computedCause: null }) : null;
+    // THE ONE CAUSE Learn and Review give this move (`correctionCauseFromBoard`).
+    // The try's cost, from the two reads' own scores when the engine gave them
+    // (the solver's view): the cause is priced as Review prices it.
+    const bestCpWhite = best && 'moves' in best ? best.cpWhite : null;
+    const costCp = bestCpWhite !== null && cpWhite !== null ? Math.max(0, (solver === 'w' ? 1 : -1) * (bestCpWhite - cpWhite)) : null;
+    const computedCause = bestSan ? correctionCauseFromBoard({ secondReads: { reply: [earlier], best: [] }, fenBefore: args.fenBefore, playedSan: args.wrongSan, moverColor: solver === 'w' ? 'white' : 'black', bestSan, bestLineUci: bestMoves, replyLineUci: line, costCp, quality: 'mistake', surface: 'puzzle' }) : null;
+    const w = bestSan ? correctionWhy({ fenBefore: args.fenBefore, playedSan: args.wrongSan, bestSan, replyLineUci: line, bestLineUci: bestMoves, namedSquares: [], computedCause }) : null;
     if (w?.unit) {
       const played = w.unit.proof.uci[0];
       // The line from the board after the try (their moves only); a gain the
