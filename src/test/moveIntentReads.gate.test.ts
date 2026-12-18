@@ -13,8 +13,9 @@ describe('Learn hands moveIntent every read it needs', () => {
   });
   it('when the default read finds nothing, the engine line is tried', () => {
     // Learn passes namesStudentMoves=false: what the move prepares is said by
-    // its piece, never by the move (LEARN NAMES NO MOVE UNASKED).
-    expect(src).toMatch(/intentWithFallback\(fenBefore, move\.san, intentReads, 'student', studentMoveInBook, false\)/);
+    // its piece, never by the move (LEARN NAMES NO MOVE UNASKED). Learn walks a
+    // live game, so the game's future is not known: `wentOn` is null.
+    expect(src).toMatch(/intentWithFallback\(fenBefore, move\.san, intentReads, 'student', studentMoveInBook, false, null\)/);
   });
 });
 

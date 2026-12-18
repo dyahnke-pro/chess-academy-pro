@@ -323,7 +323,7 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
         if (!pb.attackers(x.to, them0(me)).some((s2) => nb.attackers(s2, me).includes(moved.to as Square))) continue;
         seenSq.add(x.to);
         const victim = new Chess(fenBefore).get(x.to);
-        const would = `would win ${own} ${NAME[victim?.type ?? ''] ?? 'piece'} on ${x.to}`;
+        const would = `would take ${own} ${NAME[victim?.type ?? ''] ?? 'piece'} on ${x.to}, and the trades there favour them`;
         out.push({ kind: 'capture', san: dot(x.san), would, clause: `stops ${dot(x.san)}, which ${would}`, squares: [x.to, x.from] });
       }
     }

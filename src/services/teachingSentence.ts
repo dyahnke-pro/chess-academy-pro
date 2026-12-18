@@ -933,7 +933,7 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
         : '';
       const worst = `${weakWords(sd.weak.worst)}${hit}`;
       const fl = sd.weak.worst.fallsTo;
-      const falls = fl ? ` If it falls, ${sd.mine ? 'they have' : 'you have'} ${countOf(fl.theirs)} ${fl.wing} pawns against ${countOf(fl.ours) === 'zero' ? 'none' : countOf(fl.ours)}.` : '';
+      const falls = fl ? ` If that pawn is lost, ${sd.mine ? 'they have' : 'you have'} ${countOf(fl.theirs)} ${fl.wing} pawns against ${countOf(fl.ours) === 'zero' ? 'none' : countOf(fl.ours)}.` : '';
       if (sd.weak.count === 1) {
         out.push(sd.mine
           ? rotateStem([`They can get at your weak spot: ${worst}.`, `Your weak spot they can reach is ${worst}.`], l.key)
@@ -2877,7 +2877,7 @@ export function renderTempo(d: { piece: string; moves: number; ordinal: string; 
   const out = `You have ${countWord(d.mine)} minor piece${d.mine === 1 ? '' : 's'} out to their ${d.theirs === 0 ? 'none' : countWord(d.theirs)}.`;
   return d.backHome
     ? `Their ${d.piece} went all the way back home: ${countWord(d.moves)} ${d.piece} moves, and it stands where it started. ${out} Use the time: develop and castle.`
-    : `That's their ${d.piece}'s ${d.ordinal} move already. ${out} Every extra move with one piece is a move you get for free.`;
+    : `That's their ${d.piece}'s ${d.ordinal} move already. ${out} Every extra move with one piece is a move you gain.`;
 }
 
 /** THEIR CHAIN, ITS BASE, AND YOUR PAWNS THAT REACH IT (`chainLever`, David
@@ -4350,7 +4350,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const n = (x: number): string => (x === 1 ? 'once' : x === 2 ? 'twice' : x === 3 ? 'three times' : `${x} times`);
       if (c.take) return rotateStem([
         `${c.take} does not win ${tryUnit(c.unit, student)}: it is defended ${n(c.defenders)}, and attacked only ${n(c.attackers)}.`.replace(', and attacked only ' + n(c.defenders) + '.', ', as often as it is attacked.'),
-        `${t.name} cannot take ${tryUnit(c.unit, student)} for free, because it is defended ${n(c.defenders)}.`,
+        `${t.name} cannot take ${tryUnit(c.unit, student)} safely, because it is defended ${n(c.defenders)}.`,
       ], stem);
       return rotateStem([
         `${lead}, ${tryUnit(c.unit, student)} is attacked ${n(c.attackers)} and defended ${n(c.defenders)}: taking it does not win it.`,
@@ -5404,7 +5404,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ? m.safe.length === 0 ? ' It has no safe square to go to.' : ` It has only ${m.safe.length === 1 ? `one safe square, ${m.safe[0]}` : `two safe squares, ${andList(m.safe)}`}.`
         : '';
       return rotateStem([
-        `${m.answer} meets the check, but your ${u} is still hit by their ${b}.${few} Once the checks stop, look back at what was hanging before them: save it first.`,
+        `${m.answer} meets the check, but your ${u} is still hit by their ${b}.${few} Once the checks stop, look back at what was attacked and unguarded before them: save it first.`,
         `The check is answered, and the old threat is back: their ${b} still attacks your ${u}.${few} Don't let the checks make you forget a piece that was already loose.`,
       ], stemKeyOf(key));
     }
@@ -5509,7 +5509,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const mover = m.moverMine ? 'Your' : 'Their';
       const free = `${m.moverMine ? 'they' : 'you'} got ${m.free}`;
       return rotateStem([
-        `${mover} ${piece} went from ${m.home} to ${m.away} and is back on ${m.home}: two moves that changed nothing for it, so ${free} in for free. That is a whole tempo gained.`,
+        `${mover} ${piece} went from ${m.home} to ${m.away} and is back on ${m.home}: two moves that changed nothing for it, so ${free} in without spending a move. That is a whole tempo gained.`,
         `${mover} ${piece} is back on ${m.home} after its trip to ${m.away}. Those two moves cancel out, so ${free} in without spending a move: a tempo gained.`,
       ], stemKeyOf(key));
     }
@@ -5742,11 +5742,11 @@ export function renderHarmlessCheck(v: { mine: boolean; checkSan: string; blocks
   if (r) {
     return v.mine
       ? rotateStem([
-        `Their ${v.checkSan} misses that ${r.san} blocks the check and pulls your ${r.piece} off ${r.from}, where it was hanging — one move answers both.`,
+        `Their ${v.checkSan} misses that ${r.san} blocks the check and pulls your ${r.piece} off ${r.from}, where it stood attacked and unguarded — one move answers both.`,
         `${r.san} answers ${v.checkSan} and rescues your ${r.piece} from ${r.from} in the same move: the block is also the escape.`,
       ], stemKeyOf(`${v.checkSan}|${r.san}`))
       : rotateStem([
-        `Your ${v.checkSan} lets them block with ${r.san}, and that same move takes their ${r.piece} off ${r.from}, where it was hanging.`,
+        `Your ${v.checkSan} lets them block with ${r.san}, and that same move takes their ${r.piece} off ${r.from}, where it stood attacked and unguarded.`,
         `${v.checkSan} gives them ${r.san}: the block answers the check and saves their ${r.piece} from ${r.from} at once.`,
       ], stemKeyOf(`${v.checkSan}|${r.san}`));
   }
@@ -7553,7 +7553,7 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       const foe = l.owner === 'w' ? 'b' : 'w';
       const p = PIECE_WORD[l.blocker.piece];
       return rotateStem([
-        `This is not the same as the earlier moment. With ${poss(foe)} ${p} on ${l.home} instead of ${l.blocker.square}, ${mv(l.owner, l.check)} would come with check and win the queen back: blocking with ${mv(foe, l.block)} drops it to ${mv(l.owner, l.take)}. With the ${p} on ${l.blocker.square}, none of that works.`,
+        `This is not the same as the earlier moment. With ${poss(foe)} ${p} on ${l.home} instead of ${l.blocker.square}, ${mv(l.owner, l.check)} would come with check and take the queen back: blocking with ${mv(foe, l.block)} loses it to ${mv(l.owner, l.take)}. With the ${p} on ${l.blocker.square}, none of that works.`,
         `With the ${p} on ${l.blocker.square}, none of that works: it blocks the line. Were it still on ${l.home}, ${mv(l.owner, l.check)} would come with check, and blocking with ${mv(foe, l.block)} would drop the queen to ${mv(l.owner, l.take)}.`,
       ], k) + (l.still ? ` ${mv(l.owner, l.still)} can still be played, but without the check it loses all its effectiveness.` : '');
     }
@@ -7874,7 +7874,7 @@ export function renderPreparedOrder(x: import('./preparedOrder').PreparedOrder, 
     const guard = x.prevPiece === 'k' ? 'king' : PIECE_NAMES[x.prevPiece] ?? 'piece';
     const unit = PIECE_NAMES[x.guardedPiece] ?? 'piece';
     if (x.ahead) {
-      return `${dot(x.prevSan)} gets ${dot(x.pawn)} ready to meet ${odot(x.theirSan)}: ${dot(x.pawn)} would keep ${other} ${them} out of ${x.keptOut}, because from ${x.prevTo} ${own} ${guard} now guards ${own} ${unit} on ${x.guarded}. With the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would win that ${unit}.`;
+      return `${dot(x.prevSan)} gets ${dot(x.pawn)} ready to meet ${odot(x.theirSan)}: ${dot(x.pawn)} would keep ${other} ${them} out of ${x.keptOut}, because from ${x.prevTo} ${own} ${guard} now guards ${own} ${unit} on ${x.guarded}. With the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would take that ${unit} with nothing guarding it.`;
     }
     return `${own === 'your' ? 'Your' : 'Their'} pawn on ${x.pawn} answers ${odot(x.theirSan)}: it keeps ${other} ${them} out of ${x.keptOut}. ${dot(x.prevSan)} readied it: from ${x.prevTo} ${own} ${guard} guards ${own} ${unit} on ${x.guarded}, and with the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would have won it.`;
   }

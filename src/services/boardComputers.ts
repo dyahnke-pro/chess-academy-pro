@@ -9273,8 +9273,9 @@ export const BOARD_COMPUTERS = {
         const key = `iqp:${r.key}:${r.owner}:${r.pawn}`;
         // A RULE OF THUMB TEACHES (his "every trade makes it weaker", "the
         // extra pair of rooks favours the two pieces"): its reason is in the
-        // sentence, so it is no description waiting for a teaching point.
-        return fact({ key, claims: [key], text, proof: squaresProof(text, r.squares) ?? NO_PROOF.stated, squares: r.squares, stakes: null, role: 'teach',
+        // sentence, so it is no description waiting for a teaching point. A rule
+        // to apply, not a claim about this board: its no-proof is `method`.
+        return fact({ key, claims: [key], text, proof: squaresProof(text, r.squares) ?? NO_PROOF.method, squares: r.squares, stakes: null, role: 'teach',
           seat: r.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
       });
     }),

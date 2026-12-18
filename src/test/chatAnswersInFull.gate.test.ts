@@ -26,7 +26,7 @@ describe('chat answers in full', () => {
     expect(offenders).toEqual([]);
   });
   it('the chat thought composes with no record', () => {
-    expect(code('src/services/moveThoughtFacts.ts')).toMatch(/composeThought\([^;]*'chat', voice, NOT_LED, null\)/);
+    expect(code('src/services/moveThoughtFacts.ts')).toMatch(/composeThought\([^;]*'chat', voice, NOT_LED, null[,)]/);
   });
   // EVERY CHAT BOX, EVERY COMPUTER (David 2026-11-17: "All chat surfaces!"):
   // every chat box goes through the one door to the one thought, so a computer
