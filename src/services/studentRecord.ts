@@ -9,6 +9,7 @@
 // was the rot rule — one thing, two types. The tiles are the heat map tab's
 // own verdict (`heatMap`: the hold rate over the evidence rows and the slips).
 
+import type { ContestedBar } from './whyUnit';
 import { loadWeaknessSignals } from './weaknessSignalLoader';
 import { profileOfSnapshot, summariseEvidence, type CapabilityEvidenceRecord, type CapabilityProfile } from './capabilityEvidence';
 import { evidenceMirror, slipMirror } from './recordMirror';
@@ -109,3 +110,16 @@ const NO_SLIPS: readonly MisconceptionTagRecord[] = Object.freeze([]);
  *  be a second copy of the loader's computation, and two copies of "what is
  *  green" drift (2026-10-13). */
 export { loadProvenTags } from './weaknessSignalLoader';
+
+/** THE CONTESTED BAR for the why unit's board causes (`contestedBarCp`): the
+ *  student's rating and their conversion record — the one hold rate of
+ *  `botched-conversion` (a rushed win). A record that cannot be read is
+ *  grey: the rating alone. */
+export function contestedBarOf(rating: number, record: StudentRecord): ContestedBar {
+  return { rating, conversion: record.heat.get('botched-conversion')?.state ?? 'grey' };
+}
+/** The same, for a surface that holds no record: the current one, loaded. */
+export async function loadContestedBar(rating: number): Promise<ContestedBar> {
+  const record = await loadStudentRecord().catch(() => EMPTY_STUDENT_RECORD);
+  return contestedBarOf(rating, record);
+}

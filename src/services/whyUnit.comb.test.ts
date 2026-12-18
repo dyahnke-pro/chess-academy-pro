@@ -75,7 +75,7 @@ describe('4. a settled pawn is a cause', () => {
       { evaluation: 20, moves: ['g1f3', 'e5e4', 'f3d2', 'd7d5'] },
     ];
     expect(lines.every((l) => legal(fen, l.moves))).toBe(true);
-    const r = decisionWhy({ fenBefore: fen, playedSan: 'dxe5', lines, rating: 1200 });
+    const r = decisionWhy({ fenBefore: fen, playedSan: 'dxe5', lines, bar: { rating: 1200, conversion: 'grey' } });
     expect(r.unit?.cause).toMatchObject({ kind: 'material', direction: 'gain', piece: 'p', stakesCp: 100 });
     expect((r as { text: string }).text).toMatch(/^Your move wins a pawn\./);
   });

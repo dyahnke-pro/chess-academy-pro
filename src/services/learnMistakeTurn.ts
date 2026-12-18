@@ -20,11 +20,11 @@ import { mateContext } from '../utils/mateContext';
 import { lineProofFromUci, type Proof } from './proof';
 import { lineSeatAt } from '../utils/andList';
 import { BLUNDER_CP, DECIDED_EVAL_CP, INACCURACY_CP, MISTAKE_CP, type SpokenGradeLabel } from './engineConstants';
-import type { HoldRecord } from './holdRate';
+import { holdState, type HoldRecord } from './holdRate';
 import { correctionTurnText, mistakeLadder, rungOf, type MistakeLadder } from './mistakeLadder';
 import type { LadderState } from './coachDecisionEvents';
 import type { HabitNeed } from './methodBeat';
-import { decisionWhy, type WhyResult } from './whyUnit';
+import { decisionWhy, type ContestedBar, type WhyResult } from './whyUnit';
 
 /** The slice of an engine read the turn uses. */
 export interface TurnRead {
@@ -59,6 +59,14 @@ export interface LearnMistakeInput {
   /** REQUIRED — this student's habit standing (`habitNeedFrom`): the ladder's
    *  closing habit is not re-taught where the record says it is held. */
   habitNeed: HabitNeed;
+  /** REQUIRED: the student's contested bar (`learnContestedBar`). */
+  bar: ContestedBar;
+}
+
+/** THE CONTESTED BAR, as Learn reads the record: the rating, and the one hold
+ *  rate of `botched-conversion` (raise-only; never posed reads grey). */
+export function learnContestedBar(rating: number, holdOf: (tag: string) => HoldRecord | undefined): ContestedBar {
+  return { rating, conversion: holdState(holdOf('botched-conversion')) };
 }
 
 /** The grade a cost carries. */
@@ -108,7 +116,7 @@ export function learnMistakeTurn(i: LearnMistakeInput): MistakeLesson & { proof:
   const threwDecision = out.silentWhy === 'decided-game' && Math.abs(evalAfterCp) < DECIDED_EVAL_CP;
   const ladder = i.seat === 'you' && (out.silentWhy !== 'decided-game' || threwDecision) && out.silentWhy !== 'below-floor'
     ? mistakeLadder({ errorArgs, ew, lesson: out, priorMove: i.priorMove, candidateUci: (i.before.topLines ?? []).map((l) => l.moves[0]).filter((u): u is string => !!u), habitNeed: i.habitNeed,
-      standing: { evalCpWhitePov: i.before.isMate ? (i.before.mateIn !== null && i.before.mateIn > 0 ? 2000 : -2000) : i.before.evaluation, wdl: null } })
+      standing: { evalCpWhitePov: i.before.isMate ? (i.before.mateIn !== null && i.before.mateIn > 0 ? 2000 : -2000) : i.before.evaluation, wdl: null, bar: i.bar } })
     : null;
   const text = ladder ? correctionTurnText(ladder) : out.text;
   // The line the turn is marked with: the why unit's proof when it holds (the
@@ -153,7 +161,7 @@ export function learnGoodDecision(i: {
 }
 
 /** THE PENDING LESSON of their last move, waiting for the student's reply. */
-export type PendingTheirMistake = Omit<LearnMistakeInput, 'seat' | 'theirReplySan' | 'studentReplySan' | 'holdOf' | 'memory' | 'seatLed' | 'habitNeed'> & { fenAfter: string };
+export type PendingTheirMistake = Omit<LearnMistakeInput, 'seat' | 'theirReplySan' | 'studentReplySan' | 'holdOf' | 'memory' | 'seatLed' | 'habitNeed' | 'bar'> & { fenAfter: string };
 
 /** THE LEARN TURN, whole: their mistake (the coach's last move, said after the
  *  student's reply), then the student's own, or one good-decision line — and
@@ -166,17 +174,20 @@ export type PendingTheirMistake = Omit<LearnMistakeInput, 'seat' | 'theirReplySa
 export function turnDecisionWhy(i: {
   decision: boolean; focusOwnsMove: boolean; fenBefore: string; playedSan: string;
   before: { topLines?: ReadonlyArray<{ evaluation: number; mate?: number | null; moves: readonly string[] }> } | null;
-  rating: number;
+  /** REQUIRED: the student's contested bar (`learnContestedBar`). */
+  bar: ContestedBar;
 }): WhyResult | null {
   if (!i.decision || i.focusOwnsMove || !i.before) return null;
-  return decisionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, lines: (i.before.topLines ?? []).map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })), rating: i.rating });
+  return decisionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, lines: (i.before.topLines ?? []).map((l) => ({ evaluation: l.evaluation, mate: l.mate ?? null, moves: l.moves })), bar: i.bar });
 }
 
 export function learnMistakeTurns(i: {
   pending: PendingTheirMistake | null;
   /** The pending lesson belongs to the board the student just moved from. */
   pendingOnBoard: boolean;
-  yours: Omit<LearnMistakeInput, 'seat' | 'studentReplySan' | 'holdOf' | 'memory' | 'seatLed' | 'habitNeed'>;
+  yours: Omit<LearnMistakeInput, 'seat' | 'studentReplySan' | 'holdOf' | 'memory' | 'seatLed' | 'habitNeed' | 'bar'>;
+  /** REQUIRED: the student's rating (the contested bar's base). */
+  rating: number;
   fenAfterReply: string;
   student: 'w' | 'b';
   holdOf: (tag: string) => HoldRecord | undefined;
@@ -193,11 +204,11 @@ export function learnMistakeTurns(i: {
   let theirs: string | null = null;
   if (i.pending && i.pendingOnBoard) {
     const { fenAfter: theirBoard, ...pendIn } = i.pending;
-    const t = learnMistakeTurn({ ...pendIn, seat: 'them', theirReplySan: null, studentReplySan: i.yours.playedSan, holdOf: i.holdOf, memory: mem, seatLed: false, habitNeed: i.habitNeed });
+    const t = learnMistakeTurn({ ...pendIn, seat: 'them', theirReplySan: null, studentReplySan: i.yours.playedSan, holdOf: i.holdOf, memory: mem, seatLed: false, habitNeed: i.habitNeed, bar: learnContestedBar(i.rating, i.holdOf) });
     mem = nextGameMemory(mem, t, theirBoard, i.student);
     theirs = t.text;
   }
-  const y = learnMistakeTurn({ ...i.yours, seat: 'you', studentReplySan: null, holdOf: i.holdOf, memory: mem, seatLed: !!theirs, habitNeed: i.habitNeed });
+  const y = learnMistakeTurn({ ...i.yours, seat: 'you', studentReplySan: null, holdOf: i.holdOf, memory: mem, seatLed: !!theirs, habitNeed: i.habitNeed, bar: learnContestedBar(i.rating, i.holdOf) });
   let next = nextGameMemory(mem, y, i.fenAfterReply, i.student);
   let yours = y.text;
   let dWhy: WhyResult | null = null;

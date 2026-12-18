@@ -14,7 +14,7 @@ const LINES = [
 
 describe('the promotion cause', () => {
   it('…Rb8 lets their pawn promote: said as the promotion, with its line', () => {
-    const r = decisionWhy({ fenBefore: FEN, playedSan: 'hxg6', lines: LINES, rating: 1500 });
+    const r = decisionWhy({ fenBefore: FEN, playedSan: 'hxg6', lines: LINES, bar: { rating: 1500, conversion: 'grey' } });
     expect(r.unit?.cause.kind).toBe('promotion');
     expect(r.unit?.concept).toBe('motif:promotion');
     if (!r.unit) return;

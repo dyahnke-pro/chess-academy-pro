@@ -28,9 +28,14 @@ it.runIf(process.env.WHY_REAL && existsSync(READS))('the why on real moments', (
   const anyFires: Record<string, number> = {};
   for (const m of moments) {
     const best = m.lines[0];
+    // THE CONTESTED BAR: the student's rating at that game (his record is
+    // read grey here — the measure is the rating's bar); OPEN reads every
+    // moment as contested (the readers the bar silences still get read).
+    const bar = open ? { rating: 0, conversion: 'red' as const } : { rating: Number(process.env.WHY_REAL_RATING ?? m.elo), conversion: 'grey' as const };
+    const standing = { evalCpWhitePov: best.mate ? Math.sign(best.mate) * 2000 : best.evaluation, wdl: best.wdl ?? null, bar };
     let r;
-    if (m.kind === 'decision') r = decisionWhy({ fenBefore: m.fen, playedSan: m.played, rating: m.elo, lines: m.lines });
-    else r = correctionWhy({ fenBefore: m.fen, playedSan: m.played, bestSan: san(m.fen, best.moves[0]), replyLineUci: m.own.moves.slice(1), bestLineUci: best.moves, namedSquares: [], costCp: m.cost, standing: { evalCpWhitePov: best.mate ? Math.sign(best.mate) * 2000 : best.evaluation, wdl: best.wdl ?? null }, computedCause: null });
+    if (m.kind === 'decision') r = decisionWhy({ fenBefore: m.fen, playedSan: m.played, bar, lines: m.lines });
+    else r = correctionWhy({ fenBefore: m.fen, playedSan: m.played, bestSan: san(m.fen, best.moves[0]), replyLineUci: m.own.moves.slice(1), bestLineUci: best.moves, namedSquares: [], costCp: m.cost, standing: open ? null : standing, computedCause: null });
     const key = r.unit ? (r.unit.cause.board ? `board:${r.unit.cause.board.reader}` : r.unit.cause.kind) : `missing:${r.missing}`;
     fires[key] = (fires[key] ?? 0) + 1;
     // Every reader that fires on the correction's pair (good = best, other = played), chosen or not.
@@ -38,7 +43,7 @@ it.runIf(process.env.WHY_REAL && existsSync(READS))('the why on real moments', (
     for (const b of all) anyFires[b.reader] = (anyFires[b.reader] ?? 0) + 1;
     const leak = m.kind === 'correction' && r.unit ? namesAnswer(r.text, san(m.fen, best.moves[0]), m.fen) : false;
     if (leak) fires['leak'] = (fires['leak'] ?? 0) + 1;
-    const decided = standingDecided({ evalCpWhitePov: best.mate ? Math.sign(best.mate) * 2000 : best.evaluation, wdl: best.wdl ?? null });
+    const decided = standingDecided(standing);
     if (decided) fires['decided-position'] = (fires['decided-position'] ?? 0) + 1;
     rows.push({ decided, leak, game: m.game, ply: m.ply, kind: m.kind, fen: m.fen, played: m.played, best: san(m.fen, best.moves[0]), cost: m.cost, gap: m.gap, key, text: r.unit ? r.text : null, contrast: r.unit ? r.unit.contrast.san : null, bestLine: best.moves.slice(0, 6), ownLine: m.own.moves.slice(0, 6), alsoFired: all.map((b) => b.reader) });
   }

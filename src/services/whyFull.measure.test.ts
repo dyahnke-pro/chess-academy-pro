@@ -28,7 +28,7 @@ const CORRECTIONS = [
 it.runIf(process.env.WHY_FULL)('why units reaching full on the why boards', () => {
   const rows: Array<{ name: string; kind: string; state: string }> = [];
   for (const d of DECISIONS) {
-    const r = decisionWhy({ fenBefore: d.fen, playedSan: san(d.fen, d.good[0]), rating: 1200, lines: [{ evaluation: 0, moves: d.good }, ...d.others.map((m) => ({ evaluation: 0, moves: m }))] });
+    const r = decisionWhy({ fenBefore: d.fen, playedSan: san(d.fen, d.good[0]), bar: { rating: 1200, conversion: 'grey' }, lines: [{ evaluation: 0, moves: d.good }, ...d.others.map((m) => ({ evaluation: 0, moves: m }))] });
     rows.push({ name: d.name, kind: 'decision', state: r.unit ? 'full' : r.missing });
   }
   for (const c of CORRECTIONS) {

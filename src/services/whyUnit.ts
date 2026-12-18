@@ -27,6 +27,8 @@ import type { WhyMissingReason, WhyUnitState } from './coachDecisionEvents';
 import { bookMoveWhy } from './bookMoveWhy';
 import { boardCauses, pastOf, BOARD_CAUSE_COST_CAP, COST_EXEMPT_READERS, MATERIAL_STORY_READERS, READER_KIND, type WhyCauseReader } from './whyCauses';
 import { isContested } from './engineConstants';
+import { DEFAULT_STUDENT_RATING } from './ratingBands';
+import type { HeatState } from './holdRate';
 import type { WdlRead } from '../types';
 import type { OpeningBook } from './openingSlip';
 
@@ -254,14 +256,44 @@ export function materialConceptOn(fen: string, line: readonly string[], mark: Ma
   return e ? pieceConcept(fen, line, e, direction) : null;
 }
 
+/** THE CONTESTED BAR FOR BOARD CAUSES (David 2026-12-18: "both" — the
+ *  rating and the student's record). From how far ahead (in pawns, the
+ *  board's own score) a positional cause stops being worth saying:
+ *  - the RATING sets the base, higher for a weaker player, who is still
+ *    learning what to do with a won position (under 1200: four pawns;
+ *    1200–1800: three; 1800–2200: two; above: one and a half);
+ *  - the RECORD can only RAISE it (absent ≠ silent): a student whose own
+ *    record shows rushed wins (`botched-conversion`, the one hold rate) keeps
+ *    hearing positional teaching further into a won game — red two pawns
+ *    more, amber one. A fresh record (grey) is the rating alone.
+ *  Only the why unit's board causes read it; the importance computer's
+ *  `isContested` is unchanged. */
+export interface ContestedBar {
+  /** The student's rating (the one adaptive estimate). */
+  rating: number;
+  /** The student's conversion record: `holdState` of `botched-conversion`. */
+  conversion: HeatState;
+}
+const CONVERSION_RAISE_CP: Readonly<Record<HeatState, number>> = { red: 200, short: 100, green: 0, grey: 0 };
+/** The bar, centipawns. */
+export function contestedBarCp(b: ContestedBar): number {
+  const r = Number.isFinite(b.rating) ? b.rating : DEFAULT_STUDENT_RATING;
+  const base = r < 1200 ? 400 : r < 1800 ? 300 : r < 2200 ? 200 : 150;
+  return base + CONVERSION_RAISE_CP[b.conversion];
+}
+
 /** WHERE THE GAME STANDS before the move: the engine's read of the board
- *  (White's view), and its win/draw/loss when it was read. */
-export interface WhyStanding { evalCpWhitePov: number | null; wdl: WdlRead | null }
-/** The game is DECIDED (the one contested read, `isContested`). Unknown
- *  standing is contested: never silence on missing data. */
+ *  (White's view), its win/draw/loss when it was read, and the student's bar. */
+export interface WhyStanding { evalCpWhitePov: number | null; wdl: WdlRead | null;
+  /** REQUIRED: the student's contested bar (`contestedBarCp`). */
+  bar: ContestedBar }
+/** The game is DECIDED for this student: the board's score is past their bar
+ *  (a mate is always past it). Unknown standing is contested: never silence
+ *  on missing data. With no score, the one WDL read decides. */
 export function standingDecided(s: WhyStanding | null): boolean {
   if (!s) return false;
-  return !isContested(s.evalCpWhitePov, s.wdl ? [s.wdl.win, s.wdl.draw, s.wdl.loss] : null);
+  if (s.evalCpWhitePov != null) return Math.abs(s.evalCpWhitePov) >= contestedBarCp(s.bar);
+  return !isContested(null, s.wdl ? [s.wdl.win, s.wdl.draw, s.wdl.loss] : null);
 }
 
 interface Candidate { cause: WhyCause; line: readonly string[]; lineFen: string; ply: number; concept: ConceptId }
@@ -647,7 +679,9 @@ export function decisionWhy(i: {
   fenBefore: string; playedSan: string;
   /** The read's lines, White's view (cp), each from the board before the move. */
   lines: ReadonlyArray<{ evaluation: number; mate?: number | null; wdl?: WdlRead | null; moves: readonly string[] }>;
-  rating: number;
+  /** REQUIRED: the student's rating and conversion record — the rating weighs
+   *  the moves a player like them considers, the bar decides a decided game. */
+  bar: ContestedBar;
 }): WhyResult {
   let student: Color;
   try { student = new Chess(i.fenBefore).turn(); } catch { return { unit: null, missing: 'contrast-illegal' }; }
@@ -656,12 +690,12 @@ export function decisionWhy(i: {
   const sign = student === 'w' ? 1 : -1;
   const asCp = (l: { evaluation: number; mate?: number | null }): number => (l.mate ? Math.sign(l.mate) * 2000 : l.evaluation) * sign;
   const scored = i.lines.filter((l) => l.moves.length > 0).map((l) => ({ uci: l.moves[0], cp: asCp(l) }));
-  const probs = humanMoveProbabilities(i.fenBefore, scored, i.rating).filter((q) => q.uci !== playedUci).sort((a, b) => b.p - a.p);
+  const probs = humanMoveProbabilities(i.fenBefore, scored, i.bar.rating).filter((q) => q.uci !== playedUci).sort((a, b) => b.p - a.p);
   const own = i.lines.find((l) => l.moves[0] === playedUci);
   const ownLine = own?.moves ?? [playedUci];
   // Where the game stands: the read's best line (the board's own score).
   const top = i.lines[0];
-  const decided = standingDecided(top ? { evalCpWhitePov: top.mate ? Math.sign(top.mate) * 2000 : top.evaluation, wdl: top.wdl ?? null } : null);
+  const decided = standingDecided(top ? { evalCpWhitePov: top.mate ? Math.sign(top.mate) * 2000 : top.evaluation, wdl: top.wdl ?? null, bar: i.bar } : null);
   // The most likely other move whose line differs from the student's by a
   // proven cause: the one they would weigh, and why it falls short.
   let missing: WhyMissing = probs.length === 0 ? 'no-contrast' : 'no-cause';
@@ -911,7 +945,9 @@ export function lessonBookWhy(i: { fenBefore: string; taughtSan: string; altSan:
   const alt = uciOfSan(i.fenBefore, i.altSan);
   if (!taught || !alt) return { unit: null, missing: 'contrast-illegal' };
   const sign = mover === 'w' ? 1 : -1;
-  return decisionWhy({ fenBefore: i.fenBefore, playedSan: i.taughtSan, rating: i.rating, lines: [
+  // The taught line is scored level (0): no bar can call it decided, so the
+  // conversion record has nothing to raise.
+  return decisionWhy({ fenBefore: i.fenBefore, playedSan: i.taughtSan, bar: { rating: i.rating, conversion: 'grey' }, lines: [
     { evaluation: 0, moves: [taught] },
     { evaluation: -i.costCp * sign, moves: [alt, ...i.altLineUci] },
   ] });

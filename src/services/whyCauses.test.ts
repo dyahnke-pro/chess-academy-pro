@@ -20,7 +20,7 @@ describe('every reader, on its own board, as a decision', () => {
       expect(legal(b.fen, b.good)).toBe(true);
       expect(legal(b.fen, b.other)).toBe(true);
       expect(boardCauses(b.fen, b.good, b.other, null)[0]?.reader).toBe(b.reader);
-      const r = decisionWhy({ fenBefore: b.fen, playedSan: san(b.fen, b.good[0]), rating: 1200, lines: [{ evaluation: 0, moves: b.good }, { evaluation: 0, moves: b.other }] });
+      const r = decisionWhy({ fenBefore: b.fen, playedSan: san(b.fen, b.good[0]), bar: { rating: 1200, conversion: 'grey' }, lines: [{ evaluation: 0, moves: b.good }, { evaluation: 0, moves: b.other }] });
       const u = r.unit!;
       expect(u.cause.board?.reader).toBe(b.reader);
       expect(u.contrast).toEqual({ san: san(b.fen, b.other[0]), role: 'human' });
@@ -57,7 +57,7 @@ describe('a board cause never outranks what the line proves', () => {
   it('a settled pawn on the line beats any board reader', () => {
     // 1.d4 e5: dxe5 wins the pawn; Nf3 develops a knight. Material leads.
     const fen = 'rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2';
-    const r = decisionWhy({ fenBefore: fen, playedSan: 'dxe5', rating: 1200, lines: [{ evaluation: 0, moves: ['d4e5', 'b8c6', 'g1f3'] }, { evaluation: 0, moves: ['g1f3', 'e5d4', 'd1d4'] }] });
+    const r = decisionWhy({ fenBefore: fen, playedSan: 'dxe5', bar: { rating: 1200, conversion: 'grey' }, lines: [{ evaluation: 0, moves: ['d4e5', 'b8c6', 'g1f3'] }, { evaluation: 0, moves: ['g1f3', 'e5d4', 'd1d4'] }] });
     expect(r.unit?.cause.kind).toBe('material');
   });
 });

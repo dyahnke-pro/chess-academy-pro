@@ -22,7 +22,7 @@ const re4 = (over: Partial<LearnMistakeInput> = {}): LearnMistakeInput => ({
   after: read(-136, [['g5e4', 'd5e4', 'b1e4']]),
   costCp: 402, bestSan: 'g6', priorMove: { fenBefore: BEFORE_NG5, san: 'Ng5' },
   theirReplySan: null, studentReplySan: null, holdOf: () => undefined, memory: NEW_GAME_MEMORY, ply: 46,
-  seatLed: false, habitNeed: {}, ...over,
+  seatLed: false, habitNeed: {}, bar: { rating: 1200, conversion: 'grey' }, ...over,
 });
 
 describe('the mistake ladder', () => {
