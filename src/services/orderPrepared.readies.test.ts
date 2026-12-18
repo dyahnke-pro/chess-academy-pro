@@ -10,7 +10,7 @@ describe('orderPrepared — the answer the move readies, said at the move', () =
     const words = { fenBefore: 'r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 w - - 2 12', san: 'Kh2', moverIsStudent: true, tense: 'past', namesPlayedMove: true } as never;
     const after = [{ rank: 1, evaluation: -12, mate: null, moves: ['f6h5', 'g2g3', 'h5f6', 'd1e2'] }];
     const out = readBoardAll('orderPrepared', { words, history: HISTORY, after }).map((f) => f.text);
-    expect(out).toContain('Kh2 gets g3 ready to meet …Nh5: g3 would keep their knight out of f4, because from h2 your king now guards your pawn on h3. With the king still on g1, …Bxh3 would win that pawn.');
+    expect(out).toContain('Kh2 gets g3 ready to meet …Nh5: g3 would keep their knight out of f4, because from h2 your king now guards your pawn on h3. With the king still on g1, …Bxh3 would take that pawn with nothing guarding it.');
   });
   it('control: a line where their reply is not met by such a push says nothing of it', () => {
     const words = { fenBefore: 'r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 w - - 2 12', san: 'Kh2', moverIsStudent: true, tense: 'past', namesPlayedMove: true } as never;

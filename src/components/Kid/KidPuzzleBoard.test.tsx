@@ -14,7 +14,10 @@ vi.mock('../Chessboard/KidChessboard', () => ({
   KidChessboard: ({ onMove: cb }: { onMove?: (m: MoveResult) => void }) => { onMove = cb; return <div data-testid="kid-board" />; },
 }));
 const { speakKid } = vi.hoisted(() => ({ speakKid: vi.fn().mockResolvedValue(undefined) }));
-vi.mock('../../services/voiceService', () => ({ voiceService: { speakKid, speak: vi.fn(), stop: vi.fn() } }));
+vi.mock('../../services/voiceService', async () => {
+  const { buildVoiceServiceMock } = await import('../../test/mocks/voice-service');
+  return { voiceService: buildVoiceServiceMock({ speakKid }) };
+});
 vi.mock('../../hooks/usePieceSound', () => ({ usePieceSound: () => ({ playMoveSound: vi.fn(), playErrorPing: vi.fn(), playSuccessChime: vi.fn() }) }));
 
 // 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nd4 — nothing guards e5: White to take the free pawn.
@@ -32,7 +35,7 @@ describe('KidPuzzleBoard — the ladder said and recorded', () => {
     const puzzle = buildPuzzleRecord({ id: 'kp1', fen: FEN, moves: 'f3e5' });
     render(<KidPuzzleBoard puzzle={puzzle} onComplete={vi.fn()} />);
     await act(async () => { onMove?.(buildMoveResult({ san: 'a3', from: 'a2', to: 'a3' })); });
-    await waitFor(() => expect(speakKid).toHaveBeenCalledWith('Can I take something for free?', { personality: 'default' }));
+    await waitFor(() => expect(speakKid).toHaveBeenCalledWith('Can I take something and lose nothing back?', { personality: 'default' }));
     await act(async () => { onMove?.(buildMoveResult({ san: 'a3', from: 'a2', to: 'a3' })); });
     fireEvent.click(await screen.findByTestId('kid-show-me'));
     await waitFor(() => expect(speakKid).toHaveBeenLastCalledWith('Your knight takes the pawn.', { personality: 'default' }));

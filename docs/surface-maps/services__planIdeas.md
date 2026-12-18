@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**2580 lines · 16 exports · 29 importers · 26 tests · 0 audits**
+**2591 lines · 16 exports · 29 importers · 26 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -105,11 +105,11 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/boardComputers.ts:10603`
 - `src/services/mirror6siBuild19.test.ts:44`
 - `src/services/planIdeas.backedPush.test.ts:18`
-- `src/services/planIdeas.central.test.ts:14`
-- `src/services/planIdeas.central.test.ts:22`
-- `src/services/planIdeas.central.test.ts:28`
-- `src/services/planIdeas.central.test.ts:31`
-- `src/services/planIdeas.central.test.ts:40`
+- `src/services/planIdeas.central.test.ts:13`
+- `src/services/planIdeas.central.test.ts:21`
+- `src/services/planIdeas.central.test.ts:27`
+- `src/services/planIdeas.central.test.ts:30`
+- `src/services/planIdeas.central.test.ts:39`
 - `src/services/planIdeas.clearQueening.test.ts:18`
 - `src/services/planIdeas.clearQueening.test.ts:24`
 - `src/services/planIdeas.clearQueening.test.ts:31`
@@ -147,17 +147,17 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/planIdeas.whyFirst.b15.test.ts:20`
 - `src/services/tryLines.b14.test.ts:194`
 - `src/services/tryLines.b14.test.ts:203`
-- `src/services/tryLines.ts:2083`
-- `src/services/tryLines.ts:2101`
-- `src/services/tryLines.ts:3068`
+- `src/services/tryLines.ts:2085`
+- `src/services/tryLines.ts:2103`
+- `src/services/tryLines.ts:3072`
 
 ### `DECISION_KINDS` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `planIdeaSquares` (function) — 3 call sites
 - `src/services/boardComputers.ts:10608`
-- `src/services/tryLines.ts:2072`
-- `src/services/tryLines.ts:2687`
+- `src/services/tryLines.ts:2074`
+- `src/services/tryLines.ts:2688`
 
 ### `planIdeaKind` (function) — 2 call sites
 - `src/services/moveThoughtFacts.ts:1333`

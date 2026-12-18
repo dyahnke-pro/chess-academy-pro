@@ -41,13 +41,13 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `isMaterialMark` (const) — 1 call site
-- `src/services/whyUnit.ts:380`
+- `src/services/whyUnit.ts:382`
 
 ### `CAUSE_CONCEPT` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `conceptPhrase` (function) — 1 call site
-- `src/services/whyUnit.ts:343`
+- `src/services/whyUnit.ts:345`
 
 ### `isMaterialConcept` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -57,7 +57,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/whyMemory.test.ts:40`
 - `src/services/whyUnit.comb.test.ts:132`
 - `src/services/whyUnit.comb.test.ts:133`
-- `src/services/whyUnit.ts:343`
+- `src/services/whyUnit.ts:345`
 
 ## Tests
 

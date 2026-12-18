@@ -6,6 +6,7 @@
 // so the route piles on. Read on the boards of the engine's line after the
 // move (chess.js). Both seats.
 import { Chess, type Square } from 'chess.js';
+import { occupant } from '../utils/occupant';
 
 export interface RoutePileOn {
   san: string;
@@ -31,7 +32,7 @@ export function routePileOn(fenBefore: string, san: string, line: readonly strin
   for (let k = 0; k + 1 < line.length && k < 4; k += 2) {
     const r = mv(c, line[k]);
     if (!r || r.captured || r.to === m.to) return null;
-    const hitFrom = (sq: string): Set<string> => new Set(c.board().flat().filter((x) => x && x.color === them && x.type !== 'k' && c.attackers(x.square, m.color).includes(sq as Square)).map((x) => x!.square));
+    const hitFrom = (sq: string): Set<string> => new Set(c.board().flat().filter((x): x is NonNullable<typeof x> => !!x && x.color === them && x.type !== 'k' && c.attackers(x.square, m.color).includes(sq as Square)).map((x) => x.square));
     const was = hitFrom(m.to);
     const n = mv(c, line[k + 1]);
     if (!n || n.color !== m.color) return null;
@@ -47,7 +48,7 @@ export function routePileOn(fenBefore: string, san: string, line: readonly strin
       if (!by.includes(n.to)) continue;
       const others = by.filter((s) => s !== (n.to));
       if (others.length === 0) continue;
-      const pt = others.map((s) => ({ s, p: c.get(s)! })).sort((a, b) => VALUE[a.p.type] - VALUE[b.p.type])[0];
+      const pt = others.map((s) => ({ s, p: occupant(c, s) })).sort((a, b) => VALUE[a.p.type] - VALUE[b.p.type])[0];
       const nowAt = before.get(pt.s);
       return { san: m.san, piece: n.piece, to: n.to, target: { piece: x.type, square: x.square },
         partner: { piece: pt.p.type, square: pt.s, sameNow: !!nowAt && nowAt.type === pt.p.type && nowAt.color === m.color } };

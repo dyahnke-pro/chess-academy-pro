@@ -1,7 +1,7 @@
 // v6b F23/F24 (Sicilian line board after Bf4 …e5 Nxe5): the regain is said
 // with the moves before it — never "After …dxe5, Bxf6" skipping Bxe5 …Qa5.
 import { describe, it, expect } from 'vitest';
-import { planIdeas, type PlanIdea } from './planIdeas';
+import { planIdeas } from './planIdeas';
 import { renderPlanIdea } from './teachingSentence';
 
 const FEN = 'r4rk1/1pqbbppp/p2p1n2/4N3/P2QPB2/2N4P/1PP2PP1/R2R2K1 b - - 0 13';

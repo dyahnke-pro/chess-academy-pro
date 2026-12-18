@@ -201,7 +201,7 @@
 - `src/services/walkthroughLlmNarrator.ts:97`
 - `src/services/writtenVsComputed.measure.test.ts:43`
 - `src/test/composerSaysOnce.test.ts:15`
-- `src/test/danyaFactsOn.ts:304`
+- `src/test/danyaFactsOn.ts:308`
 - `src/test/replayGame.ts:139`
 
 ### `forkLessonVoice` (function) — 2 call sites

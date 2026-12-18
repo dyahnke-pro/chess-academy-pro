@@ -18,7 +18,7 @@ describe('there and back', () => {
     expect(fenAfter(GAME)).toBe('r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13');
     const ms = moments(GAME, 'Nf6');
     expect(ms).toEqual([{ kind: 'there-and-back', moverMine: false, piece: 'n', home: 'f6', away: 'h5', free: 'g3' }]);
-    expect(renderHabitMoment(ms[0], 'Nf6', 'k')).toMatch(/^Their knight (went from f6 to h5 and is back on f6: two moves that changed nothing for it, so you got g3 in for free\. That is a whole tempo gained\.|is back on f6 after its trip to h5\. Those two moves cancel out, so you got g3 in without spending a move: a tempo gained\.)$/);
+    expect(renderHabitMoment(ms[0], 'Nf6', 'k')).toMatch(/^Their knight (went from f6 to h5 and is back on f6: two moves that changed nothing for it, so you got g3 in without spending a move\. That is a whole tempo gained\.|is back on f6 after its trip to h5\. Those two moves cancel out, so you got g3 in without spending a move: a tempo gained\.)$/);
   });
   it('a knight that goes on somewhere else is not there-and-back', () => {
     expect(moments(GAME, 'Nf4')).toEqual([]);

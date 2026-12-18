@@ -138,8 +138,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `scripts/danya-gold/probe-c6-pirc.ts:9`
 - `scripts/danya-gold/probe-c6-pirc.ts:11`
 - `src/services/boardComputers.ts:6060`
-- `src/services/choiceTurn.measure.test.ts:193`
-- `src/services/choiceTurn.measure.test.ts:194`
+- `src/services/choiceTurn.measure.test.ts:181`
+- `src/services/choiceTurn.measure.test.ts:182`
 - `src/services/coachFeatureService.ts:2751`
 - `src/services/lastSaidOpening.test.ts:21`
 - `src/services/moveThoughtFacts.ts:268`

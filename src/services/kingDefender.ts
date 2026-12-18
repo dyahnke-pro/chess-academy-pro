@@ -11,7 +11,7 @@
 // check; the check is never named.
 //
 // PURE: chess.js.
-import { Chess, type Color, type Square } from 'chess.js';
+import { Chess, type Color } from 'chess.js';
 import { squaresProof, type Proof } from './proof';
 import { renderKingDefender } from './teachingSentence';
 import { PIECE_NAMES } from '../types/tacticTypes';

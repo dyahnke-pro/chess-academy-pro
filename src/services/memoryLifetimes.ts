@@ -84,6 +84,8 @@ export const MEMORY_LIFETIMES: Record<string, MemoryLifetimeRow> = {
   'src/components/Coach/CoachTeachPage.tsx::briefModesRef': { lifetime: 'per-game', what: 'which Campaign cards brief when they go live this game (full / try-only), read off the record at game start' },
   'src/components/Coach/CoachTeachPage.tsx::heldMissionLinesRef': { lifetime: 'per-game', what: 'mission lines held while a briefing is on screen, said when it closes' },
   'src/components/Coach/CoachTeachPage.tsx::campaignCardsRef': { lifetime: 'per-game', what: "this Campaign game's phase cards, for the recap" },
+  'src/components/Coach/CoachTeachPage.tsx::ladderKindsRef': { lifetime: 'per-game', what: 'which mistake kinds and skills the ladder has climbed this game, keyed by the game id' },
+  'src/components/Kid/KidPuzzleBoard.tsx::praisedRef': { lifetime: 'per-board', what: 'habits already praised while this puzzle board is open (praise once a habit, never per move)' },
   'src/hooks/useTeachWalkthrough.ts::deltaSaidRef': { lifetime: 'per-game', what: 'say-once ledger per tree' },
   'src/hooks/useTeachWalkthrough.ts::lessonVoiceRef': { lifetime: 'per-game', what: 'say-once ledger per tree' },
 

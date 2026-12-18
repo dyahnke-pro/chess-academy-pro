@@ -37,6 +37,7 @@ import { noPawnCanChallenge } from './outpost';
 import { pieceSafeSquares } from './queenNet';
 import { dropsShifted, forkAnswered, type DropShift } from './lineTactics';
 import { raceCountOn } from './raceCount';
+import { occupant } from '../utils/occupant';
 
 export interface TryUnit { piece: PieceSymbol; square: Square; color: Color }
 
@@ -838,21 +839,21 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     const mine = caps.filter(({ x }) => x.color === gainer);
     const big = [...mine].sort((a, c) => V[c.x.captured as PieceSymbol] - V[a.x.captured as PieceSymbol])[0];
     const exact = [...mine].reverse().find(({ x }) => V[x.captured as PieceSymbol] === Math.round(endFor));
-    const named = !!(big && V[big.x.captured as PieceSymbol] > lost) || !!exact;
+    const named = (!!big && V[big.x.captured as PieceSymbol] > lost) || !!exact;
     const pick = big && V[big.x.captured as PieceSymbol] > lost ? big : exact ?? mine[mine.length - 1];
     // En passant takes the pawn beside the landing square (0ipLPOAN_m8: "…e5
     // dxe6 … your pawn on e6" — the pawn stood on e5).
-    const unitSq = (pick.x.flags.includes('e') ? `${pick.x.to[0]}${pick.x.from[1]}` : pick.x.to) as Square;
+    const unitSq = (pick.x.isEnPassant() ? `${pick.x.to[0]}${pick.x.from[1]}` : pick.x.to) as Square;
     const unit: TryUnit = { piece: pick.x.captured as PieceSymbol, square: unitSq, color: other(gainer) };
     const abs = material(w.boards[q + 1], gainer) - material(w.boards[q + 1], other(gainer));
     const took = back ? [...caps].reverse().find(({ x, i }) => i < pick.i && x.color !== gainer) : undefined;
     // …only a unit that stood there from the start, away from the win back's square: a piece the line itself moved
     // in and gave (…Ng4+ hxg4) or a recapture on one square (…Bxc3+ bxc3) is the trade the line already shows.
-    const stood = !!took && !took.x.flags.includes('e') && took.x.to !== unitSq
+    const stood = !!took && !took.x.isEnPassant() && took.x.to !== unitSq
       && w.boards[0].get(took.x.to)?.color === gainer && w.boards[0].get(took.x.to)?.type === took.x.captured
       && !w.moves.slice(0, took.i).some((x) => x.to === took.x.to);
     const backFor: TryUnit | undefined = took && stood && V[took.x.captured as PieceSymbol] === V[unit.piece] && took.x.captured !== 'k'
-      ? { piece: took.x.captured as PieceSymbol, square: (took.x.flags.includes('e') ? `${took.x.to[0]}${took.x.from[1]}` : took.x.to) as Square, color: gainer } : undefined;
+      ? { piece: took.x.captured as PieceSymbol, square: (took.x.isEnPassant() ? `${took.x.to[0]}${took.x.from[1]}` : took.x.to) as Square, color: gainer } : undefined;
     // WHAT THE GAINER PAID FOR IT in the line (Danya v4 …fxg4 gxf4 …gxf3:
     // the queen goes for two knights): the other side's captures, minor
     // pieces and up.
@@ -1357,7 +1358,8 @@ function kingKeepsOutRead(fen: string, m: Move, best: WeighRead): TryClaim | nul
   const square = answer.to;
   const them = other(m.color);
   // Their king could step there on the board before the try (their move now).
-  const now = asTurn(boardOf(fen)!, them);
+  const base = boardOf(fen);
+  const now = base ? asTurn(base, them) : null;
   if (!now || !now.moves({ square: answer.from, verbose: true }).some((x) => x.to === square)) return null;
   const after = boardOf(fen);
   if (!after || !play(after, uciOf(m))) return null;
@@ -1501,7 +1503,7 @@ function hitsRead(fen: string, m: Move): TryClaim | null {
     // A PAWN THAT TAKES AND HITS A PIECE AS IT LANDS (mirror -FRuDd_oXz4 #256: …exf4 takes the pawn and hits
     // the bishop on e3). Pawn captures only (a pawn's hit on a piece is always a threat), never en passant,
     // and only a piece the pawn did not hit before.
-    if (m.piece !== 'p' || m.flags.includes('e')) return null;
+    if (m.piece !== 'p' || m.isEnPassant()) return null;
     const was = hitsFrom(b, m.from).map((u) => u.square);
     const t = hitsFrom(after, m.to).filter((u) => u.piece !== 'p' && u.piece !== 'k' && !was.includes(u.square));
     return t.length ? { kind: 'hits', targets: t, discovered: null, pins: [], frees: null, took: { piece: m.captured, square: m.to, color: other(m.color) } } : null;
@@ -1513,7 +1515,7 @@ function hitsRead(fen: string, m: Move): TryClaim | null {
     for (const u of units(after, other(m.color))) {
       if (u.piece === 'k' || u.piece === 'p') continue;
       const by = after.attackers(u.square, m.color).find((x) => x !== m.to && !b.attackers(u.square, m.color).includes(x));
-      if (by) { const p = after.get(by)!; disc = { by: { piece: p.type, square: by, color: p.color }, target: u }; break; }
+      if (by) { const p = occupant(after, by); disc = { by: { piece: p.type, square: by, color: p.color }, target: u }; break; }
     }
     return t.length || disc ? { kind: 'hits', targets: t, discovered: disc, pins: [], frees: null } : null;
   }
@@ -1523,7 +1525,7 @@ function hitsRead(fen: string, m: Move): TryClaim | null {
   for (const u of units(after, other(m.color))) {
     if (u.piece === 'k' || u.piece === 'p') continue;
     const by = after.attackers(u.square, m.color).find((x) => x !== m.to && !b.attackers(u.square, m.color).includes(x));
-    if (by) { const p = after.get(by)!; discovered = { by: { piece: p.type, square: by, color: p.color }, target: u }; break; }
+    if (by) { const p = occupant(after, by); discovered = { by: { piece: p.type, square: by, color: p.color }, target: u }; break; }
   }
   if (!targets.length && !discovered && !pins.length) return null;
   if (!discovered && !pins.length && !targets.some((u) => u.piece !== 'p')) {
@@ -1803,7 +1805,7 @@ function kickedRead(w: LineWalk): { claim: TryClaim; at: number } | null {
     if (byPawn) continue;
     const b2 = new Chess(b1.fen()); b2.move(x);
     if (legalSeeGainFor(b2.fen(), x.to, mover) < V[hit.piece]) continue;
-    const gs = b2.attackers(x.to, mover).map((q) => ({ q, p: b2.get(q)! })).filter((z) => z.p.type !== 'k').sort((a, c) => V[a.p.type] - V[c.p.type]);
+    const gs = b2.attackers(x.to, mover).map((q) => ({ q, p: occupant(b2, q) })).filter((z) => z.p.type !== 'k').sort((a, c) => V[a.p.type] - V[c.p.type]);
     if (gs.length) covered.push({ square: x.to, by: gs.map((g) => ({ piece: g.p.type, square: g.q, color: mover })) });
   }
   return { claim: { kind: 'kicked', target: hit, reply: dotted(r.san, r.color), to: r.to, covered }, at: 1 };
@@ -1943,7 +1945,7 @@ function safeGrabRead(w: LineWalk, mover: Color, moverCp: number): TryClaim | nu
   // …and the pawn puts the mover a pawn up, not level again (a recapture).
   const ahead = material(w.boards[q + 1], mover) - material(w.boards[q + 1], other(mover)) >= 1;
   const smallEdge = m.captured === 'p' && queens && ahead && moverCp > 0 && moverCp < SMALL_EDGE_CP;
-  return { kind: 'safe-grab', smallEdge, unit: { piece: m.captured as PieceSymbol, square: (m.flags.includes('e') ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) }, ...(pin ? { pinnedGuard: { guard: pin.pinned, pinner: pin.pinner } } : {}) };
+  return { kind: 'safe-grab', smallEdge, unit: { piece: m.captured as PieceSymbol, square: (m.isEnPassant() ? `${m.to[0]}${m.from[1]}` : m.to) as Square, color: other(mover) }, ...(pin ? { pinnedGuard: { guard: pin.pinned, pinner: pin.pinner } } : {}) };
 }
 
 function levelEndingRead(w: LineWalk, read: WeighRead): { claim: TryClaim; at: number } | null {
@@ -2029,7 +2031,7 @@ function guardKillsReads(fen: string, lossTries: Array<{ name: string; uci: stri
       const b = boardOf(fen);
       if (!b || !play(b, uciOf(g))) continue;
       if (b.attackers(t.lost.square, t.lost.color).length === 0) continue;
-      const before = boardOf(fen)!;
+      const before = new Chess(fen);
       if (before.attackers(t.lost.square, t.lost.color).length > 0) continue;
       // Play the try's line on the guarded board up to the capture: does it
       // still win? (the line's moves after the guard, the other side's tempo
@@ -2269,7 +2271,7 @@ function newGuardRead(fen: string, m: Move, w: LineWalk | null = null): TryClaim
     const guards = after.attackers(u.square, m.color);
     if (!guards.length) continue;
     const g = guards.includes(m.to) ? m.to : guards[0];
-    const gp = after.get(g)!;
+    const gp = occupant(after, g);
     const then = u.piece === 'p' && w ? theirQuietMoves(w, them, 2) : [];
     // Only a piece of 3+ can be the trick's loss (`takeBackDrops`).
     const shut = V[u.piece] >= 3 ? closedOf().find((d) => d.lost.square === u.square) : undefined;
@@ -2338,7 +2340,7 @@ function gambitRead(fen: string, m: Move, w: LineWalk, moverCp: number, best: We
 function castleShotOf(fen: string, uniq: readonly WeighRead[], best: WeighRead, mover: Color, legal: Map<string, Move>): { castle: string; shot: string; uci: string; sq: Square } | null {
   for (const r of uniq) {
     const m = legal.get(r.moves[0]);
-    if (!m || !(m.flags.includes('k') || m.flags.includes('q')) || !r.moves[1]) continue;
+    if (!m || !(m.isKingsideCastle() || m.isQueensideCastle()) || !r.moves[1]) continue;
     if (seatCp(best, mover) - seatCp(r, mover) < 100) continue;
     const c = new Chess(fen); c.move(m.san);
     let y: Move;
@@ -2450,7 +2452,7 @@ function noThreatRead(w: LineWalk): { claim: TryClaim; at: number } | null {
 /** The try hits a unit nothing guards and the engine guards it with the king, giving up castling. */
 function kingGuardsRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const m = w.moves[0]; const r = w.moves[1];
-  if (!r || m.captured || /[+#]/.test(m.san) || r.piece !== 'k' || r.captured || r.flags.includes('k') || r.flags.includes('q')) return null;
+  if (!r || m.captured || /[+#]/.test(m.san) || r.piece !== 'k' || r.captured || r.isKingsideCastle() || r.isQueensideCastle()) return null;
   const before = w.boards[0]; const after = w.boards[1]; const replied = w.boards[2];
   if (!replied) return null;
   const them = other(m.color);
@@ -2528,14 +2530,15 @@ function looseHoldsRead(fen: string, w: LineWalk): { claim: TryClaim; at: number
 function setupHolds(fen: string, ranked: readonly WeighRead[], mover: Color): { moves: string[]; ucis: string[] } | null {
   const top = ranked.filter((r) => r.mate === null).slice(0, 4);
   if (top.length < 3) return null;
-  const walks = top.map((r) => walk(fen, r.moves, TRY_PLIES));
-  if (walks.some((x) => !x)) return null;
-  for (const x of walks) { const won = winsRead(x!, mover); if (won && won.claim.kind === 'wins' && won.claim.gainer === mover && !won.claim.back) return null; }
+  const read = top.map((r) => walk(fen, r.moves, TRY_PLIES));
+  const walks = read.filter((x): x is LineWalk => !!x);
+  if (walks.length !== read.length) return null;
+  for (const x of walks) { const won = winsRead(x, mover); if (won && won.claim.kind === 'wins' && won.claim.gainer === mover && !won.claim.back) return null; }
   const them = other(mover);
   const theirs = (x: LineWalk): Move[] => x.moves.filter((y) => y.color === them).slice(0, 3);
-  const others = walks.slice(1).map((x) => new Set(theirs(x!).map(uciOf)));
+  const others = walks.slice(1).map((x) => new Set(theirs(x).map(uciOf)));
   const kept: Move[] = [];
-  for (const y of theirs(walks[0]!)) {
+  for (const y of theirs(walks[0])) {
     if (y.captured || /[+#]/.test(y.san)) break;
     if (others.some((o) => o.has(uciOf(y)))) kept.push(y);
   }
@@ -2565,8 +2568,7 @@ function freesSquareRead(w: LineWalk): { claim: TryClaim; at: number } | null {
     const pieces: TryUnit[] = [];
     for (const x of after.moves({ verbose: true })) {
       if (x.to !== m.from || x.piece === 'p' || x.piece === 'k') continue;
-      const p = after.get(x.from)!;
-      if (!pieces.some((u) => u.square === x.from)) pieces.push({ piece: p.type, square: x.from, color: p.color });
+      if (!pieces.some((u) => u.square === x.from)) pieces.push({ piece: x.piece, square: x.from, color: x.color });
     }
     if (pieces.length) return { claim: { kind: 'frees-square', square: m.from, pieces }, at: i };
   }
@@ -2608,8 +2610,7 @@ function pushFreesRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   for (const x of now.moves({ verbose: true })) {
     if (x.to !== m.from || x.piece === 'p' || x.piece === 'k' || x.piece === 'q') continue;
     if (was.moves({ square: x.from, verbose: true }).length > 1) continue;
-    const p = now.get(x.from)!;
-    if (!pieces.some((u) => u.square === x.from)) pieces.push({ piece: p.type, square: x.from, color: p.color });
+    if (!pieces.some((u) => u.square === x.from)) pieces.push({ piece: x.piece, square: x.from, color: x.color });
   }
   return pieces.length ? { claim: { kind: 'frees-square', square: m.from, pieces }, at: 0 } : null;
 }
@@ -2945,7 +2946,8 @@ export function compareReads(fen: string, played: string | null, ranked: readonl
     try { const pm = new Chess(fen).move(played); pu = uciOf(pm); } catch { pu = null; }
     const pr = pu ? ranked.find((r) => r.moves[0] === pu) : undefined;
     const pm = pu ? legal.get(pu) : undefined;
-    if (pr && pm && mated(pr) && Math.abs(pr.mate!) <= 4) {
+    if (pr && pm && pr.mate !== null && mated(pr) && Math.abs(pr.mate) <= 4) {
+      const mateIn = Math.abs(pr.mate);
       const alive = ranked.filter((r) => !mated(r) && r.moves[0] !== pu);
       if (alive.length) {
         const top = alive[0];
@@ -2968,8 +2970,8 @@ export function compareReads(fen: string, played: string | null, ranked: readonl
           }
         }
         const bm = legal.get(pick.moves[0]);
-        const w = walk(fen, pr.moves, Math.abs(pr.mate!) * 2);
-        if (bm && w) out.push({ move: pm, read: pr, claim: { kind: 'compare', mode: 'mate', better: dotted(bm.san, mover), mateIn: Math.abs(pr.mate!), mateLine: w.moves.slice(1).map((m) => dotted(m.san, m.color)), giveUp, giveLine } });
+        const w = walk(fen, pr.moves, mateIn * 2);
+        if (bm && w) out.push({ move: pm, read: pr, claim: { kind: 'compare', mode: 'mate', better: dotted(bm.san, mover), mateIn, mateLine: w.moves.slice(1).map((m) => dotted(m.san, m.color)), giveUp, giveLine } });
       }
     }
   }
@@ -3017,14 +3019,16 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
    *  a try's PRICE is said only where one agrees (`priceHolds`). */
   confirm?: readonly SecondRead[] | null }): TryLine[] {
   const b = boardOf(args.fen);
-  if (!b || !args.reads || args.reads.length < 2) return [];
+  const reads = args.reads;
+  if (!b || !reads || reads.length < 2) return [];
   const mover = b.turn();
   const legal = new Map(b.moves({ verbose: true }).map((m) => [uciOf(m), m]));
-  const uniq = args.reads.filter((r, i) => !!r.moves[0] && legal.has(r.moves[0]) && args.reads!.findIndex((x) => x.moves[0] === r.moves[0]) === i);
+  const uniq = reads.filter((r, i) => !!r.moves[0] && legal.has(r.moves[0]) && reads.findIndex((x) => x.moves[0] === r.moves[0]) === i);
   if (uniq.length < 2) return [];
   const ranked = [...uniq].sort((x, y) => seatCp(y, mover) - seatCp(x, mover));
   const best = ranked[0];
-  const bestMove = legal.get(best.moves[0])!;
+  const bestMove = legal.get(best.moves[0]);
+  if (!bestMove) return [];
   const picks = weighedPicks(args.fen, args.rating, args.played, ranked);
   // The move played, when the caller hands its own read (an error worth
   // reading — `moveThoughtFacts` adds it where the move costs half a pawn):
@@ -3088,7 +3092,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
   const ucisOfSan = (san: string): string | null => { const x = [...legal.values()].find((mv) => mv.san === san.replace(/^…/, '')); return x ? uciOf(x) : null; };
   const readIn = (s: SecondRead, u: string): WeighRead | undefined => s.lines.find((l) => l.moves[0] === u);
   const topIn = (s: SecondRead): WeighRead => [...s.lines].sort((x, y) => seatCp(y, mover) - seatCp(x, mover))[0];
-  const sameMate = (a: WeighRead, b: WeighRead): boolean => (a.mate === null) === (b.mate === null) && (a.mate === null || Math.sign(a.mate) === Math.sign(b.mate!));
+  const sameMate = (a: WeighRead, b: WeighRead): boolean => (a.mate === null) === (b.mate === null) && (a.mate === null || (b.mate !== null && Math.sign(a.mate) === Math.sign(b.mate)));
   const gapWord = (cp: number): string => (cp < 40 ? 'little' : cp < 75 ? 'half' : cp < 150 ? 'pawn' : `n${Math.round(cp / 100)}`);
   const badWord = (c: number): string => (c >= 900 ? 'force' : c >= 250 ? 'far' : c < 75 ? 'half' : c < 125 ? 'pawn' : c < 175 ? 'pawn-half' : 'two');
   /** The deepest second read holding the moves agrees (every one of that depth), and at least one holds them:
@@ -3110,7 +3114,8 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       const nearU = claim.near ? ucisOfSan(claim.near) : null;
       let tail: WeighRead | null = null;
       const ok = agreed([u, bu, ...(rival ? [rival] : []), ...(nearU ? [nearU] : [])], (s) => {
-        const t2 = readIn(s, u)!; const b2 = readIn(s, bu)!; const top2 = topIn(s);
+        const t2 = readIn(s, u); const b2 = readIn(s, bu); const top2 = topIn(s);
+        if (!t2 || !b2) return false;
         if (!sameMate(t2, read) || !sameMate(b2, best)) return false;
         // the standing tail is said off the deciding read (below): it is not a price, the band is
         tail = t2;
@@ -3122,7 +3127,8 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
         }
         if (claim.band === 'best') {
           if (seatCp(top2, mover) - seatCp(t2, mover) > (rival ? TRY_EQUAL_CP : 0)) return false;
-          return !rival || Math.abs(seatCp(t2, mover) - seatCp(readIn(s, rival)!, mover)) <= TRY_EQUAL_CP;
+          const r2 = rival ? readIn(s, rival) : null;
+          return !rival || (!!r2 && Math.abs(seatCp(t2, mover) - seatCp(r2, mover)) <= TRY_EQUAL_CP);
         }
         // "the engine prefers X" / "… than X": X is still the second read's top
         if (seatCp(top2, mover) - seatCp(b2, mover) > TRY_EQUAL_CP) return false;
@@ -3146,7 +3152,8 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       const nu = ucisOfSan(claim.next);
       if (!nu) return false;
       return agreed([u, nu], (s) => {
-        const t2 = readIn(s, u)!; const n2 = readIn(s, nu)!;
+        const t2 = readIn(s, u); const n2 = readIn(s, nu);
+        if (!t2 || !n2) return false;
         if (topIn(s).moves[0] !== u || t2.mate !== null || n2.mate !== null) return false;
         return gapWord(Math.round(seatCp(t2, mover) - seatCp(n2, mover))) === gapWord(claim.gapCp);
       });
@@ -3155,8 +3162,8 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       const us = claim.moves.map(ucisOfSan);
       if (us.some((x) => !x)) return false;
       return agreed(us as string[], (s) => {
-        const rs = (us as string[]).map((x) => readIn(s, x)!);
-        if (rs.some((r) => r.mate !== null)) return false;
+        const rs = (us as string[]).map((x) => readIn(s, x)).filter((r): r is WeighRead => !!r);
+        if (rs.length !== us.length || rs.some((r) => r.mate !== null)) return false;
         const cps = rs.map((r) => seatCp(r, mover));
         return Math.max(...cps) - Math.min(...cps) <= TRY_EQUAL_CP && seatCp(topIn(s), mover) - Math.max(...cps) <= TRY_EQUAL_CP;
       });
@@ -3165,7 +3172,8 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       const ou = ucisOfSan(claim.other);
       if (!ou) return false;
       return agreed([u, ou], (s) => {
-        const t2 = readIn(s, u)!; const o2 = readIn(s, ou)!;
+        const t2 = readIn(s, u); const o2 = readIn(s, ou);
+        if (!t2 || !o2) return false;
         if (t2.mate !== null || o2.mate !== null) return false;
         const c2 = Math.round(seatCp(t2, mover) - seatCp(o2, mover));
         return c2 >= 100 && gapWord(c2) === gapWord(claim.costCp);
@@ -3251,7 +3259,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     if (!isBest && cost >= 20) { const tp = tradesPoorRead(args.fen, m); if (tp) push(m, tp, null, 0, read); }
     if (cost < 60) { const tg = tiedGuardRead(args.fen, m); if (tg) push(m, tg, null, 0, read); }
     if (cost < 60) { const gb = gambitRead(args.fen, m, w, seatCp(read, mover), best, legal, uniq); if (gb) push(m, gb, null, 0, read); }
-    if (cost < 60 && castleShot && m.piece !== 'k' && !m.flags.includes('k') && !m.flags.includes('q') && castleShotStands(args.fen, m, castleShot)) push(m, { kind: 'castle-waits', castle: castleShot.castle, shot: castleShot.shot }, null, 0, read);
+    if (cost < 60 && castleShot && m.piece !== 'k' && !m.isKingsideCastle() && !m.isQueensideCastle() && castleShotStands(args.fen, m, castleShot)) push(m, { kind: 'castle-waits', castle: castleShot.castle, shot: castleShot.shot }, null, 0, read);
     if (!isBest && cost >= 100 && m.piece === 'p' && !m.captured) {
       const dh = dropsHitRead(args.fen, m, best);
       if (dh) push(m, dh, null, 0, read);
@@ -3600,7 +3608,7 @@ function outpostRivalGoneRead(w: LineWalk): { claim: TryClaim; at: number } | nu
 /** `fianchetto-room`: see the claim. */
 function fianchettoRoomRead(w: LineWalk): { claim: TryClaim; at: number } | null {
   const t = w.moves[0];
-  if (!t || t.piece !== 'p' || t.captured || t.flags.includes('b')) return null;
+  if (!t || t.piece !== 'p' || t.captured || t.isBigPawn()) return null;
   const home = t.color === 'w' ? '2' : '7';
   const up = t.color === 'w' ? '3' : '6';
   if (t.from[1] !== home || t.to[1] !== up || (t.from[0] !== 'b' && t.from[0] !== 'g')) return null;
@@ -3719,7 +3727,7 @@ function discoveryHarmlessRead(w: LineWalk): { claim: TryClaim; at: number } | n
     if (i < 0) continue;
     const queenThen = units(w.boards[i], mover).find((u) => u.piece === 'q');
     if (!queenThen || queenThen.square !== queen.square || w.boards[i + 1].attackers(queen.square, them).length > w.boards[i].attackers(queen.square, them).length) continue;
-    const fp = b1.get(from)!; const bp = b1.get(list[0].back)!;
+    const fp = occupant(b1, from); const bp = occupant(b1, list[0].back);
     return { claim: { kind: 'discovery-harmless', front: { piece: fp.type, square: from, color: them }, back: { piece: bp.type, square: list[0].back, color: them }, queen: queen.square, check: dotted(w.moves[i].san, them) }, at: 0 };
   }
   return null;
@@ -3809,7 +3817,7 @@ function discoveryDodgedRead(w: LineWalk): { claim: TryClaim; at: number } | nul
   const nf = FILES.indexOf(r.to[0]) - FILES.indexOf(t.to[0]); const nr = Number(r.to[1]) - Number(t.to[1]);
   const onLine = df === 0 ? nf === 0 && Math.sign(nr) === dr : dr === 0 ? nr === 0 && Math.sign(nf) === df : Math.abs(nf) === Math.abs(nr) && Math.sign(nf) === df && Math.sign(nr) === dr;
   if (onLine) return null;
-  const bp = b1.get(back)!;
+  const bp = occupant(b1, back);
   return { claim: { kind: 'discovery-dodged', front: { piece: t.piece, square: t.to, color: mover }, back: { piece: bp.type, square: back, color: mover }, king, reply: dotted(r.san, them), to: r.to }, at: 1 };
 }
 
@@ -3824,7 +3832,7 @@ function tiedGuardRead(fen: string, m: Move): TryClaim | null {
     if (u.piece === 'k' || u.square === m.to || !after.attackers(u.square, mover).includes(m.to) || b.attackers(u.square, mover).includes(m.from)) continue;
     const hitters = after.attackers(u.square, them);
     if (hitters.length !== 1) continue;
-    const ap = after.get(hitters[0])!;
+    const ap = occupant(after, hitters[0]);
     const far = Math.max(Math.abs(FILES.indexOf(hitters[0][0]) - FILES.indexOf(u.square[0])), Math.abs(+hitters[0][1] - +u.square[1])) >= 2;
     if (!far || !['q', 'r', 'b'].includes(ap.type)) continue;
     const before = see(b, u.square); const now = see(after, u.square);
@@ -3853,7 +3861,7 @@ function dropsHitRead(fen: string, m: Move, best: WeighRead): TryClaim | null {
   for (const t of hitsFrom(b, m.from)) {
     if (t.piece === 'p' || t.piece === 'k' || now.includes(t.square)) continue;
     // nothing of the mover's worth less than the piece still hits it after the push
-    if (after.attackers(t.square, m.color).some((s) => V[after.get(s)!.type] < V[t.piece])) continue;
+    if (after.attackers(t.square, m.color).some((s) => V[occupant(after, s).type] < V[t.piece])) continue;
     const take = bw.moves.find((x, i) => i >= 2 && x.color === m.color && x.piece === 'p' && x.from === m.from && x.to === t.square && x.captured === t.piece);
     if (!take) continue;
     // the piece stood there the whole time (the same piece the pawn hit on the board)
@@ -3880,8 +3888,9 @@ function forcedGive(fen: string, ranked: readonly WeighRead[], legal: Map<string
     if (hit.length !== 2 || !hit.some((u) => u.square === best.from)) continue;
     const second = legal.get(ranked[1].moves[0]);
     if (!second) return null;
-    const gives = hit.find((u) => u.square === best.from)!;
-    const rest = hit.find((u) => u.square !== best.from)!;
+    const gives = hit.find((u) => u.square === best.from);
+    const rest = hit.find((u) => u.square !== best.from);
+    if (!gives || !rest) continue;
     return { kind: 'forced-give', forker: f, forked: [gives, rest], gives, for: { piece: best.captured, square: best.to, color: other(mover) }, next: dotted(second.san, mover), gapCp: gap };
   }
   return null;
@@ -3930,7 +3939,7 @@ function takesAllLose(fen: string, reads: readonly WeighRead[], legal: Map<strin
   const cp = b.get(checkers[0]);
   if (!cp) return [];
   const checker: TryUnit = { piece: cp.type, square: checkers[0], color: cp.color };
-  const takes = [...legal.values()].filter((m) => m.captured && m.to === checker.square && !m.flags.includes('e'));
+  const takes = [...legal.values()].filter((m) => m.captured && m.to === checker.square && !m.isEnPassant());
   if (takes.length < 2) return [];
   const losing: Array<{ m: Move; read: WeighRead; reply: Move; unit: TryUnit }> = [];
   for (const m of takes) {
@@ -4036,8 +4045,8 @@ export function twoMinorsForRook(moves: readonly Move[], board: Chess | undefine
   const rook = (xs: PieceSymbol[]): boolean => xs.length === 1 && xs[0] === 'r';
   const minorsTo: Color | null = minors(took.w) && rook(took.b) ? 'w' : minors(took.b) && rook(took.w) ? 'b' : null;
   if (!minorsTo) return null;
-  const pieces = board.board().flat().filter((x) => x && x.type !== 'p' && x.type !== 'k');
-  const queens = pieces.some((x) => x!.type === 'q');
+  const pieces = board.board().flat().filter((x): x is NonNullable<typeof x> => !!x && x.type !== 'p' && x.type !== 'k');
+  const queens = pieces.some((x) => x.type === 'q');
   const phase = queens || pieces.length > 6 ? 'middlegame' : pieces.length <= 4 ? 'ending' : null;
   return phase ? { minorsTo, phase } : null;
 }

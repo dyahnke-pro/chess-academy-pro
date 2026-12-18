@@ -323,7 +323,7 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
         if (!pb.attackers(x.to, them0(me)).some((s2) => nb.attackers(s2, me).includes(moved.to as Square))) continue;
         seenSq.add(x.to);
         const victim = new Chess(fenBefore).get(x.to);
-        const would = `would win ${own} ${NAME[victim?.type ?? ''] ?? 'piece'} on ${x.to}`;
+        const would = `would take ${own} ${NAME[victim?.type ?? ''] ?? 'piece'} on ${x.to}, and the trades there favour them`;
         out.push({ kind: 'capture', san: dot(x.san), would, clause: `stops ${dot(x.san)}, which ${would}`, squares: [x.to, x.from] });
       }
     }
@@ -395,14 +395,13 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
   const themBefore = sideToMoveAs(fenBefore, them);
   if (themFen && themBefore) {
     const guardsOf = (b: Chess, sq: string): number => b.attackers(sq as Square, me).length;
-    let handed: Chess | null;
-    try { handed = new Chess(themFen); } catch { handed = null; }
-    for (const t of handed ? handed.moves({ verbose: true }) : []) {
+    const handed = ((): Chess | null => { try { return new Chess(themFen); } catch { return null; } })();
+    if (handed) for (const t of handed.moves({ verbose: true })) {
       if (t.captured || t.promotion || t.san.includes('+') || t.san.includes('#')) continue;
       const afterT = new Chess(themFen);
       afterT.move(t.san);
       const hitNow = (sq: Square): boolean => afterT.attackers(sq, them).includes(t.to);
-      const hitBefore = (sq: Square): boolean => handed!.attackers(sq, them).includes(t.from);
+      const hitBefore = (sq: Square): boolean => handed.attackers(sq, them).includes(t.from);
       const victims: Array<{ square: Square; piece: string }> = [];
       for (const row of afterT.board()) for (const cell of row) {
         if (!cell || cell.color !== me || cell.type === 'p' || cell.type === 'k') continue;

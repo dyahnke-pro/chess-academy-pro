@@ -50,11 +50,12 @@ export const QUESTION_IDEAS: Record<AskedQuestion, QuestionSpec> = {
   plan: { move: 'board', groups: ['danger', 'tactics', 'technique', 'story', 'structure', 'setup', 'theirSide', 'verdict'] },
   // What is forcing on the board: what is attacked, the shots, the choices.
   tactics: { move: 'board', groups: ['danger', 'tactics', 'choices'] },
-  // Why the best move: what it does, the moves it beats, the order, the line.
-  'why-best-move': { move: 'best', groups: ['move', 'choices', 'notYet', 'line', 'bait', 'story', 'structure', 'tactics', 'technique', 'concepts', 'name'] },
+  // Why the best move: what it does, its grade, the moves it beats, the order,
+  // the line.
+  'why-best-move': { move: 'best', groups: ['move', 'grade', 'choices', 'notYet', 'line', 'bait', 'story', 'structure', 'tactics', 'technique', 'concepts', 'name'] },
   // Why they played it: what their move is after, what it threatens, and the
   // habit it shows (their loose pieces, the empty check).
-  'opponent-move': { move: 'their-last', groups: ['move', 'theirSide', 'danger', 'line', 'bait', 'story', 'structure', 'tactics', 'technique', 'concepts', 'name', 'habit'] },
+  'opponent-move': { move: 'their-last', groups: ['move', 'grade', 'theirSide', 'danger', 'line', 'bait', 'story', 'structure', 'tactics', 'technique', 'concepts', 'name', 'habit'] },
 };
 
 /** The order a board question says its read in: the groups it asks for, then

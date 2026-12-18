@@ -28,6 +28,7 @@ import { bfsRoute } from './forwardTeaching';
 import { liteMoves, makeLite, undoLite } from './liteMoves';
 import { legalSeeGainOn } from './positionReadingService';
 import { hasMateThreat, mustDefendPieces, sideToMoveAs } from './threatOut';
+import { occupant } from '../utils/occupant';
 
 // ── the board, read once ─────────────────────────────────────────────────────
 
@@ -1080,8 +1081,8 @@ function withHitBy(fen: string, w: LedgerEntryWords, by: Color): LedgerEntryWord
   if (w.piece === null || w.piece === 'king') return w;
   try {
     const c = new Chess(fen);
-    const hitBy = c.attackers(w.square as Square, by).map((sq) => ({ sq, p: c.get(sq) })).filter((x) => x.p && x.p.type !== 'p' && x.p.type !== 'k')
-      .map((x) => ({ piece: NAME[x.p!.type], square: x.sq as string }));
+    const hitBy = c.attackers(w.square as Square, by).map((sq) => ({ sq, p: occupant(c, sq) })).filter((x) => x.p.type !== 'p' && x.p.type !== 'k')
+      .map((x) => ({ piece: NAME[x.p.type], square: x.sq as string }));
     return hitBy.length ? { ...w, hitBy } : w;
   } catch { return w; }
 }

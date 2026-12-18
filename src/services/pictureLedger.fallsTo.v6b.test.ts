@@ -17,6 +17,6 @@ describe('the weak wing pawn whose loss gives the other side the wing', () => {
     const facts = readEveryComputer({ fen: FEN, student: 'b', lines: LINES, rating: 1800, history: [], priorMove: null, priorMoveSeat: null, priorLines: null });
     const c = pictureConclusions(facts, FEN, LINES);
     const text = ledgerText(c!.ledger, 'b') ?? '';
-    expect(text).toContain('If it falls, they have three queenside pawns against one.');
+    expect(text).toContain('If that pawn is lost, they have three queenside pawns against one.');
   });
 });

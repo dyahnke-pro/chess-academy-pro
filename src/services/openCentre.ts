@@ -126,7 +126,8 @@ function keepClosed(fen: string, student: Color, theirMove: { from: string; to: 
   const mine = developmentScore(pieces, student);
   const theirs = developmentScore(pieces, them);
   const myKing = pieces.find((p) => p.type === 'k' && p.color === student)?.square ?? '';
-  const quietSan = legal.get(quiet.uci)!.san;
+  const quietSan = legal.get(quiet.uci)?.san;
+  if (!quietSan) return null;
   const captureSan = legal.get(capture.uci)?.san ?? null;
   const engineTakes = best.uci === capture.uci ? Math.max(0, Math.round(best.studentCp - quiet.studentCp)) : null;
   const text = renderKeepClosed({ pawn: theirMove.to, mine, theirs, king: myKing, quiet: dot(quietSan, student), capture: captureSan ? dot(captureSan, student) : null, engineTakesCp: engineTakes }, fen);

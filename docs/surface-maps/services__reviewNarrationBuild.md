@@ -30,7 +30,7 @@
 - `src/components/Coach/CoachGameReview.tsx:1775`
 - `src/components/Coach/CoachGameReview.tsx:1925`
 - `src/services/reviewDepth.eval.measure.test.ts:36`
-- `src/test/danyaFactsOn.ts:436`
+- `src/test/danyaFactsOn.ts:438`
 
 ### `reviewMoveInputsFrom` (function) — 3 call sites
 - `src/components/Coach/CoachGameReview.tsx:668`

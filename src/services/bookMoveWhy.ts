@@ -801,9 +801,9 @@ function challengeJob(mv: NonNullable<ReturnType<typeof after>>, mover: Color, w
           if (!mv.board.attackers(sq as Square, them).includes(c.square)) continue;
           if (mv.board.attackers(sq as Square, them).some((a) => mv.board.get(a)?.type === 'p')) continue;
           // What the knight would hit from there: their pieces, the king too.
-          const hit = knightSquares(sq).map((t) => ({ t, p: mv.board.get(t as Square) })).filter((x) => x.p && x.p.color === them && x.p.type !== 'p');
-          const v = hit.reduce((a, x) => a + VAL[x.p!.type], 0);
-          if (hit.length >= 2 && (!best || v > best.v)) best = { sq, from: k.square, hits: hit.map((x) => `${NAME[x.p!.type]} on ${x.t}`), v };
+          const hit = knightSquares(sq).flatMap((t) => { const p = mv.board.get(t as Square); return p && p.color === them && p.type !== 'p' ? [{ t, p }] : []; });
+          const v = hit.reduce((a, x) => a + VAL[x.p.type], 0);
+          if (hit.length >= 2 && (!best || v > best.v)) best = { sq, from: k.square, hits: hit.map((x) => `${NAME[x.p.type]} on ${x.t}`), v };
         }
       }
       return best ? `: it guards ${best.sq}, where ${w.own} knight on ${best.from} would hit ${w.other} ${andList(best.hits)}` : '';

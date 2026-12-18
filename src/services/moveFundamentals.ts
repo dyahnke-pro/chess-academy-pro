@@ -34,9 +34,9 @@ import { findPinPressure } from './pinPressure';
 import { findGuardRemovals } from './guardRemoval';
 import { isPassedPawnAt } from './boardStructure';
 import { pawnHit } from './trappedPiece';
-import { findPins } from './pinGeometry';
 import { openSentence } from '../utils/openSentence';
 import { seatPieceWords } from './pieceRef';
+import { occupant } from '../utils/occupant';
 
 export type MoveFundamentalId =
   | 'king-safety'
@@ -1364,7 +1364,7 @@ export function computeMoveFundamentals(
       const legalFrom = new Set(pre.moves({ verbose: true }).filter((x) => x.to === mv.to && x.captured).map((x) => x.from));
       const stuck = pre.attackers(mv.to, mover).find((f) => f !== mv.from && !legalFrom.has(f) && pre.get(f)?.type !== 'k');
       if (stuck) {
-        const t = pre.get(stuck)!.type;
+        const t = occupant(pre, stuck).type;
         const nm = PIECE_NAME[t] ?? 'piece';
         const mvn = PIECE_NAME[mv.piece] ?? 'piece';
         out.push({
@@ -1475,7 +1475,7 @@ export function computeMoveFundamentals(
         if (!guardSq || !after.attackers(u.square, mover).length) continue;
         if (legalSeeGainFor(fenBefore.split(' ')[1] === mover ? (() => { const q = fenBefore.split(' '); q[3] = '-'; return q.join(' '); })() : fenBefore, u.square, mover) > 0) continue;
         if (legalSeeGainFor(asMover, u.square, mover) <= 0) continue;
-        const gn = PIECE_NAME[pre.get(guardSq)!.type] ?? 'piece';
+        const gn = PIECE_NAME[occupant(pre, guardSq).type] ?? 'piece';
         const un = PIECE_NAME[u.type] ?? 'piece';
         out.push({
           id: 'cuts-guard',

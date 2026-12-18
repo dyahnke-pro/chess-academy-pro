@@ -158,9 +158,9 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/temptingOnBoard.test.ts:143`
 - `src/services/weighedMoves.ts:604`
 - `src/services/weighedMoves.ts:1107`
-- `src/services/whyNotMove.ts:1553`
-- `src/services/whyNotMove.ts:1603`
-- `src/services/whyNotMove.ts:1748`
+- `src/services/whyNotMove.ts:1555`
+- `src/services/whyNotMove.ts:1605`
+- `src/services/whyNotMove.ts:1750`
 
 ### `plyOfFen` (re-export) — 44 call sites
 - `src/components/Coach/CoachTeachPage.tsx:8795`
@@ -204,8 +204,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/moveThoughtFacts.ts:1725`
 - `src/services/moveThoughtFacts.ts:1862`
 - `src/services/threatProof.ts:141`
-- `src/test/danyaFactsOn.ts:305`
-- `src/test/danyaFactsOn.ts:392`
+- `src/test/danyaFactsOn.ts:309`
+- `src/test/danyaFactsOn.ts:396`
 - `src/utils/plyOfFen.ts:3`
 
 ## Tests

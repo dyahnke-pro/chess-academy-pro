@@ -19,6 +19,5 @@
   "src/services/positionReadingService.ts": 1,
   "src/services/principleVoice.ts": 9,
   "src/services/reviewTeachingPoints.ts": 1,
-  "src/services/tacticAlertService.ts": 2,
-  "src/services/tempoCount.ts": 1
+  "src/services/tacticAlertService.ts": 2
 }

@@ -61,6 +61,7 @@ import { MATERIAL_VALUE } from './pieceValues';
 import { findPins } from './pinGeometry';
 import type { AnalysisLine } from '../types';
 import { namedMovePrice } from './namedMovePrice';
+import { occupant } from '../utils/occupant';
 
 export type PurposeIdea =
   | { kind: 'room'; vacated: Square; follow: { san: string; piece: PieceSymbol; from: Square; to: Square }; next: boolean; point: { kind: 'guards'; square: Square; piece: PieceSymbol } | { kind: 'king'; square: Square } }
@@ -322,16 +323,16 @@ function clearsLine(after: Chess, m: Move): PurposeIdea | null {
   const them = other(m.color);
   for (const row of after.board()) for (const c of row) {
     if (!c || c.color !== m.color || !['r', 'b', 'q'].includes(c.type) || c.square === m.to) continue;
-    for (const t of [kingSquare(after, them), ...after.board().flat().filter((x) => x && x.color === them && x.type === 'q').map((x) => x!.square)]) {
+    for (const t of [kingSquare(after, them), ...after.board().flat().filter((x): x is NonNullable<typeof x> => !!x && x.color === them && x.type === 'q').map((x) => x.square)]) {
       if (!t) continue;
       const line = between(c.square, t);
       if (!line || !line.includes(m.from) || line.includes(m.to)) continue;
       const diag = fileOf(c.square) !== fileOf(t) && rankOf(c.square) !== rankOf(t);
       if (diag ? c.type === 'r' : c.type === 'b') continue;
-      const mid = line.map((s2) => ({ s2, p: after.get(s2) })).filter((x) => !!x.p).map((x) => ({ square: x.s2, piece: x.p!.type, mine: x.p!.color === m.color }));
+      const mid = line.flatMap((s2) => { const p = after.get(s2); return p ? [{ square: s2, piece: p.type, mine: p.color === m.color }] : []; });
       // One or two units between: an x-ray (none is a discovered attack, the tactic computers').
       if (mid.length < 1 || mid.length > 2) continue;
-      const tp = after.get(t)!;
+      const tp = occupant(after, t);
       if (tp.type === c.type) continue;
       return { kind: 'clearsLine', slider: { square: c.square, piece: c.type }, target: { square: t, piece: tp.type }, between: mid };
     }
@@ -573,7 +574,7 @@ function roomAim(fenBefore: string, after: Chess, m: Move): PurposeIdea | null {
     const t = new Chess(me.fen()); t.move({ from: x.from, to: x.to });
     const hitters = t.attackers(x.to, other(m.color));
     const worth = MATERIAL_VALUE[x.piece];
-    if (hitters.length && (t.attackers(x.to, m.color).length === 0 || hitters.some((h) => MATERIAL_VALUE[t.get(h)!.type] < worth))) continue;
+    if (hitters.length && (t.attackers(x.to, m.color).length === 0 || hitters.some((h) => MATERIAL_VALUE[occupant(t, h).type] < worth))) continue;
     const aim = kingAim(t, x.to, m.color);
     if (!aim) continue;
     return { kind: 'room', vacated: m.from, follow: { san: x.san, piece: x.piece, from: x.from, to: x.to }, next: false, point: { kind: 'king', square: aim } };
@@ -775,7 +776,7 @@ function releasesTension(before: Chess, after: Chess, m: Move): PurposeIdea | nu
   if (!released || pawnHitsAt(after, m.to, m.color, (t) => t === 'p')) return null;
   const k = pawnHitsAt(after, m.to, m.color, (t) => t !== 'p' && t !== 'k');
   if (!k) return null;
-  return { kind: 'releasesTension', kicked: { square: k, piece: after.get(k)!.type }, released };
+  return { kind: 'releasesTension', kicked: { square: k, piece: occupant(after, k).type }, released };
 }
 
 // ── handover ──────────────────────────────────────────────────────────────
@@ -798,7 +799,7 @@ function handover(before: Chess, after: Chess, m: Move, line: readonly string[])
     // guard it would be hit as often as it is guarded.
     const left = n.board.attackers(c.square, m.color).length;
     if (left < atk || left - 1 > atk) continue;
-    return { kind: 'handover', target: { square: c.square, piece: c.type }, by: { square: r.board.attackers(c.square, them)[0], piece: r.board.get(r.board.attackers(c.square, them)[0])!.type }, leaver: { from: leaver.from, to: leaver.to, piece: leaver.piece } };
+    return { kind: 'handover', target: { square: c.square, piece: c.type }, by: { square: r.board.attackers(c.square, them)[0], piece: occupant(r.board, r.board.attackers(c.square, them)[0]).type }, leaver: { from: leaver.from, to: leaver.to, piece: leaver.piece } };
   }
   return null;
 }
@@ -877,7 +878,7 @@ function otherRecapture(fenBefore: string, after: Chess, m: Move, reads: { befor
       if (!by) continue;
       // The move played does not guard it from that square.
       if (after.attackers(c.square, m.color).includes(m.to)) continue;
-      return { kind: 'otherRecapture', alt: alt.move.san, guards: { square: c.square, piece: c.type }, by: { square: by, piece: alt.board.get(by)!.type } };
+      return { kind: 'otherRecapture', alt: alt.move.san, guards: { square: c.square, piece: c.type }, by: { square: by, piece: occupant(alt.board, by).type } };
     }
   }
   return null;
@@ -905,7 +906,7 @@ function keepsGuard(fenBefore: string, after: Chess, m: Move, reads: { before: r
       if (after.attackers(c.square, m.color).length - 1 >= atk.length) continue;
       const guard = after.get(g);
       if (!guard) continue;
-      return { kind: 'keepsGuard', guard: { square: g, piece: guard.type }, target: { square: c.square, piece: c.type }, attackers: atk.map((a) => ({ square: a, piece: after.get(a)!.type })) };
+      return { kind: 'keepsGuard', guard: { square: g, piece: guard.type }, target: { square: c.square, piece: c.type }, attackers: atk.map((a) => ({ square: a, piece: occupant(after, a).type })) };
     }
   }
   return null;

@@ -511,7 +511,7 @@ export function tradeGifts(fenStart: string, fenEnd: string): TradeGift[] {
   let a: Chess; let b: Chess;
   try { a = new Chess(fenStart); b = new Chess(fenEnd); } catch { return []; }
   const out: TradeGift[] = [];
-  const bishops = (c: Chess, side: Color): Square[] => c.board().flat().filter((x) => x && x.type === 'b' && x.color === side).map((x) => x!.square);
+  const bishops = (c: Chess, side: Color): Square[] => c.board().flat().filter((x): x is NonNullable<typeof x> => !!x && x.type === 'b' && x.color === side).map((x) => x.square);
   const pair = (c: Chess, side: Color): boolean => {
     const sq = bishops(c, side);
     const col = (s: string): number => (s.charCodeAt(0) - 97 + Number(s[1])) % 2;

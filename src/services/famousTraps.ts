@@ -202,6 +202,7 @@ export function famousTrapRead(i: { fenBefore: string; san: string; mover: 'w' |
   // two or three moves down the masters' roads (their top two at each
   // board), a board that holds a famous slip — named as where the road goes.
   if (i.roadsAt) {
+    const roadsAt = i.roadsAt;
     const walk = (fen: string, path: Array<{ san: string; color: 'w' | 'b' }>): { text: string; squares: string[] } | null => {
       for (const t of famousTrapsAt(fen)) {
         if (path.length < 2) continue;
@@ -210,7 +211,7 @@ export function famousTrapRead(i: { fenBefore: string; san: string; mover: 'w' |
         return { text: `${way} is the road to ${name}: then ${said(t.slip, t.by)} walks into ${t.punish[0] ? said(t.punish[0], t.by === 'w' ? 'b' : 'w') : 'it'}.`, squares: [] };
       }
       if (path.length >= 3) return null;
-      for (const s2 of (i.roadsAt!(fen) ?? []).slice(0, 2)) {
+      for (const s2 of roadsAt(fen).slice(0, 2)) {
         const b = new Chess(fen); let m;
         try { m = b.move(s2); } catch { continue; }
         const r = walk(b.fen(), [...path, { san: m.san, color: m.color }]);

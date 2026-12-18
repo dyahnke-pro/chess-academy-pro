@@ -514,7 +514,7 @@ export function correctionSlots(l: MistakeLadder): CorrectionSlots {
   };
   const better = rungOf(l, 2);
   return {
-    theirMove: rungOf(l, 0) ? filled(rungOf(l, 0)!.text, 'theirMoveRead') : emptySlot('no-candidate'),
+    theirMove: slot(0, 'theirMoveRead', 'no-candidate'),
     allowed: slot(1, l.why.unit && rungOf(l, 1)?.text === (l.why as { text: string }).text ? 'whyUnit' : 'errorWhy', 'no-candidate'),
     betterJob: better ? { text: null, empty: 'held-for-hint', computer: 'betterJob' } : emptySlot(l.betterJobSaid ? 'said-with-cause' : 'no-why'),
     habit: slot(6, 'correctionHabit', 'faded'),

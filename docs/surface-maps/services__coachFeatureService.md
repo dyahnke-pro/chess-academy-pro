@@ -325,7 +325,7 @@
 - `src/services/reviewZugzwang.test.ts:22`
 - `src/services/shallowLinesNotNarrated.test.ts:35`
 - `src/test/computedOrderWired.test.ts:59`
-- `src/test/danyaFactsOn.ts:436`
+- `src/test/danyaFactsOn.ts:438`
 - `src/test/everySurfaceSpeaks.test.ts:101`
 - `src/test/replayGame.ts:197`
 - `src/test/reviewExplore.continuity.test.ts:50`

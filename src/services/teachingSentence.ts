@@ -933,7 +933,7 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
         : '';
       const worst = `${weakWords(sd.weak.worst)}${hit}`;
       const fl = sd.weak.worst.fallsTo;
-      const falls = fl ? ` If it falls, ${sd.mine ? 'they have' : 'you have'} ${countOf(fl.theirs)} ${fl.wing} pawns against ${countOf(fl.ours) === 'zero' ? 'none' : countOf(fl.ours)}.` : '';
+      const falls = fl ? ` If that pawn is lost, ${sd.mine ? 'they have' : 'you have'} ${countOf(fl.theirs)} ${fl.wing} pawns against ${countOf(fl.ours) === 'zero' ? 'none' : countOf(fl.ours)}.` : '';
       if (sd.weak.count === 1) {
         out.push(sd.mine
           ? rotateStem([`They can get at your weak spot: ${worst}.`, `Your weak spot they can reach is ${worst}.`], l.key)
@@ -2877,7 +2877,7 @@ export function renderTempo(d: { piece: string; moves: number; ordinal: string; 
   const out = `You have ${countWord(d.mine)} minor piece${d.mine === 1 ? '' : 's'} out to their ${d.theirs === 0 ? 'none' : countWord(d.theirs)}.`;
   return d.backHome
     ? `Their ${d.piece} went all the way back home: ${countWord(d.moves)} ${d.piece} moves, and it stands where it started. ${out} Use the time: develop and castle.`
-    : `That's their ${d.piece}'s ${d.ordinal} move already. ${out} Every extra move with one piece is a move you get for free.`;
+    : `That's their ${d.piece}'s ${d.ordinal} move already. ${out} Every extra move with one piece is a move you gain.`;
 }
 
 /** THEIR CHAIN, ITS BASE, AND YOUR PAWNS THAT REACH IT (`chainLever`, David
@@ -2968,7 +2968,7 @@ export function renderStandingColour(d: { tier: 'crushing' | 'driver' | 'pleasan
       'Neither side is under any immediate duress: both positions are solid.',
     ], k);
   }
-  const S = d.favoursStudent ? 'You' : 'They'; const poss = d.favoursStudent ? 'your' : 'their'; const owns = d.favoursStudent ? 'yours' : 'theirs';
+  const S = d.favoursStudent ? 'You' : 'They'; const owns = d.favoursStudent ? 'yours' : 'theirs';
   switch (d.tier) {
     case 'crushing': {
       const lead = d.attack ? `The attack is crushing: ${S.toLowerCase()} are winning, and there is really not much to discuss.` : `${S} are totally crushing here.`;
@@ -3930,7 +3930,7 @@ export function renderKingGuard(d: { mine: boolean; to: string; gains: ReadonlyA
   const out: string[] = [];
   if (d.gains.length) out.push(`${subject} also guards ${list(d.gains)}: from ${d.to} the king covers ${d.gains.length === 1 ? 'it' : 'them'}, and nothing did before.`);
   if (d.loses.length) {
-    const cuts = d.loses.filter((x) => x.cut).map((x) => ` On ${d.to} the king also stands between ${own} ${PIECE_NAMES[x.cut!.piece] ?? 'piece'} on ${x.cut!.square} and ${x.square}.`).join('');
+    const cuts = d.loses.map((x) => (x.cut ? ` On ${d.to} the king also stands between ${own} ${PIECE_NAMES[x.cut.piece] ?? 'piece'} on ${x.cut.square} and ${x.square}.` : '')).join('');
     out.push(`${d.gains.length ? 'It' : subject} takes the king away from ${list(d.loses)}, which the king guarded: ${d.loses.length === 1 ? 'it has' : 'they have'} no guard now.${cuts}`);
   }
   for (const x of d.thins) {
@@ -4350,7 +4350,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const n = (x: number): string => (x === 1 ? 'once' : x === 2 ? 'twice' : x === 3 ? 'three times' : `${x} times`);
       if (c.take) return rotateStem([
         `${c.take} does not win ${tryUnit(c.unit, student)}: it is defended ${n(c.defenders)}, and attacked only ${n(c.attackers)}.`.replace(', and attacked only ' + n(c.defenders) + '.', ', as often as it is attacked.'),
-        `${t.name} cannot take ${tryUnit(c.unit, student)} for free, because it is defended ${n(c.defenders)}.`,
+        `${t.name} cannot take ${tryUnit(c.unit, student)} safely, because it is defended ${n(c.defenders)}.`,
       ], stem);
       return rotateStem([
         `${lead}, ${tryUnit(c.unit, student)} is attacked ${n(c.attackers)} and defended ${n(c.defenders)}: taking it does not win it.`,
@@ -5236,7 +5236,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `${san} takes the game out of the book: ${m.games === 0 ? `none of the ${m.total} master games here played it` : `the master database follows none of its ${m.games} games past this move`}, so from now on both sides are on their own. After the game, look this position up in an opening explorer.`;
     case 'study-pointer': {
       const shelf = STUDY_SHELF[m.theme];
-      const chapter = shelf.heading.split(' — ').pop()!.replace(/^\d+\.\s*/, '');
+      const chapter = shelf.heading.split(' — ').slice(-1)[0].replace(/^\d+\.\s*/, '');
       const what = m.theme === 'isolated-pawns' ? `Their pawns on ${andList(m.squares)} are isolated and none of yours are: an edge like that is won slowly, and mostly in the ending.`
         : m.theme === 'rook-ending' ? 'This is a rook ending, the ending you will meet most often.'
         : 'This is a pawn ending: every tempo counts, and it can be worked out exactly.';
@@ -5282,8 +5282,11 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const whose = m.mine ? 'your' : 'their';
       const theirs = m.mine ? 'their' : 'your';
       const pc = (u: { piece: string }): string => PIECE_NAMES[u.piece];
+      // The first wording names the slider already on the king's line; with
+      // none there (`again` null) only the second can be said.
+      const again = m.again;
       return rotateStem([
-        `${whose.charAt(0).toUpperCase() + whose.slice(1)} king on ${m.king} already stands on a line with ${theirs} ${pc(m.again!)} on ${m.again!.square}, and ${m.flight} is no way out of it: there it would sit on the line of ${theirs} ${pc(m.slider)} on ${m.slider.square}, with pieces in between that can step aside.`,
+        ...(again ? [`${whose.charAt(0).toUpperCase() + whose.slice(1)} king on ${m.king} already stands on a line with ${theirs} ${pc(again)} on ${again.square}, and ${m.flight} is no way out of it: there it would sit on the line of ${theirs} ${pc(m.slider)} on ${m.slider.square}, with pieces in between that can step aside.`] : []),
         `If ${whose} king steps from ${m.king} to ${m.flight}, it is x-rayed again — this time by ${theirs} ${pc(m.slider)} on ${m.slider.square}. A king on a line with a queen, rook or bishop is one moved piece away from a discovered check.`,
       ], stemKeyOf(key));
     }
@@ -5401,7 +5404,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         ? m.safe.length === 0 ? ' It has no safe square to go to.' : ` It has only ${m.safe.length === 1 ? `one safe square, ${m.safe[0]}` : `two safe squares, ${andList(m.safe)}`}.`
         : '';
       return rotateStem([
-        `${m.answer} meets the check, but your ${u} is still hit by their ${b}.${few} Once the checks stop, look back at what was hanging before them: save it first.`,
+        `${m.answer} meets the check, but your ${u} is still hit by their ${b}.${few} Once the checks stop, look back at what was attacked and unguarded before them: save it first.`,
         `The check is answered, and the old threat is back: their ${b} still attacks your ${u}.${few} Don't let the checks make you forget a piece that was already loose.`,
       ], stemKeyOf(key));
     }
@@ -5506,7 +5509,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const mover = m.moverMine ? 'Your' : 'Their';
       const free = `${m.moverMine ? 'they' : 'you'} got ${m.free}`;
       return rotateStem([
-        `${mover} ${piece} went from ${m.home} to ${m.away} and is back on ${m.home}: two moves that changed nothing for it, so ${free} in for free. That is a whole tempo gained.`,
+        `${mover} ${piece} went from ${m.home} to ${m.away} and is back on ${m.home}: two moves that changed nothing for it, so ${free} in without spending a move. That is a whole tempo gained.`,
         `${mover} ${piece} is back on ${m.home} after its trip to ${m.away}. Those two moves cancel out, so ${free} in without spending a move: a tempo gained.`,
       ], stemKeyOf(key));
     }
@@ -5739,11 +5742,11 @@ export function renderHarmlessCheck(v: { mine: boolean; checkSan: string; blocks
   if (r) {
     return v.mine
       ? rotateStem([
-        `Their ${v.checkSan} misses that ${r.san} blocks the check and pulls your ${r.piece} off ${r.from}, where it was hanging — one move answers both.`,
+        `Their ${v.checkSan} misses that ${r.san} blocks the check and pulls your ${r.piece} off ${r.from}, where it stood attacked and unguarded — one move answers both.`,
         `${r.san} answers ${v.checkSan} and rescues your ${r.piece} from ${r.from} in the same move: the block is also the escape.`,
       ], stemKeyOf(`${v.checkSan}|${r.san}`))
       : rotateStem([
-        `Your ${v.checkSan} lets them block with ${r.san}, and that same move takes their ${r.piece} off ${r.from}, where it was hanging.`,
+        `Your ${v.checkSan} lets them block with ${r.san}, and that same move takes their ${r.piece} off ${r.from}, where it stood attacked and unguarded.`,
         `${v.checkSan} gives them ${r.san}: the block answers the check and saves their ${r.piece} from ${r.from} at once.`,
       ], stemKeyOf(`${v.checkSan}|${r.san}`));
   }
@@ -6329,11 +6332,12 @@ export function renderGuardedCapture(g: GuardedCaptureRead, student: 'w' | 'b'):
   const mv = `${g.mover === 'b' ? '…' : ''}${g.san}`;
   const guard = g.guards[0];
   const king = g.deterred.find((u) => u.piece === 'k');
+  const odd = g.deterred.find((u) => u.piece !== g.capturer.piece);
   const why = king
     ? `${king.color === student ? 'your' : 'their'} king cannot take back on ${g.taken.square}`
-    : g.deterred.every((u) => u.piece === g.capturer.piece)
+    : !odd
       ? `taking back with the ${STRIKE_PIECE[g.deterred[0].piece]} only trades, and the ${STRIKE_PIECE[g.taken.piece]} stays won`
-      : `taking back with the ${STRIKE_PIECE[g.deterred.find((u) => u.piece !== g.capturer.piece)!.piece]} would lose it`;
+      : `taking back with the ${STRIKE_PIECE[odd.piece]} would lose it`;
   return closeSentence(`${mv} works because the ${STRIKE_PIECE[guard.piece]} on ${guard.square} guards ${g.taken.square}: ${why}`);
 }
 
@@ -6381,7 +6385,7 @@ export function renderShotStopped(x: ShotStopped, student: 'w' | 'b'): string {
     : x.kind === 'fork' ? `which would fork ${andList(t)}`
     : `which would take ${t[0]}`;
   const how = x.how === 'gone' ? `${shot} is no longer possible`
-    : x.how === 'moved' ? `the ${STRIKE_PIECE[x.targets.find((u) => u.piece !== 'k')!.piece]} has stepped away`
+    : x.how === 'moved' ? `the ${STRIKE_PIECE[(x.targets.find((u) => u.piece !== 'k') ?? x.targets[0]).piece]} has stepped away`
     : x.how === 'covered' ? `${x.by ? `the ${STRIKE_PIECE[x.by.piece]} on ${x.by.square}` : 'a guard'} would take the piece that lands there`
     : `${x.by ? `the ${STRIKE_PIECE[x.by.piece]} on ${x.by.square}` : 'a new guard'} now guards it`;
   return closeSentence(`${mv} stops ${shot}, ${what}: ${how}`);
@@ -7549,7 +7553,7 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       const foe = l.owner === 'w' ? 'b' : 'w';
       const p = PIECE_WORD[l.blocker.piece];
       return rotateStem([
-        `This is not the same as the earlier moment. With ${poss(foe)} ${p} on ${l.home} instead of ${l.blocker.square}, ${mv(l.owner, l.check)} would come with check and win the queen back: blocking with ${mv(foe, l.block)} drops it to ${mv(l.owner, l.take)}. With the ${p} on ${l.blocker.square}, none of that works.`,
+        `This is not the same as the earlier moment. With ${poss(foe)} ${p} on ${l.home} instead of ${l.blocker.square}, ${mv(l.owner, l.check)} would come with check and take the queen back: blocking with ${mv(foe, l.block)} loses it to ${mv(l.owner, l.take)}. With the ${p} on ${l.blocker.square}, none of that works.`,
         `With the ${p} on ${l.blocker.square}, none of that works: it blocks the line. Were it still on ${l.home}, ${mv(l.owner, l.check)} would come with check, and blocking with ${mv(foe, l.block)} would drop the queen to ${mv(l.owner, l.take)}.`,
       ], k) + (l.still ? ` ${mv(l.owner, l.still)} can still be played, but without the check it loses all its effectiveness.` : '');
     }
@@ -7631,10 +7635,11 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
           `With the pawn gone from ${l.pawn}, ${b} looks at ${sees}, right by ${poss(foe)} king on ${l.king}. That is what the push was for.`,
         ], k);
       }
-      if (l.event === 'when-free') {
+      if (l.event === 'when-free' && l.blocker) {
+        const blocker = l.blocker;
         return rotateStem([
-          `${Poss(l.owner)} pawn on ${l.pawn} blocks ${b}. When ${poss(foe)} ${piece(l.blocker!)} moves, ${mv(l.owner, l.push)} opens the bishop onto ${sees}, next to the king on ${l.king}.`,
-          `Once ${poss(foe)} ${PIECE_WORD[l.blocker!.piece]} leaves ${l.push}, the push ${mv(l.owner, l.push)} opens ${b} onto ${sees}, by the king on ${l.king}.`,
+          `${Poss(l.owner)} pawn on ${l.pawn} blocks ${b}. When ${poss(foe)} ${piece(blocker)} moves, ${mv(l.owner, l.push)} opens the bishop onto ${sees}, next to the king on ${l.king}.`,
+          `Once ${poss(foe)} ${PIECE_WORD[blocker.piece]} leaves ${l.push}, the push ${mv(l.owner, l.push)} opens ${b} onto ${sees}, by the king on ${l.king}.`,
         ], k);
       }
       return rotateStem([
@@ -7869,7 +7874,7 @@ export function renderPreparedOrder(x: import('./preparedOrder').PreparedOrder, 
     const guard = x.prevPiece === 'k' ? 'king' : PIECE_NAMES[x.prevPiece] ?? 'piece';
     const unit = PIECE_NAMES[x.guardedPiece] ?? 'piece';
     if (x.ahead) {
-      return `${dot(x.prevSan)} gets ${dot(x.pawn)} ready to meet ${odot(x.theirSan)}: ${dot(x.pawn)} would keep ${other} ${them} out of ${x.keptOut}, because from ${x.prevTo} ${own} ${guard} now guards ${own} ${unit} on ${x.guarded}. With the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would win that ${unit}.`;
+      return `${dot(x.prevSan)} gets ${dot(x.pawn)} ready to meet ${odot(x.theirSan)}: ${dot(x.pawn)} would keep ${other} ${them} out of ${x.keptOut}, because from ${x.prevTo} ${own} ${guard} now guards ${own} ${unit} on ${x.guarded}. With the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would take that ${unit} with nothing guarding it.`;
     }
     return `${own === 'your' ? 'Your' : 'Their'} pawn on ${x.pawn} answers ${odot(x.theirSan)}: it keeps ${other} ${them} out of ${x.keptOut}. ${dot(x.prevSan)} readied it: from ${x.prevTo} ${own} ${guard} guards ${own} ${unit} on ${x.guarded}, and with the ${guard} still on ${x.prevFrom}, ${odot(x.loser)} would have won it.`;
   }
@@ -8133,7 +8138,7 @@ export function renderRarePiece(v: { mine: boolean; piece: string; square: strin
   if (v.usual) {
     return `${ownCap} ${P(v.piece)} on ${v.square} stands where a ${P(v.usual.piece)} usually stands in ${v.title}: a ${P(v.usual.piece)} is on ${v.square} in ${countSaid(v.usual.count)} of ${countSaid(v.games)} master games with it, a ${P(v.piece)} in only ${countSaid(v.count)}.`;
   }
-  return `${ownCap} ${P(v.piece)} on ${v.square} is rare in ${v.title}: a ${P(v.piece)} stands there in only ${countSaid(v.count)} of ${countSaid(v.games)} master games with it, because ${other} pawn usually stands on ${v.cover!.square} by then (${countSaid(v.cover!.count)} of them), covering ${v.square}.`;
+  return `${ownCap} ${P(v.piece)} on ${v.square} is rare in ${v.title}: a ${P(v.piece)} stands there in only ${countSaid(v.count)} of ${countSaid(v.games)} master games with it${v.cover ? `, because ${other} pawn usually stands on ${v.cover.square} by then (${countSaid(v.cover.count)} of them), covering ${v.square}` : ''}.`;
 }
 
 /** WHERE A STRUCTURE USUALLY COMES FROM (`structureStats.shapeOrigin`). */
