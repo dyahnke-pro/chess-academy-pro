@@ -114,7 +114,7 @@ export async function refuteWrongTry(args: {
     const bestCpWhite = best && 'moves' in best ? best.cpWhite : null;
     const costCp = bestCpWhite !== null && cpWhite !== null ? Math.max(0, (solver === 'w' ? 1 : -1) * (bestCpWhite - cpWhite)) : null;
     const computedCause = bestSan ? correctionCauseFromBoard({ secondReads: { reply: [earlier], best: [] }, fenBefore: args.fenBefore, playedSan: args.wrongSan, moverColor: solver === 'w' ? 'white' : 'black', bestSan, bestLineUci: bestMoves, replyLineUci: line, costCp, quality: 'mistake', surface: 'puzzle' }) : null;
-    const w = bestSan ? correctionWhy({ fenBefore: args.fenBefore, playedSan: args.wrongSan, bestSan, replyLineUci: line, bestLineUci: bestMoves, namedSquares: [], costCp, computedCause }) : null;
+    const w = bestSan ? correctionWhy({ fenBefore: args.fenBefore, playedSan: args.wrongSan, bestSan, replyLineUci: line, bestLineUci: bestMoves, namedSquares: [], costCp, standing: bestCpWhite !== null ? { evalCpWhitePov: bestCpWhite, wdl: null } : null, computedCause }) : null;
     if (w?.unit) {
       const played = w.unit.proof.uci[0];
       // The line from the board after the try (their moves only); a gain the

@@ -28,7 +28,7 @@ const R: Record<string, Real> = {
   Nxd4: { played: 'Nxd4', fen: 'r1bqkbnr/pppp2pp/2n5/5p2/3NP3/2P5/PP3PPP/RNBQKB1R b KQkq - 0 5', best: ['f5e4', 'd4c6', 'b7c6', 'd1h5', 'e8e7', 'c1g5', 'g8f6', 'g5f6', 'g7f6'], own: ['c6d4', 'c3d4', 'f8b4', 'c1d2', 'b4d2', 'b1d2', 'f5e4', 'd1h5', 'e8f8', 'f1c4'], cost: 60 },
 };
 const san = (fen: string, u: string): string => new Chess(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san;
-const why = (r: Real) => correctionWhy({ fenBefore: r.fen, playedSan: r.played, bestSan: san(r.fen, r.best[0]), replyLineUci: r.own.slice(1), bestLineUci: r.best, namedSquares: [], costCp: r.cost, computedCause: null });
+const why = (r: Real) => correctionWhy({ fenBefore: r.fen, playedSan: r.played, bestSan: san(r.fen, r.best[0]), replyLineUci: r.own.slice(1), bestLineUci: r.best, namedSquares: [], costCp: r.cost, standing: null, computedCause: null });
 const readers = (r: Real): string[] => boardCauses(r.fen, r.best, r.own, null).map((b) => b.reader);
 const boardOf = (r: Real): string | null => { const w = why(r); return w.unit?.cause.board?.reader ?? null; };
 

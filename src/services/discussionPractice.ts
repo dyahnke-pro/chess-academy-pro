@@ -167,7 +167,7 @@ export function buildSlipReveal(args: {
   if (quality && args.bestSan) {
     // THE ONE CAUSE Learn and Review give this move (`correctionCauseFromBoard`).
     const computedCause = correctionCauseFromBoard({ secondReads: NO_SECOND_READ, fenBefore: args.fenBefore, playedSan: args.playedSan, moverColor: moverFull, bestSan: args.bestSan, bestLineUci, replyLineUci: args.replyPvUci ?? [], costCp: args.cpLoss, quality, surface: 'chat' });
-    const w = correctionWhy({ fenBefore: args.fenBefore, playedSan: args.playedSan, bestSan: args.bestSan, replyLineUci: args.replyPvUci ?? [], bestLineUci, namedSquares: [], costCp: args.cpLoss, computedCause });
+    const w = correctionWhy({ fenBefore: args.fenBefore, playedSan: args.playedSan, bestSan: args.bestSan, replyLineUci: args.replyPvUci ?? [], bestLineUci, namedSquares: [], costCp: args.cpLoss, standing: null, computedCause });
     if (w.unit) {
       const kind = mistakeKind({ fenBefore: args.fenBefore, playedSan: args.playedSan, bestSan: args.bestSan, bestLineUci, replyLineUci: args.replyPvUci ?? [], candidateUci: [], costCp: args.cpLoss ?? null, causeKind: w.unit.cause.board ? 'positional' : w.unit.cause.direction === 'loss' ? (w.unit.cause.kind === 'mate' ? 'allowed-mate' : 'allowed-capture') : 'missed-win' });
       const habit = correctionHabit({ bestSan: args.bestSan, cpLossCp: args.cpLoss, ignoredThreat: false, slip: null, allowed: w.unit.cause.direction === 'loss', habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []) });

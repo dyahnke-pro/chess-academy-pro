@@ -25,7 +25,9 @@ import { humanMoveProbabilities } from './humanMove';
 import { conceptAddsName, conceptPhrase, isMaterialMark, type ConceptId, type MaterialMark, type MaterialPiece } from './conceptNames';
 import type { WhyMissingReason, WhyUnitState } from './coachDecisionEvents';
 import { bookMoveWhy } from './bookMoveWhy';
-import { boardCauses, pastOf, BOARD_CAUSE_COST_CAP, COST_EXEMPT_READERS, MATERIAL_STORY_READERS, type WhyCauseReader } from './whyCauses';
+import { boardCauses, pastOf, BOARD_CAUSE_COST_CAP, COST_EXEMPT_READERS, MATERIAL_STORY_READERS, READER_KIND, type WhyCauseReader } from './whyCauses';
+import { isContested } from './engineConstants';
+import type { WdlRead } from '../types';
 import type { OpeningBook } from './openingSlip';
 
 /** `computed`: a cause another computer proved on the board (the positional
@@ -247,11 +249,23 @@ export function materialConceptOn(fen: string, line: readonly string[], mark: Ma
   return e ? pieceConcept(fen, line, e, direction) : null;
 }
 
+/** WHERE THE GAME STANDS before the move: the engine's read of the board
+ *  (White's view), and its win/draw/loss when it was read. */
+export interface WhyStanding { evalCpWhitePov: number | null; wdl: WdlRead | null }
+/** The game is DECIDED (the one contested read, `isContested`). Unknown
+ *  standing is contested: never silence on missing data. */
+export function standingDecided(s: WhyStanding | null): boolean {
+  if (!s) return false;
+  return !isContested(s.evalCpWhitePov, s.wdl ? [s.wdl.win, s.wdl.draw, s.wdl.loss] : null);
+}
+
 interface Candidate { cause: WhyCause; line: readonly string[]; lineFen: string; ply: number; concept: ConceptId }
 
 /** THE DIFFERENCES between a worse line and a better one, from the student's
  *  seat, each with its stakes and the line that proves it. */
-function differences(fen: string, worse: readonly string[], better: readonly string[], student: Color, costCp: number | null): Candidate[] {
+function differences(fen: string, worse: readonly string[], better: readonly string[], student: Color, costCp: number | null,
+  /** The game is already decided (`isContested` false): no positional cause. */
+  decided: boolean): Candidate[] {
   const them: Color = student === 'w' ? 'b' : 'w';
   // Both lines are read to the same settled horizon (fixes 2 and 3).
   const h = horizon(fen, worse, better);
@@ -318,7 +332,7 @@ function differences(fen: string, worse: readonly string[], better: readonly str
   if (kA && !has(b, 'king', them)) out.push({ cause: { kind: 'king', direction: 'loss', piece: 'k', by: kA.by, square: kA.square, stakesCp: 150, pair: null, capture: kA.capture, tradedOnBetter: false, words: null, board: null }, line: worse, lineFen: fen, ply: kA.ply, concept: 'board:king-safety' });
   // The bishop pair, read on the settled boards. Its proof runs to the ply
   // where the student's bishop leaves the board (fix 5).
-  if (settled) {
+  if (settled && !decided) {
     const bishopTaken = a.events.filter((e) => e.kind === 'material' && e.color === them && e.piece === 'b' && inside(e)).at(-1);
     const pairPly = bishopTaken ? settleFrom(fen, worse, bishopTaken.ply, h.endA ?? h.plies) : null;
     if (pairPly !== null && a.bishops[them] >= 2 && a.bishops[student] < 2 && !(b.bishops[them] >= 2 && b.bishops[student] < 2)) {
@@ -347,6 +361,8 @@ function differences(fen: string, worse: readonly string[], better: readonly str
   if (settled) for (const bc of boardCauses(fen, better, worse, costCp)) {
     if (materialUnexplained && !MATERIAL_STORY_READERS.has(bc.reader)) continue;
     if (costly && !COST_EXEMPT_READERS.has(bc.reader)) continue;
+    // THE CONTESTED GATE: inside a decided game only a tactic speaks.
+    if (decided && READER_KIND[bc.reader] !== 'tactical') continue;
     out.push({ cause: { kind: 'computed', direction: 'gain', piece: null, by: null, square: bc.square, stakesCp: bc.stakesCp, pair: null, capture: false, tradedOnBetter: false, words: null, board: { reader: bc.reader, job: bc.job, failsPast: bc.failsPast, failsWould: bc.failsWould, mechanism: bc.mechanism } }, line: better, lineFen: fen, ply: 0, concept: bc.concept });
   }
   return out.sort((x, y) => y.cause.stakesCp - x.cause.stakesCp);
@@ -446,6 +462,9 @@ export function correctionWhy(i: {
    *  better one, centipawns, the student's view. From two pawns a board cause
    *  speaks only when its fact is the tactic itself (`COST_EXEMPT_READERS`). */
   costCp: number | null;
+  /** REQUIRED (null = unknown, read as contested): where the game stands
+   *  before the move. In a decided game no positional cause is said. */
+  standing: WhyStanding | null;
   /** REQUIRED (null = none): a cause another computer proved, in its words,
    *  priced at the move's cost. It outranks the line's softer differences (the
    *  king, the bishop pair) — never a mate or material the line shows. */
@@ -464,7 +483,7 @@ export function correctionWhy(i: {
   if (!playedUci || !bestUci) return { unit: null, missing: 'contrast-illegal' };
   if (playedUci === bestUci) return { unit: null, missing: 'no-contrast' };
   const bestLine = i.bestLineUci[0] === bestUci ? i.bestLineUci : [bestUci];
-  const diffs = differences(i.fenBefore, [playedUci, ...i.replyLineUci], bestLine, student, i.costCp);
+  const diffs = differences(i.fenBefore, [playedUci, ...i.replyLineUci], bestLine, student, i.costCp, standingDecided(i.standing));
   const p = provenCause(diffs, student);
   const hard = typeof p !== 'string' && lineShows(p.cand.cause.kind);
   const cc = i.computedCause;
@@ -622,7 +641,7 @@ function lineCapturer(fen: string, worse: readonly string[], cause: WhyCause, st
 export function decisionWhy(i: {
   fenBefore: string; playedSan: string;
   /** The read's lines, White's view (cp), each from the board before the move. */
-  lines: ReadonlyArray<{ evaluation: number; mate?: number | null; moves: readonly string[] }>;
+  lines: ReadonlyArray<{ evaluation: number; mate?: number | null; wdl?: WdlRead | null; moves: readonly string[] }>;
   rating: number;
 }): WhyResult {
   let student: Color;
@@ -635,6 +654,9 @@ export function decisionWhy(i: {
   const probs = humanMoveProbabilities(i.fenBefore, scored, i.rating).filter((q) => q.uci !== playedUci).sort((a, b) => b.p - a.p);
   const own = i.lines.find((l) => l.moves[0] === playedUci);
   const ownLine = own?.moves ?? [playedUci];
+  // Where the game stands: the read's best line (the board's own score).
+  const top = i.lines[0];
+  const decided = standingDecided(top ? { evalCpWhitePov: top.mate ? Math.sign(top.mate) * 2000 : top.evaluation, wdl: top.wdl ?? null } : null);
   // The most likely other move whose line differs from the student's by a
   // proven cause: the one they would weigh, and why it falls short.
   let missing: WhyMissing = probs.length === 0 ? 'no-contrast' : 'no-cause';
@@ -649,7 +671,7 @@ export function decisionWhy(i: {
     // What the other move costs against the student's, from the read's own
     // scores: the bar a board cause is held to (`BOARD_CAUSE_COST_CAP`).
     const gap = own && their ? asCp(own) - asCp(their) : null;
-    const all = differences(i.fenBefore, theirLine, ownLine, student, gap);
+    const all = differences(i.fenBefore, theirLine, ownLine, student, gap, decided);
     // A line cause here was looked for in the first pass and not proven: a
     // board cause beside it is its side effect.
     if (board && all.some((d) => lineShows(d.cause.kind))) continue;
@@ -838,7 +860,7 @@ export function bookDepartureWhy(i: {
       : `${i.namesMoves ? i.playedSan : 'Your move'} leaves the book, and it is playable.`;
     return { kind: 'playable', bookSan, unit: null, text: `${lead} ${job ? bookJob(theBook, job, i.namesMoves) : `${theBook}.`}` };
   }
-  const r = correctionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, bestSan: bookSan, replyLineUci: i.replyLineUci, bestLineUci: i.bookLineUci[0] === bookUci ? i.bookLineUci : [bookUci], namedSquares: [], costCp: i.costCp, computedCause: null });
+  const r = correctionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, bestSan: bookSan, replyLineUci: i.replyLineUci, bestLineUci: i.bookLineUci[0] === bookUci ? i.bookLineUci : [bookUci], namedSquares: [], costCp: i.costCp, standing: null, computedCause: null });
   if (!r.unit) return null;
   const cause = withConcept(`${i.namesMoves ? `Your ${i.playedSan}` : 'Your move'} ${causeWords(r.unit.cause, 'past')}`, r.unit.concept);
   // Where the surface names the move, "Qa5 was the book move: it takes …";

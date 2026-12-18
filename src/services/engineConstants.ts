@@ -316,6 +316,20 @@ export const COST_REASON_DEPTH = 20;
  *  decided" (`isContested`) and "their reply still wins" (`replyKeptWin`). */
 export const DECIDED_EVAL_CP = 600;
 
+/** A position is DECIDED when the practical result is lopsided — a swing inside
+ *  a decided game is not important (kills the "+8→+5" false positive). WDL is
+ *  the honest read; the eval magnitude is the fallback when WDL is absent.
+ *  THE ONE CONTESTED READ: the importance computer and the why unit both ask it. */
+const DECIDED_WDL = 900;      // per-mille win or loss
+export function isContested(
+  evalCpWhitePov: number | null,
+  wdl: readonly [number, number, number] | null,
+): boolean {
+  if (wdl) return wdl[0] < DECIDED_WDL && wdl[2] < DECIDED_WDL;
+  if (evalCpWhitePov != null) return Math.abs(evalCpWhitePov) < DECIDED_EVAL_CP;
+  return true; // unknown → treat as contested; never silence on missing data
+}
+
 /** THE one strength floor. The same number the live estimate clamps at, so
  *  an opponent's target can never sit below a rating the estimator can
  *  express. Lives here, the leaf both read, so the estimator and the

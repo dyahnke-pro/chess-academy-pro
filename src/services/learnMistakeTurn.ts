@@ -107,7 +107,8 @@ export function learnMistakeTurn(i: LearnMistakeInput): MistakeLesson & { proof:
   const evalAfterCp = i.after.isMate ? (i.after.mateIn !== null && i.after.mateIn * sign > 0 ? 100_000 : -100_000) : i.after.evaluation * sign;
   const threwDecision = out.silentWhy === 'decided-game' && Math.abs(evalAfterCp) < DECIDED_EVAL_CP;
   const ladder = i.seat === 'you' && (out.silentWhy !== 'decided-game' || threwDecision) && out.silentWhy !== 'below-floor'
-    ? mistakeLadder({ errorArgs, ew, lesson: out, priorMove: i.priorMove, candidateUci: (i.before.topLines ?? []).map((l) => l.moves[0]).filter((u): u is string => !!u), habitNeed: i.habitNeed })
+    ? mistakeLadder({ errorArgs, ew, lesson: out, priorMove: i.priorMove, candidateUci: (i.before.topLines ?? []).map((l) => l.moves[0]).filter((u): u is string => !!u), habitNeed: i.habitNeed,
+      standing: { evalCpWhitePov: i.before.isMate ? (i.before.mateIn !== null && i.before.mateIn > 0 ? 2000 : -2000) : i.before.evaluation, wdl: null } })
     : null;
   const text = ladder ? correctionTurnText(ladder) : out.text;
   // The line the turn is marked with: the why unit's proof when it holds (the

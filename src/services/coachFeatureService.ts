@@ -1673,7 +1673,7 @@ function storedDecisionOf(m: Pick<ReviewMoveInput, 'bestMove' | 'bestMoveEval' |
  *  stored candidates pose one, `criticalityFromCandidates`) the move against
  *  the one a player at this rating weighs. A book move, a non-decision and the
  *  coach's moves have none. */
-export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' | 'bestMove' | 'pv' | 'weighed' | 'costCp'>, fenBefore: string, studentMove: boolean, bestSan: string | null, decision: boolean, rating: number,
+export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' | 'bestMove' | 'pv' | 'weighed' | 'costCp' | 'bestMoveEval'>, fenBefore: string, studentMove: boolean, bestSan: string | null, decision: boolean, rating: number,
   /** The moves before this one (SAN): the book is read at this board. */
   history: readonly string[],
   /** REQUIRED: the student has a lesson for this game's opening. */
@@ -1709,7 +1709,7 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
     // …and the lesson's recipe where the error computer has no words (the
     // positional reader's cause, e.g. a colour conceded), as Learn reads it.
     const lesson = composeMistakeLesson({ ew, fenBefore, playedSan: m.san, replyLineUci: m.pv?.afterPlayed ?? [], bestSan, bestLineUci, seat: 'you', costCp: m.costCp ?? null, surface: 'review', holdOf: () => undefined, log: false, ply: rot, memory: NEW_GAME_MEMORY });
-    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci, namedSquares: [], costCp: m.costCp ?? null, computedCause: correctionComputedCause(ew, { fenBefore, bestLineUci, costCp: m.costCp ?? null }, lesson.slots.lesson ?? null) });
+    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci, namedSquares: [], costCp: m.costCp ?? null, standing: typeof m.bestMoveEval === 'number' ? { evalCpWhitePov: m.bestMoveEval, wdl: null } : null, computedCause: correctionComputedCause(ew, { fenBefore, bestLineUci, costCp: m.costCp ?? null }, lesson.slots.lesson ?? null) });
     if (!r.unit) return { text: null, claims: [], state: r.missing };
     // THE MISTAKE KIND, with its fix (COACH-PERSONA §4): one fixed line after
     // the why; its habit closes the move (said last, `habitTail`).

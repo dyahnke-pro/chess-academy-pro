@@ -37,7 +37,7 @@ describe('every reader, on its own board, as a decision', () => {
 describe('the same cause as a correction: the played move is the other one', () => {
   for (const b of WHY_BOARDS) {
     it(`${b.name}: Learn says the failure, the contrast says how the better move does it`, () => {
-      const r = correctionWhy({ fenBefore: b.fen, playedSan: san(b.fen, b.other[0]), bestSan: san(b.fen, b.good[0]), replyLineUci: b.other.slice(1), bestLineUci: b.good, namedSquares: [], costCp: null, computedCause: null });
+      const r = correctionWhy({ fenBefore: b.fen, playedSan: san(b.fen, b.other[0]), bestSan: san(b.fen, b.good[0]), replyLineUci: b.other.slice(1), bestLineUci: b.good, namedSquares: [], costCp: null, standing: null, computedCause: null });
       const u = r.unit!;
       expect(u.cause.board?.reader).toBe(b.reader);
       const text = (r as { text: string }).text;

@@ -28,7 +28,7 @@ describe('board causes on real games', () => {
   });
   it('a break stopped by landing on its square does not name that square', () => {
     const fen = 'rnbqr1k1/ppp1ppbp/3p1np1/6B1/2PPP3/2N2N1P/PP3PP1/R2QKB1R b KQ - 2 7';
-    const w = correctionWhy({ fenBefore: fen, playedSan: 'h6', bestSan: 'c5', replyLineUci: ['g5e3', 'c7c5', 'd4d5'], bestLineUci: ['c7c5', 'd4c5', 'd6c5', 'd1d8', 'e8d8', 'e4e5'], namedSquares: [], costCp: null, computedCause: null });
+    const w = correctionWhy({ fenBefore: fen, playedSan: 'h6', bestSan: 'c5', replyLineUci: ['g5e3', 'c7c5', 'd4d5'], bestLineUci: ['c7c5', 'd4c5', 'd6c5', 'd1d8', 'e8d8', 'e4e5'], namedSquares: [], costCp: null, standing: null, computedCause: null });
     if (w.unit) expect(namesAnswer(w.text, 'c5', fen)).toBe(false);
     // (A line where White does push c5: the break is the line's own.)
     const b = boardCauses(fen, ['c7c5', 'd4c5'], ['h7h6', 'g5e3', 'b8a6', 'c4c5'], null).find((x) => x.reader === 'break-stopped');

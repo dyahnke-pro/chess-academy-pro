@@ -124,6 +124,21 @@ export const READER_CONCEPT: Readonly<Record<WhyCauseReader, ConceptId>> = {
   breakthrough: 'board:breakthrough',
   'spare-tempo': 'board:tempo',
 };
+/** WHAT KIND OF FACT EACH READER STATES: a TACTIC (a piece hit, a threat, a
+ *  pin, a mating net, a pawn that queens) or a POSITIONAL edge. In a decided
+ *  game a positional edge is silent (the contested gate: a swing inside a
+ *  decided game means nothing); a tactic can still win or save it. */
+export const READER_KIND: Readonly<Record<WhyCauseReader, 'tactical' | 'positional'>> = {
+  development: 'positional', 'king-shelter': 'positional', 'castling-taken': 'positional', 'open-file': 'positional', 'into-camp': 'positional',
+  'endgame-king': 'positional', 'passed-pawn': 'positional', 'break-stopped': 'positional', pressure: 'positional', 'piece-activity': 'positional',
+  'their-piece-freed': 'positional', space: 'positional', 'counter-threat': 'tactical', 'back-rank': 'tactical', 'cut-off': 'positional',
+  prophylaxis: 'positional', blockade: 'positional', 'key-defender': 'positional', outpost: 'positional', 'minor-matchup': 'positional', simplify: 'positional',
+  'file-trade': 'positional', 'route-pile-on': 'positional', 'guard-thinned': 'tactical', 'rook-behind-passer': 'positional', 'pawn-majority': 'positional',
+  'piece-cage': 'positional', 'piece-out-first': 'positional', 'line-cut': 'positional', 'knight-square': 'positional',
+  'queen-net': 'tactical', 'boxed-piece': 'tactical', 'tied-defender': 'tactical', 'pin-break': 'tactical', 'opens-check': 'tactical', 'latent-pin': 'tactical',
+  kick: 'positional', 'capture-choice': 'positional', 'c-pawn-shut': 'positional', 'rook-seventh': 'positional', opposition: 'positional',
+  'king-course': 'positional', 'outside-decoy': 'positional', breakthrough: 'tactical', 'spare-tempo': 'positional',
+};
 /** Below a pawn (100): never above what the line's material proves. */
 export const READER_STAKES: Readonly<Record<WhyCauseReader, number>> = {
   'king-shelter': 90, 'counter-threat': 90, 'back-rank': 85, 'cut-off': 75, 'break-stopped': 80, 'passed-pawn': 80,
