@@ -64,7 +64,7 @@ describe('a cause another computer proved is named by its piece', () => {
   });
   it('Bg4: the computed cause (no reply line) names the hanging queen off its own line', () => {
     const fenAfter = 'rn2kbnr/ppp1pppp/8/3q4/6b1/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4';
-    const r = correctionWhy({ fenBefore: SCANDI_FEN, playedSan: 'Bg4', bestSan: 'Qa5', replyLineUci: [], bestLineUci: ['d5a5'], namedSquares: [],
+    const r = correctionWhy({ fenBefore: SCANDI_FEN, playedSan: 'Bg4', bestSan: 'Qa5', replyLineUci: [], bestLineUci: ['d5a5'], namedSquares: [], costCp: null,
       computedCause: { text: 'Your move left your queen on d5 hanging.', stakesCp: 900, concept: CAUSE_CONCEPT['left-hanging'], line: { fen: fenAfter, uci: ['c3d5'] } } });
     expect(r.unit?.concept).toBe('board:hanging-queen');
   });

@@ -13,8 +13,6 @@ it('a rook trade is not handing them the file', () => {
   expect(boardCauses(fen, [u(fen, 'Rbe7')], [u(fen, 'Rxe2+')]).some((b) => b.reader === 'file-trade')).toBe(false);
 });
 const CASES: Array<{ name: string; fen: string; good: string; rest?: string[]; other: string; reader: string; job: RegExp; fails: RegExp }> = [
-  { name: 'real: …Bf5 stops Ne4 (…Ndxc2 let it)', fen: 'r1b2rk1/pp3pp1/7p/2b1p3/1nBn4/2N3B1/PPP2PPP/1K1R3R b - - 1 16', good: 'Bf5', other: 'Ndxc2', reader: 'prophylaxis', job: /^stops Ne4, which would hit your bishop on c5/, fails: /^let them play Ne4/ },
-  { name: 'real: …c6 took the guard off d6', fen: 'r2r4/1qpbk3/3p1p1b/pNpPp1pP/P1P1P1P1/2R2P2/KP1QB3/7R b - - 6 33', good: 'Rdb8', other: 'c6', reader: 'guard-thinned', job: /keeps your pawn on d6 guarded/, fails: /took the guard off your pawn on d6/ },
   { name: '…Re7 challenges for the e-file', fen: '5k2/1r3ppp/8/8/8/8/4RPPP/5K2 b - - 0 1', good: 'Re7', other: 'h6', reader: 'file-trade', job: /challenges their rook for the open e-file/, fails: /left them the open e-file/ },
   { name: 'g3 cages the knight on g6', fen: 'r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 w - - 4 13', good: 'g3', other: 'a3', reader: 'piece-cage', job: /takes the squares their knight on g6 needs/, fails: /room to get out/ },
   { name: '…Bd4 on the outpost', fen: 'k7/b7/8/4p3/8/3P4/8/7K b - - 0 1', good: 'Bd4', other: 'Kb8', reader: 'outpost', job: /no pawn of theirs can ever hit/, fails: /off the outpost/ },

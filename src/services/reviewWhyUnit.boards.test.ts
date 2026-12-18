@@ -157,12 +157,12 @@ describe('the book in the why', { timeout: 30_000 }, () => {
   });
   it('an opening the student has a lesson for: the contrast names the line from their lesson, never their record', () => {
     const fen = 'rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3';
-    const w = bookDepartureWhy({ fenBefore: fen, playedSan: 'Bg4', book: theoryBookAt(SCANDI), worse: true, replyLineUci: ['c3d5', 'b8a6', 'f2f3'], bookLineUci: ['d5a5', 'd2d4', 'g8f6'], namesMoves: true, lesson: true })!;
+    const w = bookDepartureWhy({ fenBefore: fen, playedSan: 'Bg4', book: theoryBookAt(SCANDI), worse: true, replyLineUci: ['c3d5', 'b8a6', 'f2f3'], bookLineUci: ['d5a5', 'd2d4', 'g8f6'], namesMoves: true, lesson: true, costCp: null })!;
     if (process.env.WHY_PRINT) appendFileSync('audit-reports/persona-why-print.txt', `## BOOK WHY with a lesson — …Bg4 (Review)\n${w.text}\n\n`);
     expect(w.text).toMatch(/Qa5 was the book move, the line from your lesson/);
     expect(w.text).not.toMatch(/before|again|last time/);
     // Learn never names it: the job is said instead.
-    const learn = bookDepartureWhy({ fenBefore: fen, playedSan: 'Bg4', book: theoryBookAt(SCANDI), worse: true, replyLineUci: ['c3d5', 'b8a6', 'f2f3'], bookLineUci: ['d5a5', 'd2d4', 'g8f6'], namesMoves: false, lesson: true })!;
+    const learn = bookDepartureWhy({ fenBefore: fen, playedSan: 'Bg4', book: theoryBookAt(SCANDI), worse: true, replyLineUci: ['c3d5', 'b8a6', 'f2f3'], bookLineUci: ['d5a5', 'd2d4', 'g8f6'], namesMoves: false, lesson: true, costCp: null })!;
     if (process.env.WHY_PRINT) appendFileSync('audit-reports/persona-why-print.txt', `## BOOK WHY with a lesson — …Bg4 (Learn wording)\n${learn.text}\n\n`);
     expect(learn.text).not.toMatch(/Qa5/);
     // A sentence, never a fragment: the book move is the subject (comb 17.7).

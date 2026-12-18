@@ -25,7 +25,7 @@ it.runIf(process.env.WHY_REAL && existsSync(READS))('the why on real moments', (
     const best = m.lines[0];
     let r;
     if (m.kind === 'decision') r = decisionWhy({ fenBefore: m.fen, playedSan: m.played, rating: m.elo, lines: m.lines });
-    else r = correctionWhy({ fenBefore: m.fen, playedSan: m.played, bestSan: san(m.fen, best.moves[0]), replyLineUci: m.own.moves.slice(1), bestLineUci: best.moves, namedSquares: [], computedCause: null });
+    else r = correctionWhy({ fenBefore: m.fen, playedSan: m.played, bestSan: san(m.fen, best.moves[0]), replyLineUci: m.own.moves.slice(1), bestLineUci: best.moves, namedSquares: [], costCp: m.cost, computedCause: null });
     const key = r.unit ? (r.unit.cause.board ? `board:${r.unit.cause.board.reader}` : r.unit.cause.kind) : `missing:${r.missing}`;
     fires[key] = (fires[key] ?? 0) + 1;
     // Every reader that fires on the correction's pair (good = best, other = played), chosen or not.

@@ -25,7 +25,7 @@ import { humanMoveProbabilities } from './humanMove';
 import { conceptAddsName, conceptPhrase, isMaterialMark, type ConceptId, type MaterialMark, type MaterialPiece } from './conceptNames';
 import type { WhyMissingReason, WhyUnitState } from './coachDecisionEvents';
 import { bookMoveWhy } from './bookMoveWhy';
-import { boardCauses, pastOf, type WhyCauseReader } from './whyCauses';
+import { boardCauses, pastOf, BOARD_CAUSE_COST_CAP, COST_EXEMPT_READERS, type WhyCauseReader } from './whyCauses';
 import type { OpeningBook } from './openingSlip';
 
 /** `computed`: a cause another computer proved on the board (the positional
@@ -183,6 +183,9 @@ export function lineOutcome(fen: string, uci: readonly string[], student: Color,
       net += m.color === student ? v : -v;
       events.push({ ply: k, kind: 'material', color: m.color, piece: m.captured, by: m.piece, square: m.to, capture: true });
     }
+    // A promotion is material too: the pawn becomes the piece (real games:
+    // …cxd1=N counted as a pawn taking a queen and nothing more).
+    if (m.promotion) net += (m.color === student ? 1 : -1) * (VALUE[m.promotion] - VALUE.p);
     if (c.isCheckmate()) { events.push({ ply: k, kind: 'mate', color: m.color, piece: null, by: m.piece, square: m.to, capture: !!m.captured }); k += 1; break; }
     // THE KING LOSES CASTLING TO A CHECK: a check the king must answer by
     // moving while it still had a castling right (the answer inside the read).
@@ -196,6 +199,19 @@ export function lineOutcome(fen: string, uci: readonly string[], student: Color,
     }
   }
   return { events, net, plies: k, legal: true, bishops: bishopsOf(c), settled };
+}
+/** The material a whole line ends with, for `student` (captures and
+ *  promotions), read to its last move. */
+function fullNet(fen: string, line: readonly string[], student: Color): number {
+  const c = new Chess(fen);
+  let net = 0;
+  for (const u of line) {
+    const m = play(c, u);
+    if (!m) break;
+    if (m.captured) net += (m.color === student ? 1 : -1) * VALUE[m.captured];
+    if (m.promotion) net += (m.color === student ? 1 : -1) * (VALUE[m.promotion] - VALUE.p);
+  }
+  return net;
 }
 function bishopsOf(c: Chess): Record<Color, number> {
   const out: Record<Color, number> = { w: 0, b: 0 };
@@ -230,7 +246,7 @@ interface Candidate { cause: WhyCause; line: readonly string[]; lineFen: string;
 
 /** THE DIFFERENCES between a worse line and a better one, from the student's
  *  seat, each with its stakes and the line that proves it. */
-function differences(fen: string, worse: readonly string[], better: readonly string[], student: Color): Candidate[] {
+function differences(fen: string, worse: readonly string[], better: readonly string[], student: Color, costCp: number | null): Candidate[] {
   const them: Color = student === 'w' ? 'b' : 'w';
   // Both lines are read to the same settled horizon (fixes 2 and 3).
   const h = horizon(fen, worse, better);
@@ -294,7 +310,19 @@ function differences(fen: string, worse: readonly string[], better: readonly str
   // Only where both lines were read to a settled board: a line that ends
   // mid-exchange may hide the material that is the real reason (real games,
   // step 1: "f4 left your king less sheltered" on a line that promotes).
-  if (settled) for (const bc of boardCauses(fen, better, worse)) {
+  // And never where the lines show material the cause does not explain: the
+  // settled count is ahead on the better line with no proven capture behind
+  // it (the line too short to show it), or the whole better line ends two
+  // pawns or more up (the payoff past the horizon). Under a cost of two pawns
+  // or more the line does not show, only a reader whose fact is the tactic
+  // itself speaks (David 2026-12-18: f4 against Nf4).
+  // (Where the line itself proves a mate or material, the board causes go in
+  // below it: they never lead, and the contrast may still read them.)
+  const lineExplains = out.some((x) => x.cause.kind === 'material' || x.cause.kind === 'mate');
+  const materialUnexplained = !lineExplains && (diff >= 1 || fullNet(fen, better, student) - fullNet(fen, worse, student) >= 2);
+  const costly = !lineExplains && costCp !== null && costCp >= BOARD_CAUSE_COST_CAP;
+  if (settled && !materialUnexplained) for (const bc of boardCauses(fen, better, worse)) {
+    if (costly && !COST_EXEMPT_READERS.has(bc.reader)) continue;
     out.push({ cause: { kind: 'computed', direction: 'gain', piece: null, by: null, square: bc.square, stakesCp: bc.stakesCp, pair: null, capture: false, tradedOnBetter: false, words: null, board: { reader: bc.reader, job: bc.job, failsPast: bc.failsPast, failsWould: bc.failsWould, mechanism: bc.mechanism } }, line: better, lineFen: fen, ply: 0, concept: bc.concept });
   }
   return out.sort((x, y) => y.cause.stakesCp - x.cause.stakesCp);
@@ -315,12 +343,17 @@ function settleFrom(fen: string, line: readonly string[], ply: number, horizonPl
 /** The first difference with a proof inside the line's trust. */
 function provenCause(cands: Candidate[], student: Color): { cand: Candidate; proof: WhyProof } | 'no-cause' | 'no-proof' {
   if (cands.length === 0) return 'no-cause';
+  // A mate or material the line shows but cannot prove is still the reason:
+  // a board cause below it is its side effect, never said in its place (real
+  // games: …Ndxc2 losing a knight, "let them play Ne4").
+  let lineUnproven = false;
   for (const cand of cands) {
+    if (lineUnproven && cand.cause.board) continue;
     const plies = cand.ply + 1;
     const uci = cand.line.slice(0, plies);
     const winner: Color = cand.cause.direction === 'gain' ? student : (student === 'w' ? 'b' : 'w');
     const t = lineTrust({ fen: cand.lineFen, uci, plies, winner, seconds: [] });
-    if (!t.name) continue;
+    if (!t.name) { if (cand.cause.kind === 'mate' || cand.cause.kind === 'material') lineUnproven = true; continue; }
     const sans: string[] = [];
     const c = new Chess(cand.lineFen);
     for (const u of uci) { const m = play(c, u); if (!m) break; sans.push(m.san); }
@@ -367,6 +400,10 @@ export function correctionWhy(i: {
   /** REQUIRED: squares the turn has already named (its their-move line) —
    *  the cause does not name them a second time. */
   namedSquares: readonly string[];
+  /** REQUIRED (null = unknown): what the played move costs against the
+   *  better one, centipawns, the student's view. From two pawns a board cause
+   *  speaks only when its fact is the tactic itself (`COST_EXEMPT_READERS`). */
+  costCp: number | null;
   /** REQUIRED (null = none): a cause another computer proved, in its words,
    *  priced at the move's cost. It outranks the line's softer differences (the
    *  king, the bishop pair) — never a mate or material the line shows. */
@@ -385,7 +422,7 @@ export function correctionWhy(i: {
   if (!playedUci || !bestUci) return { unit: null, missing: 'contrast-illegal' };
   if (playedUci === bestUci) return { unit: null, missing: 'no-contrast' };
   const bestLine = i.bestLineUci[0] === bestUci ? i.bestLineUci : [bestUci];
-  const diffs = differences(i.fenBefore, [playedUci, ...i.replyLineUci], bestLine, student);
+  const diffs = differences(i.fenBefore, [playedUci, ...i.replyLineUci], bestLine, student, i.costCp);
   const p = provenCause(diffs, student);
   const hard = typeof p !== 'string' && (p.cand.cause.kind === 'mate' || p.cand.cause.kind === 'material');
   const cc = i.computedCause;
@@ -554,7 +591,8 @@ export function decisionWhy(i: {
   const asCp = (l: { evaluation: number; mate?: number | null }): number => (l.mate ? Math.sign(l.mate) * 2000 : l.evaluation) * sign;
   const scored = i.lines.filter((l) => l.moves.length > 0).map((l) => ({ uci: l.moves[0], cp: asCp(l) }));
   const probs = humanMoveProbabilities(i.fenBefore, scored, i.rating).filter((q) => q.uci !== playedUci).sort((a, b) => b.p - a.p);
-  const ownLine = i.lines.find((l) => l.moves[0] === playedUci)?.moves ?? [playedUci];
+  const own = i.lines.find((l) => l.moves[0] === playedUci);
+  const ownLine = own?.moves ?? [playedUci];
   // The most likely other move whose line differs from the student's by a
   // proven cause: the one they would weigh, and why it falls short.
   let missing: WhyMissing = probs.length === 0 ? 'no-contrast' : 'no-cause';
@@ -564,8 +602,16 @@ export function decisionWhy(i: {
   // the line shows against a less likely move.
   const passes = probs.map((q) => ({ q, board: false })).concat(probs.map((q) => ({ q, board: true })));
   for (const { q, board } of passes) {
-    const theirLine = i.lines.find((l) => l.moves[0] === q.uci)?.moves ?? [];
-    const diffs = differences(i.fenBefore, theirLine, ownLine, student).filter((d) => !!d.cause.board === board);
+    const their = i.lines.find((l) => l.moves[0] === q.uci);
+    const theirLine = their?.moves ?? [];
+    // What the other move costs against the student's, from the read's own
+    // scores: the bar a board cause is held to (`BOARD_CAUSE_COST_CAP`).
+    const gap = own && their ? asCp(own) - asCp(their) : null;
+    const all = differences(i.fenBefore, theirLine, ownLine, student, gap);
+    // A line cause here was looked for in the first pass and not proven: a
+    // board cause beside it is its side effect.
+    if (board && all.some((d) => d.cause.kind === 'mate' || d.cause.kind === 'material')) continue;
+    const diffs = all.filter((d) => !!d.cause.board === board);
     const p = provenCause(diffs, student);
     if (typeof p === 'string') { if (p === 'no-proof') missing = 'no-proof'; continue; }
     let san: string | null = null;
@@ -645,7 +691,7 @@ export async function offLineWhy(i: { fenBefore: string; playedSan: string; line
   const sign = student === 'w' ? 1 : -1;
   const cost = (rl.cpWhite - rp.cpWhite) * sign;
   const lineUci = uciOfSan(i.fenBefore, i.lineSan);
-  return bookDepartureWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, book: { source: 'course', moves: [i.lineSan], lines: [[i.lineSan]] }, worse: cost >= i.floorCp, replyLineUci: rp.moves, bookLineUci: lineUci ? [lineUci, ...rl.moves] : [], namesMoves: false, lesson: false });
+  return bookDepartureWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, book: { source: 'course', moves: [i.lineSan], lines: [[i.lineSan]] }, worse: cost >= i.floorCp, replyLineUci: rp.moves, bookLineUci: lineUci ? [lineUci, ...rl.moves] : [], namesMoves: false, lesson: false, costCp: cost });
 }
 
 /** THE DECISION'S WHY, AS CHAT SAYS IT (the student asked about the move, so
@@ -722,6 +768,8 @@ export function bookDepartureWhy(i: {
   namesMoves: boolean;
   /** REQUIRED: the student has a lesson for this opening. */
   lesson: boolean;
+  /** REQUIRED (null = unknown): the departure's cost against the book move. */
+  costCp: number | null;
 }): BookWhy | null {
   const b = i.book;
   if (!b || b.moves.length === 0) return null;
@@ -748,7 +796,7 @@ export function bookDepartureWhy(i: {
       : `${i.namesMoves ? i.playedSan : 'Your move'} leaves the book, and it is playable.`;
     return { kind: 'playable', bookSan, unit: null, text: `${lead} ${job ? bookJob(theBook, job, i.namesMoves) : `${theBook}.`}` };
   }
-  const r = correctionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, bestSan: bookSan, replyLineUci: i.replyLineUci, bestLineUci: i.bookLineUci[0] === bookUci ? i.bookLineUci : [bookUci], namedSquares: [], computedCause: null });
+  const r = correctionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, bestSan: bookSan, replyLineUci: i.replyLineUci, bestLineUci: i.bookLineUci[0] === bookUci ? i.bookLineUci : [bookUci], namedSquares: [], costCp: i.costCp, computedCause: null });
   if (!r.unit) return null;
   const cause = withConcept(`${i.namesMoves ? `Your ${i.playedSan}` : 'Your move'} ${causeWords(r.unit.cause, 'past')}`, r.unit.concept);
   // Where the surface names the move, "Qa5 was the book move: it takes …";

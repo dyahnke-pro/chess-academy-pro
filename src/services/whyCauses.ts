@@ -138,6 +138,61 @@ const tryMove = (fen: string, m: { from: string; to: string }): Chess | null => 
   try { const c = new Chess(fen); return c.move(m) ? c : null; } catch { return null; }
 };
 
+/** Either move takes something: a capture's reason is the trade, and the
+ *  room, space or freedom read after it is its side effect (real games:
+ *  Nxd5, …Nxd4 against …fxe4, …f6 against …Rxh4). */
+const eitherCaptures = (c: Ctx): boolean => !!c.good.move.captured || !!c.other.move.captured;
+/** The legal moves of the piece on `sq`, as if its side were to move. */
+function movesOf(b: Chess, sq: Square): number {
+  const p = b.get(sq);
+  if (!p) return 0;
+  const f = b.fen().split(' '); f[1] = p.color; f[3] = '-';
+  try { return new Chess(f.join(' ')).moves({ square: sq }).length; } catch { return 0; }
+}
+/** The board after a move, and after the reply when that reply takes back
+ *  on the move's square (a trade read when it is over). */
+function afterTrade(s: Side, line: readonly string[]): string {
+  const r = line[1];
+  if (!s.move.captured || !r || r.slice(2, 4) !== s.move.to) return s.board.fen();
+  const b = tryMove(s.board.fen(), { from: r.slice(0, 2), to: r.slice(2, 4) });
+  return b ? b.fen() : s.board.fen();
+}
+/** The piece on `from` now reaches `to` (the square another unit left),
+ *  as if its side were to move. */
+function reaches(b: Chess, from: Square, to: Square): boolean {
+  const p = b.get(from);
+  if (!p) return false;
+  const f = b.fen().split(' '); f[1] = p.color; f[3] = '-';
+  try { return new Chess(f.join(' ')).moves({ square: from, verbose: true }).some((m) => m.to === to); } catch { return false; }
+}
+/** The opponent plays `uci` in the other line's first moves (theirs: the odd
+ *  plies, ply 0 being the other move). */
+function theyPlayInLine(otherLine: readonly string[], uci: string): boolean {
+  for (let k = 1; k < Math.min(otherLine.length, 7); k += 2) if (otherLine[k]?.slice(0, 4) === uci) return true;
+  return false;
+}
+/** Their pieces come at `king`'s king inside the line: a check, or a piece of
+ *  theirs moved to hit a square next to the king. */
+function kingAttackedInLine(fen: string, line: readonly string[], king: Color): boolean {
+  const c = new Chess(fen);
+  for (const u of line) {
+    let m: Move | null = null;
+    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return false; }
+    if (!m) return false;
+    if (m.color === king) continue;
+    if (c.inCheck()) return true;
+    const k = kingOf(c, king);
+    if (!k || m.piece === 'k') continue;
+    for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) {
+      if (!df && !dr) continue;
+      const f = k.charCodeAt(0) + df; const r = Number(k[1]) + dr;
+      if (f < 97 || f > 104 || r < 1 || r > 8) continue;
+      if (c.attackers(`${String.fromCharCode(f)}${r}` as Square, m.color).includes(m.to)) return true;
+    }
+  }
+  return false;
+}
+
 type Reader = (c: Ctx) => (Omit<BoardCause, 'reader' | 'concept' | 'stakesCp'> & { concept?: ConceptId }) | null;
 
 const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
@@ -158,8 +213,18 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     if (!ko || !kg || ks(ko) - ks(kg) < 1) return null;
     const ksq = kingOf(c.other.board, c.mover);
     if (!ksq) return null;
+    const castles = /^O-O/.test(c.good.san) || (ko.inCenter && !kg.inCenter);
+    // A king in the centre after both moves has no shield to keep: a pawn or a
+    // file "by" it is not its shelter (real games: fxe5 and f4 with the king
+    // on e1, "less sheltered").
+    if (!castles && ko.inCenter && kg.inCenter) return null;
+    // The line must show it: after the other move their pieces come at the
+    // king — a check, or a piece of theirs moved to hit a square next to it — inside the
+    // line read. A shield pawn pushed with nothing coming is not the reason
+    // (real games: …f5, …g5, …Kf7 with no attack in the line).
+    if (!castles && !kingAttackedInLine(c.other.board.fen(), c.otherLine.slice(1, 7), c.mover)) return null;
     // HOW the good move shelters it: the one part of the read that differs.
-    const job = /^O-O/.test(c.good.san) || (ko.inCenter && !kg.inCenter) ? 'gets your king out of the centre'
+    const job = castles ? 'gets your king out of the centre'
       : kg.shieldPawns > ko.shieldPawns ? 'keeps the pawns in front of your king'
       : kg.openFilesNearKing.length < ko.openFilesNearKing.length ? 'keeps the files by your king closed' : 'keeps your king sheltered';
     return { ...(job === 'gets your king out of the centre' ? { concept: 'board:king-in-centre' as const } : {}), square: ksq, job, failsPast: `left your king on ${ksq} less sheltered`, failsWould: `leave your king on ${ksq} less sheltered`, mechanism: job !== 'keeps your king sheltered' };
@@ -186,7 +251,10 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     const rookOn = (b: Chess): boolean => b.board().some((row) => row.some((p) => !!p && p.type === 'r' && p.color === c.mover && p.square[0] === f));
     if (rookOn(c.other.board)) return null;
     const kind = files.open.includes(f) ? 'open' : 'half-open';
-    return { square: null, job: `puts your rook on the ${kind} ${f}-file`, failsPast: `left the ${kind} ${f}-file to them`, failsWould: `leave the ${kind} ${f}-file to them`, mechanism: true };
+    // Your rook kept off it — never "left to them": a file half-open for you
+    // is one they cannot use (real games: "left the half-open a-file to them"
+    // with their own pawn on a2).
+    return { square: null, job: `puts your rook on the ${kind} ${f}-file`, failsPast: `kept your rook off the ${kind} ${f}-file`, failsWould: `keep your rook off the ${kind} ${f}-file`, mechanism: true };
   },
   // INTO THEIR CAMP (`intoTheirCamp`): the good move gets a piece into their
   // half where it hits what they cannot keep, or doubles rooks on the
@@ -206,6 +274,9 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     if (c.phase !== 'endgame' || c.good.move.piece !== 'k') return null;
     const kg = kingOf(c.good.board, c.mover); const ko = kingOf(c.other.board, c.mover);
     if (!kg || !ko || centreDistance(ko) - centreDistance(kg) < 1) return null;
+    // "Far from the centre" only when it is: a king one step off it (d6) is
+    // not far (real games, Re7 against Kd5).
+    if (centreDistance(ko) < 2) return null;
     return { square: ko, job: 'brings your king toward the centre', failsPast: `left your king on ${ko}, far from the centre`, failsWould: `leave your king on ${ko}, far from the centre`, mechanism: false };
   },
   // A PASSED PAWN (`findPassedPawns`) the good move makes and keeps: one more
@@ -224,6 +295,10 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     if (!s) return null;
     const after = tryMove(c.other.board.fen(), s.brk);
     if (!after || legalSeeGainFor(after.fen(), s.brk.to, c.mover) >= 1) return null;
+    // The line must show it: they play the break after the other move (real
+    // games: …h6 against …c5, "let their c-pawn come forward", where the line
+    // never plays c5).
+    if (!theyPlayInLine(c.otherLine, `${s.brk.from}${s.brk.to}`)) return null;
     // When the good move lands on the break's own square (…c5 against c4-c5),
     // the break is named by its pawn, never by the square: Learn never says
     // the better move's landing square (real games, step 1).
@@ -252,14 +327,26 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
   // the positional reader uses): one of your pieces has much less room after
   // the other move. No counts: the gap decides the words.
   'piece-activity': (c) => {
+    if (eitherCaptures(c)) return null;
     const mine = biggestShift(c.fen, c.other.san, c.other.board, c.good.san, c.good.board, c.mover);
     if (!mine || mine.gap < 3 || activity(c.good.board, c.mover) - activity(c.other.board, c.mover) < 4) return null;
-    const how = mine.gap >= 6 ? 'shut in' : 'with less room';
+    // "Shut in" only when the piece truly has almost no moves; a queen with
+    // room to spare is never the reason (real games: "your queen on e7 shut
+    // in" with nine squares).
+    const shut = movesOf(c.other.board, mine.at as Square) <= 3;
+    if (mine.type === 'q' && !shut) return null;
+    const how = shut ? 'shut in' : 'with less room';
     const pn = NAME[mine.type] ?? 'piece';
+    // HOW the good move frees it, when the board shows it: another unit steps
+    // off the piece's line (…e5 for the bishop on c8) — said as the contrast.
+    const opens = c.good.move.from !== mine.at && c.good.board.get(mine.at as Square)?.type === mine.type
+      && reaches(c.good.board, mine.at as Square, c.good.move.from as Square);
+    if (opens) return { square: mine.at, job: `opens the line for your ${pn}`, failsPast: `left your ${pn} on ${mine.at} ${how}`, failsWould: `leave your ${pn} on ${mine.at} ${how}`, mechanism: true };
     return { square: mine.at, job: `keeps your ${pn} free`, failsPast: `left your ${pn} on ${mine.at} ${how}`, failsWould: `leave your ${pn} on ${mine.at} ${how}`, mechanism: false };
   },
   // THEIR PIECE FREED: the other move gives one of their boxed pieces room.
   'their-piece-freed': (c) => {
+    if (eitherCaptures(c)) return null;
     const theirs = biggestShift(c.fen, c.good.san, c.good.board, c.other.san, c.other.board, c.them);
     if (!theirs || theirs.gap < 3 || activity(c.other.board, c.them) - activity(c.good.board, c.them) < 4) return null;
     const pn = NAME[theirs.type] ?? 'piece';
@@ -273,11 +360,15 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
   },
   // SPACE (`computeTerritory`), past the positional reader's bar of two.
   space: (c) => {
+    if (eitherCaptures(c)) return null;
     const sp = (b: Chess): number => { const t = computeTerritory(b.fen()); return c.mover === 'w' ? t.white - t.black : t.black - t.white; };
     if (sp(c.good.board) - sp(c.other.board) < 2) return null;
     // "Gave up" only when the other move lost space against the board before
     // it; otherwise it simply took none (b6 where …c5 was there to play).
     const lost = sp(c.other.board) < sp(new Chess(c.fen));
+    // HOW, when the good move is a pawn push: the pawn that takes it — said as
+    // the contrast (never its square).
+    if (!lost && c.good.move.piece === 'p') return { square: null, job: `pushes your ${c.good.move.from[0]}-pawn to take space`, failsPast: 'took no space in the centre', failsWould: 'take no space in the centre', mechanism: true };
     return lost
       ? { square: null, job: 'keeps your space in the centre', failsPast: 'gave up space in the centre', failsWould: 'give up space in the centre', mechanism: false }
       : { square: null, job: 'takes space in the centre', failsPast: 'took no space in the centre', failsWould: 'take no space in the centre', mechanism: false };
@@ -321,6 +412,11 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
       const bare = st.san.replace(/^…/, '');
       if (!tryMove(c.other.board.fen(), { ...sanSquares(c.other.board.fen(), bare) })) continue;
       if (st.squares.includes(c.good.move.to)) continue; // never the landing square
+      // The line must show it: they play the stopped move after the other
+      // move (real games: "let them play Ne4" and "Qd6" where neither line
+      // plays it, and the piece it would hit had already moved).
+      const u = sanSquares(c.other.board.fen(), bare);
+      if (!theyPlayInLine(c.otherLine, `${u.from}${u.to}`)) continue;
       const would = st.would.replace(/^would /, '');
       // The contrast would only say the cause turned round: not said.
       return { square: null, job: `stops ${st.san}, which would ${would}`, failsPast: `let them play ${st.san}, which ${st.would}`, failsWould: `let them play ${st.san}`, mechanism: false };
@@ -364,11 +460,14 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
   // knight faces their bad bishop (or your bishop their knight on an open
   // board); after the other move it does not.
   'minor-matchup': (c) => {
-    const g = minorMatchupOn(c.good.board.fen());
+    // Read after the trade, never in the middle of it: a capture taken back
+    // on its square is read on the board after the recapture (exd5 …exd5 is
+    // a locked d-file, not the open board after exd5).
+    const g = minorMatchupOn(afterTrade(c.good, c.goodLine));
     if (!g) return null;
     const mine = g.better === 'knight' ? g.knight.color : g.bishop.color;
     if (mine !== c.mover) return null;
-    const o = minorMatchupOn(c.other.board.fen());
+    const o = minorMatchupOn(afterTrade(c.other, c.otherLine));
     if (o && (o.better === 'knight' ? o.knight.color : o.bishop.color) === c.mover) return null;
     const job = g.better === 'knight'
       ? (g.badBishop ? 'leaves your knight against their bad bishop' : 'leaves your good knight against their bishop on a closed board')
@@ -410,6 +509,9 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     const g = guardThinned(c.fen, c.other.san);
     if (!g || g.mover !== c.mover || !g.attacker || g.left.length > 0 && !g.kingLeft) return null;
     if (guardThinned(c.fen, c.good.san)?.square === g.square) return null;
+    // Only when it then loses: their capture there wins material (real games:
+    // …c6 off the d6-pawn, still held by the king and the queen).
+    if (legalSeeGainFor(c.other.board.fen(), g.square as Square, c.them) <= 0) return null;
     const pn = NAME[g.piece] ?? g.piece;
     return { square: g.square, job: `keeps your ${pn} on ${g.square} guarded`, failsPast: `took the guard off your ${pn} on ${g.square}`, failsWould: `take the guard off your ${pn} on ${g.square}`, mechanism: false };
   },
@@ -454,6 +556,7 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
   // A LINE CUT (`lineCut`): the other move stands in front of your own
   // queen, rook or bishop and takes a square or a target from it.
   'line-cut': (c) => {
+    if (eitherCaptures(c)) return null;
     const o = lineCut(c.fen, c.other.san, true);
     if (!o || lineCut(c.fen, c.good.san, true)) return null;
     return { square: null, job: `keeps the line of ${o.piece} open`, failsPast: `blocked ${o.piece}, which no longer sees ${o.lost}`, failsWould: `block ${o.piece}`, mechanism: false };
@@ -472,6 +575,13 @@ function sanSquares(fen: string, san: string): { from: string; to: string } {
   try { const m = new Chess(fen).move(san); return { from: m.from, to: m.to }; } catch { return { from: 'a1', to: 'a1' }; }
 }
 
+/** The readers said beside a big cost the line does not show: their fact is
+ *  the tactic itself (a piece hit, a move of theirs taken away). Every other
+ *  board cause under a cost of two pawns or more is a side effect of what the
+ *  engine sees past the line (real games: f4 against Nf4, four pawns). */
+export const COST_EXEMPT_READERS: ReadonlySet<WhyCauseReader> = new Set(['counter-threat', 'prophylaxis']);
+/** The cost from which a board cause must be one of `COST_EXEMPT_READERS`. */
+export const BOARD_CAUSE_COST_CAP = 200;
 /** The readers whose fact is itself a threat: said beside a forcing move. */
 const THREAT_READERS: ReadonlySet<WhyCauseReader> = new Set(['counter-threat', 'back-rank', 'into-camp', 'pressure', 'piece-cage', 'file-trade', 'simplify', 'key-defender']);
 const VAL: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
@@ -552,7 +662,7 @@ export function boardCauses(fen: string, goodLine: readonly string[], otherLine:
 /** The past tense of a job's first verb ("stops their break" → "stopped their
  *  break"): Review and the decision's past forms say the same job. */
 const PAST: Readonly<Record<string, string>> = {
-  develops: 'developed', covers: 'covered', gives: 'gave', cuts: 'cut', shoulders: 'shouldered', blocks: 'blocked', hits: 'hit', keeps: 'kept', gets: 'got', stops: 'stopped', puts: 'put', doubles: 'doubled',
+  develops: 'developed', pushes: 'pushed', opens: 'opened', covers: 'covered', gives: 'gave', cuts: 'cut', shoulders: 'shouldered', blocks: 'blocked', hits: 'hit', keeps: 'kept', gets: 'got', stops: 'stopped', puts: 'put', doubles: 'doubled',
   brings: 'brought', makes: 'made', piles: 'piled', answers: 'answered', takes: 'took', boxes: 'boxed',
   plants: 'planted', leaves: 'left', offers: 'offered', trades: 'traded', challenges: 'challenged', reroutes: 'rerouted', sets: 'set',
 };
