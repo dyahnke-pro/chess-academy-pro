@@ -74,3 +74,10 @@ describe('round 5: side effects on the 801 moments, gone', () => {
     expect(find('2k5/1p1n4/8/p2p4/6RP/3B1rp1/PPP5/1K5R w - - 1 30', line(r, 0), line(r, 3), 'back-rank')).toBeNull();
   });
 });
+
+describe('round 7: the other move hangs its own piece — that is the story', () => {
+  it('piece-cage: …Rf6 against …Rh5, where Qxh5 takes the rook (David\'s game, ply 33)', () => {
+    const fen = 'r5k1/pppq2p1/2n1b2p/2Pp1r2/5p1N/2P3PP/PP3PBK/R2Q1R2 b - - 2 17';
+    expect(find(fen, ['f5f6', 'g3g4', 'g7g5', 'h4f3', 'h6h5', 'f3g5'], ['f5h5', 'd1h5', 'a8f8', 'a1e1', 'f4g3', 'f2g3'], 'piece-cage')).toBeNull();
+  });
+});

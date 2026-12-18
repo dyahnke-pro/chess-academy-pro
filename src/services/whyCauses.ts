@@ -1216,6 +1216,19 @@ export function forcingContinuation(fen: string, line: readonly string[], ply: n
   return null;
 }
 
+/** Does the line's reply (its second move) take a piece (not a pawn) on `sq`,
+ *  with nothing taking back there (a recapture makes it a trade)? */
+function takesOn(fen: string, line: readonly string[], sq: string): boolean {
+  const u = line[1];
+  if (!line[0] || !u || u.slice(2, 4) !== sq || (line[2] ?? '').slice(2, 4) === sq) return false;
+  try {
+    const c = new Chess(fen);
+    c.move({ from: line[0].slice(0, 2), to: line[0].slice(2, 4), promotion: line[0][4] });
+    const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+    return !!m.captured && m.captured !== 'p';
+  } catch { return false; }
+}
+
 /** EVERY BOARD CAUSE between the good move's line and the other's, highest
  *  stakes first. Empty when the moves are the same or illegal. */
 export function boardCauses(fen: string, goodLine: readonly string[], otherLine: readonly string[], costCp: number | null, context: BoardContext): BoardCause[] {
@@ -1243,9 +1256,15 @@ export function boardCauses(fen: string, goodLine: readonly string[], otherLine:
   // Ka1 Kd7 "left your king less sheltered"). A positional edge then speaks
   // for nothing; a tactic may still be what the tempo gave away.
   const goodNext = c.otherLine[2] === goodLine[0];
+  // THE OTHER MOVE HANGS THE PIECE IT MOVED: it stepped (taking nothing) to a
+  // square their reply takes it on. The lost piece is the story, said by the
+  // material cause; a board cause beside it is a side effect (real game:
+  // …Rf6 "takes the squares their knight on h4 needs" against …Rh5, Qxh5).
+  const hung = !other.move.captured && takesOn(fen, otherLine, other.move.to);
   const out: BoardCause[] = [];
   for (const reader of Object.keys(READERS) as WhyCauseReader[]) {
     if (goodNext && READER_KIND[reader] === 'positional') continue;
+    if (hung && !MATERIAL_STORY_READERS.has(reader)) continue;
     if (forcing && !THREAT_READERS.has(reader)) continue;
     if (tactic && !THREAT_READERS.has(reader) && !(tactic === 'check' && reader === 'king-shelter')) continue;
     let r: ReturnType<Reader> = null;
