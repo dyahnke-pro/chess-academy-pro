@@ -7204,7 +7204,7 @@ export const BOARD_COMPUTERS = {
       const out: CoachFact[] = [];
       const theirs = all.find((cc) => cc.side === enemy);
       if (theirs) {
-        const sqs = theirs.squares.length <= 2 ? listAnd([...theirs.squares]) : `${countWord(theirs.squares.length)} squares`;
+        const sqs = listAnd([...theirs.squares]);
         const text = `Their ${theirs.complex} squares are weak: ${sqs} ${theirs.squares.length === 1 ? 'is a hole' : 'are holes'} no bishop of theirs covers. ${theirs.by === 'knight' ? 'A knight belongs on one' : 'Your bishop can work on them'}.`;
         out.push(fact({ key: `complex:${enemy}:${theirs.complex}`, claims: [`complex:${enemy}:${theirs.complex}`], text, proof: squaresProof(text, theirs.squares) ?? NO_PROOF.description, squares: [...theirs.squares], stakes: null,
           seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));

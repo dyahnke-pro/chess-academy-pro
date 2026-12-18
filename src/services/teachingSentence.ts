@@ -5431,7 +5431,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'escape-squares': {
       const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES] ?? 'piece';
       return rotateStem([
-        `Your ${piece} on ${m.from} was attacked, and not every square is safe: on ${andList(m.bad)} it would be lost. Ask what happens if you play each move — ${m.to} is one of ${countWord(m.safe)} squares where it stays safe.`,
+        `Your ${piece} on ${m.from} was attacked, and not every square is safe: on ${andList(m.bad)} it would be lost. Ask what happens if you play each move — on ${m.to} it stays safe.`,
         `When your ${piece} on ${m.from} has to move, ask what happens on each square: ${andList(m.bad)} would lose it, ${m.to} does not.`,
       ], stemKeyOf(key));
     }
@@ -6038,7 +6038,7 @@ export function renderUncontestedBishop(v: { mine: boolean; bishop: string; colo
   const own = v.mine ? 'Your' : 'Their';
   const other = v.mine ? 'they have' : 'you have';
   return rotateStem([
-    `${own} bishop on ${v.bishop} is uncontested: ${other} no ${v.colour}-squared bishop to trade it off, and it sweeps ${countWord(v.reach)} squares.`,
+    `${own} bishop on ${v.bishop} is uncontested: ${other} no ${v.colour}-squared bishop to trade it off, and it sweeps long, open diagonals.`,
     `${own} bishop on ${v.bishop} has no rival — ${other} no ${v.colour}-squared bishop — and from there it reaches ${countWord(v.reach)} squares.`,
   ], stemKeyOf(`${v.bishop}|${v.reach}`));
 }

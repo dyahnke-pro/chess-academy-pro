@@ -13,7 +13,7 @@ describe('computeSliderRoute — a slider\'s wish square and path', () => {
     // Bf1 sees three squares (d3 blocks it); via e2 it reaches the long f3 diagonal.
     const r = computeSliderRoute('4k3/8/8/8/8/3P4/PPP2PPP/4KB2 w - - 0 1', 'f1');
     expect(r?.route).toEqual(['e2', 'f3']);
-    expect(r?.why).toBe('a long diagonal instead of 3 squares');
+    expect(r?.why).toBe('a long diagonal instead of a few squares');
   });
 
   it('a bishop that already sweeps its diagonal is not passive', () => {

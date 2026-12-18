@@ -37,7 +37,7 @@ describe('pieceWish — which piece, which square, and why', () => {
 
   it('a bishop behind its own pawns says the diagonal it would get (David\'s game chesscom-143330713558, move 31)', () => {
     const w = pieceWish('6r1/pp1b3p/2p1pk2/3pR3/6P1/1P1P3P/1PP5/6K1 w - - 3 31', 'b', null);
-    expect(w?.text).toBe('Your bishop is hemmed in behind its own pawns. It wants g6, where it sweeps a long diagonal instead of 4 squares.');
+    expect(w?.text).toBe('Your bishop is hemmed in behind its own pawns. It wants g6, where it sweeps a long diagonal instead of a few squares.');
   });
 
   it('never the piece the move just put there', () => {

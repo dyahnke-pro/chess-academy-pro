@@ -210,7 +210,7 @@ export function worstPieceRoute(fen: string, sq: Square): { target: Square; rout
   const s = computeSliderRoute(fen, sq);
   if (s && s.route.length) {
     const aim = s.piece === 'b'
-      ? `where it sweeps a long diagonal instead of ${s.scopeNow} square${s.scopeNow === 1 ? '' : 's'}`
+      ? 'where it sweeps a long diagonal instead of a few squares'
       : `on the ${s.target[0]}-file, with no pawn of its own in the way`;
     return { target: s.target, route: s.route, via: s.route.slice(0, -1), aim };
   }

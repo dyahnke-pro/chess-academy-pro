@@ -252,7 +252,7 @@ export function computeSliderRoute(fen: string, fromSquare: Square): SliderRoute
   // Every stop on the way must be safe too, not only the destination.
   if (!found.route.every((sq) => safeFor(c, sq, color, value, fromSquare))) return null;
   const why = type === 'b'
-    ? `a long diagonal instead of ${now} squares`
+    ? 'a long diagonal instead of a few squares'
     : `the ${found.target[0]}-file, with no pawn of yours in the way`;
   return { piece: type, from: fromSquare, target: found.target, route: found.route, why, scopeNow: now };
 }
