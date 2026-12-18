@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { processPraise } from './processPraise';
+import { answeredTheirThreat, processPraise } from './processPraise';
 import { dnaPass } from './dnaRules';
 
 // 1.e4 d5 2.exd5 Qxd5 3.Nc3 — the knight hits the queen.
@@ -29,5 +29,19 @@ describe('process praise', () => {
     expect(p?.text).not.toMatch(/talent|smart|genius|you are/i);
     // The DNA lets every process line through whole.
     expect(dnaPass(p!.text).text).toBe(p!.text);
+  });
+});
+
+// COMB 10: after the student's move THEY are to move, so their threats are
+// read on that board as it stands — never flipped onto the student's own.
+describe('answeredTheirThreat reads their threats after the move', () => {
+  // …Bd7 hits the loose rook on a4.
+  const PRIOR = { fenBefore: '4k3/8/8/5b2/R7/8/8/4K3 b - - 0 1', san: 'Bd7' };
+  const AFTER_BD7 = '4k3/3b4/8/8/R7/8/8/4K3 w - - 1 2';
+  it('Ke2 ignores the threat: not praised as checking it', () => {
+    expect(answeredTheirThreat(PRIOR, AFTER_BD7, 'Ke2')).toBe(false);
+  });
+  it('Ra1 steps out of it: praised', () => {
+    expect(answeredTheirThreat(PRIOR, AFTER_BD7, 'Ra1')).toBe(true);
   });
 });

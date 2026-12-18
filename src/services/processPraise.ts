@@ -53,7 +53,9 @@ export function answeredTheirThreat(prior: PriorMove, fenBefore: string, san: st
     if (!now.some((t) => !had.has(t.to))) return false;
     const after = new Chess(fenBefore);
     if (!after.move(san)) return false;
-    return threatsOn(after.fen()).length === 0;
+    // After the move THEY are to move: read their threats on that board as it
+    // stands (threatsOn would flip it and read the student's own).
+    return threatsFor(after.fen()).length === 0;
   } catch { return false; }
 }
 
