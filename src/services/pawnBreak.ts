@@ -28,11 +28,12 @@ import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { legalLineProof, type Proof } from './proof';
 import { exchangeEnd } from './material';
 import { isChainBase } from './chainBase';
-import { andList, orList } from '../utils/andList';
+import { andList } from '../utils/andList';
 import { openSentence } from '../utils/openSentence';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { occupant } from '../utils/occupant';
 import { withMover } from '../utils/sideToMove';
+import { breakAlso, breakBadRecapture, breakChainByPieces, breakFileOpens, breakSecondLever } from './teachingSentence';
 
 /** A pawn move that STARTS a fight with an enemy pawn: it takes one that has
  *  stood its ground, attacks one, or lands where one attacks it. Taking what
@@ -326,7 +327,7 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
     const owner = whose === 'your' ? 'their' : 'your';
     const dot = them === 'b' ? '…' : '';
     const pawnWord = `${pick.m.from[0]}-pawn`;
-    const why = bad ? ` ${dot}${bad.m.san} would leave ${owner} pawn on ${bad.loose[0]} with no pawn guarding it.` : '';
+    const why = bad ? breakBadRecapture(dot, bad.m.san, owner, bad.loose[0]) : '';
     return ` ${rotateStem([`If ${me === 'b' ? '…' : ''}${x.san}, ${back} with the ${pawnWord}.${why}`, `Should ${takes === 'they take' ? 'you' : 'they'} take on ${struck}, ${owner === 'your' ? 'you' : 'they'} take back with the ${pawnWord}.${why}`], stemKeyOf(`${fenBefore}|answer`))}`;
   })();
   // THE SECOND LEVER ALREADY IN PLACE (6si_sctYAS0 #27, b3 then a4 against
@@ -346,7 +347,7 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
         if (!h || h.type !== 'p' || h.color !== them) continue;
         const lever = before.attackers(held, me).find((a) => a !== mv.from && before.get(a)?.type === 'p');
         if (!lever) continue;
-        return ` ${openSentence(theirs)} pawn on ${struck} had only pieces to guard it, ${andList(guards.map((x) => `the ${NAME[x.p.type]} on ${x.g}`))}, and pieces hold a pawn chain badly: whichever takes back, ${whose} pawn on ${lever} still takes ${theirs} pawn on ${held}, the head of the chain.`;
+        return breakChainByPieces({ theirs, struck, guards: andList(guards.map((x) => `the ${NAME[x.p.type]} on ${x.g}`)), whose, lever, held });
       }
       return '';
     }
@@ -356,17 +357,17 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
       const lever = before.attackers(held, me).find((a) => a !== mv.from && before.get(a)?.type === 'p');
       if (!lever) continue;
       const dot = me === 'b' ? '…' : '';
-      return ` ${openSentence(whose)} pawn on ${lever} already hits ${theirs} pawn on ${held}, which the pawn on ${struck} holds: with ${dot}${mv.san} both pawns of the chain are hit, and two pawn levers like these take a chain apart.`;
+      return breakSecondLever({ whose, lever, theirs, held, struck, dot, san: mv.san });
     }
     return '';
   })();
   const wing = struck < 'e' ? 'queenside' : 'kingside';
-  const either = eachWay.length ? ` If ${whose === 'your' ? 'they take' : 'you take'}, a file opens on the ${wing} for ${whose} rooks whichever way ${whose === 'your' ? 'you take' : 'they take'} back: ${orList(eachWay)}. The pieces join the attack, not just the pawns.` : '';
+  const either = eachWay.length ? breakFileOpens(whose, wing, eachWay) : '';
   const text = `${line.length === 2
-    ? `${strike}${what ? ` If ${whose === 'your' ? 'they take' : 'you take'}, it ${what}.` : either}`
+    ? `${strike}${what ? breakAlso(true, whose, what) : either}`
     : mv.captured === 'p'
       ? `${lead} is a pawn break${took}${what ? `, and it ${what}` : ''}.`
-      : `${strike}${what ? ` It also ${what}.` : ''}`}${second}${cover}${answer}`;
+      : `${strike}${what ? breakAlso(false, whose, what) : ''}`}${second}${cover}${answer}`;
   return {
     text: openSentence(text),
     squares: [...new Set([mv.from, mv.to, struck, ...opens.flatMap((o) => o.squares)])],

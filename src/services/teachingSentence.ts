@@ -8359,3 +8359,26 @@ export function whyPlayableLead(course: boolean, mover: string): string {
 export function whyBookJob(theBook: string, job: string, namesMoves: boolean): string {
   return namesMoves ? `${theBook}: it ${job}.` : `${theBook} ${job}.`;
 }
+
+// ── PAWN BREAKS (pawnBreak.ts reads the break; these are its sentences, each
+// opening with a space: they follow the strike in one turn). ──
+/** The recapture that would leave a pawn loose. */
+export function breakBadRecapture(dot: string, san: string, owner: string, loose: string): string {
+  return ` ${dot}${san} would leave ${owner} pawn on ${loose} with no pawn guarding it.`;
+}
+/** The base held by pieces only, and the lever on the head still there. */
+export function breakChainByPieces(v: { theirs: string; struck: string; guards: string; whose: string; lever: string; held: string }): string {
+  return ` ${openSentence(v.theirs)} pawn on ${v.struck} had only pieces to guard it, ${v.guards}, and pieces hold a pawn chain badly: whichever takes back, ${v.whose} pawn on ${v.lever} still takes ${v.theirs} pawn on ${v.held}, the head of the chain.`;
+}
+/** The second lever already in place: both ends of the chain hit. */
+export function breakSecondLever(v: { whose: string; lever: string; theirs: string; held: string; struck: string; dot: string; san: string }): string {
+  return ` ${openSentence(v.whose)} pawn on ${v.lever} already hits ${v.theirs} pawn on ${v.held}, which the pawn on ${v.struck} holds: with ${v.dot}${v.san} both pawns of the chain are hit, and two pawn levers like these take a chain apart.`;
+}
+/** A file opens for the rooks whichever way they take back. */
+export function breakFileOpens(whose: string, wing: string, eachWay: readonly string[]): string {
+  return ` If ${whose === 'your' ? 'they take' : 'you take'}, a file opens on the ${wing} for ${whose} rooks whichever way ${whose === 'your' ? 'you take' : 'they take'} back: ${orList([...eachWay])}. The pieces join the attack, not just the pawns.`;
+}
+/** What the break also does: after the capture (`ifTaken`), or besides. */
+export function breakAlso(ifTaken: boolean, whose: string, what: string): string {
+  return ifTaken ? ` If ${whose === 'your' ? 'they take' : 'you take'}, it ${what}.` : ` It also ${what}.`;
+}
