@@ -9,7 +9,7 @@ import { fadeWhenGreen } from './learnTurnDoor';
 import type { LayerStandings } from './teachingLayers';
 
 const PRINCIPLE_GREEN: LayerStandings = { safety: 'grey', principle: 'green', plan: 'grey' };
-const TEMPO = "That's their knight's third move already, and you have three minor pieces out to their two — every extra move with one piece is a move you get for free.";
+const TEMPO = "That's their knight's third move already, and you have three minor pieces out to their two — every extra move with one piece is a move you gain.";
 
 describe('the one shortener', () => {
   it('a fact with no skill shortens by its kind\'s layer', () => {

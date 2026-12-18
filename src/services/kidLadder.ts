@@ -18,7 +18,7 @@ export type KidHabit = 'safe' | 'free' | 'king';
 /** The fixed habit words — repetition builds the habit; never rotated. */
 export const KID_HABIT_LINE: Record<KidHabit, string> = {
   safe: 'Is my piece safe?',
-  free: 'Can I take something for free?',
+  free: 'Can I take something and lose nothing back?',
   king: 'Does the king have a way out?',
 };
 /** The process praise for holding each habit: what the child did. */
