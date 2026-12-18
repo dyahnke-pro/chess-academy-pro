@@ -12,12 +12,12 @@ const reads = { before: [line(['g1f3', 'g7g6', 'e1g1'])], after: [line(['g7g6', 
 
 describe('moveIntent — a castle the move prepares, in Learn', () => {
   it('held: says what the move cleared, never "castle next"', () => {
-    const texts = [0, 1, 2, 3].map(() => intentWithFallback(BEFORE_NF3, 'Nf3', reads, 'student', false, false)?.text ?? '');
+    const texts = [0, 1, 2, 3].map(() => intentWithFallback(BEFORE_NF3, 'Nf3', reads, 'student', false, false, null)?.text ?? '');
     for (const t of texts) expect(t).not.toMatch(/castle next/);
     expect(texts.some((t) => /clears/.test(t))).toBe(true);
   });
   it('named (review, chat): may still say it', () => {
-    const t = intentWithFallback(BEFORE_NF3, 'Nf3', reads, 'student', false, true)?.text ?? '';
+    const t = intentWithFallback(BEFORE_NF3, 'Nf3', reads, 'student', false, true, null)?.text ?? '';
     expect(t).toMatch(/castle/);
   });
 });

@@ -245,6 +245,10 @@ export interface IntentOptions {
    *  audit the same night: "Your f7 stops king to e8"). Set only through
    *  `intentWithFallback` and `decisiveReason`, where it is required. */
   holdPlayed?: boolean;
+  /** Review: the moves (uci) this side played next in the game. A prepared
+   *  move outside them is not said (the board never showed that plan). Set
+   *  only through `intentWithFallback`, where it is required. */
+  wentOn?: readonly string[];
 }
 export const DEFAULT_INTENT: IntentOptions = { prepare: 'unlock', prevent: 'any+deny' };
 
@@ -273,7 +277,7 @@ const STOPPED_PLIES = 6;
  *  (three moves a side). Past it the board has changed under the claim (pass-3
  *  Petrov, Steinitz 5.Nxe5: "Their Nxe5 prepares f4" — f4 came on the line's
  *  thirteenth ply, after the knight had been traded off). */
-const PREPARED_PLIES = STOPPED_PLIES;
+export const PREPARED_PLIES = STOPPED_PLIES;
 /** A reply counts as gone when it now scores this much worse than their best. */
 const GONE_CP = 60;
 
@@ -587,6 +591,10 @@ export function moveIntent(
       if (m.captured && materialDeficit(fenBefore, mover) >= (MATERIAL_VALUE[m.captured] ?? 0)) prepares = null;
     } catch { /* keep */ }
   }
+  // A PLAN THE GAME NEVER PLAYED IS NOT THE MOVE'S PURPOSE (hand walk
+  // 2026-12-17, R10): walking a finished game, the prepared move is said only
+  // when this side went on to play it.
+  if (prepares && opts.wentOn && !opts.wentOn.includes(prepares.uci)) prepares = null;
   // A PREPARED PAWN MOVE WITH NO POINT IS THIS MOVE'S DOING ONLY WHEN THE
   // MOVE GUARDS ITS SQUARE OR CLEARED ITS ROAD ("c3 prepares d4"): Danya
   // Review tapes said "You played c3 first, so that h5 comes next" (2 games).

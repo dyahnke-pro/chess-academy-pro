@@ -142,6 +142,14 @@ export interface MoveThoughtInput {
    *  Review's Theory button, chat, a lesson (David 2026-11-06: "Keep the
    *  theory part for review only. It belongs in the button"). */
   theory: boolean;
+  /** REQUIRED: may this surface say the BOOK'S STATISTICS — the main move or
+   *  a sideline by its share, the usual reply, the main line on, how it scores,
+   *  how heavy the theory runs, its trend (`WriterSettings.storyTheory`)? The
+   *  Review walk answers false: those stay behind its Theory button (hand walk
+   *  2026-12-17, R3: "Masters usually answer with c5. Theory continues c5,
+   *  knight to f3, d6." read on the walk). The book move's job, the roads at a
+   *  fork and the slips are theory, not statistics, and stay with `theory`. */
+  bookStatistics: boolean;
   /** 🔴 REQUIRED: does this surface get the SPEED-RUN DEPTH from here
    *  (`thinkAloud.depthClauses` — their habit and yours, keep the tension,
    *  provoke, the trigger, the flaw to stop, the hole a move opened)?
@@ -425,7 +433,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // OPENING THEORY, CALCULATED (David 2026-11-12: "I want the gap filled"):
   // the masters' games at this board. Their move's expected reply is the
   // student's next move: a surface that may not name it holds it.
-  push(readBoardAll('openingTheory', { words, history: i.history, student: mine ? sideOf(i.fenBefore) : (sideOf(i.fenBefore) === 'w' ? 'b' : 'w') }), 'openingTheory');
+  push(readBoardAll('openingTheory', { words, history: i.history, student: mine ? sideOf(i.fenBefore) : (sideOf(i.fenBefore) === 'w' ? 'b' : 'w'), statistics: i.bookStatistics }), 'openingTheory');
   // THE SIDELINE'S PRACTICAL FRAME (Builder 5, Danya gold 475QvJRimkI#83):
   // once a game, where the book thins with the side that chose it to move.
   // Its fact is not a move-idea fact (no move words), so it carries its idea
@@ -841,8 +849,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     if (i.moveReads) {
       const afterReads: readonly WeighRead[] | null = i.reads && i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null, ...(l.ownBoard ? { ownBoard: true } : {}) })) : null;
       for (const f of [
-        ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(weighReads, i.fenBefore, i.san, i.reads?.after[0] ?? null), played: i.san, priorMove: i.theirLast }),
-        ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san } }),
+        ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(weighReads, i.fenBefore, i.san, i.reads?.after[0] ?? null), played: i.san, priorMove: i.theirLast, next: null }),
+        ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san }, next: i.line?.[0] ?? null }),
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
       }
@@ -895,8 +903,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // idea is said on its board).
       if (i.register === 'review') {
         for (const f of [
-          ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(weighReads, i.fenBefore, i.san, i.reads?.after[0] ?? null), played: i.san, priorMove: i.theirLast }),
-          ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san } }),
+          ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(weighReads, i.fenBefore, i.san, i.reads?.after[0] ?? null), played: i.san, priorMove: i.theirLast, next: null }),
+          ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san }, next: i.line?.[0] ?? null }),
         ]) {
           facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
         }

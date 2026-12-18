@@ -58,7 +58,7 @@ describe('Bb5 against the Nimzowitsch knight on c6', () => {
     expect(s.join(' ')).not.toContain('does not hang');
   });
   it('the pin is no threat: b7 guards c6 and …Bd7 blocks it', () => {
-    const t = readBoardAll('whyNotMove', { fen: PLY8, student: 'w', rating: 1500, reads: readsOf(PLY8, `root:${PLY8}`), played: null, priorMove: null }).map((f) => f.text);
+    const t = readBoardAll('whyNotMove', { fen: PLY8, student: 'w', rating: 1500, reads: readsOf(PLY8, `root:${PLY8}`), played: null, priorMove: null, next: null }).map((f) => f.text);
     expect(t.join(' ')).toContain('Bb5 pins their knight on c6 to their king, but that is no threat: the pawn on b7 guards it, and …Bd7 can step in to block the pin');
   });
 });

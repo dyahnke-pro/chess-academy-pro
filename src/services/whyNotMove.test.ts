@@ -14,7 +14,7 @@ const reads = (fen: string): WeighRead[] => { const r = R[fen]; if (!r) throw ne
 const side = (fen: string): 'w' | 'b' => (fen.split(' ')[1] === 'b' ? 'b' : 'w');
 const of = (fen: string, played: string | null = null): WhyNot[] => whyNotMove({ fen, student: side(fen), rating: 1500, reads: reads(fen), played, priorMove: null });
 const find = (all: WhyNot[], san: string, kind: string): WhyNot | undefined => all.find((w) => w.san === san && w.reason.kind === kind);
-const texts = (fen: string, student: 'w' | 'b', played: string | null = null): string[] => readBoardAll('whyNotMove', { fen, student, rating: 1500, reads: reads(fen), played, priorMove: null }).map((f) => f.text);
+const texts = (fen: string, student: 'w' | 'b', played: string | null = null): string[] => readBoardAll('whyNotMove', { fen, student, rating: 1500, reads: reads(fen), played, priorMove: null, next: null }).map((f) => f.text);
 
 describe('the reply that kicks the piece the try moved', () => {
   // The Italian, …Bb4 attacked by a3: the bishop's retreat to c5 runs into Nde4.
@@ -179,7 +179,7 @@ describe('the check that costs castling (reviewer, 2026-12-06)', () => {
       { evaluation: 41, mate: null, moves: ['g8f6', 'd2d4', 'e5d4', 'c3d4', 'c5b4', 'b1c3', 'b4c3', 'b2c3', 'f6e4'], earlier: null },
       { evaluation: 124, mate: null, moves: ['c6a5', 'c4f7', 'e8f7', 'b2b4', 'c5e7', 'b4a5', 'f7e8', 'd2d4', 'd7d6'], earlier: null },
     ];
-    const t = readBoardAll('whyNotMove', { fen: FEN, student: 'b', rating: 1500, reads: rs, played: null, priorMove: null }).map((f) => f.text);
+    const t = readBoardAll('whyNotMove', { fen: FEN, student: 'b', rating: 1500, reads: rs, played: null, priorMove: null, next: null }).map((f) => f.text);
     const line = t.find((x) => x.startsWith('…Na5 runs into Bxf7+'));
     expect(line).toContain('your king has to move, so it can no longer castle');
     expect(line).not.toMatch(/walk to/);
@@ -210,7 +210,7 @@ describe('one check, many tries (reviewer, 2026-12-06)', () => {
   const FEN = 'r2qkbnr/pp1n1ppp/2p5/4p3/2BPP1b1/5N2/PPP3PP/RNBQ1RK1 b kq - 5 7';
   const RR = JSON.parse(readFileSync('src/test/fixtures/whynot-review-reads.json', 'utf8')) as Record<string, WeighRead[]>;
   it('says the check once, naming the tries it answers', () => {
-    const t = readBoardAll('whyNotMove', { fen: FEN, student: 'b', rating: 1500, reads: RR[FEN], played: null, priorMove: null }).map((f) => f.text);
+    const t = readBoardAll('whyNotMove', { fen: FEN, student: 'b', rating: 1500, reads: RR[FEN], played: null, priorMove: null, next: null }).map((f) => f.text);
     const checks = t.filter((x) => /into Bxf7\+, and your king has to move/.test(x));
     expect(checks).toHaveLength(1);
     expect(checks[0]).toMatch(/all run into Bxf7\+/);

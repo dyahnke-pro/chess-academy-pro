@@ -92,6 +92,7 @@ import { planOf } from './planOf';
 import { masterMovesCachedSync, mastersMovesSync } from './masterPlayLookup';
 import { famousTrapRead } from './famousTraps';
 import { compensation } from './compensation';
+import { advantageWasMissed } from './reviewWithholding';
 import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts, soundMasterRoads, soundRoadsText } from './openingTheory';
 import { pushesStopped, moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
@@ -418,6 +419,9 @@ function stockStem(led: string): string {
   return (led.split(/[:,—]/)[0] ?? led).replace(/\b[a-h][1-8]\b/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 }
 
+/** The opening-theory kinds that are the book's STATISTICS (held where a
+ *  surface keeps them behind its Theory button). */
+const BOOK_STATISTIC_KINDS: ReadonlySet<string> = new Set(['book-standing', 'book-reply', 'book-score']);
 const BOOK_HABITS: ReadonlySet<string> = new Set(['book-standing', 'book-compare', 'club-practice']);
 import { renderHabitMoment } from './teachingSentence';
 import { renderEngineJudgement, renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderSquareSatOn, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOutpostWatch, renderCastleShorn, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderKingGuard, renderQuietWing, renderOpeningRoads, renderFileTarget, renderStandingColour } from './teachingSentence';
@@ -711,7 +715,13 @@ export interface BoardContexts {
     plain: boolean };
   /** Opening theory, calculated, on the last two moves of `history` (the
    *  student's move and the reply): main move, other tries, reply, score. */
-  openingTheory: { history: readonly string[]; student: Color } | { words: MoveWords; history: readonly string[]; student: Color };
+  openingTheory: { history: readonly string[]; student: Color } | { words: MoveWords; history: readonly string[]; student: Color;
+    /** REQUIRED — may the BOOK'S STATISTICS be said (the standing by share,
+     *  the usual reply and the main line on, the score, the trend, the heavy
+     *  theory)? The Review walk answers false: they stay behind its Theory
+     *  button (hand walk 2026-12-17, R3). The key decision and the roads
+     *  (`book-alternatives`) are theory, not statistics, and are always read. */
+    statistics: boolean };
   /** What each of the last two moves of `history` stops, the order it kept,
    *  the line it cut (gaps B1-B3). `follow`: the line after, when known. */
   moveGains: { history: readonly string[]; student: Color } | { words: MoveWords };
@@ -904,7 +914,14 @@ export interface BoardContexts {
    *  answer to a try that hits a piece. `played`: the move made on `fen`, read
    *  only for the threat it lines up that turns out guarded; null on a board
    *  read before anyone moves. */
-  whyNotMove: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null; priorMove: { fenBefore: string; san: string } | null };
+  whyNotMove: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null; priorMove: { fenBefore: string; san: string } | null;
+    /** REQUIRED — the move the GAME went on with at this board, when the board
+     *  is read before it (`played` null) and the surface knows it (Review);
+     *  null otherwise. A student's move that missed the engine's best keeps
+     *  that best unnamed (the one withholding rule, `advantageWasMissed`):
+     *  Review asks it on the board first (hand walk 2026-12-17, R1: "The
+     *  engine prefers e-pawn takes d5" a breath before "Find it."). */
+    next: string | null };
   /** WHAT A TRY LEADS TO (`tryLines`, the Danya gold about = "try"): each
    *  move a player weighs here, walked along the engine's own line, with what
    *  the try does and what its line leads to — relation `try`, "if …". */
@@ -2924,13 +2941,14 @@ export const BOARD_COMPUTERS = {
     read: (ctx, fact) => ('words' in ctx ? safe(() => {
       const w = ctx.words;
       const mine = w.moverIsStudent !== false;
-      const out = openingTheoryFacts(w.fenBefore, w.san, mine).flatMap((t) => {
+      const out = openingTheoryFacts(w.fenBefore, w.san, mine).filter((t) => ctx.statistics || !BOOK_STATISTIC_KINDS.has(t.kind)).flatMap((t) => {
         const f = moveIdeaFact(fact, w, { kind: t.kind, idea: 'theory', weight: 40, text: t.kind === 'book-standing' ? moveLead(w, t.clause) : t.sentence, alsoText: t.sentence, squares: t.squares, extraClaims: [`theory:${t.kind}:${t.names.join(',')}`] });
         return f ? [t.kind === 'book-reply' && (!mine || t.names.length > 1) ? { ...f, namesStudentMove: true } : f] : [];
       });
       // THE LINE'S TREND: a move of this line (this one included) whose share
       // of master games grew or shrank between the eras — said once a game
       // (its claim is the move and its ply).
+      if (!ctx.statistics) return out;
       const trend = lineTrendFact([...ctx.history, w.san], ctx.student);
       if (trend) {
         const f = moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 38, text: trend.text, squares: trend.squares, tag: `trend-${trend.ply}`, extraClaims: [`theory:trend:${trend.ply}:${trend.names.join(',')}`] });
@@ -4581,7 +4599,7 @@ export const BOARD_COMPUTERS = {
     // threat: the bishop on h5 guards f7", "if …h6, the bishop drops to h4".
     // Each reason is read with chess.js on the boards of the engine's own line,
     // and the engine's verdict on the try is said beside it.
-    read: ({ fen, student, rating, reads, played, priorMove }, fact) => safe(() => {
+    read: ({ fen, student, rating, reads, played, priorMove, next }, fact) => safe(() => {
       const all = whyNotMove({ fen, student, rating, reads, played, priorMove });
       if (all.length === 0) return null;
       return all.map((w) => {
@@ -4589,7 +4607,10 @@ export const BOARD_COMPUTERS = {
         // The engine's verdict beside the move PLAYED is evalWords' grade of
         // that move (one claim, one computer): named only against another move.
         const playedSan = played ? ((): string | null => { try { return new Chess(fen).move(played).san; } catch { return null; } })() : null;
-        const best = w.best && w.best !== playedSan ? `${fen.split(' ')[1] === 'b' ? '…' : ''}${w.best}` : null;
+        // NEVER HAND OVER THE STUDENT'S NEXT FIND: read before the student's
+        // own move, the engine's best is withheld when the game's move missed it.
+        const withheld = mine && advantageWasMissed(next, w.best);
+        const best = w.best && w.best !== playedSan && !withheld ? `${fen.split(' ')[1] === 'b' ? '…' : ''}${w.best}` : null;
         const text = renderWhyNot({ name: whyNotName(w), alsoNames: w.alsoTries, mine, played: w.played, reason: w.reason, best: w.best, bestName: best, costCp: w.costCp, engineBest: w.engineBest, stem: stemKeyOf(`${fen}|whynot|${w.uci}`) });
         const made = fact({ key: w.key, claims: w.claims, text, proof: squaresProof(text, w.squares) ?? NO_PROOF.description, squares: w.squares,
           stakes: costStakes(w.costCp ?? 0), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && !w.played, thread: LOCAL_THREAD, fen });

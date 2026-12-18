@@ -238,8 +238,8 @@ export function plainThreatsSeenFor(w: WriterSettings, recordGreen: boolean): bo
 }
 
 /** The settings a move's thought takes from its surface. */
-export function thoughtSettings(w: WriterSettings): { namesPlayedMove: boolean; theory: boolean; story: boolean; namesOpening: boolean; moveReads: boolean; poolDepth: boolean; register: 'review' | 'live' } {
-  return { namesPlayedMove: w.namesPlayedMove, theory: w.theory, story: w.story, namesOpening: w.namesOpening, moveReads: w.moveReads, poolDepth: w.poolDepth, register: w.register };
+export function thoughtSettings(w: WriterSettings): { namesPlayedMove: boolean; theory: boolean; bookStatistics: boolean; story: boolean; namesOpening: boolean; moveReads: boolean; poolDepth: boolean; register: 'review' | 'live' } {
+  return { namesPlayedMove: w.namesPlayedMove, theory: w.theory, bookStatistics: w.storyTheory, story: w.story, namesOpening: w.namesOpening, moveReads: w.moveReads, poolDepth: w.poolDepth, register: w.register };
 }
 
 // ─── THE DECIDER'S HALF ──────────────────────────────────────────────────────

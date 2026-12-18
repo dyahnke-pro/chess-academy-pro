@@ -86,7 +86,7 @@ export async function temptingReads(fen: string, rating: number, bestLine: { eva
  *  failure — a surface that asked gets the rest of its answer. */
 export async function movePurpose(fenBefore: string, san: string, seat: 'student' | 'opponent'): Promise<MoveIntent | null> {
   const reads = await readIntentReads(fenBefore, san);
-  return reads ? intentWithFallback(fenBefore, san, reads, seat, false, true) : null;
+  return reads ? intentWithFallback(fenBefore, san, reads, seat, false, true, null) : null;
 }
 
 /** THE reason for `san` (`decisiveReason`), reading every position it needs. */
@@ -247,7 +247,7 @@ export async function thinkingStepTeaching(step: ThinkingStep, pos: LessonPositi
     asked = { namesPlayedMove: true,
       fenBefore, san, moverIsStudent: mover === 'student', prev: NO_PREV_CAPTURE, line,
       theirLast: mover === 'student' && pos.beforeFen && pos.prevSan ? { fenBefore: pos.beforeFen, san: pos.prevSan } : null,
-      history: [], story: false, namesOpening: false, reads, costCp: null, theory: false, plainThreatsSeen: false, register: 'live', poolDepth: false,
+      history: [], story: false, namesOpening: false, reads, costCp: null, theory: false, bookStatistics: false, plainThreatsSeen: false, register: 'live', poolDepth: false,
     };
   }
   const board = {

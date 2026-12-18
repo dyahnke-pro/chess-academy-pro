@@ -45,8 +45,8 @@ describe('Learn says "your move", never the move you just played', () => {
       after: [L(200, ['h7h5', 'f3g5'])],
       passAfter: [L(260, ['f3g5', 'h7h6'])],
     };
-    expect(intentWithFallback(fen, 'Re1', reads, 'student', false, false)?.text).toBe('Your move stops …Re8: the rook would just be taken on e8.');
-    expect(intentWithFallback(fen, 'Re1', reads, 'student', false, true)?.text).toBe('Your Re1 stops …Re8: the rook would just be taken on e8.');
+    expect(intentWithFallback(fen, 'Re1', reads, 'student', false, false, null)?.text).toBe('Your move stops …Re8: the rook would just be taken on e8.');
+    expect(intentWithFallback(fen, 'Re1', reads, 'student', false, true, null)?.text).toBe('Your Re1 stops …Re8: the rook would just be taken on e8.');
     expect(moveIntent(fen, 'Re1', reads, 'student')?.text, 'the default names it (Review, lessons)').toBe('Your Re1 stops …Re8: the rook would just be taken on e8.');
   });
   it('their moves are always named: the flag is about your moves', () => {

@@ -26,7 +26,7 @@ const weigh = (fen: string): readonly WeighRead[] | null => {
 function texts(fen: string, san: string, student: 'w' | 'b'): string[] {
   const c = new Chess(fen); c.move(san);
   const after = linesOf(reads.get(key(c.fen())) ?? []);
-  return readBoardAll('whyNotMove', { fen, student, rating: 400, reads: withPlayedRead(weigh(fen), fen, san, after[0] ?? null), played: san, priorMove: null }).map((f) => f.text);
+  return readBoardAll('whyNotMove', { fen, student, rating: 400, reads: withPlayedRead(weigh(fen), fen, san, after[0] ?? null), played: san, priorMove: null, next: null }).map((f) => f.text);
 }
 
 describe.runIf(reads.size > 0)('whyNotMove: the move played, when it is an error', () => {
@@ -56,7 +56,7 @@ describe.runIf(reads.size > 0)('whyNotMove: the move played, when it is an error
       { evaluation: 50, mate: null, moves: ['g1f3', 'g8f6', 'f1d3'] },
       { evaluation: -20, mate: null, moves: ['f1b5', 'b8c6', 'g1f3'] },
     ];
-    const t = readBoardAll('whyNotMove', { fen, student: 'w', rating: 400, reads, played: null, priorMove: null }).map((f) => f.text);
+    const t = readBoardAll('whyNotMove', { fen, student: 'w', rating: 400, reads, played: null, priorMove: null, next: null }).map((f) => f.text);
     expect(t.some((x) => /Bb5\+ is easily met: …Nc6 blocks the check and develops the knight|After Bb5\+, …Nc6 blocks it, and the knight comes out/.test(x))).toBe(true);
   });
 });

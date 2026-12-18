@@ -87,8 +87,8 @@ describe('each producer, on the g3 board, names no move it declares it does not'
       passAfter: [line(1, 30, ['e1g1'])],
       reply: 'c7c5',
     };
-    const learn = intentWithFallback(fen, 'Nf3', reads, 'student', false, false);
-    const review = intentWithFallback(fen, 'Nf3', reads, 'student', false, true);
+    const learn = intentWithFallback(fen, 'Nf3', reads, 'student', false, false, null);
+    const review = intentWithFallback(fen, 'Nf3', reads, 'student', false, true, null);
     expect(review?.text ?? '').toMatch(/castle/);
     expect(learn?.text ?? '').not.toBe('');
     expect(namedMoves(learn!.text, g3At(20), 'w')).toEqual([]);
@@ -230,7 +230,7 @@ describe('every student move of the six games: the engine-backed producers name 
         const intentReads = { before: pre.topLines, after: mid.topLines, passBefore: readOf(nullMoveFen(before))?.topLines ?? [], passAfter: readOf(nullMoveFen(afterMove))?.topLines ?? [], reply: `${reply.from}${reply.to}${reply.promotion ?? ''}` };
         if (intentReads.passBefore.length) {
           const playedUci = ((): string => { const m = new Chess(before).move(san); return `${m.from}${m.to}${m.promotion ?? ''}`; })();
-          const intent = intentWithFallback(before, san, intentReads, 'student', false, false);
+          const intent = intentWithFallback(before, san, intentReads, 'student', false, false, null);
           if (intent) {
             const arrows = intent.prepares && !intent.prepares.san.startsWith('O-O') ? [{ from: intent.prepares.uci.slice(0, 2), to: intent.prepares.uci.slice(2, 4), role: 'play' as const, source: 'gate' }] : [];
             check('moveIntent', i + 1, san, intent.text, namesFromArrows(arrows, g.side, next), next);

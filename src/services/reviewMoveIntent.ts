@@ -10,7 +10,7 @@ import { Chess } from 'chess.js';
 import type { AnalysisLine } from '../types';
 import { lookupPositionEvals, type CachedEval } from './positionEvalCache';
 import { intentWithFallback, nullMoveFen } from './movePurpose';
-import { preventsNamedIdea, STOPPED_THEIR_IDEA, type MoveIntent } from './moveIntent';
+import { preventsNamedIdea, STOPPED_THEIR_IDEA, PREPARED_PLIES, type MoveIntent } from './moveIntent';
 import { storedMate } from './engineConstants';
 
 interface IntentMoveInput {
@@ -78,6 +78,13 @@ export function intentsFromReads(
   // quiet moves prepared, so the student's next move that takes it away is
   // credited as the prevention it is — the same rule Learn speaks.
   let theirPrep: { uci: string; fen: string } | null = null;
+  // Each move's uci, so a prepared move is checked against the game (R10).
+  const ucis: string[] = [];
+  { const c = new Chess(); for (const m of moves) { try { const mv = c.move(m.san); ucis.push(`${mv.from}${mv.to}${mv.promotion ?? ''}`); } catch { break; } } }
+  /** The moves the side that played ply index `i` went on to play — null when
+   *  the game ended before the engine's own look-ahead did (it cannot tell). */
+  const wentOn = (i: number): string[] | null => (ucis.length - 1 - i >= PREPARED_PLIES
+    ? ucis.filter((_, k) => k > i && (k - i) % 2 === 0) : null);
   moves.forEach((m, i) => {
     const fenBefore = i > 0 ? moves[i - 1].fenAfter : start;
     if (fenBefore.split(' ')[1] !== studentWB) {
@@ -86,7 +93,8 @@ export function intentsFromReads(
       const b = lineOf(reads.get(i)); const a = lineOf(reads.get(i + 1));
       if (!b.length || !a.length) return;
       const pb = nullMoveFen(fenBefore);
-      const theirs = intentWithFallback(fenBefore, m.san, { before: b, after: a, passBefore: pb ? lineOf(passReads.get(pb)) : [], passAfter: [] }, 'opponent', false, true);
+      const theirs = intentWithFallback(fenBefore, m.san, { before: b, after: a, passBefore: pb ? lineOf(passReads.get(pb)) : [], passAfter: [] }, 'opponent', false, true, null);
+      // (null: their prepared move is the idea the student's next move may STOP — one never played.)
       if (theirs?.prepares) theirPrep = { uci: theirs.prepares.uci, fen: m.fenAfter };
       return;
     }
@@ -98,7 +106,7 @@ export function intentsFromReads(
     // The pass reads (`reviewPassFens`) say what the move stops and what it
     // threatens next; without them only the engine's own line speaks.
     const passOf = (fen: string): AnalysisLine[] => { const p = nullMoveFen(fen); return p ? lineOf(passReads.get(p)) : []; };
-    const intent = intentWithFallback(fenBefore, m.san, { before, after, passBefore: passOf(fenBefore), passAfter: passOf(m.fenAfter) }, 'student', false, true);
+    const intent = intentWithFallback(fenBefore, m.san, { before, after, passBefore: passOf(fenBefore), passAfter: passOf(m.fenAfter) }, 'student', false, true, wentOn(i));
     if (!intent) return;
     const stopped = !!intent.prevents && preventsNamedIdea(theirPrep, fenBefore, intent.prevents.uci);
     out.set(m.ply, reviewIntentOf(intent, stopped));

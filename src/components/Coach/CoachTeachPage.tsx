@@ -13414,7 +13414,7 @@ export function CoachTeachPage({ mode }: {
                         // follow-up in the engine's own line, and only a CONCRETE
                         // stopped threat (mate, check, material).
                         const intent = intentReads
-                          ? intentWithFallback(fenBefore, move.san, intentReads, 'student', studentMoveInBook, false)
+                          ? intentWithFallback(fenBefore, move.san, intentReads, 'student', studentMoveInBook, false, null)
                           : null;
                         // THE REASON (David 2026-10-17): when they played the
                         // engine's move, the reason that accounts for its gap over
@@ -13628,7 +13628,7 @@ export function CoachTeachPage({ mode }: {
                     const passRead = passTheirs ? await stockfishEngine.analyzeWithBudget(passTheirs, COACH_TURN_DEPTH, 900, { signal: turnSignal }).catch(() => null) : null;
                     const afterRead = await stockfishEngine.analyzeWithBudget(fenAfterReply, COACH_TURN_DEPTH, 900, { signal: turnSignal }).catch(() => null);
                     const theirIntent = passRead?.topLines?.length && afterRead?.topLines?.length
-                      ? intentWithFallback(move.fen, theirSan, { before: mid.topLines, after: afterRead.topLines, passBefore: passRead.topLines, passAfter: [] }, 'opponent', false, true)
+                      ? intentWithFallback(move.fen, theirSan, { before: mid.topLines, after: afterRead.topLines, passBefore: passRead.topLines, passAfter: [] }, 'opponent', false, true, null)
                       : null;
                     if (theirIntent?.prepares) {
                       const theirRule = intentRule(theirIntent, fenAfterReply, playerColor, keysUnder(learnMemRef.current.story.heard(fenAfterReply).claims, STORY_KEY.principle('')));

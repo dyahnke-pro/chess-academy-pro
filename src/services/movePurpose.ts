@@ -34,11 +34,19 @@ export function intentWithFallback(
    *  its piece, never by the move — LEARN NAMES NO MOVE UNASKED); review, chat
    *  and the Why button name both. */
   namesStudentMoves: boolean,
+  /** REQUIRED: the moves (uci) this side went on to play in the GAME after
+   *  this one, when the surface walks a finished game (Review); null where the
+   *  future is not the game's (Learn, a lesson, the free board, chat). A
+   *  prepared move the game never played is no plan the board shows (hand
+   *  walk 2026-12-17, R10: "You played e4 first, to free your light-squared
+   *  bishop for bishop to d3" — Bd3 never came). */
+  wentOn: readonly string[] | null,
 ): MoveIntent | null {
   const holdPrepared = !namesStudentMoves;
   const holdPlayed = !namesStudentMoves;
-  return moveIntent(fenBefore, san, reads, seat, { ...DEFAULT_INTENT, book, holdPrepared, holdPlayed })
-    ?? moveIntent(fenBefore, san, reads, seat, { prepare: 'line', prevent: 'concrete', book, holdPrepared, holdPlayed });
+  const base = { book, holdPrepared, holdPlayed, ...(wentOn ? { wentOn } : {}) };
+  return moveIntent(fenBefore, san, reads, seat, { ...DEFAULT_INTENT, ...base })
+    ?? moveIntent(fenBefore, san, reads, seat, { prepare: 'line', prevent: 'concrete', ...base });
 }
 
 const uciOf = (fen: string, san: string): string | null => {
@@ -58,5 +66,5 @@ export function purposeFromLine(
   const own = uci ? lines.find((l) => l.moves?.[0] === uci) : undefined;
   if (!own || (own.moves?.length ?? 0) < 2) return null;
   const after: AnalysisLine[] = [{ ...own, rank: 1, moves: own.moves.slice(1) }];
-  return intentWithFallback(fenBefore, san, { before: lines, after, passBefore: [], passAfter: [] }, seat, false, true);
+  return intentWithFallback(fenBefore, san, { before: lines, after, passBefore: [], passAfter: [] }, seat, false, true, null);
 }

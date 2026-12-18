@@ -7,7 +7,7 @@ import type { WeighRead } from './weighedMoves';
 
 const r = (evaluation: number, uci: string): WeighRead => ({ evaluation, mate: null, moves: uci.split(' '), earlier: null });
 const texts = (fen: string, reads: WeighRead[], played: string | null): string[] =>
-  readBoardAll('whyNotMove', { fen, student: 'b', rating: 1500, reads, played, priorMove: null }).map((f) => f.text);
+  readBoardAll('whyNotMove', { fen, student: 'b', rating: 1500, reads, played, priorMove: null, next: null }).map((f) => f.text);
 
 describe('the guarded piece far up the board', () => {
   const FEN = 'r5k1/p1p1p1b1/1pnq2pp/3p1b2/3P1r2/1NPQ1N1P/PP3PP1/2KR3R w - - 2 15';
@@ -25,7 +25,7 @@ describe('the guarded piece far up the board', () => {
   });
   it('control: Bg5 hits a knight on f6 in its own half — no forward squares said', () => {
     const fen = 'r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11';
-    const t = readBoardAll('whyNotMove', { fen, student: 'b', rating: 1500, reads: [r(30, 'c1g5 h7h6'), r(20, 'b1d2 e8g8'), r(10, 'h2h3 e8g8')], played: 'Bg5', priorMove: null }).map((f) => f.text);
+    const t = readBoardAll('whyNotMove', { fen, student: 'b', rating: 1500, reads: [r(30, 'c1g5 h7h6'), r(20, 'b1d2 e8g8'), r(10, 'h2h3 e8g8')], played: 'Bg5', priorMove: null, next: null }).map((f) => f.text);
     expect(t.some((x) => /stay just as far up the board/.test(x))).toBe(false);
   });
 });

@@ -65,7 +65,7 @@ it.runIf(RUN)('delta 2: the changed computers on every benchmark move', { timeou
       if (COMPUTERS.has('boardPlans')) {
         for (const fen of [m.fenBefore, m.fenAfter]) for (const f of readBoardAll('boardPlans', { fen, student: it2.student, withTrump: true, planOwnsBreaks: true })) if (/rook belongs behind/.test(f.text)) facts.push({ computer: 'boardPlanFacts', text: f.text, kept: false, held: 'delta' });
       }
-      if (COMPUTERS.has('whyNotMove')) for (const f of readBoardAll('whyNotMove', { fen: m.fenBefore, student: it2.student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(wb, m.fenBefore, m.san, after[0] ?? null), played: m.san, priorMove: theirLast })) {
+      if (COMPUTERS.has('whyNotMove')) for (const f of readBoardAll('whyNotMove', { fen: m.fenBefore, student: it2.student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(wb, m.fenBefore, m.san, after[0] ?? null), played: m.san, priorMove: theirLast, next: null })) {
         facts.push({ computer: 'whyNotMove', text: f.text, kept: false, held: 'delta' });
       }
       if (facts.length) moves.push({ role: m.role, san: m.san, fenBefore: m.fenBefore, live: { facts }, review: { facts: [] } });
