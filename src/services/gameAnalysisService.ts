@@ -488,10 +488,39 @@ class DedicatedWorker {
    *  terminated workers as "warm", and the next `warmAnalysisPool()` would
    *  spawn nothing and hand out corpses (#21, caught by the unload test). */
   dead = false;
+  /** The searches in flight, each able to fail at once. */
+  private inFlight = new Set<(err: Error) => void>();
 
   constructor(worker: Worker) {
     this.worker = worker;
     _liveWorkers.add(this);
+    // A WORKER THAT CRASHES IS DEAD AT ONCE (hand walk 2026-12-17, B2: a pool
+    // worker threw `RuntimeError: unreachable` and the review's grading never
+    // finished). The crash posts no `bestmove`, so every search on it — the one
+    // in flight and each one after — used to wait out its full timeout (34 s a
+    // read, several reads a move), and the grade crawled for hours. Now the
+    // crash fails them all at once; the grader re-reads on a live worker and
+    // names what it could not read (`review-reads-depth`).
+    // (`onerror`, replacing the spawn's: that one only guarded the load.)
+    worker.onerror = () => { this.crashed(); };
+  }
+
+  /** The worker threw: it is dead, its searches fail now. */
+  crashed(): void {
+    if (this.dead) return;
+    void logAppAudit({
+      kind: 'stockfish-error',
+      category: 'subsystem',
+      source: 'gameAnalysisService.DedicatedWorker.crashed',
+      summary: `pool worker crashed; ${this.inFlight.size} search(es) in flight failed at once`,
+    });
+    this.destroy();
+  }
+
+  /** Track one search; returns its untrack. */
+  private track(fail: (err: Error) => void): () => void {
+    this.inFlight.add(fail);
+    return () => { this.inFlight.delete(fail); };
   }
 
   /** ONE SEARCH AT A TIME PER WORKER (review of chesscom-1040709576,
@@ -519,7 +548,7 @@ class DedicatedWorker {
     // A finished board is exact at any depth — never searched (`finishedBoard`).
     const done = finishedBoardEval(fen);
     if (done !== null) return Promise.resolve({ evaluation: done, bestMove: '(none)', depth, pv: [] });
-    return this.serial(() => this.analyzePositionNow(fen, depth, budgetMs, pvPlies));
+    return this.serial(() => (this.dead ? Promise.reject(new Error('Worker is dead')) : this.analyzePositionNow(fen, depth, budgetMs, pvPlies)));
   }
 
   analyzeFan(
@@ -530,7 +559,7 @@ class DedicatedWorker {
     searchmoves: readonly string[] | null,
   ): Promise<Array<{ rank: number; evaluation: number; mate: number | null; bound: 'lower' | 'upper' | null; moves: string[]; depth?: number }>> {
     if (finishedBoardEval(fen) !== null) return Promise.resolve([]);
-    return this.serial(() => this.analyzeFanNow(fen, lines, depth, budgetMs, searchmoves));
+    return this.serial(() => (this.dead ? Promise.reject(new Error('Worker is dead')) : this.analyzeFanNow(fen, lines, depth, budgetMs, searchmoves)));
   }
 
   /** Signal a genuinely new game — sends `ucinewgame` ONCE so the hash is
@@ -553,8 +582,15 @@ class DedicatedWorker {
   ): Promise<{ evaluation: number; bestMove: string; depth: number; pv: string[]; earlier?: { depth: number; moves: string[] } | null }> {
     return new Promise((resolve, reject) => {
       const timeoutId = setTimeout(() => {
+        untrack();
+        this.worker.removeEventListener('message', handler);
         reject(new Error('Analysis timed out'));
       }, budgetMs ? budgetMs + 4_000 : 10_000);
+      const untrack = this.track((err) => {
+        clearTimeout(timeoutId);
+        this.worker.removeEventListener('message', handler);
+        reject(err);
+      });
 
       const blackToMove = fen.split(' ')[1] === 'b';
       let lastEval = 0;
@@ -596,6 +632,7 @@ class DedicatedWorker {
         const bmMatch = /^bestmove (\S+)/.exec(data);
         if (bmMatch) {
           clearTimeout(timeoutId);
+          untrack();
           this.worker.removeEventListener('message', handler);
           const flip = blackToMove ? -1 : 1;
           resolve({ evaluation: lastEval * flip, bestMove: bmMatch[1], depth: lastDepth, pv: lastPv, earlier: earlierLine(byDepth, lastDepth) });
@@ -624,6 +661,7 @@ class DedicatedWorker {
         this.worker.postMessage(budgetMs ? `go depth ${depth} movetime ${budgetMs}` : `go depth ${depth}`);
       } catch {
         clearTimeout(timeoutId);
+        untrack();
         this.worker.removeEventListener('message', handler);
         reject(new Error('Worker is dead'));
       }
@@ -665,8 +703,10 @@ class DedicatedWorker {
       const flip = blackToMove ? -1 : 1;
       const best = new Map<number, { depth: number; cp: number; mate: number | null; bound: 'lower' | 'upper' | null; pv: string[] }>();
 
+      const untrack = this.track((err) => { cleanup(); reject(err); });
       const cleanup = (): void => {
         clearTimeout(timeoutId);
+        untrack();
         this.worker.removeEventListener('message', handler);
         // RESTORE THE POOL'S CONTRACT. Every other consumer of a warm worker
         // assumes MultiPV 1; leaving it at 3 would silently change their reads.
@@ -768,6 +808,8 @@ class DedicatedWorker {
 
   destroy(): void {
     this.dead = true;
+    for (const fail of [...this.inFlight]) fail(new Error('Worker is dead'));
+    this.inFlight.clear();
     try {
       this.worker.postMessage('stop');
     } catch {
