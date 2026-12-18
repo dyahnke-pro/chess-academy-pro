@@ -276,7 +276,7 @@ export interface ContestedBar {
 }
 const CONVERSION_RAISE_CP: Readonly<Record<HeatState, number>> = { red: 200, short: 100, green: 0, grey: 0 };
 /** The bar, centipawns. */
-export function contestedBarCp(b: ContestedBar): number {
+function contestedBarCp(b: ContestedBar): number {
   const r = Number.isFinite(b.rating) ? b.rating : DEFAULT_STUDENT_RATING;
   const base = r < 1200 ? 400 : r < 1800 ? 300 : r < 2200 ? 200 : 150;
   return base + CONVERSION_RAISE_CP[b.conversion];

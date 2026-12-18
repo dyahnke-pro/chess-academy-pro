@@ -4,7 +4,7 @@
 // line shows still does. Real board (David's game): …f5 against …Ra8, +4.6,
 // Stockfish WDL 0/0/1000 for Black.
 import { describe, expect, it } from 'vitest';
-import { contestedBarCp, correctionWhy, decisionWhy, type ContestedBar } from './whyUnit';
+import { correctionWhy, decisionWhy, standingDecided, type ContestedBar } from './whyUnit';
 import { READER_KIND, NO_BOARD_CONTEXT } from './whyCauses';
 
 const F5 = '1r1r4/1p2qp1k/1Qb1p1pp/8/4N3/5B2/PP3PPP/3RR1K1 b - - 6 22';
@@ -24,12 +24,14 @@ describe('board causes in a decided position', () => {
   });
   it('THE RECORD ONLY RAISES IT: a 2200 who rushes won games keeps hearing it at +2.5', () => {
     expect(f5({ evalCpWhitePov: 250, wdl: null, bar: { rating: 2250, conversion: 'red' } }).unit?.cause.board?.reader).toBe('open-file');
-    // A proven converter (green) is the rating alone, never lower.
-    expect(contestedBarCp({ rating: 2250, conversion: 'green' })).toBe(contestedBarCp(R2200));
-    expect(contestedBarCp({ rating: 2250, conversion: 'short' })).toBeGreaterThan(contestedBarCp(R2200));
+    // A proven converter (green) is the rating alone, never lower; amber raises it a pawn.
+    const at = (cp: number, bar: ContestedBar): boolean => standingDecided({ evalCpWhitePov: cp, wdl: null, bar });
+    expect([at(149, { rating: 2250, conversion: 'green' }), at(150, { rating: 2250, conversion: 'green' })]).toEqual([false, true]);
+    expect([at(249, { rating: 2250, conversion: 'short' }), at(250, { rating: 2250, conversion: 'short' })]).toEqual([false, true]);
   });
   it('the bands: four pawns under 1200, three to 1800, two to 2200, one and a half above', () => {
-    expect([800, 1199, 1200, 1799, 1800, 2199, 2200, 2700].map((r) => contestedBarCp({ rating: r, conversion: 'grey' }))).toEqual([400, 400, 300, 300, 200, 200, 150, 150]);
+    const bar = (r: number): number => [100, 150, 200, 250, 300, 350, 400, 450].find((cp) => standingDecided({ evalCpWhitePov: cp, wdl: null, bar: { rating: r, conversion: 'grey' } })) ?? -1;
+    expect([800, 1199, 1200, 1799, 1800, 2199, 2200, 2700].map(bar)).toEqual([400, 400, 300, 300, 200, 200, 150, 150]);
   });
   it('a tactical cause still speaks in a decided game', () => {
     // Real game: Bf1 hits their rook on e2 (the counter-threat); a3 answers

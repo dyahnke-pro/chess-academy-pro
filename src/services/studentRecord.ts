@@ -115,7 +115,7 @@ export { loadProvenTags } from './weaknessSignalLoader';
  *  student's rating and their conversion record — the one hold rate of
  *  `botched-conversion` (a rushed win). A record that cannot be read is
  *  grey: the rating alone. */
-export function contestedBarOf(rating: number, record: StudentRecord): ContestedBar {
+function contestedBarOf(rating: number, record: StudentRecord): ContestedBar {
   return { rating, conversion: record.heat.get('botched-conversion')?.state ?? 'grey' };
 }
 /** The same, for a surface that holds no record: the current one, loaded. */

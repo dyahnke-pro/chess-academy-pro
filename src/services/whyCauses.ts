@@ -955,8 +955,7 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     if (!o) return null;
     // With no bishop of that colour left the weakness is the colour complex's
     // (its own reader): one board, one cause, never both.
-    const lightSq = (q: string): boolean => (q.charCodeAt(0) - 97 + Number(q[1])) % 2 === 0;
-    if (!c.other.board.board().some((row) => row.some((p) => !!p && p.type === 'b' && p.color === c.mover && lightSq(p.square) === (o.complex === 'light')))) return null;
+    if (!c.other.board.board().some((row) => row.some((p) => !!p && p.type === 'b' && p.color === c.mover && c.other.board.squareColor(p.square) === o.complex))) return null;
     const sq = o.hit[0];
     return { square: sq, job: `keeps the square ${sq} covered by your pawns`, failsPast: `left a hole on ${sq} their bishop already hits`, failsWould: `leave a hole on ${sq} their bishop already hits`, mechanism: false };
   },
@@ -1060,8 +1059,8 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     const t = takesFirst(c.fen, c.good.san, c.good.uci, c.reads);
     if (!t || !t.found || c.other.move.from !== t.from || c.other.move.captured || c.other.board.inCheck()) return null;
     const p = NAME[t.piece];
-    const how = t.check ? `gives check with your ${p} first` : `takes their ${NAME[t.captured]} with your ${p} first`;
-    return { square: t.to, job: `${how}, before it retreats`, failsPast: `retreated your ${p} at once and gave up the ${t.check ? 'check' : 'capture'} first`, failsWould: `retreat your ${p} at once and give up the ${t.check ? 'check' : 'capture'} first`, mechanism: true };
+    const job = t.check ? `gives check with your ${p} first, before it retreats` : `takes their ${NAME[t.captured]} with your ${p} first, before it retreats`;
+    return { square: t.to, job, failsPast: `retreated your ${p} at once and gave up the ${t.check ? 'check' : 'capture'} first`, failsWould: `retreat your ${p} at once and give up the ${t.check ? 'check' : 'capture'} first`, mechanism: true };
   },
   // THE THREAT THAT CAN WAIT (`falseAlarm`, their last move): their move made
   // a threat the good move rightly leaves standing; the other move spends the
