@@ -1,36 +1,29 @@
-# THE DANYA VOICE BUILD — rules and state (read this first after any context reset)
+# THE COACH BUILD — rules and state (read this first after any context reset)
 
-Started 2026-12-06 with David. Branch: `claude/danya-decision-test`. This file is the
-build's memory: every rule David set, where the data lives, what is merged, what is open.
-Update it in the same commit as the work. If something here disagrees with a chat
-summary, THIS FILE wins.
+Branch: `danya-finish` (never main until David says). This file is the build's memory.
+Update it in the same commit as the work. If something here disagrees with a chat summary,
+THIS FILE wins.
 
-## The goal (David's words, in order)
-1. The coach (lessons, Learn, Review) says what GM Naroditsky (Danya) would say at that
-   move, computed deterministically: no LLM at app runtime ("so it doesn't cost me money
-   when people use the app").
-2. Step 1: hand gold from his TRANSCRIPTS tied to exact FENs (not our notes — "they are
-   missing key ideas").
-3. Step 2: build EVERY missing computer, not a few ("Build everything that is missing").
-4. Step 3 (REPLACED 2026-12-17, David: the build no longer depends on Danya — see
-   `PLAN-WHY-DECIDER.md`): the his-idea gate is DELETED at every door and the mirror key
-   and the fitted selector (`COMPOSER_SELECT`) are set aside, unwired (`mirrorKey` stays a
-   test tool). What is said is decided by the coach persona (`COACH-PERSONA.md`) and the
-   doors' own rules; his videos stay training and measurement data.
-5. Then work another game and repeat.
-6. The narration TABLE: generated from ALL his videos and ALL positions; it is "a
-   massively important part of the build" — double and triple check it.
+## The goal (David 2026-12-17/18)
+The coach is the research-based persona in `COACH-PERSONA.md` (when it speaks, what it
+teaches) and `COACH-VOICE.md` (how it sounds): Stockfish's verdicts, said the way a great
+coach explains them, computed deterministically with no LLM at runtime. The why (cause +
+contrast + proof + a fixed concept name) is the most important part (`PLAN-WHY-DECIDER.md`).
+One coach on every surface.
 
-## Locked rules (David, 2026-12-06)
+🔴 **DANYA IS NOT THE BENCHMARK (David 2026-12-18: "Danya is no longer our bench mark").**
+This build began on 2026-12-06 as a mirror of GM Naroditsky; that goal is deleted. His
+transcripts, gold, tags and the table are a RESOURCE: a checklist of possible reasons and a
+place for spot checks. Nothing is fitted to him, gated on him, ordered or rate-matched by
+him, or graded against him. The rules below that are about building his gold are kept only
+for where that data lives and how it was made.
+
+## Rules for the Danya data (David, 2026-12-06 — the data only, not a bar)
 - **WORD BY WORD (David 2026-12-07).** Gold is built and checked over his FULL original
   captions, cut into ~30-word pieces; every piece is accounted for (its gold ideas, or one
   allowed no-teaching reason) and the lead reads every no-teaching piece. Brief:
   `docs/danya-build/briefs/WORDBYWORD.md`, tool `scripts/danya-gold/build-ledger.py`.
   The tagger for the table is graded against gold built this way.
-- **THE BAR IS 95%.** Every builder: ≥95% of its kinds' ideas computed as the same
-  claim. Tagger: ≥95% recall and precision vs the hand gold (no kind below 90%).
-  Composer: on held-out videos ≥95% of what it says is his idea, and ≥95% of his
-  computed ideas are said.
 - **Exclusions are reviewed BY HAND by the lead.** Valid only if: false on the board /
   refuted by the engine; the board truly does not exist; not chess teaching at all.
   NOT valid: "advice", "a judgement", "a try", "general", "recap", "not a board fact",
@@ -88,7 +81,7 @@ summary, THIS FILE wins.
   DANYA_BENCH_IDS=… DANYA_BENCH_DUMP=… npx vitest run src/services/danyaBench.measure.test.ts`).
 - Agent briefs: `docs/danya-build/briefs/` (BRIEF = label a game, BRIEF2 = label a new
   game, CHECK = second-pass checker, SWEEP = dropped-idea sweep, BUILD = builder rules
-  incl. the 95% bar). Copy to /tmp/tgold/ when re-launching agents.
+  incl. the old 95% bar, superseded 2026-12-18). Copy to /tmp/tgold/ when re-launching agents.
 - Engine reads of every bank position (for the table): `scripts/danya-gold/bank-reads.py`
   → `/tmp/bankreads/reads.jsonl` (16,652 positions, depth 14, MultiPV 5, resumable).
 
