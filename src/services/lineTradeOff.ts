@@ -6,8 +6,10 @@
 // the same worth. Read off the line's own boards (chess.js); the line is the
 // engine's read of the board. Pure.
 import { Chess, type Color, type Square } from 'chess.js';
+import { withMover } from '../utils/sideToMove';
+import { MATERIAL_VALUE } from './pieceValues';
 
-const VAL: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+const VAL = MATERIAL_VALUE;
 
 export interface LineTradeOff {
   /** The line's first three moves, in SAN. */
@@ -21,10 +23,9 @@ export interface LineTradeOff {
 }
 
 function hitters(c: Chess, target: string, by: Color): Array<{ piece: string; square: string }> {
-  const f = c.fen().split(' ');
-  f[1] = by; f[3] = '-';
+  const fFen = withMover(c.fen(), by) ?? '';
   let x: Chess;
-  try { x = new Chess(f.join(' ')); } catch { return []; }
+  try { x = new Chess(fFen); } catch { return []; }
   return x.moves({ verbose: true }).filter((m) => m.to === target && m.captured).map((m) => ({ piece: m.piece, square: m.from }));
 }
 

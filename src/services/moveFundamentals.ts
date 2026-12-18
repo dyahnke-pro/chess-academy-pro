@@ -37,6 +37,7 @@ import { pawnHit } from './trappedPiece';
 import { openSentence } from '../utils/openSentence';
 import { seatPieceWords } from './pieceRef';
 import { occupant } from '../utils/occupant';
+import { withMover } from '../utils/sideToMove';
 
 export type MoveFundamentalId =
   | 'king-safety'
@@ -1112,7 +1113,7 @@ export function computeMoveFundamentals(
   //    loses material — read on the board as if they were to move, before and
   //    after (the same exchange read the pawn version needs no engine for).
   if (mv.piece !== 'p' && mv.piece !== 'k' && !out.some((f) => f.id === 'prophylaxis')) {
-    const flip = (fen: string): string | null => { const p2 = fen.split(' '); if (p2.length < 4) return null; p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
+    const flip = (fen: string): string | null => withMover(fen, enemy);
     const asThemBefore = flip(fenBefore);
     const asThemAfter = flip(after.fen());
     try {
@@ -1160,8 +1161,7 @@ export function computeMoveFundamentals(
     try {
       const pre = new Chess(fenBefore);
       const queens = after.board().flat().some((c) => c?.type === 'q');
-      const p2 = after.fen().split(' '); p2[1] = enemy; p2[3] = '-';
-      const asThem = new Chess(p2.join(' '));
+      const asThem = new Chess(withMover(after.fen(), enemy) ?? '');
       const ownRanks = mover === 'w' ? ['1', '2'] : ['8', '7'];
       const pawnOnFile = (f: string): boolean => after.board().flat().some((c) => c?.type === 'p' && c.square[0] === f);
       // A rook of theirs comes down the file to `target`: it stands on the
@@ -1221,7 +1221,7 @@ export function computeMoveFundamentals(
   //    now and no longer won.
   if (mv.piece !== 'k' && !after.isCheckmate()) {
     try {
-      const flip = (fen: string): string | null => { const p2 = fen.split(' '); if (p2.length < 4) return null; p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
+      const flip = (fen: string): string | null => withMover(fen, enemy);
       const fb = flip(fenBefore);
       const fa = flip(after.fen());
       const pre = new Chess(fenBefore);
@@ -1260,7 +1260,7 @@ export function computeMoveFundamentals(
   //    the piece is free.
   if (mv.piece === 'p' && !mv.captured && !after.isCheckmate()) {
     try {
-      const flip = (fen: string): string | null => { const p2 = fen.split(' '); if (p2.length < 4) return null; p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
+      const flip = (fen: string): string | null => withMover(fen, enemy);
       const pre = new Chess(fenBefore);
       const without = (b: Chess, sq: string): string | null => { const c2 = new Chess(b.fen()); c2.remove(sq as Square); return flip(c2.fen()); };
       for (const row of after.board()) for (const c of row) {
@@ -1299,7 +1299,7 @@ export function computeMoveFundamentals(
     try {
       const V: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
       const guard = after.attackers(mv.to, mover).find((sq) => after.get(sq)?.type === 'p');
-      const asMover = (() => { const p2 = after.fen().split(' '); p2[1] = mover; p2[3] = '-'; try { return new Chess(p2.join(' ')); } catch { return null; } })();
+      const asMover = (() => { try { return new Chess(withMover(after.fen(), mover) ?? ''); } catch { return null; } })();
       const hit = guard && asMover ? asMover.moves({ verbose: true }).find((x) => x.from === mv.to && x.captured && x.captured !== 'k' && (V[x.captured] ?? 0) > (V[mv.piece] ?? 0)) : undefined;
       if (guard && hit) {
         const back = after.moves({ verbose: true }).filter((x) => x.from === hit.to && x.to !== mv.to).filter((x) => {
@@ -1331,7 +1331,7 @@ export function computeMoveFundamentals(
       const pre = new Chess(fenBefore);
       const alt = pre.moves({ verbose: true }).find((x) => x.piece === 'r' && x.to === mv.to && x.from !== mv.from);
       if (alt) {
-        const asMover = (fen: string): Chess | null => { const p2 = fen.split(' '); p2[1] = mover; p2[3] = '-'; try { return new Chess(p2.join(' ')); } catch { return null; } };
+        const asMover = (fen: string): Chess | null => { try { return new Chess(withMover(fen, mover) ?? ''); } catch { return null; } };
         const nowB = asMover(after.fen());
         const altC = new Chess(fenBefore); altC.move({ from: alt.from, to: alt.to });
         const altB = asMover(altC.fen());
@@ -1414,7 +1414,7 @@ export function computeMoveFundamentals(
   //    there with it in place, and was not there before the move.
   if (mv.piece !== 'k' && mv.piece !== 'p' && !after.inCheck()) {
     try {
-      const asMover = (fen: string): string => { const p2 = fen.split(' '); p2[1] = mover; p2[3] = '-'; return p2.join(' '); };
+      const asMover = (fen: string): string => withMover(fen, mover) ?? '';
       const mates = (fen: string): string | null => {
         const b = new Chess(fen);
         for (const x of b.moves({ verbose: true })) { if (x.from !== mv.to) continue; b.move(x); const m8 = b.isCheckmate(); b.undo(); if (m8) return x.san; }
@@ -1459,8 +1459,7 @@ export function computeMoveFundamentals(
   //    that unit, now without the guard, is there for the mover to win.
   try {
     const pre = new Chess(fenBefore);
-    const p2 = after.fen().split(' '); p2[1] = mover; p2[3] = '-';
-    const asMover = p2.join(' ');
+    const asMover = withMover(after.fen(), mover) ?? '';
     const between = (a: string, b: string, x: string): boolean => {
       const df = Math.sign(b.charCodeAt(0) - a.charCodeAt(0)); const dr = Math.sign(Number(b[1]) - Number(a[1]));
       for (let f = a.charCodeAt(0) + df, r = Number(a[1]) + dr; `${String.fromCharCode(f)}${r}` !== b && f >= 97 && f <= 104 && r >= 1 && r <= 8; f += df, r += dr) if (`${String.fromCharCode(f)}${r}` === x) return true;
@@ -1498,7 +1497,7 @@ export function computeMoveFundamentals(
   //    after it. An opening idea: development, not a late-game regroup.
   if (!after.inCheck() && Number(fenBefore.split(' ')[5] ?? '99') <= 20) {
     try {
-      const flipM = (fen: string): string => { const p2 = fen.split(' '); p2[1] = mover; p2[3] = '-'; return p2.join(' '); };
+      const flipM = (fen: string): string => withMover(fen, mover) ?? '';
       const bA = new Chess(flipM(after.fen()));
       const homeRank = mover === 'w' ? '1' : '8';
       for (const x of bA.moves({ verbose: true })) {
@@ -1529,7 +1528,7 @@ export function computeMoveFundamentals(
   //    safely before the move, hitting two of the mover's king, queen and
   //    rooks, is one it lands on and loses after the move.
   try {
-    const flip = (fen: string): string => { const p2 = fen.split(' '); p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
+    const flip = (fen: string): string => withMover(fen, enemy) ?? '';
     const forks = (fen: string): Array<{ from: string; to: string; hits: string[] }> => {
       const b = new Chess(flip(fen));
       if (b.inCheck()) return [];
@@ -1625,7 +1624,7 @@ export function computeMoveFundamentals(
   //    home square) would cover it and make the same move lose material.
   if ((mv.piece === 'n' || mv.piece === 'b') && mv.from[1] === (mover === 'w' ? '1' : '8') && !mv.captured) {
     try {
-      const flipB = ((): string | null => { const p2 = fenBefore.split(' '); p2[1] = enemy; p2[3] = '-'; return p2.join(' '); })();
+      const flipB = ((): string | null => withMover(fenBefore, enemy))();
       const bThem = flipB ? new Chess(flipB) : null;
       const homeRank = enemy === 'w' ? '1' : '8';
       if (bThem && legalSeeGainFor(after.fen(), mv.to, enemy) <= 0) {
@@ -1634,8 +1633,8 @@ export function computeMoveFundamentals(
           const c = new Chess(bThem.fen());
           c.move({ from: x.from, to: x.to });
           if (!c.attackers(mv.to, enemy).includes(x.to)) continue;
-          const p2 = c.fen().split(' '); p2[1] = mover; p2[3] = '-';
-          const d = new Chess(p2.join(' '));
+          const p2Fen = withMover(c.fen(), mover) ?? '';
+          const d = new Chess(p2Fen);
           try { d.move({ from: mv.from, to: mv.to }); } catch { continue; }
           if (legalSeeGainFor(d.fen(), mv.to, enemy) <= 0) continue;
           const pn = mv.piece === 'n' ? 'knight' : 'bishop';
@@ -1830,8 +1829,8 @@ function openingIdeas(
         // formula). A saved piece that lands hitting something says what.
         const work = ((): string => {
           try {
-            const parts = after.fen().split(' '); parts[1] = mover; parts[3] = '-';
-            const hit = new Chess(parts.join(' ')).moves({ square: mv.to, verbose: true })
+            const partsFen = withMover(after.fen(), mover) ?? '';
+            const hit = new Chess(partsFen).moves({ square: mv.to, verbose: true })
               .filter((m) => m.captured && m.captured !== 'k' && m.captured !== 'p')
               .sort((a, b) => (MATERIAL_VALUE[b.captured ?? 'p'] ?? 0) - (MATERIAL_VALUE[a.captured ?? 'p'] ?? 0))[0];
             if (!hit) return '';
@@ -2600,9 +2599,8 @@ function bishopFreedBy(before: Chess, after: Chess, mover: 'w' | 'b', vacated: s
   const homes = homeSquaresOf('b', mover);
   const count = (board: Chess, sq: string): number => {
     try {
-      const parts = board.fen().split(' ');
-      parts[1] = mover; parts[3] = '-';
-      return new Chess(parts.join(' ')).moves({ square: sq as Square, verbose: true }).length;
+      const partsFen = withMover(board.fen(), mover) ?? '';
+      return new Chess(partsFen).moves({ square: sq as Square, verbose: true }).length;
     } catch { return 0; }
   };
   for (const home of homes) {
@@ -2727,10 +2725,9 @@ export function ruleForPurpose(
 function centreKeepWords(board: Chess, sq: string, mover: 'w' | 'b', from: string): string {
   const CENTRE = ['d4', 'e4', 'd5', 'e5'];
   if (!CENTRE.includes(sq) || !CENTRE.includes(from)) return '';
-  const parts = board.fen().split(' ');
-  parts[1] = mover; parts[3] = '-';
+  const partsFen = withMover(board.fen(), mover) ?? '';
   let probe: Chess;
-  try { probe = new Chess(parts.join(' ')); } catch { return ''; }
+  try { probe = new Chess(partsFen); } catch { return ''; }
   if (probe.inCheck()) return '';
   const can = probe.moves({ verbose: true }).some((m) => m.from === from && m.to === sq && !!m.captured);
   return can ? `, and from ${from} the pawn keeps it from coming back to ${sq}` : '';

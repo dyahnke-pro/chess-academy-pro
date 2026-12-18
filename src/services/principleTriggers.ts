@@ -18,6 +18,7 @@ import { asIfToMove, legalSeeGainFor } from './positionReadingService';
 import { forcedMateFor } from './kingWalk';
 import { lineScore, type EngineLine } from './engineLineRead';
 import { MATE_CP } from './mateScale';
+import { withMover } from '../utils/sideToMove';
 
 export interface KingQueenLine { side: Color; king: Square; queen: Square; line: 'file' | 'rank' | 'diagonal'; between: Square[] }
 
@@ -45,10 +46,9 @@ export function kingQueenLine(fen: string): KingQueenLine[] {
     // A slider of theirs can step onto the line beyond either end next move,
     // with nothing between it and that end: the pin or skewer is one move away.
     const ends: Array<[number, number, number, number]> = [[kf, kr, -df, -dr], [qf, qr, df, dr]];
-    const asThem = fen.split(' ');
-    asThem[1] = them; asThem[3] = '-';
+    const asThemFen = withMover(fen, them) ?? '';
     let t: Chess;
-    try { t = new Chess(asThem.join(' ')); } catch { continue; }
+    try { t = new Chess(asThemFen); } catch { continue; }
     const landing = new Set<string>();
     for (const [f0, r0, ef, er] of ends) {
       for (let f = f0 + ef, r = r0 + er; f >= 0 && f < 8 && r >= 1 && r <= 8; f += ef, r += er) {

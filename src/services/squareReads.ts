@@ -28,6 +28,9 @@
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { noPawnCanChallenge, isOutpost, relativeRank } from './outpost';
 import { occupant } from '../utils/occupant';
+import { withMover } from '../utils/sideToMove';
+import { CAPTURE_VALUE } from './pieceValues';
+import { homeSquaresOf } from './development';
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const fileOf = (s: string): number => s.charCodeAt(0) - 97;
@@ -36,7 +39,7 @@ const rankOf = (s: string): number => Number(s[1]);
 const relRank = (s: string, side: Color): number => (side === 'w' ? rankOf(s) : 9 - rankOf(s));
 const sq = (f: number, r: number): Square | null => (f >= 0 && f < 8 && r >= 1 && r <= 8 ? (`${String.fromCharCode(97 + f)}${r}` as Square) : null);
 export const isLightSquare = (s: string): boolean => (fileOf(s) + rankOf(s)) % 2 === 0;
-const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+const VALUE = CAPTURE_VALUE;
 const KNIGHT: ReadonlyArray<readonly [number, number]> = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]];
 /** Distance from the four centre squares (0 on d4/e4/d5/e5). */
 const offCentre = (s: string): number => Math.max(Math.abs(fileOf(s) * 2 - 7), Math.abs((rankOf(s) - 1) * 2 - 7)) / 2 - 0.5;
@@ -143,7 +146,7 @@ export function squareGuards(fenBefore: string, san: string): SquareGuardsRead |
 // ───────────── ownSquareTaken ─────────────
 export interface OwnSquareTakenRead { mover: Color; to: Square; moved: PieceSymbol; knight: Square; left: Square[] }
 
-const KNIGHT_HOME: Record<Color, readonly Square[]> = { w: ['b1', 'g1'], b: ['b8', 'g8'] };
+const KNIGHT_HOME: Record<Color, readonly Square[]> = { w: homeSquaresOf('n', 'w'), b: homeSquaresOf('n', 'b') };
 
 /** Where the knight on `s` can go, off squares an enemy pawn hits. */
 function knightRoom(board: Chess, s: Square, side: Color): Square[] {
@@ -443,9 +446,9 @@ export function guardLost(fenBefore: string, san: string): GuardLostRead | null 
     let queenTo: Square | null = null;
     if (after.attackers(c.square, them).length === 0) {
       // or their queen can hit it next move from a square it is safe on
-      const parts = after.fen().split(' '); parts[1] = them; parts[3] = '-';
+      const partsFen = withMover(after.fen(), them) ?? '';
       try {
-        const tb = new Chess(parts.join(' '));
+        const tb = new Chess(partsFen);
         for (const q of tb.moves({ verbose: true })) {
           if (q.piece !== 'q' || q.captured) continue;
           const nb = new Chess(tb.fen()); nb.move({ from: q.from, to: q.to });
@@ -760,9 +763,9 @@ export function pawnClamp(fen: string, side: Color): PawnClampRead | null {
   const them = other(side);
   const fifth = side === 'w' ? '5' : '4';
   const home = them === 'w' ? '1' : '8';
-  const flip = fen.split(' '); flip[1] = them; flip[3] = '-';
+  const flipFen = withMover(fen, them) ?? '';
   let tb: Chess;
-  try { tb = new Chess(flip.join(' ')); } catch { return null; }
+  try { tb = new Chess(flipFen); } catch { return null; }
   const dev = tb.moves({ verbose: true }).filter((m) => (m.piece === 'n' || m.piece === 'b') && m.from[1] === home && !m.captured);
   for (const c of cells(b)) {
     if (c.color !== side || c.type !== 'p' || c.square[1] !== fifth) continue;

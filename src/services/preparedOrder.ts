@@ -12,6 +12,8 @@
 //
 // Pure: chess.js only. Null rather than a vague line.
 import { Chess, type Color, type Square } from 'chess.js';
+import { withMover } from '../utils/sideToMove';
+import { homeSquaresOf } from './development';
 
 export interface OutsideChain { kind: 'outside-chain'; mover: Color; pawn: string; bishop: string; chainWith: string }
 export interface RoomMade { kind: 'room-made'; mover: Color; pawnSan: string; pawnFrom: string; piece: string; to: string; pliesAgo: number }
@@ -21,7 +23,7 @@ export type PreparedOrder = OutsideChain | RoomMade | GuardMade;
 
 const light = (sq: string): boolean => (sq.charCodeAt(0) - 97 + Number(sq[1])) % 2 === 1;
 const ahead = (c: Color, a: string, b: string): boolean => (c === 'w' ? Number(a[1]) > Number(b[1]) : Number(a[1]) < Number(b[1]));
-const HOME: Record<Color, string[]> = { w: ['c1', 'f1'], b: ['c8', 'f8'] };
+const HOME: Record<Color, readonly string[]> = { w: homeSquaresOf('b', 'w'), b: homeSquaresOf('b', 'b') };
 /** How far back in the game a pawn's step still counts as preparing a square. */
 const ROOM_PLIES = 16;
 
@@ -89,7 +91,7 @@ export function guardMade(fenBefore: string, san: string, history: readonly stri
   const opp: Color = m.color === 'w' ? 'b' : 'w';
   const dir = m.color === 'w' ? 1 : -1;
   const before = new Chess(fenBefore);
-  const turnTo = (fen: string, side: Color): string => { const p = fen.split(' '); p[1] = side; p[3] = '-'; return p.join(' '); };
+  const turnTo = (fen: string, side: Color): string => withMover(fen, side) ?? '';
   let reach: string[] = [];
   try { reach = new Chess(turnTo(fenBefore, opp)).moves({ square: theirs.to as Square, verbose: true }).map((x) => x.to); } catch { return null; }
   const hits = [-1, 1].map((df) => `${String.fromCharCode(m.to.charCodeAt(0) + df)}${Number(m.to[1]) + dir}`).filter((q) => /^[a-h][1-8]$/.test(q));
@@ -133,7 +135,8 @@ export function bishopBeforeChain(c: Chess): { owner: Color; bishop: Square; paw
   const queens = c.board().flat().filter((p): p is NonNullable<typeof p> => !!p && p.type === 'q');
   if (!queens.some((p) => p.color === 'w') || !queens.some((p) => p.color === 'b')) return null;
   const owner = c.turn();
-  const [bishop, other, pawn, dSq, shut] = (owner === 'b' ? ['c8', 'f8', 'e7', 'd7', 'e6'] : ['c1', 'f1', 'e2', 'd2', 'e3']) as Square[];
+  const [bishop, other] = homeSquaresOf('b', owner);
+  const [pawn, dSq, shut] = (owner === 'b' ? ['e7', 'd7', 'e6'] : ['e2', 'd2', 'e3']) as Square[];
   const is = (sq: Square, t: string): boolean => { const p = c.get(sq); return !!p && p.type === t && p.color === owner; };
   if (!is(bishop, 'b') || !is(other, 'b') || !is(pawn, 'p') || c.get(dSq) || c.get(shut)) return null;
   const out = c.moves({ verbose: true }).some((m) => m.from === bishop && m.to[1] !== dSq[1] && m.to !== shut);

@@ -35,6 +35,7 @@ import { activeLanding, type ActiveLanding } from './moveStops';
 import type { CandidateWhy } from './coachFact';
 import { namedMovePrice } from './namedMovePrice';
 import { occupant } from '../utils/occupant';
+import { withMover } from '../utils/sideToMove';
 
 /** A cost under this (cp, the mover's seat) is the engine calling the try
  *  about as good as its best: the reason is still the board's, and the
@@ -1180,8 +1181,7 @@ function homeSquares(fen: string): Array<{ m: Move; reason: WhyNotReason }> {
       const other2 = homeMinors.find((o2) => o2.square !== pc.square && moves.some((x) => x.from === o2.square && x.to === m.to && !x.captured));
       if (other2) { named.push({ to: m.to, why: 'blocks', by: { piece: name(other2.type), square: other2.square }, move: null }); first ??= m; continue; }
       // Hit at once: a quiet minor move of theirs that lands safe and attacks it.
-      const turn = after.fen().split(' '); turn[3] = '-';
-      const theirs = ((): Chess | null => { try { return new Chess(turn.join(' ')); } catch { return null; } })();
+      const theirs = ((): Chess | null => { try { return new Chess(withMover(after.fen(), them) ?? ''); } catch { return null; } })();
       // The hit that comes into the mover's half nearest its king first (his
       // …Ng4, not …Nd5).
       const king = after.board().flat().find((p) => p && p.type === 'k' && p.color === me)?.square ?? null;
@@ -1192,8 +1192,8 @@ function homeSquares(fen: string): Array<{ m: Move; reason: WhyNotReason }> {
         if (!c.attackers(m.to, them).includes(x.to) || legalSeeGainFor(c.fen(), x.to, me) > 0) return false;
         // …and taking on the square leaves only a pawn to take back (the
         // trade that damages the pawns: …Ng4xe3, fxe3).
-        const t = new Chess(c.fen()); const tf = t.fen().split(' '); tf[1] = them; tf[3] = '-';
-        let tt: Chess; try { tt = new Chess(tf.join(' ')); } catch { return false; }
+        const t = new Chess(c.fen()); const tfFen = withMover(t.fen(), them) ?? '';
+        let tt: Chess; try { tt = new Chess(tfFen); } catch { return false; }
         const take = tt.moves({ verbose: true }).find((y) => y.from === x.to && y.to === m.to);
         if (!take) return false;
         tt.move(take.san);

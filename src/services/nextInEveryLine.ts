@@ -10,7 +10,7 @@
 // the other side to move). Null when fewer than two lines agree.
 import { Chess } from 'chess.js';
 import type { AnalysisLine } from '../types';
-import { expectedScore } from './winChance';
+import { expectedScore, seatCp } from './winChance';
 
 export interface NextInEveryLine { mover: 'w' | 'b'; san: string; uci: string; replies: string[]; of: number; soon: boolean }
 
@@ -32,7 +32,7 @@ export function nextInEveryLine(fenBefore: string, san: string, after: readonly 
   if (Number(fenBefore.split(' ')[5] ?? 0) <= 12) return null;
   // Real alternatives only: the lines within a pawn of their best answer.
   // (in expected score, so two lines of a won game count as one standing).
-  const cpOf = (l: AnalysisLine): number => (l.mate != null ? (l.mate > 0 ? 100_000 : -100_000) : l.evaluation ?? 0);
+  const cpOf = (l: AnalysisLine): number => seatCp({ evaluation: l.evaluation ?? 0, mate: l.mate }, 'w');
   const top = after[0] ? cpOf(after[0]) : 0;
   const lines = after.filter((l) => (l.moves?.length ?? 0) >= 2 && Math.abs(expectedScore(cpOf(l)) - expectedScore(top)) <= 0.05);
   if (lines.length < 2) return null;

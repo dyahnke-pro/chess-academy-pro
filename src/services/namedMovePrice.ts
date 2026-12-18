@@ -15,6 +15,7 @@
 // pool (never two searches at two horizons).
 import { Chess } from 'chess.js';
 import type { MoveScorer } from './pvPlayback';
+import { seatCp } from './winChance';
 
 export interface PricedLine { evaluation: number; mate: number | null; moves: readonly string[] }
 
@@ -28,7 +29,6 @@ export interface NamedMovePrice {
   line: readonly string[];
 }
 
-const MATE_CP = 10000;
 
 function moveOf(fen: string, san: string): { san: string; uci: string; mover: 'w' | 'b' } | null {
   try {
@@ -38,9 +38,7 @@ function moveOf(fen: string, san: string): { san: string; uci: string; mover: 'w
 }
 
 function priced(mv: { san: string; uci: string; mover: 'w' | 'b' }, l: PricedLine): NamedMovePrice {
-  const sign = mv.mover === 'w' ? 1 : -1;
-  const white = l.mate != null ? (l.mate > 0 ? MATE_CP : -MATE_CP) : l.evaluation;
-  return { san: mv.san, uci: mv.uci, moverCp: white * sign, mate: l.mate, line: l.moves };
+  return { san: mv.san, uci: mv.uci, moverCp: seatCp(l, mv.mover), mate: l.mate, line: l.moves };
 }
 
 /** The price of `san` on `fen` from the reads in hand (White-POV lines, each

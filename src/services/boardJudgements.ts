@@ -37,6 +37,7 @@ import { findWeakPawns, findPieceQuality, legalSeeGainFor } from './positionRead
 import type { AnalysisLine } from '../types';
 import { castleCover } from './kingAttackReads';
 import { branchesAt } from './openingBranches';
+import { seatCp } from './winChance';
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const fileOf = (s: string): number => s.charCodeAt(0) - 97;
@@ -66,12 +67,11 @@ function kingOf(board: Chess, side: Color): Square | null {
   return cells(board).find((c) => c.type === 'k' && c.color === side)?.square ?? null;
 }
 
-/** The engine's score in centipawns for `side`, mate as ±10000, or null. */
+/** The engine's score in centipawns for `side`, mate folded (`seatCp`), or null. */
 export function scoreFor(line: AnalysisLine | undefined, side: Color): number | null {
   if (!line) return null;
-  const white = line.mate !== null && line.mate !== undefined ? (line.mate > 0 ? 10000 : -10000) : line.evaluation;
-  if (typeof white !== 'number' || Number.isNaN(white)) return null;
-  return side === 'w' ? white : -white;
+  if (line.mate == null && (typeof line.evaluation !== 'number' || Number.isNaN(line.evaluation))) return null;
+  return seatCp(line, side);
 }
 
 /** `side`'s pieces still on their starting squares: minors on b/c/f/g of the

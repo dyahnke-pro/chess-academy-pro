@@ -16,6 +16,7 @@ import { MATERIAL_VALUE, materialBalance } from './pieceValues';
 import { quietBalance } from './material';
 import { andList } from '../utils/andList';
 import { renderMateThreatTwoJobs } from './teachingSentence';
+import { withMover } from '../utils/sideToMove';
 
 /** A move the engine counts as sound. */
 const SOUND_CP = 50;
@@ -76,8 +77,8 @@ function loosePieces(fen: string, student: Color): Square[] {
 
 /** Whether `side` can capture on `sq` with mate. */
 function takingMates(fen: string, sq: Square, side: Color): boolean {
-  const p = fen.split(' '); p[1] = side; p[3] = '-';
-  const probe = boardOf(p.join(' '));
+  const pFen = withMover(fen, side) ?? '';
+  const probe = boardOf(pFen);
   return !!probe && probe.moves({ verbose: true }).some((m) => m.to === sq && !!m.captured && m.san.endsWith('#'));
 }
 

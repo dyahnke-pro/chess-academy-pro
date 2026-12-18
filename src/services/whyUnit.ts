@@ -26,6 +26,8 @@ import { conceptAddsName, conceptPhrase, isMaterialMark, type ConceptId, type Ma
 import type { WhyMissingReason, WhyUnitState } from './coachDecisionEvents';
 import { bookMoveWhy } from './bookMoveWhy';
 import type { OpeningBook } from './openingSlip';
+import { openSentence } from '../utils/openSentence';
+import { withArticle } from '../utils/andList';
 
 /** `computed`: a cause another computer proved on the board (the positional
  *  reader, the error computer), carried in its own words. */
@@ -317,7 +319,7 @@ function provenCause(cands: Candidate[], student: Color): { cand: Candidate; pro
   return 'no-proof';
 }
 
-const article = (p: PieceSymbol): string => (p === 'q' ? 'the queen' : `a ${NAME[p]}`);
+const article = (p: PieceSymbol): string => (p === 'q' ? 'the queen' : withArticle(NAME[p]));
 function causeWords(c: WhyCause, voice: 'past' | 'would', named: readonly string[] = []): string {
   const did = voice === 'past';
   // The full name once (the voice rule): a square the turn already named is not said again.
@@ -339,7 +341,7 @@ function keptWords(c: WhyCause): string {
   if (c.direction === 'gain' && c.piece === 'p') return 'won a pawn';
   return c.direction === 'loss' ? `kept your ${NAME[c.piece ?? 'p']} safe` : `won ${c.piece === 'q' ? 'their queen' : article(c.piece ?? 'p').replace(/^a /, 'their ')}`;
 }
-const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+const cap = (s: string): string => openSentence(s);
 /** The concept is said after the cause only when it adds a name (`conceptAddsName`). */
 const withConcept = (cause: string, concept: ConceptId): string =>
   conceptAddsName(concept, cause) ? `${cause}: ${conceptPhrase(concept)}.` : `${cause}.`;

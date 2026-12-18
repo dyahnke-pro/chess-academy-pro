@@ -12,6 +12,7 @@
 //    works (checked on the board with chess.js).
 import { Chess, type Square } from 'chess.js';
 import type { AnalysisLine } from '../types';
+import { MATERIAL_VALUE } from './pieceValues';
 
 export interface ActiveTry {
   san: string;
@@ -38,7 +39,7 @@ export interface BackingGone {
 
 const ONLY_GAP_CP = 50;
 const COST_CP = 100;
-const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+const VALUE = MATERIAL_VALUE;
 const cpOf = (l: AnalysisLine, sgn: number): number => (l.mate != null ? Math.sign(l.mate) * (10_000 - Math.abs(l.mate)) : l.evaluation) * sgn;
 const mv = (c: Chess, u: string) => { try { return c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; } };
 

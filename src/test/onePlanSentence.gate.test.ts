@@ -17,8 +17,10 @@ walk('src');
 const owners = (phrase: string): string[] => files.filter((f) => readFileSync(f, 'utf8').split('\n').some((l) => !/^\s*(\/\/|\*|\/\*)/.test(l) && l.includes(phrase)));
 
 describe('each plan sentence has one producer', () => {
-  it('"So the plan:" is built only by planChoice.methodPlanSentence', () => {
-    expect(owners('So the plan:')).toEqual(['src/services/planChoice.ts']);
+  // The sentence is "The plan: …" since David 2026-12-05 (the plan in its
+  // order and why, never the method recited) — the template is still one.
+  it('"The plan: ${…}" (the method\'s plan) is built only by planChoice.methodPlanSentence', () => {
+    expect(owners('`The plan: ${')).toEqual(['src/services/planChoice.ts']);
   });
   it('"The plan changes here" is built only by planThread.planChangeSentence', () => {
     expect(owners('The plan changes here')).toEqual(['src/services/planThread.ts']);

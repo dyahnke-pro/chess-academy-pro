@@ -44,7 +44,7 @@ import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
 import { mastersMovesSync, respectedMasterMove } from './masterPlayLookup';
 import { evalBand, type EvalBand } from './evalBand';
-import { wcGap } from './winChance';
+import { wcGap, seatCp } from './winChance';
 import { loadedCaptures, decisionWeightOf } from './evalWords';
 import OPENING_CHARACTER from '../data/opening-character.json';
 import { rawFiring } from './firingSwitch';
@@ -52,6 +52,8 @@ import { namedStructureStanding } from './namedStructure';
 import { plyOfFen } from '../utils/plyOfFen';
 import { humanMoveProbabilities } from './humanMove';
 import CLUB_PRACTICE from '../data/club-practice.json';
+import { withMover } from '../utils/sideToMove';
+import { homeSquaresOf, isMinorAtHome } from './development';
 
 export interface Unit { square: string; piece: PieceSymbol }
 export type HabitMoment =
@@ -265,14 +267,14 @@ export const STUDY_SHELF: Record<StudyTheme, { book: string; title: string; auth
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const boardOf = (fen: string): Chess | null => { try { return new Chess(fen); } catch { return null; } };
 const sign = (c: Color): number => (c === 'w' ? 1 : -1);
-/** A read's score from `side`'s chair (mate as ±10000). */
+/** A read's score from `side`'s chair (mate folded, `seatCp`). */
 function cpFor(l: AnalysisLine | undefined, side: Color): number | null {
   if (!l) return null;
-  if (l.mate != null) return sign(side) * (l.mate > 0 ? 10000 : -10000);
-  return l.evaluation == null ? null : sign(side) * l.evaluation;
+  if (l.mate == null && l.evaluation == null) return null;
+  return seatCp(l, side);
 }
 const CENTRE_FILES = new Set(['c', 'd', 'e', 'f']);
-const HOME: Record<string, readonly string[]> = { wn: ['b1', 'g1'], wb: ['c1', 'f1'], bn: ['b8', 'g8'], bb: ['c8', 'f8'] };
+const HOME: Record<string, readonly string[]> = { wn: homeSquaresOf('n', 'w'), wb: homeSquaresOf('b', 'w'), bn: homeSquaresOf('n', 'b'), bb: homeSquaresOf('b', 'b') };
 const minorsHome = (c: Chess, side: Color): number => (['n', 'b'] as const).reduce((n, t) => n + HOME[`${side}${t}`].filter((s) => { const p = c.get(s as Square); return p?.type === t && p.color === side; }).length, 0);
 const kingSquare = (c: Chess, side: Color): string | null => { for (const row of c.board()) for (const p of row) if (p && p.type === 'k' && p.color === side) return p.square; return null; };
 const castled = (c: Chess, side: Color): boolean => { const k = kingSquare(c, side); return !!k && ['g', 'c', 'b', 'h'].includes(k[0]) && k[1] === (side === 'w' ? '1' : '8'); };
@@ -378,8 +380,8 @@ function newThreat(fenBefore: string, san: string): Unit | null {
   if (c.inCheck()) return null;
   const mover = mv.color;
   const fenAfter = c.fen();
-  const asIf = fenAfter.split(' '); asIf[1] = mover; asIf[3] = '-';
-  const probe = boardOf(asIf.join(' '));
+  const asIfFen = withMover(fenAfter, mover) ?? '';
+  const probe = boardOf(asIfFen);
   if (!probe) return null;
   for (const m of probe.moves({ verbose: true })) {
     if (m.from !== mv.to || !m.captured || m.captured === 'p' || m.captured === 'k') continue;
@@ -544,7 +546,7 @@ function attackedPieces(b: Chess, sq: Square, side: Color): boolean {
 }
 
 function asIfToMove(fen: string, side: Color): string {
-  const p = fen.split(' '); p[1] = side; p[3] = '-'; return p.join(' ');
+  return withMover(fen, side) ?? '';
 }
 /** The squares the piece on `sq` can go to without being lost there. */
 function safeSquares(fen: string, sq: string): string[] {
@@ -2290,7 +2292,7 @@ function roundFour(x: R4): HabitMoment[] {
   // developed to the rim", KwbA #61): a knight leaves b1/g1 (b8/g8) for a
   // square off the rim while its usual square (c3/f3, c6/f6) holds a piece of
   // its own side and the rim square (a3/h3, a6/h6) was open to it.
-  if (mv.piece === 'n' && ['b1', 'g1', 'b8', 'g8'].includes(mv.from) && !mv.captured && mv.to[0] !== 'a' && mv.to[0] !== 'h' && (playedCost == null || playedCost <= 50)) {
+  if (mv.piece === 'n' && isMinorAtHome('n', mv.color, mv.from) && !mv.captured && mv.to[0] !== 'a' && mv.to[0] !== 'h' && (playedCost == null || playedCost <= 50)) {
     const r3 = mover === 'w' ? '3' : '6';
     const usual = `${mv.from[0] === 'b' ? 'c' : 'f'}${r3}`;
     const rim = `${mv.from[0] === 'b' ? 'a' : 'h'}${r3}`;

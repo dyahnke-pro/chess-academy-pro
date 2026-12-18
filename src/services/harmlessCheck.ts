@@ -10,6 +10,7 @@ import { legalSeeGainFor } from './positionReadingService';
 import { seatCp } from './winChance';
 import type { ReplyLine } from './bothSaved';
 import { MATERIAL_VALUE as VAL } from './pieceValues';
+import { homeSquaresOf } from './development';
 
 export interface HarmlessCheck {
   /** The side in check. */
@@ -27,8 +28,8 @@ export interface HarmlessCheck {
 }
 
 const HOME: Record<Color, ReadonlySet<string>> = {
-  w: new Set(['b1', 'c1', 'f1', 'g1']),
-  b: new Set(['b8', 'c8', 'f8', 'g8']),
+  w: new Set([...homeSquaresOf('n', 'w'), ...homeSquaresOf('b', 'w')]),
+  b: new Set([...homeSquaresOf('n', 'b'), ...homeSquaresOf('b', 'b')]),
 };
 
 /** `fen`: the board right after the check (the defender to move).

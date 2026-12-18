@@ -8,6 +8,7 @@
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import STATS from '../data/structure-stats.json';
 import { structureNamesOn, shapeNamesOn, type StructureName } from './namedStructure';
+import { homeSquaresOf } from './development';
 
 interface StructRow { games: number; firstMove: Record<string, number>; pieces: Record<string, number>; pawns: Record<string, number>; visits: Record<string, number> }
 interface Stats { games: number; balances: Record<string, number>; structures: Record<string, StructRow>; shapes: Record<string, { games: number; firstMove: Record<string, number> }>; nd5: Record<string, [number, number]>; openSicilian: Record<string, [number, number]> }
@@ -18,7 +19,8 @@ const TITLE: Record<StructureName, string> = {
   stonewall: 'the Stonewall', hedgehog: 'the Hedgehog', benoni: 'the Benoni structure', scheveningen: 'the Scheveningen centre', dragon: 'the Dragon structure',
 };
 const HOME: Record<string, readonly string[]> = {
-  wq: ['d1'], bq: ['d8'], wr: ['a1', 'h1'], br: ['a8', 'h8'], wb: ['c1', 'f1'], bb: ['c8', 'f8'], wn: ['b1', 'g1'], bn: ['b8', 'g8'],
+  wq: homeSquaresOf('q', 'w'), bq: homeSquaresOf('q', 'b'), wr: homeSquaresOf('r', 'w'), br: homeSquaresOf('r', 'b'),
+  wb: homeSquaresOf('b', 'w'), bb: homeSquaresOf('b', 'b'), wn: homeSquaresOf('n', 'w'), bn: homeSquaresOf('n', 'b'),
 };
 const MIN_GAMES = 300;
 const RARE = 0.05;

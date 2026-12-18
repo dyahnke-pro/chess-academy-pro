@@ -16,13 +16,13 @@ import { criticalityFromCandidates } from '../../services/criticalityScan';
 import { rotateStem } from '../../utils/rotateStem';
 import type { HeatState } from '../../services/holdRate';
 import type { ReadLine } from './focusChances';
+import { seatCp } from '../../services/winChance';
 
 export const PROCESS_CUES: readonly string[] = [
   'Before you move: what did their last move change?',
   'Before you move: what can they do to you next?',
 ];
 
-const MATE_CP = 10_000;
 
 export interface ProcessCueInput {
   fen: string;
@@ -49,7 +49,7 @@ export function processCue(i: ProcessCueInput): ProcessCue | null {
   try { if (new Chess(i.fen).turn() !== i.student) return null; } catch { return null; }
   const raw = i.lines.filter((l) => l.moves.length > 0).map((l) => ({
     uci: l.moves[0],
-    cp: l.mate !== null ? (l.mate > 0 ? MATE_CP : -MATE_CP) : l.evaluation,
+    cp: seatCp(l, 'w'),
   }));
   const crit = criticalityFromCandidates(i.fen, raw);
   if (!crit || !crit.isCritical) return null;

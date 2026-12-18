@@ -34,6 +34,7 @@ import { andList, orList } from '../utils/andList';
 import { noPawnCanChallenge } from './outpost';
 import { checkAnswers } from './checkAnswers';
 import { guardOnPaper } from './pinnedCaptures';
+import { withMover } from '../utils/sideToMove';
 
 const NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const CENTER: readonly Square[] = ['d4', 'd5', 'e4', 'e5'];
@@ -119,9 +120,8 @@ function after(fen: string, san: string): { board: Chess; to: Square; from: Squa
 /** The opponent to move: the same board with the side to move flipped. */
 function asIfTheirMove(board: Chess, them: Color): Chess | null {
   if (board.turn() === them) return board;
-  const parts = board.fen().split(' ');
-  parts[1] = them; parts[3] = '-';
-  try { return new Chess(parts.join(' ')); } catch { return null; }
+  const partsFen = withMover(board.fen(), them) ?? '';
+  try { return new Chess(partsFen); } catch { return null; }
 }
 
 /** A pin the slider on `from` makes on a piece of the student's — read by the
@@ -859,18 +859,16 @@ export function anchorSquare(before: Chess, mv: { piece: string; to: string; boa
     if (mv.board.get(sq)) continue;
     if (pawnGuards(before, sq, mover) || pawnGuards(mv.board, sq, them)) continue;
     // A knight or bishop of the mover's that reaches it next move, legally.
-    const fenM = mv.board.fen().split(' ');
-    fenM[1] = mover; fenM[3] = '-';
+    const fenMFen = withMover(mv.board.fen(), mover) ?? '';
     let m: Chess;
-    try { m = new Chess(fenM.join(' ')); } catch { continue; }
+    try { m = new Chess(fenMFen); } catch { continue; }
     const lands = m.moves({ verbose: true }).find((x) => x.to === sq && (x.piece === 'n' || x.piece === 'b'));
     if (!lands) continue;
     // The pawn pushes of theirs that would hit the square next move: with one
     // on the board the square is held for now, never for good.
-    const fenT = mv.board.fen().split(' ');
-    fenT[1] = them; fenT[3] = '-';
+    const fenTFen = withMover(mv.board.fen(), them) ?? '';
     let t: Chess | null;
-    try { t = new Chess(fenT.join(' ')); } catch { t = null; }
+    try { t = new Chess(fenTFen); } catch { t = null; }
     const chasers: string[] = [];
     for (const push of t ? t.moves({ verbose: true }).filter((x) => x.piece === 'p' && !x.captured && !x.promotion) : []) {
       const hitsIt = Math.abs(push.to.charCodeAt(0) - sq.charCodeAt(0)) === 1 && Number(push.to[1]) - Number(sq[1]) === ahead;

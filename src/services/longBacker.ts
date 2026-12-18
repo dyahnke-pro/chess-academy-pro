@@ -6,6 +6,7 @@
 // and a bishop of the capturer's side that has not moved for ten plies or
 // more covers the square after it.
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
+import { MATERIAL_VALUE } from './pieceValues';
 
 export interface LongBacker {
   /** Index of the capture in the game (0-based ply). */
@@ -20,7 +21,7 @@ export interface LongBacker {
   placedAt: number;
 }
 
-const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+const VALUE = MATERIAL_VALUE;
 const MIN_WAIT_PLIES = 10;
 
 export function longBackers(sans: readonly string[]): LongBacker[] {

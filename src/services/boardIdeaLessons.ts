@@ -36,6 +36,7 @@ import { legalSeeGainFor, asIfToMove } from './positionReadingService';
 import { isOutpost } from './outpost';
 import { rawFiring } from './firingSwitch';
 import { occupant } from '../utils/occupant';
+import { homeSquaresOf } from './development';
 
 export interface IdeaPiece { square: Square; piece: PieceSymbol }
 
@@ -199,8 +200,8 @@ function kingDecoyLesson(c: Chess): BoardIdeaLesson | null {
 
 // ── bishop-squares ──
 
-const BISHOP_HOME: Record<Color, Square[]> = { w: ['c1', 'f1'], b: ['c8', 'f8'] };
-const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
+const BISHOP_HOME: Record<Color, readonly Square[]> = { w: homeSquaresOf('b', 'w'), b: homeSquaresOf('b', 'b') };
+const MINOR_HOME: Record<Color, readonly Square[]> = { w: [...homeSquaresOf('n', 'w'), ...homeSquaresOf('b', 'w')], b: [...homeSquaresOf('n', 'b'), ...homeSquaresOf('b', 'b')] };
 
 /** What a bishop on `to` hits on `d`: their pieces (not the king), and a pawn beside their king that only the king guards. */
 function bishopHits(d: Chess, to: Square, owner: Color): IdeaPiece[] {
@@ -612,7 +613,7 @@ function knightRoadFor(c: Chess, owner: Color, weakPawn = false): BoardIdeaLesso
 
 function homeKnightRoadsFor(c: Chess, owner: Color): BoardIdeaLesson | null {
   const foe = other(owner);
-  const homes: Square[] = owner === 'w' ? ['b1', 'g1'] : ['b8', 'g8'];
+  const homes: readonly Square[] = homeSquaresOf('n', owner);
   const pawnHit = (s: Square): boolean => c.attackers(s, foe).some((q) => c.get(q)?.type === 'p');
   const open = (s: Square): boolean => { const p = c.get(s); return (!p || p.color === foe) && !pawnHit(s); };
   for (const h of homes) {
@@ -702,7 +703,7 @@ function castledTrickLesson(c: Chess): BoardIdeaLesson | null {
   return null;
 }
 
-const MINOR_HOMES: Record<Color, Record<'n' | 'b', Square[]>> = { w: { n: ['b1', 'g1'], b: ['c1', 'f1'] }, b: { n: ['b8', 'g8'], b: ['c8', 'f8'] } };
+const MINOR_HOMES: Record<Color, Record<'n' | 'b', readonly Square[]>> = { w: { n: homeSquaresOf('n', 'w'), b: homeSquaresOf('b', 'w') }, b: { n: homeSquaresOf('n', 'b'), b: homeSquaresOf('b', 'b') } };
 /** A knight's natural first square from each home (the move that put it in the way). */
 const KNIGHT_FIRST: Record<string, Square> = { b1: 'c3', g1: 'f3', b8: 'c6', g8: 'f6' };
 

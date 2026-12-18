@@ -24,6 +24,7 @@ import { withMover } from '../utils/sideToMove';
 import { detectPlanRace, kingCatchesPasser, planRaceClause, pushesToPromote, stepsToPromote } from './planRace';
 import { countWord, andList } from '../utils/andList';
 import { absolutePinRay } from './pinGeometry';
+import { MATERIAL_VALUE } from './pieceValues';
 
 export const PIECE_NOUN: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 
@@ -63,10 +64,8 @@ export function pieceEnPrise(chess: Chess, fen: string): boolean {
 export function mateInOneExists(chess: Chess): boolean {
   const probes: Chess[] = [chess];
   try {
-    const parts = chess.fen().split(' ');
-    parts[1] = parts[1] === 'w' ? 'b' : 'w';
-    parts[3] = '-';
-    probes.push(new Chess(parts.join(' ')));
+    const flippedFen = withMover(chess.fen(), chess.turn() === 'w' ? 'b' : 'w');
+    if (flippedFen) probes.push(new Chess(flippedFen));
   } catch { /* the flipped board is illegal — judge the real one only */ }
   for (const p of probes) {
     try {
@@ -720,9 +719,9 @@ export function deriveNextPlanFacts(
       const target = `${wing.side}${r3}` as Square;
       const dark = (sq: string): boolean => (sq.charCodeAt(0) - 96 + Number(sq[1])) % 2 === 0;
       if (fb && fb.type === 'b' && fb.color === enemy && pw && pw.type === 'p' && pw.color === enemy) {
-        const p2 = fen.split(' '); p2[1] = studentColorWB; p2[3] = '-';
+        const p2Fen = withMover(fen, studentColorWB) ?? '';
         let mover: Chess | null = null;
-        try { mover = new Chess(p2.join(' ')); } catch { mover = null; }
+        try { mover = new Chess(p2Fen); } catch { mover = null; }
         const step = mover && !mover.inCheck() ? mover.moves({ verbose: true }).find((m) => m.piece === 'b' && m.to === target && !m.captured && dark(m.from) === dark(fianSq)) : undefined;
         if (mover && step) {
           const base = mover.fen();
@@ -735,8 +734,8 @@ export function deriveNextPlanFacts(
               if (qm.piece !== 'q' || qm.captured) continue;
               const q1 = new Chess(base); q1.move({ from: qm.from, to: qm.to });
               if (legalSeeGainFor(q1.fen(), qm.to, enemy) > 0) continue;
-              const p3 = q1.fen().split(' '); p3[1] = studentColorWB; p3[3] = '-';
-              try { const q2 = new Chess(p3.join(' ')); q2.move({ from: step.from, to: step.to }); if (legalSeeGainFor(q2.fen(), target, enemy) <= 0) { queenTo = qm.to; break; } } catch { /* illegal */ }
+              const p3Fen = withMover(q1.fen(), studentColorWB) ?? '';
+              try { const q2 = new Chess(p3Fen); q2.move({ from: step.from, to: step.to }); if (legalSeeGainFor(q2.fen(), target, enemy) <= 0) { queenTo = qm.to; break; } } catch { /* illegal */ }
             }
           }
           if (legalSeeGainFor(mover.fen(), target, enemy) <= 0 || queenTo) {
@@ -937,10 +936,9 @@ function routeBit(fen: string, sq: Square, namesStudentMoves: boolean): { text: 
 
 export function mobilityMap(chess: Chess, color: Color): Map<string, number> {
   const out = new Map<string, number>();
-  const parts = chess.fen().split(' ');
-  parts[1] = color; parts[3] = '-';
+  const partsFen = withMover(chess.fen(), color) ?? '';
   try {
-    for (const mv of new Chess(parts.join(' ')).moves({ verbose: true })) {
+    for (const mv of new Chess(partsFen).moves({ verbose: true })) {
       out.set(mv.from, (out.get(mv.from) ?? 0) + 1);
     }
   } catch { /* leave empty */ }
@@ -1201,7 +1199,7 @@ function passerStopper(fen: string, square: string, color: Color): { front: Squa
  *  the piece it takes comes off, and the capturer comes off when the exchange
  *  costs it (a pawn capturer leaves the piece count alone). */
 export function settledPieceLead(fen: string, color: Color): number {
-  const V: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+  const V = MATERIAL_VALUE;
   let c: Chess;
   try { c = new Chess(fen); } catch { return 0; }
   let lead = 0;

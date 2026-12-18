@@ -41,10 +41,11 @@ import { type EngineLine, lineScore, playLine, sortedLines } from './engineLineR
 import { pawnHook } from './moveInsight';
 import { openingAtPosition, openingPositionsLoaded } from './openingPositions';
 import type { IdeaKind } from './ideaKind';
-import { materialBalance } from './pieceValues';
+import { materialBalance, CAPTURE_VALUE } from './pieceValues';
 import { findPins } from './pinGeometry';
 import { findXrays, legalSeeGainFor, pressureCount } from './positionReadingService';
 import { occupant } from '../utils/occupant';
+import { CENTRAL_SQUARES } from './keySquares';
 
 const FILES = 'abcdefgh';
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
@@ -1248,7 +1249,7 @@ function kickedJustNow(prior: { fenBefore: string; san: string }, fen: string): 
   const side = c.turn(); const kicker = other(side);
   const king = kingOf(c, kicker);
   if (!king) return null;
-  const V: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 99 };
+  const V = CAPTURE_VALUE;
   const zone = [-1, 0, 1].flatMap((df) => [-1, 0, 1].map((dr) => sq(fileOf(king) + df, rankOf(king) + dr))).filter((y): y is Square => !!y && y !== king);
   const back = side === 'w' ? -1 : 1;
   for (const v of c.board().flat()) {
@@ -1670,8 +1671,8 @@ function pawnOffer(fen: string, lines: readonly EngineLine[]): PlanIdea | null {
 }
 
 // ── line-plan ──────────────────────────────────────────────────────────────
-const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
-const CENTRE = new Set(['c4', 'd4', 'e4', 'f4', 'c5', 'd5', 'e5', 'f5']);
+const VALUE = CAPTURE_VALUE;
+const CENTRE = new Set(CENTRAL_SQUARES);
 /** Legal moves of `side`'s piece on `from` on `fen`, the side put on move ([] when it cannot be). */
 function movesFrom(fen: string, side: Color, from: string): Move[] {
   const f = withMover(fen, side);

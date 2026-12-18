@@ -158,6 +158,14 @@ export function computeExchangeLedger(
   return w.at(sans.length);
 }
 
+/** THE WORTH OF CAPTURED UNITS, summed in the one place a capture sum lives
+ *  (oneLineReader gate): pawns 1, minors 3, rook 5, queen 9; a king or an
+ *  unknown letter counts nothing. A caller that walks a line collects what
+ *  was taken and asks here, never adds piece values itself. */
+export function capturedWorth(pieces: readonly string[]): number {
+  return pieces.reduce((n, p) => n + (VALUE[p as PieceLetter] ?? 0), 0);
+}
+
 /** "two knights", "a rook and a pawn" — grouped by piece so the ledger reads
  *  the way a coach says it, never as a point total. */
 function nameSide(pieces: readonly PieceLetter[]): string {

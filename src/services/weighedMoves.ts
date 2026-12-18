@@ -27,7 +27,7 @@
 // square ruled out only for what the board shows goes wrong there.
 //
 // PURE: chess.js, the human model's weights and the one cost walker. No engine.
-import { MATERIAL_VALUE } from './pieceValues';
+import { MATERIAL_VALUE, CAPTURE_VALUE } from './pieceValues';
 import { lineStory, changeReason, changeReasonRead } from './futures';
 import { Chess, type Color, type Move, type Square, type PieceSymbol } from 'chess.js';
 import { humanMoveProbabilities, type ScoredMove } from './humanMove';
@@ -1194,7 +1194,7 @@ function longDiagonalAim(b: Chess, sq: Square, side: Color): { piece: PieceSymbo
   }
   return best;
 }
-const PIECE_ORDER: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 10 };
+const PIECE_ORDER = CAPTURE_VALUE;
 
 function reachFrom(fenAfter: string, sq: string, side: Color): number {
   const p = fenAfter.split(' ');

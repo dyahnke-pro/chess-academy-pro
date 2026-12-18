@@ -15,7 +15,8 @@ import type { AnalysisLine } from '../types';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { seatPieceWords } from './pieceRef';
 import { isOutpost, noPawnCanChallenge } from './outpost';
-import { MATERIAL_VALUE } from './pieceValues';
+import { MATERIAL_VALUE, CAPTURE_VALUE } from './pieceValues';
+import { homeSquaresOf } from './development';
 
 export interface MoveStop {
   /** `square`: a development square taken from their knight. `break`: their
@@ -307,7 +308,7 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
     const fa = sideToMoveAs(fenAfter, them0(me));
     if (fb && fa && !boardIsCheck(fenAfter)) {
       const seenSq = new Set<string>();
-      const V: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 99 };
+      const V = CAPTURE_VALUE;
       const caps = new Chess(fb).moves({ verbose: true }).filter((y) => y.captured).sort((a, b) => V[a.piece] - V[b.piece]);
       for (const x of caps) {
         if (x.to === moved.from || x.to === moved.to || seenSq.has(x.to)) continue;
@@ -360,7 +361,7 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
     // A pawn's cover is the knight-square block's job above; this is a piece's.
     const pieceMoved = boardBefore.get(moved.from as Square)?.type !== 'p';
     if (quiet && pieceMoved && fb && fa && !boardIsCheck(fenAfter)) {
-      const homes: Record<string, string[]> = them === 'w' ? { n: ['b1', 'g1'], b: ['c1', 'f1'] } : { n: ['b8', 'g8'], b: ['c8', 'f8'] };
+      const homes: Record<string, readonly string[]> = { n: homeSquaresOf('n', them), b: homeSquaresOf('b', them) };
       for (const x of new Chess(fb).moves({ verbose: true })) {
         if ((x.piece !== 'n' && x.piece !== 'b') || !homes[x.piece].includes(x.from) || x.captured || x.san.includes('+')) continue;
         const rel = them === 'w' ? Number(x.to[1]) : 9 - Number(x.to[1]);

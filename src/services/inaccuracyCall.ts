@@ -50,7 +50,7 @@ import { bishopShutBy } from './theirMoveCost';
 import type { CauseDetail } from './mistakeCause';
 import { positionalReason } from './positionalReason';
 import { landedTacticFor } from './pvPlayback';
-import { proofCut } from './exchangeLedger';
+import { proofCut, capturedWorth } from './exchangeLedger';
 import { openSentence } from '../utils/openSentence';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { replyPunishment } from './moveAllowed';
@@ -1971,7 +1971,7 @@ function backAnyway(fenBefore: string, sans: readonly string[], moverColor: 'whi
   try { before = new Chess(fenBefore); } catch { return 0; }
   const c = new Chess(fenBefore);
   const seen = new Set<string>();
-  let back = 0;
+  const back: string[] = [];
   for (let i = 0; i < sans.length; i += 1) {
     let m;
     try { m = c.move(sans[i]); } catch { break; }
@@ -1982,9 +1982,9 @@ function backAnyway(fenBefore: string, sans: readonly string[], moverColor: 'whi
     const was = before.get(m.to as never) as { type?: string; color?: string } | undefined;
     if (!was || was.color === mover || was.type !== m.captured) continue;
     if (legalSeeGainFor(fenBefore, m.to as never, mover) <= 0) continue;
-    back += MATERIAL_VALUE[m.captured] ?? 0;
+    back.push(m.captured);
   }
-  return back;
+  return capturedWorth(back);
 }
 
 /** The better move's own engine line avoids the mate the played move walked

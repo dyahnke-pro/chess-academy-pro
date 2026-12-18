@@ -23,7 +23,7 @@
 // move itself must not just lose the piece that makes it. PURE: chess.js + SEE.
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { legalSeeGainFor, pressureCount } from './positionReadingService';
-import { CAPTURE_VALUE as VALUE } from './pieceValues';
+import { CAPTURE_VALUE as VALUE, MATERIAL_VALUE } from './pieceValues';
 import { withMover } from '../utils/sideToMove';
 import { occupant } from '../utils/occupant';
 
@@ -182,7 +182,7 @@ export function isGuardRemovalMove(fen: string, from: string, to: string): boole
 // situationLesson 'guard-off', boardIdeaLessons 'removes-defender' and
 // 'dislodge-guard' — now read here; the lessons only word it).
 
-const UNIT_VAL: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+const UNIT_VAL = MATERIAL_VALUE;
 const otherSide = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 function unitsOf(c: Chess, col: Color): Array<{ square: Square; piece: PieceSymbol }> {
   const out: Array<{ square: Square; piece: PieceSymbol }> = [];

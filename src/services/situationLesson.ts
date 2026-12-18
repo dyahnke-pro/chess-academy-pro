@@ -41,6 +41,8 @@ import { isPassedPawnAt, pawnsOf } from './boardStructure';
 import { findWeakPawns, legalSeeGainFor, rookStandsBehindPasser, pressureCount, findXrays } from './positionReadingService';
 import { boardIdeaLessons, boardIdeaSquares, type BoardIdeaLesson } from './boardIdeaLessons';
 import { occupant } from '../utils/occupant';
+import { withMover } from '../utils/sideToMove';
+import { homeSquaresOf, isMinorAtHome } from './development';
 
 export interface PieceAt { square: Square; piece: PieceSymbol }
 
@@ -305,7 +307,7 @@ export type SituationLesson =
   | BoardIdeaLesson;
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
-const MINOR_HOME: Record<Color, Square[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
+const MINOR_HOME: Record<Color, readonly Square[]> = { w: [...homeSquaresOf('n', 'w'), ...homeSquaresOf('b', 'w')], b: [...homeSquaresOf('n', 'b'), ...homeSquaresOf('b', 'b')] };
 /** A minor on its OWN starting square (a knight on b/g, a bishop on c/f). */
 const minorAtHome = (color: Color, p: PieceAt): boolean => MINOR_HOME[color].includes(p.square) && p.piece === ('bg'.includes(p.square[0]) ? 'n' : 'b');
 
@@ -1300,7 +1302,7 @@ function queensHitCheckLesson(fenBefore: string, san: string): SituationLesson |
   return { id: 'queens-hit-check', owner, queen: q.square, hitBy, theirQueen: tq.square, theirHitBy, checks, played: checks.includes(san) };
 }
 
-const HOME_KNIGHT: Record<Color, Square[]> = { w: ['b1', 'g1'], b: ['b8', 'g8'] };
+const HOME_KNIGHT: Record<Color, readonly Square[]> = { w: homeSquaresOf('n', 'w'), b: homeSquaresOf('n', 'b') };
 /** On the board the move is played from: the other side's rim knight (a/h file
  *  or its first/last rank, off its home squares, not attacked) with one or two
  *  squares it can go to without being lost there — what the mover can restrict. */
@@ -1763,7 +1765,7 @@ function exchangeNoFilesLesson(c: Chess): SituationLesson | null {
     }
     if (!dead) continue;
     let outpost: { square: Square; pawn: Square; there: boolean } | undefined;
-    const asFoe = c.turn() === foe ? c : (() => { try { const f = c.fen().split(' '); f[1] = foe; f[3] = '-'; return new Chess(f.join(' ')); } catch { return null; } })();
+    const asFoe = c.turn() === foe ? c : (() => { try { return new Chess(withMover(c.fen(), foe) ?? ''); } catch { return null; } })();
     for (const n of pieces(c, foe).filter((p) => p.piece === 'n')) {
       const reach: Array<{ sq: Square; there: boolean }> = [{ sq: n.square, there: true }, ...(asFoe ? asFoe.moves({ square: n.square, verbose: true }).filter((m) => !m.captured).map((m) => ({ sq: m.to, there: false })) : [])];
       for (const r of reach) {
@@ -2023,7 +2025,7 @@ function pinMove(x: Chess, owner: Color): { san: string; from: Square } | null {
 }
 
 /** A bishop still on its starting square (the wait is for a bishop that has come out and not yet committed). */
-const bishopHome = (sq: string): boolean => ['c1', 'f1', 'c8', 'f8'].includes(sq);
+const bishopHome = (sq: string): boolean => isMinorAtHome('b', 'w', sq) || isMinorAtHome('b', 'b', sq);
 
 function knightPinWaitLesson(fenBefore: string, san: string, c: Chess): SituationLesson | null {
   const pre = new Chess(fenBefore); const m = pre.move(san);
@@ -2034,7 +2036,7 @@ function knightPinWaitLesson(fenBefore: string, san: string, c: Chess): Situatio
     if (m.to === g.pinSquare) {
       const p = pinMove(new Chess(fenBefore), owner);
       if (p && p.from === m.from) {
-        const home = (m.color === 'b' ? ['c8', 'f8'] : ['c1', 'f1']).includes(m.from);
+        const home = isMinorAtHome('b', m.color, m.from);
         return { id: 'knight-pin-wait', event: 'pin', owner, home: g.home, knight: g.knight, queen: g.queen, bishop: m.to, pinSquare: g.pinSquare, secondMove: !home };
       }
     }
@@ -2431,7 +2433,7 @@ function forcedRecaptureLesson(fenBefore: string, san: string, c: Chess): Situat
   return { id: 'forced-recapture', event: 'must', owner, capturer: { square: m.to, piece: m.piece }, hits, ways };
 }
 
-const HOME_BISHOP: Record<Color, Square[]> = { w: ['c1', 'f1'], b: ['c8', 'f8'] };
+const HOME_BISHOP: Record<Color, readonly Square[]> = { w: homeSquaresOf('b', 'w'), b: homeSquaresOf('b', 'b') };
 function bishopSquares(c: Chess, sq: Square, color: Color): Square[] {
   const out: Square[] = [];
   for (const [df, dr] of DIAGS) for (let f = fileOf(sq) + df, r = rankOf(sq) + dr, s = squareOf(f, r); s; f += df, r += dr, s = squareOf(f, r)) {

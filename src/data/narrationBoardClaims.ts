@@ -16,6 +16,7 @@
 // a missed check is a smaller harm than a gate that cries wolf.
 
 import { Chess, type Square } from 'chess.js';
+import { CAPTURE_VALUE } from '../services/pieceValues';
 
 interface BoardClaimViolation {
   claim: string;
@@ -27,7 +28,7 @@ const FILES = 'abcdefgh';
 const PIECE_LETTER: Record<string, string> = {
   pawn: 'p', knight: 'n', bishop: 'b', rook: 'r', queen: 'q', king: 'k',
 };
-const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+const VALUE = CAPTURE_VALUE;
 
 function pawnFiles(chess: Chess, color: Color): number[] {
   const counts = new Array<number>(8).fill(0);

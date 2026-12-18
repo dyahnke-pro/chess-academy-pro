@@ -34,3 +34,22 @@ export function evalBandWords(band: EvalBand, side: 'better' | 'worse'): string 
   if (band === 'decisive') return side === 'better' ? 'winning' : 'losing';
   return `${band} ${side}`;
 }
+
+/** How the engine rates a move that costs `costCp` beside its best: 'best'
+ *  within ten centipawns, else 'about level with the best' — the one wording,
+ *  read by every renderer that says it. */
+export function nearBestWords(costCp: number | null): string {
+  return costCp != null && costCp <= 10 ? 'best' : 'about level with the best';
+}
+
+/** The standing a line leaves the side `seat` in (the renderer's words read
+ *  this one table). */
+export type TryStanding = 'mate-for' | 'mate-against' | 'level' | 'little' | 'clearly' | 'winning';
+const STANDING_OF_BAND: Record<EvalBand, TryStanding> = { level: 'level', slightly: 'little', clearly: 'clearly', decisive: 'winning' };
+export function tryStandingOf(cp: number | null, mate: number | null, seat: 'w' | 'b'): { band: TryStanding; ahead: boolean } | null {
+  if (mate !== null) return { band: (mate > 0) === (seat === 'w') ? 'mate-for' : 'mate-against', ahead: (mate > 0) === (seat === 'w') };
+  if (cp === null) return null;
+  const mine = seat === 'w' ? cp : -cp;
+  // The band is the one eval ladder's (`evalBand`); only its names are this table's.
+  return { band: STANDING_OF_BAND[evalBand(mine)], ahead: mine > 0 };
+}

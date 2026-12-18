@@ -20,11 +20,12 @@ import type { EngineJudgement } from './engineJudgements';
 import { Chess, type Square } from 'chess.js';
 import { evalBand, type EvalBand } from './evalBand';
 import { expectedScore, seatCp } from './winChance';
-import { materialBalance } from './pieceValues';
+import { materialBalance, CAPTURE_VALUE } from './pieceValues';
 import { leadUpWords } from './exchangeLedger';
 import { hasMateThreat, mustDefendPieces } from './threatOut';
 import { tradeGifts, type TradeGift } from './tradeQuality';
 import { respectedMasterMove } from './masterPlayLookup';
+import { homeSquaresOf } from './development';
 
 export interface EvalLine { evaluation: number; mate: number | null; moves: readonly string[];
   /** The played move priced by the board-after search (`storedFanBefore`), not a line of this board's own read. */
@@ -325,7 +326,7 @@ export function realChoice(fen: string, ucis: readonly string[], played: string 
   }
   return ms.length > 0 && ms.every(hit);
 }
-const UNIT_VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+const UNIT_VALUE = CAPTURE_VALUE;
 const CLEARLY_AHEAD_CP = 150;
 
 /** Captures on the board for both sides: at least `LOADED_CAPTURES` in all,
@@ -393,7 +394,7 @@ export interface MoveVerdict {
   turning: { before: 'level' | 'better'; now: EvalBand } | null;
 }
 
-const MINOR_HOME: Record<Side, readonly string[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
+const MINOR_HOME: Record<Side, readonly string[]> = { w: [...homeSquaresOf('n', 'w'), ...homeSquaresOf('b', 'w')], b: [...homeSquaresOf('n', 'b'), ...homeSquaresOf('b', 'b')] };
 
 /** Is the piece on `sq` attacked by a pawn of the other side on `fen`? */
 function kickedByPawn(fen: string, sq: string, color: Side): boolean {

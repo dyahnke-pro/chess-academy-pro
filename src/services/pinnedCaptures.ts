@@ -17,8 +17,9 @@
 // Data only: `teachingSentence.renderPinnedCapture` writes the sentence.
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { legalSeeGainFor, bestCaptureGainFor } from './positionReadingService';
+import { CAPTURE_VALUE } from './pieceValues';
 
-const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+const VALUE = CAPTURE_VALUE;
 const NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 

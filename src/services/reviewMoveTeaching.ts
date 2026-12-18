@@ -30,6 +30,7 @@ import { computeMoveFundamentals } from './moveFundamentals';
 import { andList, countWord } from '../utils/andList';
 import { pieceRef } from './pieceRef';
 import { actsFromItsSquare, exchangeEnd } from './material';
+import { withMover } from '../utils/sideToMove';
 
 // Q1 — OCCUPATION. A pawn reaching one of these has staked the centre.
 const CENTER = new Set(CORE_CENTER);
@@ -990,10 +991,9 @@ export function buildReviewMoveTeachingFact(
     // so it is said in place of the general "toward safety".
     if (!outOfCheck && heavyMinor > 6) {
       try {
-        const parts = mv.before.split(' ');
-        parts[1] = mv.color === 'w' ? 'b' : 'w'; parts[3] = '-';
+        const partsFen = withMover(mv.before, mv.color === 'w' ? 'b' : 'w') ?? '';
         const isCheck = (m: Move): boolean => m.san.includes('+') || m.san.includes('#');
-        const before = new Chess(parts.join(' ')).moves({ verbose: true }).filter(isCheck);
+        const before = new Chess(partsFen).moves({ verbose: true }).filter(isCheck);
         const after = new Chess(mv.after).moves({ verbose: true }).filter(isCheck);
         const still = new Set(after.map((m) => `${m.from}${m.to}`));
         const gone = [...new Set(before.filter((m) => !still.has(`${m.from}${m.to}`) && !m.captured).map((m) => m.to))].sort();

@@ -10,6 +10,7 @@
 // Said only when the move CREATES the structure (it was not on the board
 // before), from the student's seat. Pure (chess.js).
 import { Chess, type Color } from 'chess.js';
+import { openSentence } from '../utils/openSentence';
 
 export type StructureName =
   | 'carlsbad' | 'french-chain' | 'kid-chain' | 'maroczy' | 'stonewall' | 'hedgehog' | 'benoni' | 'scheveningen' | 'dragon';
@@ -279,7 +280,7 @@ export function namedStructureBasisLine(s: NamedStructure, student: Color): stri
   const otherSq = s.owner === student ? theirs : mine;
   const other = otherSq.length === 0 ? '' : ` against ${s.owner === student ? 'their' : 'your'} ${pawnsWord(otherSq.length)} on ${andList(otherSq)}`;
   const gone = s.basis.gone.map(([side, file]) => `${side === student ? 'your' : 'their'} ${file}-pawn`);
-  const title = s.title.charAt(0).toUpperCase() + s.title.slice(1);
+  const title = openSentence(s.title);
   return `${title} is ${first}${other}${gone.length ? `, with ${andList(gone)} gone` : ''}${s.basis.from ? `, as in ${s.basis.from}` : ''}.`;
 }
 

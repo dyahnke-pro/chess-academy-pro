@@ -32,6 +32,7 @@ import { andList, orList } from '../utils/andList';
 import { openSentence } from '../utils/openSentence';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { occupant } from '../utils/occupant';
+import { withMover } from '../utils/sideToMove';
 
 /** A pawn move that STARTS a fight with an enemy pawn: it takes one that has
  *  stood its ground, attacks one, or lands where one attacks it. Taking what
@@ -298,10 +299,9 @@ export function pawnBreak(fenBefore: string, san: string, whose: 'your' | 'their
   // guarding it, and the other's cost is said.
   const answer = ((): string => {
     if (!attacks || mv.captured) return '';
-    const parts = after.fen().split(' ');
-    parts[1] = me; parts[3] = '-';
+    const partsFen = withMover(after.fen(), me) ?? '';
     let pass: Chess;
-    try { pass = new Chess(parts.join(' ')); } catch { return ''; }
+    try { pass = new Chess(partsFen); } catch { return ''; }
     const x = pass.moves({ verbose: true }).find((m) => m.from === mv.to && m.to === struck);
     if (!x) return '';
     const took = new Chess(pass.fen()); took.move(x.san);

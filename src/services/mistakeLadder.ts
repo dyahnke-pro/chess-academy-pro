@@ -32,6 +32,9 @@ import type { HeatState } from './holdRate';
 import { classifyMisconceptionNow } from './misconceptionClassifier';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import { bareDestination, emptySlot, filled, spokenText, type CorrectionSlots, type SlotEmpty, type SlotFill } from './turnSlots';
+import { MATERIAL_VALUE } from './pieceValues';
+import { openSentence } from '../utils/openSentence';
+import { withArticle } from '../utils/andList';
 
 /** The four kinds of mistake (COACH-PERSONA §4), each fixed differently. */
 export type MistakeKind = 'didnt-check' | 'didnt-know' | 'miscalculated' | 'wrong-order';
@@ -109,13 +112,13 @@ export interface LadderInput {
 }
 
 const NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
-const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+const VALUE = MATERIAL_VALUE;
 
 function uciOf(m: { from: string; to: string; promotion?: string }): string { return `${m.from}${m.to}${m.promotion ?? ''}`; }
 function playUci(c: Chess, u: string): ReturnType<Chess['move']> | null {
   try { return c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; }
 }
-function cap(s: string): string { return s && !/^[a-h][1-8x]/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function cap(s: string): string { return openSentence(s); }
 /** Learn names the student's move "your move", never "it" at a sentence start. */
 function yourMove(s: string): string { return s.replace(/^It\b/, 'Your move'); }
 
@@ -222,7 +225,7 @@ export function chanceSlipped(fenBefore: string, bestLineUci: readonly string[])
     const won = o.events
       .filter((e) => e.kind === 'material' && e.color === me && e.piece !== null && VALUE[e.piece] >= 3 && VALUE[e.piece] <= o.net)
       .sort((a, b) => VALUE[b.piece as PieceSymbol] - VALUE[a.piece as PieceSymbol])[0];
-    if (won?.piece) return `Your move let a chance slip: there was ${won.piece === 'q' ? 'their queen' : `a ${NAME[won.piece]}`} to win.`;
+    if (won?.piece) return `Your move let a chance slip: there was ${won.piece === 'q' ? 'their queen' : withArticle(NAME[won.piece])} to win.`;
     return `Your move let a chance slip: there was ${o.net === 1 ? 'a pawn' : 'material'} to win.`;
   } catch { /* unreadable */ }
   return null;
@@ -335,7 +338,7 @@ export function betterMoveFallback(direction: MistakeLadder['direction'], fenBef
   // rung 3's cue may be about a piece of that name (it adds, never repeats).
   const t = threatsOn(fenBefore)[0];
   const met = t ? (t.mate ? ' that met their mate threat' : ' that met their threat') : '';
-  return `There was a ${forcing ? '' : 'calm '}move${met} and kept everything you had.`;
+  return `There was ${forcing ? 'a ' : 'a calm '}move${met} and kept everything you had.`;
 }
 
 /** A JOB THE BOARD DOES NOT SHOW is not said: a flight square ("luft") is the

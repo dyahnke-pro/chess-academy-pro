@@ -18,6 +18,7 @@
 import { rawFiring } from './firingSwitch';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { andList } from '../utils/andList';
+import { withMover } from '../utils/sideToMove';
 
 export interface WingWithoutPieces {
   wing: 'queenside' | 'kingside';
@@ -154,10 +155,9 @@ export function deadWingAfter(fenBefore: string, san: string): DeadWing | null {
   if (!now) return null;
   if (rawFiring()) return now;
   const side = now.side;
-  const flipped = fenBefore.split(' ');
-  flipped[1] = side; flipped[3] = '-';
+  const flippedFen = withMover(fenBefore, side) ?? '';
   let before: DeadWing | null = null;
-  try { before = deadWing(flipped.join(' ')); } catch { before = null; }
+  try { before = deadWing(flippedFen); } catch { before = null; }
   if (!before || before.wing !== now.wing) return now;
   if (!changed) return null;
   const old = new Set(before.action);
@@ -194,9 +194,9 @@ export function quietWing(fen: string): QuietWing | null {
     if (hit.some((u) => u.type !== 'p' || !c.attackers(u.square, u.color).some((g) => c.get(g)?.type === 'p'))) continue;
     const pushes: QuietWing['pushes'] = { w: [], b: [] };
     for (const side of ['w', 'b'] as const) {
-      const parts = fen.split(' '); parts[1] = side; parts[3] = '-';
+      const partsFen = withMover(fen, side) ?? '';
       let b: Chess;
-      try { b = new Chess(parts.join(' ')); } catch { continue; }
+      try { b = new Chess(partsFen); } catch { continue; }
       for (const m of b.moves({ verbose: true })) {
         if (m.piece !== 'p' || m.captured || m.promotion || !files.includes(m.to[0])) continue;
         const r = Number(m.to[1]) + (side === 'w' ? 1 : -1);

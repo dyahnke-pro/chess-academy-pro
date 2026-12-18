@@ -131,10 +131,7 @@ export interface TakesFirst {
   then?: { san: string; hits: readonly string[] } | null;
 }
 
-const lineCp = (l: { evaluation: number; mate?: number | null }, me: 'w' | 'b'): number => {
-  const v = l.mate !== null && l.mate !== undefined ? (l.mate > 0 ? 100_000 : -100_000) : l.evaluation;
-  return me === 'w' ? v : -v;
-};
+const lineCp = (l: { evaluation: number; mate?: number | null }, me: 'w' | 'b'): number => seatCp(l, me);
 
 /** The attacked piece takes or checks first instead of retreating. */
 export function takesFirst(fenBefore: string, san: string, bestUci: string | null, lines: ReadonlyArray<{ evaluation: number; mate?: number | null; moves: readonly string[] }>): TakesFirst | null {
@@ -217,7 +214,7 @@ export function checkFirst(fenBefore: string, san: string, after: readonly Analy
   try { c = new Chess(fenBefore); c.move(san); } catch { return null; }
   const fenAfter = c.fen();
   const actor = c.turn();
-  const cpOf = (l: AnalysisLine): number => (l.mate != null ? (l.mate > 0 ? 100_000 : -100_000) : l.evaluation ?? 0);
+  const cpOf = (l: AnalysisLine): number => seatCp({ evaluation: l.evaluation ?? 0, mate: l.mate }, 'w');
   const best = after[0];
   if (!best?.moves?.[0]) return null;
   const bestUci = best.moves[0];

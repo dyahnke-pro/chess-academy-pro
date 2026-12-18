@@ -32,8 +32,10 @@ import type { CandidateWhy } from './coachFact';
 import { findXrays } from './positionReadingService';
 import { trappedAt, lineTakesPiece } from './trappedPiece';
 import { pieceCornered, pieceSafeSquares } from './queenNet';
+import { sideToMoveAs } from './threatOut';
+import { CAPTURE_VALUE } from './pieceValues';
 
-export const STRIKE_VALUE: Readonly<Record<PieceSymbol, number>> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+export const STRIKE_VALUE = CAPTURE_VALUE;
 
 export interface StrikeUnit { piece: PieceSymbol; square: Square; color: Color }
 
@@ -142,9 +144,8 @@ function raysOf(piece: PieceSymbol): ReadonlyArray<[number, number]> {
 
 /** The board with `c` to move (castling kept, en passant cleared). */
 function withTurn(b: Chess, c: Color): Chess | null {
-  const f = b.fen().split(' ');
-  if (f[1] === c) return new Chess(b.fen());
-  try { return new Chess([f[0], c, f[2], '-', '0', '1'].join(' ')); } catch { return null; }
+  const f = sideToMoveAs(b.fen(), c);
+  return f ? new Chess(f) : null;
 }
 
 /** A square a unit of `c` worth `value` can stand on: the other side does not

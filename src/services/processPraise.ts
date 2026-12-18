@@ -11,15 +11,12 @@ import { Chess } from 'chess.js';
 import { legalSeeGain } from './positionReadingService';
 import { processPraiseLine, type ProcessKind } from './dnaRules';
 import type { PriorMove } from './inaccuracyCall';
+import { withMover } from '../utils/sideToMove';
 
 /** The side to move flipped (a null move): what THEY could do if it were
  *  their turn. Null when the flip is illegal (in check). */
 function flipped(fen: string): string | null {
-  const f = fen.split(' ');
-  f[1] = f[1] === 'w' ? 'b' : 'w';
-  f[3] = '-';
-  const out = f.join(' ');
-  try { const c = new Chess(out); return c.inCheck() ? null : out; } catch { return null; }
+  return withMover(fen, fen.split(' ')[1] === 'w' ? 'b' : 'w');
 }
 
 /** THEIR THREATS on a board where the student is to move: a mate in one, or

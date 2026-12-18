@@ -7,6 +7,7 @@
 // move (chess.js). Both seats.
 import { Chess, type Square } from 'chess.js';
 import { occupant } from '../utils/occupant';
+import { CAPTURE_VALUE } from './pieceValues';
 
 export interface RoutePileOn {
   san: string;
@@ -18,7 +19,7 @@ export interface RoutePileOn {
   partner: { piece: string; square: string; sameNow: boolean };
 }
 
-const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+const VALUE = CAPTURE_VALUE;
 const mv = (c: Chess, u: string) => { try { return c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; } };
 
 /** `line`: the engine's best line after the move, UCI, the reply first. */

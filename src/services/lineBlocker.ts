@@ -7,6 +7,7 @@
 // renderer words it. One per side, the first slider by square.
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
+import { withMover } from '../utils/sideToMove';
 
 export interface LineBlocker {
   side: Color;
@@ -41,23 +42,23 @@ export function lineBlocker(fen: string, side: Color): LineBlocker | null {
           } else {
             if (x.color !== them || x.type === 'k') break;
             // the blocker must be free to move (else nothing is "tied")
-            const parts = fen.split(' '); parts[1] = them; parts[3] = '-';
+            const partsFen = withMover(fen, them) ?? '';
             let tm: Chess;
-            try { tm = new Chess(parts.join(' ')); } catch { break; }
+            try { tm = new Chess(partsFen); } catch { break; }
             if (tm.inCheck() || tm.moves({ square: blocker.square }).length === 0) break;
             // a blocker that can take the slider is not tied, it is a trade on offer
             if (tm.moves({ square: blocker.square, verbose: true }).some((m) => m.to === p.square)) break;
             // Safe now, with the blocker in place …
-            const now = fen.split(' '); now[1] = side; now[3] = '-';
+            const nowFen = withMover(fen, side) ?? '';
             let g0: number;
-            try { g0 = legalSeeGainFor(now.join(' '), s, side); } catch { break; }
+            try { g0 = legalSeeGainFor(nowFen, s, side); } catch { break; }
             if (g0 > 0) break;
             // … and with the blocker gone, taking the unit wins material.
             const without = new Chess(fen);
             without.remove(blocker.square);
-            const w2 = without.fen().split(' '); w2[1] = side; w2[3] = '-';
+            const w2Fen = withMover(without.fen(), side) ?? '';
             let g: number;
-            try { g = legalSeeGainFor(w2.join(' '), s, side); } catch { break; }
+            try { g = legalSeeGainFor(w2Fen, s, side); } catch { break; }
             if (g > 0) return { side, slider: { piece: p.type, square: p.square }, blocker, target: { piece: x.type, square: s } };
             break;
           }

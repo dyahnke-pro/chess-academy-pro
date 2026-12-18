@@ -6,6 +6,7 @@
 // `teachingSentence` words it.
 import { Chess, type Color } from 'chess.js';
 import { legalSeeGainFor, asIfToMove } from './positionReadingService';
+import { seatCp } from './winChance';
 
 export interface CastleFirst {
   side: Color;
@@ -125,7 +126,7 @@ export function uncastledTarget(
   if (!k || k.type !== 'k' || k.color !== them) return null;
   let checks = safeChecks(fen, side).map((x) => x.san);
   if (lines && lines.length) {
-    const score = (l: { cp: number | null; mate: number | null }): number => (l.mate !== null ? (l.mate > 0 ? 100000 : -100000) : (l.cp ?? 0)) * (side === 'w' ? 1 : -1);
+    const score = (l: { cp: number | null; mate: number | null }): number => seatCp({ evaluation: l.cp ?? 0, mate: l.mate }, side);
     const best = Math.max(...lines.map(score));
     const kept = new Set<string>();
     for (const l of lines) {

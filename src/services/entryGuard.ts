@@ -6,6 +6,8 @@
 // the renderer words it. One per side: the first rook, then queen, by square.
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
+import { withMover } from '../utils/sideToMove';
+import { CAPTURE_VALUE } from './pieceValues';
 
 export interface EntryGuard {
   side: Color;
@@ -14,16 +16,16 @@ export interface EntryGuard {
   target: { piece: PieceSymbol; square: Square };
 }
 
-const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+const VALUE = CAPTURE_VALUE;
 
 export function entryGuard(fen: string, side: Color): EntryGuard | null {
   let c: Chess;
   try { c = new Chess(fen); } catch { return null; }
   if (c.inCheck()) return null;
   const them: Color = side === 'w' ? 'b' : 'w';
-  const parts = fen.split(' '); parts[1] = side; parts[3] = '-';
+  const partsFen = withMover(fen, side) ?? '';
   let mv: Chess;
-  try { mv = new Chess(parts.join(' ')); } catch { return null; }
+  try { mv = new Chess(partsFen); } catch { return null; }
   if (mv.inCheck()) return null;
   for (const m of mv.moves({ verbose: true })) {
     if ((m.piece !== 'r' && m.piece !== 'q') || m.captured) continue;
@@ -32,17 +34,17 @@ export function entryGuard(fen: string, side: Color): EntryGuard | null {
     const g = mv.get(att[0]);
     if (!g || (g.type !== 'n' && g.type !== 'b')) continue;
     // With the guard in place the square costs material.
-    const now = new Chess(parts.join(' ')); now.move(m.san);
+    const now = new Chess(partsFen); now.move(m.san);
     if (legalSeeGainFor(now.fen(), m.to, them) <= 0) continue;
     // Without it, the square is safe and hits something.
-    const without = new Chess(parts.join(' '));
+    const without = new Chess(partsFen);
     without.remove(att[0]);
     let w: Chess;
     try { w = new Chess(without.fen()); w.move({ from: m.from, to: m.to }); } catch { continue; }
     if (legalSeeGainFor(w.fen(), m.to, them) > 0) continue;
-    const flip = w.fen().split(' '); flip[1] = side; flip[3] = '-';
+    const flipFen = withMover(w.fen(), side) ?? '';
     let a: Chess;
-    try { a = new Chess(flip.join(' ')); } catch { continue; }
+    try { a = new Chess(flipFen); } catch { continue; }
     const target = a.moves({ verbose: true, square: m.to }).find((x) => {
       if (!x.captured || x.captured === 'k') return false;
       const sq = x.to;

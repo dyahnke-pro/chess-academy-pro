@@ -8,6 +8,7 @@
 // Both seats.
 import { Chess, type Square } from 'chess.js';
 import type { WeighRead } from './weighedMoves';
+import { MATERIAL_VALUE } from './pieceValues';
 
 export interface ForkDetour {
   /** The move read (SAN) and the piece's squares on the way round. */
@@ -27,7 +28,7 @@ export interface ForkDetour {
 
 const NEAR_BEST_CP = 50;
 const DIRECT_LOSS_CP = 200;
-const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+const VALUE = MATERIAL_VALUE;
 
 const mv = (c: Chess, u: string) => { try { return c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; } };
 const score = (r: WeighRead, sgn: number): number => (r.mate != null ? Math.sign(r.mate) * (10_000 - Math.abs(r.mate)) : r.evaluation) * sgn;

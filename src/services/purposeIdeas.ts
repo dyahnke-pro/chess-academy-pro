@@ -62,6 +62,10 @@ import { findPins } from './pinGeometry';
 import type { AnalysisLine } from '../types';
 import { namedMovePrice } from './namedMovePrice';
 import { occupant } from '../utils/occupant';
+import { withMover } from '../utils/sideToMove';
+import { seatCp } from './winChance';
+import { CENTRAL_SQUARES } from './keySquares';
+import { homeSquaresOf } from './development';
 
 export type PurposeIdea =
   | { kind: 'room'; vacated: Square; follow: { san: string; piece: PieceSymbol; from: Square; to: Square }; next: boolean; point: { kind: 'guards'; square: Square; piece: PieceSymbol } | { kind: 'king'; square: Square } }
@@ -174,13 +178,13 @@ function kingAim(board: Chess, from: Square, color: Color): Square | null {
 }
 /** The same board with `color` to move (no en passant). */
 function asMover(fen: string, color: Color): Chess | null {
-  const p = fen.split(' ');
-  p[1] = color; p[3] = '-';
-  try { return new Chess(p.join(' ')); } catch { return null; }
+  const pFen = withMover(fen, color) ?? '';
+  try { return new Chess(pFen); } catch { return null; }
 }
 /** Value from `pov`'s side of a line (mate folded to a large number). */
 function valueFor(l: AnalysisLine, pov: Color): number {
-  const white = l.mate !== null && l.mate !== undefined ? (l.mate > 0 ? 100_000 - l.mate : -100_000 - l.mate) : l.evaluation;
+  // The mate distance folded in: a nearer mate is worth more.
+  const white = seatCp(l, 'w') - (l.mate ?? 0);
   return pov === 'w' ? white : -white;
 }
 
@@ -254,7 +258,7 @@ function guardsNow(before: Chess, after: Chess, at: Square, color: Color): { squ
  *  square it could not reach from where it started, and from there it hits an
  *  enemy unit it did not hit before — loose, or worth more than the piece — or
  *  sits on a central square no enemy pawn can ever kick it from. */
-const CENTRE_OUTPOSTS: readonly Square[] = ['c4', 'd4', 'e4', 'f4', 'c5', 'd5', 'e5', 'f5'];
+const CENTRE_OUTPOSTS = CENTRAL_SQUARES as readonly Square[];
 function route(m: Move, after: Chess, line: readonly string[]): PurposeIdea | null {
   if (m.captured || m.piece === 'p' || m.piece === 'k' || after.inCheck()) return null;
   let board = after;
@@ -417,7 +421,7 @@ function queenReach(board: Chess, at: Square, color: Color): number {
   return b.moves({ verbose: true }).filter((x) => x.from === at).length;
 }
 function minorsHome(board: Chess, color: Color): number {
-  const home = color === 'w' ? ['b1', 'c1', 'f1', 'g1'] : ['b8', 'c8', 'f8', 'g8'];
+  const home: readonly string[] = [...homeSquaresOf('n', color), ...homeSquaresOf('b', color)];
   return home.filter((s) => { const c = board.get(s as Square); return !!c && c.color === color && (c.type === 'n' || c.type === 'b'); }).length;
 }
 function queenOut(before: Chess, after: Chess, m: Move): PurposeIdea | null {

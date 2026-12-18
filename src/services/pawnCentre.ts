@@ -23,6 +23,8 @@
 // squares, which this read deliberately does not claim.
 import { Chess, type Color, type Square } from 'chess.js';
 import { andList, countWord } from '../utils/andList';
+import { withMover } from '../utils/sideToMove';
+import { homeSquaresOf } from './development';
 
 export interface PawnCentre {
   side: Color;
@@ -80,18 +82,17 @@ function isRow(sqs: readonly Square[]): boolean {
  *  start) onto a square from which the pawn attacks a centre pawn. SAN, sorted. */
 function hitsOnCentre(c: Chess, side: Color, pawns: readonly Square[]): { pieces: string[]; breaks: string[] } {
   const foe = other(side);
-  const parts = c.fen().split(' ');
-  parts[1] = foe; parts[3] = '-';
+  const partsFen = withMover(c.fen(), foe) ?? '';
   let b: Chess;
-  try { b = new Chess(parts.join(' ')); } catch { return { pieces: [], breaks: [] }; }
+  try { b = new Chess(partsFen); } catch { return { pieces: [], breaks: [] }; }
   if (b.inCheck()) return { pieces: [], breaks: [] };
-  const home = foe === 'w' ? ['b1', 'g1', 'c1', 'f1'] : ['b8', 'g8', 'c8', 'f8'];
+  const home: readonly string[] = [...homeSquaresOf('n', foe), ...homeSquaresOf('b', foe)];
   const pieces = new Set<string>(); const breaks = new Set<string>();
   for (const m of b.moves({ verbose: true })) {
     if (m.captured || m.san.includes('+')) continue;
     const isMinor = (m.piece === 'n' || m.piece === 'b') && home.includes(m.from);
     if (!isMinor && m.piece !== 'p') continue;
-    const a = new Chess(parts.join(' '));
+    const a = new Chess(partsFen);
     a.move(m.san);
     if (!pawns.some((p) => a.attackers(p, foe).includes(m.to))) continue;
     (m.piece === 'p' ? breaks : pieces).add(m.san);

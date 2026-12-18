@@ -10,6 +10,7 @@
 
 import { Chess } from 'chess.js';
 import type { PieceSymbol } from 'chess.js';
+import { homeSquaresOf } from './development';
 
 const PIECE_LABEL: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
 
@@ -203,8 +204,8 @@ export function vacatedTargetLine(v: VacatedTarget, san: string, mine: boolean):
  *  game behind the move (replayed to `fenBefore`). */
 export interface TempoSpent { vacated: VacatedTarget; capture: string; piece: 'n' | 'b' | 'r' | 'q'; from: string }
 const HOME: Record<'w' | 'b', Record<'n' | 'b' | 'r' | 'q', readonly string[]>> = {
-  w: { n: ['b1', 'g1'], b: ['c1', 'f1'], r: ['a1', 'h1'], q: ['d1'] },
-  b: { n: ['b8', 'g8'], b: ['c8', 'f8'], r: ['a8', 'h8'], q: ['d8'] },
+  w: { n: homeSquaresOf('n', 'w'), b: homeSquaresOf('b', 'w'), r: homeSquaresOf('r', 'w'), q: homeSquaresOf('q', 'w') },
+  b: { n: homeSquaresOf('n', 'b'), b: homeSquaresOf('b', 'b'), r: homeSquaresOf('r', 'b'), q: homeSquaresOf('q', 'b') },
 };
 export function tempoSpentAt(fenBefore: string, history: readonly string[], san: string): TempoSpent | null {
   if (history.length < 1) return null;

@@ -15,6 +15,7 @@ import { outpostWatch } from './squareReads';
 import { phaseOfFen } from './boardConcepts';
 import { legalSeeGainFor } from './positionReadingService';
 import { mateThreatsAgainst } from './threatOut';
+import { withMover } from '../utils/sideToMove';
 
 export type HabitCue =
   | { kind: 'leaves-open'; mine: boolean; guard: { piece: PieceSymbol; square: Square }; piece: PieceSymbol; to: Square; san: string; target: { piece: PieceSymbol; square: Square } }
@@ -98,8 +99,8 @@ export function habitCues(i: HabitCueInput): HabitCue[] {
       if (b2.isGameOver()) continue;
       // the threat stands only if they cannot simply take the piece that made it
       if (b2.attackers(m.to, them).length > b2.attackers(m.to, s).length) continue;
-      const parts = b2.fen().split(' '); parts[1] = s; parts[3] = '-';
-      const t = mateThreatsAgainst(parts.join(' '), them);
+      const partsFen = withMover(b2.fen(), s) ?? '';
+      const t = mateThreatsAgainst(partsFen, them);
       if (t.moves.length === 0) continue;
       const bestUci = i.afterBest.moves[0];
       let best = ''; try { const bb = new Chess(fenAfter).move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }); best = bb.san; } catch { continue; }
@@ -111,8 +112,8 @@ export function habitCues(i: HabitCueInput): HabitCue[] {
   // no-fixation: the student's central pawn push hits a piece, costs a pawn or more, and the best is a piece move.
   if (mine && mv.piece === 'p' && !mv.captured && 'cdef'.includes(mv.to[0]) && i.costCp !== null && i.costCp >= 75 && i.bestSan && !/^[a-h]/.test(i.bestSan) && i.bestSan !== mv.san) {
     const hit = after.moves({ square: mv.to, verbose: true } as never) as unknown as Array<{ captured?: PieceSymbol; to: Square }>;
-    const parts = fenAfter.split(' '); parts[1] = s; parts[3] = '-';
-    const again = board(parts.join(' '));
+    const partsFen = withMover(fenAfter, s) ?? '';
+    const again = board(partsFen);
     const caps = again ? again.moves({ square: mv.to, verbose: true }).filter((x) => x.captured && x.captured !== 'p') : [];
     void hit;
     if (caps.length) {

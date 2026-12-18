@@ -29,6 +29,7 @@ import { pinBites } from './pinGeometry';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { withMover } from '../utils/sideToMove';
 import { occupant } from '../utils/occupant';
+import { CAPTURE_VALUE } from './pieceValues';
 
 export interface PinPressureMove {
   san: string;
@@ -174,7 +175,7 @@ export interface PinLine {
   pinSquares: Square[];
 }
 
-const LINE_VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+const LINE_VALUE = CAPTURE_VALUE;
 const DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const;
 const STRAIGHT = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
 const sqOf = (f: number, r: number): Square | null => (f < 0 || f > 7 || r < 0 || r > 7 ? null : `${String.fromCharCode(97 + f)}${r + 1}` as Square);
