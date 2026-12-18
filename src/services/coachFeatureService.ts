@@ -1672,7 +1672,7 @@ function storedDecisionOf(m: Pick<ReviewMoveInput, 'bestMove' | 'bestMoveEval' |
  *  stored candidates pose one, `criticalityFromCandidates`) the move against
  *  the one a player at this rating weighs. A book move, a non-decision and the
  *  coach's moves have none. */
-export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' | 'bestMove' | 'pv' | 'weighed'>, fenBefore: string, studentMove: boolean, bestSan: string | null, decision: boolean, rating: number,
+export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' | 'bestMove' | 'pv' | 'weighed' | 'costCp'>, fenBefore: string, studentMove: boolean, bestSan: string | null, decision: boolean, rating: number,
   /** The moves before this one (SAN): the book is read at this board. */
   history: readonly string[],
   /** REQUIRED: the student has a lesson for this game's opening. */
@@ -1701,7 +1701,7 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
     if (!r.unit) return { text: null, claims: [], state: r.missing };
     // THE MISTAKE KIND, with its fix (COACH-PERSONA §4): one fixed line after
     // the why; its habit closes the move (said last, `habitTail`).
-    const kind = mistakeKind({ fenBefore, playedSan: m.san, bestSan, bestLineUci: bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [], replyLineUci: m.pv?.afterPlayed ?? [], candidateUci: (m.weighed?.reads ?? []).map((x) => x.moves[0]).filter(Boolean), causeKind: r.unit.cause.direction === 'loss' ? (r.unit.cause.kind === 'mate' ? 'allowed-mate' : 'allowed-capture') : 'missed-win' });
+    const kind = mistakeKind({ fenBefore, playedSan: m.san, bestSan, bestLineUci: bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [], replyLineUci: m.pv?.afterPlayed ?? [], candidateUci: (m.weighed?.reads ?? []).map((x) => x.moves[0]).filter(Boolean), costCp: m.costCp ?? null, causeKind: r.unit.cause.direction === 'loss' ? (r.unit.cause.kind === 'mate' ? 'allowed-mate' : 'allowed-capture') : 'missed-win' });
     const habit = KIND_HABIT[kind];
     return { text: `${reviewCorrectionText(r, c)} ${MISTAKE_KIND_LINE[kind]}`, claims: whyUnitClaims(r.unit, fenBefore), state: 'built', ...(habit ? { habit } : {}) };
   }

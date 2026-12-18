@@ -53,14 +53,31 @@ describe('the mistake ladder', () => {
   });
 
   it('names the kind of mistake from the board', () => {
-    // A move the engine weighed and whose line fails deeper is a miscalculation.
-    expect(mistakeKind({ fenBefore: AFTER_NG5, playedSan: 'Re4', bestSan: 'g6', bestLineUci: ['g7g6'], replyLineUci: ['g5e4'], candidateUci: ['g7g6', 'e8e4'], causeKind: 'allowed-capture' })).toBe('miscalculated');
+    // A move the engine weighed, at a small cost, whose line fails deeper is a miscalculation.
+    expect(mistakeKind({ fenBefore: AFTER_NG5, playedSan: 'Re4', bestSan: 'g6', bestLineUci: ['g7g6'], replyLineUci: [], candidateUci: ['g7g6', 'e8e4'], causeKind: 'positional', costCp: 80 })).toBe('miscalculated');
+    // A candidate that hangs the rook at once is a check skipped, never a
+    // miscalculation (comb 12): the reply takes it and the count stays down.
+    expect(mistakeKind({ fenBefore: AFTER_NG5, playedSan: 'Re4', bestSan: 'g6', bestLineUci: ['g7g6'], replyLineUci: ['g5e4'], candidateUci: ['g7g6', 'e8e4'], causeKind: 'allowed-capture', costCp: 500 })).toBe('didnt-check');
     // Played straight into the capture: hope chess.
-    expect(mistakeKind({ fenBefore: AFTER_NG5, playedSan: 'Re4', bestSan: 'g6', bestLineUci: ['g7g6'], replyLineUci: ['g5e4'], candidateUci: ['g7g6'], causeKind: 'allowed-capture' })).toBe('didnt-check');
+    expect(mistakeKind({ fenBefore: AFTER_NG5, playedSan: 'Re4', bestSan: 'g6', bestLineUci: ['g7g6'], replyLineUci: ['g5e4'], candidateUci: ['g7g6'], causeKind: 'allowed-capture', costCp: 500 })).toBe('didnt-check');
     // The same rook, the right idea, the wrong square.
-    expect(mistakeKind({ fenBefore: AFTER_NG5, playedSan: 'Re4', bestSan: 'Re7', bestLineUci: ['e8e7'], replyLineUci: [], candidateUci: [], causeKind: 'positional' })).toBe('wrong-order');
+    expect(mistakeKind({ fenBefore: AFTER_NG5, playedSan: 'Re4', bestSan: 'Re7', bestLineUci: ['e8e7'], replyLineUci: [], candidateUci: [], causeKind: 'positional', costCp: 80 })).toBe('wrong-order');
     // A chance walked past with no reply punishment: a pattern not known.
-    expect(mistakeKind({ fenBefore: AFTER_NG5, playedSan: 'h6', bestSan: 'g6', bestLineUci: ['g7g6'], replyLineUci: [], candidateUci: [], causeKind: 'missed-win' })).toBe('didnt-know');
+    expect(mistakeKind({ fenBefore: AFTER_NG5, playedSan: 'h6', bestSan: 'g6', bestLineUci: ['g7g6'], replyLineUci: [], candidateUci: [], causeKind: 'missed-win', costCp: 150 })).toBe('didnt-know');
+  });
+
+  it('a knight dropped en prise is a check skipped, even when the same knight had a better square (comb 12)', () => {
+    // 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 e5: the knight on d4 must move; the
+    // engine's best is Nb5 (depth 16, +0.49). 5.Ne6?? drops it to …dxe6
+    // (depth 16: …dxe6 Qxd8+ Kxd8, −4.75). Before the fix this was "right
+    // idea, wrong square" with the wrong-order habit.
+    const FEN = 'r1bqkbnr/pp1p1ppp/2n5/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5';
+    const kind = mistakeKind({ fenBefore: FEN, playedSan: 'Ne6', bestSan: 'Nb5', bestLineUci: ['d4b5', 'd7d6', 'b1a3', 'g8f6'],
+      replyLineUci: ['d7e6', 'd1d8', 'e8d8', 'c1e3', 'f7f5', 'f1b5', 'f5f4', 'e3d2'], candidateUci: ['d4b5', 'd4b3', 'd4c6', 'd4f3'], causeKind: 'positional', costCp: 524 });
+    expect(kind).toBe('didnt-check');
+    // Negative control: the same knight to a safe wrong square is still the
+    // right idea on the wrong square.
+    expect(mistakeKind({ fenBefore: FEN, playedSan: 'Nf5', bestSan: 'Nb5', bestLineUci: ['d4b5', 'd7d6'], replyLineUci: ['d7d5'], candidateUci: ['d4b5'], causeKind: 'positional', costCp: 60 })).toBe('wrong-order');
   });
 
   it('after two corrections of one kind in a row, the third says the cue unasked', () => {

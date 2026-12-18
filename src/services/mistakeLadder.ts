@@ -17,7 +17,7 @@
 // written by a model. PURE: no Dexie, no engine — the page hands the reads it
 // already has (the same ones `learnMistakeTurn` reads).
 import { Chess, type Color, type Square, type PieceSymbol } from 'chess.js';
-import { INACCURACY_CP } from './engineConstants';
+import { BLUNDER_CP, INACCURACY_CP } from './engineConstants';
 import { errorWhy, errorWhySentence, type ErrorWhy, type PriorMove } from './inaccuracyCall';
 import { correctionHabit, type HabitNeed } from './methodBeat';
 import { theirMoveChanged } from './moveInsight';
@@ -25,7 +25,7 @@ import type { MistakeLesson } from './mistakeLesson';
 import { threatsFor, threatsOn, } from './processPraise';
 import { legalSeeGain } from './positionReadingService';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
-import { correctionWhy, type WhyResult } from './whyUnit';
+import { correctionWhy, lineOutcome, type WhyResult } from './whyUnit';
 import { CAUSE_CONCEPT, conceptOfTactic } from './conceptNames';
 import type { HeatState } from './holdRate';
 import { classifyMisconceptionNow } from './misconceptionClassifier';
@@ -123,21 +123,38 @@ const ALLOWED = new Set(['allowed-mate', 'allowed-tactic', 'allowed-capture', 'a
   'abandoned-fork-square', 'walks-into-fork', 'answered-by-check', 'ignored-threat', 'king-hunt', 'took-guarded', 'eyed-guarded']);
 
 /** THE KIND OF MISTAKE, read off the board and the lines — never the person.
- *  Order: the right idea in the wrong order or on the wrong square first (the
- *  move is a real piece of the plan), then a real candidate whose line fails
- *  deeper, then a reply-at-once punishment (didn't check), else didn't know. */
+ *  Order (comb 12, hand-walk 2026-12-17: a knight dropped en prise was "the
+ *  right idea, wrong square" because the same knight had a better square):
+ *  a move whose reply line takes material AT ONCE and for good (the settled
+ *  count, `whyUnit.lineOutcome`) or whose cause is an allowed one is a check
+ *  skipped — first; a sacrifice whose refutation lands only after their first
+ *  reply stays a miscalculation. Then the right idea in the wrong order or on
+ *  the wrong square, then a real candidate the engine weighed whose own cost
+ *  is small (never a hung piece), else didn't know. */
 export function mistakeKind(i: {
   fenBefore: string; playedSan: string; bestSan: string | null; bestLineUci: readonly string[];
   replyLineUci: readonly string[]; candidateUci: readonly string[]; causeKind: string;
+  /** REQUIRED: what the played move cost (centipawns), or null when unpriced. */
+  costCp: number | null;
 }): MistakeKind {
   let played: ReturnType<Chess['move']> | null = null;
   let best: ReturnType<Chess['move']> | null = null;
   let mover: Color = 'w';
+  let afterFen: string | null = null;
   try {
     const c = new Chess(i.fenBefore); mover = c.turn();
     played = c.move(i.playedSan);
+    afterFen = c.fen();
     if (i.bestSan) best = new Chess(i.fenBefore).move(i.bestSan);
   } catch { /* unreadable board */ }
+  const forcing = !!played && (!!played.captured || /[+#]/.test(played.san));
+  const lossPly = played ? firstStudentLossPly(i.fenBefore, i.playedSan, i.replyLineUci, mover) : Infinity;
+  const refutedLate = forcing && Number.isFinite(lossPly) && lossPly >= 2;
+  // PUNISHED AT ONCE: their first reply takes, and the settled count says the
+  // material stays lost (a recaptured trade is not a loss).
+  const settled = afterFen && lossPly === 0 ? lineOutcome(afterFen, i.replyLineUci, mover) : null;
+  const lostAtOnce = !!settled && settled.legal && settled.settled && settled.net <= -1;
+  if (lostAtOnce || (ALLOWED.has(i.causeKind) && !refutedLate)) return 'didnt-check';
   if (played && best) {
     // WRONG SQUARE: the same piece, the same job's road, a different landing.
     if (played.from === best.from && played.to !== best.to && played.piece !== 'p' && !played.captured && !best.captured) return 'wrong-order';
@@ -147,15 +164,12 @@ export function mistakeKind(i: {
     for (let k = 2; k < i.bestLineUci.length; k += 2) if (i.bestLineUci[k] === pu) return 'wrong-order';
   }
   if (played) {
-    const pu = uciOf(played);
-    // MISCALCULATED: a move the engine itself weighed (a real candidate), or a
-    // forcing move whose refutation lands only after their first reply.
-    const candidate = i.candidateUci.slice(1).includes(pu);
-    const forcing = !!played.captured || /[+#]/.test(played.san);
-    const refutedLate = forcing && firstStudentLossPly(i.fenBefore, i.playedSan, i.replyLineUci, mover) >= 2;
+    // MISCALCULATED: a move the engine itself weighed whose own cost is small
+    // (a hung piece is never a candidate the student calculated), or a forcing
+    // move whose refutation lands only after their first reply.
+    const candidate = i.candidateUci.slice(1).includes(uciOf(played)) && (i.costCp === null || i.costCp < BLUNDER_CP);
     if (candidate || refutedLate) return 'miscalculated';
   }
-  if (ALLOWED.has(i.causeKind)) return 'didnt-check';
   // A FREE PIECE WALKED PAST is a skipped scan (their move left it loose — the
   // forcing scan finds it), not a pattern not known.
   if (best && best.captured && legalSeeGain(i.fenBefore, best.to as Square) > 0) return 'didnt-check';
@@ -307,7 +321,7 @@ export function mistakeLadder(i: LadderInput): MistakeLadder | null {
   try { mover = new Chess(a.fenBefore).turn(); } catch { return null; }
   const kind = mistakeKind({
     fenBefore: a.fenBefore, playedSan: a.playedSan, bestSan: a.bestSan, bestLineUci: a.bestLineUci ?? [],
-    replyLineUci: a.replyLineUci ?? [], candidateUci: i.candidateUci, causeKind,
+    replyLineUci: a.replyLineUci ?? [], candidateUci: i.candidateUci, causeKind, costCp: a.costCp,
   });
   const rungs: LadderRung[] = [];
   const pastBoard = { fen: a.fenBefore, relation: 'past' as const };
