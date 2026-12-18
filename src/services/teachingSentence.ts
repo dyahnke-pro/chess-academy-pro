@@ -40,6 +40,7 @@ import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { MistakeKind } from './mistakeLadder';
+import type { ContrastSaid, ReviewGrade, WhyCause } from './whyUnit';
 import type { PlanIdea, StepDoes } from './planIdeas';
 import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead, DropShift, ForkAnswered, ShotStopped } from './lineTactics';
 import type { PurposeIdea } from './purposeIdeas';
@@ -8305,4 +8306,56 @@ export function orderReason(v: {
       : `Their ${X} comes first: it pins your ${rPiece} on ${v.rFrom} to your king, so after it ${Y} can no longer be met by your ${R}. ${Y} straight away would have run into your ${R}, ${cost}.`;
     default: return plain;
   }
+}
+
+// ── THE WHY UNIT'S WORDS (whyUnit.ts computes the cause and the contrast;
+// these are its sentences). ──
+const WHY_NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+/** The cause as a verb phrase: past ("let their knight take …") or present. */
+export function whyCauseWords(c: WhyCause, voice: 'past' | 'would', named: readonly string[] = []): string {
+  const did = voice === 'past';
+  // The full name once (the voice rule): a square the turn already named is not said again.
+  const on = c.square && !named.includes(c.square) ? ` on ${c.square}` : '';
+  if (c.kind === 'mate') return c.direction === 'loss' ? (did ? 'let them mate' : 'lets them mate') : (did ? 'let a mate slip' : 'lets a mate slip');
+  if (c.kind === 'king') return `${did ? 'let' : 'lets'} their ${WHY_NAME[c.by ?? 'p']} ${c.capture ? 'take on' : 'come to'} ${c.square} with check, and your king loses castling`;
+  if (c.kind === 'computed') return did ? 'cost something' : 'costs something';
+  if (c.kind === 'bishop-pair') return c.pair === 'yours' ? `${did ? 'gave' : 'gives'} up your bishop pair` : `${did ? 'handed' : 'hands'} them the bishop pair`;
+  if (c.direction === 'loss') return `${did ? 'let' : 'lets'} their ${WHY_NAME[c.by ?? 'p']} take your ${WHY_NAME[c.piece ?? 'p']}${on}`;
+  return `${did ? 'let' : 'lets'} their ${WHY_NAME[c.piece ?? 'p']} get away`;
+}
+/** The contrast's mechanism, by its kind. */
+export function whyContrastText(kind: 'flight' | 'takes-attacker' | 'only-guard', piece: string): string {
+  if (kind === 'flight') return 'A pawn move would give your king a flight square.';
+  if (kind === 'takes-attacker') return `The better move takes the ${WHY_NAME[piece]} that does it.`;
+  return `Your ${WHY_NAME[piece]} was its only guard.`;
+}
+/** The contrast in Review: the better move named, with its mechanism when the
+ *  board shows one; never the cause turned round. */
+export function whyReviewContrast(best: string, c: ContrastSaid | null): string {
+  if (!c) return `${best} was the better move.`;
+  if (c.kind === 'flight') return `${best} would have given your king a flight square.`;
+  if (c.kind === 'takes-attacker') return `${best} would have taken the ${WHY_NAME[c.piece ?? 'p']} that does it.`;
+  return `${c.text} ${best} was the better move.`;
+}
+const WHY_GRADE_WORDS: Record<ReviewGrade, string> = { inaccuracy: 'an inaccuracy', mistake: 'a mistake', blunder: 'a blunder', miss: 'a miss' };
+/** Review's correction: the grade, the cause sentence, the contrast. */
+export function whyReviewCorrection(move: string, grade: ReviewGrade, cause: string, contrast: string): string {
+  return `Your ${move} was ${WHY_GRADE_WORDS[grade]}. ${cause} ${contrast}`;
+}
+/** The book move as a subject: named or not, the book's or a lesson's. */
+export function whyTheBook(v: { course: boolean; namesMoves: boolean; bookSan: string; ofLesson: string }): string {
+  return v.course
+    ? (v.namesMoves ? `${v.bookSan} is this lesson's move` : "This lesson's move")
+    : v.namesMoves ? `${v.bookSan} was the book move${v.ofLesson}` : `The book move${v.ofLesson}`;
+}
+/** A move off the book that is still playable. */
+export function whyPlayableLead(course: boolean, mover: string): string {
+  return course
+    ? `${mover} is playable, but it leaves this lesson's line.`
+    : `${mover} leaves the book, and it is playable.`;
+}
+/** The book move's job as a sentence: named ("Qa5 was the book move: it
+ *  takes …"), or as its subject ("The book move takes …"). */
+export function whyBookJob(theBook: string, job: string, namesMoves: boolean): string {
+  return namesMoves ? `${theBook}: it ${job}.` : `${theBook} ${job}.`;
 }

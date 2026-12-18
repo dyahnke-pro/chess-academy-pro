@@ -28,6 +28,7 @@ import { bookMoveWhy } from './bookMoveWhy';
 import type { OpeningBook } from './openingSlip';
 import { openSentence } from '../utils/openSentence';
 import { withArticle } from '../utils/andList';
+import { whyBookJob, whyCauseWords, whyContrastText, whyPlayableLead, whyReviewContrast, whyReviewCorrection, whyTheBook } from './teachingSentence';
 
 /** `computed`: a cause another computer proved on the board (the positional
  *  reader, the error computer), carried in its own words. */
@@ -320,17 +321,7 @@ function provenCause(cands: Candidate[], student: Color): { cand: Candidate; pro
 }
 
 const article = (p: PieceSymbol): string => (p === 'q' ? 'the queen' : withArticle(NAME[p]));
-function causeWords(c: WhyCause, voice: 'past' | 'would', named: readonly string[] = []): string {
-  const did = voice === 'past';
-  // The full name once (the voice rule): a square the turn already named is not said again.
-  const on = c.square && !named.includes(c.square) ? ` on ${c.square}` : '';
-  if (c.kind === 'mate') return c.direction === 'loss' ? (did ? 'let them mate' : 'lets them mate') : (did ? 'let a mate slip' : 'lets a mate slip');
-  if (c.kind === 'king') return `${did ? 'let' : 'lets'} their ${NAME[c.by ?? 'p']} ${c.capture ? 'take on' : 'come to'} ${c.square} with check, and your king loses castling`;
-  if (c.kind === 'computed') return did ? 'cost something' : 'costs something';
-  if (c.kind === 'bishop-pair') return c.pair === 'yours' ? `${did ? 'gave' : 'gives'} up your bishop pair` : `${did ? 'handed' : 'hands'} them the bishop pair`;
-  if (c.direction === 'loss') return `${did ? 'let' : 'lets'} their ${NAME[c.by ?? 'p']} take your ${NAME[c.piece ?? 'p']}${on}`;
-  return `${did ? 'let' : 'lets'} their ${NAME[c.piece ?? 'p']} get away`;
-}
+const causeWords = whyCauseWords;
 /** The better move's job — the cause turned round, no name, no square of its own. */
 function keptWords(c: WhyCause): string {
   if (c.kind === 'mate') return c.direction === 'loss' ? 'kept your king out of the mate' : 'mated';
@@ -431,13 +422,13 @@ export function contrastMechanism(fen: string, playedUci: string, bestUci: strin
   //    only when the cause is about the king: a mate on the worse line, or a
   //    back-rank check there (fix 1: never beside an unrelated loss).
   const kingCause = kingCauseOf(fen, worse, cause);
-  if (kingCause && bm.piece === 'p' && k && adjacent(bm.from, k) && flights(best, student) > flights(before, student)) return { text: 'A pawn move would give your king a flight square.', betterJob: true, kind: 'flight', piece: 'p' };
+  if (kingCause && bm.piece === 'p' && k && adjacent(bm.from, k) && flights(best, student) > flights(before, student)) return { text: whyContrastText('flight', 'p'), betterJob: true, kind: 'flight', piece: 'p' };
   // 2. IT TAKES THE ATTACKER: the better move captures the piece that does the
   //    damage on the worse line — the same piece, which made no move before it
   //    captured (fix 7), not the piece the cause says slipped.
   if (cause.direction === 'loss' && bm.captured) {
     const ev = lineCapturer(fen, worse, cause, student);
-    if (ev && ev.origin === bm.to) return { text: `The better move takes the ${NAME[ev.piece]} that does it.`, betterJob: true, kind: 'takes-attacker', piece: ev.piece };
+    if (ev && ev.origin === bm.to) return { text: whyContrastText('takes-attacker', ev.piece), betterJob: true, kind: 'takes-attacker', piece: ev.piece };
   }
   // 3. THE GUARD IT LEFT: the played piece was the lost piece's ONLY guard
   //    before it moved (fix 8), and nothing guards it now.
@@ -445,7 +436,7 @@ export function contrastMechanism(fen: string, playedUci: string, bestUci: strin
     const sq = cause.square as Square;
     const guards = before.attackers(sq, student);
     const onlyGuard = guards.length === 1 && guards[0] === pm.from && before.get(sq)?.color === student;
-    if (onlyGuard && played.get(sq)?.color === student && played.attackers(sq, student).length === 0) return { text: `Your ${NAME[pm.piece]} was its only guard.`, betterJob: false, kind: 'only-guard', piece: pm.piece };
+    if (onlyGuard && played.get(sq)?.color === student && played.attackers(sq, student).length === 0) return { text: whyContrastText('only-guard', pm.piece), betterJob: false, kind: 'only-guard', piece: pm.piece };
   }
   // (No "you put your piece on a square their piece hits": the cause already
   // names the piece taken, by what, and where — said again it adds nothing.)
@@ -558,16 +549,7 @@ export function decisionWhy(i: {
 // unit is the same object, built by the same computer.
 
 export type ReviewGrade = 'inaccuracy' | 'mistake' | 'blunder' | 'miss';
-const GRADE_WORDS: Record<ReviewGrade, string> = { inaccuracy: 'an inaccuracy', mistake: 'a mistake', blunder: 'a blunder', miss: 'a miss' };
-
-/** The contrast in Review: the better move named, with its mechanism when the
- *  board shows one; never the cause turned round. */
-function reviewContrast(best: string, c: ContrastSaid | null): string {
-  if (!c) return `${best} was the better move.`;
-  if (c.kind === 'flight') return `${best} would have given your king a flight square.`;
-  if (c.kind === 'takes-attacker') return `${best} would have taken the ${NAME[c.piece ?? 'p']} that does it.`;
-  return `${c.text} ${best} was the better move.`;
-}
+const reviewContrast = whyReviewContrast;
 
 /** THE CORRECTION'S WHY, AS REVIEW SAYS IT: "Your Bg4 was a blunder. It let
  *  their knight take your queen on d5. Qa5 was the better move." */
@@ -579,7 +561,7 @@ export function reviewCorrectionText(r: { unit: WhyUnit; contrast: ContrastSaid 
   const cause = u.cause.kind === 'computed' && u.cause.words
     ? `${u.cause.words.replace(/^Your move\b/, 'It')}.`
     : withConcept(`It ${causeWords(u.cause, 'past')}`, u.concept);
-  return `Your ${u.move} was ${GRADE_WORDS[grade]}. ${cause} ${reviewContrast(u.contrast.san, r.contrast)}`;
+  return whyReviewCorrection(u.move, grade, cause, reviewContrast(u.contrast.san, r.contrast));
 }
 
 /** THE DECISION'S WHY, AS REVIEW SAYS IT: "Your Nxg5 won their queen. Nc3
@@ -703,13 +685,9 @@ export function bookDepartureWhy(i: {
   // never "the book" (`openingSlip.BookSource`).
   const course = b.source === 'course';
   const ofLesson = i.lesson && !course ? (i.namesMoves ? ', the line from your lesson' : ' from your lesson') : '';
-  const theBook = course
-    ? (i.namesMoves ? `${bookSan} is this lesson's move` : "This lesson's move")
-    : i.namesMoves ? `${bookSan} was the book move${ofLesson}` : `The book move${ofLesson}`;
+  const theBook = whyTheBook({ course, namesMoves: i.namesMoves, bookSan, ofLesson });
   if (!i.worse) {
-    const lead = course
-      ? `${i.namesMoves ? i.playedSan : 'Your move'} is playable, but it leaves this lesson's line.`
-      : `${i.namesMoves ? i.playedSan : 'Your move'} leaves the book, and it is playable.`;
+    const lead = whyPlayableLead(course, i.namesMoves ? i.playedSan : 'Your move');
     return { kind: 'playable', bookSan, unit: null, text: `${lead} ${job ? bookJob(theBook, job, i.namesMoves) : `${theBook}.`}` };
   }
   const r = correctionWhy({ fenBefore: i.fenBefore, playedSan: i.playedSan, bestSan: bookSan, replyLineUci: i.replyLineUci, bestLineUci: i.bookLineUci[0] === bookUci ? i.bookLineUci : [bookUci], namedSquares: [], computedCause: null });
@@ -724,9 +702,7 @@ export function bookDepartureWhy(i: {
 
 /** The book move's job as a sentence: named ("Qa5 was the book move: it
  *  takes …"), or as its subject ("The book move takes …"). */
-function bookJob(theBook: string, job: string, namesMoves: boolean): string {
-  return namesMoves ? `${theBook}: it ${job}.` : `${theBook} ${job}.`;
-}
+const bookJob = whyBookJob;
 
 /** A square whose piece, taken on the line, stood with no guard on the board
  *  where it was taken (a free piece, not a trade). */
