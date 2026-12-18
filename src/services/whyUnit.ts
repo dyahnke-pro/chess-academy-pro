@@ -94,17 +94,80 @@ function uciOfSan(fen: string, san: string): string | null {
 }
 
 interface Event { ply: number; kind: WhyCauseKind; color: Color; piece: PieceSymbol | null; by: PieceSymbol | null; square: string | null; capture: boolean }
-interface Outcome { events: Event[]; net: number; plies: number; legal: boolean; bishops: Record<Color, number> }
+interface Outcome {
+  events: Event[]; net: number; plies: number; legal: boolean; bishops: Record<Color, number>;
+  /** The line was read to a settled point (`settledAt`): its material and
+   *  bishop count may be used as a cause. False when the line ends mid-exchange. */
+  settled: boolean;
+}
 
-/** Replay a line from `fen` and read what happens on it, for `student`. */
-export function lineOutcome(fen: string, uci: readonly string[], student: Color): Outcome {
+/** IS THE BOARD QUIET after `n` plies of the line? Not in check, the next move
+ *  in the line is not a capture, and — at the line's end, where there is no
+ *  next move — the last capture cannot be taken back on its square. */
+function quietAt(c: Chess, line: readonly string[], n: number, last: ReturnType<Chess['move']> | null): boolean {
+  if (c.isCheckmate()) return true;
+  if (c.inCheck()) return false;
+  const next = line[n];
+  if (next) {
+    const piece = c.get(next.slice(2, 4) as Square);
+    const ep = c.get(next.slice(0, 2) as Square)?.type === 'p' && next[0] !== next[2];
+    return !piece && !ep;
+  }
+  if (last?.captured) return c.attackers(last.to as Square, c.turn()).length === 0;
+  return true;
+}
+
+/** THE SETTLED POINT of a line: the first quiet board at or past the window
+ *  (a recapture at ply 9 still counts). Null when the line ends before the
+ *  board settles. A mate settles the line where it lands. */
+function settledAt(fen: string, line: readonly string[]): number | null {
+  const c = new Chess(fen);
+  const floor = Math.min(WINDOW, line.length);
+  if (floor === 0) return quietAt(c, line, 0, null) ? 0 : null;
+  for (let n = 1; n <= line.length; n += 1) {
+    const m = play(c, line[n - 1]);
+    if (!m) return null;
+    if (c.isCheckmate()) return n;
+    if (n >= floor && quietAt(c, line, n, m)) return n;
+  }
+  return null;
+}
+
+/** THE HORIZON two lines are compared to: the shorter of the two settled
+ *  lengths. A cause whose move is past it is not proven (a 1-ply fallback line
+ *  proves nothing past its first move). Each line's material is then read at
+ *  its own first quiet board at or past the horizon (an exchange begun inside
+ *  it is read to its end); `end` is null when that line never settles. */
+function horizon(fen: string, a: readonly string[], b: readonly string[]): { plies: number; endA: number | null; endB: number | null } {
+  const sa = settledAt(fen, a);
+  const sb = settledAt(fen, b);
+  const h = Math.min(sa ?? a.length, sb ?? b.length);
+  const endFrom = (line: readonly string[], settled: number | null): number | null => {
+    if (settled === null) return null;
+    const c = new Chess(fen);
+    let last: ReturnType<Chess['move']> | null = null;
+    for (let n = 1; n <= line.length; n += 1) {
+      last = play(c, line[n - 1]);
+      if (!last) return null;
+      if (n >= h && (c.isCheckmate() || quietAt(c, line, n, last))) return n;
+    }
+    return h === 0 && quietAt(c, line, 0, null) ? 0 : null;
+  };
+  return { plies: h, endA: endFrom(a, sa), endB: endFrom(b, sb) };
+}
+
+/** Replay a line from `fen` and read what happens on it, for `student`, to
+ *  its settled point (or `limit` plies, when two lines are compared). */
+export function lineOutcome(fen: string, uci: readonly string[], student: Color, limit?: number): Outcome {
   const c = new Chess(fen);
   const events: Event[] = [];
+  const stop = limit ?? settledAt(fen, uci) ?? uci.length;
+  const settled = limit !== undefined || settledAt(fen, uci) !== null;
   let net = 0;
   let k = 0;
-  for (; k < Math.min(uci.length, WINDOW); k += 1) {
+  for (; k < Math.min(uci.length, stop); k += 1) {
     const m = play(c, uci[k]);
-    if (!m) return { events, net, plies: k, legal: false, bishops: bishopsOf(c) };
+    if (!m) return { events, net, plies: k, legal: false, bishops: bishopsOf(c), settled: false };
     if (m.captured) {
       const v = VALUE[m.captured];
       net += m.color === student ? v : -v;
@@ -112,17 +175,17 @@ export function lineOutcome(fen: string, uci: readonly string[], student: Color)
     }
     if (c.isCheckmate()) { events.push({ ply: k, kind: 'mate', color: m.color, piece: null, by: m.piece, square: m.to, capture: !!m.captured }); k += 1; break; }
     // THE KING LOSES CASTLING TO A CHECK: a check the king must answer by
-    // moving while it still had a castling right.
+    // moving while it still had a castling right (the answer inside the read).
     if (c.inCheck()) {
       const defender = c.turn();
       const rights = c.getCastlingRights(defender);
       const reply = uci[k + 1];
-      if ((rights.k || rights.q) && reply && c.get(reply.slice(0, 2) as Square)?.type === 'k') {
+      if ((rights.k || rights.q) && reply && k + 1 < stop && c.get(reply.slice(0, 2) as Square)?.type === 'k') {
         events.push({ ply: k + 1, kind: 'king', color: m.color, piece: 'k', by: m.piece, square: m.to, capture: !!m.captured });
       }
     }
   }
-  return { events, net, plies: k, legal: true, bishops: bishopsOf(c) };
+  return { events, net, plies: k, legal: true, bishops: bishopsOf(c), settled };
 }
 function bishopsOf(c: Chess): Record<Color, number> {
   const out: Record<Color, number> = { w: 0, b: 0 };
@@ -159,50 +222,75 @@ interface Candidate { cause: WhyCause; line: readonly string[]; lineFen: string;
  *  seat, each with its stakes and the line that proves it. */
 function differences(fen: string, worse: readonly string[], better: readonly string[], student: Color): Candidate[] {
   const them: Color = student === 'w' ? 'b' : 'w';
-  const a = lineOutcome(fen, worse, student);
-  const b = lineOutcome(fen, better, student);
+  // Both lines are read to the same settled horizon (fixes 2 and 3).
+  const h = horizon(fen, worse, better);
+  const settled = h.endA !== null && h.endB !== null;
+  const a = lineOutcome(fen, worse, student, h.endA ?? h.plies);
+  const b = lineOutcome(fen, better, student, h.endB ?? h.plies);
   if (!a.legal || !b.legal) return [];
   const out: Candidate[] = [];
-  const has = (o: Outcome, kind: WhyCauseKind, color: Color): Event | undefined => o.events.find((e) => e.kind === kind && e.color === color);
+  /** An event is proven only when the move that makes it is inside the horizon
+   *  (a king's loss of castling: the check before its answer). */
+  const inside = (e: Event): boolean => (e.kind === 'king' ? e.ply - 1 : e.ply) < h.plies;
+  const has = (o: Outcome, kind: WhyCauseKind, color: Color): Event | undefined => o.events.find((e) => e.kind === kind && e.color === color && inside(e));
   // Mate against the student on the worse line, not the better.
   const mA = has(a, 'mate', them);
   if (mA && !has(b, 'mate', them)) out.push({ cause: { kind: 'mate', direction: 'loss', piece: null, by: mA.by, square: mA.square, stakesCp: 100_000, pair: null, capture: mA.capture, tradedOnBetter: false }, line: worse, lineFen: fen, ply: mA.ply, concept: 'motif:mate' });
   // Mate for the student on the better line, not the worse.
   const mB = has(b, 'mate', student);
   if (mB && !has(a, 'mate', student)) out.push({ cause: { kind: 'mate', direction: 'gain', piece: null, by: mB.by, square: mB.square, stakesCp: 100_000, pair: null, capture: mB.capture, tradedOnBetter: false }, line: better, lineFen: fen, ply: mB.ply, concept: 'motif:mate' });
-  // Material: the student's biggest piece lost on the worse line and not the
-  // better (or the biggest of theirs won on the better and not the worse),
-  // when the settled count differs by two points or more.
+  // Material: what the settled count says (a pawn is enough — the most common
+  // reason a coach gives). Only when both lines were read to a settled board.
   const diff = b.net - a.net;
-  if (diff >= 2) {
-    // The worse line leaves the student behind: its biggest loss is the cause
-    // (a rook for a minor there is losing the exchange). Otherwise the better
-    // line wins something the worse one does not: its biggest such gain.
-    const lostA = a.events.filter((e) => e.kind === 'material' && e.color === them);
-    const wonA = a.events.filter((e) => e.kind === 'material' && e.color === student);
-    const wonB = b.events.filter((e) => e.kind === 'material' && e.color === student);
+  if (settled && diff >= 1) {
+    // The worse line leaves the student behind: its biggest loss the better
+    // line does not also suffer is the cause (a rook for a minor there is
+    // losing the exchange). Otherwise the better line wins something the
+    // worse one does not: its biggest such gain.
+    const mat = (o: Outcome, color: Color): Event[] => o.events.filter((e) => e.kind === 'material' && e.color === color);
+    const lostA = mat(a, them).filter(inside);
+    const lostB = mat(b, them);
+    const wonA = mat(a, student);
+    const wonB = mat(b, student).filter(inside);
     const big = (es: Event[]): Event | null => es.reduce<Event | null>((x, e) => (!x || VALUE[e.piece!] > VALUE[x.piece!] ? e : x), null);
+    /** `xs` less one match per piece type in `ys` (a multiset difference). */
+    const minus = (xs: Event[], ys: Event[]): Event[] => { const left = ys.map((y) => y.piece); return xs.filter((x) => { const i = left.indexOf(x.piece); if (i < 0) return true; left.splice(i, 1); return false; }); };
     const direction = a.net < 0 && lostA.length > 0 ? 'loss' as const : 'gain' as const;
-    const e = direction === 'loss' ? big(lostA) : big(wonB.filter((w) => !wonA.some((x) => x.piece === w.piece))) ?? big(wonB);
+    const onlyA = minus(lostA, lostB);
+    const e = direction === 'loss' ? big(onlyA) ?? big(lostA) : big(minus(wonB, wonA)) ?? big(wonB);
     if (e && e.piece) {
       const exchange = direction === 'loss' && e.piece === 'r' && wonA.some((w) => w.piece === 'n' || w.piece === 'b');
       const concept: ConceptId = exchange ? 'board:losing-exchange' : pieceConcept(fen, direction === 'loss' ? worse : better, e, direction);
-      out.push({ cause: { kind: 'material', direction, piece: e.piece, by: e.by, square: e.square, stakesCp: diff * 100, pair: null, capture: true, tradedOnBetter: direction === 'loss' && b.events.some((x) => x.kind === 'material' && x.color === them && x.piece === e.piece) }, line: direction === 'loss' ? worse : better, lineFen: fen, ply: e.ply, concept });
+      out.push({ cause: { kind: 'material', direction, piece: e.piece, by: e.by, square: e.square, stakesCp: diff * 100, pair: null, capture: true, tradedOnBetter: direction === 'loss' && !onlyA.includes(e) }, line: direction === 'loss' ? worse : better, lineFen: fen, ply: settleFrom(fen, direction === 'loss' ? worse : better, e.ply, (direction === 'loss' ? h.endA : h.endB) ?? h.plies), concept });
     }
   }
   // The king loses castling to a check on the worse line only.
   const kA = has(a, 'king', them);
   if (kA && !has(b, 'king', them)) out.push({ cause: { kind: 'king', direction: 'loss', piece: 'k', by: kA.by, square: kA.square, stakesCp: 150, pair: null, capture: kA.capture, tradedOnBetter: false }, line: worse, lineFen: fen, ply: kA.ply, concept: 'board:king-safety' });
-  // The bishop pair handed over: theirs whole and yours broken at the worse
-  // line's end, and not at the better's.
-  // Yours given up: two bishops at the better line's end, fewer at the worse's.
-  const pairEnd = Math.max(0, Math.min(a.plies, 2) - 1);
-  if (a.bishops[them] >= 2 && a.bishops[student] < 2 && !(b.bishops[them] >= 2 && b.bishops[student] < 2)) {
-    out.push({ cause: { kind: 'bishop-pair', direction: 'loss', piece: 'b', by: null, square: null, stakesCp: 50, pair: 'theirs', capture: false, tradedOnBetter: false }, line: worse, lineFen: fen, ply: pairEnd, concept: 'board:bishop-pair' });
-  } else if (b.bishops[student] >= 2 && a.bishops[student] < 2) {
-    out.push({ cause: { kind: 'bishop-pair', direction: 'loss', piece: 'b', by: null, square: null, stakesCp: 50, pair: 'yours', capture: false, tradedOnBetter: false }, line: worse, lineFen: fen, ply: pairEnd, concept: 'board:bishop-pair' });
+  // The bishop pair, read on the settled boards. Its proof runs to the ply
+  // where the student's bishop leaves the board (fix 5).
+  if (settled) {
+    const bishopTaken = a.events.filter((e) => e.kind === 'material' && e.color === them && e.piece === 'b' && inside(e)).at(-1);
+    const pairPly = bishopTaken ? settleFrom(fen, worse, bishopTaken.ply, h.endA ?? h.plies) : null;
+    if (pairPly !== null && a.bishops[them] >= 2 && a.bishops[student] < 2 && !(b.bishops[them] >= 2 && b.bishops[student] < 2)) {
+      out.push({ cause: { kind: 'bishop-pair', direction: 'loss', piece: 'b', by: null, square: null, stakesCp: 50, pair: 'theirs', capture: false, tradedOnBetter: false }, line: worse, lineFen: fen, ply: pairPly, concept: 'board:bishop-pair' });
+    } else if (pairPly !== null && b.bishops[student] >= 2 && a.bishops[student] < 2) {
+      out.push({ cause: { kind: 'bishop-pair', direction: 'loss', piece: 'b', by: null, square: null, stakesCp: 50, pair: 'yours', capture: false, tradedOnBetter: false }, line: worse, lineFen: fen, ply: pairPly, concept: 'board:bishop-pair' });
+    }
   }
   return out.sort((x, y) => y.cause.stakesCp - x.cause.stakesCp);
+}
+
+/** The ply (0-based, last move of the proof) where a capture at `ply` has
+ *  settled: the line run on while its next move is a capture or a check
+ *  answer, never past the compared horizon. */
+function settleFrom(fen: string, line: readonly string[], ply: number, horizonPlies: number): number {
+  const c = new Chess(fen);
+  let last: ReturnType<Chess['move']> | null = null;
+  for (let k = 0; k <= ply; k += 1) { last = play(c, line[k]); if (!last) return ply; }
+  let n = ply + 1;
+  while (n < horizonPlies && !quietAt(c, line, n, last)) { last = play(c, line[n]); if (!last) break; n += 1; }
+  return n - 1;
 }
 
 /** The first difference with a proof inside the line's trust. */
@@ -242,6 +330,7 @@ function keptWords(c: WhyCause): string {
   if (c.kind === 'computed') return 'avoided it';
   if (c.kind === 'bishop-pair') return c.pair === 'yours' ? 'kept both your bishops' : 'kept their bishop pair broken';
   if (c.direction === 'loss' && c.tradedOnBetter) return 'kept the material level';
+  if (c.direction === 'gain' && c.piece === 'p') return 'won a pawn';
   return c.direction === 'loss' ? `kept your ${NAME[c.piece ?? 'p']} safe` : `won ${c.piece === 'q' ? 'their queen' : article(c.piece ?? 'p').replace(/^a /, 'their ')}`;
 }
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
@@ -330,27 +419,51 @@ export function contrastMechanism(fen: string, playedUci: string, bestUci: strin
   const kingSq = (c: Chess): Square | null => { for (const row of c.board()) for (const p of row) if (p?.type === 'k' && p.color === student) return p.square; return null; };
   const k = kingSq(before);
   // 1. A FLIGHT SQUARE: the better move is a pawn move from beside the king,
-  //    and it gives the king a square to step to that it did not have.
-  if (bm.piece === 'p' && k && adjacent(bm.from, k) && flights(best, student) > flights(before, student)) return { text: 'A pawn move would give your king a flight square.', betterJob: true, kind: 'flight', piece: 'p' };
+  //    and it gives the king a square to step to that it did not have — said
+  //    only when the cause is about the king: a mate on the worse line, or a
+  //    back-rank check there (fix 1: never beside an unrelated loss).
+  const kingCause = (cause.kind === 'mate' && cause.direction === 'loss') || backRankCheck(fen, worse, student);
+  if (kingCause && bm.piece === 'p' && k && adjacent(bm.from, k) && flights(best, student) > flights(before, student)) return { text: 'A pawn move would give your king a flight square.', betterJob: true, kind: 'flight', piece: 'p' };
   // 2. IT TAKES THE ATTACKER: the better move captures the piece that does the
-  //    damage on the worse line (not the piece the cause says slipped).
+  //    damage on the worse line — the same piece, which made no move before it
+  //    captured (fix 7), not the piece the cause says slipped.
   if (cause.direction === 'loss' && bm.captured) {
     const ev = lineCapturer(fen, worse, cause, student);
-    if (ev && ev.from === bm.to) return { text: `The better move takes the ${NAME[ev.piece]} that does it.`, betterJob: true, kind: 'takes-attacker', piece: ev.piece };
+    if (ev && ev.origin === bm.to) return { text: `The better move takes the ${NAME[ev.piece]} that does it.`, betterJob: true, kind: 'takes-attacker', piece: ev.piece };
   }
-  // 3. THE GUARD IT LEFT: the played piece guarded the lost piece's square
-  //    before it moved, and nothing guards it now.
+  // 3. THE GUARD IT LEFT: the played piece was the lost piece's ONLY guard
+  //    before it moved (fix 8), and nothing guards it now.
   if (cause.direction === 'loss' && cause.square && pm.from !== cause.square) {
     const sq = cause.square as Square;
-    const guardedBefore = before.attackers(sq, student).includes(pm.from as Square);
-    if (guardedBefore && played.get(sq)?.color === student && played.attackers(sq, student).length === 0) return { text: `Your ${NAME[pm.piece]} was its only guard.`, betterJob: false, kind: 'only-guard', piece: pm.piece };
+    const guards = before.attackers(sq, student);
+    const onlyGuard = guards.length === 1 && guards[0] === pm.from && before.get(sq)?.color === student;
+    if (onlyGuard && played.get(sq)?.color === student && played.attackers(sq, student).length === 0) return { text: `Your ${NAME[pm.piece]} was its only guard.`, betterJob: false, kind: 'only-guard', piece: pm.piece };
   }
-  // 4. INTO THE ATTACK: the played move put the lost piece on the square
-  //    their piece takes it on (said once: the square is not named again).
+  // 4. INTO THE ATTACK: the played move put the lost piece on a square their
+  //    piece hits RIGHT AFTER the move (fix 6: not a piece that arrives later
+  //    in the line), said once: the square is not named again.
   if (cause.direction === 'loss' && cause.square && pm.to === cause.square && cause.piece === pm.piece && cause.by) {
-    return { text: `You put your ${NAME[pm.piece]} on a square their ${NAME[cause.by]} hits.`, betterJob: false, kind: 'into-attack', piece: pm.piece };
+    const them: Color = student === 'w' ? 'b' : 'w';
+    const hitBy = played.attackers(pm.to as Square, them).some((s) => played.get(s)?.type === cause.by);
+    if (hitBy) return { text: `You put your ${NAME[pm.piece]} on a square their ${NAME[cause.by]} hits.`, betterJob: false, kind: 'into-attack', piece: pm.piece };
   }
   return null;
+}
+/** A check by them along the student's back rank, on the worse line, while
+ *  the student's king stands on it. */
+function backRankCheck(fen: string, worse: readonly string[], student: Color): boolean {
+  const back = student === 'w' ? '1' : '8';
+  const c = new Chess(fen);
+  for (const u of worse.slice(0, WINDOW)) {
+    const m = play(c, u);
+    if (!m) return false;
+    if (m.color === student || !c.inCheck()) continue;
+    for (const row of c.board()) for (const p of row) {
+      if (p?.type !== 'k' || p.color !== student || p.square[1] !== back) continue;
+      if (c.attackers(p.square, m.color).some((s) => s[1] === back && /[rq]/.test(c.get(s)?.type ?? ''))) return true;
+    }
+  }
+  return false;
 }
 function adjacent(a: string, b: string): boolean {
   return a !== b && Math.abs(a.charCodeAt(0) - b.charCodeAt(0)) <= 1 && Math.abs(Number(a[1]) - Number(b[1])) <= 1;
@@ -361,13 +474,23 @@ function flights(c: Chess, student: Color): number {
   parts[1] = student; parts[3] = '-';
   try { return new Chess(parts.join(' ')).moves({ verbose: true }).filter((m) => m.piece === 'k' && !m.flags.includes('k') && !m.flags.includes('q')).length; } catch { return 0; }
 }
-/** The move on the worse line that does the cause's damage: where it came from. */
-function lineCapturer(fen: string, worse: readonly string[], cause: WhyCause, student: Color): { from: string; piece: PieceSymbol } | null {
+/** The move on the worse line that does the cause's damage: the piece that
+ *  makes it, and the square it stood on when the line began (its origin). */
+function lineCapturer(fen: string, worse: readonly string[], cause: WhyCause, student: Color): { from: string; origin: string; piece: PieceSymbol } | null {
   const c = new Chess(fen);
+  const origin = new Map<string, string>();
+  for (const row of c.board()) for (const p of row) if (p) origin.set(p.square, p.square);
   for (const u of worse.slice(0, WINDOW)) {
     const m = play(c, u);
     if (!m) return null;
-    if (m.captured && m.to === cause.square && m.color !== student && m.captured === cause.piece) return { from: m.from, piece: m.piece };
+    const o = origin.get(m.from) ?? m.from;
+    if (m.captured && m.to === cause.square && m.color !== student && m.captured === cause.piece) return { from: m.from, origin: o, piece: m.piece };
+    origin.delete(m.from); origin.set(m.to, o);
+    if (m.flags.includes('k') || m.flags.includes('q')) {
+      const r = m.color === 'w' ? '1' : '8';
+      const [rf, rt] = m.flags.includes('k') ? [`h${r}`, `f${r}`] : [`a${r}`, `d${r}`];
+      origin.set(rt, origin.get(rf) ?? rf); origin.delete(rf);
+    }
   }
   return null;
 }

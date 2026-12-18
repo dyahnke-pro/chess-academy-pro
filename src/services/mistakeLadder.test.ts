@@ -40,11 +40,14 @@ describe('the mistake ladder', () => {
     expect(rungOf(l, 0)?.text).toMatch(/Ng5|knight/i);
     expect(out.text).not.toMatch(/\bg6\b/);
     expect(rungOf(l, 6)?.text).toBeTruthy();
-    // Rung 1's contrast already said the better move's job (the flight
-    // square), so rung 2 is skipped (it adds or is skipped, 2026-12-17): the
-    // taps climb 3 → the answer, and only the answer names it.
-    const r3 = nextRung(l, 1); const r5 = nextRung(l, 3);
-    expect(rungOf(l, 2)).toBeNull(); expect(r3?.rung).toBe(3); expect(r5?.rung).toBe(5);
+    // Rung 1's contrast is the played move's own mechanism (the rook put where
+    // the knight hits it), not the better move's job — the flight square is
+    // the job only when the cause is about the king (comb fix 1). So rung 2
+    // stays, and only the answer names …g6.
+    expect(out.text).not.toMatch(/flight/);
+    const r2 = nextRung(l, 1); const r3 = nextRung(l, 2); const r5 = nextRung(l, 3);
+    expect(r2?.rung).toBe(2); expect(namesAnswer(r2!.text, 'g6', AFTER_NG5)).toBe(false);
+    expect(r3?.rung).toBe(3); expect(r5?.rung).toBe(5);
     expect(namesAnswer(r3!.text, 'g6', AFTER_NG5)).toBe(false);
     expect(r5!.text).toMatch(/g6/);
   });

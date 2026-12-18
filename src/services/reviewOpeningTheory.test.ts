@@ -544,11 +544,15 @@ describe('the student\'s departure through the one book why', () => {
     const lec = await buildOpeningTheoryLecture(game.fens, game.sans, 'Damiano Defense', { lookup, gameReads: [null, null, null, read], studentColor: 'black' });
     return buildTheoryLectureBeats(lec!, [], 'black').find((b) => b.kind === 'departure')?.fact ?? '';
   };
-  it('worse: the book move named, the cause proved, the statistics after', async () => {
+  it('worse, but no engine line from the book move: the book move\'s job, never an unproven cause', async () => {
     const f = await fact({ cpLoss: 900, replyLineUci: ['f3h4'], replyEarlier: ['f3h4'] }, qh4);
     if (process.env.WHY_PRINT) (await import('node:fs')).appendFileSync('audit-reports/persona-why-print.txt', `## THEORY LECTURE — 2…Qh4?? , worse\nAFTER:  ${f}\n\n`);
-    expect(f).toMatch(/^Here's where you stepped out of book, with Qh4\. Your Qh4 let their knight take your queen on h4\. Nc6 was the book move/);
-    expect(f.indexOf('Nc6 was the book move')).toBeLessThan(f.indexOf('Masters'));
+    // The lecture has no engine line from the book move (only the 1-ply move
+    // itself), and a 1-ply line proves nothing past its first move (comb fix 3):
+    // the queen lost on h4 is not claimed as the difference. The book move's
+    // own job (bookMoveWhy, weighed against Qh4) is said instead.
+    expect(f).toMatch(/^Here's where you stepped out of book, with Qh4\. The book move is the knight to c6: it adds one guard to your pawn on e5/);
+    expect(f).not.toMatch(/take your queen/);
   });
   it('worse, but the punishing line too long to prove on one read: the lecture keeps its own departure beat', async () => {
     const f = await fact({ cpLoss: 300, replyLineUci: DAMIANO, replyEarlier: null });
@@ -559,5 +563,7 @@ describe('the student\'s departure through the one book why', () => {
     if (process.env.WHY_PRINT) (await import('node:fs')).appendFileSync('audit-reports/persona-why-print.txt', `## THEORY LECTURE — 2…f6 (Damiano), playable read\nAFTER:  ${f}\n\n`);
     expect(f).toMatch(/^Here's where you stepped out of book, with f6\. It is playable\./);
     expect(f).not.toMatch(/costs|punishes/);
+    // f6 guards e5 too: the book move's job is not the difference (comb fix 9).
+    expect(f).not.toMatch(/guards the pawn on e5/);
   });
 });
