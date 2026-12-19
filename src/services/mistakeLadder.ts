@@ -342,7 +342,7 @@ export function correctionComputedCause(ew: ErrorWhy, a: Pick<ErrorArgs, 'fenBef
  *  to `correctionComputedCause`. Without it those surfaces passed null and the
  *  why unit fell back on the line's softer difference, so a positional slip
  *  got a different cause there than in Learn and Review (voice check 5). */
-export function correctionCauseFromBoard(a: {
+export interface CorrectionBoardArgs {
   secondReads: SecondReads; fenBefore: string; playedSan: string; moverColor: 'white' | 'black';
   bestSan: string; bestLineUci: readonly string[]; replyLineUci: readonly string[]; costCp: number | null;
   quality: 'inaccuracy' | 'mistake' | 'blunder';
@@ -353,12 +353,19 @@ export function correctionCauseFromBoard(a: {
   priorMove: Parameters<typeof errorWhy>[0]['priorMove'];
   /** Rotation key of the lesson's words (the ply); omitted where there is none. */
   ply?: number;
-}): Parameters<typeof correctionWhy>[0]['computedCause'] {
+}
+
+export function correctionReadFromBoard(a: CorrectionBoardArgs): { ew: ErrorWhy; cause: Parameters<typeof correctionWhy>[0]['computedCause'] } | null {
   try {
     const ew = errorWhy({ secondReads: a.secondReads, costCp: a.costCp, fenBefore: a.fenBefore, playedSan: a.playedSan, moverColor: a.moverColor, bestSan: a.bestSan, bestLineUci: [...a.bestLineUci], replyLineUci: [...a.replyLineUci], missedMate: null, allowedMate: null, bestMate: null, quality: a.quality, priorMove: a.priorMove, namesBetterMove: false });
     const lesson = composeMistakeLesson({ ew, fenBefore: a.fenBefore, playedSan: a.playedSan, replyLineUci: a.replyLineUci, bestSan: a.bestSan, bestLineUci: a.bestLineUci, seat: 'you', costCp: a.costCp, surface: a.surface, holdOf: () => undefined, log: false, ...(a.ply !== undefined ? { ply: a.ply } : {}), memory: NEW_GAME_MEMORY });
-    return correctionComputedCause(ew, { fenBefore: a.fenBefore, bestLineUci: [...a.bestLineUci], costCp: a.costCp }, lesson.slots.lesson ?? null);
+    return { ew, cause: correctionComputedCause(ew, { fenBefore: a.fenBefore, bestLineUci: [...a.bestLineUci], costCp: a.costCp }, lesson.slots.lesson ?? null) };
   } catch { return null; }
+}
+
+/** The cause alone (`correctionReadFromBoard`). */
+export function correctionCauseFromBoard(a: CorrectionBoardArgs): Parameters<typeof correctionWhy>[0]['computedCause'] {
+  return correctionReadFromBoard(a)?.cause ?? null;
 }
 
 export function mistakeLadder(i: LadderInput): MistakeLadder | null {

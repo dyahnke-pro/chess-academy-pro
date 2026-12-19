@@ -27,8 +27,9 @@ import { exploreSeed } from '../services/reviewNarrationBuild';
 import { createStoryStore, storyOf, storyThrough, type GameStory, type StoryStore } from '../services/gameStory';
 import { reviewInputs, type ReplayGame } from './replayGame';
 
-/** The method's answers — said once a game with its question. */
-const METHOD = /How do you find a plan\?|So the plan:|Checks, captures, threats:/;
+/** The method's plan — said once a game, as the plan in its order (David
+ *  2026-12-05: the plan, never the three questions read out). */
+const METHOD = /The plan:/;
 
 /** Every entry of a story, with the ply it was said or happened at. */
 function entries(st: GameStory): Array<[string, number]> {
@@ -64,7 +65,7 @@ describe('a line explored from the walk carries the story it told, through the p
   };
 
   it('the walk asks the method at ply 31 (the fixture)', () => {
-    expect(walk.find((s) => s.ply === 31)?.narration ?? '').toMatch(/How do you find a plan\?[\s\S]*So the plan:/);
+    expect(walk.find((s) => s.ply === 31)?.narration ?? '').toMatch(/The plan:/);
   }, 300_000);
 
   it('a line off ply 34 (35.Kg2 for 35.Kh1), walk at 44: the plan and everything said by 34 carry on, at the ply each was said, and nothing after', () => {
@@ -95,11 +96,11 @@ describe('a line explored from the walk carries the story it told, through the p
   it('a line off ply 30 (31.Bb5 for 31.Raf1), walk at 40: the method the walk asked on Raf1 is not the line\'s — it asks its own on its own board', () => {
     const { text, line } = exploreLine(40, 30, 'Bb5');
     expect(entries(line).filter(([, at]) => at > 31)).toEqual([]);
-    expect(text).toMatch(/How do you find a plan\?/);
+    expect(text).toMatch(/The plan:/);
   }, 300_000);
 
   it('a student who had not reached it (walked to ply 30) hears it there too', () => {
-    expect(exploreLine(30, 30, 'Bb5').text).toMatch(/How do you find a plan\?/);
+    expect(exploreLine(30, 30, 'Bb5').text).toMatch(/The plan:/);
   }, 300_000);
 
   it('the free board is the walk\'s coach, paying only for its own moves (P1-8f)', () => {

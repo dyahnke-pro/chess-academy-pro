@@ -95,7 +95,7 @@ import { renderPvEvidence, renderFundamentalsRecap, isMethodSentence } from './p
 import { fundamentalReply, sameReplyAsGrade } from './mistakeTurnLine';
 import { resolveCoachNarration } from '../utils/coachNarration';
 import { theoryBookAt } from './openingSlip';
-import { KIND_HABIT, MISTAKE_KIND_LINE, correctionCauseFromBoard, mistakeKind } from './mistakeLadder';
+import { KIND_HABIT, MISTAKE_KIND_LINE, correctionReadFromBoard, mistakeKind } from './mistakeLadder';
 import { processPraise } from './processPraise';
 import type { PriorMove } from './inaccuracyCall';
 import { bookDepartureWhy, correctionWhy, decisionWhy, reviewCorrectionText, reviewDecisionText, whyUnitClaims } from './whyUnit';
@@ -1703,12 +1703,12 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
     // positional reader's cause in Learn.
     let moverColor: 'white' | 'black' = 'white';
     try { moverColor = new Chess(fenBefore).turn() === 'w' ? 'white' : 'black'; } catch { /* white */ }
-    const computedCause = correctionCauseFromBoard({ secondReads: recordSecondReads(m.pv), costCp: m.costCp ?? null, fenBefore, playedSan: m.san, moverColor, bestSan, bestLineUci, replyLineUci: m.pv?.afterPlayed ?? [], quality: c === 'miss' ? 'mistake' : c, priorMove: prior, surface: 'review', ply: rot });
-    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci, namedSquares: [], computedCause });
+    const read = correctionReadFromBoard({ secondReads: recordSecondReads(m.pv), costCp: m.costCp ?? null, fenBefore, playedSan: m.san, moverColor, bestSan, bestLineUci, replyLineUci: m.pv?.afterPlayed ?? [], quality: c === 'miss' ? 'mistake' : c, priorMove: prior, surface: 'review', ply: rot });
+    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci, namedSquares: [], computedCause: read?.cause ?? null });
     if (!r.unit) return { text: null, claims: [], state: r.missing };
     // THE MISTAKE KIND, with its fix (COACH-PERSONA §4): one fixed line after
     // the why; its habit closes the move (said last, `habitTail`).
-    const kind = mistakeKind({ fenBefore, playedSan: m.san, bestSan, bestLineUci: bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [], replyLineUci: m.pv?.afterPlayed ?? [], candidateUci: (m.weighed?.reads ?? []).map((x) => x.moves[0]).filter(Boolean), costCp: m.costCp ?? null, causeKind: ew.cause.kind });
+    const kind = mistakeKind({ fenBefore, playedSan: m.san, bestSan, bestLineUci: bestUci ? [bestUci, ...(m.pv?.afterBest ?? [])] : [], replyLineUci: m.pv?.afterPlayed ?? [], candidateUci: (m.weighed?.reads ?? []).map((x) => x.moves[0]).filter(Boolean), costCp: m.costCp ?? null, causeKind: read?.ew.cause.kind ?? '' });
     const habit = KIND_HABIT[kind];
     return { text: `${reviewCorrectionText(r, c)} ${MISTAKE_KIND_LINE[kind]}`, claims: whyUnitClaims(r.unit, fenBefore), state: 'built', ...(habit ? { habit } : {}) };
   }

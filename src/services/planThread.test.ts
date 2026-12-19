@@ -19,14 +19,14 @@ describe('planThread — stated once, stopped with its proof', () => {
   it('states the board\'s plan, then says HOW their move stopped it, then the new plan', () => {
     const t = emptyPlanThread();
     const first = planThreadTurn(t, { ply: 22, fenBefore: KING_F8, fenAfter: asWhite(KING_F8), student: 'w', holdPlayable: false, studentBestUci: null, goalOnly: false });
-    // The first plan of a game is FOUND out loud: the three questions, a
-    // pause, the answers, the plan, and why it beats the next plan.
+    // The first plan of a game is said as the plan, in its order and why
+    // (David 2026-12-05, against his transcripts: "first the knight, then the
+    // check, and only then take" — never the three method questions read out).
     const line = first.map((l) => l.text)[0];
-    expect(withoutTags(line)).toMatch(/^How do you find a plan\? .* ‖ Checks, captures, threats: [^.]*\. Their weakness: their king, still on f8\./);
+    expect(withoutTags(line)).not.toMatch(/How do you find a plan/);
     // THE ANSWERS ARE THE PLAN (David 2026-10-15: "That doesn't line up"):
     // the worst piece's step, then the weakness's — never an unrelated pick.
-    expect(line).toMatch(/Your worst piece: your rook on a1, still off the open e-file\./);
-    expect(line).toMatch(/So the plan: put a rook on the open e-file\. Attack their king on f8 before it gets out\. Why that target\? With the centre opening, it can be attacked before it reaches safety\.$/);
+    expect(line).toMatch(/^The plan: put a rook on the open e-file\. Attack their king on f8 before it gets out\. Why that target\? With the centre opening, it can be attacked before it reaches safety\.$/);
     const second = planThreadTurn(t, { ply: 24, fenBefore: KING_F8, fenAfter: after(KING_F8, 'Kg8'), student: 'w', holdPlayable: false, studentBestUci: null, goalOnly: false });
     expect(second[0].text).toBe('Their king stepped to g8, out of the open centre — the attack on it is off. That plan is off.');
     if (second[1]) expect(second[1].text).toMatch(/^The new plan is to /);
@@ -56,7 +56,7 @@ describe('a plan teaches its how-to once a game (Learn audit 2026-10-15)', () =>
     // The first statement is the method's own plan; the how waits for the
     // plan's own statement, said once.
     const first = planThreadTurn(t, { ply: 20, fenBefore: fen, fenAfter: fen, student: 'w', holdPlayable: false, studentBestUci: null, goalOnly: false });
-    expect(first[0]?.text).toMatch(/So the plan:/);
+    expect(first[0]?.text).toMatch(/^The plan:/);
     t.stated = null;
     const second = planThreadTurn(t, { ply: 40, fenBefore: fen, fenAfter: fen, student: 'w', holdPlayable: false, studentBestUci: null, goalOnly: false });
     expect(second[0]?.text).toMatch(/Here's how:/);
@@ -101,7 +101,7 @@ describe('a plan HELD by the door is offered again — the thread adopts only wh
     const t = emptyPlanThread();
     const trial = copyPlanThread(t);
     const first = planThreadTurn(trial, { ply: 22, fenBefore: KING_F8, fenAfter: asWhite(KING_F8), student: 'w', holdPlayable: false, studentBestUci: null, goalOnly: false });
-    expect(first[0].text).toMatch(/^How do you find a plan\?/);
+    expect(first[0].text).toMatch(/^The plan:/);
     // The door held it: nothing of it spoke.
     expect(adoptPlanTrial(t, trial, first.map((l) => l.claim), [])).toBe(false);
     expect(t.methodSaid).toBe(false);
@@ -109,7 +109,7 @@ describe('a plan HELD by the door is offered again — the thread adopts only wh
     // Next turn it is offered again, method and all — and this time it speaks.
     const trial2 = copyPlanThread(t);
     const again = planThreadTurn(trial2, { ply: 24, fenBefore: KING_F8, fenAfter: asWhite(KING_F8), student: 'w', holdPlayable: false, studentBestUci: null, goalOnly: false });
-    expect(again[0].text).toMatch(/^How do you find a plan\?/);
+    expect(again[0].text).toMatch(/^The plan:/);
     expect(adoptPlanTrial(t, trial2, again.map((l) => l.claim), [again[0].claim])).toBe(true);
     expect(t.methodSaid).toBe(true);
   });

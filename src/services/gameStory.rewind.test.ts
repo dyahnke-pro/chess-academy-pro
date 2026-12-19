@@ -6,7 +6,7 @@
  * `learnMemory.planThread`, which `learnMemory.rewind` never touched — a plan
  * stated after the board a takeback returned to stayed "stated", so replaying
  * the same move stated nothing: the plan the student had just un-heard was
- * never heard again (and its method, "How do you find a plan?", never asked).
+ * never heard again (and its method's plan, "The plan: …", never said).
  * The thread is the story's now, checkpointed by ply.
  */
 import { describe, it, expect } from 'vitest';
@@ -36,7 +36,7 @@ describe('rewind(8) takes back a plan stated at ply 9 and a claim said at ply 10
     mem.observe();
     plies = 9; mem.observe();
     const first = planTurn(mem, 9);
-    expect(first[0], 'the fixture states a plan').toMatch(/^How do you find a plan\?/);
+    expect(first[0], 'the fixture states a plan').toMatch(/^The plan:/);
     // Stood: the same board next turn says nothing.
     expect(planTurn(mem, 9)).toEqual([]);
     plies = 10; mem.observe();
