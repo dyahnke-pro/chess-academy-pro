@@ -15,6 +15,7 @@ import type { AnalysisLine } from '../types';
 import type { PieceSymbol, Square } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
 import { withArticle } from '../utils/andList';
+import { takesFirstWords } from './teachingSentence';
 
 
 interface InBetween {
@@ -194,10 +195,9 @@ export function takesFirstLine(d: TakesFirst, own: 'your' | 'their'): string {
   const Own = own === 'your' ? 'Your' : 'Their';
   const pawns = d.gapCp >= 150 ? `about ${Math.round(d.gapCp / 100)} pawns` : d.gapCp >= 80 ? 'about a pawn' : 'a little';
   const how = d.check ? 'gives check first' : `takes ${withArticle(FIRST_NAME[d.captured])} first`;
-  const dbl = d.doubled ? ` Taking it back with ${d.doubled} doubles ${own === 'your' ? 'their' : 'your'} pawns.` : '';
   const t = d.then;
   const thenS = t ? ` Then ${t.san}${t.hits.length >= 2 ? ` hits the ${t.hits.join(' and the ')}` : t.hits.length === 1 ? ` hits the ${t.hits[0]}` : ''}.` : '';
-  return `${Own} ${p} on ${d.from} is attacked, but instead of simply retreating it ${how}: ${d.san}.${thenS} A piece that has to go spends itself on the way, and the engine rates that ${pawns} above any retreat.${dbl}`;
+  return takesFirstWords({ Own, piece: p, from: d.from, how, san: d.san, thenS, pawns, doubled: d.doubled || null, foe: own === 'your' ? 'their' : 'your' });
 }
 
 // ── THE CHECK THROWN IN FIRST (folded in from checkFirst.ts, 2026-12-09;

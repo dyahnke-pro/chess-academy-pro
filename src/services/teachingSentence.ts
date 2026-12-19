@@ -33,8 +33,7 @@ import { dotted } from '../utils/sanMark';
 import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
 import { evalBand, evalBandWords, nearBestWords, tryStandingOf, type EvalBand, type TryStanding } from './evalBand';
-import type { HabitMoment, HabitJob, OpeningClass, Unit } from './habitMoments';
-import { STUDY_SHELF } from './habitMoments';
+import type { HabitMoment, HabitJob, OpeningClass, StudyTheme, Unit } from './habitMoments';
 import type { ClockRead } from './timeTroubleDetector';
 import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
@@ -8381,4 +8380,107 @@ export function breakFileOpens(whose: string, wing: string, eachWay: readonly st
 /** What the break also does: after the capture (`ifTaken`), or besides. */
 export function breakAlso(ifTaken: boolean, whose: string, what: string): string {
   return ifTaken ? ` If ${whose === 'your' ? 'they take' : 'you take'}, it ${what}.` : ` It also ${what}.`;
+}
+
+// ── SMALL BOARD READS' SENTENCES (blockade, breakTiming, castlingTakenAway,
+// coordinationGap compute the fact; these word it). ──
+/** Why the blockading piece holds the pawn. */
+export function blockadeHold(unkickable: boolean, theirs: string, name: string): string {
+  return unkickable
+    ? `The pawn can't move, and no pawn of ${theirs} can ever come to kick the ${name} off.`
+    : `The pawn can't move while the ${name} stays there.`;
+}
+/** The lead of a break's preparation (`backsSquare`: one wording only). */
+export function breakPrepLead(brk: string, backsSquare: boolean, key: string): string {
+  return backsSquare ? `This gets the ${brk} break ready.` : rotateStem([
+    `This gets the ${brk} break ready.`,
+    `The point is the ${brk} break that comes next.`,
+  ], key);
+}
+/** One piece covering a square of each wing: no castling either way. */
+export function castleBothSides(v: { moved: boolean; coverer: string; both: string; who: string; mover: string }): string {
+  return v.moved
+    ? `${v.coverer} now sees ${v.both}, so ${v.who} can't castle on either side while it stays there.`
+    : `${v.mover} opens the line from ${v.coverer}: it sees ${v.both}, so ${v.who} can't castle on either side while it stays there.`;
+}
+/** One army working together; the other's scattered pieces when it has them. */
+export function coordinationLine(studentGood: boolean, scattered: string | null): string {
+  if (scattered === null) {
+    return studentGood
+      ? 'Your pieces work together: every one is guarded and in the game.'
+      : 'Their pieces work together: every one is guarded and in the game.';
+  }
+  return studentGood
+    ? `Your pieces work together: every one is guarded and in the game. Theirs are scattered: ${scattered}.`
+    : `Their pieces work together: every one is guarded and in the game. Yours are scattered: ${scattered}.`;
+}
+
+/** WHERE TO STUDY IT: each theme's chapter in the app's own library
+ *  (src/data/library, public-domain books), by book id and the page heading as
+ *  it stands there (a test holds every heading to the library). */
+export const STUDY_SHELF: Record<StudyTheme, { book: string; title: string; author: string; heading: string }> = {
+  'isolated-pawns': { book: 'my-system', title: 'My System', author: 'Nimzowitsch', heading: 'Chapter III · Section 3 — The isolani as an end game weakness' },
+  'rook-ending': { book: 'chess-fundamentals', title: 'Chess Fundamentals', author: 'Capablanca', heading: '28. ENDINGS WITH ONE ROOK AND PAWNS' },
+  'pawn-ending': { book: 'chess-fundamentals', title: 'Chess Fundamentals', author: 'Capablanca', heading: '3. PAWN ENDINGS' },
+};
+
+// ── MORE SMALL READS' SENTENCES (futures, harmlessWeakPawns, inBetweenMove,
+// kingInOpen, moveStops). ──
+/** A capture that leaves nothing that can mate (`bare`: only the kings). */
+export function bareDrawLine(takes: string, bare: boolean): string {
+  return bare ? `${openSentence(takes)}, only the kings are left: a draw.` : `${openSentence(takes)}, nothing is left that can mate: a draw.`;
+}
+/** The attack that only draws. */
+export function onlyDrawsLine(san: string): string {
+  return `${san} only reaches a level position: once the trades are done, nothing is left of the attack, and it is about a draw.`;
+}
+/** More space that is no edge by itself. */
+export function spaceNoEdgeLine(who: string, wing: string): string {
+  return `${who} more space, but it is no edge by itself: with no passed pawn to be made on the ${wing}, the engine has the game level. Space counts only where there is a plan to use it.`;
+}
+/** The attacked piece that takes (or checks) first instead of retreating. */
+export function takesFirstWords(v: { Own: string; piece: string; from: string; how: string; san: string; thenS: string; pawns: string; doubled: string | null; foe: string }): string {
+  const dbl = v.doubled ? ` Taking it back with ${v.doubled} doubles ${v.foe} pawns.` : '';
+  return `${v.Own} ${v.piece} on ${v.from} is attacked, but instead of simply retreating it ${v.how}: ${v.san}.${v.thenS} A piece that has to go spends itself on the way, and the engine rates that ${v.pawns} above any retreat.${dbl}`;
+}
+/** A king with little pawn cover, crowded by its own pieces. */
+export function kingCrowdedLine(mine: boolean, ks: string, coverWords: string, names: readonly string[]): string {
+  return `${mine ? 'Your' : 'Their'} king on ${ks} has ${coverWords} near it, but it is surrounded by ${mine ? 'your' : 'their'} own pieces: the ${andList([...names])} stand right next to it.`;
+}
+/** The indirect defence's capture of the threatening piece. */
+export function takesThreatener(take: string, piece: string): string {
+  return `${take} takes the ${piece} that made the threat`;
+}
+
+// ── STRUCTURES, CHECKS AND ENDINGS (namedStructure, noSafeChecks,
+// pictureLedger, positionalRead, queenVsPawn compute; these word it). ──
+/** A structure's plan that a pawn holds back for now, and the break on the other wing. */
+export function heldPlanLine(v: { mine: boolean; plan: string; dot: string; square: string; guards: readonly string[]; instead: { square: string; hits: string } | null }): string {
+  const and = (xs: readonly string[]): string => (xs.length === 1 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  const { mine, dot } = v; const o = v.instead;
+  const guards = `${mine ? 'their' : 'your'} ${v.guards.length === 1 ? 'pawn' : 'pawns'} on ${and(v.guards)} ${v.guards.length === 1 ? 'covers' : 'cover'} it`;
+  return `${mine ? 'Your plan would be' : 'Theirs would be'} to ${v.plan}, but ${dot}${v.square} is held for now: ${guards} and no pawn of ${mine ? 'yours' : 'theirs'} can back the push${o ? `. So ${mine ? 'your' : 'their'} break is on the other wing: ${dot}${o.square}, against ${mine ? 'their' : 'your'} pawn on ${o.hits}` : ''}`;
+}
+/** A named shape: set up once a trade is made, or one pawn short. */
+export function namedShapeWords(v: { kind: 'trade'; Owner: string; pawnsWord: string; pawns: readonly string[]; title: string; traded: string } | { kind: 'would'; Owner: string; pawns: readonly string[]; title: string; other: string; missing: string; stands: string; ownTitle: string; extra: string }): string {
+  if (v.kind === 'trade') return `${v.Owner} ${v.pawnsWord} on ${andList([...v.pawns])} ${v.pawns.length === 1 ? 'sets' : 'set'} up ${v.title}: once ${v.traded} are traded, it stands.`;
+  return `${v.Owner} pawns on ${andList([...v.pawns])} make the shape of ${v.title}, but ${v.other} ${v.missing[0]}-pawn stands on ${v.stands}, not ${v.missing}. With that pawn on ${v.missing}, it would be ${v.ownTitle} itself${v.extra}.`;
+}
+/** The checks that run out: the block, and the guard of the blocker. */
+export function checksRunOutLine(v: { you: boolean; before: string; blockSan: string; guardPiece: string; guardSq: string; blocker: string }): string {
+  return `${v.you ? 'Their' : 'Your'} checks run out: after ${v.before}, ${v.blockSan} steps in between, and ${v.you ? 'your' : 'their'} ${v.guardPiece} on ${v.guardSq} guards the ${v.blocker}, so no safe check is left and the checking stops there.`;
+}
+/** Counterplay that ties both pieces down. */
+export function mutualTieLine(v: { said: string; piece: string; to: string; guardOwner: string; guardPiece: string; guardSquare: string; hits: string; owner: string }): string {
+  return `${v.said} If the ${v.piece} comes to ${v.to} anyway, both pieces are tied: ${v.guardOwner} ${v.guardPiece} must stay on ${v.guardSquare} to guard ${v.hits}, and ${v.owner} ${v.piece} must stay on ${v.to} to keep it there. Once the ${v.piece} leaves, the ${v.guardPiece} is free again.`;
+}
+/** An open file a rook can take once a minor piece steps off its back square. */
+export function fileLaterLine(f: string, name: string, back: string, rookSquare: string): string {
+  return `The ${f}-file is open and no rook is on it yet: once your ${name} leaves ${f}${back}, R${f}${back} puts your rook on ${rookSquare} there, ready to use the file later.`;
+}
+/** Queen against a rook's or bishop's pawn: a draw alone; `movers`, other pawns that can still move. */
+export function queenVsPawnAlone(fileWord: string, square: string, movers: readonly string[]): string {
+  return movers.length
+    ? `Against the ${fileWord} pawn on ${square} alone, a queen would only draw: the king hides in the corner and taking the pawn is stalemate. Here stalemate is no worry, since the pawns on ${movers.join(' and ')} can still move.`
+    : `Against the ${fileWord} pawn on ${square} alone, a queen would only draw: the king hides in the corner and taking the pawn is stalemate.`;
 }

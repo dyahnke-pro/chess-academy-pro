@@ -14,6 +14,7 @@
 // is the tablebase's job (the drill generator keeps only positions it agrees on).
 import { Chess } from 'chess.js';
 import { withArticle } from '../utils/andList';
+import { queenVsPawnAlone } from './teachingSentence';
 
 interface QueenVsPawn {
   /** The side with the queen. */
@@ -62,8 +63,6 @@ export function queenVsSeventh(fen: string): QueenVsPawn | null {
   if (!rookOrBishop) return null;
   const turn = new Chess(fen.replace(/ [wb] /, ` ${pawn.color} `).replace(/ ([KQkq-]+) [a-h1-8-]+ /, ' $1 - '));
   const movers = [...new Set(turn.moves({ verbose: true }).filter((m) => m.piece === 'p' && m.from !== pawn.square).map((m) => m.from))].sort();
-  const aloneText = movers.length
-    ? `Against the ${fileWord} pawn on ${pawn.square} alone, a queen would only draw: the king hides in the corner and taking the pawn is stalemate. Here stalemate is no worry, since the pawns on ${movers.join(' and ')} can still move.`
-    : `Against the ${fileWord} pawn on ${pawn.square} alone, a queen would only draw: the king hides in the corner and taking the pawn is stalemate.`;
+  const aloneText = queenVsPawnAlone(fileWord, pawn.square, movers);
   return { queenSide, pawn: pawn.square, kind, expect: 'draw', text: aloneText, alone: { movers } };
 }

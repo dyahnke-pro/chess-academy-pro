@@ -255,14 +255,7 @@ export type HabitJob = { job: 'blocks-check' } | { job: 'develops'; piece: Piece
 export type OpeningClass = 'solid' | 'positional' | 'attacking' | 'dynamic';
 /** A board theme a book in the app's library teaches (`STUDY_SHELF`). */
 export type StudyTheme = 'isolated-pawns' | 'rook-ending' | 'pawn-ending';
-/** WHERE TO STUDY IT: each theme's chapter in the app's own library
- *  (src/data/library, public-domain books), by book id and the page heading as
- *  it stands there (a test holds every heading to the library). */
-export const STUDY_SHELF: Record<StudyTheme, { book: string; title: string; author: string; heading: string }> = {
-  'isolated-pawns': { book: 'my-system', title: 'My System', author: 'Nimzowitsch', heading: 'Chapter III · Section 3 — The isolani as an end game weakness' },
-  'rook-ending': { book: 'chess-fundamentals', title: 'Chess Fundamentals', author: 'Capablanca', heading: '28. ENDINGS WITH ONE ROOK AND PAWNS' },
-  'pawn-ending': { book: 'chess-fundamentals', title: 'Chess Fundamentals', author: 'Capablanca', heading: '3. PAWN ENDINGS' },
-};
+export { STUDY_SHELF } from './teachingSentence';
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const boardOf = (fen: string): Chess | null => { try { return new Chess(fen); } catch { return null; } };

@@ -11,6 +11,7 @@
 // before), from the student's seat. Pure (chess.js).
 import { Chess, type Color } from 'chess.js';
 import { openSentence } from '../utils/openSentence';
+import { heldPlanLine, namedShapeWords } from './teachingSentence';
 
 export type StructureName =
   | 'carlsbad' | 'french-chain' | 'kid-chain' | 'maroczy' | 'stonewall' | 'hedgehog' | 'benoni' | 'scheveningen' | 'dragon';
@@ -250,15 +251,13 @@ export function namedStructureStanding(fenBefore: string, san: string): NamedStr
  *  your plan is …; theirs is …". */
 export function namedStructureLine(s: NamedStructure, student: Color, standing = false): string {
   const them: Color = student === 'w' ? 'b' : 'w';
-  const and = (xs: string[]): string => (xs.length === 1 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
   const part = (side: Color): string => {
     const mine = side === student;
     const h = s.held?.[side];
     const o = s.instead?.[side];
     const dot = side === 'b' ? '…' : '';
     if (!h) return `${mine ? 'Your plan is' : 'Theirs is'} to ${s.plan[side]}`;
-    const guards = `${mine ? 'their' : 'your'} ${h.guards.length === 1 ? 'pawn' : 'pawns'} on ${and(h.guards)} ${h.guards.length === 1 ? 'covers' : 'cover'} it`;
-    return `${mine ? 'Your plan would be' : 'Theirs would be'} to ${s.plan[side]}, but ${dot}${h.square} is held for now: ${guards} and no pawn of ${mine ? 'yours' : 'theirs'} can back the push${o ? `. So ${mine ? 'your' : 'their'} break is on the other wing: ${dot}${o.square}, against ${mine ? 'their' : 'your'} pawn on ${o.hits}` : ''}`;
+    return heldPlanLine({ mine, plan: s.plan[side], dot, square: h.square, guards: h.guards, instead: o ? { square: o.square, hits: o.hits } : null });
   };
   const heldSide: Color | null = s.freer ? (s.freer === 'w' ? 'b' : 'w') : null;
   const heldName = heldSide && s.held?.[heldSide] ? `${heldSide === 'b' ? '…' : ''}${s.held[heldSide].square}` : '';
@@ -403,7 +402,7 @@ export function namedShapeLine(s: NamedShape, student: Color): string {
   const other: Color = s.owner === 'w' ? 'b' : 'w';
   if (s.kind === 'trade') {
     const tr = andList(s.traded.map(([side, file]) => `${whose(side)} ${file}-pawn`));
-    return `${whose(s.owner) === 'your' ? 'Your' : 'Their'} ${pawnsWord(s.pawns.length)} on ${andList(s.pawns)} ${s.pawns.length === 1 ? 'sets' : 'set'} up ${s.title}: once ${tr} are traded, it stands.`;
+    return namedShapeWords({ kind: 'trade', Owner: whose(s.owner) === 'your' ? 'Your' : 'Their', pawnsWord: pawnsWord(s.pawns.length), pawns: s.pawns, title: s.title, traded: tr });
   }
   const [own, ...more] = s.would;
   const extra = more.map((x) => {
@@ -411,7 +410,7 @@ export function namedShapeLine(s: NamedShape, student: Color): string {
     const sq = x.pawns[side];
     return `, and ${whose(side)} ${pawnsWord(sq.length)} on ${andList(sq)} would make ${x.title}`;
   }).join('');
-  return `${whose(s.owner) === 'your' ? 'Your' : 'Their'} pawns on ${andList(s.pawns)} make the shape of ${s.title}, but ${whose(other)} ${s.missing[0]}-pawn stands on ${s.stands}, not ${s.missing}. With that pawn on ${s.missing}, it would be ${own.title} itself${extra}.`;
+  return namedShapeWords({ kind: 'would', Owner: whose(s.owner) === 'your' ? 'Your' : 'Their', pawns: s.pawns, title: s.title, other: whose(other), missing: s.missing, stands: s.stands, ownTitle: own.title, extra });
 }
 
 /** The names of the structures standing on a board, and the shapes (with how

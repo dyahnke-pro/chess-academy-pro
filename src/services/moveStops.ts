@@ -17,6 +17,7 @@ import { seatPieceWords } from './pieceRef';
 import { isOutpost, noPawnCanChallenge } from './outpost';
 import { MATERIAL_VALUE, CAPTURE_VALUE } from './pieceValues';
 import { homeSquaresOf } from './development';
+import { takesThreatener } from './teachingSentence';
 
 export interface MoveStop {
   /** `square`: a development square taken from their knight. `break`: their
@@ -424,7 +425,7 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
       const pieceI = said.length === 1 ? said[0] : `${said.slice(0, -1).join(', ')} and ${said[said.length - 1]}`;
       const untouched = victims.length === 1 ? `the ${NAME[vi.piece] ?? 'piece'} is not moved and gets no new guard` : victims.length === 2 ? 'neither is moved or given a new guard' : 'none of them is moved or given a new guard';
       const mineDot = (s2: string): string => (me === 'b' ? `…${s2}` : s2);
-      const takes = now.take ? `${mineDot(now.take)} takes the ${NAME[t.piece] ?? 'piece'} that made the threat` : `the ${NAME[t.piece] ?? 'piece'} on ${t.to} is taken next`;
+      const takes = now.take ? takesThreatener(mineDot(now.take), NAME[t.piece] ?? 'piece') : `the ${NAME[t.piece] ?? 'piece'} on ${t.to} is taken next`;
       const how = `${mineDot(now.check)} is check, and whatever ${mine ? 'they' : 'you'} answer, ${takes}`;
       out.push({ kind: 'indirect', san: dot(t.san), would: `would hit ${pieceI}, but now ${how}`, clause: `defends ${pieceI} indirectly: ${untouched}, but after ${dot(t.san)}, ${how}`, squares: [t.to, ...victims.map((v) => v.square), moved.to] });
       break;

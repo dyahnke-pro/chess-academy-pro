@@ -24,6 +24,7 @@ import { sideToMoveAs } from './threatOut';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { openSentence } from '../utils/openSentence';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import { blockadeHold } from './teachingSentence';
 
 export interface BlockadeRead {
   kind: 'set' | 'lifted';
@@ -155,9 +156,7 @@ export function blockadeLine(b: BlockadeRead, own: 'your' | 'their', fenAfter: s
     `${Own} ${name} on ${b.square} sits right in front of ${pawnWords}.`,
   ], key);
   const theirs = foe === 'your' ? 'yours' : 'theirs';
-  const hold = b.unkickable
-    ? `The pawn can't move, and no pawn of ${theirs} can ever come to kick the ${name} off.`
-    : `The pawn can't move while the ${name} stays there.`;
+  const hold = blockadeHold(b.unkickable, theirs, name);
   const reasons: string[] = [lead, hold];
   // work-b29 (QVw8 #88): the blockade is a condition — the moment the
   // blockader steps off, a passed pawn walks on to its square.

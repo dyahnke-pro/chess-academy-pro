@@ -24,6 +24,7 @@ import { Chess, type Color, type Move, type Square } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import { castleBothSides } from './teachingSentence';
 
 type Wing = 'k' | 'q';
 
@@ -126,9 +127,7 @@ function sentence(a: { mv: Move; from: string; moved: boolean; sq: string; wing:
   if (a.also) {
     // One piece covers a square of each wing: no castling either way.
     const both = a.wing === 'k' ? `${a.also} and ${a.sq}` : `${a.sq} and ${a.also}`;
-    return a.moved
-      ? `${cap(coverer)} now sees ${both}, so ${who} can't castle on either side while it stays there.`
-      : `${a.mv.color === a.student ? 'Your move' : 'Their move'} opens the line from ${coverer}: it sees ${both}, so ${who} can't castle on either side while it stays there.`;
+    return castleBothSides({ moved: a.moved, coverer: a.moved ? cap(coverer) : coverer, both, who, mover: a.mv.color === a.student ? 'Your move' : 'Their move' });
   }
   if (a.moved) {
     // The piece that moved covers the square.

@@ -18,6 +18,7 @@ import { isMinorAtHome } from './development';
 import { type EngineLine, PIECE_NAME, lineScore, other, sortedLines } from './engineLineRead';
 import { andList } from '../utils/andList';
 import { rawFiring } from './firingSwitch';
+import { coordinationLine } from './teachingSentence';
 
 export interface CoordinationGap { side: Color; loose: Square[]; idle: Square[]; text: string; squares: Square[]; alone?: boolean }
 
@@ -60,9 +61,7 @@ export function coordinationGap(fen: string, lines: readonly EngineLine[], stude
     const ls = sortedLines(lines, good);
     if (!raw && (!ls.length || lineScore(ls[0], good) < 80)) continue;
     if (!scatteredBad) {
-      const text = good === student
-        ? 'Your pieces work together: every one is guarded and in the game.'
-        : 'Their pieces work together: every one is guarded and in the game.';
+      const text = coordinationLine(good === student, null);
       // The squares are the army the fact is about.
       const own = c.board().flat().filter((x): x is NonNullable<typeof x> => !!x && x.color === good && 'nbrq'.includes(x.type)).map((x) => x.square);
       return { side: good, loose: [], idle: [], text, squares: own, alone: true };
@@ -73,9 +72,7 @@ export function coordinationGap(fen: string, lines: readonly EngineLine[], stude
     if (b.idle.length) parts.push(`${andList(b.idle.map(name))} ${b.idle.length === 1 ? 'does' : 'do'} next to nothing`);
     if (b.loose.length) parts.push(`${andList(b.loose.map(name))} ${b.loose.length === 1 ? 'has' : 'have'} no guard`);
     const scattered = parts.join(', and ');
-    const text = good === student
-      ? `Your pieces work together: every one is guarded and in the game. Theirs are scattered: ${scattered}.`
-      : `Their pieces work together: every one is guarded and in the game. Yours are scattered: ${scattered}.`;
+    const text = coordinationLine(good === student, scattered);
     return { side: good, loose: b.loose, idle: b.idle, text, squares: [...b.loose, ...b.idle] };
   }
   return null;

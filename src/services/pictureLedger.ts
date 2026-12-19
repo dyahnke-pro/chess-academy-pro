@@ -23,7 +23,7 @@ import type { CoachFact } from './coachFact';
 import { buildPicture, type PictureObject, type PictureRole, type PositionPicture } from './positionPicture';
 import type { EngineLine } from './engineLineRead';
 import { stemKeyOf } from '../utils/rotateStem';
-import { renderCounterplay, renderLedger, renderPlanTarget, renderTarget, type LedgerEntryWords } from './teachingSentence';
+import { mutualTieLine, renderCounterplay, renderLedger, renderPlanTarget, renderTarget, type LedgerEntryWords } from './teachingSentence';
 import { bfsRoute } from './forwardTeaching';
 import { liteMoves, makeLite, undoLite } from './liteMoves';
 import { legalSeeGainOn } from './positionReadingService';
@@ -1194,7 +1194,7 @@ export function counterplayText(c: Counterplay, student: Color, fen: string, lin
   if (!tie) return said;
   const guardOwner = mine ? 'their' : 'your';
   const owner = mine ? 'your' : 'their';
-  return `${said} If the ${NAME[c.piece]} comes to ${c.to} anyway, both pieces are tied: ${guardOwner} ${NAME[tie.guard.piece]} must stay on ${tie.guard.square} to guard ${c.hits[0]}, and ${owner} ${NAME[c.piece]} must stay on ${c.to} to keep it there. Once the ${NAME[c.piece]} leaves, the ${NAME[tie.guard.piece]} is free again.`;
+  return mutualTieLine({ said, piece: NAME[c.piece], to: c.to, guardOwner, guardPiece: NAME[tie.guard.piece], guardSquare: tie.guard.square, hits: c.hits[0], owner });
 }
 
 /** THE MUTUAL TIE (mirror -FRuDd_oXz4 #64, #65). A piece resource with one

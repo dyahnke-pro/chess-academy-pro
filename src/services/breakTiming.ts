@@ -28,6 +28,7 @@ import { sideToMoveAs } from './threatOut';
 import { stackedAttackers } from './targetSelector';
 import { openSentence } from '../utils/openSentence';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import { breakPrepLead } from './teachingSentence';
 
 const NAME = PIECE_NAMES as Readonly<Record<PieceSymbol, string>>;
 
@@ -191,10 +192,7 @@ function student(fen: string): Color {
 export function breakPrepLine(p: BreakPrep, fenBefore: string, whose: 'your' | 'their'): string {
   const brk = `${student(fenBefore) === 'b' ? '…' : ''}${p.brk.san}`;
   const key = stemKeyOf(`${fenBefore}|break-prep|${p.brk.from}${p.brk.to}`);
-  const lead = p.reason === 'backs-square' ? `This gets the ${brk} break ready.` : rotateStem([
-    `This gets the ${brk} break ready.`,
-    `The point is the ${brk} break that comes next.`,
-  ], key);
+  const lead = breakPrepLead(brk, p.reason === 'backs-square', key);
   const piece = NAME[p.prep.piece];
   const WHY: Record<ReadyReason, string> = {
     'clears-square': `The ${piece} stood on ${p.brk.to}, the square the pawn needs. Now it is out of the way, and the pawn is safe there.`,

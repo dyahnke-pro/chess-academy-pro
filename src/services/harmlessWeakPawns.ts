@@ -20,6 +20,7 @@ import { canBeAimedAt, findWeakPawns, ownsMoreSpace } from './positionReadingSer
 import { seatCp } from './winChance';
 import { materialBalance } from './pieceValues';
 import { andList } from '../utils/andList';
+import { spaceNoEdgeLine } from './teachingSentence';
 
 /** The side with the bent structure may be at most this much worse for the structure to "not matter". */
 export const HARMLESS_FLOOR_CP = 50;
@@ -146,5 +147,5 @@ export function spaceWithoutPlay(fen: string, wing: CrippledWing, student: Color
   if (materialBalance(fen) !== 0) return null;
   if (!ownsMoreSpace(fen, wing.side)) return null;
   const who = wing.side === student ? 'You have' : 'They have';
-  return `${who} more space, but it is no edge by itself: with no passed pawn to be made on the ${wing.wing}, the engine has the game level. Space counts only where there is a plan to use it.`;
+  return spaceNoEdgeLine(who, wing.wing);
 }

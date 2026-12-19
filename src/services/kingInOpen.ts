@@ -18,6 +18,7 @@ import { kingCover } from './kingSafety';
 import { sideToMoveAs } from './threatOut';
 import { type EngineLine, PIECE_NAME, lineScore, other, sortedLines } from './engineLineRead';
 import { andList } from '../utils/andList';
+import { kingCrowdedLine } from './teachingSentence';
 
 export interface KingInOpen { side: Color; king: Square; cover: number; checkers: Square[]; text: string; squares: Square[] }
 
@@ -66,7 +67,7 @@ export function kingInOpen(fen: string, lines: readonly EngineLine[] | null, stu
         const mine = side === student;
         const names = near.map((s) => PIECE_NAME[c.get(s)?.type ?? 'p']);
         const coverWords = cover.present === 0 ? 'no pawn of its own' : 'only one pawn of its own';
-        const text = `${mine ? 'Your' : 'Their'} king on ${ks} has ${coverWords} near it, but it is surrounded by ${mine ? 'your' : 'their'} own pieces: the ${andList(names)} stand right next to it.`;
+        const text = kingCrowdedLine(mine, ks, coverWords, names);
         return { side, king: ks, cover: cover.present, checkers: [], text, squares: [ks, ...near] };
       }
     }

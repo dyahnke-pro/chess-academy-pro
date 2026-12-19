@@ -34,7 +34,7 @@ import { isolaniStructure, passerTrumpSentence } from './nextPlans';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { strandedAt } from './trappedPiece';
 import { countWord, andList } from '../utils/andList';
-import { renderPieceRead } from './teachingSentence';
+import { fileLaterLine, renderPieceRead } from './teachingSentence';
 import {
   kingSafetyRead,
   developmentRead,
@@ -714,7 +714,7 @@ function observationsFor(
           key: `${side}-file-${f}-later`, side, kind: 'file', rank: rank('file'),
           aliases: [`file-${f}`],
           squares: [rook.square, `${f}${back}`],
-          text: `The ${f}-file is open and no rook is on it yet: once your ${name} leaves ${f}${back}, R${f}${back} puts your rook on ${rook.square} there, ready to use the file later.`,
+          text: fileLaterLine(f, name, back, rook.square),
         });
         break;
       }

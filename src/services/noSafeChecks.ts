@@ -17,6 +17,7 @@ import { legalSeeGain } from './positionReadingService';
 import { computeMustDefend, flipSideToMove } from './threatOut';
 import { andList, countWord } from '../utils/andList';
 import { materialBalance } from './pieceValues';
+import { checksRunOutLine } from './teachingSentence';
 
 export interface NoSafeChecks { side: Color; yourChecks: string[]; theirSafeChecks: string[]; text: string; squares: string[] }
 
@@ -137,7 +138,7 @@ export function checksRunOut(fen: string, student: Color): ChecksRunOut | null {
   const before = shown.line.slice(0, -1).map((s, i) => dot(s, i % 2 === 0 ? side : defender)).join(' ');
   const blockSan = dot(shown.block.san, defender);
   const blocker = PIECE_NAME[shown.block.piece];
-  const text = `${you ? 'Their' : 'Your'} checks run out: after ${before}, ${blockSan} steps in between, and ${you ? 'your' : 'their'} ${PIECE_NAME[guardAt.type]} on ${guardSq} guards the ${blocker}, so no safe check is left and the checking stops there.`;
+  const text = checksRunOutLine({ you, before, blockSan, guardPiece: PIECE_NAME[guardAt.type], guardSq, blocker });
   return { side, line: shown.line, block: { san: shown.block.san, piece: blocker, square: shown.block.to }, guard: { piece: PIECE_NAME[guardAt.type], square: guardSq }, text, squares: [shown.block.to, guardSq] };
 }
 
