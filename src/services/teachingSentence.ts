@@ -8265,7 +8265,7 @@ export function orderWhatYIsFor(v: { kind: 'freed'; Y: string; own: string; foe:
 /** Why X comes before Y, by the reason the board shows (`reason`, decided by moveOrder). */
 export function orderReason(v: {
   reason: 'square-ready' | 'removes-taker' | 'later-loss' | 'readies' | 'pins' | 'plain';
-  who: OrderSeat; X: string; Y: string; R: string; cost: string; heldCost: string; key: string;
+  who: OrderSeat; X: string; Y: string; R: string; cost: string; heldCost: string; key: number;
   yPiece: string; yTo: string; rPiece: string; rFrom: string; rTo: string; xTo: string; xPiece: string;
   laterLoss: string; readyMove: string; readyPiece: string; readySquare: string;
 }): string {
@@ -8391,7 +8391,7 @@ export function blockadeHold(unkickable: boolean, theirs: string, name: string):
     : `The pawn can't move while the ${name} stays there.`;
 }
 /** The lead of a break's preparation (`backsSquare`: one wording only). */
-export function breakPrepLead(brk: string, backsSquare: boolean, key: string): string {
+export function breakPrepLead(brk: string, backsSquare: boolean, key: number): string {
   return backsSquare ? `This gets the ${brk} break ready.` : rotateStem([
     `This gets the ${brk} break ready.`,
     `The point is the ${brk} break that comes next.`,
