@@ -344,7 +344,7 @@ export function correctionComputedCause(ew: ErrorWhy, a: Pick<ErrorArgs, 'fenBef
  *  got a different cause there than in Learn and Review (voice check 5). */
 export interface CorrectionBoardArgs {
   secondReads: SecondReads; fenBefore: string; playedSan: string; moverColor: 'white' | 'black';
-  bestSan: string; bestLineUci: readonly string[]; replyLineUci: readonly string[]; costCp: number | null;
+  bestSan: string | null; bestLineUci: readonly string[]; replyLineUci: readonly string[]; costCp: number | null;
   quality: 'inaccuracy' | 'mistake' | 'blunder';
   /** The surface the lesson is read for (its log row). */
   surface: string;
