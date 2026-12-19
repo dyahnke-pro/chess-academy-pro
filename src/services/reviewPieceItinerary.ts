@@ -11,6 +11,7 @@
 import { Chess } from 'chess.js';
 import type { PieceSymbol } from 'chess.js';
 import { homeSquaresOf } from './development';
+import { goneBishopWords, journeyLine, tempoSpentWords, vacatedTargetWords } from './teachingSentence';
 
 const PIECE_LABEL: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
 
@@ -116,7 +117,7 @@ export function detectPieceItineraries(
         ply,
         pieceType: route.pieceType,
         route: route.squares.slice(),
-        text: `Follow the ${label}'s journey: by way of ${via}, it reaches ${mv.to}.`,
+        text: journeyLine(label, via, mv.to),
       });
     }
   }
@@ -194,7 +195,7 @@ export function vacatedTargetLine(v: VacatedTarget, san: string, mine: boolean):
   const name = `${v.mover === 'b' ? '…' : ''}${san.replace(/[+#!?]/g, '')}`;
   const whose = mine ? 'their' : 'your';
   const left = `${v.mover === 'b' ? '' : '…'}${v.left}`;
-  return `${name} takes without hitting anything: ${whose} ${PIECE_LABEL[v.piece]} had already left ${v.square} with ${left}, so the pawn that would have attacked it there gains no time.`;
+  return vacatedTargetWords({ name, whose, piece: PIECE_LABEL[v.piece], square: v.square, left });
 }
 
 /** THE TEMPO THAT CAPTURE WON, SPENT (mirror -FRuDd_oXz4 #264): the move right after a pawn capture that hit
@@ -235,7 +236,7 @@ export function tempoSpentLine(t: TempoSpent, san: string, mine: boolean): strin
   const dot = (side: 'w' | 'b', s: string): string => `${side === 'b' ? '…' : ''}${s.replace(/[+#!?]/g, '')}`;
   const mover = t.vacated.mover === 'w' ? 'b' : 'w';
   const whose = mine ? 'your' : 'their';
-  return `${dot(mover, t.vacated.left)} first paid off: ${dot(t.vacated.mover, t.capture)} hit nothing, so ${mine ? 'you' : 'they'} had a free move, and ${dot(mover, san)} spends it bringing ${whose} ${PIECE_LABEL[t.piece]} out from ${t.from}.`;
+  return tempoSpentWords({ left: dot(mover, t.vacated.left), capture: dot(t.vacated.mover, t.capture), mine, san: dot(mover, san), whose, piece: PIECE_LABEL[t.piece], from: t.from });
 }
 
 /** THE BISHOP THAT IS NO LONGER THERE TO DO ITS JOB (mirror -FRuDd_oXz4 #322): the mover puts a piece on a square
@@ -318,5 +319,5 @@ export function goneBishopLine(g: GoneBishop, san: string, mine: boolean): strin
   const bis = `${mine ? 'their' : 'your'} ${g.light ? 'light' : 'dark'}-squared bishop`;
   const own = mine ? 'your' : 'their';
   const B = g.mover === 'w' ? '…B' : 'B';
-  return `${name} has nothing to fear from ${B}${g.square}: ${bis} is off the board, so no bishop is left to come to ${g.square} and hit ${own} ${PIECE_LABEL[g.landedPiece]} on ${g.landed} and ${own} ${PIECE_LABEL[g.otherPiece]} on ${g.other} at once.`;
+  return goneBishopWords({ name, B, square: g.square, bis, own, landedPiece: PIECE_LABEL[g.landedPiece], landed: g.landed, otherPiece: PIECE_LABEL[g.otherPiece], other: g.other });
 }

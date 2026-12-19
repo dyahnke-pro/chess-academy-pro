@@ -8484,3 +8484,48 @@ export function queenVsPawnAlone(fileWord: string, square: string, movers: reado
     ? `Against the ${fileWord} pawn on ${square} alone, a queen would only draw: the king hides in the corner and taking the pawn is stalemate. Here stalemate is no worry, since the pawns on ${movers.join(' and ')} can still move.`
     : `Against the ${fileWord} pawn on ${square} alone, a queen would only draw: the king hides in the corner and taking the pawn is stalemate.`;
 }
+
+// ── REVIEW READS' SENTENCES (reviewOpeningTheory, reviewPieceItinerary,
+// rookBox, statusBand compute; these word it). ──
+/** Review's book departure: where the student left the book, then its why. */
+export function bookDepartureLine(gameSan: string, rest: string): string {
+  return `Here's where you stepped out of book, with ${gameSan}. ${rest}`;
+}
+/** A piece's route through one square to where it landed. */
+export function journeyLine(label: string, via: string, to: string): string {
+  return `Follow the ${label}'s journey: by way of ${via}, it reaches ${to}.`;
+}
+/** A pawn capture that gains no time: the piece it would have hit had already left. */
+export function vacatedTargetWords(v: { name: string; whose: string; piece: string; square: string; left: string }): string {
+  return `${v.name} takes without hitting anything: ${v.whose} ${v.piece} had already left ${v.square} with ${v.left}, so the pawn that would have attacked it there gains no time.`;
+}
+/** The tempo that leaving first paid: a free move, spent bringing a piece out. */
+export function tempoSpentWords(v: { left: string; capture: string; mine: boolean; san: string; whose: string; piece: string; from: string }): string {
+  return `${v.left} first paid off: ${v.capture} hit nothing, so ${v.mine ? 'you' : 'they'} had a free move, and ${v.san} spends it bringing ${v.whose} ${v.piece} out from ${v.from}.`;
+}
+/** No bishop left to fork two pieces from one square. */
+export function goneBishopWords(v: { name: string; B: string; square: string; bis: string; own: string; landedPiece: string; landed: string; otherPiece: string; other: string }): string {
+  return `${v.name} has nothing to fear from ${v.B}${v.square}: ${v.bis} is off the board, so no bishop is left to come to ${v.square} and hit ${v.own} ${v.landedPiece} on ${v.landed} and ${v.own} ${v.otherPiece} on ${v.other} at once.`;
+}
+/** The two-rook ladder: a king held to one line by the pieces cutting it. */
+export function rookLadderLine(mine: boolean, on: string, cutters: ReadonlyArray<{ piece: string; square: string; holds: string }>, edge: string): string {
+  const held = cutters.map((x) => `${mine ? 'your' : 'their'} ${x.piece} on ${x.square} holds the ${x.holds}`).join(' and ');
+  return `${mine ? 'Their' : 'Your'} king cannot leave the ${on}: ${held}${edge}. That is the two-rook ladder: with the lines beside the king cut, a check along the ${on} leaves it nowhere to go but along it.`;
+}
+/** The standing crossed a band: the new band, from the student's side. */
+export function statusChangeWords(cur: 'lost' | 'worse' | 'level' | 'better' | 'winning', improved: boolean): string {
+  if (improved) {
+    if (cur === 'winning') return `You're winning this now — technique from here.`;
+    if (cur === 'better') return `You've taken the better side of this.`;
+    return `You've clawed it back to level.`;
+  }
+  if (cur === 'lost') return `This has slipped away — make it as hard as you can.`;
+  if (cur === 'worse') return `You've drifted to the worse side here.`;
+  // Down from winning but still better: the edge is not gone.
+  if (cur === 'better') return `You're still better, but the win isn't clear any more.`;
+  return `The edge is gone — it's level again.`;
+}
+/** Winning, but the pieces still at home are why it takes technique. */
+export function winningNotOverLine(home: readonly string[]): string {
+  return `It is not over yet: your ${andList([...home])} have not left their starting squares, so the win still takes technique.`;
+}

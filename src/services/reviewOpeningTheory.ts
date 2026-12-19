@@ -43,6 +43,7 @@ import { loadFarmedCorpora } from './farmedCorpusData';
 import { yieldToScreen } from '../utils/yieldToScreen';
 import { classifyPhase } from './gamePhaseService';
 import { openingSummaryLine } from './learnBoardTeaching';
+import { bookDepartureLine } from './teachingSentence';
 
 /** A candidate move at a branch point, with its master-DB frequency + score. */
 interface TheoryMove {
@@ -1022,7 +1023,7 @@ export function buildTheoryLectureBeats(
         moveNumber: b.moveNumber,
         moverColor: b.moverColor,
         kind: 'departure',
-        fact: `Here's where you stepped out of book, with ${b.gameSan}. ${depWhy.text.replace(/^You left the book here, and it costs you\. /, '').replace(/^\S+ leaves the book, and it is playable\. /, 'It is playable. ')} ${share}${sidelineClause(b, lecture.openingName)}${b.mainlineDive.length >= 2 ? ' Let me show you how the book line runs.' : ''}`,
+        fact: bookDepartureLine(b.gameSan, `${depWhy.text.replace(/^You left the book here, and it costs you\. /, '').replace(/^\S+ leaves the book, and it is playable\. /, 'It is playable. ')} ${share}${sidelineClause(b, lecture.openingName)}${b.mainlineDive.length >= 2 ? ' Let me show you how the book line runs.' : ''}`),
         diveFromFen: b.diveFromFen ?? undefined,
         dive: b.mainlineDive.length >= 2 ? diveWithNotes(b) : undefined,
       });
@@ -1034,7 +1035,7 @@ export function buildTheoryLectureBeats(
         moveNumber: b.moveNumber,
         moverColor: b.moverColor,
         kind: 'departure',
-        fact: `Here's where you stepped out of book, with ${b.gameSan}. ${bookWhy.text} ${share}${costClause(b)}${sidelineClause(b, lecture.openingName)}${b.mainlineDive.length >= 2 ? ' Let me show you how the book line runs.' : ''}`,
+        fact: bookDepartureLine(b.gameSan, `${bookWhy.text} ${share}${costClause(b)}${sidelineClause(b, lecture.openingName)}${b.mainlineDive.length >= 2 ? ' Let me show you how the book line runs.' : ''}`),
         diveFromFen: b.diveFromFen ?? undefined,
         dive: b.mainlineDive.length >= 2 ? diveWithNotes(b) : undefined,
       });

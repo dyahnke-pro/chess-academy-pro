@@ -5,6 +5,7 @@
 // lines beside it cut, a check along the king's own line leaves it nowhere to go but along it:
 // that is how two rooks mate. chess.js only. Read for either king; said from the student's seat.
 import { Chess, type Color, type Square } from 'chess.js';
+import { rookLadderLine } from './teachingSentence';
 
 export interface RookBox { king: Square; owner: Color; line: 'file' | 'rank'; on: string; cutters: Array<{ piece: 'rook' | 'queen'; square: Square; holds: string }>; text: string; squares: Square[] }
 
@@ -39,9 +40,8 @@ function boxFor(c: Chess, owner: Color, student: Color): RookBox | null {
     if (cutters.length === 2 && cutters[0].square === cutters[1].square) continue;
     const on = line === 'file' ? `${king.square[0]}-file` : `${kr === 1 ? 'first' : kr === 8 ? 'eighth' : ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][kr]} rank`;
     const mine = attacker === student;
-    const held = cutters.map((x) => `${mine ? 'your' : 'their'} ${x.piece} on ${x.square} holds the ${x.holds}`).join(' and ');
     const edge = cutters.length === 1 ? ' and the edge of the board is on the other side' : '';
-    const text = `${mine ? 'Their' : 'Your'} king cannot leave the ${on}: ${held}${edge}. That is the two-rook ladder: with the lines beside the king cut, a check along the ${on} leaves it nowhere to go but along it.`;
+    const text = rookLadderLine(mine, on, cutters, edge);
     return { king: king.square, owner, line, on, cutters, text, squares: [king.square, ...cutters.map((x) => x.square)] };
   }
   return null;

@@ -3,7 +3,7 @@
 // one registry (`boardComputers` → `statusBand`); the live read asks it there.
 import { Chess, type Color, type Square } from 'chess.js';
 import { evalBand } from './evalBand';
-import { andList } from '../utils/andList';
+import { statusChangeWords, winningNotOverLine } from './teachingSentence';
 
 /** STATUS bands from the student's POV (cp). The general's opening read. */
 export type StatusBand = 'lost' | 'worse' | 'level' | 'better' | 'winning';
@@ -34,16 +34,7 @@ export function statusBandChange(studentCp: number, prevStudentCp: number): stri
   // edge is gone, it's level again" at +2.7).
   if (Math.abs(studentCp - prevStudentCp) < STATUS_MIN_SWING) return '';
   const improved = STATUS_RANK[cur] > STATUS_RANK[prev];
-  if (improved) {
-    if (cur === 'winning') return `You're winning this now — technique from here.`;
-    if (cur === 'better') return `You've taken the better side of this.`;
-    return `You've clawed it back to level.`;
-  }
-  if (cur === 'lost') return `This has slipped away — make it as hard as you can.`;
-  if (cur === 'worse') return `You've drifted to the worse side here.`;
-  // Down from winning but still better: the edge is not gone.
-  if (cur === 'better') return `You're still better, but the win isn't clear any more.`;
-  return `The edge is gone — it's level again.`;
+  return statusChangeWords(cur, improved);
 }
 
 /** WINNING, BUT NOT OVER (6si_sctYAS0 #68, his "it is not over: the queenside
@@ -63,5 +54,5 @@ export function winningNotOver(fen: string, student: Color): string | null {
     if (p && p.type === 'r' && p.color === student && !rights.includes(right)) out.push(`rook on ${sq}`);
   }
   if (out.length < 2) return null;
-  return `It is not over yet: your ${andList(out)} have not left their starting squares, so the win still takes technique.`;
+  return winningNotOverLine(out);
 }
