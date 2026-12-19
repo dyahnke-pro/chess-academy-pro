@@ -229,7 +229,7 @@ export function newThreatWords(prior: { fenBefore: string; san: string }, fenBef
     const p = c.get(t.from as Square); const v = c.get(t.to as Square);
     if (!p) return null;
     const m = new Chess(prior.fenBefore).move(prior.san);
-    const text = ladderNewThreat({ moved: !!m && m.to === t.from, piece: NAME[p.type], from: t.from, to: t.to, mate: !!t.mate, victim: v ? NAME[v.type] : 'piece' });
+    const text = ladderNewThreat({ moved: m.to === t.from, piece: NAME[p.type], from: t.from, to: t.to, mate: !!t.mate, victim: v ? NAME[v.type] : 'piece' });
     return { text, squares: [t.from, t.to] };
   } catch { return null; }
 }
