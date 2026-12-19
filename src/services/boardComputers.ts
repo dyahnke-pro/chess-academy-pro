@@ -84,7 +84,7 @@ import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
 import { tryLines, tryLineRole } from './tryLines';
 import { dotted } from '../utils/sanMark';
-import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard, renderCastleByHandStanding, renderPawnLeftHoles, renderLeverShut, renderPawnPassedHole } from './teachingSentence';
+import { renderWhyNot, renderTryLine, renderLinePerpetual, renderStandingFork, renderCrippledWing, renderLoadedGuard, renderCastleByHandStanding, renderPawnLeftHoles, renderLeverShut, renderPawnPassedHole, CASTLE_BY_HAND_HELD, weakComplexMine } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -4320,11 +4320,11 @@ export const BOARD_COMPUTERS = {
         const sqs = [st.king, st.target];
         return fact({ key: st.key, claims: [st.key], text, proof: squaresProof(text, sqs) ?? NO_PROOF.description, squares: sqs, stakes: null,
           seat: stMine ? 'student' : 'opponent', namesStudentMove: stMine, thread: LOCAL_THREAD, fen: fenS,
-          ...(stMine ? { heldForm: { text: 'Your king has lost castling — walk it to safety by hand, a rook coming across behind it.', proof: NO_PROOF.method, squares: [] as string[] }, skill: 'king-stuck-center' } : {}) });
+          ...(stMine ? { heldForm: { text: CASTLE_BY_HAND_HELD, proof: NO_PROOF.method, squares: [] as string[] }, skill: 'king-stuck-center' } : {}) });
       }
       const fen = boardAfter(fenBefore, san) ?? fenBefore;
       const held = mine && s.kind !== 'done'
-        ? { text: s.kind === 'prep' ? 'That pawn move takes a square away from their knight, so your king can walk toward safety without a check.' : 'Your king has lost castling — walk it to safety by hand, a rook coming across behind it.', proof: NO_PROOF.method, squares: [] as string[] }
+        ? { text: s.kind === 'prep' ? 'That pawn move takes a square away from their knight, so your king can walk toward safety without a check.' : CASTLE_BY_HAND_HELD, proof: NO_PROOF.method, squares: [] as string[] }
         : null;
       return fact({ key: s.key, claims: [s.key], text: s.text, proof: squaresProof(s.text, s.squares) ?? NO_PROOF.description, squares: s.squares, stakes: null,
         seat: mine ? 'student' : 'opponent', namesStudentMove: !!held, thread: LOCAL_THREAD, fen, ...(held ? { heldForm: held } : {}),
@@ -7211,9 +7211,7 @@ export const BOARD_COMPUTERS = {
       }
       const mine = all.find((cc) => cc.side === student);
       if (mine) {
-        const text = mine.squares.length <= 2
-          ? `Your ${mine.complex} squares are weak: with no bishop of that colour, several of them have no pawn or bishop of yours to cover them.`
-          : `Your ${mine.complex} squares are weak: with no bishop of that colour, several of them have no pawn or bishop of yours to cover them.`;
+        const text = weakComplexMine(mine.complex);
         out.push(fact({ key: `complex:${student}:${mine.complex}`, claims: [`complex:${student}:${mine.complex}`], text, proof: squaresProof(text, mine.squares) ?? NO_PROOF.description, squares: [...mine.squares], stakes: null,
           seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }

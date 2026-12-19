@@ -5,6 +5,7 @@ import type { StockfishAnalysis, WalkableLine } from '../types';
 import { pvSans } from './moveInsight';
 import { lineProof, lineProofFromUci, walkableLine, type Proof } from './proof';
 import { unmarked } from '../utils/sanMark';
+import { tryPlayableWords } from './teachingSentence';
 
 /** The engine seam, so tests can hand in canned reads. */
 export interface RefutationEngine {
@@ -75,7 +76,7 @@ export async function readWrongTry(
   }
   const moverEval = read.evaluation * moverSign; // after the try, mover POV
   if (holdsAtCp !== null && moverEval >= holdsAtCp - TRY_HOLDS_CP) {
-    return { kind: 'holds', text: `${trySan} works too — it keeps the position as well as the best move does.` };
+    return { kind: 'holds', text: tryPlayableWords(trySan, true) };
   }
   if (moverEval >= STILL_WINNING_CP) {
     return { kind: 'also-good', text: `${trySan} still keeps you on top, but there's a sharper move here.` };
@@ -105,7 +106,7 @@ export async function readWrongTry(
   // chance is gone" reads a level position as a lost win (2026-12-05: a3 at
   // move 2 was "refuted" for letting them develop).
   if (holdsAtCp !== null && taught.kind === 'chance-gone' && holdsAtCp - moverEval < TRY_SMALL_LOSS_CP) {
-    return { kind: 'also-good', text: `${trySan} is playable, but it gives up some of your edge. There is a stronger move here.` };
+    return { kind: 'also-good', text: tryPlayableWords(trySan, false) };
   }
   const shown = taught.uci.length ? lineProofFromUci(taught.fenAfter, taught.uci, 'they') : null;
   return { kind: 'refuted', text: taught.text, replySan: reply.san, replyFrom: reply.from, replyTo: reply.to, line, proof: shown ?? proof };

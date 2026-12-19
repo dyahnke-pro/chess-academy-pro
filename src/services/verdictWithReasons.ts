@@ -39,7 +39,7 @@ import { stemKeyOf } from '../utils/rotateStem';
 import { evalBand } from './evalBand';
 import { trappedAt, lineTakesPiece } from './trappedPiece';
 import { MATERIAL_VALUE } from './pieceValues';
-import { renderStandingReason } from './teachingSentence';
+import { bishopPairShutClause, doubledPawnsClause, renderStandingReason } from './teachingSentence';
 
 export type ReasonKind =
   | 'material' | 'king-shelter' | 'king-centre' | 'king-attack' | 'activity' | 'initiative'
@@ -210,7 +210,7 @@ export function boardReasons(fen: string, student: Color, lines: readonly Initia
     // The pair on a board locked shut is a plus that waits: the bishops have
     // no open lines yet (mirror -FRuDd_oXz4 #202, said only in a level balance).
     if (bishopPair(fen, x) && lockedPawnPairs(board).length >= 2) {
-      const clause = `${WHO(x, student)} have the bishop pair, which waits for the locked centre to open`;
+      const clause = bishopPairShutClause(WHO(x, student));
       out.push({ kind: 'bishop-pair-shut', side: x, weight: 20, clause, sentence: `${cap(clause)}.`, squares: board.findPiece({ type: 'b', color: x }) });
     }
 
@@ -220,7 +220,7 @@ export function boardReasons(fen: string, student: Color, lines: readonly Initia
     if (weak.doubled.length > 0) {
       const files = [...new Set(weak.doubled.map((sq) => sq[0]))].sort();
       const lone = weak.isolated.filter((sq) => !files.includes(sq[0])).sort();
-      const clause = `${foe} pawns are doubled on the ${andList(files.map((f) => `${f}-file`))}${lone.length ? ` and ${foe} pawn${lone.length > 1 ? 's' : ''} on ${andList(lone)} ${lone.length > 1 ? 'stand' : 'stands'} alone` : ''}, a damaged structure`;
+      const clause = doubledPawnsClause(foe, files, lone);
       out.push({ kind: 'structure', side: x, weight: 35, clause, sentence: `${cap(clause)}.`, squares: [...weak.doubled, ...lone] });
     }
     // THE WORSE PAWNS (6si_sctYAS0 #152, his "a terrible e6 and White's fine

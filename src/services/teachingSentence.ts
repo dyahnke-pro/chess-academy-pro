@@ -8529,3 +8529,39 @@ export function statusChangeWords(cur: 'lost' | 'worse' | 'level' | 'better' | '
 export function winningNotOverLine(home: readonly string[]): string {
   return `It is not over yet: your ${andList([...home])} have not left their starting squares, so the win still takes technique.`;
 }
+
+// ── TACTICS, VERDICTS, TRIES AND STANDING HOLES (tacticGeometry,
+// verdictWithReasons, wrongTryRefutation, boardComputers compute; these word it). ──
+/** A deflection, said now and as the way that was there: the guard pulled off
+ *  a square, and what lands there — or the other guard the next move hits. */
+export function deflectionWords(v: { first: string; piece: string; s: string; z: string } & ({ kind: 'lands'; lands: string; landed: string } | { kind: 'second'; second: string; guardPiece: string; guard: string })): [string, string] {
+  const { first, piece, s, z } = v;
+  if (v.kind === 'lands') return [
+    `${first}: once their ${piece} takes on ${s}, it no longer guards ${z}, and ${v.lands}.`,
+    `${first} was the way: once their ${piece} took on ${s}, it no longer guarded ${z}, and ${v.landed}.`];
+  return [
+    `${first}: once their ${piece} takes on ${s}, it no longer guards ${z}. Then ${v.second} goes after the other guard of ${z}, the ${v.guardPiece} on ${v.guard}.`,
+    `${first} was the way: once their ${piece} took on ${s}, it no longer guarded ${z}. Then ${v.second} would have gone after the other guard of ${z}, the ${v.guardPiece} on ${v.guard}.`];
+}
+/** The idea behind the second guard. */
+export const SECOND_GUARD_IDEA = 'When two pieces guard one square, draw off the first, then go after the second.';
+/** The bishop pair on a locked board: a plus that waits. */
+export function bishopPairShutClause(who: string): string {
+  return `${who} have the bishop pair, which waits for the locked centre to open`;
+}
+/** Their doubled pawns, and any pawn of theirs left alone. */
+export function doubledPawnsClause(foe: string, files: readonly string[], lone: readonly string[]): string {
+  return `${foe} pawns are doubled on the ${andList(files.map((f) => `${f}-file`))}${lone.length ? ` and ${foe} pawn${lone.length > 1 ? 's' : ''} on ${andList([...lone])} ${lone.length > 1 ? 'stand' : 'stands'} alone` : ''}, a damaged structure`;
+}
+/** A try that holds the position, or gives up only a little of the edge. */
+export function tryPlayableWords(trySan: string, holds: boolean): string {
+  return holds
+    ? `${trySan} works too — it keeps the position as well as the best move does.`
+    : `${trySan} is playable, but it gives up some of your edge. There is a stronger move here.`;
+}
+/** Held form of the king that lost castling. */
+export const CASTLE_BY_HAND_HELD = 'Your king has lost castling — walk it to safety by hand, a rook coming across behind it.';
+/** Your colour complex with no bishop of that colour. */
+export function weakComplexMine(complex: string): string {
+  return `Your ${complex} squares are weak: with no bishop of that colour, several of them have no pawn or bishop of yours to cover them.`;
+}

@@ -27,6 +27,7 @@ import type { FactStakes } from './factStakes';
 import { andList, lineSeatAt } from '../utils/andList';
 import { settledExchange, netPieceWords } from './exchangeLedger';
 import { pieceRef } from './pieceRef';
+import { SECOND_GUARD_IDEA, deflectionWords } from './teachingSentence';
 
 export type GeometryAct =
   | 'pinner-pinned' | 'false-mate-block' | 'interference' | 'clearance' | 'decoy' | 'deflection'
@@ -374,9 +375,7 @@ export function decoyDeflection(ctx: GeometryContext): GeometryRead | null {
   // DEFLECTION: the capture took the piece off a square it guarded, and the
   // move after lands on that square.
   if (afterM1.attackers(m2.to, them).includes(r.from) && !afterR.attackers(m2.to, them).includes(s)) {
-    const text = tense(ctx,
-      `${first}: once their ${NAME[r.piece]} takes on ${s}, it no longer guards ${m2.to}, and ${lands}.`,
-      `${first} was the way: once their ${NAME[r.piece]} took on ${s}, it no longer guarded ${m2.to}, and ${landed}.`);
+    const text = tense(ctx, ...deflectionWords({ kind: 'lands', first, piece: NAME[r.piece], s, z: m2.to, lands, landed }));
     return { act: 'deflection', text, namesMove: true, idea: 'One of their pieces is doing a job — make it take something, and the job goes undone.', squares: [m1.to, r.from, m2.to], proof: lineProofHere, stakes: { points: gain, plies: 3 }, motif: 'deflection', claim: `geo:deflection:${r.from}${m2.to}` };
   }
   // THE SECOND GUARD (work-b29, OMpu #310/#312: d7 pulls the knight off h7, then
@@ -394,10 +393,8 @@ export function decoyDeflection(ctx: GeometryContext): GeometryRead | null {
       if (!gp) continue;
       const hit = m2.to === g || c.attackers(g, ctx.me).includes(m2.to);
       if (!hit) continue;
-      const text = tense(ctx,
-        `${first}: once their ${NAME[r.piece]} takes on ${s}, it no longer guards ${z}. Then ${second} goes after the other guard of ${z}, the ${NAME[gp.type]} on ${g}.`,
-        `${first} was the way: once their ${NAME[r.piece]} took on ${s}, it no longer guarded ${z}. Then ${second} would have gone after the other guard of ${z}, the ${NAME[gp.type]} on ${g}.`);
-      return { act: 'deflection', text, namesMove: true, idea: 'When two pieces guard one square, draw off the first, then go after the second.', squares: [m1.to, r.from, z, g, m2.to], proof: lineProofHere, stakes: { points: gain, plies: 3 }, motif: 'deflection', claim: `geo:deflection2:${r.from}${z}${g}` };
+      const text = tense(ctx, ...deflectionWords({ kind: 'second', first, piece: NAME[r.piece], s, z, second, guardPiece: NAME[gp.type], guard: g }));
+      return { act: 'deflection', text, namesMove: true, idea: SECOND_GUARD_IDEA, squares: [m1.to, r.from, z, g, m2.to], proof: lineProofHere, stakes: { points: gain, plies: 3 }, motif: 'deflection', claim: `geo:deflection2:${r.from}${z}${g}` };
     }
   }
   return null;
