@@ -38,6 +38,7 @@ import { openSentence } from '../utils/openSentence';
 import { seatPieceWords } from './pieceRef';
 import { occupant } from '../utils/occupant';
 import { withMover } from '../utils/sideToMove';
+import { unmarked } from '../utils/sanMark';
 
 export type MoveFundamentalId =
   | 'king-safety'
@@ -1446,7 +1447,7 @@ export function computeMoveFundamentals(
             out.push({
               id: 'mate-if-moves',
               weight: 56,
-              led: `ties their ${nm} on ${c.square} down: if it moves, ${san.replace('#', '')} is mate`,
+              led: `ties their ${nm} on ${c.square} down: if it moves, ${unmarked(san)} is mate`,
               selfContained: `pins their ${nm} on ${c.square} to the mate behind it: if it moves, ${san} mates`,
               imperative: `tie their ${nm} on ${c.square} to a mate behind it`,
               pointer: `find the line where their ${nm} on ${c.square} is all that stops a mate`,

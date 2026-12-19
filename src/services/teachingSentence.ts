@@ -29,7 +29,7 @@ import type { WhyNotReason } from './whyNotMove';
 import type { PinnedCapture } from './pinnedCaptures';
 import { andList, orList, countWord, lineShape, withArticle, type LineSeat } from '../utils/andList';
 import { boardEdgeWords } from '../utils/countWords';
-import { dotted } from '../utils/sanMark';
+import { dotted, unmarked } from '../utils/sanMark';
 import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
 import { evalBand, evalBandWords, nearBestWords, tryStandingOf, type EvalBand, type TryStanding } from './evalBand';
@@ -3510,7 +3510,7 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
       if (kingTo && mates.length === 1) return closeSentence(`${lead}${move} leaves the king only ${orList(kingTo)}, and ${am(mates[0])} mates on either square: no square around it is left`);
       return closeSentence(`${lead}${move} leaves the king ${orList(s.routes.map((x) => dm(x.reply)))}, and ${tail}`);
     }
-    const body = r.role === 'played' ? `${move} mates in ${n}: ${line}.` : `${lead}${line} is mate in ${n}.`;
+    const body = r.role === 'played' ? `${move} mates in ${n}: ${line}.` : `${lead}${unmarked(line)} is mate in ${n}.`;
     return closeSentence(`${body}${blocks}`);
   }
   if (s.motif === 'greek-gift') {
@@ -4646,7 +4646,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
     }
     case 'shield-mate': {
       const answer = c.answer ? ` The engine's answer is ${c.answer}${c.answerCaptures ? ', trading there instead' : ''}.` : '';
-      return `${lead}, ${tryUnit(c.shield, student)} cannot move: wherever it goes, ${c.mate.replace('#', '')} is mate.${answer}`;
+      return `${lead}, ${tryUnit(c.shield, student)} cannot move: wherever it goes, ${unmarked(c.mate)} is mate.${answer}`;
     }
     case 'check-first': {
       const own = t.mover === student ? 'your' : 'their';
@@ -7349,7 +7349,7 @@ export function renderSituationLesson(l: import('./situationLesson').SituationLe
       const foe = l.owner === 'w' ? 'b' : 'w';
       const dot = (san: string): string => `${l.owner === 'b' ? '…' : ''}${san}`;
       const lift = l.leaves.length ? ` ${orList(l.leaves.map(dot))} moves it with check.` : '';
-      return `${Poss(l.owner)} queen on ${l.queen} and ${PIECE_WORD[l.line.piece]} on ${l.line.square} both aim at ${l.target}, which only ${poss(foe)} king guards. ${Poss(l.owner)} ${PIECE_WORD[l.blocker.piece]} on ${l.blocker.square} stands in the ${PIECE_WORD[l.line.piece]}'s way: once it leaves ${l.blocker.square}, ${dot(l.mate.replace(/#$/, ''))} is mate.${lift}`;
+      return `${Poss(l.owner)} queen on ${l.queen} and ${PIECE_WORD[l.line.piece]} on ${l.line.square} both aim at ${l.target}, which only ${poss(foe)} king guards. ${Poss(l.owner)} ${PIECE_WORD[l.blocker.piece]} on ${l.blocker.square} stands in the ${PIECE_WORD[l.line.piece]}'s way: once it leaves ${l.blocker.square}, ${unmarked(dot(l.mate))} is mate.${lift}`;
     }
     default: return renderBoardIdeaLesson(l, student, boardKey);
   }
@@ -7516,7 +7516,7 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       const p = PIECE_WORD[l.piece];
       const also = l.queenToo ? ` A queen would mate too, but a queen is not always needed.` : ` Here a queen would not even mate: the ${p} is the only promotion that does.`;
       return rotateStem([
-        `Promoting to ${withArticle(p)} is checkmate: do not be afraid to promote to ${withArticle(p)} when it is mate.${also}`,
+        `Promoting to ${withArticle(p)} gives checkmate: do not be afraid to promote to ${withArticle(p)} when it is mate.${also}`,
         `The ${p} on ${l.square} mates. Do not be afraid to promote to ${withArticle(p)} when it is mate.${also}`,
       ], k);
     }
@@ -7602,7 +7602,7 @@ export function renderBoardIdeaLesson(l: import('./boardIdeaLessons').BoardIdeaL
       // OE2p #118: the move allows mate in two — a check that must be answered, then mate.
       const foe = l.owner === 'w' ? 'b' : 'w';
       return rotateStem([
-        `That allows mate in two: after ${mv(l.owner, l.check)}, ${l.owner === student ? 'they have' : 'you have'} to answer the check (${mv(foe, l.reply)}), and ${mv(l.owner, l.mate)} is checkmate.`,
+        `That allows mate in two: after ${mv(l.owner, l.check)}, ${l.owner === student ? 'they have' : 'you have'} to answer the check (${mv(foe, l.reply)}), and ${unmarked(mv(l.owner, l.mate))} is checkmate.`,
         `Now ${mv(l.owner, l.check)} comes with check. ${l.owner === student ? 'They must' : 'You must'} respond to it (${mv(foe, l.reply)}), and then ${mv(l.owner, l.mate)} delivers checkmate.`,
       ], k);
     }
