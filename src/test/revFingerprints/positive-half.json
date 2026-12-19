@@ -1,8 +1,8 @@
 {
-  "rev": "2026-11-27-plans-focus",
+  "rev": "2026-12-19-danya-fundamentals",
   "parts": {
-    "chesscom-1038626480": "3e4ac51e72ba4c22",
-    "chesscom-1042725180": "5ca519e7ced8c128",
+    "chesscom-1038626480": "a0273ca07ef35483",
+    "chesscom-1042725180": "6f69323833c01c97",
     "chesscom-1044361526": "37cb7f2511337dcf",
     "lichess-motifs": "00a4d5e683e564f4"
   }
