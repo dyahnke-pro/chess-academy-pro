@@ -83,10 +83,10 @@ for where that data lives and how it was made.
   → `/tmp/bankreads/reads.jsonl` (16,652 positions, depth 14, MultiPV 5, resumable).
 
 
-## In flight (2026-12-18 16:50 CT) — on the API credits (they expire 2026-12-19)
-- **Ship-ready fixer** — `wt-finish`, branch `danya-finish`, brief `/root/apirun/brief.md`, log `/root/apirun/run.jsonl`, report `/root/apirun/REPORT.md`. Fixing the 73 content-gate failures (one-source copies, robotic wording / repeats / first person / spoken move lists, version bumps last), merging `danya-wire`, then ONE full ship-check to READY TO PUSH. Lint 0, fast gates + prod build already green. Never main — David decides.
-- **Wiring agent** — `wt-wire`, branch `danya-wire`, brief `/root/apirun/brief-wire.md`, report `/root/apirun/REPORT-wire.md` ($7 batch).
-- A machine restart kills both; restart them from their last commit (same briefs).
+## In flight — none (2026-12-18 19:50 CT, API credits used up)
+- `danya-finish`: the fixer's gate fixes; NOT green. Still red: humanVoice (Review 704 / lesson 345 robotic marks — a Review turn is one long fact block, needs restructuring), captureSaidOnce (191), composer/surface/marks/chat gates, oneCoachUnlocked / surfaceComposition (new computers wired straight into CoachTeachPage), 5 co-located board tests unchecked vs main; rev bumps need one more after. Full list: `SHIP-REPORT-2026-12-19.md`.
+- `danya-wire` (5b963e07): wiring rounds 7–8 — NOT yet merged into `danya-finish`.
+- Next session: merge `danya-wire`, the Review/lesson wording restructure, then ship-check alone.
 
 ## Where the why stands
 69 board causes wired into the why unit (`whyCauses.ts` → `whyUnit.ts`), reaching 67 computers. Every cause: the good move does it, the other move does not; a fixed concept; a contrast; shared guards (forcing / unsettled lines, a 2-point-plus cost the line can't show). Contested bar for board causes = the student's rating (under 1200: 4 points, 1200–1800: 3, 1800–2200: 2, above: 1.5), raised only by a red/amber `botched-conversion` record. Checked on 801 of David's real moments; every chosen cause hand-read true except one known side effect (piece-cage on …Rf6).
@@ -97,6 +97,14 @@ for where that data lives and how it was made.
 3. Keep wiring: the census's remaining readers (`docs/danya-build/why-cause-census.md`), accuracy before coverage — each batch re-checked on the real moments and hand-read. Open: the two "took no space" corrections without a contrast; movePurposeEngine and the puzzle board pass no last move / other lines; zugzwang (async tablebase); the …Re4 diagonal-block computer; Learn's instant wave passes no ladder.
 4. Full real-game test of every cause at the end of the wiring.
 5. Old failing tests to look at: whyMemory "Re4 flight square", lessonBookWhy ×2, bookMoveWhy ×2, coachFeatureService.reviewNoise (5).
+
+## Next build: the voice of Stockfish (David 2026-12-18 21:00–21:24)
+The coach is the voice of Stockfish: the engine decides what happens, the computers name it, the user's moves are what the story is about.
+1. **Every judgment checks against Stockfish** (foundation). Descriptions (isolated, open file, a pin) are board-true; judgments (weak, trapped, well placed, stops their plan, why a move is good) are spoken only when the position's ONE shared engine read (top lines) confirms them; a read too shallow or split leaves it a description or silent.
+2. **The goal comes from the engine's lines.** Run the existing board computers along the top lines (~8–10 moves); what they agree on — the break played, the square reached, the target hit, the king attacked — is the goal; no agreement, no goal. Both sides' goals and the race between them. The opening also names the theory from the master games.
+3. **The story follows the goal as it shifts** (chess adapts, the code adapts): a new goal when two reads in a row or most top lines agree on it, said as the next beat with its cause from the board ("their h3 took g4, so the knight goes to d7"). Each move is a step, preparation, an answer to their counter, or a detour (the user leaving the plot = the correction). Move order from the engine: the goal move now vs after the preparation.
+4. Only what the computers can name in players' words is told; an untellable engine step stays silent.
+5. Check against his ideas (e.g. PACqm__Sne8, 96 ideas): does the story name his goal at about his moment — a guide, not a grader.
 
 ## Held for David
 - What the Review walk does after the "find it" card is answered (PLAN-WHY-DECIDER, HELD).
