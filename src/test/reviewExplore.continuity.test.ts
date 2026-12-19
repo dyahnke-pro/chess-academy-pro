@@ -112,7 +112,9 @@ describe('a line explored from the walk carries the story it told, through the p
     const { text, segs } = exploreLine(44, 30, 'Bb5');
     expect(segs.filter((sg) => sg.ply <= 30).every((sg) => sg.narration === null)).toBe(true);
     expect(segs.filter((sg) => sg.ply <= 30)).toHaveLength(30);
-    expect(text).toMatch(/^Taking on d8 was the plan at work/);
+    // Importance orders the move's facts (David 2026-12-03), so the plan at work
+    // is said, not necessarily first.
+    expect(text).toMatch(/Taking on d8 was the plan at work/);
     const page = readFileSync('src/components/Coach/CoachGameReview.tsx', 'utf8');
     expect(page).toMatch(/buildReviewSegmentsYielding\(inputs, playerColor, openingName, isReviewUncapped\(\),/);
   }, 300_000);
