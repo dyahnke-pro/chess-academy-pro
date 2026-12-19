@@ -1202,11 +1202,18 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     if (!g || g.carry.san.includes('=') || (!g.mate && (!g.won || g.gain < 1))) return null;
     const o = ownThreat(c.fen, c.other.san);
     if (o && o.carry.to === g.carry.to && o.mate === g.mate) return null;
+    // In check, a threat from a piece the move did not move stood there
+    // already: the check only held it off (real game: …Ke8 "threatening"
+    // …Rxe2, the rook on c2 since before the check).
+    if (new Chess(c.fen).inCheck() && g.carry.from !== c.good.move.to) return null;
+    // The other move takes the target itself (real game: …Rxe2+ against
+    // …Rbe7 "threatening" …Rxe2+): nothing was left out of danger.
+    if (g.won && c.other.move.to === g.won.square) return null;
     const carry = `${c.mover === 'b' ? '…' : ''}${g.carry.san}`;
     if (g.mate) return { square: g.carry.to, job: `threatens mate with ${carry}`, failsPast: `gave them no mate to stop`, failsWould: `give them no mate to stop`, mechanism: true };
     const w = g.won as { square: string; piece: string };
     const t = NAME[w.piece] ?? 'piece';
-    return { square: w.square, job: `threatens ${carry}, winning their ${t} on ${w.square}`, failsPast: `left their ${t} on ${w.square} out of danger`, failsWould: `leave their ${t} on ${w.square} out of danger`, mechanism: true };
+    return { square: w.square, job: `threatens ${carry}, ${g.trap ? 'winning' : 'taking'} their ${t} on ${w.square}`, failsPast: `left their ${t} on ${w.square} out of danger`, failsWould: `leave their ${t} on ${w.square} out of danger`, mechanism: true };
   },
   // THE GUARD CUT (`pawnCutsGuard`): the good move's pawn lands between their
   // slider and the piece it guarded, which is now lost by the count.
