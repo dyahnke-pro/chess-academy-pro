@@ -26,7 +26,7 @@ import type { MistakeLesson } from './mistakeLesson';
 import { threatsFor, threatsOn, } from './processPraise';
 import { legalSeeGain } from './positionReadingService';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
-import type { BoardRead } from './whyCauses';
+import type { LineRead } from './whyCauses';
 import { betterJobOfCause, correctionWhy, kingCauseOf, lineOutcome, type WhyResult, type WhyStanding } from './whyUnit';
 import { CAUSE_CONCEPT, POSITIONAL_TAG_CONCEPT, conceptOfTactic } from './conceptNames';
 import type { HeatState } from './holdRate';
@@ -112,7 +112,7 @@ export interface LadderInput {
   standing: WhyStanding | null;
   /** REQUIRED (null = none): the read's lines on the board before the move,
    *  best first (White's view) — the board causes that need them read them. */
-  reads: readonly BoardRead[] | null;
+  reads: readonly LineRead[] | null;
 }
 
 const NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };

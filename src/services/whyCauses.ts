@@ -273,13 +273,13 @@ const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: '
 
 interface Side { san: string; uci: string; move: Move; board: Chess }
 /** A read of the board before the move (White's view), best first. */
-export interface BoardRead { evaluation: number; mate?: number | null; moves: readonly string[] }
+export interface LineRead { evaluation: number; mate?: number | null; moves: readonly string[] }
 /** WHAT THE READERS BEYOND THE TWO LINES NEED (round 5): the read's other
  *  lines on the board before the move, and their last move — the one that
  *  made the board. REQUIRED of every caller; null where the surface has none
  *  (a reader that needs it is then silent, never guessing). */
 export interface BoardContext {
-  reads: readonly BoardRead[] | null;
+  reads: readonly LineRead[] | null;
   prior: { fenBefore: string; san: string } | null;
 }
 /** No read beyond the two lines, no last move. */
@@ -288,7 +288,7 @@ interface Ctx { fen: string; mover: Color; them: Color; phase: Phase; good: Side
   /** What the other move costs against the good one (null: unknown). */
   costCp: number | null;
   /** The read's lines, best first (null: none). */
-  reads: readonly BoardRead[] | null;
+  reads: readonly LineRead[] | null;
   /** Their last move (null: unknown). */
   prior: { fenBefore: string; san: string } | null }
 
@@ -749,7 +749,7 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     if (!g || g.mover !== c.mover || !g.majority.healthy || (g.event !== 'created' && g.event !== 'advance') || (o && o.key === g.key)) return null;
     const w = g.majority.wing;
     return g.event === 'created'
-      ? { square: null, job: `makes you a ${w} pawn majority`, failsPast: 'made you no pawn majority', failsWould: 'make you no pawn majority', mechanism: false }
+      ? { square: null, job: `makes you ${withArticle(`${w} pawn majority`)}`, failsPast: 'made you no pawn majority', failsWould: 'make you no pawn majority', mechanism: false }
       : { square: null, job: `sets your ${w} majority moving`, failsPast: `left your ${w} majority standing still`, failsWould: `leave your ${w} majority standing still`, mechanism: false };
   },
   // THEIR PIECE CAGED (`pieceCage`): the good move takes the squares their
