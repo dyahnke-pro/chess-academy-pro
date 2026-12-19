@@ -140,6 +140,21 @@ export async function askedBestMove(fen: string, prevCapture: PrevCaptureContext
   return { uci: top.moves[0], san, evalCp: typeof top.evaluation === 'number' ? top.evaluation : null, mateIn: top.mate ?? null, pvSan, reason };
 }
 
+/** The move that made `fen` and the board before it, off a history replayed
+ *  from the start; null when the history does not reach `fen`. */
+function lastMoveOf(history: readonly string[], fen: string): { fenBefore: string; san: string } | null {
+  const c = new Chess();
+  let prior: { fenBefore: string; san: string } | null = null;
+  try {
+    for (const s of history) {
+      if (c.fen().split(' ')[0] === fen.split(' ')[0] && c.turn() === fen.split(' ')[1]) break;
+      prior = { fenBefore: c.fen(), san: s };
+      c.move(s);
+    }
+  } catch { return null; }
+  return c.fen().split(' ')[0] === fen.split(' ')[0] && c.turn() === fen.split(' ')[1] ? prior : null;
+}
+
 /** A MOVE QUESTION ANSWERED BY THE ONE THOUGHT (the reversed matrix, David
  *  2026-11-06): "why is Rxe5 best?" or "why did they play that?" reads the
  *  four positions around the move, THE reason for a best move, and hands them
@@ -181,7 +196,10 @@ export async function askedMoveThought(
     const rating = (await db.profiles.get('main').catch(() => undefined))?.currentRating ?? DEFAULT_STUDENT_RATING;
     const best = reads.before.find((l) => l.rank === 1) ?? reads.before[0] ?? null;
     const weigh = await temptingReads(fenBefore, rating, best ? { evaluation: best.evaluation, mate: best.mate ?? null, moves: best.moves } : null).catch(() => null);
-    const w = weigh ? decisionWhy({ fenBefore, playedSan: san, lines: weigh, bar: await loadContestedBar(rating), prior: null }) : null;
+    // Their last move (the board's history, replayed from the start and
+    // checked against the board): the readers that need it are never blind.
+    const prior = lastMoveOf(board.history, fenBefore);
+    const w = weigh ? decisionWhy({ fenBefore, playedSan: san, lines: weigh, bar: await loadContestedBar(rating), prior }) : null;
     if (w?.unit) { lead = askedDecisionText(w.unit); saidClaims = new Set(whyUnitClaims(w.unit, fenBefore)); }
   }
   const answer = answerQuestionThought(q, { fen: board.fen, history: board.history, studentColor: board.studentColor, bestUci: uci, reads, reason, saidClaims });

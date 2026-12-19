@@ -118,7 +118,14 @@ export async function refuteWrongTry(args: {
     const bestCpWhite = best && 'moves' in best ? best.cpWhite : null;
     const costCp = bestCpWhite !== null && cpWhite !== null ? Math.max(0, (solver === 'w' ? 1 : -1) * (bestCpWhite - cpWhite)) : null;
     const computedCause = bestSan ? correctionCauseFromBoard({ secondReads: { reply: [earlier], best: [] }, fenBefore: args.fenBefore, playedSan: args.wrongSan, moverColor: solver === 'w' ? 'white' : 'black', bestSan, bestLineUci: bestMoves, replyLineUci: line, costCp, quality: 'mistake', surface: 'puzzle' }) : null;
-    const w = bestSan ? correctionWhy({ fenBefore: args.fenBefore, playedSan: args.wrongSan, bestSan, replyLineUci: line, bestLineUci: bestMoves, namedSquares: [], costCp, standing: bestCpWhite !== null ? { evalCpWhitePov: bestCpWhite, wdl: null, bar: await loadContestedBar((await db.profiles.get('main').catch(() => undefined))?.currentRating ?? DEFAULT_STUDENT_RATING) } : null, context: NO_BOARD_CONTEXT, computedCause }) : null;
+    // The read's lines the puzzle has (its best line and the try's, both
+    // scored): the readers that need them are not blind. A puzzle has no
+    // last move of theirs on record.
+    const wrongUci = ((): string | null => { try { const m = new Chess(args.fenBefore).move(args.wrongSan); return `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; } })();
+    const readsContext = bestCpWhite !== null && cpWhite !== null && wrongUci && bestMoves.length
+      ? { reads: [{ evaluation: bestCpWhite, mate: null, moves: [...bestMoves] }, { evaluation: cpWhite, mate: null, moves: [wrongUci, ...line] }], prior: null }
+      : NO_BOARD_CONTEXT;
+    const w = bestSan ? correctionWhy({ fenBefore: args.fenBefore, playedSan: args.wrongSan, bestSan, replyLineUci: line, bestLineUci: bestMoves, namedSquares: [], costCp, standing: bestCpWhite !== null ? { evalCpWhitePov: bestCpWhite, wdl: null, bar: await loadContestedBar((await db.profiles.get('main').catch(() => undefined))?.currentRating ?? DEFAULT_STUDENT_RATING) } : null, context: readsContext, computedCause }) : null;
     if (w?.unit) {
       const played = w.unit.proof.uci[0];
       // The line from the board after the try (their moves only); a gain the
