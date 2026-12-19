@@ -31,3 +31,16 @@ describe('the space correction names the pawn the other move shut in', () => {
     expect(g?.failsPast).toBe('put your bishop on e6 in front of your e-pawn, which can no longer move');
   });
 });
+
+describe('round 8 readers on real boards', () => {
+  it('tension-kept is pawn tension only: Bxd7+ against Be2 is a trade, never "took first" (David\'s game)', () => {
+    const reads = [{"evaluation":-231,"mate":null,"moves":["b5e2","f7f5","f1d1","e8f7","c3c4","d5f6","d6a3","b7c6","b2b4","h6h5"]},{"evaluation":-235,"mate":null,"moves":["b5d3","h6h5","c3c4","d5e7","f1e1","h5h4","g3g4","e7c6","d4d5","d7b6"]},{"evaluation":-259,"mate":null,"moves":["b5a4","d5b6","a4b3","a6a5","f1d1","g7g5","d6a3","b7c6","d4d6","h6h5"]},{"evaluation":-310,"mate":null,"moves":["b5d7","e8d7","d6a3","d7e8","f1d1","b7c6","d4g4","g7g5","g4d4","h6h5"]}];
+    const fen = '2r1k2r/1b1n1pp1/p2Bp2p/1B1n4/3R4/2P2PP1/PP3K1P/5R2 w k - 0 24';
+    const got = boardCauses(fen, reads[0].moves, reads[3].moves, 79, { reads, prior: null }).find((b) => b.reader === 'tension-kept');
+    expect(got).toBeUndefined();
+  });
+  it('pin-strain: Qxe5 pins the g7 pawn to the rook, and h6 loses its guard (David\'s game)', () => {
+    const g = find('rn1q1bnr/pb1kp1p1/1p5p/2pPp2Q/2B5/8/PPP2PPP/RNB2RK1 w - - 2 10', ['h5e5'], ['c4b5'], 'pin-strain');
+    expect(g?.job).toBe('pins their pawn on g7 to their rook, so it can no longer guard their pawn on h6');
+  });
+});

@@ -1419,7 +1419,9 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
   // gains them something (a piece out, a file, a freed piece, a pawn left
   // alone).
   'tension-kept': (c) => {
-    if (!c.reads || c.good.move.captured || c.reads[0]?.moves[0] !== c.good.uci) return null;
+    // Pawn tension only: a piece taking a piece is a trade, said by its own
+    // readers (real game: Bxd7+ "freeing their rook" beside the bishop pair).
+    if (!c.reads || c.good.move.captured || c.other.move.piece !== 'p' || c.reads[0]?.moves[0] !== c.good.uci) return null;
     const lines = c.reads.map((r) => ({ moves: r.moves, cp: r.evaluation, mate: r.mate ?? null }));
     const reply = c.otherLine[1] ? sanOf(c.other.board.fen(), c.otherLine[1]) : null;
     const t = tensionReleased(c.fen, c.other.san, lines, null, reply, c.mover);
