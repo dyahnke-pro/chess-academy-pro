@@ -1008,7 +1008,7 @@ export function buildTheoryLectureBeats(
     // job sentence and the cost clause (one claim, one producer); the masters'
     // statistics follow as support, never as the reason.
     const depWhy = own && b.leftBook && b.playedCost != null
-      ? bookDepartureWhy({ fenBefore: b.fenBefore, playedSan: b.gameSan, book: { source: 'theory', moves: [b.mainline.san], lines: [[b.mainline.san]] }, worse: b.playedCost >= 100, replyLineUci: b.replyUci ?? [], bookLineUci: [], namesMoves: true, lesson: false })
+      ? bookDepartureWhy({ fenBefore: b.fenBefore, playedSan: b.gameSan, book: { source: 'theory', moves: [b.mainline.san], lines: [[b.mainline.san]] }, worse: b.playedCost >= 100, replyLineUci: b.replyUci ?? [], bookLineUci: [], namesMoves: true, lesson: false, costCp: b.playedCost })
       : null;
     // The book move's job is the CONTRAST here, and `bookMoveWhy` (inside
     // `bookDepartureWhy`) is the one computer that weighs it against the

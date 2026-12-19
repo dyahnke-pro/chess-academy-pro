@@ -5,7 +5,7 @@ vi.mock('./appAuditor', () => ({ logAppAudit: () => Promise.resolve() }));
 import { learnMistakeTurn, type LearnMistakeInput, type TurnRead } from './learnMistakeTurn';
 import { NEW_GAME_MEMORY } from './mistakeLesson';
 const read = (evaluation: number, lines: string[][]): TurnRead => ({ isMate: false, mateIn: null, evaluation, topLines: lines.map((moves) => ({ evaluation, mate: null, moves })) });
-const base = { theirReplySan: null, studentReplySan: null, holdOf: () => undefined, memory: NEW_GAME_MEMORY, seatLed: false, habitNeed: {} } as const;
+const base = { theirReplySan: null, studentReplySan: null, holdOf: () => undefined, memory: NEW_GAME_MEMORY, seatLed: false, habitNeed: {}, bar: { rating: 1200, conversion: 'grey' } } as const;
 const cases: Array<[string, LearnMistakeInput]> = [
   ['worked example …Re4 (video 3)', { ...base, seat: 'you', fenBefore: 'r3r1k1/p4ppp/1pp5/n2p2N1/P7/2q5/5PPP/1Q2RBK1 b - - 2 23', playedSan: 'Re4', moverColor: 'black',
     before: read(-556, [['g7g6', 'e1e8', 'a8e8'], ['c3e1']]), after: read(-136, [['g5e4', 'd5e4', 'b1e4']]), costCp: 402, bestSan: 'g6',
@@ -83,7 +83,10 @@ const HAND_WHY: Record<string, { kind: string; direction: string; piece: string 
   '…Qg5': { kind: 'material', direction: 'gain', piece: 'q', square: 'g5', concept: 'board:free-queen' },       // the queen was there to take
   // The approved reference: the last dark-squared bishop held d4 (the positional
   // reader's proven cause outranks the line's softer bishop-pair difference).
-  '9.Bxf6': { kind: 'computed', direction: 'loss', piece: null, square: null, concept: 'board:bishop-pair' },
+  // The cause is the dark squares round d4 the bishop held: the colour complex
+  // (the wiring sweep named `colour-conceded`, 2026-12-18; it fell back on the
+  // line's bishop-pair difference before).
+  '9.Bxf6': { kind: 'computed', direction: 'loss', piece: null, square: null, concept: 'board:colour-complex' },
 };
 // THE CONTRAST ADDS NEW INFORMATION (COACH-VOICE §9): the better move's own
 // mechanism, or what the played move did wrong — never the cause turned round

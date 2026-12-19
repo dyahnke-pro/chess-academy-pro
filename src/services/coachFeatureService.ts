@@ -98,7 +98,7 @@ import { theoryBookAt } from './openingSlip';
 import { KIND_HABIT, MISTAKE_KIND_LINE, correctionReadFromBoard, mistakeKind } from './mistakeLadder';
 import { processPraise } from './processPraise';
 import type { PriorMove } from './inaccuracyCall';
-import { bookDepartureWhy, correctionWhy, decisionWhy, reviewCorrectionText, reviewDecisionText, whyUnitClaims } from './whyUnit';
+import { bookDepartureWhy, correctionWhy, decisionWhy, reviewCorrectionText, reviewDecisionText, whyUnitClaims, type ContestedBar } from './whyUnit';
 import type { WhyUnitState } from './coachDecisionEvents';
 import type { BadHabit, UserProfile, CoachNarration, OpeningKey, BoardArrow, HeardVerdict, StockfishAnalysis, TacticType, StoredLines, StoredWeighReads, StoredOrderReads } from '../types';
 import { admitArrow, admitArrows, type ArrowClaim } from './arrowDoor';
@@ -1671,7 +1671,9 @@ function storedDecisionOf(m: Pick<ReviewMoveInput, 'bestMove' | 'bestMoveEval' |
  *  stored candidates pose one, `criticalityFromCandidates`) the move against
  *  the one a player at this rating weighs. A book move, a non-decision and the
  *  coach's moves have none. */
-export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' | 'bestMove' | 'pv' | 'weighed' | 'costCp'>, fenBefore: string, studentMove: boolean, bestSan: string | null, decision: boolean, rating: number,
+export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' | 'bestMove' | 'pv' | 'weighed' | 'costCp' | 'bestMoveEval'>, fenBefore: string, studentMove: boolean, bestSan: string | null, decision: boolean,
+  /** REQUIRED: the student's rating and conversion record (`ContestedBar`). */
+  bar: ContestedBar,
   /** The moves before this one (SAN): the book is read at this board. */
   history: readonly string[],
   /** REQUIRED: the student has a lesson for this game's opening. */
@@ -1691,7 +1693,7 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
   // An inaccuracy off the book is playable, never a mistake: the correction
   // floor for a departure is a real cost (mistake and worse).
   if (c !== 'book') {
-    const bw = bookDepartureWhy({ fenBefore, playedSan: m.san, book: theoryBookAt(history), worse: c === 'mistake' || c === 'blunder' || c === 'miss', replyLineUci: m.pv?.afterPlayed ?? [], bookLineUci: m.bestMove ? [m.bestMove, ...(m.pv?.afterBest ?? [])] : [], namesMoves: REVIEW_WRITER.namesStudentMoves, lesson });
+    const bw = bookDepartureWhy({ fenBefore, playedSan: m.san, book: theoryBookAt(history), worse: c === 'mistake' || c === 'blunder' || c === 'miss', replyLineUci: m.pv?.afterPlayed ?? [], bookLineUci: m.bestMove ? [m.bestMove, ...(m.pv?.afterBest ?? [])] : [], namesMoves: REVIEW_WRITER.namesStudentMoves, lesson, costCp: m.costCp ?? null });
     if (bw) return { text: bw.text, claims: [`better-move:${bw.bookSan}`, ...(bw.unit ? whyUnitClaims(bw.unit, fenBefore) : [])], state: 'built', book: true };
   }
   if (fault) {
@@ -1704,7 +1706,7 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
     let moverColor: 'white' | 'black' = 'white';
     try { moverColor = new Chess(fenBefore).turn() === 'w' ? 'white' : 'black'; } catch { /* white */ }
     const read = correctionReadFromBoard({ secondReads: recordSecondReads(m.pv), costCp: m.costCp ?? null, fenBefore, playedSan: m.san, moverColor, bestSan, bestLineUci, replyLineUci: m.pv?.afterPlayed ?? [], quality: c === 'miss' ? 'mistake' : c, priorMove: prior, surface: 'review', ply: rot });
-    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci, namedSquares: [], computedCause: read?.cause ?? null });
+    const r = correctionWhy({ fenBefore, playedSan: m.san, bestSan, replyLineUci: m.pv?.afterPlayed ?? [], bestLineUci, namedSquares: [], costCp: m.costCp ?? null, standing: typeof m.bestMoveEval === 'number' ? { evalCpWhitePov: m.bestMoveEval, wdl: null, bar } : null, context: { reads: m.weighed?.reads ?? null, prior }, computedCause: read?.cause ?? null });
     if (!r.unit) return { text: null, claims: [], state: r.missing };
     // THE MISTAKE KIND, with its fix (COACH-PERSONA §4): one fixed line after
     // the why; its habit closes the move (said last, `habitTail`).
@@ -1716,7 +1718,7 @@ export function reviewWhyUnit(m: Pick<ReviewMoveInput, 'san' | 'classification' 
   // PROCESS PRAISE (COACH-PERSONA §5): which step of the thought found the
   // move, only where a computer proves it — the same table Learn uses.
   const praise = processPraise({ prior, fenBefore, san: m.san, reason: critical?.isOnlyMove ? 'only-move' : critical?.isCritical ? 'clear-best' : null, rot });
-  const r = decisionWhy({ fenBefore, playedSan: m.san, lines: m.weighed.reads, rating });
+  const r = decisionWhy({ fenBefore, playedSan: m.san, lines: m.weighed.reads, bar, prior });
   if (!r.unit) return praise ? { text: praise.text, claims: [], state: r.missing } : { text: null, claims: [], state: r.missing };
   return { text: `${praise ? `${praise.text} ` : ''}${reviewDecisionText(r.unit)}`, claims: whyUnitClaims(r.unit, fenBefore), state: 'built' };
 }
@@ -1841,6 +1843,9 @@ function* reviewSegmentSteps(
   // The fade per skill, from the same record (one rule with Learn).
   const fade = fadeLevelsFrom(studentNeed?.heat);
   // The record the threat voice reads (the same shape Learn's door reads).
+  // THE CONTESTED BAR for the why unit's board causes: the rating and the
+  // student's own conversion record (raise-only; a cold record is grey).
+  const whyBar: ContestedBar = { rating: rating ?? DEFAULT_STUDENT_RATING, conversion: studentNeed?.heat.get('botched-conversion')?.state ?? 'grey' };
   const reviewRecord: StudentRecord = { weaknesses: studentWeaknesses ?? [], capabilities: studentNeed?.capabilities ?? null, heat: studentNeed?.heat ?? new Map(), plainThreats: studentNeed?.plainThreats ?? 'grey' };
   // The same record decides what the composer holds as proven (green) and
   // raises as a hole (red) — read off the one heat map.
@@ -2405,7 +2410,7 @@ function* reviewSegmentSteps(
     const whyLead = !/#$/.test(m.san) ? ((): ReturnType<typeof reviewWhyUnit> => {
       const crit = storedDecisionOf(m, fenPair.fenBefore);
       // A decision is a board that poses one (the gap clears the bar, or one move holds), as Learn's turn tag reads it.
-      return reviewWhyUnit(m, fenPair.fenBefore, moverColor === playerColor && !m.isCoachMove, bestMoveSan, !!crit && (crit.isCritical || crit.isOnlyMove), rating ?? DEFAULT_STUDENT_RATING, sansForRun.slice(0, i), studentNeed?.homeOpening === true, i > 0 ? { fenBefore: fenChain[i - 1].fenBefore, san: moves[i - 1].san } : null, crit, m.ply);
+      return reviewWhyUnit(m, fenPair.fenBefore, moverColor === playerColor && !m.isCoachMove, bestMoveSan, !!crit && (crit.isCritical || crit.isOnlyMove), whyBar, sansForRun.slice(0, i), studentNeed?.homeOpening === true, i > 0 ? { fenBefore: fenChain[i - 1].fenBefore, san: moves[i - 1].san } : null, crit, m.ply);
     })() : null;
     const unitClaims: ReadonlySet<string> = new Set(whyLead?.text ? whyLead.claims : []);
     const saysUnit = (claims: readonly string[]): boolean => claims.length > 0 && claims.every((c) => unitClaims.has(c));

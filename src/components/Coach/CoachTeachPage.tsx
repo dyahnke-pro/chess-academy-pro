@@ -317,7 +317,7 @@ import { stripDisprovenSentences } from '../../services/boardClaimValidator';
 import { parseBoardTags } from '../../services/boardAnnotationService';
 import { voiceService } from '../../services/voiceService';
 import { mateContext } from '../../utils/mateContext';
-import { ladderState, learnMistakeTurns, turnDecisionWhy, type PendingTheirMistake } from '../../services/learnMistakeTurn';
+import { ladderState, learnMistakeTurns, turnDecisionWhy, learnContestedBar, type PendingTheirMistake } from '../../services/learnMistakeTurn';
 import { whyUnitState, type WhyResult } from '../../services/whyUnit';
 import type { LadderState, WhyUnitState } from '../../services/coachDecisionEvents';
 import { speakLearn, registerLearnVoiceOwner, learnVoiceAllows, learnVoiceOwner } from '../../services/learnVoice';
@@ -10982,7 +10982,7 @@ export function CoachTeachPage({ mode }: {
         const prevSan = move.history.length >= 2 ? move.history[move.history.length - 2] : null;
         const isRecapture = !!prevSan && new RegExp(`x${move.to}(?![1-8])`).test(prevSan) && move.san.includes('x');
         turnDecision = grade && !grade.fault && !isRecapture && (grade.reason === 'only-move' || grade.reason === 'clear-best') ? grade.reason : null;
-        turnWhy = turnDecisionWhy({ decision: turnDecision !== null, focusOwnsMove: ownsTheMoveForFocus, fenBefore, playedSan: move.san, before: preStudentRead ?? null, rating: activeProfile?.currentRating ?? DEFAULT_STUDENT_RATING });
+        turnWhy = turnDecisionWhy({ decision: turnDecision !== null, focusOwnsMove: ownsTheMoveForFocus, fenBefore, playedSan: move.san, before: preStudentRead ?? null, prior: fenBefore ? priorMoveLeadingTo(lastBoardMoveRef.current, fenBefore) : null, bar: learnContestedBar(activeProfile?.currentRating ?? DEFAULT_STUDENT_RATING, (tag: string) => studentRecordRef.current.capabilities?.get(tag as MisconceptionTagId)?.hold) });
         // THE REWARD LAYER (David 2026-10-01): only a move that took finding
         // chimes — the grade above already says what it was; `learnRewardFor`
         // only says which grades earn one. Fired before the spoken grade so
@@ -12955,6 +12955,7 @@ export function CoachTeachPage({ mode }: {
                         fenAfterReply, student: studentW, holdOf, memory: learnMemRef.current.mistakes() ?? null, focusOwnsMove: ownsTheMoveForFocus,
                         habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []),
                         decisionWhy: turnWhy,
+                        rating: activeProfile?.currentRating ?? DEFAULT_STUDENT_RATING,
                       });
                       turnLadder = ladderState(turn.ladder);
                       const ladderSaid = holdLadder(ladderRef, setLadderShowMe, turn.ladder, [fenAfterReply, fenBefore], ladderKindsRef, learnMemRef.current.gameId ?? null, { fenBefore, san: move.san }, holdOf);
@@ -13984,6 +13985,7 @@ export function CoachTeachPage({ mode }: {
               memory: learnMemRef.current.mistakes() ?? null, focusOwnsMove: ownsTheMoveForFocus,
               habitNeed: habitNeedFrom(weaknessSignalsNow() ?? []),
               decisionWhy: turnWhy,
+                        rating: activeProfile?.currentRating ?? DEFAULT_STUDENT_RATING,
             });
             turnLadder = ladderState(turn.ladder);
             learnMemRef.current.noteMistakes(move.history.length, turn.memory);

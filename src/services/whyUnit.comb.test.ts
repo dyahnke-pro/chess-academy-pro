@@ -3,6 +3,7 @@
 // failing on the code before its fix. Lines are forced captures checked by
 // hand, never invented theory.
 import { describe, expect, it } from 'vitest';
+import { NO_BOARD_CONTEXT } from './whyCauses';
 import { Chess } from 'chess.js';
 import { conceptAddsName } from './conceptNames';
 import { contrastMechanism, correctionWhy, decisionWhy, lineOutcome, type WhyCause } from './whyUnit';
@@ -40,14 +41,14 @@ describe('2. material is read to a settled board, past the window', () => {
   });
   it('a line that ends mid-exchange gives no material cause', () => {
     // …Re4 Nxe4, and the read stops there: the d5-pawn can still take back on e4.
-    const r = correctionWhy({ fenBefore: RE4, playedSan: 'Re4', bestSan: 'g6', replyLineUci: ['g5e4'], bestLineUci: ['g7g6', 'e1e8', 'a8e8'], namedSquares: [], computedCause: null });
+    const r = correctionWhy({ fenBefore: RE4, playedSan: 'Re4', bestSan: 'g6', replyLineUci: ['g5e4'], bestLineUci: ['g7g6', 'e1e8', 'a8e8'], namedSquares: [], costCp: null, standing: null, computedCause: null, context: NO_BOARD_CONTEXT });
     expect(r.unit?.cause.kind ?? 'none').not.toBe('material');
   });
 });
 
 describe('2b. the read to its settled board keeps the real loss', () => {
   it('…Re4 Nxe4 dxe4 Qxe4 against …g6 Rxe8+ Rxe8: losing the exchange, no flight square', () => {
-    const r = correctionWhy({ fenBefore: RE4, playedSan: 'Re4', bestSan: 'g6', replyLineUci: ['g5e4', 'd5e4', 'b1e4'], bestLineUci: ['g7g6', 'e1e8', 'a8e8'], namedSquares: [], computedCause: null });
+    const r = correctionWhy({ fenBefore: RE4, playedSan: 'Re4', bestSan: 'g6', replyLineUci: ['g5e4', 'd5e4', 'b1e4'], bestLineUci: ['g7g6', 'e1e8', 'a8e8'], namedSquares: [], costCp: null, standing: null, computedCause: null, context: NO_BOARD_CONTEXT });
     expect(r.unit?.concept).toBe('board:losing-exchange');
     expect((r as { text: string }).text).not.toMatch(/flight/);
   });
@@ -58,11 +59,11 @@ describe('3. two lines are compared to the shorter settled horizon', () => {
   // did not start with Qa5). It proves nothing past its first move.
   const BG4 = 'rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3';
   it('a 1-ply better line cannot prove the queen loss on the worse one', () => {
-    const r = correctionWhy({ fenBefore: BG4, playedSan: 'Bg4', bestSan: 'Qa5', replyLineUci: ['c3d5', 'b8a6', 'f2f3'], bestLineUci: [], namedSquares: [], computedCause: null });
+    const r = correctionWhy({ fenBefore: BG4, playedSan: 'Bg4', bestSan: 'Qa5', replyLineUci: ['c3d5', 'b8a6', 'f2f3'], bestLineUci: [], namedSquares: [], costCp: null, standing: null, computedCause: null, context: NO_BOARD_CONTEXT });
     expect(r.unit).toBeNull();
   });
   it('the read\'s own better line still proves it', () => {
-    const r = correctionWhy({ fenBefore: BG4, playedSan: 'Bg4', bestSan: 'Qa5', replyLineUci: ['c3d5', 'b8a6', 'f2f3'], bestLineUci: ['d5a5', 'd2d4', 'g8f6'], namedSquares: [], computedCause: null });
+    const r = correctionWhy({ fenBefore: BG4, playedSan: 'Bg4', bestSan: 'Qa5', replyLineUci: ['c3d5', 'b8a6', 'f2f3'], bestLineUci: ['d5a5', 'd2d4', 'g8f6'], namedSquares: [], costCp: null, standing: null, computedCause: null, context: NO_BOARD_CONTEXT });
     expect(r.unit?.cause).toMatchObject({ kind: 'material', piece: 'q', square: 'd5' });
   });
 });
@@ -75,13 +76,13 @@ describe('4. a settled pawn is a cause', () => {
       { evaluation: 20, moves: ['g1f3', 'e5e4', 'f3d2', 'd7d5'] },
     ];
     expect(lines.every((l) => legal(fen, l.moves))).toBe(true);
-    const r = decisionWhy({ fenBefore: fen, playedSan: 'dxe5', lines, rating: 1200 });
+    const r = decisionWhy({ fenBefore: fen, playedSan: 'dxe5', lines, bar: { rating: 1200, conversion: 'grey' }, prior: null });
     expect(r.unit?.cause).toMatchObject({ kind: 'material', direction: 'gain', piece: 'p', stakesCp: 100 });
     expect((r as { text: string }).text).toMatch(/^Your move wins a pawn\./);
   });
   it('1.e4 d5 h3?: their pawn takes your pawn on e4, where Nc3 kept it level', () => {
     const fen = 'rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2';
-    const r = correctionWhy({ fenBefore: fen, playedSan: 'h3', bestSan: 'Nc3', replyLineUci: ['d5e4', 'b1c3', 'g8f6'], bestLineUci: ['b1c3', 'd5e4', 'c3e4', 'g8f6'], namedSquares: [], computedCause: null });
+    const r = correctionWhy({ fenBefore: fen, playedSan: 'h3', bestSan: 'Nc3', replyLineUci: ['d5e4', 'b1c3', 'g8f6'], bestLineUci: ['b1c3', 'd5e4', 'c3e4', 'g8f6'], namedSquares: [], costCp: null, standing: null, computedCause: null, context: NO_BOARD_CONTEXT });
     expect(r.unit?.cause).toMatchObject({ kind: 'material', direction: 'loss', piece: 'p', square: 'e4' });
     expect((r as { text: string }).text).toMatch(/^Your move let their pawn take your pawn on e4\./);
   });
@@ -94,7 +95,7 @@ describe('5. the bishop-pair proof runs to the ply the bishop leaves the board',
   const BETTER = ['g5c1', 'e8g8', 'b1d2', 'a7a6', 'c2c3', 'b7b5', 'c1b2', 'a6a5'];
   it('the lines are legal', () => { expect(legal(FEN, ['a2a3', ...WORSE])).toBe(true); expect(legal(FEN, BETTER)).toBe(true); });
   it('a bishop-pair cause shows the bishop given up in its proof', () => {
-    const r = correctionWhy({ fenBefore: FEN, playedSan: 'a3', bestSan: 'Bc1', replyLineUci: WORSE, bestLineUci: BETTER, namedSquares: [], computedCause: null });
+    const r = correctionWhy({ fenBefore: FEN, playedSan: 'a3', bestSan: 'Bc1', replyLineUci: WORSE, bestLineUci: BETTER, namedSquares: [], costCp: null, standing: null, computedCause: null, context: NO_BOARD_CONTEXT });
     if (r.unit?.cause.kind === 'bishop-pair') expect(r.unit.proof.sans).toContain('Bxf6');
   });
 });

@@ -8311,14 +8311,18 @@ export function orderReason(v: {
 // these are its sentences). ──
 const WHY_NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 /** The cause as a verb phrase: past ("let their knight take …") or present. */
+/** The third person of a board cause's verb, for the 'would' form turned present. */
+const WHY_THIRD: Record<string, string> = { leave: 'leaves', let: 'lets', give: 'gives', keep: 'keeps', free: 'frees', answer: 'answers' };
 export function whyCauseWords(c: WhyCause, voice: 'past' | 'would', named: readonly string[] = []): string {
   const did = voice === 'past';
   // The full name once (the voice rule): a square the turn already named is not said again.
   const on = c.square && !named.includes(c.square) ? ` on ${c.square}` : '';
   if (c.kind === 'mate') return c.direction === 'loss' ? (did ? 'let them mate' : 'lets them mate') : (did ? 'let a mate slip' : 'lets a mate slip');
   if (c.kind === 'king') return `${did ? 'let' : 'lets'} their ${WHY_NAME[c.by ?? 'p']} ${c.capture ? 'take on' : 'come to'} ${c.square} with check, and your king loses castling`;
-  if (c.kind === 'computed') return did ? 'cost something' : 'costs something';
+  if (c.kind === 'computed') return c.board ? (did ? c.board.failsPast : c.board.failsWould.replace(/^(\w+)/, (w) => WHY_THIRD[w] ?? `${w}s`)) : (did ? 'cost something' : 'costs something');
   if (c.kind === 'bishop-pair') return c.pair === 'yours' ? `${did ? 'gave' : 'gives'} up your bishop pair` : `${did ? 'handed' : 'hands'} them the bishop pair`;
+  if (c.kind === 'promotion' && c.piece === 'p') return `${did ? 'let' : 'lets'} their pawn ${c.capture ? 'take on' : 'through to'} ${c.square}, a step from promoting`;
+  if (c.kind === 'promotion') return c.direction === 'loss' ? `${did ? 'let' : 'lets'} their pawn promote on ${c.square}` : `${did ? 'let' : 'lets'} your pawn's promotion on ${c.square} slip`;
   if (c.direction === 'loss') return `${did ? 'let' : 'lets'} their ${WHY_NAME[c.by ?? 'p']} take your ${WHY_NAME[c.piece ?? 'p']}${on}`;
   return `${did ? 'let' : 'lets'} their ${WHY_NAME[c.piece ?? 'p']} get away`;
 }
@@ -8334,6 +8338,7 @@ export function whyReviewContrast(best: string, c: ContrastSaid | null): string 
   if (!c) return `${best} was the better move.`;
   if (c.kind === 'flight') return `${best} would have given your king a flight square.`;
   if (c.kind === 'takes-attacker') return `${best} would have taken the ${WHY_NAME[c.piece ?? 'p']} that does it.`;
+  if (c.kind === 'job') return `${best} was the better move: it ${c.text.replace(/^The better move /, '')}`;
   return `${c.text} ${best} was the better move.`;
 }
 const WHY_GRADE_WORDS: Record<ReviewGrade, string> = { inaccuracy: 'an inaccuracy', mistake: 'a mistake', blunder: 'a blunder', miss: 'a miss' };

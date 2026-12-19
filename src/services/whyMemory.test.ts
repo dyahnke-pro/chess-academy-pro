@@ -2,6 +2,7 @@
 // by its piece, and the ladder writes to and reads from the record
 // (COACH-PERSONA §6b). Written failing on a7bc23fa.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { NO_BOARD_CONTEXT } from './whyCauses';
 vi.mock('./appAuditor', () => ({ logAppAudit: () => Promise.resolve() }));
 import { db } from '../db/schema';
 import { learnMistakeTurn, type LearnMistakeInput, type TurnRead } from './learnMistakeTurn';
@@ -12,7 +13,7 @@ import { CAUSE_CONCEPT, conceptAddsName } from './conceptNames';
 import { ladderEvidenceArgs, recordLaneEvidence, getCapabilityProfile } from './capabilityEvidence';
 
 const read = (evaluation: number, lines: string[][]): TurnRead => ({ isMate: false, mateIn: null, evaluation, topLines: lines.map((moves) => ({ evaluation, mate: null, moves })) });
-const base = { theirReplySan: null, studentReplySan: null, holdOf: () => undefined, memory: NEW_GAME_MEMORY, seatLed: false, habitNeed: {} } as const;
+const base = { theirReplySan: null, studentReplySan: null, holdOf: () => undefined, memory: NEW_GAME_MEMORY, seatLed: false, habitNeed: {}, bar: { rating: 1200, conversion: 'grey' } } as const;
 const RE4: LearnMistakeInput = { ...base, seat: 'you', fenBefore: 'r3r1k1/p4ppp/1pp5/n2p2N1/P7/2q5/5PPP/1Q2RBK1 b - - 2 23', playedSan: 'Re4', moverColor: 'black',
   before: read(-556, [['g7g6', 'e1e8', 'a8e8'], ['c3e1']]), after: read(-136, [['g5e4', 'd5e4', 'b1e4']]), costCp: 402, bestSan: 'g6',
   priorMove: { fenBefore: 'r3r1k1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 w - - 1 23', san: 'Ng5' }, ply: 46 };
@@ -64,8 +65,8 @@ describe('a cause another computer proved is named by its piece', () => {
   });
   it('Bg4: the computed cause (no reply line) names the hanging queen off its own line', () => {
     const fenAfter = 'rn2kbnr/ppp1pppp/8/3q4/6b1/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4';
-    const r = correctionWhy({ fenBefore: SCANDI_FEN, playedSan: 'Bg4', bestSan: 'Qa5', replyLineUci: [], bestLineUci: ['d5a5'], namedSquares: [],
-      computedCause: { text: 'Your move left your queen on d5 hanging.', stakesCp: 900, concept: CAUSE_CONCEPT['left-hanging'], line: { fen: fenAfter, uci: ['c3d5'] } } });
+    const r = correctionWhy({ fenBefore: SCANDI_FEN, playedSan: 'Bg4', bestSan: 'Qa5', replyLineUci: [], bestLineUci: ['d5a5'], namedSquares: [], costCp: null, standing: null,
+      computedCause: { text: 'Your move left your queen on d5 hanging.', stakesCp: 900, concept: CAUSE_CONCEPT['left-hanging'], line: { fen: fenAfter, uci: ['c3d5'] } }, context: NO_BOARD_CONTEXT });
     expect(r.unit?.concept).toBe('board:hanging-queen');
   });
 });

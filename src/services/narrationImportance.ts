@@ -23,7 +23,7 @@
 // (3) the standing threat (bar flat NOW, piece hangs next move), (4) the quiet
 // lesson (plan in a calm position). The composition below catches all four.
 import { criticalityThresholds, type CriticalMoment } from './criticalityScan';
-import { DECIDED_EVAL_CP, isMateEval } from './engineConstants';
+import { DECIDED_EVAL_CP, isContested, isMateEval } from './engineConstants';
 import { NO_BOOST, type StudentBoost } from './studentMomentBoost';
 
 export interface ImportanceSignals {
@@ -82,10 +82,6 @@ export interface ImportanceVerdict {
   contested: boolean;
 }
 
-/** A position is DECIDED when the practical result is lopsided — a swing inside
- *  a decided game is not important (kills the "+8→+5" false positive). WDL is
- *  the honest read; the eval magnitude is the fallback when WDL is absent. */
-const DECIDED_WDL = 900;      // per-mille win or loss
 
 /** The result a mover's score stands for: winning, losing, or still open. */
 function resultOf(moverCp: number): 'win' | 'loss' | 'open' {
@@ -102,14 +98,9 @@ export function resultHinges(decision: ImportanceSignals['decision']): boolean {
   return resultOf(decision.best.moverCp) !== resultOf(runner);
 }
 
-export function isContested(
-  evalCpWhitePov: number | null,
-  wdl: readonly [number, number, number] | null,
-): boolean {
-  if (wdl) return wdl[0] < DECIDED_WDL && wdl[2] < DECIDED_WDL;
-  if (evalCpWhitePov != null) return Math.abs(evalCpWhitePov) < DECIDED_EVAL_CP;
-  return true; // unknown → treat as contested; never silence on missing data
-}
+/** The one contested read lives in the leaf `engineConstants` (the why unit,
+ *  a pure computer, reads it too); re-exported here for its callers. */
+export { isContested };
 
 /**
  * The importance verdict.

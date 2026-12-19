@@ -23,6 +23,10 @@ import { Chess } from 'chess.js';
 import { lineWins, mateLine, lineArrows } from './lineCalc';
 import { boardAnswerUci, errorWhyFor } from './inaccuracyCall';
 import { correctionWhy } from './whyUnit';
+import { NO_BOARD_CONTEXT } from './whyCauses';
+import { loadContestedBar } from './studentRecord';
+import { DEFAULT_STUDENT_RATING } from './ratingBands';
+import { db } from '../db/schema';
 import { correctionCauseFromBoard } from './mistakeLadder';
 import { admitArrows, type ArrowClaim } from './arrowDoor';
 import { explainDrillConcept, type PuzzleConceptExplanation } from './puzzleConceptExplanation';
@@ -114,7 +118,7 @@ export async function refuteWrongTry(args: {
     const bestCpWhite = best && 'moves' in best ? best.cpWhite : null;
     const costCp = bestCpWhite !== null && cpWhite !== null ? Math.max(0, (solver === 'w' ? 1 : -1) * (bestCpWhite - cpWhite)) : null;
     const computedCause = bestSan ? correctionCauseFromBoard({ priorMove: null, secondReads: { reply: [earlier], best: [] }, fenBefore: args.fenBefore, playedSan: args.wrongSan, moverColor: solver === 'w' ? 'white' : 'black', bestSan, bestLineUci: bestMoves, replyLineUci: line, costCp, quality: 'mistake', surface: 'puzzle' }) : null;
-    const w = bestSan ? correctionWhy({ fenBefore: args.fenBefore, playedSan: args.wrongSan, bestSan, replyLineUci: line, bestLineUci: bestMoves, namedSquares: [], computedCause }) : null;
+    const w = bestSan ? correctionWhy({ fenBefore: args.fenBefore, playedSan: args.wrongSan, bestSan, replyLineUci: line, bestLineUci: bestMoves, namedSquares: [], costCp, standing: bestCpWhite !== null ? { evalCpWhitePov: bestCpWhite, wdl: null, bar: await loadContestedBar((await db.profiles.get('main').catch(() => undefined))?.currentRating ?? DEFAULT_STUDENT_RATING) } : null, context: NO_BOARD_CONTEXT, computedCause }) : null;
     if (w?.unit) {
       const played = w.unit.proof.uci[0];
       // The line from the board after the try (their moves only); a gain the

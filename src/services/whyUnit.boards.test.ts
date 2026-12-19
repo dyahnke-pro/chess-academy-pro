@@ -36,10 +36,14 @@ const TWO_KNIGHTS = { fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK
 const turns = (b: typeof QG5, decision: boolean) => learnMistakeTurns({
   pending: null, pendingOnBoard: false,
   yours: { fenBefore: b.fen, playedSan: b.played, moverColor: b.fen.split(' ')[1] === 'w' ? 'white' : 'black', before: b.read, after: b.read, costCp: 0, bestSan: b.played, priorMove: null, theirReplySan: null, ply: 6 },
-  fenAfterReply: b.fen, student: b.fen.split(' ')[1] as 'w' | 'b', holdOf: () => undefined, memory: null, focusOwnsMove: false, habitNeed: {},
-  decisionWhy: turnDecisionWhy({ decision, focusOwnsMove: false, fenBefore: b.fen, playedSan: b.played, before: b.read, rating: 1200 }),
+  fenAfterReply: b.fen, student: b.fen.split(' ')[1] as 'w' | 'b', holdOf: () => undefined, memory: null, focusOwnsMove: false, habitNeed: {}, rating: 1200,
+  decisionWhy: turnDecisionWhy({ decision, focusOwnsMove: false, fenBefore: b.fen, playedSan: b.played, before: b.read, bar: { rating: 1200, conversion: 'grey' }, prior: null }),
 });
 const QUIET_FEN = 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
+/** Two king steps the same distance from the centre: nothing differs. */
+const NO_DIFF_FEN = '8/8/4k3/8/8/4K3/8/8 w - - 0 1';
+const NO_DIFF = lines(`0 e3d3 e6d6
+0 e3f3 e6f6`, 'w');
 const QUIET = lines(`26 e1g1 g8f6 f1e1 f6g4 d2d4 e5d4 c1g5 f7f6
 17 c2c3 g8f6 d2d3 d7d6 e1g1 e8g8 h2h3 a7a5
 15 b1c3 g8f6 d2d3 h7h6 e1g1 e8g8 h2h3 a7a6`, 'w');
@@ -80,8 +84,23 @@ describe('the decision\'s why unit, on two real boards', () => {
     expect(t.ladder).toBeNull();
     expect(t.yours ?? '').not.toMatch(/let a chance slip/);
   });
-  it('a quiet opening board with no refuted alternative records its reason, never a number', () => {
-    const r = decisionWhy({ fenBefore: QUIET_FEN, playedSan: 'O-O', lines: QUIET.topLines!, rating: 1200 });
+  // THE WIRING SWEEP (2026-12-18): this board was 'no-cause' — no material, no
+  // mate, so nothing said why castling beats the natural c3 / Nc3. The king
+  // shelter computer (`kingSafetyRead`, via `whyCauses`) now proves it.
+  it('a quiet opening board: castling gets the king out of the centre, the move a 1200 weighs leaves it there', () => {
+    const r = decisionWhy({ fenBefore: QUIET_FEN, playedSan: 'O-O', lines: QUIET.topLines!, bar: { rating: 1200, conversion: 'grey' }, prior: null });
+    const u = r.unit!;
+    expect(u.cause.board?.reader).toBe('king-shelter');
+    expect(u.concept).toBe('board:king-in-centre');
+    expect(u.proof.sans).toEqual(['O-O']);
+    expect(u.contrast.role).toBe('human');
+    const text = (r as { text: string }).text;
+    expect(text).toMatch(/^Your move gets your king out of the centre/);
+    expect(text).toContain(`${u.contrast.san} would leave your king on e1 less sheltered`);
+    expect(text).not.toMatch(/\d{2,}/);
+  });
+  it('a board with no difference between the two moves records its reason, never a number', () => {
+    const r = decisionWhy({ fenBefore: NO_DIFF_FEN, playedSan: 'Kd3', lines: NO_DIFF.topLines!, bar: { rating: 1200, conversion: 'grey' }, prior: null });
     expect(r.unit).toBeNull();
     expect((r as { missing: string }).missing).toBe('no-cause');
   });
@@ -100,8 +119,8 @@ describe('a decision whose why unit is missing still says its why', () => {
     try { spoke = decideTurn([held], '', undefined, null, null, false, { kind: 'late', ply: 7, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: 'clear-best', whyUnit }).spoke; } finally { off(); }
     return { spoke, row: rows.at(-1)! };
   };
-  it('the quiet board: no unit (no-cause), so the door\'s own why speaks and the row says why', () => {
-    const r = turnDecisionWhy({ decision: true, focusOwnsMove: false, fenBefore: QUIET_FEN, playedSan: 'O-O', before: QUIET, rating: 1200 });
+  it('a board with no cause: no unit (no-cause), so the door\'s own why speaks and the row says why', () => {
+    const r = turnDecisionWhy({ decision: true, focusOwnsMove: false, fenBefore: NO_DIFF_FEN, playedSan: 'Kd3', before: NO_DIFF, bar: { rating: 1200, conversion: 'grey' }, prior: null });
     expect(whyUnitState(r)).toBe('no-cause');
     const { spoke, row } = decide(whyUnitState(r));
     expect(spoke).toContain('heldMove');
@@ -123,7 +142,7 @@ it('prints the whys for reading', () => {
   const out: string[] = ['# Fix C — the why unit, printed for reading (before → after, engine line under each why)', '',
     'BEFORE = fix C step 4 (a7bc23fa). AFTER = the concept is said only when it adds a name (a material concept restates its cause); rung 2 is skipped when the contrast already said the better move\'s job; a computed material cause is named by the piece its line shows.', ''];
   const read = (e: number, ls: string[][]): TurnRead => ({ isMate: false, mateIn: null, evaluation: e, topLines: ls.map((moves) => ({ evaluation: e, mate: null, moves })) });
-  const base = { theirReplySan: null, studentReplySan: null, holdOf: () => undefined, memory: NEW_GAME_MEMORY, seatLed: false, habitNeed: {} } as const;
+  const base = { theirReplySan: null, studentReplySan: null, holdOf: () => undefined, memory: NEW_GAME_MEMORY, seatLed: false, habitNeed: {}, bar: { rating: 1200, conversion: 'grey' } } as const;
   const corr: Array<[string, LearnMistakeInput, string]> = [
     ['…Re4 (video 3)', { ...base, seat: 'you', fenBefore: 'r3r1k1/p4ppp/1pp5/n2p2N1/P7/2q5/5PPP/1Q2RBK1 b - - 2 23', playedSan: 'Re4', moverColor: 'black', before: read(-556, [['g7g6', 'e1e8', 'a8e8'], ['c3e1']]), after: read(-136, [['g5e4', 'd5e4', 'b1e4']]), costCp: 402, bestSan: 'g6', priorMove: { fenBefore: 'r3r1k1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 w - - 1 23', san: 'Ng5' }, ply: 46 },
       'Their knight move made a threat: their knight on g5 now hits your pawn on h7. Your move let their knight take your rook on e4: losing the exchange. The better move kept the material level. Blunder check before you let go of a piece: run CCT for them — what checks, captures and threats do they have once it lands?'],
