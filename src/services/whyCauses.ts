@@ -567,10 +567,20 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     const lost = sp(c.other.board) < sp(new Chess(c.fen));
     // HOW, when the good move is a pawn push: the pawn that takes it — said as
     // the contrast (never its square).
-    if (!lost && c.good.move.piece === 'p') return { square: null, job: `pushes your ${c.good.move.from[0]}-pawn to take space`, failsPast: 'took no space in the centre', failsWould: 'take no space in the centre', mechanism: true };
+    // THE PAWN SHUT IN: the other move parks a piece in front of one of your
+    // central pawns, which then cannot move at all (real game: …Be6 in front
+    // of the e-pawn, …c5 the better move).
+    const om = c.other.move;
+    const behind = `${om.to[0]}${Number(om.to[1]) + (c.mover === 'w' ? -1 : 1)}` as Square;
+    const shut = om.piece !== 'p' && 'cdef'.includes(om.to[0]) ? c.other.board.get(behind) : undefined;
+    const blocked = !!shut && shut.type === 'p' && shut.color === c.mover && !new Chess(c.fen).get(om.to);
+    const noSpace = blocked
+      ? { failsPast: `put your ${NAME[om.piece]} on ${om.to} in front of your ${om.to[0]}-pawn, which can no longer move`, failsWould: `put your ${NAME[om.piece]} on ${om.to} in front of your ${om.to[0]}-pawn, which could no longer move` }
+      : { failsPast: 'took no space in the centre', failsWould: 'take no space in the centre' };
+    if (!lost && c.good.move.piece === 'p') return { square: null, job: `pushes your ${c.good.move.from[0]}-pawn to take space`, ...noSpace, mechanism: true };
     return lost
       ? { square: null, job: 'keeps your space in the centre', failsPast: 'gave up space in the centre', failsWould: 'give up space in the centre', mechanism: false }
-      : { square: null, job: 'takes space in the centre', failsPast: 'took no space in the centre', failsWould: 'take no space in the centre', mechanism: false };
+      : { square: null, job: 'takes space in the centre', ...noSpace, mechanism: false };
   },
   // THE COUNTER-THREAT (`counterThreat`): your attacked piece stays, and the
   // good move hits a bigger piece of theirs; the other move makes no such hit.

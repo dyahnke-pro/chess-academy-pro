@@ -24,3 +24,10 @@ describe('round 7 readers on real boards', () => {
     expect(g?.job).toBe('brings your knight beside your bishop against f7, so taking there is mate');
   });
 });
+
+describe('the space correction names the pawn the other move shut in', () => {
+  it('…Be6 sits in front of the e-pawn; …c5 takes space (David\'s game)', () => {
+    const g = find('rnbq1rk1/ppp1ppbp/5np1/3p4/5P2/3P1NP1/PPP1P1BP/RNBQ1RK1 b - - 0 6', ['c7c5', 'd1e1', 'b8c6', 'e2e4'], ['c8e6', 'd1e1', 'd5d4', 'c2c4'], 'space');
+    expect(g?.failsPast).toBe('put your bishop on e6 in front of your e-pawn, which can no longer move');
+  });
+});
