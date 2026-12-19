@@ -29,7 +29,7 @@ export type BoardConceptId = 'losing-exchange' | 'bishop-pair' | 'king-safety' |
   | 'pawn-centre' | 'seventh-rank' | 'opposition' | 'breakthrough' | 'outside-passer'
   | 'hole' | 'minority-attack' | 'rook-lift'
   | 'move-order' | 'false-alarm' | 'pattern-fails' | 'desperado' | 'poisoned-piece' | 'pawn-chain'
-  | 'threat' | 'safe-square' | MaterialConceptId;
+  | 'threat' | 'safe-square' | 'tension' | MaterialConceptId;
 
 export type ConceptId = `motif:${MotifId}` | `fundamental:${FundamentalId}` | `board:${BoardConceptId}`;
 
@@ -95,6 +95,7 @@ const BOARD_CONCEPT_NAME: Readonly<Record<BoardConceptId, string>> = {
   'pawn-chain': 'the base of the pawn chain',
   threat: 'the threat',
   'safe-square': 'the safe square',
+  tension: 'keeping the tension',
 };
 
 /** THE ONE NAME OF A CONCEPT. Never rotated. */

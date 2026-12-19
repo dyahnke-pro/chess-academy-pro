@@ -89,6 +89,9 @@ import { promotionPlayed } from './promotionChoice';
 import { wingWithoutPieces } from './wingWithoutPieces';
 import { kingBoxMove } from './kingBox';
 import { bothSaved } from './bothSaved';
+import { pinStrain, pinComing } from './pinPressure';
+import { tensionReleased } from './tensionRelease';
+import { tradeKeptAt } from './tradeKept';
 
 /** The readers, one row each: a new reader fails to compile until it has its
  *  concept and its stakes. */
@@ -116,7 +119,10 @@ export type WhyCauseReader =
   // the guard cut or pinned, the hunted queen, the promotion, then the king's
   // wing, the safe square and the box).
   | 'second-attacker' | 'own-threat' | 'guard-cut' | 'pinned-guard' | 'queen-hunt' | 'promotion-choice' | 'both-saved'
-  | 'loaded-discovery' | 'castling-wing' | 'out-of-reach' | 'wing-without-pieces' | 'king-box';
+  | 'loaded-discovery' | 'castling-wing' | 'out-of-reach' | 'wing-without-pieces' | 'king-box'
+  // Round 8 (the pin and its jobs, the kick into a pin, then the trade kept
+  // and the tension kept).
+  | 'pin-strain' | 'pin-coming' | 'trade-kept' | 'tension-kept';
 
 export const READER_CONCEPT: Readonly<Record<WhyCauseReader, ConceptId>> = {
   development: 'board:development',
@@ -200,6 +206,10 @@ export const READER_CONCEPT: Readonly<Record<WhyCauseReader, ConceptId>> = {
   'out-of-reach': 'board:safe-square',
   'wing-without-pieces': 'board:pawn-break',
   'king-box': 'board:cut-off',
+  'pin-strain': 'motif:pin',
+  'pin-coming': 'motif:pin',
+  'trade-kept': 'board:simplify',
+  'tension-kept': 'board:tension',
 };
 /** WHAT KIND OF FACT EACH READER STATES: a TACTIC (a piece hit, a threat, a
  *  pin, a mating net, a pawn that queens) or a POSITIONAL edge. In a decided
@@ -223,6 +233,7 @@ export const READER_KIND: Readonly<Record<WhyCauseReader, 'tactical' | 'position
   'second-attacker': 'tactical', 'own-threat': 'tactical', 'guard-cut': 'tactical', 'pinned-guard': 'tactical', 'queen-hunt': 'tactical',
   'promotion-choice': 'tactical', 'both-saved': 'tactical', 'loaded-discovery': 'tactical',
   'castling-wing': 'positional', 'out-of-reach': 'positional', 'wing-without-pieces': 'positional', 'king-box': 'positional',
+  'pin-strain': 'tactical', 'pin-coming': 'tactical', 'trade-kept': 'positional', 'tension-kept': 'positional',
 };
 /** Below a pawn (100): never above what the line's material proves. */
 export const READER_STAKES: Readonly<Record<WhyCauseReader, number>> = {
@@ -241,6 +252,7 @@ export const READER_STAKES: Readonly<Record<WhyCauseReader, number>> = {
   'king-race': 85, 'chain-base': 60,
   'queen-hunt': 95, 'promotion-choice': 95, 'both-saved': 90, 'second-attacker': 85, 'own-threat': 85, 'guard-cut': 85, 'loaded-discovery': 85,
   'pinned-guard': 80, 'king-box': 75, 'castling-wing': 70, 'wing-without-pieces': 55, 'out-of-reach': 50,
+  'pin-coming': 85, 'pin-strain': 80, 'trade-kept': 65, 'tension-kept': 60,
 };
 
 export interface BoardCause {
@@ -1348,6 +1360,64 @@ const READERS: Readonly<Record<WhyCauseReader, Reader>> = {
     const p = NAME[g.after.pieceType];
     return { square: g.after.piece, job: `shrinks the box your ${p} shuts their king into`, failsPast: `left their king more room inside the box`, failsWould: `leave their king more room inside the box`, mechanism: false };
   },
+  // THE PIN AND ITS JOBS (`pinStrain`): the good move pins a piece of theirs,
+  // and the pinned piece was the guard of another unit you hit; the other
+  // move makes no such pin.
+  'pin-strain': (c) => {
+    const g = pinStrain(c.fen, c.good.san).find((d) => d.holder === c.mover && d.strained.some((s) => s.square !== c.other.move.to));
+    if (!g) return null;
+    if (pinStrain(c.fen, c.other.san).some((d) => d.holder === c.mover && d.pinned === g.pinned)) return null;
+    const s = g.strained.find((x) => x.square !== c.other.move.to) as { square: string; piece: string };
+    const pn = NAME[g.pinnedPiece]; const sn = NAME[s.piece];
+    return { square: g.pinned, job: `pins their ${pn} on ${g.pinned} to their ${NAME[g.behindPiece]}, so it can no longer guard their ${sn} on ${s.square}`,
+      failsPast: `left their ${pn} on ${g.pinned} free to guard their ${sn} on ${s.square}`, failsWould: `leave their ${pn} on ${g.pinned} free to guard their ${sn} on ${s.square}`, mechanism: true };
+  },
+  // THE KICK INTO A PIN (`pinComing`): the good move's pawn hits a piece of
+  // theirs, and every quiet retreat walks into a pin; the other move kicks
+  // nothing there.
+  'pin-coming': (c) => {
+    if (c.good.move.piece !== 'p') return null;
+    const g = pinComing(c.good.board.fen());
+    if (!g || !g.by.includes(c.good.move.to)) return null;
+    if (c.other.move.piece === 'p' && pinComing(c.other.board.fen(), g.kicked)) return null;
+    const k = NAME[g.kickedPiece];
+    return { square: g.kicked, job: `kicks their ${k} on ${g.kicked}, and every quiet retreat runs into the pin ${c.mover === 'b' ? '…' : ''}${g.san}`,
+      failsPast: `left their ${k} on ${g.kicked} where it stood`, failsWould: `leave their ${k} on ${g.kicked} where it stood`, mechanism: true };
+  },
+  // THE TRADE KEPT (`tradeKeptAt`): the other move makes an even trade the
+  // good move keeps off the board, and the piece traded off had a job: the
+  // guard of one of your units, or pressure on their king.
+  'trade-kept': (c) => {
+    if (!c.reads || !c.other.move.captured) return null;
+    const before = c.reads.map((r, i) => ({ rank: i + 1, evaluation: r.evaluation, moves: [...r.moves], mate: r.mate ?? null }));
+    const g = tradeKeptAt({ fenBefore: c.fen, san: c.good.san, before, priorMove: null, theirLast: c.prior });
+    if (!g || g.trade.from !== c.other.move.from || g.trade.to !== c.other.move.to) return null;
+    const p = NAME[g.trade.piece];
+    if (g.reason.kind === 'guard') {
+      const gd = NAME[g.reason.guarded.piece]; const sq = g.reason.guarded.square;
+      return { square: g.trade.from, job: `keeps your ${p} on ${g.trade.from}, the guard of your ${gd} on ${sq}`,
+        failsPast: `traded off your ${p} on ${g.trade.from}, and your ${gd} on ${sq} lost its guard`, failsWould: `trade off your ${p} on ${g.trade.from}, and your ${gd} on ${sq} would lose its guard`, mechanism: true };
+    }
+    if (g.reason.kind === 'pressure') {
+      return { square: g.trade.from, job: `keeps your ${p} on ${g.trade.from} bearing on their king`,
+        failsPast: `traded off your ${p} on ${g.trade.from}, which bore on their king on ${g.reason.king}`, failsWould: `trade off your ${p} on ${g.trade.from}, which bears on their king on ${g.reason.king}`, mechanism: false };
+    }
+    return null;
+  },
+  // THE TENSION KEPT (`tensionReleased`): the other move takes first, at
+  // least half a pawn worse than the good quiet move, and their take-back
+  // gains them something (a piece out, a file, a freed piece, a pawn left
+  // alone).
+  'tension-kept': (c) => {
+    if (!c.reads || c.good.move.captured || c.reads[0]?.moves[0] !== c.good.uci) return null;
+    const lines = c.reads.map((r) => ({ moves: r.moves, cp: r.evaluation, mate: r.mate ?? null }));
+    const reply = c.otherLine[1] ? sanOf(c.other.board.fen(), c.otherLine[1]) : null;
+    const t = tensionReleased(c.fen, c.other.san, lines, null, reply, c.mover);
+    if (!t || !t.gains.length) return null;
+    const to = c.other.move.to;
+    return { square: to, job: `keeps the tension on ${to}`,
+      failsPast: `took on ${to} first, and their take-back ${t.gains[0].text}`, failsWould: `take on ${to} first, and their take-back ${t.gains[0].text}`, mechanism: false };
+  },
 };
 /** A UCI move as SAN on `fen`. */
 function sanOf(fen: string, u: string): string | null {
@@ -1379,7 +1449,9 @@ const THREAT_READERS: ReadonlySet<WhyCauseReader> = new Set(['counter-threat', '
   // Round 7: the count that now wins, the threat made, the guard cut or
   // pinned, the hunted queen, the promotion, both pieces saved, the loaded
   // discovery.
-  'second-attacker', 'own-threat', 'guard-cut', 'pinned-guard', 'queen-hunt', 'promotion-choice', 'both-saved', 'loaded-discovery']);
+  'second-attacker', 'own-threat', 'guard-cut', 'pinned-guard', 'queen-hunt', 'promotion-choice', 'both-saved', 'loaded-discovery',
+  // Round 8: the pin made and the kick into one.
+  'pin-strain', 'pin-coming']);
 const VAL: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 /** IS THE GOOD MOVE FORCING? The student is in check; or it gives check; or
  *  it takes a piece (not a pawn: a pawn trade is structure) the other move
