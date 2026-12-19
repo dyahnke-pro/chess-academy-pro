@@ -8565,3 +8565,34 @@ export const CASTLE_BY_HAND_HELD = 'Your king has lost castling — walk it to s
 export function weakComplexMine(complex: string): string {
   return `Your ${complex} squares are weak: with no bishop of that colour, several of them have no pawn or bishop of yours to cover them.`;
 }
+
+// ── THE REVIEW BOARD TEACHER'S NEW READS (reviewMoveTeaching computes; these word it). ──
+/** A pawn the move fixes as a target. */
+export function fixesPawnLine(whose: string, square: string): string {
+  return `Fixes ${whose} pawn on ${square}: it can no longer move or capture, and no pawn can come to guard it, so it stands there as a target.`;
+}
+/** A piece pressing down a half-open file, and the loose unit behind its target. */
+export function halfOpenFilePress(v: { Mover: string; piece: string; file: string; whose: string; target: string; at: string; behind: { piece: string; square: string } | null }): string {
+  const tail = v.behind ? ` Behind it, ${v.whose} ${v.behind.piece} on ${v.behind.square} has no guard: if the ${v.target} leaves ${v.at}, the ${v.behind.piece} hangs.` : '';
+  return `${v.Mover} ${v.piece} presses down the half-open ${v.file}-file at ${v.whose} ${v.target} on ${v.at}.${tail}`;
+}
+/** The king stepping out of the checks it could be given. */
+export function kingOutOfChecks(from: string, to: string, gone: readonly string[]): string {
+  return `The king steps out of the checks: on ${from} it could be checked from ${andList([...gone])}, and on ${to} none of those reaches it.`;
+}
+/** A bishop whose centre pawns stand on the other colour. */
+export function bishopPastChainWhy(v: { Mover: string; pawns: readonly string[]; dark: boolean; to: string; own: string; behind: string }): string {
+  return ` ${v.Mover} centre pawns on ${andList([...v.pawns])} stand on ${v.dark ? 'light' : 'dark'} squares, so they never block this ${v.dark ? 'dark' : 'light'}-squared bishop: ${v.to} is its square in this structure, behind ${v.own} pawn on ${v.behind}.`;
+}
+
+// ── REVIEW'S TURNING-POINT TRIES (CoachGameReview.tsx asks; these word it). ──
+/** The turning point found: the reveal without its "You played …" lead. */
+export function turningFoundLine(reveal: string): string {
+  return `That's it. ${reveal.replace(/^You played [^.]+\. /, '')}`;
+}
+/** A try that holds, then the engine's own pick. */
+export function tryHoldsEnginePick(tryText: string, bestSan: string): string {
+  return `${tryText} ${bestSan} was the engine's pick.`;
+}
+/** The lead when the student retries the move they played in the game. */
+export const PLAYED_IN_GAME = 'That is what you played in the game. ';

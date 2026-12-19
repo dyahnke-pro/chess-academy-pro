@@ -109,6 +109,7 @@ import { registerCoachHands, actionForCommand, actuate } from '../../services/co
 import { tryRouteIntent } from '../../services/coachSessionRouter';
 import type { CoachGameMove, KeyMoment, ReviewState, GameAccuracy, MoveClassificationCounts, PhaseAccuracy, MissedTactic, ChatMessage as ChatMessageType, MoveClassification, StockfishAnalysis } from '../../types';
 import { ofActiveProfile } from '../../services/recordProfile';
+import { PLAYED_IN_GAME, turningFoundLine, tryHoldsEnginePick } from '../../services/teachingSentence';
 
 /** THE REGISTER IS BACK ON, AND THE COMPUTER CUTS IT (David 2026-09-16:
  *  "we don't make a cut on the code side, the computer that ranks the
@@ -1313,7 +1314,7 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
           const tp: TurningPoint = {
             ply: atPly, fenBefore: criticalMoment.fenBefore, playedSan: criticalMoment.playedSan, bestSan: best, bestUci: uci,
             swing: 0, question: criticalMoment.question, why: null, allowed: null, cause: null, causeCount: 0,
-            reveal: { found: `That's it. ${criticalMoment.reveal.replace(/^You played [^.]+\. /, '')}`, shown: criticalMoment.reveal },
+            reveal: { found: turningFoundLine(criticalMoment.reveal), shown: criticalMoment.reveal },
           };
           shotAttemptsRef.current = 0;
           setShotReveal(null);
@@ -3497,11 +3498,11 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
                         if (turningActiveRef.current !== tp) return;
                         if (r?.kind === 'holds') {
                           reward({ kind: 'solved', square: moveResult.to, label: 'Holds' });
-                          revealTurning(tp, true, `${r.text} ${tp.bestSan} was the engine's pick.`);
+                          revealTurning(tp, true, tryHoldsEnginePick(r.text, tp.bestSan));
                           return undefined;
                         }
                         setShotBoardEpoch((e) => e + 1);
-                        const yours = tried === tp.playedSan ? 'That is what you played in the game. ' : '';
+                        const yours = tried === tp.playedSan ? PLAYED_IN_GAME : '';
                         if (r?.kind === 'refuted') {
                           if (r.line) lineWalk.walk(r.line);
                           return reviewSay(`${yours}${r.text} Try again.`).catch(() => undefined);

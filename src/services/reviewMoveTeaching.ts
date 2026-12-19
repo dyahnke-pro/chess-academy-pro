@@ -31,6 +31,7 @@ import { andList, countWord } from '../utils/andList';
 import { pieceRef } from './pieceRef';
 import { actsFromItsSquare, exchangeEnd } from './material';
 import { withMover } from '../utils/sideToMove';
+import { bishopPastChainWhy, fixesPawnLine, halfOpenFilePress, kingOutOfChecks } from './teachingSentence';
 
 // Q1 — OCCUPATION. A pawn reaching one of these has staked the centre.
 const CENTER = new Set(CORE_CENTER);
@@ -340,7 +341,7 @@ function pawnFixPoint(fenBefore: string, chessAfter: Chess, mv: Move, moverIsStu
     if (!was || was.type !== 'p' || was.color !== enemy) continue;
     if (!mobile(before, p.square) || mobile(chessAfter, p.square)) continue;
     const whose = moverIsStudent ? 'their' : 'your';
-    return { text: `Fixes ${whose} pawn on ${p.square}: it can no longer move or capture, and no pawn can come to guard it, so it stands there as a target.`, square: p.square };
+    return { text: fixesPawnLine(whose, p.square), square: p.square };
   }
   return null;
 }
@@ -903,8 +904,7 @@ export function buildReviewMoveTeachingFact(
       const behind = at ? firstEnemyUpFile(chess, at.sq, mv.color) : null;
       const loose = behind && behind.type !== 'k' && chess.attackers(behind.sq as Sq, mv.color === 'w' ? 'b' : 'w').length === 0 ? behind : null;
       const whose = moverIsStudent ? 'their' : 'your';
-      const tail = at && loose ? ` Behind it, ${whose} ${PIECE_NOUN[loose.type]} on ${loose.sq} has no guard: if the ${PIECE_NOUN[at.type]} leaves ${at.sq}, the ${PIECE_NOUN[loose.type]} hangs.` : '';
-      if (at) return out('file', `${moverIsStudent ? 'Your' : 'Their'} ${PIECE_NOUN[mv.piece]} presses down the half-open ${file}-file at ${whose} ${PIECE_NOUN[at.type]} on ${at.sq}.${tail}`, loose ? [at.sq, loose.sq] : [at.sq]);
+      if (at) return out('file', halfOpenFilePress({ Mover: moverIsStudent ? 'Your' : 'Their', piece: PIECE_NOUN[mv.piece], file, whose, target: PIECE_NOUN[at.type], at: at.sq, behind: loose ? { piece: PIECE_NOUN[loose.type], square: loose.sq } : null }), loose ? [at.sq, loose.sq] : [at.sq]);
     }
   }
   // (d) Controls central squares, or reaches into the opponent's half.
@@ -998,7 +998,7 @@ export function buildReviewMoveTeachingFact(
         const still = new Set(after.map((m) => `${m.from}${m.to}`));
         const gone = [...new Set(before.filter((m) => !still.has(`${m.from}${m.to}`) && !m.captured).map((m) => m.to))].sort();
         if (gone.length >= 2 && after.length < before.length) {
-          return out('king-safety', `The king steps out of the checks: on ${mv.from} it could be checked from ${andList(gone)}, and on ${mv.to} none of those reaches it.`, [mv.to, ...gone]);
+          return out('king-safety', kingOutOfChecks(mv.from, mv.to, gone), [mv.to, ...gone]);
         }
       } catch { /* no read: the general words below */ }
     }
@@ -1019,7 +1019,7 @@ export function buildReviewMoveTeachingFact(
   if (eyedEnemy) {
     const chain = mv.piece === 'b' ? bishopPastChain(chess, mv) : null;
     const own = moverIsStudent ? 'your' : 'their';
-    const why = chain ? ` ${moverIsStudent ? 'Your' : 'Their'} centre pawns on ${andList(chain.pawns)} stand on ${chain.dark ? 'light' : 'dark'} squares, so they never block this ${chain.dark ? 'dark' : 'light'}-squared bishop: ${mv.to} is its square in this structure, behind ${own} pawn on ${chain.behind}.` : '';
+    const why = chain ? bishopPastChainWhy({ Mover: moverIsStudent ? 'Your' : 'Their', pawns: chain.pawns, dark: chain.dark, to: mv.to, own, behind: chain.behind }) : '';
     return out('threat', `${moverIsStudent ? 'Your' : 'Their'} ${PIECE_NOUN[mv.piece]} aims at ${moverIsStudent ? 'their' : 'your'} ${PIECE_NOUN[eyedEnemy.type]} on ${eyedEnemy.sq}.${why}`, [mv.to, eyedEnemy.sq, ...(chain?.pawns ?? [])]);
   }
   // "Develops" is true only of a knight or bishop leaving its home rank; said
