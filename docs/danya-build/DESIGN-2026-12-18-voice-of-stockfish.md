@@ -75,3 +75,11 @@ David: **"he tells a story"** — and later: **"he also works out the roz in his
 - Pull the ~100 missing Danya transcripts (incl. TGXiOtbbDLE) through David's Mac.
 - The completeness check (the list of needed computers is not proven complete) — after the usage reset or on next month's API credits.
 - Build order: the pressure sensor → judgments checked against the engine → the goal/target from the engine's lines → the story (opening reasoning, middlegame break, endgame) → the blind spot and the rematch → the played personal lesson. Ship-check green on `danya-finish` first.
+
+## Added 10:04–10:05 PM — key squares on the board
+David: "we could have the coach light up the key squares during a game" … "it can pause and ask the user what the key square is, or tell it if they start walking away from the idea/story. maybe play a game with key squares always highlighted. that might be really nice for some beginners."
+- A lit square is a hint, so a move to it counts as prompted (neither way on the record), and a chance the focus poses is never lit before the move.
+- Opening: the pressure squares light as the coach names them. After the opening: only the story's target, once, when it becomes the target; the square they lose lights after the miss. Fades by hold rate (grey/red on, amber a flash, green none). Play stays dark.
+- The pause-and-ask ("what's the key square here?") is its own recorded skill — recognising key squares — answered before any light shows; spaced like the focus's asks, never on a move where a tactic is the question.
+- Walking away from the story → the ladder names the square after the move.
+- A training-wheels game with the key squares always lit, for beginners: chosen by the student or offered from an empty/red record; its moves are prompted, so the lights fade out game by game as the asked-question record turns green.
