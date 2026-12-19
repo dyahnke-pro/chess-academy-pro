@@ -28,7 +28,8 @@ export type BoardConceptId = 'losing-exchange' | 'bishop-pair' | 'king-safety' |
   | 'prophylaxis' | 'blockade' | 'key-defender' | 'outpost' | 'minor-matchup' | 'simplify' | 'piece-route' | 'loose-piece' | 'pawn-majority' | 'trapped-piece' | 'bad-bishop'
   | 'pawn-centre' | 'seventh-rank' | 'opposition' | 'breakthrough' | 'outside-passer'
   | 'hole' | 'minority-attack' | 'rook-lift'
-  | 'move-order' | 'false-alarm' | 'pattern-fails' | 'desperado' | 'poisoned-piece' | 'pawn-chain' | MaterialConceptId;
+  | 'move-order' | 'false-alarm' | 'pattern-fails' | 'desperado' | 'poisoned-piece' | 'pawn-chain'
+  | 'threat' | 'safe-square' | MaterialConceptId;
 
 export type ConceptId = `motif:${MotifId}` | `fundamental:${FundamentalId}` | `board:${BoardConceptId}`;
 
@@ -92,6 +93,8 @@ const BOARD_CONCEPT_NAME: Readonly<Record<BoardConceptId, string>> = {
   desperado: 'the desperado',
   'poisoned-piece': 'the poisoned piece',
   'pawn-chain': 'the base of the pawn chain',
+  threat: 'the threat',
+  'safe-square': 'the safe square',
 };
 
 /** THE ONE NAME OF A CONCEPT. Never rotated. */
